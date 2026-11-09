@@ -1,0 +1,48 @@
+# LearnClass backend configuration — skeleton (Phase 0).
+# All secrets/paths overridable via env vars; never commit real secrets.
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    # URL versioning per backend-architect practice; API contract in docs/api.md.
+    # All endpoints live under /api/v1 (e.g. GET /api/v1/submissions/{id}/download, Spec §11 case 11).
+    context-path: /api/v1
+
+spring:
+  application:
+    name: learnclass
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:learnclass}
+    username: ${DB_USER:learnclass}
+    password: ${DB_PASSWORD:learnclass}
+  jpa:
+    hibernate:
+      # Schema is owned by backend/src/main/resources/schema.sql (Spec §8.1) — do not let
+      # Hibernate mutate it.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: never # apply schema.sql manually / via migration at first boot (team decision)
+  servlet:
+    multipart:
+      # Spec §5.3 (U-05): hard cap 10 MB per file = 10 * 1024 * 1024 bytes.
+      # Spring's 413 handling maps to HTTP 413 per Spec §10.2.
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+app:
+  jwt:
+    # HS256 needs >= 256-bit secret. Dev default only — override via env in real use.
+    secret: ${JWT_SECRET:dev-only-change-me-0123456789abcdef0123456789abcdef}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24h
+  storage:
+    # Physical file store (Spec §5.3): files renamed to UUID on disk; gitignored (see .gitignore)
+    dir: ${FILE_STORAGE_DIR:./uploads}
+
+logging:
+  level:
+    com.learnclass: INFO

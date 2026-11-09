@@ -55,11 +55,12 @@ The visual reference for the frontend is the **9 demo screenshots stored as PNGs
 
 ### Phase 0 — Foundation (Sprint 1 start)
 
-- [ ] Create repo skeleton above; configure GitLab feature-branch + MR flow
-- [ ] Stand up `docker-compose.yml` PostgreSQL; verify all 6 members connect
-- [ ] Scaffold Spring Boot 3 project (web, security, data-jpa, validation, postgresql, jjwt) and React+Vite app with Router/Axios
-- [ ] Build ERD + schema from §8.1: 11 tables, `UNIQUE` constraints (`username`, `join_code`, `(class_id,student_id)`, `(quiz_id,student_id)`, `(attempt_id,question_id)`, `(assignment_id,student_id)`), JSONB `presentation_order`
-- [ ] Write the REST API list doc (`docs/api.md`) per §10.2 (endpoints + error JSON + status codes); freeze it for all members
+- [x] Create repo skeleton (`docker-compose.yml`, `backend/`, `frontend/`, `docs/`) — done; GitLab feature-branch + MR flow per §13.2 remains a team process
+- [x] Create `docker-compose.yml` (PostgreSQL 16 + healthcheck)  
+- [ ] Each member: run `docker compose up -d` and verify the connection locally
+- [x] Scaffold Spring Boot 3 project (`backend/pom.xml`, `LearnClassApplication`, `application.yml`) and React+Vite app (`frontend/`) with Router/Axios
+- [x] Build ERD (`docs/erd.md`) + DB schema (`backend/src/main/resources/schema.sql`) from §8.1: 11 tables, all `UNIQUE` constraints (`username`, `join_code`, `(class_id,student_id)`, `(quiz_id,student_id)`, `(attempt_id,question_id)`, `(assignment_id,student_id)`), JSONB `presentation_order`; JPA entities land with each module in Sprints 1–3
+- [x] Write the REST API list doc (`docs/api.md`) per §10.2 (endpoints + error JSON + status codes) — frozen for all members
 - [x] Extract the 9 demo screenshots into `docs/mockups/` and write the screen→image mapping (`docs/mockups/README.md`) — done at planning time; `demo.md` has since been removed, the PNGs are canonical
 - [ ] M2: build the shared layout shell (layout, nav, modal, toast, badges, form styles) from the `docs/mockups/` references (see "Design Mockups")
 

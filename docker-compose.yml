@@ -1,0 +1,24 @@
+# LearnClass — local dev environment.
+# Per Spec.md §13.2 (U-19): docker-compose is used ONLY to spin up a consistent
+# PostgreSQL for every team member. The Spring Boot app and React app are run
+# locally (not containerized) in this course project.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: learnclass-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-learnclass}
+      POSTGRES_USER: ${DB_USER:-learnclass}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-learnclass}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
