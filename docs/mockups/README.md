@@ -1,0 +1,32 @@
+# UI Reference Mockups — screen → image mapping
+
+Source: 9 screenshots extracted from `demo.md` (that file has since been deleted — **these PNGs are now the canonical UI reference**). Any agent building UI must match the corresponding image below; where an image conflicts with `Spec.md`, **the spec wins** (§1.4).
+
+## Mapping
+
+| File | Original label (from demo.md) | Meaning | Spec screen group (§9.1) |
+| :--- | :--- | :--- | :--- |
+| `00-demo.png` | *(unlabeled, under "**Demo**")* | Demo title / overview shot | — (reference only) |
+| `01-class-list.png` | Màn hình danh sách lớp học | Class list screen | 3. Quản lý lớp (Teacher) / 4. Lớp học (Student) |
+| `02-documents.png` | Màn hình hiển thị tài liệu lớp học | Class documents list | 5. Tài liệu (Chung) |
+| `03-assignment-create-teacher.png` | Màn hình tạo bài tập cho giáo viên | Create assignment (Teacher) | 8. Assignment (Teacher) — create/edit form |
+| `04-assignment-student.png` | Màn hình hiển thị bài tập cho học sinh/sinh viên | Assignment view (Student) | 9. Assignment (Student) |
+| `05-quiz-take-student.png` | Màn hình làm quiz cho học sinh/sinh viên | Taking a quiz (Student) | 7. Quiz (Student) — làm bài |
+| `06-grading-teacher.png` | Màn hình chấm bài tự luận cho giáo viên | Grading submissions (Teacher) | 8. Assignment (Teacher) — chấm điểm |
+| `07-results-student.png` | Màn hình xem kết quả cho học sinh/sinh viên | View own results (Student) | 7. Quiz (Student) — xem điểm & chi tiết |
+| `08-progress-teacher.png` | Màn hình theo dõi tiến độ học tập cho giáo viên | Learning progress (Teacher) | 10. Tiến độ (Teacher) |
+
+## Screens with NO reference image
+
+These must be built from the spec text alone (§9.1, §9.2): 1. Public (Đăng nhập/Đăng ký), 2. Hồ sơ cá nhân, 6. Quiz (Teacher) — list + soạn thảo câu hỏi, plus all modals/toasts/empty/loading states.
+
+## Binding rules (from Spec.md §1.4)
+
+- Images are **layout references only** — names, scores, dates, student counts shown in them are illustrative; never hard-code them.
+- Product display name is fixed as **LearnClass**.
+- Do NOT add features (AI, bell notifications, discussion board, standalone student dashboard) just because an icon appears in an image.
+- Target desktop ≥1280px, compatible ≥768px; Chrome/Edge/Firefox; `<label>` on every input; status badges use text + color (§9.5).
+
+## Adding new reference images
+
+`demo.md` no longer exists, so there is nothing to re-extract. If new screenshots are provided, drop the PNG files into this folder, add a row to the mapping table above, and note the change here.
