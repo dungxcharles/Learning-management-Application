@@ -25,4 +25,13 @@
 
 **SET-01 HOÀN TẤT** — Đủ phiên bản công cụ + giá trị cấu hình (điều kiện hoàn tất case)
 
-Next action: SET-02 (Khởi tạo PostgreSQL và quản lý schema)
+- SET-02.01: PASS - 2026-11-13 23:30:00 (UTC+07:00)
+- SET-02.02: PASS - 2026-11-13 23:30:00 (UTC+07:00)
+- SET-02.03: PASS - 2026-11-13 23:30:00 (UTC+07:00) (DB healthy, container: learnclass-postgres)
+- SET-02.04: PASS - 2026-11-13 23:30:00 (UTC+07:00) (11 bảng đã tạo, 15 FK)
+- SET-02.05: PASS - 2026-11-13 23:30:00 (UTC+07:00) (dữ liệu persistent sau restart)
+  - Evidence: [evidence/sprint-1.md#set-02](evidence/sprint-1.md#set-02)
+
+**SET-02 HOÀN TẤT**
+
+Next action: SET-03 (Xác minh đường chạy backend và frontend)

@@ -186,3 +186,64 @@
 
 ### Tổng kết
 - Số biến môi trường đã kiểm kê: 13 (trong đó 2 bí mật: DB_PASSWORD, JWT_SECRET)
+
+---
+
+## SET-02 — Khởi tạo PostgreSQL và quản lý schema
+
+### SET-02.01 — Rà cấu hình
+| Thành phần | Giá trị | Nguồn |
+|------------|---------|-------|
+| JDBC URL | jdbc:postgresql://localhost:5432/learnclass | application.yml |
+| DB user/pass | learnclass/learnclass (dev) | application.yml + compose |
+| ddl-auto | validate (không tự tạo bảng) | application.yml |
+| sql.init.mode | never (schema thủ công) | application.yml |
+| Volume | pgdata:/var/lib/postgresql/data | docker-compose.yml |
+| Số bảng schema.sql | 11 | schema.sql |
+| Khớp ERD | ✅ có (11 bảng, 15 FK, khớp docs/erd.md) | docs/erd.md |
+
+### SET-02.02 — Quy trình áp dụng schema đã chốt
+- Nơi quản lý DDL: backend/src/main/resources/schema.sql (canonical)
+- Cách áp dụng: thủ công qua psql trong container:
+  ```bash
+  docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
+  ```
+- Idempotent: CREATE TABLE IF NOT EXISTS → chạy lại được không lỗi
+- Cập nhật DB đã có: chạy lại schema.sql (idempotent nhờ IF NOT EXISTS)
+
+### SET-02.03 — Khởi động PostgreSQL
+- Lệnh: `docker compose up -d postgres`
+- docker compose ps:
+  ```
+  NAME                  IMAGE                STATUS                    PORTS
+  learnclass-postgres   postgres:16-alpine   Up 19 seconds (healthy)   0.0.0.0:5432->5432/tcp
+  ```
+- Health status: healthy
+- Test kết nối: `SELECT version()` → PostgreSQL 16.15 on x86_64-pc-linux-musl
+
+### SET-02.04 — Áp dụng schema (TC-SET-02-01)
+- Lệnh áp dụng: `docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql`
+- Kết quả: 11 CREATE TABLE + 10 CREATE INDEX thành công
+- \dt output: 11 bảng (assignment, class_member, classes, document, question, question_option, quiz, quiz_answer, quiz_attempt, submission, users)
+- Kiểm tra cấu trúc quan trọng:
+  - users: token_version INT DEFAULT 1 ✅
+  - classes: join_code CHAR(6) UNIQUE ✅
+  - quiz_attempt: presentation_order JSONB ✅, UNIQUE(quiz_id,student_id) ✅
+  - submission: score NUMERIC(4,2) ✅
+  - Tất cả FK: 15 foreign keys ✅
+
+### SET-02.05 — Khởi động lại và dữ liệu (TC-SET-02-02)
+- Bản ghi mẫu: INSERT vào users → id = 1 (testuser)
+- Lệnh khởi động lại: `docker compose restart postgres`
+- Sau restart, SELECT lại: id=1, username=testuser vẫn còn
+- Kết luận: dữ liệu persistent nhờ volume pgdata ✅
+
+### Kết quả tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| SET-02.01 | ✅ PASS |
+| SET-02.02 | ✅ PASS |
+| SET-02.03 | ✅ PASS (healthy) |
+| SET-02.04 | ✅ PASS (11/11 bảng, 15 FK) |
+| SET-02.05 | ✅ PASS (dữ liệu còn sau restart) |
+| **SET-02 (case)** | **✅ HOÀN TẤT** |
