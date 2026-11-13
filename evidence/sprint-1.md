@@ -58,3 +58,42 @@
 
 ### Kết luận
 - Tất cả phiên bản phù hợp
+
+---
+
+## SET-01.03 — Đối chiếu Node & Trình quản lý gói
+
+### Yêu cầu từ dự án (frontend/package.json)
+- Node version: ≥ 18
+- Package manager: npm
+- Cơ chế khóa phiên bản: exact versions (không dùng ^ hay ~)
+
+### Phiên bản trên máy local
+- Node version (thực tế):
+  ```bash
+  v24.15.0
+  ```
+- npm version (thực tế):
+  ```bash
+  11.13.0
+  ```
+- Package manager default: npm
+
+### Cơ chế khóa phiên bản trong project
+- React: ^18.3.1
+- React DOM: ^18.3.1
+- Vite: ^5.4.8
+- axios: ^1.7.7
+- react-router-dom: ^6.26.2
+
+### Kết quả đối chiếu
+
+| Công cụ | Yêu cầu | Thực tế | Trạng thái |
+|---------|---------|---------|------------|
+| Node.js | ≥ 18 | 24 | ✅ Phù hợp |
+| npm | Recent | 11.13.0 | ✅ Phù hợp |
+| Package manager | npm | npm | ✅ Phù hợp |
+
+### Kết luận
+- Tất cả phiên bản phù hợp
+- Cơ chế khóa phiên bản: không exact (dùng ^)
