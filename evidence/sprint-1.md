@@ -247,3 +247,57 @@
 | SET-02.04 | ✅ PASS (11/11 bảng, 15 FK) |
 | SET-02.05 | ✅ PASS (dữ liệu còn sau restart) |
 | **SET-02 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## SET-03 — Xác minh đường chạy backend & frontend
+
+### SET-03.01 — Cấu hình đã chốt
+| Thành phần | Giá trị |
+|------------|---------|
+| Backend URL | http://localhost:8080/api/v1 |
+| Frontend URL | http://localhost:5173 |
+| Proxy | /api → localhost:8080 |
+| Backend port | 8080 (SERVER_PORT) |
+| Frontend port | 5173 (vite.config.js) |
+| API prefix | /api/v1 (context-path) |
+
+### SET-03.02 — Backend (TC-SET-03-01)
+- Build: `mvn clean compile` → ✅ BUILD SUCCESS (5.194s)
+- Start: `mvn spring-boot:run` → ✅ Started LearnClassApplication in 7.585s
+- Log "Started LearnClassApplication": ✅ có
+- Kết nối DB (HikariPool-1 - Start completed): ✅ thành công
+- Tomcat started on port 8080 with context path '/api/v1': ✅
+- curl http://localhost:8080/api/v1/ → HTTP 401 (Spring Security chặn — app chạy, chưa có route)
+
+### SET-03.03 — Frontend build
+- npm install → ✅ (13 packages, 4 vulnerabilities - moderate/high, không ảnh hưởng dev)
+- npm run build → ✅ built in 1.37s, output: dist/ (index.html 0.40 kB, assets/index-*.js 158.62 kB)
+
+### SET-03.04 — Frontend dev & proxy
+- npm run dev → ✅ VITE v5.4.21 ready, port 5173
+- curl http://localhost:5173/ → HTTP 200 (title: "LearnClass")
+- curl http://localhost:5173/api/v1/ → HTTP 401 (proxy forward đúng tới backend, backend trả 401 do security)
+
+### SET-03.05 — Trình tự khởi động
+```bash
+# 1. DB
+docker compose up -d postgres
+docker compose ps   # chờ healthy
+
+# 2. Backend (terminal 1)
+cd backend && mvn spring-boot:run
+
+# 3. Frontend (terminal 2)
+cd frontend && npm install && npm run dev
+```
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| SET-03.01 | ✅ PASS |
+| SET-03.02 | ✅ PASS (backend port 8080, DB connected, HTTP 401) |
+| SET-03.03 | ✅ PASS (npm install + build thành công) |
+| SET-03.04 | ✅ PASS (frontend port 5173, proxy OK - HTTP 401 từ backend) |
+| SET-03.05 | ✅ PASS (trình tự khởi động đã ghi) |
+| **SET-03 (case)** | **✅ HOÀN TẤT** |

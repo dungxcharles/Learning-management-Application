@@ -34,4 +34,13 @@
 
 **SET-02 HOÀN TẤT**
 
-Next action: SET-03 (Xác minh đường chạy backend và frontend)
+- SET-03.01: PASS - 2026-11-13 23:40:00 (UTC+07:00)
+- SET-03.02: PASS - 2026-11-13 23:40:00 (UTC+07:00) (backend port 8080, DB connected, HTTP 401)
+- SET-03.03: PASS - 2026-11-13 23:40:00 (UTC+07:00) (npm install + build thành công)
+- SET-03.04: PASS - 2026-11-13 23:40:00 (UTC+07:00) (frontend port 5173, proxy OK)
+- SET-03.05: PASS - 2026-11-13 23:40:00 (UTC+07:00) (trình tự khởi động đã ghi)
+  - Evidence: [evidence/sprint-1.md#set-03](evidence/sprint-1.md#set-03)
+
+**SET-03 HOÀN TẤT**
+
+Next action: UI-01 + STO-01 (song song, sau SET-03)
