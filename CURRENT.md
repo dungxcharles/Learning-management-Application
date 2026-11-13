@@ -18,5 +18,11 @@
   - Evidence: [evidence/sprint-1.md#set-0102---đối-chiếu-java--maven](evidence/sprint-1.md#set-0102---đối-chiếu-java--maven)
 - SET-01.03: PASS - 2026-11-13 22:32:00 (UTC+07:00)
   - Evidence: [evidence/sprint-1.md#set-0103---đối-chiếu-node--trình-quản-lý-gói](evidence/sprint-1.md#set-0103---đối-chiếu-node--trình-quản-lý-gói)
+- SET-01.04: PASS - 2026-11-13 22:35:00 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#set-0104---kiểm-tra-docker--compose](evidence/sprint-1.md#set-0104---kiểm-tra-docker--compose)
+- SET-01.05: PASS - 2026-11-13 22:35:00 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#set-0105---kiểm-kê-biến-môi-trường--cấu-hình](evidence/sprint-1.md#set-0105---kiểm-kê-biến-môi-trường--cấu-hình)
 
-Next action: SET-01.04
+**SET-01 HOÀN TẤT** — Đủ phiên bản công cụ + giá trị cấu hình (điều kiện hoàn tất case)
+
+Next action: SET-02 (Khởi tạo PostgreSQL và quản lý schema)
