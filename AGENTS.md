@@ -4,7 +4,7 @@
 
 ## Bắt đầu một phiên
 
-1. Đọc [CURRENT.md](CURRENT.md), kiểm tra nhánh và các thay đổi liên quan bằng `git status --short --branch` và `git diff`. Giữ các chỉnh sửa đang có của nhóm.
+1. Đọc [CURRENT.md](CURRENT.md), kiểm tra nhánh và các thay đổi liên quan bằng `git status --short --branch` và `git diff`. Nếu phiên trước bị ngắt, đối chiếu mốc lưu trong CURRENT với diff và kết quả đã ghi trước khi tiếp tục. Giữ các chỉnh sửa đang có của nhóm.
 2. Xác định yêu cầu hiện tại và mở đúng mốc từ [PLAN.md](PLAN.md). Việc tiếp theo trong CURRENT là thông tin bàn giao. Phạm vi thực hiện đến từ yêu cầu của người giao việc.
 3. Đọc đúng đoạn trong [Spec.md](Spec.md) theo mã yêu cầu và tiêu chí nghiệm thu (AC). Chỉ mở tài liệu thiết kế, phần code và bài kiểm tra liên quan.
 4. Trước khi sửa, xác định mã step, đầu ra và phạm vi được giao. Tra [bộ test theo case](docs/tests/README.md) và chọn các mã TC/AC áp dụng cho step.
@@ -24,4 +24,5 @@
 - **Nghiệm thu từng step.** Sau khi thực hiện, xem diff và chạy các test hoặc phép kiểm áp dụng cho đầu ra của step. Với step tài liệu hay thiết kế, kiểm đầu ra theo tiêu chí của plan, chẳng hạn đối chiếu hợp đồng với Spec. Chỉ đánh dấu step đạt khi có kết quả thực tế khớp mong đợi. Trước khi đánh dấu case hoàn tất, chạy các test còn lại cần cho nghiệm thu cả case.
 - **Dừng và hỏi khi có vấn đề ảnh hưởng nghiệm thu.** Dừng tại step hiện tại nếu test không đạt, thiếu điều kiện để chạy phép kiểm bắt buộc, Spec và tài liệu thiết kế mâu thuẫn, hoặc cần quyết định về nghiệp vụ hay phạm vi. Báo mã step và TC/AC liên quan, kết quả mong đợi, kết quả thực tế hoặc điều kiện còn thiếu, rồi hỏi đúng quyết định cần từ người giao việc. Chờ trả lời trước khi tiếp tục step bị chặn hoặc chuyển sang step phụ thuộc. Giữ kết quả là Không đạt hoặc Chưa chạy cho đến khi kiểm chứng được.
 - Nếu cùng làm trên một nhánh, ghi rõ phạm vi file đang xử lý trong bàn giao và đối chiếu các thay đổi liên quan trước khi sửa file dùng chung. Thay đổi API hoặc schema dùng chung cần cập nhật tài liệu tương ứng khi thuộc phạm vi được giao.
-- Sau phần việc hoặc trước khi dừng, thay nội dung cũ trong CURRENT bằng trạng thái mới nhất. Đặt lịch sử kiểm chứng vào `evidence/<mốc>.md` khi có kết quả hoặc quyết định cần truy vết. Mỗi bàn giao có một việc tiếp theo hoặc điều kiện chờ.
+- **Lưu mốc để tiếp tục khi phiên bị ngắt.** Cập nhật [CURRENT.md](CURRENT.md) khi bắt đầu phần việc, sau khi có tiến triển đáng kể và trước thao tác chạy lâu. Ghi thời điểm, nhánh, case/step, phần đã làm hoặc còn dở và một `Next action` hoặc điều kiện chờ. Khi mở lại, kiểm tra trạng thái thực tế của thao tác đang chạy trước khi quyết định chạy lại.
+- **Bàn giao cuối mỗi phiên.** Khi kết thúc hoặc chủ động dừng phiên, thêm một mục vào `evidence/sprint-N.md` cho sprint tương ứng hoặc `evidence/<mốc>.md` cho việc ngoài sprint. Ghi ngày giờ, nhánh, case/step đã làm, đầu ra, phép kiểm và kết quả, phần còn thiếu hoặc chưa chạy kèm lý do, và điều kiện để tiếp tục. Giữ các mục của phiên trước. Sau đó cập nhật CURRENT với trạng thái cuối phiên, liên kết evidence và một `Next action` hoặc điều kiện chờ. Xem [mẫu bàn giao](TEAMWORK.md).

@@ -4,7 +4,7 @@ Dùng hướng dẫn này khi nhận một phần việc hoặc bàn giao cho th
 
 ## 1. Đọc CURRENT để biết đang ở đâu
 
-Mở [CURRENT.md](CURRENT.md), đọc phần **Bàn giao** và **Next action**. Xác định case và step đang làm, kết quả đã có và vấn đề còn chờ. Nếu step trước chưa đạt và là điều kiện của phần mình, trao đổi với người phụ trách trước khi bắt đầu.
+Mở [CURRENT.md](CURRENT.md), đọc phần **Bàn giao** và **Next action**. Xác định case và step đang làm, kết quả đã có và vấn đề còn chờ. Nếu phiên trước bị ngắt, kiểm tra diff và trạng thái thao tác ghi trong CURRENT trước khi tiếp tục hoặc chạy lại. Nếu step trước chưa đạt và là điều kiện của phần mình, trao đổi với người phụ trách trước khi bắt đầu.
 
 Trong repo, dùng `git status --short --branch` để xác nhận đang ở đúng nhánh và nhận biết những thay đổi sẵn có. Nếu cùng làm trên một nhánh, xem phạm vi file người khác đang xử lý trước khi sửa file dùng chung.
 
@@ -27,8 +27,9 @@ Phạm vi được giao: [file/module và giới hạn].
 Nguồn yêu cầu: [mục Spec, mã AC hoặc NFR].
 Phép kiểm cần chạy: [mã TC và điều kiện chuẩn bị, hoặc phép kiểm của step].
 
-Sau khi làm, kiểm diff và chạy phép kiểm đã chọn. Báo kết quả mong đợi,
-kết quả thực tế, bằng chứng và trạng thái của step.
+Lưu mốc trong CURRENT.md trước khi chạy lâu và khi có tiến triển đáng kể.
+Kiểm diff, chạy phép kiểm đã chọn và báo trạng thái step.
+Cuối phiên ghi evidence, gồm kết quả thực tế và phần còn thiếu, rồi cập nhật CURRENT.md.
 Nếu test lỗi, thiếu điều kiện bắt buộc hoặc tài liệu mâu thuẫn,
 dừng ở step này và hỏi mình trước khi làm tiếp phần phụ thuộc.
 ```
@@ -47,23 +48,26 @@ Thành viên phụ trách xem diff, xác nhận đúng phạm vi và đối chi�
 
 Chỉ chốt **PASS cho cả case** khi các step đã đạt và toàn bộ test áp dụng cho case đã chạy đạt. Nếu Spec, plan và API mâu thuẫn hoặc cần quyết định nghiệp vụ, báo đúng điểm mâu thuẫn và chờ người phụ trách xác nhận trước khi tiếp tục.
 
-## 5. Bàn giao cho người tiếp theo
+## 5. Lưu mốc và bàn giao theo phiên
 
-Yêu cầu agent cập nhật [CURRENT.md](CURRENT.md) khi hoàn tất hoặc khi dừng. Để trạng thái ngắn và dẫn đến bằng chứng trong `evidence/` của mốc. Ghi rõ ai đang phụ trách nếu có nhiều người cùng làm.
+**Trong phiên.** Cập nhật [CURRENT.md](CURRENT.md) khi bắt đầu phần việc, sau khi có tiến triển đáng kể hoặc trước thao tác chạy lâu. Ghi ngắn thời điểm, nhánh, case/step, phần đã làm, phần đang dở và một việc tiếp theo hoặc điều kiện chờ. Khi phiên bị ngắt, người tiếp tục đọc mốc này rồi kiểm tra diff và kết quả thực tế trước khi chạy lại thao tác.
+
+**Cuối phiên hoặc khi chủ động dừng.** Thêm một mục vào `evidence/sprint-N.md` của sprint đang làm hoặc `evidence/<mốc>.md` cho việc ngoài sprint. Một mục có thể ghi nhiều step. Giữ lịch sử các phiên trước và dùng mẫu sau.
 
 ```text
-Nhánh và người phụ trách: [...]
-Case / step: [...]
-Kết quả: PASS | FAIL | Chưa chạy
-Test / phép kiểm và bằng chứng: [...]
-Vấn đề còn chờ: [...]
-Next action: [một mã step có thể làm tiếp, hoặc điều kiện cần chờ]
+Ngày giờ, nhánh và người phụ trách: [...]
+Case / step đã làm: [...]
+Đầu ra / file liên quan: [...]
+TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy: [...]
+Kết quả mong đợi / thực tế và trạng thái: [...]
+Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục: [...]
+Bằng chứng hoặc đường dẫn kết quả nếu có: [...]
 ```
 
-Người tiếp theo bắt đầu lại từ **CURRENT.md**, mở đúng step trong plan rồi kiểm điều kiện phụ thuộc trước khi giao việc.
+Sau khi ghi evidence, cập nhật **CURRENT.md** với trạng thái cuối phiên, liên kết đến mục evidence và một **Next action** hoặc điều kiện cần chờ. Người tiếp theo mở lại CURRENT, tìm đúng step trong plan và kiểm tra phụ thuộc trước khi giao việc.
 
 ## Ví dụ nhận case đăng ký tài khoản
 
 Nếu CURRENT ghi tiếp tục `AU-01.03`, mở [plan AU-01](plans/sprint-1/au-01-register.md). Giao agent phần kiểm tra trường bắt buộc, vai trò và mật khẩu xác nhận. Trong [test AU-01](docs/tests/sprint-1/au-01.md), dùng các biến thể thiếu trường và mật khẩu xác nhận sai của `TC-AU-01-02`, đồng thời đối chiếu vai trò hợp lệ theo Spec §5.1 và AU-01.
 
-Khi các phép kiểm cho step đạt, ghi bằng chứng và chuyển bàn giao sang `AU-01.04`. Đến bước nghiệm thu cả case, chạy đầy đủ `TC-AU-01-01` và `TC-AU-01-02`, gồm đăng ký hợp lệ, username trùng và kiểm tra phản hồi không chứa mật khẩu hay hash.
+Khi các phép kiểm cho step đạt, ghi mốc có thể tiếp tục từ `AU-01.04` trong CURRENT. Cuối phiên, lưu kết quả kiểm của `AU-01.03` trong evidence và dẫn lại từ CURRENT. Đến bước nghiệm thu cả case, chạy đầy đủ `TC-AU-01-01` và `TC-AU-01-02`, gồm đăng ký hợp lệ, username trùng và kiểm tra phản hồi không chứa mật khẩu hay hash.

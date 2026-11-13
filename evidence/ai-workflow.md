@@ -11,3 +11,10 @@
 - Yêu cầu của người dùng là để AI triển khai chính, giữ README và giới hạn phiên này ở tài liệu điều phối. [AGENTS.md](../AGENTS.md) ghi cách nhận việc, xác minh và bàn giao. [PLAN.md](../PLAN.md) dẫn đến các mốc. [CURRENT.md](../CURRENT.md) ghi trạng thái chờ hiện tại.
 - Phát hiện [API](../docs/api.md) còn mô tả cũ ở thời điểm mở đáp án Quiz, mốc nộp Assignment và điều kiện chấm khi có lượt thay file. Các điểm đối chiếu đã đưa vào kế hoạch Sprint 2 và Sprint 3.
 - Đã chạy checker của project-context-harness cho mốc điều phối và cả ba sprint. Cấu trúc và đích của các liên kết được chọn đều hợp lệ. Diff xác nhận README, Java, frontend, Docker và tài liệu API/ERD hiện có được giữ nguyên trong lần chuyển đổi. Không chạy build hoặc khởi động dịch vụ.
+
+## 2026-11-13 — Đồng bộ bàn giao theo phiên
+
+- **Nhánh và phạm vi:** `plan-and-setup`. Đồng bộ cách lưu mốc trong [AGENTS.md](../AGENTS.md), [TEAMWORK.md](../TEAMWORK.md), [quy trình giao việc](../plans/ai-workflow.md), [roadmap](../PLAN.md) và [danh mục test](../docs/tests/README.md).
+- **Đầu ra:** [CURRENT.md](../CURRENT.md) lưu mốc trong khi làm và trạng thái cuối phiên. Cuối mỗi phiên, ghi kết quả kiểm chứng, phần còn thiếu và điều kiện tiếp tục trong evidence rồi dẫn lại từ CURRENT.
+- **Đã kiểm:** Đối chiếu thứ tự bàn giao và điều kiện tiếp tục giữa các tài liệu, chạy `git diff --check` và kiểm liên kết cục bộ của phần hướng dẫn.
+- **Còn thiếu:** Phép kiểm môi trường, build và schema chưa chạy vì phiên này cập nhật tài liệu. Khi được giao thiết lập kỹ thuật, tiếp tục từ [SET-01.01](../plans/sprint-1/set-01-local-environment.md).

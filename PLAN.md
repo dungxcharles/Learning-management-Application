@@ -10,6 +10,6 @@
 | Sprint 3 · Tuần 14–15 | Chấm Assignment, xem tiến độ và nghiệm thu MVP | [Sprint 3](plans/sprint-3/README.md) |
 | Tuần 16 | Hoàn thiện và bàn giao sản phẩm | [REL-01](plans/sprint-3/rel-01-final-handover.md) |
 
-Mở đúng sprint, chọn case theo cột **Cần trước**, rồi giao bằng mã step, chẳng hạn `AU-01.03`. Mỗi step có kết quả để review và mỗi case có điều kiện hoàn tất. Vai trò phụ trách xem Spec §13.1. Ghi case và step đang xử lý trong [CURRENT.md](CURRENT.md) khi bàn giao.
+Mở đúng sprint, chọn case theo cột **Cần trước**, rồi giao bằng mã step, chẳng hạn `AU-01.03`. Mỗi step có kết quả để review và mỗi case có điều kiện hoàn tất. Vai trò phụ trách xem Spec §13.1. Ghi mốc có thể tiếp tục trong [CURRENT.md](CURRENT.md) và bàn giao cuối phiên theo [TEAMWORK.md](TEAMWORK.md).
 
 Tra [kịch bản kiểm thử theo case](docs/tests/README.md) để đối chiếu kết quả mong đợi. Các mã AC/NFR trong plan dẫn về Spec.

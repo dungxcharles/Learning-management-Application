@@ -9,7 +9,7 @@
 1. Tìm mã case trong danh mục rồi mở test tương ứng. Mỗi dòng có điều kiện chuẩn bị, thao tác và kết quả mong đợi theo Spec hiện tại. Case nền tảng, hiệu năng và bàn giao dùng điều khoản Spec hoặc đầu ra của plan khi không có mã AC riêng.
 2. Dùng môi trường kiểm thử và dữ liệu độc lập cho từng biến thể. Teacher chủ lớp, Teacher ngoài lớp, Student A/B cùng lớp và Student ngoài lớp dùng tài khoản riêng. Chuẩn bị file PDF/DOCX/TXT hợp lệ, file lỗi, file A/B có nội dung khác nhau và mẫu ở hai phía giới hạn byte.
 3. Với ca sát hạn, dùng mốc thời gian server có thể kiểm soát hoặc log server xác nhận thời điểm nhận. Ghi riêng thời điểm nhận đủ file và thời điểm lưu. Với ca đồng thời, ghi thứ tự xử lý thực tế và đọc lại trạng thái cuối. Khi không tái lập được mốc hoặc thứ tự, ghi chưa xác minh điều kiện đó.
-4. Khi chạy, ghi mã TC, phiên bản, môi trường, dữ liệu, kết quả thực tế và bằng chứng trong `evidence/` của sprint. Trạng thái sử dụng là Đạt, Không đạt hoặc Chưa chạy kèm lý do. Nếu API hiện có lệch Spec về ân hạn hoặc chấm bài, dùng Spec làm kết quả mong đợi và ghi chênh lệch.
+4. Cuối phiên, ghi mã TC, phiên bản, môi trường, dữ liệu, kết quả thực tế và các ca còn thiếu kèm lý do vào `evidence/sprint-N.md`, rồi dẫn mục đó từ [CURRENT.md](../../CURRENT.md). Trạng thái sử dụng là Đạt, Không đạt hoặc Chưa chạy kèm lý do. Nếu API hiện có lệch Spec về ân hạn hoặc chấm bài, dùng Spec làm kết quả mong đợi và ghi chênh lệch.
 
 ## Danh mục theo sprint
 
