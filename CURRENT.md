@@ -12,12 +12,9 @@
 - [Cách giao việc cho AI](plans/ai-workflow.md)
 
 ## Bàn giao
+- SET-01.01: PASS - 2026-11-13 22:25:00 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#set-0101---phiên-bản-khai-báo](evidence/sprint-1.md#set-0101---phiên-bản-khai-báo)
+- SET-01.02: PASS - 2026-11-13 22:28:00 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#set-0102---đối-chiếu-java--maven](evidence/sprint-1.md#set-0102---đối-chiếu-java--maven)
 
-- [Spec.md](Spec.md) là nguồn kết quả mong đợi. [API hiện có](docs/api.md) còn điểm cần đối chiếu ở Quiz và Assignment khi triển khai.
-- Bộ kiểm thử có 89 kịch bản cho 50 case. Tra theo mã case, dùng [demo tổng thể](docs/tests/e2e-demo.md) và [ma trận ngoại lệ/NFR](docs/tests/coverage.md) khi tích hợp.
-- [TEAMWORK.md](TEAMWORK.md) có mẫu lưu mốc trong phiên và bàn giao cuối phiên. Kết quả rà soát lần cập nhật này ở [evidence điều phối](evidence/ai-workflow.md).
-- Môi trường, build và cách áp dụng schema chưa được xác minh.
-
-## Next action
-
-Khi được giao phần thiết lập kỹ thuật, bắt đầu [SET-01.01](plans/sprint-1/set-01-local-environment.md) và đối chiếu [kịch bản SET-01](docs/tests/sprint-1/set-01.md).
+Next action: SET-01.03
