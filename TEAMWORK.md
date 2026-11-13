@@ -1,0 +1,69 @@
+# LearnClass — Hướng dẫn làm việc nhóm với Codex
+
+Dùng hướng dẫn này khi nhận một phần việc hoặc bàn giao cho thành viên tiếp theo. Mỗi lượt làm việc đi từ trạng thái hiện tại đến một step có đầu ra và phép kiểm rõ ràng.
+
+## 1. Đọc CURRENT để biết đang ở đâu
+
+Mở [CURRENT.md](CURRENT.md), đọc phần **Bàn giao** và **Next action**. Xác định case và step đang làm, kết quả đã có và vấn đề còn chờ. Nếu step trước chưa đạt và là điều kiện của phần mình, trao đổi với người phụ trách trước khi bắt đầu.
+
+Trong repo, dùng `git status --short --branch` để xác nhận đang ở đúng nhánh và nhận biết những thay đổi sẵn có. Nếu cùng làm trên một nhánh, xem phạm vi file người khác đang xử lý trước khi sửa file dùng chung.
+
+## 2. Mở plan và chuẩn bị việc sẽ giao
+
+1. Mở [PLAN.md](PLAN.md), đi vào đúng sprint và mở file của case. Cột **Cần trước** chỉ các case phụ thuộc. Trong file case, đọc **Việc thực hiện**, **Kết quả để review** của step cần làm và **Điều kiện hoàn tất** của cả case.
+2. Mở [bộ test theo case](docs/tests/README.md), chọn mã test áp dụng cho đầu ra của step. Đối chiếu kết quả mong đợi với [Spec.md](Spec.md). Với step thiết kế hoặc tài liệu, dùng phép đối chiếu trong plan, ví dụ so sánh trường API và lỗi theo Spec.
+3. Chuẩn bị phần giao việc gồm mã step, mục tiêu, phạm vi file hoặc module và cách xác nhận. Dùng một step có đầu ra kiểm được để người phụ trách dễ review.
+
+## 3. Giao step cho Codex hoặc agent
+
+Mở Codex trong repo. Điền mẫu dưới đây bằng thông tin từ step vừa chọn.
+
+```text
+Đọc AGENTS.md và CURRENT.md trước.
+Mở PLAN.md, tìm [sprint], case [mã case] và thực hiện step [mã step].
+
+Đầu ra cần bàn giao: [ghi theo cột Kết quả để review].
+Phạm vi được giao: [file/module và giới hạn].
+Nguồn yêu cầu: [mục Spec, mã AC hoặc NFR].
+Phép kiểm cần chạy: [mã TC và điều kiện chuẩn bị, hoặc phép kiểm của step].
+
+Sau khi làm, kiểm diff và chạy phép kiểm đã chọn. Báo kết quả mong đợi,
+kết quả thực tế, bằng chứng và trạng thái của step.
+Nếu test lỗi, thiếu điều kiện bắt buộc hoặc tài liệu mâu thuẫn,
+dừng ở step này và hỏi mình trước khi làm tiếp phần phụ thuộc.
+```
+
+Quy tắc của agent nằm trong [AGENTS.md](AGENTS.md). [Quy trình giao việc cho AI](plans/ai-workflow.md) mô tả cách nghiệm thu từng step.
+
+## 4. Review và chốt kết quả
+
+Thành viên phụ trách xem diff, xác nhận đúng phạm vi và đối chiếu bằng chứng agent đưa ra. Với test chạy trên ứng dụng, ghi lệnh hoặc thao tác đã chạy, môi trường, mã TC và kết quả thực tế. Với phép kiểm tài liệu, ghi phần đã đối chiếu và kết quả.
+
+| Trạng thái | Khi dùng | Việc tiếp theo |
+|---|---|---|
+| **PASS · Đạt** | Tất cả phép kiểm bắt buộc cho step đã thực hiện và kết quả khớp mong đợi. | Ghi bằng chứng và xác định step tiếp theo theo plan. |
+| **FAIL · Không đạt** | Có phép kiểm cho kết quả khác mong đợi. | Dừng step, ghi cách tái hiện và hỏi người giao việc trước khi tiếp tục phần phụ thuộc. |
+| **Chưa chạy** | Thiếu môi trường, dữ liệu, tính năng phụ thuộc hoặc điều kiện để thực hiện phép kiểm bắt buộc. | Ghi rõ điều kiện còn thiếu và hỏi để chốt cách tiếp tục. |
+
+Chỉ chốt **PASS cho cả case** khi các step đã đạt và toàn bộ test áp dụng cho case đã chạy đạt. Nếu Spec, plan và API mâu thuẫn hoặc cần quyết định nghiệp vụ, báo đúng điểm mâu thuẫn và chờ người phụ trách xác nhận trước khi tiếp tục.
+
+## 5. Bàn giao cho người tiếp theo
+
+Yêu cầu agent cập nhật [CURRENT.md](CURRENT.md) khi hoàn tất hoặc khi dừng. Để trạng thái ngắn và dẫn đến bằng chứng trong `evidence/` của mốc. Ghi rõ ai đang phụ trách nếu có nhiều người cùng làm.
+
+```text
+Nhánh và người phụ trách: [...]
+Case / step: [...]
+Kết quả: PASS | FAIL | Chưa chạy
+Test / phép kiểm và bằng chứng: [...]
+Vấn đề còn chờ: [...]
+Next action: [một mã step có thể làm tiếp, hoặc điều kiện cần chờ]
+```
+
+Người tiếp theo bắt đầu lại từ **CURRENT.md**, mở đúng step trong plan rồi kiểm điều kiện phụ thuộc trước khi giao việc.
+
+## Ví dụ nhận case đăng ký tài khoản
+
+Nếu CURRENT ghi tiếp tục `AU-01.03`, mở [plan AU-01](plans/sprint-1/au-01-register.md). Giao agent phần kiểm tra trường bắt buộc, vai trò và mật khẩu xác nhận. Trong [test AU-01](docs/tests/sprint-1/au-01.md), dùng các biến thể thiếu trường và mật khẩu xác nhận sai của `TC-AU-01-02`, đồng thời đối chiếu vai trò hợp lệ theo Spec §5.1 và AU-01.
+
+Khi các phép kiểm cho step đạt, ghi bằng chứng và chuyển bàn giao sang `AU-01.04`. Đến bước nghiệm thu cả case, chạy đầy đủ `TC-AU-01-01` và `TC-AU-01-02`, gồm đăng ký hợp lệ, username trùng và kiểm tra phản hồi không chứa mật khẩu hay hash.
