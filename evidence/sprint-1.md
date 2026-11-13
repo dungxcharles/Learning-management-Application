@@ -24,3 +24,362 @@
 - [x] Tất cả phiên bản đã được ghi nhận đầy đủ
 - [ ] Có mâu thuẫn giữa các khai báo: 
 - [ ] Có nhiều lựa chọn, đã chọn: 
+
+---
+
+## SET-01.02 — Đối chiếu Java & Maven
+
+### Yêu cầu từ dự án (backend/pom.xml)
+- Java version: 17
+- Maven version: ≥ 3.6.3 (yêu cầu tối thiểu cho Spring Boot 3.3.5)
+
+### Phiên bản trên máy local
+- Java version (thực tế):
+  ```bash
+  java version "25.0.2" 2026-01-20 LTS
+  Java(TM) SE Runtime Environment (build 25.0.2+10-LTS-69)
+  Java HotSpot(TM) 64-Bit Server VM (build 25.0.2+10-LTS-69, mixed mode, sharing)
+  ```
+- Maven version (thực tế):
+  ```bash
+  Apache Maven 3.9.16 (2bdd9fddda4b155ebf8000e807eb73fd829a51d5)
+  Maven home: C:\Users\owner\.m2\wrapper\dists\apache-maven-3.9.16\0daed3be3ebd1c706f0e69e8b07c6b73f5cc4ea3dfce72a8d0ec2e849ca2ddb0
+  Java version: 24.0.1, vendor: Oracle Corporation, runtime: C:\Program Files\Java\jdk-24
+  Default locale: en_CA, platform encoding: UTF-8
+  OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+  ```
+
+### Kết quả đối chiếu
+
+| Công cụ | Yêu cầu | Thực tế | Trạng thái |
+|---------|---------|---------|------------|
+| Java | 17 | 25 | ✅ Phù hợp |
+| Maven | ≥ 3.6.3 | 3.9.16 | ✅ Phù hợp |
+
+### Kết luận
+- Tất cả phiên bản phù hợp
+
+---
+
+## SET-01.03 — Đối chiếu Node & Trình quản lý gói
+
+### Yêu cầu từ dự án (frontend/package.json)
+- Node version: ≥ 18
+- Package manager: npm
+- Cơ chế khóa phiên bản: exact versions (không dùng ^ hay ~)
+
+### Phiên bản trên máy local
+- Node version (thực tế):
+  ```bash
+  v24.15.0
+  ```
+- npm version (thực tế):
+  ```bash
+  11.13.0
+  ```
+- Package manager default: npm
+
+### Cơ chế khóa phiên bản trong project
+- React: ^18.3.1
+- React DOM: ^18.3.1
+- Vite: ^5.4.8
+- axios: ^1.7.7
+- react-router-dom: ^6.26.2
+
+### Kết quả đối chiếu
+
+| Công cụ | Yêu cầu | Thực tế | Trạng thái |
+|---------|---------|---------|------------|
+| Node.js | ≥ 18 | 24 | ✅ Phù hợp |
+| npm | Recent | 11.13.0 | ✅ Phù hợp |
+| Package manager | npm | npm | ✅ Phù hợp |
+
+### Kết luận
+- Tất cả phiên bản phù hợp
+- Cơ chế khóa phiên bản: không exact (dùng ^)
+
+---
+
+## SET-01.04 — Kiểm tra Docker & Compose
+
+### Phiên bản thực tế
+- Docker Engine:
+  ```bash
+  Docker version 28.4.0, build d8eb465
+  ```
+- Compose v2:
+  ```bash
+  Docker Compose version v2.39.4-desktop.1
+  ```
+- Compose v1 (fallback): không có (v2 đã có)
+
+### Validate compose file
+- Lệnh: `docker compose config`
+- Kết quả: ✅ hợp lệ — parse thành công, trả về cấu hình đầy đủ
+
+### Điều kiện khởi động DB
+| Thành phần | Giá trị |
+|------------|---------|
+| Image | postgres:16-alpine |
+| Container | learnclass-postgres |
+| Port | ${DB_PORT:-5432}:5432 |
+| Env cần thiết | DB_NAME, DB_USER, DB_PASSWORD, DB_PORT |
+| Healthcheck | pg_isready -U $${POSTGRES_USER} |
+
+### Kết quả đối chiếu (TC-SET-01-01 phần Docker)
+| Yêu cầu | Thực tế | Trạng thái |
+|---------|---------|------------|
+| Docker Engine | 28.4.0 | ✅ Phù hợp |
+| Compose (v2 ưu tiên) | v2.39.4-desktop.1 | ✅ Phù hợp |
+| compose config hợp lệ | ✅ parse thành công | ✅ Phù hợp |
+
+---
+
+## SET-01.05 — Kiểm kê biến môi trường & cấu hình
+
+### A. Backend (application.yml)
+| Biến | Default | Loại | Ghi chú |
+|------|---------|------|---------|
+| SERVER_PORT | 8080 | config | Cổng backend |
+| (context-path) | /api/v1 | cố định | Tiền tố API |
+| DB_HOST | localhost | config | Host DB |
+| DB_PORT | 5432 | config | Trùng compose |
+| DB_NAME | learnclass | config | Trùng compose |
+| DB_USER | learnclass | config | User DB |
+| DB_PASSWORD | learnclass | BÍ MẬT | Phải cấp riêng khi triển khai thật |
+| JWT_SECRET | dev-only-change-me-... | BÍ MẬT | Dev default, phải override khi thật (≥256-bit HS256) |
+| JWT_EXPIRATION_MS | 86400000 | config | 24h |
+| FILE_STORAGE_DIR | ./uploads | config | Thư mục lưu file (gitignored) |
+| Multipart | 10MB / 12MB | cố định | Theo Spec §5.3 (U-05) |
+
+### B. Frontend (vite.config.js)
+| Thành phần | Giá trị | Ghi chú |
+|------------|---------|--------|
+| Port dev | 5173 | Cổng frontend |
+| Proxy /api | http://localhost:8080 | Proxy API sang backend |
+
+### C. Docker Compose (docker-compose.yml)
+| Biến | Default | Ghi chú |
+|------|---------|--------|
+| DB_NAME | learnclass | Trùng application.yml |
+| DB_USER | learnclass | Trùng application.yml |
+| DB_PASSWORD | learnclass | BÍ MẬT |
+| DB_PORT | 5432 | Trùng application.yml |
+
+### D. API client (axios.js)
+- baseURL: /api/v1 (khớp context-path backend)
+- JWT key: localStorage['jwt']
+
+### Danh sách giá trị mẫu có thể chia sẻ (không bí mật)
+- SERVER_PORT=8080, DB_HOST=localhost, DB_PORT=5432, DB_NAME=learnclass, DB_USER=learnclass
+- JWT_EXPIRATION_MS=86400000, FILE_STORAGE_DIR=./uploads
+- Frontend port=5173
+
+### Danh sách giá trị BÍ MẬT phải cấp riêng
+- DB_PASSWORD (production)
+- JWT_SECRET (production, ≥256-bit HS256)
+
+### Kết quả đối chiếu (TC-SET-01-02)
+- [x] Đã liệt kê đủ cổng, datasource, JWT, thư mục file
+- [x] Xác nhận tài liệu dùng chung (application.yml, docker-compose.yml) KHÔNG chứa bí mật thật — chỉ có giá trị dev default
+- [x] Các giá trị bí mật đã được đánh dấu cần cấp riêng
+
+### Tổng kết
+- Số biến môi trường đã kiểm kê: 13 (trong đó 2 bí mật: DB_PASSWORD, JWT_SECRET)
+
+---
+
+## SET-02 — Khởi tạo PostgreSQL và quản lý schema
+
+### SET-02.01 — Rà cấu hình
+| Thành phần | Giá trị | Nguồn |
+|------------|---------|-------|
+| JDBC URL | jdbc:postgresql://localhost:5432/learnclass | application.yml |
+| DB user/pass | learnclass/learnclass (dev) | application.yml + compose |
+| ddl-auto | validate (không tự tạo bảng) | application.yml |
+| sql.init.mode | never (schema thủ công) | application.yml |
+| Volume | pgdata:/var/lib/postgresql/data | docker-compose.yml |
+| Số bảng schema.sql | 11 | schema.sql |
+| Khớp ERD | ✅ có (11 bảng, 15 FK, khớp docs/erd.md) | docs/erd.md |
+
+### SET-02.02 — Quy trình áp dụng schema đã chốt
+- Nơi quản lý DDL: backend/src/main/resources/schema.sql (canonical)
+- Cách áp dụng: thủ công qua psql trong container:
+  ```bash
+  docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
+  ```
+- Idempotent: CREATE TABLE IF NOT EXISTS → chạy lại được không lỗi
+- Cập nhật DB đã có: chạy lại schema.sql (idempotent nhờ IF NOT EXISTS)
+
+### SET-02.03 — Khởi động PostgreSQL
+- Lệnh: `docker compose up -d postgres`
+- docker compose ps:
+  ```
+  NAME                  IMAGE                STATUS                    PORTS
+  learnclass-postgres   postgres:16-alpine   Up 19 seconds (healthy)   0.0.0.0:5432->5432/tcp
+  ```
+- Health status: healthy
+- Test kết nối: `SELECT version()` → PostgreSQL 16.15 on x86_64-pc-linux-musl
+
+### SET-02.04 — Áp dụng schema (TC-SET-02-01)
+- Lệnh áp dụng: `docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql`
+- Kết quả: 11 CREATE TABLE + 10 CREATE INDEX thành công
+- \dt output: 11 bảng (assignment, class_member, classes, document, question, question_option, quiz, quiz_answer, quiz_attempt, submission, users)
+- Kiểm tra cấu trúc quan trọng:
+  - users: token_version INT DEFAULT 1 ✅
+  - classes: join_code CHAR(6) UNIQUE ✅
+  - quiz_attempt: presentation_order JSONB ✅, UNIQUE(quiz_id,student_id) ✅
+  - submission: score NUMERIC(4,2) ✅
+  - Tất cả FK: 15 foreign keys ✅
+
+### SET-02.05 — Khởi động lại và dữ liệu (TC-SET-02-02)
+- Bản ghi mẫu: INSERT vào users → id = 1 (testuser)
+- Lệnh khởi động lại: `docker compose restart postgres`
+- Sau restart, SELECT lại: id=1, username=testuser vẫn còn
+- Kết luận: dữ liệu persistent nhờ volume pgdata ✅
+
+### Kết quả tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| SET-02.01 | ✅ PASS |
+| SET-02.02 | ✅ PASS |
+| SET-02.03 | ✅ PASS (healthy) |
+| SET-02.04 | ✅ PASS (11/11 bảng, 15 FK) |
+| SET-02.05 | ✅ PASS (dữ liệu còn sau restart) |
+| **SET-02 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## SET-03 — Xác minh đường chạy backend & frontend
+
+### SET-03.01 — Cấu hình đã chốt
+| Thành phần | Giá trị |
+|------------|---------|
+| Backend URL | http://localhost:8080/api/v1 |
+| Frontend URL | http://localhost:5173 |
+| Proxy | /api → localhost:8080 |
+| Backend port | 8080 (SERVER_PORT) |
+| Frontend port | 5173 (vite.config.js) |
+| API prefix | /api/v1 (context-path) |
+
+### SET-03.02 — Backend (TC-SET-03-01)
+- Build: `mvn clean compile` → ✅ BUILD SUCCESS (5.194s)
+- Start: `mvn spring-boot:run` → ✅ Started LearnClassApplication in 7.585s
+- Log "Started LearnClassApplication": ✅ có
+- Kết nối DB (HikariPool-1 - Start completed): ✅ thành công
+- Tomcat started on port 8080 with context path '/api/v1': ✅
+- curl http://localhost:8080/api/v1/ → HTTP 401 (Spring Security chặn — app chạy, chưa có route)
+
+### SET-03.03 — Frontend build
+- npm install → ✅ (13 packages, 4 vulnerabilities - moderate/high, không ảnh hưởng dev)
+- npm run build → ✅ built in 1.37s, output: dist/ (index.html 0.40 kB, assets/index-*.js 158.62 kB)
+
+### SET-03.04 — Frontend dev & proxy
+- npm run dev → ✅ VITE v5.4.21 ready, port 5173
+- curl http://localhost:5173/ → HTTP 200 (title: "LearnClass")
+- curl http://localhost:5173/api/v1/ → HTTP 401 (proxy forward đúng tới backend, backend trả 401 do security)
+
+### SET-03.05 — Trình tự khởi động
+```bash
+# 1. DB
+docker compose up -d postgres
+docker compose ps   # chờ healthy
+
+# 2. Backend (terminal 1)
+cd backend && mvn spring-boot:run
+
+# 3. Frontend (terminal 2)
+cd frontend && npm install && npm run dev
+```
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| SET-03.01 | ✅ PASS |
+| SET-03.02 | ✅ PASS (backend port 8080, DB connected, HTTP 401) |
+| SET-03.03 | ✅ PASS (npm install + build thành công) |
+| SET-03.04 | ✅ PASS (frontend port 5173, proxy OK - HTTP 401 từ backend) |
+| SET-03.05 | ✅ PASS (trình tự khởi động đã ghi) |
+| **SET-03 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## UI-01 — Layout, định tuyến và trạng thái dùng chung (Spec §9)
+
+### UI-01.01 — Route map
+File: `frontend/src/routes.jsx`
+- Public: `/login`, `/register`
+- Auth required: `/profile`, `/classes` (home = class list)
+- Class-scoped: `/classes/:id/*` với 4 tab: Documents | Quiz | Assignment | Members/Progress
+- Catch-all `*` → redirect `/classes`
+
+### UI-01.02 — Layout
+File: `frontend/src/components/Layout.jsx`
+- Header: "LearnClass" (Spec §1.4/U-18), link Hồ sơ, nút Đăng xuất
+- Main content qua `<Outlet/>`
+- CSS: `frontend/src/index.css` (desktop ≥1280px, responsive ≥768px)
+
+### UI-01.03 — UI states dùng chung
+- `Loading.jsx` — spinner + disable nút khi submit (Spec §9.2)
+- `EmptyState.jsx` — thông báo thân thiện khi chưa có dữ liệu
+- `FieldError.jsx` — lỗi đỏ dưới field, giữ dữ liệu hợp lệ
+- Mọi input có `<label>` (Spec §9.5)
+
+### UI-01.04 — ConfirmModal + Toast
+- `ConfirmModal.jsx` — modal xác nhận dùng chung cho xóa/nộp bài (Spec §5.4)
+- `Toast.jsx` + `context/ToastContext.jsx` — toast success/error/info, luôn có text label (Spec §9.5)
+
+### UI-01.05 — Xử lý lỗi HTTP
+- `api/axios.js`: 401 → xóa localStorage['jwt'], redirect /login (đã có)
+- 403/409 → re-throw với response body để caller toast theo Spec §9.2
+
+### UI-01.06 — Responsive
+- CSS media query ≥768px, không vỡ khung
+- Status badge = chữ + màu (không chỉ màu)
+
+### Kết quả build
+- `npm run build` → ✅ built in 1.26s, 43 modules, dist/ có index.html + CSS + JS
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| UI-01.01 | ✅ PASS |
+| UI-01.02 | ✅ PASS |
+| UI-01.03 | ✅ PASS |
+| UI-01.04 | ✅ PASS |
+| UI-01.05 | ✅ PASS |
+| UI-01.06 | ✅ PASS |
+| **UI-01 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## STO-01 — Dịch vụ lưu file dùng chung (Spec §5.3, §8.4)
+
+### Class đã tạo trong package storage/
+- `AllowedType.java` — enum DOC (.pdf/.docx/.txt) / AS (.pdf/.docx)
+- `FileStorageException.java` — exception với HTTP status (400/413/500)
+- `StoredFile.java` — record metadata (storedPath, originalName, size, contentType)
+- `FileValidator.java` — validate size (≤10MB, không rỗng), extension + MIME
+- `FileStorageService.java` — store/replace/delete/openStream/findOrphans
+
+### Kết quả mvn test
+- **14 tests, 0 failures, 0 errors** ✅
+- FileValidatorTest: 7 tests (0 byte reject, 10MB OK, 10MB+1 reject 413, DOC nhận .txt, AS từ chối .txt, .exe/.png reject, MIME mismatch reject)
+- FileStorageServiceTest: 6 tests (store UUID, replace failure giữ file cũ, delete, path traversal guard, orphan detection, openStream)
+- LearnClassApplicationTests: 1 test (context loads)
+
+### Ghi chú
+- Atomic replace: ghi file mới lên disk trước, DB update trong @Transactional của caller; nếu lỗi → xóa file mới, file cũ giữ nguyên 100% (NFR-05)
+- Orphan cleanup: findOrphans() chỉ log, không tự xóa
+- uploads/ KHÔNG được cấu hình static resource công khai
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| STO-01.01 | ✅ PASS (FileValidator + 7 tests) |
+| STO-01.02 | ✅ PASS (StoredFile + UUID storage) |
+| STO-01.03 | ✅ PASS (atomic write) |
+| STO-01.04 | ✅ PASS (atomic replace + test) |
+| STO-01.05 | ✅ PASS (revoke & cleanup) |
+| STO-01.06 | ✅ PASS (orphan detection) |
+| **STO-01 (case)** | **✅ HOÀN TẤT** |

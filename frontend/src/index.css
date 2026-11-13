@@ -1,0 +1,89 @@
+/* LearnClass shared styles — UI-01 (Spec §9.5: desktop ≥1280px, responsive ≥768px) */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f6fa;
+  color: #1a1a2e;
+}
+
+/* Layout */
+.app-layout { min-height: 100vh; display: flex; flex-direction: column; }
+.app-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 24px; height: 56px; background: #1a1a2e; color: #fff;
+}
+.app-logo { color: #fff; text-decoration: none; font-size: 20px; font-weight: 700; }
+.app-header-right { display: flex; align-items: center; gap: 16px; }
+.app-user { color: #ccc; text-decoration: none; }
+.btn-logout {
+  background: transparent; color: #fff; border: 1px solid #555;
+  padding: 6px 14px; border-radius: 6px; cursor: pointer;
+}
+.btn-logout:hover { background: #333; }
+.app-main { flex: 1; padding: 24px; max-width: 1200px; margin: 0 auto; width: 100%; }
+
+/* Class detail tabs (Spec §9.1) */
+.class-tabs { display: flex; gap: 4px; border-bottom: 2px solid #ddd; margin-bottom: 16px; }
+.class-tabs a {
+  padding: 10px 20px; text-decoration: none; color: #555;
+  border-bottom: 2px solid transparent; margin-bottom: -2px;
+}
+.class-tabs a.active { color: #1a1a2e; border-bottom-color: #4f6ef7; font-weight: 600; }
+
+/* Buttons */
+.btn { padding: 8px 16px; border-radius: 6px; border: none; cursor: pointer; font-size: 14px; }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: #4f6ef7; color: #fff; }
+.btn-secondary { background: #e0e0e0; color: #333; }
+.btn-danger { background: #e03131; color: #fff; }
+
+/* Loading (Spec §9.2) */
+.loading { display: inline-flex; align-items: center; gap: 8px; }
+.spinner { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Empty state (Spec §9.2) */
+.empty-state { text-align: center; padding: 48px 24px; color: #888; }
+.empty-icon { font-size: 40px; display: block; margin-bottom: 12px; }
+
+/* Field error (Spec §9.2) */
+.field-error { color: #e03131; font-size: 13px; margin: 4px 0 0; }
+
+/* Modal (Spec §5.4) */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal {
+  background: #fff; border-radius: 10px; padding: 24px;
+  max-width: 420px; width: 90%;
+}
+.modal-title { margin: 0 0 12px; font-size: 18px; }
+.modal-message { color: #555; margin: 0 0 20px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* Toast (Spec §9.2) */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 200;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 8px; color: #fff;
+  opacity: 0; transform: translateY(10px); transition: all 0.3s;
+}
+.toast-visible { opacity: 1; transform: translateY(0); }
+.toast-success { background: #2f9e44; }
+.toast-error { background: #e03131; }
+.toast-info { background: #1971c2; }
+.toast-badge { font-weight: 600; font-size: 12px; text-transform: uppercase; }
+.toast-close { background: none; border: none; color: #fff; font-size: 18px; cursor: pointer; }
+
+/* Auth pages */
+.auth-page { max-width: 380px; margin: 80px auto; text-align: center; }
+
+/* Responsive ≥768px (Spec §9.5) */
+@media (max-width: 768px) {
+  .app-main { padding: 12px; }
+  .class-tabs a { padding: 8px 12px; font-size: 13px; }
+}
