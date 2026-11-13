@@ -43,4 +43,11 @@
 
 **SET-03 HOÀN TẤT**
 
-Next action: UI-01 + STO-01 (song song, sau SET-03)
+- UI-01: PASS - 2026-11-14 00:05:00 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#ui-01](evidence/sprint-1.md#ui-01)
+- STO-01: PASS - 2026-11-14 00:05:00 (UTC+07:00) (14 tests pass)
+  - Evidence: [evidence/sprint-1.md#sto-01](evidence/sprint-1.md#sto-01)
+
+**UI-01 + STO-01 HOÀN TẤT**
+
+Next action: AU-01 (đăng ký) — cần SET-03 + UI-01

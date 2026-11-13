@@ -301,3 +301,85 @@ cd frontend && npm install && npm run dev
 | SET-03.04 | ✅ PASS (frontend port 5173, proxy OK - HTTP 401 từ backend) |
 | SET-03.05 | ✅ PASS (trình tự khởi động đã ghi) |
 | **SET-03 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## UI-01 — Layout, định tuyến và trạng thái dùng chung (Spec §9)
+
+### UI-01.01 — Route map
+File: `frontend/src/routes.jsx`
+- Public: `/login`, `/register`
+- Auth required: `/profile`, `/classes` (home = class list)
+- Class-scoped: `/classes/:id/*` với 4 tab: Documents | Quiz | Assignment | Members/Progress
+- Catch-all `*` → redirect `/classes`
+
+### UI-01.02 — Layout
+File: `frontend/src/components/Layout.jsx`
+- Header: "LearnClass" (Spec §1.4/U-18), link Hồ sơ, nút Đăng xuất
+- Main content qua `<Outlet/>`
+- CSS: `frontend/src/index.css` (desktop ≥1280px, responsive ≥768px)
+
+### UI-01.03 — UI states dùng chung
+- `Loading.jsx` — spinner + disable nút khi submit (Spec §9.2)
+- `EmptyState.jsx` — thông báo thân thiện khi chưa có dữ liệu
+- `FieldError.jsx` — lỗi đỏ dưới field, giữ dữ liệu hợp lệ
+- Mọi input có `<label>` (Spec §9.5)
+
+### UI-01.04 — ConfirmModal + Toast
+- `ConfirmModal.jsx` — modal xác nhận dùng chung cho xóa/nộp bài (Spec §5.4)
+- `Toast.jsx` + `context/ToastContext.jsx` — toast success/error/info, luôn có text label (Spec §9.5)
+
+### UI-01.05 — Xử lý lỗi HTTP
+- `api/axios.js`: 401 → xóa localStorage['jwt'], redirect /login (đã có)
+- 403/409 → re-throw với response body để caller toast theo Spec §9.2
+
+### UI-01.06 — Responsive
+- CSS media query ≥768px, không vỡ khung
+- Status badge = chữ + màu (không chỉ màu)
+
+### Kết quả build
+- `npm run build` → ✅ built in 1.26s, 43 modules, dist/ có index.html + CSS + JS
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| UI-01.01 | ✅ PASS |
+| UI-01.02 | ✅ PASS |
+| UI-01.03 | ✅ PASS |
+| UI-01.04 | ✅ PASS |
+| UI-01.05 | ✅ PASS |
+| UI-01.06 | ✅ PASS |
+| **UI-01 (case)** | **✅ HOÀN TẤT** |
+
+---
+
+## STO-01 — Dịch vụ lưu file dùng chung (Spec §5.3, §8.4)
+
+### Class đã tạo trong package storage/
+- `AllowedType.java` — enum DOC (.pdf/.docx/.txt) / AS (.pdf/.docx)
+- `FileStorageException.java` — exception với HTTP status (400/413/500)
+- `StoredFile.java` — record metadata (storedPath, originalName, size, contentType)
+- `FileValidator.java` — validate size (≤10MB, không rỗng), extension + MIME
+- `FileStorageService.java` — store/replace/delete/openStream/findOrphans
+
+### Kết quả mvn test
+- **14 tests, 0 failures, 0 errors** ✅
+- FileValidatorTest: 7 tests (0 byte reject, 10MB OK, 10MB+1 reject 413, DOC nhận .txt, AS từ chối .txt, .exe/.png reject, MIME mismatch reject)
+- FileStorageServiceTest: 6 tests (store UUID, replace failure giữ file cũ, delete, path traversal guard, orphan detection, openStream)
+- LearnClassApplicationTests: 1 test (context loads)
+
+### Ghi chú
+- Atomic replace: ghi file mới lên disk trước, DB update trong @Transactional của caller; nếu lỗi → xóa file mới, file cũ giữ nguyên 100% (NFR-05)
+- Orphan cleanup: findOrphans() chỉ log, không tự xóa
+- uploads/ KHÔNG được cấu hình static resource công khai
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| STO-01.01 | ✅ PASS (FileValidator + 7 tests) |
+| STO-01.02 | ✅ PASS (StoredFile + UUID storage) |
+| STO-01.03 | ✅ PASS (atomic write) |
+| STO-01.04 | ✅ PASS (atomic replace + test) |
+| STO-01.05 | ✅ PASS (revoke & cleanup) |
+| STO-01.06 | ✅ PASS (orphan detection) |
+| **STO-01 (case)** | **✅ HOÀN TẤT** |

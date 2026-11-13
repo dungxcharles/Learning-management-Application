@@ -54,6 +54,9 @@ storage/
 uploads/
 backend/storage/
 backend/uploads/
+# Exception: the Java storage package is source code, not uploaded files
+!backend/src/main/java/com/learnclass/storage/
+!backend/src/test/java/com/learnclass/storage/
 
 # ==========================================
 # Database / Local Development
