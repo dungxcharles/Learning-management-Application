@@ -17,11 +17,14 @@
 | Thiết kế API và dữ liệu | [API](docs/api.md), [ERD](docs/erd.md). Đối chiếu với yêu cầu tương ứng trong Spec. |
 | Giao diện | [Danh mục mockup](docs/mockups/README.md). Dùng ảnh để tham khảo bố cục và dùng Spec cho hành vi. |
 | Kịch bản QA và dữ liệu mẫu | [Tài liệu kiểm thử](docs/tests/README.md) và Spec §12 |
+| Đặc tả UI/UX prototype (Welcome và toàn bộ màn hình, mock, animation) | [docs/ui-spec.md](docs/ui-spec.md), [plans/ui/README.md](plans/ui/README.md) |
+| Tìm chức năng/component UI đã làm | [docs/ui-index.md](docs/ui-index.md) |
 | Hướng dẫn lập kế hoạch, kiến trúc hoặc bảo mật | [Lập kế hoạch](Skills/Plan_skill.md), [Kiến trúc backend](Skills/BE_architect.md), [Bảo mật backend](Skills/BE_Security_skill.md). Chỉ mở hướng dẫn phù hợp với việc được giao. |
 
 ## Triển khai và bàn giao
 
 - **Nghiệm thu từng step.** Sau khi thực hiện, xem diff và chạy các test hoặc phép kiểm áp dụng cho đầu ra của step. Với step tài liệu hay thiết kế, kiểm đầu ra theo tiêu chí của plan, chẳng hạn đối chiếu hợp đồng với Spec. Chỉ đánh dấu step đạt khi có kết quả thực tế khớp mong đợi. Trước khi đánh dấu case hoàn tất, chạy các test còn lại cần cho nghiệm thu cả case.
+- **Làm UI prototype:** mở đúng step trong `plans/ui/`, đọc mục tương ứng của `docs/ui-spec.md`, chọn TC trong `docs/tests/ui/`. Mọi chữ hiển thị là tiếng Anh, **không dùng icon** (dùng `AssetImage`), không thêm dependency, chỉ import dữ liệu qua `src/services`. Cuối phiên ghi `evidence/ui.md` và cập nhật `docs/ui-index.md`.
 - **Dừng và hỏi khi có vấn đề ảnh hưởng nghiệm thu.** Dừng tại step hiện tại nếu test không đạt, thiếu điều kiện để chạy phép kiểm bắt buộc, Spec và tài liệu thiết kế mâu thuẫn, hoặc cần quyết định về nghiệp vụ hay phạm vi. Báo mã step và TC/AC liên quan, kết quả mong đợi, kết quả thực tế hoặc điều kiện còn thiếu, rồi hỏi đúng quyết định cần từ người giao việc. Chờ trả lời trước khi tiếp tục step bị chặn hoặc chuyển sang step phụ thuộc. Giữ kết quả là Không đạt hoặc Chưa chạy cho đến khi kiểm chứng được.
 - Nếu cùng làm trên một nhánh, ghi rõ phạm vi file đang xử lý trong bàn giao và đối chiếu các thay đổi liên quan trước khi sửa file dùng chung. Thay đổi API hoặc schema dùng chung cần cập nhật tài liệu tương ứng khi thuộc phạm vi được giao.
 - **Lưu mốc để tiếp tục khi phiên bị ngắt.** Cập nhật [CURRENT.md](CURRENT.md) khi bắt đầu phần việc, sau khi có tiến triển đáng kể và trước thao tác chạy lâu. Ghi thời điểm, nhánh, case/step, phần đã làm hoặc còn dở và một `Next action` hoặc điều kiện chờ. Khi mở lại, kiểm tra trạng thái thực tế của thao tác đang chạy trước khi quyết định chạy lại.

@@ -50,4 +50,12 @@
 
 **UI-01 + STO-01 HOÀN TẤT**
 
-Next action: AU-01 (đăng ký) — cần SET-03 + UI-01
+- FE-SET-01 đến FE-QA-01: PASS - 2026-11-14 18:00:00 (UTC+07:00)
+  - Hoàn tất toàn bộ prototype UI frontend (Welcome landing page, Auth & Profile với Demo buttons, Classes & Members, Documents, Quizzes có đồng hồ đếm ngược/autosave/tự thu bài, Assignments có nộp bài/thay file/chấm điểm, Progress thống kê tiến độ, System states /403, /404, /demo-states).
+  - Tuân thủ nghiêm ngặt DoD: Không icon/glyph (dùng AssetImage), không thêm dependency, toàn bộ hiển thị tiếng Anh qua constants/strings.js, dữ liệu qua mock in-memory DB và 6 domain services async (độ trễ 300-700ms, thực thi quy tắc 409).
+  - Đã cập nhật đầy đủ bảng tra code docs/ui-index.md (56 mục) và ghi nhận kết quả kiểm thử trong evidence/ui.md.
+  - Evidence: [evidence/ui.md](evidence/ui.md)
+
+**FE-SET-01..FE-QA-01 (UI PROTOTYPE) HOÀN TẤT**
+
+Next action: Sẵn sàng kết nối backend API thật hoặc nghiệm thu prototype giao diện.

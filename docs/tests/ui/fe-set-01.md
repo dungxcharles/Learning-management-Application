@@ -1,0 +1,12 @@
+# FE-SET-01 — Nền tảng frontend dùng chung
+
+[Danh mục kiểm thử UI](README.md) · [Plan FE-SET-01](../../../plans/ui/fe-set-01-foundation.md)
+
+**Nguồn kết quả mong đợi** · [ui-spec](../../../docs/ui-spec.md) §2, §4, §5; [Spec](../../../Spec.md) §9.2, §9.5.
+
+| Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| `TC-FE-SET-01-01` | Đã dựng step 1-7 | Chạy `npm run build`; chạy grep glyph/emoji và grep chữ tiếng Việt trong `frontend/src` | Build thành công. Hai grep không trả kết quả (ngoài comment). |
+| `TC-FE-SET-01-02` | Xóa file ảnh bất kỳ trong `public/assets` hoặc chưa có file | Mở trang có `AssetImage` | Hiện khung nét đứt đúng kích thước, không vỡ layout, không lỗi console chặn render. |
+| `TC-FE-SET-01-03` | Chưa đăng nhập | Mở trực tiếp `/classes`, rồi `/khong-co` | Về `/login` rồi `/404`. |
+| `TC-FE-SET-01-04` | Bật `prefers-reduced-motion: reduce` trong DevTools | Gọi hook `usePrefersReducedMotion` ở một trang thử | Trả `true`; thả về thì trả `false`. |

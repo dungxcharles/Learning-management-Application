@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1F2937" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="880" cy="80" r="140" fill="#FF6B00" opacity="0.07"/>
+  <circle cx="90" cy="530" r="110" fill="#FF6B00" opacity="0.07"/>
+  <!-- Main App Window -->
+  <rect x="70" y="55" width="820" height="490" rx="16" fill="#FFFFFF" filter="url(#shadow)" stroke="#FED7AA" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <path d="M70 71a16 16 0 0 1 16-16h788a16 16 0 0 1 16 16v34H70V71z" fill="#FAFAFA"/>
+  <line x1="70" y1="105" x2="890" y2="105" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
+  <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
+  <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">Thi thử Giữa kỳ — Giải thuật & Cấu trúc dữ liệu</text>
+  <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">45:00 Đếm ngược</text>
+  <!-- Left Exam Navigator Grid -->
+  <rect x="105" y="130" width="240" height="390" rx="14" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="128" y="164" font-size="15" font-weight="700" fill="#1F2937">Danh sách câu hỏi</text>
+  <rect x="128" y="180" width="194" height="52" rx="10" fill="#1F2937"/>
+  <text x="225" y="201" font-size="11" fill="#9CA3AF" text-anchor="middle">THỜI GIAN CÒN LẠI</text>
+  <text x="225" y="223" font-size="20" font-weight="800" fill="#FF6B00" text-anchor="middle">38 : 14</text>
+
+  <!-- Grid of question numbers -->
+  <g font-size="12" font-weight="700" text-anchor="middle">
+    <rect x="128" y="250" width="32" height="32" rx="6" fill="#FF6B00"/><text x="144" y="271" fill="#FFFFFF">1</text>
+    <rect x="168" y="250" width="32" height="32" rx="6" fill="#FF6B00"/><text x="184" y="271" fill="#FFFFFF">2</text>
+    <rect x="208" y="250" width="32" height="32" rx="6" fill="#FF6B00"/><text x="224" y="271" fill="#FFFFFF">3</text>
+    <rect x="248" y="250" width="32" height="32" rx="6" fill="#FF6B00"/><text x="264" y="271" fill="#FFFFFF">4</text>
+    <rect x="288" y="250" width="32" height="32" rx="6" fill="#FF6B00"/><text x="304" y="271" fill="#FFFFFF">5</text>
+
+    <rect x="128" y="290" width="32" height="32" rx="6" fill="#FFF0E5" stroke="#FF6B00" stroke-width="2"/><text x="144" y="311" fill="#D44B00">6</text>
+    <rect x="168" y="290" width="32" height="32" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/><text x="184" y="311" fill="#6B7280">7</text>
+    <rect x="208" y="290" width="32" height="32" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/><text x="224" y="311" fill="#6B7280">8</text>
+    <rect x="248" y="290" width="32" height="32" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/><text x="264" y="311" fill="#6B7280">9</text>
+    <rect x="288" y="290" width="32" height="32" rx="6" fill="#FFFFFF" stroke="#E5E7EB"/><text x="304" y="311" fill="#6B7280">10</text>
+  </g>
+  <rect x="128" y="458" width="194" height="40" rx="9" fill="#FF6B00"/>
+  <text x="225" y="483" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Nộp bài thi</text>
+
+  <!-- Right Side: Review Material & Question -->
+  <rect x="365" y="130" width="490" height="130" rx="14" fill="#FFF0E5" stroke="#FFB380" stroke-width="1.5"/>
+  <text x="390" y="162" font-size="14" font-weight="700" fill="#D44B00">TÀI LIỆU ÔN TẬP ĐÍNH KÈM</text>
+  <text x="390" y="188" font-size="15" font-weight="700" fill="#1F2937">Đề cương tổng hợp Cây nhị phân &amp; Đồ thị (2026)</text>
+  <text x="390" y="212" font-size="13" fill="#6B7280">Gồm 45 câu hỏi trắc nghiệm chuẩn hóa + Lời giải chi tiết</text>
+  <rect x="390" y="224" width="145" height="24" rx="6" fill="#FFFFFF"/>
+  <text x="462" y="240" font-size="12" font-weight="700" fill="#FF6B00" text-anchor="middle">Mở tài liệu PDF ↗</text>
+
+  <rect x="365" y="278" width="490" height="242" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="390" y="314" font-size="16" font-weight="700" fill="#1F2937">Câu 6: Độ phức tạp thời gian trung bình của thuật toán</text>
+  <text x="390" y="338" font-size="16" font-weight="700" fill="#1F2937">QuickSort trên mảng n phần tử là bao nhiêu?</text>
+  <rect x="390" y="362" width="440" height="42" rx="8" fill="#FFF0E5" stroke="#FF6B00" stroke-width="1.8"/>
+  <text x="412" y="388" font-size="15" font-weight="700" fill="#D44B00">✓  O(n log n)</text>
+  <rect x="390" y="414" width="440" height="42" rx="8" fill="#F9FAFB"/>
+  <text x="412" y="440" font-size="15" fill="#1F2937">    O(n²)</text>
+  <rect x="390" y="466" width="440" height="42" rx="8" fill="#F9FAFB"/>
+  <text x="412" y="492" font-size="15" fill="#1F2937">    O(log n)</text>
+</svg>

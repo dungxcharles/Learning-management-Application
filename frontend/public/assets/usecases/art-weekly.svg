@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1F2937" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="880" cy="80" r="140" fill="#FF6B00" opacity="0.07"/>
+  <circle cx="90" cy="530" r="110" fill="#FF6B00" opacity="0.07"/>
+  <!-- Main App Window -->
+  <rect x="70" y="55" width="820" height="490" rx="16" fill="#FFFFFF" filter="url(#shadow)" stroke="#FED7AA" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <path d="M70 71a16 16 0 0 1 16-16h788a16 16 0 0 1 16 16v34H70V71z" fill="#FAFAFA"/>
+  <line x1="70" y1="105" x2="890" y2="105" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
+  <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
+  <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">CS302 — Lập trình Web & Hệ thống</text>
+  <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">Tuần học 08</text>
+  <!-- Left Sidebar Navigation -->
+  <rect x="95" y="128" width="180" height="390" rx="12" fill="#F9FAFB"/>
+  <rect x="110" y="146" width="150" height="38" rx="8" fill="#FF6B00"/>
+  <text x="130" y="170" font-size="13" font-weight="700" fill="#FFFFFF">Tuần 08 (Hiện tại)</text>
+  <rect x="110" y="196" width="150" height="36" rx="8" fill="#FFFFFF"/>
+  <text x="130" y="219" font-size="13" font-weight="500" fill="#6B7280">Tuần 07: REST API</text>
+  <rect x="110" y="242" width="150" height="36" rx="8" fill="#FFFFFF"/>
+  <text x="130" y="265" font-size="13" font-weight="500" fill="#6B7280">Tuần 06: Database</text>
+  <rect x="110" y="288" width="150" height="36" rx="8" fill="#FFFFFF"/>
+  <text x="130" y="311" font-size="13" font-weight="500" fill="#6B7280">Tuần 05: Frontend</text>
+
+  <!-- Main Content Stream -->
+  <rect x="295" y="128" width="570" height="84" rx="12" fill="#FF6B00"/>
+  <text x="322" y="164" font-size="20" font-weight="700" fill="#FFFFFF">Tuần 08: Kiến trúc Microservices &amp; Docker</text>
+  <text x="322" y="190" font-size="13" fill="#FFF0E5">Giảng viên: TS. Nguyễn Văn An • Mã lớp: CLS-892</text>
+
+  <!-- Material Card 1 -->
+  <rect x="295" y="228" width="570" height="82" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="315" y="246" width="46" height="46" rx="10" fill="#FFF0E5"/>
+  <text x="338" y="274" font-size="13" font-weight="800" fill="#FF6B00" text-anchor="middle">PDF</text>
+  <text x="378" y="265" font-size="15" font-weight="700" fill="#1F2937">Slide bài giảng Chương 8 — Containerization.pdf</text>
+  <text x="378" y="288" font-size="13" fill="#6B7280">Đăng lúc 08:30 Thứ Hai • 2.4 MB</text>
+  <rect x="765" y="253" width="80" height="32" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="805" y="273" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Tải về</text>
+
+  <!-- Material Card 2 -->
+  <rect x="295" y="326" width="570" height="82" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <rect x="315" y="344" width="46" height="46" rx="10" fill="#DBEAFE"/>
+  <text x="338" y="372" font-size="12" font-weight="800" fill="#2563EB" text-anchor="middle">DOCX</text>
+  <text x="378" y="363" font-size="15" font-weight="700" fill="#1F2937">Hướng dẫn thực hành Docker Compose.docx</text>
+  <text x="378" y="386" font-size="13" fill="#6B7280">Đăng lúc 09:00 Thứ Hai • Tài liệu Lab</text>
+  <rect x="765" y="351" width="80" height="32" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="805" y="371" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Tải về</text>
+
+  <!-- Quiz Card 3 -->
+  <rect x="295" y="424" width="570" height="82" rx="12" fill="#FFF0E5" stroke="#FFB380" stroke-width="1.5"/>
+  <rect x="315" y="442" width="46" height="46" rx="10" fill="#FF6B00"/>
+  <text x="338" y="470" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">QUIZ</text>
+  <text x="378" y="461" font-size="15" font-weight="700" fill="#1F2937">Kiểm tra nhanh cuối buổi (10 câu — 10 phút)</text>
+  <text x="378" y="484" font-size="13" fill="#D44B00">Hạn chót: 17:00 hôm nay</text>
+  <rect x="755" y="449" width="90" height="32" rx="8" fill="#FF6B00"/>
+  <text x="800" y="469" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Làm bài</text>
+</svg>

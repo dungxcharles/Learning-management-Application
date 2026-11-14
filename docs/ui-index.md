@@ -1,0 +1,95 @@
+# LearnClass UI — Bảng tra code
+
+Nguồn: [ui-spec.md](ui-spec.md) §8. Mỗi component, hook, service, trang mới **phải có một dòng**. Tìm theo *chức năng*, mở theo *file + tên export*. Số dòng chỉ ghi kèm commit (`@abc1234`).
+
+Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo hoặc sửa gần nhất.
+
+## Tài khoản demo
+
+| Vai trò | Username | Mật khẩu | Display Name | Ghi chú |
+|---|---|---|---|---|
+| Teacher | `teacher_demo` | `Teacher123@` | Dr. Alexander Smith | Sở hữu lớp CS101A và AI900B |
+| Student | `student1_demo` | `Student123@` | Emma Watson | Đã làm quiz-1, quiz-2, bài nộp as-1 (đã chấm 9.50), as-2 |
+| Student | `student2_demo` | `Student123@` | Liam Johnson | Đã làm quiz-1, đang làm quiz-2, bài nộp as-1 (chưa chấm) |
+| Student | `student3_demo` | `Student123@` | Sophia Davis | Đã làm quiz-1, chưa nộp as-1 (Missing) |
+
+## Component và hook dùng chung
+
+| Chức năng | File | Export | Props / tham số | Step |
+|---|---|---|---|---|
+| Ô ảnh từ manifest hoặc khung nét đứt | `components/AssetImage.jsx` | `default` (AssetImage) | `{ slot, alt, width, height, className, style }` | FE-SET-01.03 |
+| Ô video 16:10 tự phát khi vào khung | `components/MediaSlot.jsx` | `default` (MediaSlot) | `{ slot, className, style, title }` | FE-SET-01.03 |
+| Trạng thái rỗng không dùng emoji | `components/EmptyState.jsx` | `default` (EmptyState) | `{ message, slot, action }` | FE-SET-01.04 |
+| Thông báo lỗi dưới trường nhập | `components/FieldError.jsx` | `default` (FieldError) | `{ message }` | FE-SET-01.04 |
+| Spinner quay thuần CSS | `components/Loading.jsx` | `default` (Loading) | `{ size, label }` | FE-SET-01.04 |
+| Modal xác nhận chung | `components/ConfirmModal.jsx` | `default` (ConfirmModal) | `{ open, title, message, confirmLabel, cancelLabel, danger, onConfirm, onCancel, loading }` | FE-SET-01.04 |
+| Toast thông báo góc màn hình | `components/Toast.jsx` | `default` (Toast) | `{ toast, onClose }` | FE-SET-01.04 |
+| Khung ứng dụng sau đăng nhập | `components/Layout.jsx` | `default` (Layout) | — | FE-SET-01.04 |
+| Theo dõi phần tử vào khung nhìn | `hooks/useInView.js` | `useInView` | `({ threshold, once, rootMargin })` | FE-SET-01.05 |
+| Kiểm tra tùy chọn giảm chuyển động | `hooks/usePrefersReducedMotion.js` | `usePrefersReducedMotion` | — | FE-SET-01.05 |
+| Đặt tiêu đề tab trình duyệt | `hooks/useDocumentTitle.js` | `useDocumentTitle` | `(title)` | FE-SET-01.05 |
+
+## Trang Welcome
+
+| Chức năng | File | Export | Props / tham số | Step |
+|---|---|---|---|---|
+| Navbar dính đầu trang | `components/welcome/WelcomeNavbar.jsx` | `default` (WelcomeNavbar) | — | FE-WEL-01.02 |
+| Hero tiêu đề và 6 chip nổi | `components/welcome/WelcomeHero.jsx` | `default` (WelcomeHero) | — | FE-WEL-01.03 |
+| Chip trang trí bay chậm | `components/welcome/FloatingChip.jsx` | `default` (FloatingChip) | `{ slot, label, rotate, dim, duration, delay, style }` | FE-WEL-01.04 |
+| Nét gạch chân cam vẽ ra khi cuộn | `components/welcome/DrawnUnderline.jsx` | `default` (DrawnUnderline) | `{ children, className }` | FE-WEL-02.01 |
+| Bộ chuyển 5 tính năng dạng radio + video | `components/welcome/FeatureSwitcher.jsx` | `default` (FeatureSwitcher) | — | FE-WEL-02.02 |
+| Khung cam vẽ quanh chữ | `components/welcome/DrawnBox.jsx` | `default` (DrawnBox) | `{ children, className }` | FE-WEL-03.01 |
+| Panel 3 lợi ích chính | `components/welcome/BenefitsPanel.jsx` | `default` (BenefitsPanel) | — | FE-WEL-03.02 |
+| Panel lưới 6 thẻ tính năng | `components/welcome/FeaturesPanel.jsx` | `default` (FeaturesPanel) | — | FE-WEL-03.03 |
+| Tab 5 tình huống sử dụng app | `components/welcome/UseCases.jsx` | `default` (UseCases) | — | FE-WEL-04.01 |
+| Accordion 8 câu hỏi thường gặp | `components/welcome/Faq.jsx` | `default` (Faq) | — | FE-WEL-05.01 |
+| Chân trang công khai | `components/welcome/WelcomeFooter.jsx` | `default` (WelcomeFooter) | — | FE-WEL-06.01 |
+| Trang Welcome tổng thể | `pages/WelcomePage.jsx` | `default` (WelcomePage) | — | FE-WEL-06.02 |
+
+## Trang app
+
+| Màn hình / route | File | Export | Service dùng | Step |
+|---|---|---|---|---|
+| Đăng nhập (`/login`) | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService` | FE-AUTH-01.01 |
+| Đăng ký (`/register`) | `pages/RegisterPage.jsx` | `default` (RegisterPage) | `authService` | FE-AUTH-01.03 |
+| Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService` | FE-AUTH-01.04 |
+| Danh sách lớp học (`/classes`) | `pages/ClassListPage.jsx` | `default` (ClassListPage) | `classService`, `authService` | FE-CLS-01.01 |
+| Khung chi tiết lớp (`/classes/:id/*`) | `pages/ClassDetailPage.jsx` | `default` (ClassDetailPage) | `classService`, `authService` | FE-CLS-01.03 |
+| Tab Tài liệu lớp học | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | FE-DOC-01.01 |
+| Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService` | FE-QZ-01.01 |
+| Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService` | FE-QZ-02.02 |
+| Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService` | FE-QZ-03.01 |
+| Tab Danh sách và nộp bài Assignment | `components/class/AssignmentsTab.jsx` | `default` (AssignmentsTab) | `assignmentService` | FE-AS-01.01 |
+| Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-AS-02.01 |
+| Tab Danh sách học sinh (Teacher) | `components/class/MembersTab.jsx` | `default` (MembersTab) | `classService` | FE-CLS-01.04 |
+| Tab Báo cáo tiến độ (Teacher) | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService` | FE-PRG-01.01 |
+| Trang 403 Forbidden (`/403`) | `pages/ForbiddenPage.jsx` | `default` (ForbiddenPage) | — | FE-SYS-01.01 |
+| Trang 404 Not Found (`/404`) | `pages/NotFoundPage.jsx` | `default` (NotFoundPage) | — | FE-SYS-01.01 |
+| Bảng mô phỏng lỗi demo (`/demo-states`) | `pages/DemoStatesPage.jsx` | `default` (DemoStatesPage) | `authService`, `mockDb` | FE-SYS-01.03 |
+
+## Service và mock
+
+| Miền | File service | Hàm | Lỗi có thể ném | Step |
+|---|---|---|---|---|
+| Tài khoản & Phiên | `services/authService.js` | `login`, `demoLogin`, `register`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 409 | FE-SET-01.06 |
+| Lớp học | `services/classService.js` | `getClasses`, `getClassById`, `createClass`, `updateClass`, `joinClass`, `deleteClass`, `getMembers`, `removeMember`, `leaveClass` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
+| Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument` | 400, 401, 403, 404 | FE-SET-01.06 |
+| Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `updateQuiz`, `publishQuiz`, `deleteQuiz`, `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
+| Bài tập | `services/assignmentService.js` | `getAssignments`, `getAssignmentById`, `createAssignment`, `updateAssignment`, `publishAssignment`, `deleteAssignment`, `getSubmissions`, `submitAssignment`, `gradeSubmission`, `downloadSubmission` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
+| Tiến độ | `services/progressService.js` | `getProgressItems`, `getItemProgress` | 401, 403, 404 | FE-SET-01.06 |
+| In-memory DB | `mock/db.js` | `mockDb.get`, `mockDb.reset` | — | FE-SET-01.06 |
+
+## Chuỗi hiển thị
+
+| Nhóm chuỗi | File | Khóa | Step |
+|---|---|---|---|
+| Thương hiệu | `constants/strings.js` | `STRINGS.brand` | FE-SET-01.02 |
+| Trang Welcome | `constants/strings.js` | `STRINGS.welcome` | FE-SET-01.02 |
+| Dùng chung | `constants/strings.js` | `STRINGS.common` | FE-SET-01.02 |
+| Xác thực & Hồ sơ | `constants/strings.js` | `STRINGS.auth` | FE-SET-01.02 |
+| Lớp học | `constants/strings.js` | `STRINGS.classes` | FE-SET-01.02 |
+| Tài liệu | `constants/strings.js` | `STRINGS.documents` | FE-SET-01.02 |
+| Quiz | `constants/strings.js` | `STRINGS.quizzes` | FE-SET-01.02 |
+| Bài tập | `constants/strings.js` | `STRINGS.assignments` | FE-SET-01.02 |
+| Tiến độ | `constants/strings.js` | `STRINGS.progress` | FE-SET-01.02 |
+| Hệ thống | `constants/strings.js` | `STRINGS.system` | FE-SET-01.02 |

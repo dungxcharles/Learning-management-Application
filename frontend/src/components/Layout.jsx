@@ -1,28 +1,40 @@
 import { Outlet, Link, useNavigate } from 'react-router-dom'
+import AssetImage from './AssetImage.jsx'
+import { STRINGS } from '../constants/strings.js'
+import { authService } from '../services/authService.js'
 
 /**
- * Main layout — Spec §9.1, mockup 01-class-list.png / 02-documents.png.
- *
- * Header: "LearnClass" (fixed product name, Spec §1.4 / U-18), user info, Đăng xuất.
- * Main content area: renders the active route via <Outlet/>.
- *
- * No hard-coded names/scores from mockup images.
+ * Main application layout — ui-spec §5, §6.1
+ * Header contains brand logo, profile link, and sign-out button.
  */
 export default function Layout() {
   const navigate = useNavigate()
+  const currentUser = authService.getCurrentUser()
 
   const handleLogout = () => {
-    localStorage.removeItem('jwt')
+    authService.logout()
     navigate('/login')
   }
 
   return (
     <div className="app-layout">
       <header className="app-header">
-        <Link to="/classes" className="app-logo">LearnClass</Link>
+        <Link to="/classes" className="app-logo-link">
+          <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
+          <span className="app-brand-name">{STRINGS.brand.name}</span>
+        </Link>
         <div className="app-header-right">
-          <Link to="/profile" className="app-user">Hồ sơ</Link>
-          <button onClick={handleLogout} className="btn-logout">Đăng xuất</button>
+          {currentUser && (
+            <span className="app-user-role-badge">
+              {currentUser.role === 'TEACHER' ? STRINGS.auth.teacherRole : STRINGS.auth.studentRole}
+            </span>
+          )}
+          <Link to="/profile" className="app-user">
+            {currentUser?.displayName || STRINGS.auth.profileTitle}
+          </Link>
+          <button type="button" onClick={handleLogout} className="btn-logout">
+            {STRINGS.auth.signOutBtn}
+          </button>
         </div>
       </header>
       <main className="app-main">

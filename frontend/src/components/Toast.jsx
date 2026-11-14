@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
+import AssetImage from './AssetImage.jsx'
+import { STRINGS } from '../constants/strings.js'
 
 /**
- * Toast notification — Spec §9.2.
- * Shows success / error / info messages. Auto-dismiss after `duration` ms.
- *
- * Types: 'success' | 'error' | 'info' — text label always shown (not color-only, §9.5).
+ * Toast notification — Spec §9.2, ui-spec §4.3
+ * Displays success / error / info messages with English text badges (not color only).
+ * Uses AssetImage slot 'ui-close' for close button (no glyphs).
  */
 export default function Toast({ toast, onClose }) {
   const [visible, setVisible] = useState(false)
@@ -21,8 +22,7 @@ export default function Toast({ toast, onClose }) {
 
   if (!toast) return null
 
-  const labels = { success: 'Thành công', error: 'Lỗi', info: 'Thông báo' }
-  const label = labels[toast.type] ?? 'Thông báo'
+  const label = STRINGS.common.toasts[toast.type] || STRINGS.common.toasts.info
 
   return (
     <div
@@ -31,7 +31,23 @@ export default function Toast({ toast, onClose }) {
     >
       <span className="toast-badge">{label}</span>
       <span className="toast-message">{toast.message}</span>
-      <button className="toast-close" onClick={onClose} aria-label="Đóng">×</button>
+      <button
+        type="button"
+        className="toast-close-btn"
+        onClick={onClose}
+        aria-label={STRINGS.common.close}
+        style={{
+          background: 'none',
+          border: 'none',
+          padding: 0,
+          cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <AssetImage slot="ui-close" alt="" width={14} height={14} />
+      </button>
     </div>
   )
 }

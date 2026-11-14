@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1F2937" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="880" cy="80" r="140" fill="#FF6B00" opacity="0.07"/>
+  <circle cx="90" cy="530" r="110" fill="#FF6B00" opacity="0.07"/>
+  <!-- Main App Window -->
+  <rect x="70" y="55" width="820" height="490" rx="16" fill="#FFFFFF" filter="url(#shadow)" stroke="#FED7AA" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <path d="M70 71a16 16 0 0 1 16-16h788a16 16 0 0 1 16 16v34H70V71z" fill="#FAFAFA"/>
+  <line x1="70" y1="105" x2="890" y2="105" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
+  <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
+  <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">Phân tích tiến độ & Cảnh báo học tập</text>
+  <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">Học kỳ 2026.1</text>
+  <!-- Top 3 Summary KPI Cards -->
+  <rect x="105" y="128" width="235" height="92" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="125" y="156" font-size="13" font-weight="600" fill="#6B7280">Tỷ lệ hoàn thành bài tập</text>
+  <text x="125" y="196" font-size="28" font-weight="800" fill="#1F2937">92.4%</text>
+  <text x="235" y="194" font-size="13" font-weight="700" fill="#10B981">+4.2%</text>
+
+  <rect x="362" y="128" width="235" height="92" rx="12" fill="#F9FAFB" stroke="#E5E7EB"/>
+  <text x="382" y="156" font-size="13" font-weight="600" fill="#6B7280">Điểm trung bình lớp</text>
+  <text x="382" y="196" font-size="28" font-weight="800" fill="#FF6B00">8.1 / 10</text>
+
+  <rect x="620" y="128" width="235" height="92" rx="12" fill="#FEF2F2" stroke="#FECACA"/>
+  <text x="640" y="156" font-size="13" font-weight="600" fill="#EF4444">Cần hỗ trợ / Kèm cặp</text>
+  <text x="640" y="196" font-size="28" font-weight="800" fill="#EF4444">3 sinh viên</text>
+
+  <!-- Student Tracking Table -->
+  <rect x="105" y="238" width="750" height="282" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="130" y="272" font-size="16" font-weight="700" fill="#1F2937">Danh sách theo dõi tiến độ cá nhân</text>
+
+  <!-- Row 1 -->
+  <line x1="105" y1="290" x2="855" y2="290" stroke="#E5E7EB"/>
+  <circle cx="145" cy="322" r="15" fill="#FFF0E5"/><text x="145" y="327" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">TH</text>
+  <text x="175" y="326" font-size="14" font-weight="700" fill="#1F2937">Trần Minh Hoàng</text>
+  <rect x="380" y="316" width="180" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="380" y="316" width="170" height="10" rx="5" fill="#10B981"/>
+  <text x="605" y="326" font-size="14" font-weight="700" fill="#1F2937">9.4 đ</text>
+  <rect x="710" y="309" width="120" height="26" rx="13" fill="#DCFCE7"/>
+  <text x="770" y="326" font-size="12" font-weight="700" fill="#15803D" text-anchor="middle">Đạt tiến độ</text>
+
+  <!-- Row 2 (Needs Attention) -->
+  <line x1="105" y1="354" x2="855" y2="354" stroke="#E5E7EB"/>
+  <rect x="106" y="355" width="748" height="62" fill="#FFF7ED"/>
+  <circle cx="145" cy="386" r="15" fill="#FEE2E2"/><text x="145" y="391" font-size="12" font-weight="700" fill="#EF4444" text-anchor="middle">LA</text>
+  <text x="175" y="390" font-size="14" font-weight="700" fill="#1F2937">Lê Tuấn Anh</text>
+  <rect x="380" y="380" width="180" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="380" y="380" width="72" height="10" rx="5" fill="#EF4444"/>
+  <text x="605" y="390" font-size="14" font-weight="700" fill="#EF4444">4.5 đ</text>
+  <rect x="710" y="373" width="120" height="26" rx="13" fill="#FEE2E2"/>
+  <text x="770" y="390" font-size="12" font-weight="700" fill="#EF4444" text-anchor="middle">Thiếu 2 bài nộp</text>
+
+  <!-- Row 3 -->
+  <line x1="105" y1="418" x2="855" y2="418" stroke="#E5E7EB"/>
+  <circle cx="145" cy="450" r="15" fill="#FFF0E5"/><text x="145" y="455" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">NT</text>
+  <text x="175" y="454" font-size="14" font-weight="700" fill="#1F2937">Nguyễn Phương Thảo</text>
+  <rect x="380" y="444" width="180" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="380" y="444" width="150" height="10" rx="5" fill="#FF6B00"/>
+  <text x="605" y="454" font-size="14" font-weight="700" fill="#1F2937">8.5 đ</text>
+  <rect x="710" y="437" width="120" height="26" rx="13" fill="#FFF0E5"/>
+  <text x="770" y="454" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">Hoàn thành tốt</text>
+</svg>

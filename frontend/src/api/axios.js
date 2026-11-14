@@ -14,7 +14,7 @@ api.interceptors.request.use((config) => {
 
 // Global error handling per Spec §9.2 (UI-01.05):
 //  - 401 → clear local session, redirect to /login (already handled)
-//  - 403 → expose error so caller can toast "Không có quyền truy cập"
+//  - 403 → expose error so caller can toast "You don't have permission to access this"
 //  - 409 → expose conflict reason so caller can toast + refresh data
 // Error body shape is the unified format of Spec §10.2 (errorCode, message, fieldErrors).
 api.interceptors.response.use(

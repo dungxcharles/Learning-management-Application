@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 28" height="28">
+  <g transform="translate(0, 1) scale(0.8125)">
+    <path d="M4 7 C10 7, 13 9, 15 11 L15 26 C13 24, 10 22, 4 22 Z" fill="#FF6B00"/>
+    <path d="M28 7 C22 7, 19 9, 17 11 L17 26 C19 24, 22 22, 28 22 Z" fill="#FF6B00"/>
+    <rect x="14.5" y="10.5" width="3" height="15.5" rx="0.8" fill="#D44B00"/>
+  </g>
+  <text x="32" y="21" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2937" letter-spacing="-0.4">
+    Learn<tspan fill="#FF6B00">Class</tspan>
+  </text>
+</svg>

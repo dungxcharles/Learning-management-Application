@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF7ED"/>
+      <stop offset="100%" stop-color="#FFEDD5"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#1F2937" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="960" height="600" rx="24" fill="url(#bgGrad)"/>
+  <circle cx="880" cy="80" r="140" fill="#FF6B00" opacity="0.07"/>
+  <circle cx="90" cy="530" r="110" fill="#FF6B00" opacity="0.07"/>
+  <!-- Main App Window -->
+  <rect x="70" y="55" width="820" height="490" rx="16" fill="#FFFFFF" filter="url(#shadow)" stroke="#FED7AA" stroke-width="1.5"/>
+  <!-- Top Bar -->
+  <path d="M70 71a16 16 0 0 1 16-16h788a16 16 0 0 1 16 16v34H70V71z" fill="#FAFAFA"/>
+  <line x1="70" y1="105" x2="890" y2="105" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
+  <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
+  <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">Kiểm tra nhanh 5 phút — Chương 4</text>
+  <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">04:32 còn lại</text>
+  <!-- Progress Bar -->
+  <rect x="110" y="130" width="740" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="110" y="130" width="444" height="10" rx="5" fill="#FF6B00"/>
+  <text x="110" y="165" font-size="13" font-weight="700" fill="#FF6B00">CÂU HỎI 6 / 10</text>
+  <text x="850" y="165" font-size="13" font-weight="600" fill="#10B981" text-anchor="end">● Đã tự động lưu</text>
+
+  <!-- Question Card -->
+  <rect x="110" y="182" width="740" height="285" rx="14" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="140" y="220" font-size="18" font-weight="700" fill="#1F2937">Giao thức nào hoạt động ở tầng Giao vận (Transport Layer) đảm bảo</text>
+  <text x="140" y="245" font-size="18" font-weight="700" fill="#1F2937">truyền dữ liệu tin cậy và đúng thứ tự gói tin?</text>
+
+  <!-- Option A -->
+  <rect x="140" y="270" width="330" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="170" cy="297" r="11" stroke="#6B7280" stroke-width="2" fill="none"/>
+  <text x="195" y="302" font-size="15" font-weight="600" fill="#1F2937">A. UDP (User Datagram Protocol)</text>
+
+  <!-- Option B (Selected) -->
+  <rect x="490" y="270" width="330" height="54" rx="10" fill="#FFF0E5" stroke="#FF6B00" stroke-width="2.2"/>
+  <circle cx="520" cy="297" r="11" fill="#FF6B00"/>
+  <circle cx="520" cy="297" r="4" fill="#FFFFFF"/>
+  <text x="545" y="302" font-size="15" font-weight="700" fill="#D44B00">B. TCP (Transmission Control)</text>
+
+  <!-- Option C -->
+  <rect x="140" y="340" width="330" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="170" cy="367" r="11" stroke="#6B7280" stroke-width="2" fill="none"/>
+  <text x="195" y="372" font-size="15" font-weight="600" fill="#1F2937">C. ICMP (Control Message)</text>
+
+  <!-- Option D -->
+  <rect x="490" y="340" width="330" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <circle cx="520" cy="367" r="11" stroke="#6B7280" stroke-width="2" fill="none"/>
+  <text x="545" y="372" font-size="15" font-weight="600" fill="#1F2937">D. ARP (Address Resolution)</text>
+
+  <!-- Bottom Action Bar -->
+  <rect x="110" y="485" width="120" height="38" rx="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="170" y="509" font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">← Câu trước</text>
+  <rect x="710" y="485" width="140" height="38" rx="9" fill="#FF6B00"/>
+  <text x="780" y="509" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Câu tiếp theo →</text>
+</svg>

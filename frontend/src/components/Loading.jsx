@@ -1,21 +1,26 @@
+import { STRINGS } from '../constants/strings.js'
+
 /**
- * Loading spinner — Spec §9.2 Loading State.
- * Disables submit buttons and shows spinner while submitting/uploading.
+ * Loading spinner — Spec §9.2, ui-spec §4.3
+ * Pure CSS spinner with English label.
  */
-export default function Loading({ size = 20, label = 'Đang xử lý...' }) {
+export default function Loading({ size = 18, label = STRINGS.common.processing }) {
   return (
     <span className="loading" role="status" aria-live="polite">
-      <svg
-        className="spinner"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
+      <span
+        className="pure-spinner"
+        style={{
+          width: `${size}px`,
+          height: `${size}px`,
+          borderRadius: '50%',
+          border: '2px solid currentColor',
+          borderRightColor: 'transparent',
+          display: 'inline-block',
+          animation: 'spin 0.75s linear infinite',
+          boxSizing: 'border-box',
+        }}
         aria-hidden="true"
-      >
-        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" opacity="0.25" />
-        <path d="M12 2a10 10 0 0 1 10 10" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-      </svg>
+      />
       {label && <span className="loading-label">{label}</span>}
     </span>
   )

@@ -1,0 +1,11 @@
+# FE-PRG-01 — Tiến độ học tập (Teacher)
+
+[Danh mục kiểm thử UI](README.md) · [Plan FE-PRG-01](../../../plans/ui/fe-prg-01-progress.md)
+
+**Nguồn kết quả mong đợi** · [Spec](../../../Spec.md) LP-01..04, §5.5, §9.1 nhóm 10, mockup `08-progress-teacher.png`.
+
+| Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| `TC-FE-PRG-01-01` | Assignment chưa chấm bài nào | Chọn bài đó | `Average`, `Highest`, `Lowest` đều `—`. |
+| `TC-FE-PRG-01-02` | Assignment có một bài chấm 0 và một bài chấm 8 | Chọn bài đó | `Average` 4.00, `Highest` 8.00, `Lowest` 0.00. |
+| `TC-FE-PRG-01-03` | Lớp chưa có học sinh hoặc chưa có Quiz | Mở tab | Hiện Empty State. |

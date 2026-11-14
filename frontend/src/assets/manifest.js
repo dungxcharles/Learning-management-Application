@@ -1,0 +1,96 @@
+/**
+ * Asset Manifest — docs/ui-assets.md
+ * Maps slot identifiers to asset paths and default dimensions.
+ */
+
+export const ASSET_MANIFEST = {
+  // Brand
+  'brand-logo': { src: '/assets/brand/logo.svg', width: 120, height: 28, type: 'image' },
+  'brand-mark': { src: '/assets/brand/logo-mark.svg', width: 32, height: 32, type: 'image' },
+
+  // Welcome: Hero Chips
+  'hero-chip-classes': { src: '/assets/hero/chip-classes.svg', width: 24, height: 24, type: 'image' },
+  'hero-chip-documents': { src: '/assets/hero/chip-documents.svg', width: 24, height: 24, type: 'image' },
+  'hero-chip-quizzes': { src: '/assets/hero/chip-quizzes.svg', width: 24, height: 24, type: 'image' },
+  'hero-chip-assignments': { src: '/assets/hero/chip-assignments.svg', width: 24, height: 24, type: 'image' },
+  'hero-chip-grading': { src: '/assets/hero/chip-grading.svg', width: 24, height: 24, type: 'image' },
+  'hero-chip-progress': { src: '/assets/hero/chip-progress.svg', width: 24, height: 24, type: 'image' },
+
+  // Welcome: Features Switcher Media (video + poster)
+  'media-classes': {
+    src: '/assets/media/features/classes.mp4',
+    poster: '/assets/media/features/classes.jpg',
+    aspect: '16/10',
+    type: 'video',
+  },
+  'media-documents': {
+    src: '/assets/media/features/documents.mp4',
+    poster: '/assets/media/features/documents.jpg',
+    aspect: '16/10',
+    type: 'video',
+  },
+  'media-quizzes': {
+    src: '/assets/media/features/quizzes.mp4',
+    poster: '/assets/media/features/quizzes.jpg',
+    aspect: '16/10',
+    type: 'video',
+  },
+  'media-assignments': {
+    src: '/assets/media/features/assignments.mp4',
+    poster: '/assets/media/features/assignments.jpg',
+    aspect: '16/10',
+    type: 'video',
+  },
+  'media-progress': {
+    src: '/assets/media/features/progress.mp4',
+    poster: '/assets/media/features/progress.jpg',
+    aspect: '16/10',
+    type: 'video',
+  },
+
+  // Welcome: Feature Cards
+  'card-create-join': { src: '/assets/cards/create-join.svg', width: 24, height: 24, type: 'image' },
+  'card-documents': { src: '/assets/cards/documents.svg', width: 24, height: 24, type: 'image' },
+  'card-quiz-build': { src: '/assets/cards/quiz-build.svg', width: 24, height: 24, type: 'image' },
+  'card-quiz-take': { src: '/assets/cards/quiz-take.svg', width: 24, height: 24, type: 'image' },
+  'card-assignments': { src: '/assets/cards/assignments.svg', width: 24, height: 24, type: 'image' },
+  'card-progress': { src: '/assets/cards/progress.svg', width: 24, height: 24, type: 'image' },
+
+  // Welcome: Use Cases Tabs & Artwork
+  'usecase-tab-weekly': { src: '/assets/usecases/tab-weekly.svg', width: 20, height: 20, type: 'image' },
+  'usecase-tab-quick': { src: '/assets/usecases/tab-quick.svg', width: 20, height: 20, type: 'image' },
+  'usecase-tab-homework': { src: '/assets/usecases/tab-homework.svg', width: 20, height: 20, type: 'image' },
+  'usecase-tab-exam': { src: '/assets/usecases/tab-exam.svg', width: 20, height: 20, type: 'image' },
+  'usecase-tab-checkins': { src: '/assets/usecases/tab-checkins.svg', width: 20, height: 20, type: 'image' },
+  'usecase-art-weekly': { src: '/assets/usecases/art-weekly.svg', aspect: '16/10', type: 'image' },
+  'usecase-art-quick': { src: '/assets/usecases/art-quick.svg', aspect: '16/10', type: 'image' },
+  'usecase-art-homework': { src: '/assets/usecases/art-homework.svg', aspect: '16/10', type: 'image' },
+  'usecase-art-exam': { src: '/assets/usecases/art-exam.svg', aspect: '16/10', type: 'image' },
+  'usecase-art-checkins': { src: '/assets/usecases/art-checkins.svg', aspect: '16/10', type: 'image' },
+
+  // UI Icons
+  'ui-chevron-down': { src: '/assets/ui/chevron-down.svg', width: 16, height: 16, type: 'image' },
+  'ui-copy': { src: '/assets/ui/copy.svg', width: 16, height: 16, type: 'image' },
+  'ui-download': { src: '/assets/ui/download.svg', width: 16, height: 16, type: 'image' },
+  'ui-upload': { src: '/assets/ui/upload.svg', width: 16, height: 16, type: 'image' },
+  'ui-edit': { src: '/assets/ui/edit.svg', width: 16, height: 16, type: 'image' },
+  'ui-trash': { src: '/assets/ui/trash.svg', width: 16, height: 16, type: 'image' },
+  'ui-warning': { src: '/assets/ui/warning.svg', width: 16, height: 16, type: 'image' },
+  'ui-check': { src: '/assets/ui/check.svg', width: 16, height: 16, type: 'image' },
+  'ui-close': { src: '/assets/ui/close.svg', width: 16, height: 16, type: 'image' },
+  'ui-clock': { src: '/assets/ui/clock.svg', width: 16, height: 16, type: 'image' },
+  'ui-file-pdf': { src: '/assets/ui/file-pdf.svg', width: 20, height: 20, type: 'image' },
+  'ui-file-docx': { src: '/assets/ui/file-docx.svg', width: 20, height: 20, type: 'image' },
+  'ui-file-txt': { src: '/assets/ui/file-txt.svg', width: 20, height: 20, type: 'image' },
+
+  // Empty & System States
+  'empty-classes': { src: '/assets/empty/classes.svg', width: 160, height: 160, type: 'image' },
+  'empty-documents': { src: '/assets/empty/documents.svg', width: 160, height: 160, type: 'image' },
+  'empty-quizzes': { src: '/assets/empty/quizzes.svg', width: 160, height: 160, type: 'image' },
+  'empty-assignments': { src: '/assets/empty/assignments.svg', width: 160, height: 160, type: 'image' },
+  'empty-members': { src: '/assets/empty/members.svg', width: 160, height: 160, type: 'image' },
+  'empty-progress': { src: '/assets/empty/progress.svg', width: 160, height: 160, type: 'image' },
+  'system-403': { src: '/assets/system/403.svg', width: 240, height: 180, type: 'image' },
+  'system-404': { src: '/assets/system/404.svg', width: 240, height: 180, type: 'image' },
+}
+

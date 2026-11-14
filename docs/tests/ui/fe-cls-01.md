@@ -1,0 +1,12 @@
+# FE-CLS-01 — Lớp học: danh sách, khung lớp, thành viên, rời/xóa
+
+[Danh mục kiểm thử UI](README.md) · [Plan FE-CLS-01](../../../plans/ui/fe-cls-01-classes.md)
+
+**Nguồn kết quả mong đợi** · [Spec](../../../Spec.md) CL-01..06, §9.1 nhóm 3-4, mockup `01-class-list.png`; [ui-spec](../../../docs/ui-spec.md) §5.
+
+| Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
+|---|---|---|---|
+| `TC-FE-CLS-01-01` | Teacher đăng nhập | Tạo lớp với tên hợp lệ; rồi để trống tên | Lớp mới có Join Code 6 ký tự. Để trống báo lỗi dưới trường. |
+| `TC-FE-CLS-01-02` | Student chưa vào lớp B | Nhập mã lớp B bằng chữ thường; rồi nhập mã sai | Vào được lớp (mã chuẩn hóa). Mã sai báo lỗi. |
+| `TC-FE-CLS-01-03` | Lớp A có học sinh đã làm bài | Teacher xóa học sinh đó; Student đó bấm Rời lớp | Cả hai báo `409` có lý do, tư cách thành viên giữ nguyên. |
+| `TC-FE-CLS-01-04` | Lớp A có dữ liệu, lớp B trống | Teacher xóa lớp A rồi lớp B | Lớp A bị chặn với lý do. Lớp B xóa được. |

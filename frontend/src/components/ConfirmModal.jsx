@@ -1,26 +1,16 @@
 import { useEffect } from 'react'
+import { STRINGS } from '../constants/strings.js'
 
 /**
- * Confirmation modal — Spec §5.4 / §9.2.
- * Shared by all delete and submit actions (Spec §5.4).
- *
- * Props:
- *   open      — boolean
- *   title     — modal title
- *   message   — explanation text
- *   confirmLabel — confirm button text (default "Xác nhận")
- *   cancelLabel  — cancel button text (default "Hủy")
- *   danger    — red confirm button (delete actions)
- *   onConfirm — called on confirm
- *   onCancel  — called on cancel / backdrop click / Esc
- *   loading   — disable buttons while processing
+ * Confirmation modal — Spec §5.4, §9.2
+ * Shared by delete, leave, and submit confirmations.
  */
 export default function ConfirmModal({
   open,
-  title = 'Xác nhận',
+  title = STRINGS.common.confirm,
   message,
-  confirmLabel = 'Xác nhận',
-  cancelLabel = 'Hủy',
+  confirmLabel = STRINGS.common.confirm,
+  cancelLabel = STRINGS.common.cancel,
   danger = false,
   onConfirm,
   onCancel,
@@ -48,6 +38,7 @@ export default function ConfirmModal({
         {message && <p className="modal-message">{message}</p>}
         <div className="modal-actions">
           <button
+            type="button"
             className="btn btn-secondary"
             onClick={onCancel}
             disabled={loading}
@@ -55,11 +46,12 @@ export default function ConfirmModal({
             {cancelLabel}
           </button>
           <button
+            type="button"
             className={danger ? 'btn btn-danger' : 'btn btn-primary'}
             onClick={onConfirm}
             disabled={loading}
           >
-            {loading ? 'Đang xử lý...' : confirmLabel}
+            {loading ? STRINGS.common.processing : confirmLabel}
           </button>
         </div>
       </div>

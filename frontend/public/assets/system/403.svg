@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" fill="none" font-family="system-ui, sans-serif">
+  <rect x="20" y="15" width="200" height="150" rx="20" fill="#FFF0E5"/>
+  <circle cx="120" cy="82" r="46" fill="#FFFFFF" stroke="#FF6B00" stroke-width="3"/>
+  <!-- Padlock -->
+  <path d="M107 76V67a13 13 0 0 1 26 0v9" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+  <rect x="100" y="76" width="40" height="30" rx="6" fill="#FF6B00"/>
+  <circle cx="120" cy="89" r="3.5" fill="#FFFFFF"/>
+  <line x1="120" y1="92" x2="120" y2="98" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="86" y="136" width="68" height="22" rx="11" fill="#1F2937"/>
+  <text x="120" y="151" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">403 FORBIDDEN</text>
+</svg>

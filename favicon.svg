@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Trang sách trái -->
+  <path d="M4 7 C10 7, 13 9, 15 11 L15 26 C13 24, 10 22, 4 22 Z" fill="#FF6B00" />
+  
+  <!-- Trang sách phải -->
+  <path d="M28 7 C22 7, 19 9, 17 11 L17 26 C19 24, 22 22, 28 22 Z" fill="#FF6B00" />
+  
+  <!-- Gáy sách hình chữ nhật -->
+  <rect x="14.5" y="10.5" width="3" height="15.5" rx="0.8" fill="#D44B00" />
+</svg>

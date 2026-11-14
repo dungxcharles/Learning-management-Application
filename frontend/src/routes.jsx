@@ -1,45 +1,72 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
+import { authService } from './services/authService.js'
 
-// Public pages (Spec §9.1 group 1)
+// Pages
+import WelcomePage from './pages/WelcomePage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
-
-// Auth-required pages (Spec §9.1 groups 2-4)
 import ProfilePage from './pages/ProfilePage.jsx'
 import ClassListPage from './pages/ClassListPage.jsx'
 import ClassDetailPage from './pages/ClassDetailPage.jsx'
+import ForbiddenPage from './pages/ForbiddenPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import DemoStatesPage from './pages/DemoStatesPage.jsx'
 
 /**
- * Route map per Spec §9.1 / U-18.
- *
- * Public:
- *   /login, /register (switch between each other)
- *
- * Auth required (wrapped in <Layout/>):
- *   /profile          — group 2: profile
- *   /classes          — group 3/4: home = class list
- *   /classes/:id/*    — class-scoped, 4 horizontal tabs:
- *                       Documents | Quiz | Assignment | Members/Progress
- *
- * Catch-all * → redirect to /classes
+ * Route guards — ui-spec §5
+ */
+export function RequireAuth({ children }) {
+  const user = authService.getCurrentUser()
+  const location = useLocation()
+
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  return children
+}
+
+export function RequireRole({ role, children }) {
+  const user = authService.getCurrentUser()
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+  if (user.role !== role) {
+    return <Navigate to="/403" replace />
+  }
+  return children
+}
+
+/**
+ * Application Routes
  */
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* Public */}
+      {/* Public Pages */}
+      <Route path="/" element={<WelcomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/403" element={<ForbiddenPage />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="/demo-states" element={<DemoStatesPage />} />
 
-      {/* Auth required */}
-      <Route element={<Layout />}>
+      {/* Authenticated Pages wrapped in Layout */}
+      <Route
+        element={
+          <RequireAuth>
+            <Layout />
+          </RequireAuth>
+        }
+      >
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/classes" element={<ClassListPage />} />
         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
       </Route>
 
       {/* Catch-all */}
-      <Route path="*" element={<Navigate to="/classes" replace />} />
+      <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
   )
 }
