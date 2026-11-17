@@ -471,3 +471,9 @@ File: `frontend/src/components/Layout.jsx`
 | AU-02.05 | Bỏ qua (frontend) |
 | AC-AU-02 (kiểm chứng) | PASS |
 | **AU-02 (backend)** | **HOÀN TẤT** |
+
+### AU-01 (fix sau review) — 2026-11-18 01:41:18 (UTC+0700)
+- Review độc lập phát hiện: register lưu username không trim ("  spaceduser  "
+  vào DB nguyên space → dead account, không login được bằng cách nào).
+- Đã sửa AuthService.register(): trim().toLowerCase(). Thêm test
+  usernameWithSpacesTrimmedBeforeSave. mvn test: 32 tests, 0 failures, 0 errors (31 cũ + 1 mới) — BUILD SUCCESS.

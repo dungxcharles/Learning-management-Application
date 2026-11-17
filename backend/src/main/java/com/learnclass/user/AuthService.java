@@ -53,7 +53,7 @@ public class AuthService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
-        String username = req.username().toLowerCase();
+        String username = req.username().trim().toLowerCase();
 
         // Pre-check (fast path); race condition handled by unique constraint → DataIntegrityViolationException
         if (userRepository.existsByUsername(username)) {

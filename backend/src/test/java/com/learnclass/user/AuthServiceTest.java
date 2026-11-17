@@ -130,4 +130,13 @@ class AuthServiceTest {
         assertEquals(400, ex.status());
         assertTrue(ex.fieldErrors().containsKey("password"));
     }
+
+    @Test
+    void usernameWithSpacesTrimmedBeforeSave() {
+        UserResponse res = authService.register(
+                new RegisterRequest("  spaceduser  ", "secret123", "secret123", "Space User", "STUDENT"));
+        assertEquals("spaceduser", res.username());
+        assertTrue(userRepository.findByUsername("spaceduser").isPresent(),
+                "Username phải được trim trước khi lưu");
+    }
 }
