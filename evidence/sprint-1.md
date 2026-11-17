@@ -429,3 +429,45 @@ File: `frontend/src/components/Layout.jsx`
 | AU-01.05 | Bỏ qua (frontend) |
 | AU-01.06 | PASS (AC-AU-01 đạt đủ) |
 | **AU-01 (backend)** | **HOÀN TẤT** |
+
+## AU-02 — Đăng nhập và cấp JWT (backend) — 2026-11-18 01:34:58 (UTC+0700)
+
+### Phạm vi thực hiện
+- Thực hiện AU-02.01 → AU-02.03 + kiểm chứng AC-AU-02. Bỏ qua AU-02.04 (nối form) và AU-02.05 (định tuyến theo role) — việc frontend.
+- Files mới/sửa (đúng phạm vi giao): `config/JwtService.java` (mới), `config/SecurityConfig.java` (thêm @Bean BCryptPasswordEncoder dùng chung), `user/dto/LoginRequest.java`, `user/dto/LoginResponse.java` (mới), `user/AuthService.java` (thêm login(), inject encoder bean), `user/AuthController.java` (thêm POST /auth/login), `backend/src/test/java/com/learnclass/user/AuthServiceLoginTest.java` (mới).
+- Không sửa: Spec.md, AGENTS.md, frontend/**, schema.sql, docs/api.md (hợp đồng khớp, không cần sửa).
+
+### AU-02.01 — Chuẩn hóa username
+- Login dùng cùng quy tắc register: trim + lowercase trước khi `findByUsername`.
+
+### AU-02.02 — Đối chiếu mật khẩu
+- `passwordEncoder.matches(raw, hash)` (BCrypt bean chung). Sai password HOẶC user không tồn tại đều trả 401 `AUTH_INVALID` với CÙNG một message "Tên đăng nhập hoặc mật khẩu không đúng" — không tiết lộ tài khoản có tồn tại hay không. Thiếu trường → 400 fieldErrors.
+
+### AU-02.03 — Ký JWT HS256 (jjwt 0.12.6)
+- `JwtService.issueToken(user)`: claims `userId, username, role, tokenVersion` lấy theo bản ghi DB hiện hành; `exp = now + app.jwt.expiration-ms` (mặc định 86400000 = 24h); ký HS256 bằng `app.jwt.secret` (dev default ≥ 256-bit).
+- Response 200: `{ accessToken, user: {id, username, displayName, role, tokenVersion, createdAt} }` — không chứa password/hash.
+
+### Kết quả test — `mvn test`
+- **31 tests, 0 failures, 0 errors — BUILD SUCCESS** (AuthServiceLoginTest 6 mới, AuthServiceTest 11, FileValidatorTest 7, FileStorageServiceTest 6, context 1).
+- AuthServiceLoginTest: login đúng → token parse được, claims khớp DB (userId/username/role/tokenVersion); username hoa + khoảng trắng vẫn login được; sai password → 401; user không tồn tại → 401 cùng message; thiếu trường → 400 fieldErrors; tokenVersion claim = giá trị DB hiện tại (test bump token_version lên 2 → claim = 2).
+
+### Kiểm chứng AC-AU-02 bằng curl thật (backend port 8080, 2026-11-17T18:34:58Z)
+
+| Kịch bản | Mong đợi | Thực tế | Kết quả |
+|---|---|---|---|
+| Login hợp lệ (loginteacher/secret123) | 200 + accessToken | 200, payload: {"sub":"loginteacher","userId":17,"username":"loginteacher","role":"TEACHER","tokenVersion":1,"iat":...,"exp":...} (exp-iat = 86400s = 24h) | PASS |
+| Username hoa + space ("  LOGINTEACHER ") | 200 | 200 | PASS |
+| Sai password | 401 AUTH_INVALID | 401 {"errorCode":"AUTH_INVALID","message":"Tên đăng nhập hoặc mật khẩu không đúng"} | PASS |
+| User không tồn tại | 401, cùng message với sai password | 401, message y hệt case sai password | PASS |
+| Thiếu trường | 400 fieldErrors | 400 {"fieldErrors":{"username":...,"password":...}} | PASS |
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| AU-02.01 | PASS |
+| AU-02.02 | PASS |
+| AU-02.03 | PASS |
+| AU-02.04 | Bỏ qua (frontend) |
+| AU-02.05 | Bỏ qua (frontend) |
+| AC-AU-02 (kiểm chứng) | PASS |
+| **AU-02 (backend)** | **HOÀN TẤT** |

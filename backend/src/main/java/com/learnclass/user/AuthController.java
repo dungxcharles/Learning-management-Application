@@ -1,5 +1,7 @@
 package com.learnclass.user;
 
+import com.learnclass.user.dto.LoginRequest;
+import com.learnclass.user.dto.LoginResponse;
 import com.learnclass.user.dto.RegisterRequest;
 import com.learnclass.user.dto.UserResponse;
 import org.springframework.http.HttpStatus;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.*;
  * Auth endpoints — /api/v1/auth/** (public, no JWT required per docs/api.md).
  *
  * POST /auth/register — AU-01. Returns 201 + UserResponse (no password/hash).
+ * POST /auth/login    — AU-02. Returns 200 + { accessToken, user } (AC-AU-02).
  */
 @RestController
 @RequestMapping("/auth")
@@ -25,5 +28,10 @@ public class AuthController {
     public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest request) {
         UserResponse response = authService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest request) {
+        return ResponseEntity.ok(authService.login(request));
     }
 }

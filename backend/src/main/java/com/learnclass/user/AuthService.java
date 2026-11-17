@@ -1,6 +1,9 @@
 package com.learnclass.user;
 
 import com.learnclass.common.BusinessException;
+import com.learnclass.config.JwtService;
+import com.learnclass.user.dto.LoginRequest;
+import com.learnclass.user.dto.LoginResponse;
 import com.learnclass.user.dto.RegisterRequest;
 import com.learnclass.user.dto.UserResponse;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -33,10 +36,14 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public AuthService(UserRepository userRepository) {
+    public AuthService(UserRepository userRepository,
+                       BCryptPasswordEncoder passwordEncoder,
+                       JwtService jwtService) {
         this.userRepository = userRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @Transactional
@@ -66,6 +73,39 @@ public class AuthService {
                     Map.of("username", "Tên đăng nhập đã tồn tại"));
         }
         return UserResponse.from(user);
+    }
+
+    /**
+     * AU-02 login (AC-AU-02).
+     *
+     * AU-02.01: username normalized exactly like register (trim + lowercase).
+     * AU-02.02: BCrypt matches; wrong credentials AND unknown user return the SAME
+     *           401 AUTH_INVALID message — never reveal whether the account exists.
+     * AU-02.03: JWT HS256 with claims userId/username/role/tokenVersion read from the
+     *           current DB row; response never contains password/hash.
+     */
+    @Transactional(readOnly = true)
+    public LoginResponse login(LoginRequest req) {
+        Map<String, String> errors = new LinkedHashMap<>();
+        if (req.username() == null || req.username().isBlank()) {
+            errors.put("username", "Tên đăng nhập không được để trống");
+        }
+        if (req.password() == null || req.password().isEmpty()) {
+            errors.put("password", "Mật khẩu không được để trống");
+        }
+        if (!errors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        }
+
+        String username = req.username().trim().toLowerCase();
+
+        User user = userRepository.findByUsername(username).orElse(null);
+        if (user == null || !passwordEncoder.matches(req.password(), user.getPasswordHash())) {
+            throw new BusinessException(401, "AUTH_INVALID", "Tên đăng nhập hoặc mật khẩu không đúng");
+        }
+
+        String token = jwtService.issueToken(user);
+        return new LoginResponse(token, UserResponse.from(user));
     }
 
     private Map<String, String> validate(RegisterRequest req) {

@@ -91,3 +91,13 @@ Next action: Prototype hoàn chỉnh, sẵn sàng nghiệm thu hoặc kết nố
 **AU-01 (backend) HOÀN TẤT**
 
 Next action: AU-02 (đăng nhập / JWT)
+
+---
+
+- AU-02 (backend: AU-02.01→02.03, bỏ AU-02.04/02.05 frontend): PASS - 2026-11-18 01:34:58 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#au-02](evidence/sprint-1.md#au-02)
+  - 31/31 tests pass (AuthServiceLoginTest 6 mới). Curl AC-AU-02: login hợp lệ → 200 + JWT HS256 claims {userId, username, role, tokenVersion} khớp DB, exp 24h; username hoa/space vẫn login được; sai password và user không tồn tại → 401 AUTH_INVALID cùng một message (không tiết lộ); thiếu trường → 400 fieldErrors. BCryptPasswordEncoder đã tách thành @Bean chung (register + login).
+
+**AU-02 (backend) HOÀN TẤT**
+
+Next action: AU-04 (JWT filter + phân quyền backend)
