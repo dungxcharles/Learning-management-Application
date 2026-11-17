@@ -3,12 +3,22 @@ import { classService } from '../../services/classService.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
+import AssetImage from '../AssetImage.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+function getMemberInitials(name) {
+  if (!name) return 'ST'
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+  }
+  return name.slice(0, 2).toUpperCase()
+}
+
 /**
- * MembersTab — ui-spec §5, §6.2, FE-CLS-01.04
- * Teacher view of enrolled students with remove action.
+ * MembersTab — ui-spec §6.7, FE-VIS-02.04
+ * Teacher view of enrolled students using the standard table card design.
  */
 export default function MembersTab({ classId }) {
   const { showToast } = useToast()
@@ -73,35 +83,60 @@ export default function MembersTab({ classId }) {
       {members.length === 0 ? (
         <EmptyState message={STRINGS.classes.emptyMembers} slot="empty-members" />
       ) : (
-        <div className="content-card" style={{ padding: 0, overflow: 'hidden' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
+        <div className="table-card">
+          <table className="data-table">
             <thead>
-              <tr style={{ backgroundColor: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
-                <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.student}</th>
-                <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.username}</th>
-                <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.classes.joinedAt}</th>
-                <th style={{ padding: '12px 20px', fontWeight: 600, textAlign: 'right' }}>{STRINGS.common.actions}</th>
+              <tr>
+                <th>{STRINGS.progress.table.student}</th>
+                <th>{STRINGS.progress.table.username}</th>
+                <th>{STRINGS.classes.joinedAt}</th>
+                <th style={{ textAlign: 'right' }}>{STRINGS.common.actions}</th>
               </tr>
             </thead>
             <tbody>
               {members.map((m) => (
-                <tr key={m.username} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                  <td style={{ padding: '14px 20px', fontWeight: 600, color: 'var(--color-text)' }}>
-                    {m.displayName}
+                <tr key={m.username}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                      <div
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: 'var(--radius-full)',
+                          backgroundColor: 'var(--color-accent-tint)',
+                          color: 'var(--color-accent)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                        }}
+                      >
+                        {getMemberInitials(m.displayName)}
+                      </div>
+                      <span style={{ fontWeight: 600, color: 'var(--color-text)' }}>
+                        {m.displayName}
+                      </span>
+                    </div>
                   </td>
-                  <td style={{ padding: '14px 20px', color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
+                  <td style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
                     {m.username}
                   </td>
-                  <td style={{ padding: '14px 20px', color: 'var(--color-text-muted)' }}>
-                    {new Date(m.joinedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                  <td style={{ color: 'var(--color-text-muted)' }}>
+                    {new Date(m.joinedAt).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
                   </td>
-                  <td style={{ padding: '14px 20px', textAlign: 'right' }}>
+                  <td style={{ textAlign: 'right' }}>
                     <button
                       type="button"
                       className="btn btn-secondary"
+                      style={{ padding: '6px 12px', fontSize: '13px', color: 'var(--color-danger)' }}
                       onClick={() => setRemoveTarget(m)}
-                      style={{ fontSize: '12px', padding: '4px 10px', color: 'var(--color-danger)' }}
                     >
+                      <AssetImage slot="ui-trash" alt="" width={14} height={14} />
                       Remove
                     </button>
                   </td>
@@ -112,12 +147,13 @@ export default function MembersTab({ classId }) {
         </div>
       )}
 
-      {/* Remove Confirmation Modal */}
+      {/* Remove Confirmation */}
       <ConfirmModal
         open={Boolean(removeTarget)}
-        title={STRINGS.classes.removeMemberConfirmTitle}
-        message={STRINGS.classes.removeMemberConfirmMsg}
-        confirmLabel="Remove Student"
+        title="Remove Student"
+        message={`Are you sure you want to remove ${removeTarget?.displayName} from this class?`}
+        confirmLabel="Remove"
+        cancelLabel={STRINGS.common.cancel}
         danger
         loading={removeLoading}
         onConfirm={handleRemoveConfirm}
@@ -126,4 +162,3 @@ export default function MembersTab({ classId }) {
     </div>
   )
 }
-

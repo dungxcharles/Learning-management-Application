@@ -14,6 +14,8 @@ Gợi ý định dạng: icon `.svg` (đơn sắc để nền tint đổi màu �
 
 ## Welcome
 
+Khối lời chứng thực (`FE-WEL-07`) **không cần ảnh**: chữ cái đầu của nhân vật vẽ bằng CSS.
+
 | Slot | Đường dẫn | Kích thước | Ghi chú |
 |---|---|---|---|
 | `hero-chip-classes` `-documents` `-quizzes` `-assignments` `-grading` `-progress` | `hero/chip-<tên>.svg` | 24 × 24 | 6 chip ở Hero |
@@ -42,3 +44,17 @@ Kích thước 16 × 16 hoặc 20 × 20, đơn sắc.
 |---|---|---|
 | `empty-classes` `-documents` `-quizzes` `-assignments` `-members` `-progress` | `empty/<tên>.svg` | 160 × 160 |
 | `system-403` `system-404` | `system/403.svg`, `system/404.svg` | 240 × 180 |
+
+## Điều hướng và giao diện bám mockup (`FE-VIS`)
+
+Icon 20 × 20, đơn sắc, thêm vào `src/assets/manifest.js` ở step `FE-VIS-01.01`.
+
+| Slot | Đường dẫn | Dùng ở |
+|---|---|---|
+| `nav-classes` `nav-documents` `nav-quizzes` `nav-assignments` `nav-members` `nav-progress` | `nav/<tên>.svg` | Mục sidebar |
+| `nav-profile` `nav-logout` | `nav/profile.svg`, `nav/logout.svg` | Cuối sidebar |
+| `ui-back` | `ui/back.svg` | Nút quay lại ở `PageHeader` |
+| `ui-more` | `ui/more.svg` | Nút menu thao tác trên hàng |
+| `ui-calendar` | `ui/calendar.svg` | Deadline, ô chọn ngày |
+| `ui-attach` | `ui/attach.svg` | Ô chọn file nộp bài |
+| `ui-check-circle` | `ui/check-circle.svg` | Thẻ kết quả Quiz |

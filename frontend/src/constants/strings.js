@@ -11,6 +11,10 @@ export const STRINGS = {
   },
 
   welcome: {
+    testimonials: {
+      title: 'Trusted by teachers and students',
+      description: 'Teachers and students use LearnClass for lessons, quizzes and assignments.',
+    },
     nav: {
       features: 'Features',
       useCases: 'Use cases',

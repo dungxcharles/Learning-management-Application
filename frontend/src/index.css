@@ -1,4 +1,5 @@
 @import './styles/tokens.css';
+@import './styles/app.css';
 
 /* LearnClass global stylesheet — ui-spec §4.4, §4.5, §4.6 */
 
@@ -370,6 +371,21 @@ button {
 @keyframes floatSlow {
   0% { transform: translateY(0); }
   100% { transform: translateY(-10px); }
+}
+
+/* Testimonials marquee animations (FE-WEL-07) */
+@keyframes marqueeLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-row:hover .marquee-track {
+  animation-play-state: paused;
 }
 
 /* FAQ Answer clamp for ≥1024px (ui-spec §6.1 FE-WEL-05) */

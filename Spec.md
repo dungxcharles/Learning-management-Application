@@ -2,7 +2,7 @@
 
 **Trạng thái:** Bản đặc tả hoàn chỉnh (Baseline v2.0) — Đã chốt quyết định kỹ thuật và nghiệp vụ để triển khai  
 **Nguồn:** Spec-prototype phiên bản 1.0 (30/10/2026) kết hợp chuẩn hóa kiến trúc hệ thống  
-**Bổ sung UI/UX (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-07` ở mục 14, do người phụ trách UI/UX chốt. Chi tiết giao diện prototype: `docs/ui-spec.md`.  
+**Bổ sung UI/UX (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-09` ở mục 14, do người phụ trách UI/UX chốt. Chi tiết giao diện prototype: `docs/ui-spec.md`.  
 **Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần  
 **Công nghệ cốt lõi:** Java Spring Boot, Spring Security + JWT, PostgreSQL, React.js, Docker (môi trường phát triển)
 
@@ -379,7 +379,7 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 | Nhóm màn hình | Các thành phần và chức năng tương tác chính |
 | :--- | :--- |
-| **0. Welcome (Public)** | Trang giới thiệu tại `/` (Chốt FE-D-03): Navbar, Hero, giới thiệu tính năng (chuyển đổi từng mục kèm video/mô phỏng), lợi ích nổi bật, các tình huống sử dụng, câu hỏi thường gặp (FAQ) và Footer. Nút **Sign in** tới `/login`, nút **Get started** tới `/register`. Chỉ nêu tính năng LearnClass có thật (Chốt FE-D-04). Chi tiết: `docs/ui-spec.md` §6.1. |
+| **0. Welcome (Public)** | Trang giới thiệu tại `/` (Chốt FE-D-03): Navbar, Hero, lời chứng thực của giáo viên và học sinh (nội dung mẫu, Chốt FE-D-08), giới thiệu tính năng (chuyển đổi từng mục kèm video/mô phỏng), lợi ích nổi bật, các tình huống sử dụng, câu hỏi thường gặp (FAQ) và Footer. Nút **Sign in** tới `/login`, nút **Get started** tới `/register`. Chỉ nêu tính năng LearnClass có thật (Chốt FE-D-04). Chi tiết: `docs/ui-spec.md` §6.1. |
 | **1. Public (Xác thực)** | Màn hình Đăng nhập và Đăng ký tài khoản (chọn Role `Teacher`/`Student`), chuyển đổi qua lại. |
 | **2. Hồ sơ cá nhân** | Xem `Username`, `Role`; form cập nhật `Display Name`; form Đổi mật khẩu. |
 | **3. Quản lý lớp (Teacher)** | Danh sách các lớp sở hữu, nút Tạo lớp mới (Modal). Trang chi tiết lớp hiển thị mã `Join Code` (có nút Copy), thông tin lớp và tab Quản lý danh sách học sinh (kèm nút Xóa thành viên). |
@@ -424,14 +424,16 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 * Hỗ trợ các trình duyệt hiện đại: Google Chrome, Microsoft Edge, Mozilla Firefox (2 phiên bản mới nhất).  
 * Mọi trường nhập liệu trong form phải có nhãn `<label>` rõ ràng; các trạng thái bài làm (`Submitted`, `Missing`, `Graded`, `Expired`) phải hiển thị bằng cả **chữ (Text Badge)** kết hợp màu sắc, không chỉ dùng mỗi màu sắc đơn thuần.
 
-### **9.6. Prototype giao diện (Chốt FE-D-01 đến FE-D-07)**
+### **9.6. Prototype giao diện (Chốt FE-D-01 đến FE-D-09)**
 
 * **Mock data (`FE-D-01`):** Giai đoạn prototype giao diện chạy hoàn toàn bằng dữ liệu mock thông qua `src/services`, không gọi HTTP thật. Mock phải thực thi các quy tắc nghiệp vụ trong tài liệu này (ví dụ `409` khi xóa lớp còn dữ liệu).  
 * **Ngôn ngữ (`FE-D-02`):** Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ. Các câu cố định tiếng Việt ở mục 9.3 và 9.4 hiển thị bằng bản tiếng Anh tại `docs/ui-spec.md` §6.4. Tài liệu `.md` của dự án giữ tiếng Việt.  
-* **Nội dung Welcome (`FE-D-04`):** Chỉ nêu tính năng có thật. Không nhắc AI, email, thanh toán, ứng dụng di động, tích hợp LMS ngoài, tuân thủ GDPR hay mã hóa; không có khối khách hàng/lời chứng thực, quyền riêng tư, bảng giá, liên hệ (theo mục 3.3).  
+* **Nội dung Welcome (`FE-D-04`):** Chỉ nêu tính năng có thật. Không nhắc AI, email, thanh toán, ứng dụng di động, tích hợp LMS ngoài, tuân thủ GDPR hay mã hóa; không có logo khách hàng, quyền riêng tư, bảng giá, liên hệ (theo mục 3.3).  
 * **Không icon (`FE-D-05`):** Không dùng thư viện icon, emoji hay ký tự biểu tượng. Mọi vị trí cần icon dùng ô ảnh (`AssetImage`) trỏ tới đường dẫn cố định để nhóm bổ sung ảnh sau; danh sách tại `docs/ui-assets.md`. Hình trang trí của animation (nét gạch chân, khung vẽ bằng SVG) và spinner CSS thuần không tính là icon.  
 * **Công nghệ và chuyển động (`FE-D-06`):** Không thêm dependency vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`; tôn trọng `prefers-reduced-motion`.  
 * **Truy cập demo (`FE-D-07`):** Màn hình Đăng nhập có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò khi review prototype.
+* **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.  
+* **Bám mockup, giữ bảng màu (`FE-D-09`):** Các màn hình có ảnh trong `docs/mockups/` bám theo bố cục của ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css`; không dùng màu tím của ảnh. Mockup chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec thì theo Spec (bảng đối chiếu ở `docs/ui-spec.md` §6.7).  
 
 ---
 
@@ -624,7 +626,7 @@ Toàn bộ các tiêu chí dưới đây là điều kiện bắt buộc (**Must
 
 ## **14. Bảng truy vết các quyết định nghiệp vụ & kỹ thuật đã chốt**
 
-Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-21`) và 8 đề xuất (`P-01` đến `P-08`) ở phiên bản trước đã được giải quyết dứt điểm trong tài liệu này. Bổ sung ngày 14/11/2026: các quyết định giao diện `FE-D-01` đến `FE-D-07` do người phụ trách UI/UX chốt.
+Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-21`) và 8 đề xuất (`P-01` đến `P-08`) ở phiên bản trước đã được giải quyết dứt điểm trong tài liệu này. Bổ sung ngày 14/11/2026: các quyết định giao diện `FE-D-01` đến `FE-D-09` do người phụ trách UI/UX chốt.
 
 | Mã cũ | Vấn đề trước đây | Quyết định đã chốt trong bản Baseline v2.0 | Mục tham chiếu |
 | :--- | :--- | :--- | :--- |
@@ -649,10 +651,12 @@ Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-2
 | **FE-D-01** | Prototype giao diện không có backend | Giai đoạn prototype chạy bằng dữ liệu mock qua `src/services`, không gọi HTTP thật; mock thực thi các quy tắc nghiệp vụ của tài liệu này. | `9.6`, `docs/ui-spec.md` §4.1 |
 | **FE-D-02** | Ngôn ngữ giao diện | Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ; các câu cố định ở `9.3`, `9.4` dùng bản tiếng Anh. Tài liệu `.md` giữ tiếng Việt. | `9.3`, `9.4`, `9.6`, `docs/ui-spec.md` §6.4 |
 | **FE-D-03** | Trang giới thiệu cho người dùng chưa đăng nhập | Thêm trang Welcome tại `/` (nhóm màn hình 0, public). Sau đăng nhập trang chủ vẫn là Danh sách lớp học. | `9.1`, `U-18` |
-| **FE-D-04** | Nội dung trang Welcome | Chỉ nêu tính năng có thật; không AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR/mã hóa; không khối khách hàng, quyền riêng tư, bảng giá, liên hệ. | `3.3`, `9.6` |
+| **FE-D-04** | Nội dung trang Welcome | Chỉ nêu tính năng có thật; không AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR/mã hóa; không logo khách hàng, quyền riêng tư, bảng giá, liên hệ. | `3.3`, `9.6` |
 | **FE-D-05** | Icon và hình ảnh | Không dùng icon; dùng ô ảnh `AssetImage` trỏ tới đường dẫn cố định để bổ sung ảnh sau. | `9.6`, `docs/ui-assets.md` |
 | **FE-D-06** | Dependency và animation | Không thêm dependency frontend; animation bằng CSS và `IntersectionObserver`, tôn trọng `prefers-reduced-motion`. | `9.6`, `docs/ui-spec.md` §4.5 |
 | **FE-D-07** | Cách review prototype | Màn hình Đăng nhập có nút Demo as Teacher / Demo as Student. | `9.6` |
+| **FE-D-08** | Lời chứng thực trên Welcome | Có khối Trusted by teachers and students gồm 24 nhân vật hư cấu (nội dung mẫu, tên không dấu, không nêu trường/doanh nghiệp có thật), hai hàng trôi ngược chiều rất chậm. Thay bằng nội dung thật hoặc gỡ khối trước khi công khai. | `9.1`, `9.6`, `docs/ui-spec.md` §6.1 |
+| **FE-D-09** | Bám mockup nhưng giữ bảng màu | Màn hình có ảnh trong `docs/mockups/` bám bố cục ảnh; giữ nguyên bảng màu hiện tại (không dùng màu tím); chỗ ảnh mâu thuẫn Spec thì theo Spec. | `9.6`, `docs/ui-spec.md` §6.7 |
 
 ---
 

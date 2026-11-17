@@ -18,10 +18,12 @@ Các quyết định dưới đây do người phụ trách UI/UX chốt và **�
 | `FE-D-01` | Prototype dùng **mock data**, không backend. | Mọi trang gọi `src/services/*`, các service này đọc `src/mock/db.js`. |
 | `FE-D-02` | **Giao diện chỉ có tiếng Anh.** Không có công tắc ngôn ngữ. Tài liệu `.md` vẫn viết tiếng Việt. | Ghi đè các câu cố định tiếng Việt ở Spec §9.3, §9.4 (bản dịch ở §6.4). |
 | `FE-D-03` | Thêm trang **Welcome tại `/`** (public) làm nhóm màn hình 0. | Đã thêm nhóm 0 vào Spec §9.1 (trước đó nhóm Public chỉ có Đăng nhập/Đăng ký). |
-| `FE-D-04` | Welcome chỉ nói về tính năng LearnClass **có thật**. Không nhắc AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR, mã hóa. **Không có** khối khách hàng/testimonial, quyền riêng tư, bảng giá, liên hệ. | Theo Spec §3.3 (Out of Scope). |
+| `FE-D-04` | Welcome chỉ nói về tính năng LearnClass **có thật**. Không nhắc AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR, mã hóa. **Không có** logo khách hàng, quyền riêng tư, bảng giá, liên hệ. Lời chứng thực chỉ là nội dung mẫu theo `FE-D-08`. | Theo Spec §3.3 (Out of Scope). |
 | `FE-D-05` | **Không dùng icon.** Không thư viện icon, không emoji, không glyph (như dấu tick, cảnh báo, mũi tên, dấu nhân). Mọi chỗ cần icon dùng ô ảnh (`AssetImage`) để người dùng thả file vào sau. | Phải thay các glyph đang có trong component UI-01 (xem plan `FE-SET-01`). |
 | `FE-D-06` | **Không thêm dependency mới** vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`. | Stack hiện có: React 18, react-router-dom 6, axios, Vite. |
 | `FE-D-07` | Trang Login có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò. | Phục vụ review prototype. |
+| `FE-D-08` | Welcome có khối **lời chứng thực** (`Trusted by teachers and students`) gồm 24 nhân vật **hư cấu**, nội dung mẫu ở [ui-sample-content.md](ui-sample-content.md). Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Thay bằng nội dung thật hoặc gỡ khối trước khi công khai. | Thêm case `FE-WEL-07`; lời trích chỉ nói về tính năng có thật. |
+| `FE-D-09` | **Bám bố cục mockup** (`docs/mockups/*.png`) cho các màn hình có ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css` (cam). Không dùng màu tím của ảnh, không đổi giá trị token màu. Ảnh chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec hoặc các quyết định khác thì theo Spec (bảng ở §6.7). | Thêm 4 case `FE-VIS-01..04`; Layout đổi từ header sang sidebar + topbar. |
 
 ## 3. Ngoài phạm vi
 
@@ -66,7 +68,7 @@ Khai báo trong `src/styles/tokens.css`, import vào `index.css`. Không viết 
 | Font | `system-ui` stack; nếu người dùng thả file font vào `public/assets/fonts/` thì khai báo `@font-face` |
 | Motion | `--ease-out`, `--dur-fast: 200ms`, `--dur-base: 500ms` |
 
-Màn hình app (sau đăng nhập) dùng cùng token, thay dần màu xanh cũ trong `index.css` bằng token.
+Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng băng** (`FE-D-09`): không sửa giá trị biến màu trong `tokens.css`, không thêm mã màu ngoài file này, không có màu tím. Khi cần thêm sắc độ, dùng biến sẵn có.
 
 ### 4.5. Animation chung
 
@@ -76,6 +78,7 @@ Màn hình app (sau đăng nhập) dùng cùng token, thay dần màu xanh cũ t
 | Khung cam vẽ ra | Như trên | 800 ms, trễ 150 ms | SVG path hơi lệch tay, viền 2px |
 | Thẻ hiện lần lượt | Lưới vào khung nhìn (≥ 20%) | 500 ms mỗi thẻ, cách nhau 120 ms | Mờ → rõ và trượt lên 16px, một lần |
 | Chip nổi ở Hero | Tải trang | 6–9 s lặp vô hạn | Lên xuống ±6px, mỗi chip nghiêng cố định (-6° đến 6°) |
+| Marquee lời chứng thực | Luôn chạy khi tải trang | 120 s (hàng trên, sang trái) và 140 s (hàng dưới, sang phải) mỗi vòng, `linear` | Lặp vô hạn, liền mạch, tạm dừng khi rê chuột |
 | Chuyển nội dung tab/radio | Bấm | 250 ms | Cross-fade |
 | Mở/đóng FAQ | Bấm | 250 ms | Đổi chiều cao, chữ nhạt hơn |
 
@@ -114,12 +117,20 @@ Tab trong lớp: Teacher thấy **Documents | Quizzes | Assignments | Members / 
 
 ### 6.1. Welcome (`/`) — nhóm `FE-WEL`
 
-Thứ tự khối: Navbar, Hero, Feature switcher, Benefits panel, Features panel, Use cases, FAQ, Footer. Phần chữ dưới đây là **bản chốt**, model không tự viết lại hay thêm ý.
+Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel, Features panel, Use cases, FAQ, Footer. Phần chữ dưới đây là **bản chốt**, model không tự viết lại hay thêm ý.
 
 **FE-WEL-01 — Navbar và Hero**
 - Navbar dính đầu trang: logo (slot `brand-logo`) + chữ **LearnClass**; liên kết **Features**, **Use cases**, **FAQ** cuộn mượt tới `#features`, `#use-cases`, `#faq`; nút **Sign in** (nền cam) tới `/login`. Không có ô chọn ngôn ngữ, Pricing, Contact.
 - Hero: tiêu đề `Run your whole class in` + từ **one place** tô cam. Mô tả: `LearnClass helps teachers share materials, run quizzes and collect assignments, while students learn and submit work in the same place.` Nút chính **Get started** tới `/register`.
 - 6 chip nổi quanh tiêu đề, mỗi chip có slot icon + chữ: `Classes`, `Documents`, `Quizzes`, `Assignments`, `Grading`, `Progress`. Hai chip làm mờ (như ảnh tham chiếu). Chip nghiêng, nổi lên xuống chậm. Ẩn chip dưới 1024px.
+
+**FE-WEL-07 — Testimonials** (`id="testimonials"`, đặt giữa Hero và Feature switcher)
+- Nội dung mẫu, nhân vật **hư cấu** (`FE-D-08`): 24 lời chứng thực ở [ui-sample-content.md](ui-sample-content.md), lưu trong `src/constants/sampleTestimonials.js`, đầu file có comment `SAMPLE CONTENT: fictional people, replace before public release`. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật.
+- Tiêu đề `Trusted by teachers and students`; mô tả `Teachers and students use LearnClass for lessons, quizzes and assignments.`
+- Hai hàng thẻ: hàng trên (12 thẻ giáo viên) trôi sang **trái**, hàng dưới (12 thẻ học sinh) trôi sang **phải**. **Rất chậm**: một vòng 120 giây (hàng trên) và 140 giây (hàng dưới), `linear`, lặp vô hạn, liền mạch (nhân đôi danh sách rồi dịch `translateX` từ 0 đến -50%). Chạy bằng CSS animation, không dùng JavaScript để dịch chuyển. Hai mép trái/phải mờ dần (`mask-image`). Rê chuột vào hàng thì hàng đó tạm dừng.
+- Thẻ rộng cố định 320px, cao bằng nhau, viền nhạt, bo góc: vòng tròn CSS chứa chữ cái đầu (không icon, không ảnh) + tên in đậm + `role, place` chữ nhạt + lời trích tối đa 4 dòng. Màu nền vòng tròn xoay vòng giữa 4 màu tint của token.
+- Bản nhân đôi để lặp phải có `aria-hidden="true"`; khối có `aria-labelledby` trỏ tới tiêu đề. Reduced-motion: không chuyển động, mỗi hàng cuộn ngang được (`overflow-x: auto`).
+- Không thêm slot ảnh nào vào [ui-assets.md](ui-assets.md).
 
 **FE-WEL-02 — Feature switcher** (`id="features"`)
 - Tiêu đề `Run a class from start to finish`, gạch chân cam dưới cụm `start to finish` **vẽ ra khi cuộn tới** (không có từ đầu). Mô tả: `From the first class code to the final grade, everything happens in one place.`
@@ -224,6 +235,36 @@ Seed phải làm **mọi trạng thái bấm ra được**, không sao chép tê
 - 1 Teacher, 3 Student (đặt tên `*_demo`; mật khẩu thỏa §5.1, ghi trong `ui-index.md`).
 - Lớp A: có học sinh, tài liệu đủ 3 loại file, Quiz Draft / Published chưa ai làm (còn sửa được) / Published đã có attempt (đã khóa) / đã quá hạn; một Quiz **Quick Check** có Time Limit 1 phút để xem đồng hồ, autosave và tự thu bài nhanh. Assignment Draft / Published chưa nộp / quá hạn có đủ 4 trạng thái `Not Submitted`, `Submitted`, `Graded`, `Missing`.
 - Lớp B: hoàn toàn trống (để thử Empty State và xóa lớp thành công).
+
+### 6.7. Bám mockup (`FE-D-09`) — nhóm `FE-VIS`
+
+Mục tiêu: các màn hình có ảnh trong [docs/mockups/](mockups/README.md) trông giống ảnh về **bố cục, tỉ lệ, khoảng cách, kiểu thành phần**, nhưng dùng **màu hiện tại**. Các case `FE-VIS-*` là **thay đổi giao diện thuần túy**: không đổi service, route, quy tắc nghiệp vụ hay chuỗi chữ, ngoại lệ duy nhất được ghi ở hàng "Quiz" của bảng dưới.
+
+| Thành phần trong ảnh | Xử lý trong LearnClass |
+|---|---|
+| Màu tím (nút, mục đang chọn, tab, viền) | Thay bằng token hiện có: nền chọn `--color-accent-tint`, thanh nhấn `--color-accent`, chữ `--color-text`. Không dùng màu tím, không đổi giá trị token. |
+| Sidebar trái: Trang chủ, Lớp học, Tài liệu, Quiz, Bài tập, Kết quả, Hồ sơ, Đăng xuất | Sidebar 240px: **Classes** (trang chủ, theo `U-18`); khi đang ở trong một lớp thì thêm nhóm theo lớp (Documents, Quizzes, Assignments; Teacher thêm Members, Progress); cuối sidebar **Profile** và **Log out**. Không có trang "Kết quả" hay "Trang chủ" riêng. |
+| Biểu tượng chuông | Bỏ (Spec không có thông báo). |
+| Ảnh đại diện + tên + mũi tên | Vòng tròn CSS chứa chữ cái đầu + tên hiển thị + chữ vai trò (`Teacher`/`Student`), bấm tới `/profile`. Không có ảnh, không có dropdown. |
+| Tab "Bảng tin" | Bỏ. Tab theo Spec: Documents, Quizzes, Assignments, Members / Progress (chỉ Teacher). |
+| Mọi icon (sidebar, tệp, lịch, đồng hồ, dấu tick, quay lại, ba chấm) | Ô ảnh theo [ui-assets.md](ui-assets.md) (`FE-D-05`). |
+| Chữ tiếng Việt | Tiếng Anh (`FE-D-02`). |
+| Tên, điểm, ngày, số học sinh trong ảnh | Chỉ minh họa, không chép cứng (Spec §1.4). |
+| Giới hạn file "20 MB" (ảnh 04) | **10 MB** (Spec §5.3). |
+| Chấm bài chỉ có cột Điểm (ảnh 06) | Giữ thêm Feedback và khóa trước Deadline (Spec AS-07, AS-08). |
+| Progress có cột điểm trung bình và thanh "Hoàn thành" từng học sinh (ảnh 08) | **Không thêm.** Giữ bộ chọn bài + 6 thẻ + bảng theo Spec LP-01..04; lấy phần tab, bảng và khoảng cách của ảnh. |
+| Quiz hiện một câu mỗi màn hình, nút Previous/Next (ảnh 05) | **Áp dụng** (ngoại lệ duy nhất về hành vi): `Question X / N`, câu cuối thay Next bằng **Submit quiz**; cảnh báo câu trống, autosave, timer giữ nguyên. |
+
+Thành phần dùng chung bắt buộc tạo ở `FE-VIS-01` và tái dùng ở các case sau: `Layout` (sidebar + topbar), `PageHeader` (nút quay lại + tiêu đề + vùng hành động), `TabStrip` (gạch chân accent), `FileChip` (ô loại file + tên), `StatusBadge` (chữ + màu theo token trạng thái), bộ lớp CSS thẻ, hàng danh sách, bảng, form nhãn ngang trong `src/styles/app.css`.
+
+Responsive: từ 1024px trở lên có sidebar; dưới 1024px sidebar thành thanh điều hướng ngang cuộn được ngay dưới topbar; ở 768px không có thanh cuộn ngang của trang.
+
+| Case | Màn hình (ảnh tham chiếu) |
+|---|---|
+| `FE-VIS-01` | Khung chung: sidebar, topbar, thành phần dùng chung |
+| `FE-VIS-02` | Danh sách lớp (`01-class-list`), khung lớp và Documents (`02-documents`), Members |
+| `FE-VIS-03` | Assignment: soạn (`03`), Student (`04`), chấm bài (`06`) |
+| `FE-VIS-04` | Quiz: làm bài (`05`), kết quả (`07`); Progress (`08`); danh sách Quiz |
 
 ## 7. Định nghĩa hoàn thành (DoD)
 

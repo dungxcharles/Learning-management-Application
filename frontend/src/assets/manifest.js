@@ -92,5 +92,20 @@ export const ASSET_MANIFEST = {
   'empty-progress': { src: '/assets/empty/progress.svg', width: 160, height: 160, type: 'image' },
   'system-403': { src: '/assets/system/403.svg', width: 240, height: 180, type: 'image' },
   'system-404': { src: '/assets/system/404.svg', width: 240, height: 180, type: 'image' },
+
+  // Navigation & Mockup-aligned UI (FE-VIS-01.01)
+  'nav-classes': { src: '/assets/nav/classes.svg', width: 20, height: 20, type: 'image' },
+  'nav-documents': { src: '/assets/nav/documents.svg', width: 20, height: 20, type: 'image' },
+  'nav-quizzes': { src: '/assets/nav/quizzes.svg', width: 20, height: 20, type: 'image' },
+  'nav-assignments': { src: '/assets/nav/assignments.svg', width: 20, height: 20, type: 'image' },
+  'nav-members': { src: '/assets/nav/members.svg', width: 20, height: 20, type: 'image' },
+  'nav-progress': { src: '/assets/nav/progress.svg', width: 20, height: 20, type: 'image' },
+  'nav-profile': { src: '/assets/nav/profile.svg', width: 20, height: 20, type: 'image' },
+  'nav-logout': { src: '/assets/nav/logout.svg', width: 20, height: 20, type: 'image' },
+  'ui-back': { src: '/assets/ui/back.svg', width: 20, height: 20, type: 'image' },
+  'ui-more': { src: '/assets/ui/more.svg', width: 20, height: 20, type: 'image' },
+  'ui-calendar': { src: '/assets/ui/calendar.svg', width: 20, height: 20, type: 'image' },
+  'ui-attach': { src: '/assets/ui/attach.svg', width: 20, height: 20, type: 'image' },
+  'ui-check-circle': { src: '/assets/ui/check-circle.svg', width: 20, height: 20, type: 'image' },
 }
 

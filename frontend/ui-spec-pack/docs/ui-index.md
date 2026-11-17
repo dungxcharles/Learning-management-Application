@@ -35,6 +35,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 |---|---|---|---|---|
 | Navbar dính đầu trang | `components/welcome/WelcomeNavbar.jsx` | `default` (WelcomeNavbar) | — | FE-WEL-01.02 |
 | Hero tiêu đề và 6 chip nổi | `components/welcome/WelcomeHero.jsx` | `default` (WelcomeHero) | — | FE-WEL-01.03 |
+| Thẻ lời chứng thực đơn lẻ | `components/welcome/TestimonialCard.jsx` | `default` (TestimonialCard) | `{ item, index }` | FE-WEL-07.02 |
+| Băng chuyền 2 hàng lời chứng thực | `components/welcome/TestimonialsMarquee.jsx` | `default` (TestimonialsMarquee) | — | FE-WEL-07.03 |
 | Chip trang trí bay chậm | `components/welcome/FloatingChip.jsx` | `default` (FloatingChip) | `{ slot, label, rotate, dim, duration, delay, style }` | FE-WEL-01.04 |
 | Nét gạch chân cam vẽ ra khi cuộn | `components/welcome/DrawnUnderline.jsx` | `default` (DrawnUnderline) | `{ children, className }` | FE-WEL-02.01 |
 | Bộ chuyển 5 tính năng dạng radio + video | `components/welcome/FeatureSwitcher.jsx` | `default` (FeatureSwitcher) | — | FE-WEL-02.02 |
@@ -85,6 +87,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 |---|---|---|---|
 | Thương hiệu | `constants/strings.js` | `STRINGS.brand` | FE-SET-01.02 |
 | Trang Welcome | `constants/strings.js` | `STRINGS.welcome` | FE-SET-01.02 |
+| Lời chứng thực mẫu | `constants/sampleTestimonials.js` | `SAMPLE_TESTIMONIALS` | FE-WEL-07.01 |
 | Dùng chung | `constants/strings.js` | `STRINGS.common` | FE-SET-01.02 |
 | Xác thực & Hồ sơ | `constants/strings.js` | `STRINGS.auth` | FE-SET-01.02 |
 | Lớp học | `constants/strings.js` | `STRINGS.classes` | FE-SET-01.02 |

@@ -1,6 +1,7 @@
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import WelcomeNavbar from '../components/welcome/WelcomeNavbar.jsx'
 import WelcomeHero from '../components/welcome/WelcomeHero.jsx'
+import TestimonialsMarquee from '../components/welcome/TestimonialsMarquee.jsx'
 import FeatureSwitcher from '../components/welcome/FeatureSwitcher.jsx'
 import BenefitsPanel from '../components/welcome/BenefitsPanel.jsx'
 import FeaturesPanel from '../components/welcome/FeaturesPanel.jsx'
@@ -18,6 +19,7 @@ export default function WelcomePage() {
     <div className="welcome-page" style={{ backgroundColor: 'var(--color-bg)', minHeight: '100vh' }}>
       <WelcomeNavbar />
       <WelcomeHero />
+      <TestimonialsMarquee />
       <FeatureSwitcher />
 
       {/* Benefits and Features Section */}

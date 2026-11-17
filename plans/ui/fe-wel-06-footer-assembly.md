@@ -3,7 +3,7 @@
 [Danh mục plan UI](README.md)
 
 - **Nguồn:** [ui-spec](../../docs/ui-spec.md) §6.1 FE-WEL-06, §4.6.
-- **Cần trước:** [FE-WEL-01](fe-wel-01-navbar-hero.md) đến [FE-WEL-05](fe-wel-05-faq.md)
+- **Cần trước:** [FE-WEL-01](fe-wel-01-navbar-hero.md) đến [FE-WEL-05](fe-wel-05-faq.md) và [FE-WEL-07](fe-wel-07-testimonials.md)
 - **Đầu ra:** Trang `/` hoàn chỉnh đúng thứ tự khối, neo hoạt động, footer.
 
 ## Các step
@@ -11,7 +11,7 @@
 | Step | Việc thực hiện | Kết quả để review |
 |---|---|---|
 | `FE-WEL-06.01` | Dựng `WelcomeFooter` (logo, mô tả, cột Product, cột Account, dòng bản quyền) | Liên kết đúng đích. |
-| `FE-WEL-06.02` | Ráp `WelcomePage` đúng thứ tự: Navbar, Hero, Switcher, Panels, Use cases, FAQ, Footer; `useDocumentTitle('LearnClass')` | Tiêu đề tab là `LearnClass`. |
+| `FE-WEL-06.02` | Ráp `WelcomePage` đúng thứ tự: Navbar, Hero, Testimonials, Switcher, Panels, Use cases, FAQ, Footer; `useDocumentTitle('LearnClass')` | Tiêu đề tab là `LearnClass`. |
 | `FE-WEL-06.03` | Thêm `scroll-margin-top` bù chiều cao navbar cho các `id` neo | Tiêu đề khối không bị navbar che. |
 | `FE-WEL-06.04` | Quét toàn trang: không icon/emoji, không chữ ngoài `strings.js`, đủ reduced-motion | grep sạch. |
 

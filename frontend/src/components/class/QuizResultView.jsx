@@ -1,18 +1,31 @@
 import { useState, useEffect } from 'react'
 import { quizService } from '../../services/quizService.js'
 import Loading from '../Loading.jsx'
+import PageHeader from '../PageHeader.jsx'
+import AssetImage from '../AssetImage.jsx'
+import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+function formatTimeTaken(startedAt, submittedAt) {
+  if (!startedAt || !submittedAt) return '—'
+  const diffSecs = Math.max(0, Math.floor((new Date(submittedAt) - new Date(startedAt)) / 1000))
+  const m = Math.floor(diffSecs / 60)
+  const s = diffSecs % 60
+  if (m === 0) return `${s}s`
+  return `${m}m ${s}s`
+}
+
 /**
- * QuizResultView — ui-spec §6.2, FE-QZ-03
- * Shows score summary and (if deadline + 5s has passed) question review.
+ * QuizResultView — ui-spec §6.7, FE-VIS-04.03 (mockup 07-results-student.png)
+ * Success banner with score, Time taken, and Review answers lock/unlock.
  */
 export default function QuizResultView({ quizId, isTeacher, onBack }) {
   const { showToast } = useToast()
   const [loading, setLoading] = useState(true)
   const [resultData, setResultData] = useState(null)
   const [teacherAttempts, setTeacherAttempts] = useState([])
+  const [showReview, setShowReview] = useState(false)
 
   useEffect(() => {
     const load = async () => {
@@ -52,75 +65,126 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 'var(--space-6)',
-        }}
-      >
-        <div>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={onBack}
-            style={{ marginBottom: 'var(--space-3)', fontSize: '13px' }}
-          >
-            ← Back to Quizzes
-          </button>
-          <h2 style={{ fontSize: '24px', fontWeight: 700, margin: 0, color: 'var(--color-text)' }}>
-            {STRINGS.quizzes.resultsTitle}: {quiz.title}
-          </h2>
-        </div>
-      </div>
+      <PageHeader
+        title={`Results: ${quiz.title}`}
+        onBack={onBack}
+      />
 
-      {/* Student Result View */}
+      {/* Student Result View (mockup 07) */}
       {!isTeacher && attempt && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-          {/* Summary Score Card */}
+          {/* Green Completed Banner */}
           <div
-            className="content-card"
             style={{
-              textAlign: 'center',
               padding: 'var(--space-8)',
-              backgroundColor: 'var(--color-accent-tint)',
-              border: '1px solid var(--color-accent)',
+              backgroundColor: 'var(--color-success-bg)',
+              border: '1px solid var(--color-success-border)',
+              borderRadius: 'var(--radius-lg)',
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              boxShadow: 'var(--shadow-sm)',
             }}
           >
-            <div style={{ fontSize: '14px', color: 'var(--color-text-muted)', marginBottom: 'var(--space-2)' }}>
-              Your Final Score
+            <div style={{ marginBottom: 'var(--space-3)' }}>
+              <AssetImage slot="ui-check-circle" width={48} height={48} alt="" />
             </div>
+
+            <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-success)', margin: '0 0 var(--space-4)' }}>
+              You have completed the quiz!
+            </h2>
+
+            {/* Large Score */}
             <div
               style={{
-                fontSize: '48px',
+                fontSize: '56px',
                 fontWeight: 800,
-                color: 'var(--color-accent-hover)',
-                letterSpacing: '-0.02em',
+                color: 'var(--color-success)',
                 lineHeight: 1,
-                marginBottom: 'var(--space-2)',
+                letterSpacing: '-0.02em',
+                marginBottom: 'var(--space-6)',
               }}
             >
-              {score !== null ? Number(score).toFixed(2) : '—'}
-              <span style={{ fontSize: '20px', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                {' '}/ 10.00
+              {typeof score === 'number' ? score.toFixed(2) : score}
+              <span style={{ fontSize: '24px', fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                {' '}/ 10
               </span>
             </div>
-            <div style={{ fontSize: '15px', color: 'var(--color-text)', fontWeight: 500 }}>
-              {correctCount} of {totalQuestions} questions correct
+
+            {/* Metrics Row */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, 1fr)',
+                gap: 'var(--space-4)',
+                width: '100%',
+                maxWidth: '540px',
+                paddingTop: 'var(--space-4)',
+                borderTop: '1px solid var(--color-success-border)',
+                marginBottom: 'var(--space-6)',
+              }}
+            >
+              <div>
+                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>
+                  Correct answers
+                </div>
+                <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-text)' }}>
+                  {correctCount} / {totalQuestions}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>
+                  Time taken
+                </div>
+                <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-text)' }}>
+                  {formatTimeTaken(attempt.startedAt, attempt.submittedAt)}
+                </div>
+              </div>
+
+              <div>
+                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>
+                  Submitted at
+                </div>
+                <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}>
+                  {attempt.submittedAt ? new Date(attempt.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '—'}
+                </div>
+              </div>
+            </div>
+
+            {/* Review answers button */}
+            <div>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowReview(!showReview)}
+                disabled={!isDetailedAnswersUnlocked}
+                style={{
+                  padding: '8px 24px',
+                  fontWeight: 600,
+                  opacity: isDetailedAnswersUnlocked ? 1 : 0.6,
+                }}
+              >
+                {showReview ? 'Hide answers' : 'Review answers'}
+              </button>
+              {!isDetailedAnswersUnlocked && (
+                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '8px' }}>
+                  {STRINGS.quizzes.reviewLockedNotice}
+                </div>
+              )}
             </div>
           </div>
 
-          {/* Question Breakdown or Locked Notice */}
-          {isDetailedAnswersUnlocked ? (
+          {/* Detailed Question Review List when unlocked and opened */}
+          {isDetailedAnswersUnlocked && showReview && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-              <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 'var(--space-2) 0', color: 'var(--color-text)' }}>
-                Detailed Question Review
+              <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 'var(--space-4) 0 0' }}>
+                Question Breakdown
               </h3>
-
               {quiz.questions.map((q, qIndex) => {
-                const studentAns = attempt.answers?.[q.id]
-                const isCorrect = studentAns === q.correctIndex
+                const userChoice = attempt.answers?.[q.id]
+                const isCorrect = userChoice === q.correctIndex
 
                 return (
                   <div
@@ -131,68 +195,51 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
                       borderLeftColor: isCorrect ? 'var(--color-success)' : 'var(--color-danger)',
                     }}
                   >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        marginBottom: 'var(--space-3)',
-                      }}
-                    >
-                      <span style={{ fontWeight: 600, fontSize: '15px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-2)' }}>
+                      <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-muted)' }}>
                         Question {qIndex + 1}
                       </span>
-                      <span
-                        className={`badge ${isCorrect ? 'badge-graded' : 'badge-missing'}`}
-                      >
-                        {isCorrect ? 'Correct' : 'Incorrect'}
-                      </span>
+                      <StatusBadge status={isCorrect ? 'Completed' : 'Missing'} />
                     </div>
 
-                    <p style={{ fontSize: '15px', color: 'var(--color-text)', margin: '0 0 var(--space-4)' }}>
+                    <h4 style={{ fontSize: '15px', fontWeight: 600, margin: '0 0 var(--space-3)' }}>
                       {q.text}
-                    </p>
+                    </h4>
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                      {q.options.map((opt, optIndex) => {
-                        const isStudentChoice = studentAns === optIndex
-                        const isCorrectOption = q.correctIndex === optIndex
+                      {q.options.map((opt, oIdx) => {
+                        const isUserAnswer = userChoice === oIdx
+                        const isCorrectAnswer = q.correctIndex === oIdx
 
-                        let bg = 'var(--color-surface)'
-                        let border = 'var(--color-border)'
-                        let color = 'var(--color-text)'
+                        let optBg = 'transparent'
+                        let optBorder = 'var(--color-border)'
+                        let labelNote = ''
 
-                        if (isCorrectOption) {
-                          bg = 'var(--color-success-bg)'
-                          border = 'var(--color-success-border)'
-                          color = 'var(--color-success)'
-                        } else if (isStudentChoice && !isCorrect) {
-                          bg = 'var(--color-danger-bg)'
-                          border = 'var(--color-danger-border)'
-                          color = 'var(--color-danger)'
+                        if (isCorrectAnswer) {
+                          optBg = 'var(--color-success-bg)'
+                          optBorder = 'var(--color-success-border)'
+                          labelNote = ' (Correct answer)'
+                        } else if (isUserAnswer && !isCorrect) {
+                          optBg = 'var(--color-danger-bg)'
+                          optBorder = 'var(--color-danger-border)'
+                          labelNote = ' (Your answer - Incorrect)'
                         }
 
                         return (
                           <div
-                            key={optIndex}
+                            key={oIdx}
                             style={{
-                              padding: '10px 14px',
+                              padding: '8px 12px',
                               borderRadius: 'var(--radius-sm)',
-                              border: `1px solid ${border}`,
-                              backgroundColor: bg,
-                              color,
+                              border: `1px solid ${optBorder}`,
+                              backgroundColor: optBg,
                               fontSize: '14px',
-                              fontWeight: (isStudentChoice || isCorrectOption) ? 600 : 400,
-                              display: 'flex',
-                              justifyContent: 'space-between',
                             }}
                           >
                             <span>{opt}</span>
-                            <span>
-                              {isStudentChoice && isCorrectOption && ' (Your answer - Correct)'}
-                              {isStudentChoice && !isCorrectOption && ' (Your answer - Incorrect)'}
-                              {!isStudentChoice && isCorrectOption && ' (Correct answer)'}
-                            </span>
+                            {labelNote && (
+                              <strong style={{ fontSize: '12px', marginLeft: '6px' }}>{labelNote}</strong>
+                            )}
                           </div>
                         )
                       })}
@@ -201,71 +248,55 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
                 )
               })}
             </div>
-          ) : (
-            <div
-              className="content-card"
-              style={{
-                textAlign: 'center',
-                padding: 'var(--space-8)',
-                color: 'var(--color-text-muted)',
-              }}
-            >
-              <p style={{ margin: 0, fontSize: '15px' }}>
-                {STRINGS.quizzes.reviewLockedNotice}
-              </p>
-            </div>
           )}
         </div>
       )}
 
-      {/* Teacher View: List of Attempts */}
+      {/* Teacher View: All Student Attempts */}
       {isTeacher && (
-        <div className="content-card">
-          <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 var(--space-4)', color: 'var(--color-text)' }}>
-            Student Submissions ({teacherAttempts.length})
-          </h3>
-
-          {teacherAttempts.length === 0 ? (
-            <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>No students have submitted this quiz yet.</p>
-          ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-              {teacherAttempts.map((att) => (
-                <div
-                  key={att.id}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: 'var(--space-3) var(--space-4)',
-                    backgroundColor: 'var(--color-surface)',
-                    borderRadius: 'var(--radius-sm)',
-                  }}
-                >
-                  <div>
-                    <div style={{ fontWeight: 600, fontSize: '15px', color: 'var(--color-text)' }}>
-                      {att.displayName}
-                    </div>
-                    <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
-                      {att.username} • Submitted: {new Date(att.submittedAt).toLocaleString('en-US')}
-                    </div>
-                  </div>
-
-                  <div style={{ textAlign: 'right' }}>
-                    <span
-                      style={{
-                        fontSize: '18px',
-                        fontWeight: 700,
-                        color: 'var(--color-accent-hover)',
-                      }}
-                    >
+        <div className="table-card">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Username</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Time taken</th>
+                <th>Submitted at</th>
+              </tr>
+            </thead>
+            <tbody>
+              {teacherAttempts.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '32px', color: 'var(--color-text-muted)' }}>
+                    No attempts submitted yet.
+                  </td>
+                </tr>
+              ) : (
+                teacherAttempts.map((att) => (
+                  <tr key={att.id}>
+                    <td style={{ fontWeight: 600 }}>{att.displayName || att.username}</td>
+                    <td style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
+                      {att.username}
+                    </td>
+                    <td>
+                      <StatusBadge status={att.status.replace('_', ' ')} />
+                    </td>
+                    <td style={{ fontWeight: 700, color: 'var(--color-accent)' }}>
                       {att.score !== null ? Number(att.score).toFixed(2) : '—'}
-                    </span>
-                    <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}> / 10.00</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+                    </td>
+                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                      {formatTimeTaken(att.startedAt, att.submittedAt)}
+                    </td>
+                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                      {att.submittedAt ? new Date(att.submittedAt).toLocaleString('en-US') : '—'}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

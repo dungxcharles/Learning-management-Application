@@ -2,13 +2,25 @@ import { useState, useEffect } from 'react'
 import { assignmentService } from '../../services/assignmentService.js'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
+import PageHeader from '../PageHeader.jsx'
+import FileChip from '../FileChip.jsx'
+import StatusBadge from '../StatusBadge.jsx'
+import AssetImage from '../AssetImage.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+function getStudentInitials(name) {
+  if (!name) return 'ST'
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase()
+  }
+  return name.slice(0, 2).toUpperCase()
+}
+
 /**
- * AssignmentGradingView — ui-spec §6.2, FE-AS-02
- * Teacher view to inspect and grade student assignment submissions.
- * Locked before deadline (Spec AS-06).
+ * AssignmentGradingView — ui-spec §6.7, FE-VIS-03.04 (mockup 06-grading-teacher.png)
+ * Teacher view to grade submissions in a clean data table layout.
  */
 export default function AssignmentGradingView({ assignmentId, onBack }) {
   const { showToast } = useToast()
@@ -29,11 +41,10 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
       setAssignment(asData)
       setSubmissions(subsData)
 
-      // Initialize form state
       const initial = {}
       subsData.forEach((s) => {
         initial[s.username] = {
-          grade: s.grade !== null ? s.grade.toString() : '',
+          grade: s.grade !== null && s.grade !== undefined ? s.grade.toString() : '',
           feedback: s.feedback || '',
           loading: false,
           error: '',
@@ -64,7 +75,7 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
 
   const handleSaveGrade = async (username) => {
     const form = gradeForms[username]
-    if (!form || !form.grade.trim()) {
+    if (!form || form.grade === '') {
       setGradeForms((prev) => ({
         ...prev,
         [username]: { ...prev[username], error: 'Please enter a grade.' },
@@ -81,7 +92,6 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
       return
     }
 
-    // Check decimal places
     const dec = (form.grade.split('.')[1] || '').length
     if (dec > 2) {
       setGradeForms((prev) => ({
@@ -99,9 +109,9 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
     try {
       await assignmentService.gradeSubmission(assignmentId, username, {
         grade: num,
-        feedback: form.feedback,
+        feedback: form.feedback || '',
       })
-      showToast({ type: 'success', message: 'Grade saved successfully.' })
+      showToast({ type: 'success', message: STRINGS.assignments.gradingSuccess })
       loadData()
     } catch (err) {
       setGradeForms((prev) => ({
@@ -129,27 +139,18 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
   const isPastDeadline = new Date(assignment.deadline) < new Date()
 
   return (
-    <div style={{ maxWidth: '900px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
-      <button
-        type="button"
-        className="btn btn-secondary"
-        onClick={onBack}
-        style={{ marginBottom: 'var(--space-4)', fontSize: '13px' }}
-      >
-        ← Back to Assignments
-      </button>
-
-      <div className="content-card" style={{ marginBottom: 'var(--space-6)' }}>
-        <h2 style={{ fontSize: '22px', fontWeight: 700, margin: '0 0 var(--space-2)', color: 'var(--color-text)' }}>
-          {assignment.title}
-        </h2>
-        <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', margin: '0 0 var(--space-3)', lineHeight: 1.5 }}>
-          {assignment.instructions}
-        </p>
-        <div style={{ fontSize: '13px', color: 'var(--color-text-faint)' }}>
-          Deadline: {new Date(assignment.deadline).toLocaleString('en-US')}
-        </div>
-      </div>
+    <div>
+      <PageHeader
+        title={`Submissions: ${assignment.title}`}
+        onBack={onBack}
+        subtitle={
+          <div style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '4px' }}>
+            <span>Deadline: {new Date(assignment.deadline).toLocaleString('en-US')}</span>
+            <span>•</span>
+            <span>{submissions.length} enrolled students</span>
+          </div>
+        }
+      />
 
       {!isPastDeadline && (
         <div
@@ -168,113 +169,116 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
         </div>
       )}
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-        <h3 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 var(--space-2)', color: 'var(--color-text)' }}>
-          Student Submissions ({submissions.length})
-        </h3>
+      <div className="table-card">
+        <table className="data-table">
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Status</th>
+              <th>File</th>
+              <th>Submitted at</th>
+              <th style={{ width: '120px' }}>Score (0-10)</th>
+              <th>Feedback</th>
+              <th style={{ textAlign: 'right' }}>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {submissions.map((sub) => {
+              const form = gradeForms[sub.username] || {}
+              const isMissing = sub.status === 'MISSING'
 
-        {submissions.map((sub) => {
-          const form = gradeForms[sub.username] || {}
-          const statusLower = sub.status.toLowerCase().replace('_', '')
-          const badgeClass = `badge-${statusLower}`
-
-          return (
-            <div key={sub.username} className="content-card" style={{ padding: 'var(--space-6)' }}>
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 'var(--space-4)',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                    <span style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-text)' }}>
-                      {sub.displayName}
-                    </span>
-                    <span style={{ fontSize: '13px', color: 'var(--color-text-faint)' }}>
-                      ({sub.username})
-                    </span>
-                    <span className={`badge ${badgeClass}`}>{sub.status.replace('_', ' ')}</span>
-                  </div>
-                  {sub.submittedAt && (
-                    <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '2px' }}>
-                      Submitted: {new Date(sub.submittedAt).toLocaleString('en-US')}
+              return (
+                <tr key={sub.username}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                      <div
+                        style={{
+                          width: '32px',
+                          height: '32px',
+                          borderRadius: 'var(--radius-full)',
+                          backgroundColor: 'var(--color-accent-tint)',
+                          color: 'var(--color-accent)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '12px',
+                          fontWeight: 700,
+                        }}
+                      >
+                        {getStudentInitials(sub.displayName)}
+                      </div>
+                      <div>
+                        <div style={{ fontWeight: 600 }}>{sub.displayName}</div>
+                        <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)' }}>
+                          {sub.username}
+                        </div>
+                      </div>
                     </div>
-                  )}
-                </div>
+                  </td>
 
-                {sub.filename && sub.filename !== 'Missing' && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => assignmentService.downloadSubmission(sub)}
-                    style={{ fontSize: '13px', padding: '6px 12px' }}
-                  >
-                    Download ({sub.filename})
-                  </button>
-                )}
-              </div>
+                  <td>
+                    <StatusBadge status={sub.status.replace('_', ' ')} />
+                  </td>
 
-              {/* Grading Input Area */}
-              <div
-                style={{
-                  paddingTop: 'var(--space-4)',
-                  borderTop: '1px solid var(--color-border)',
-                  display: 'grid',
-                  gridTemplateColumns: '140px 1fr auto',
-                  gap: 'var(--space-4)',
-                  alignItems: 'flex-start',
-                }}
-              >
-                <div>
-                  <label className="form-label" style={{ fontSize: '12px' }}>
-                    {STRINGS.assignments.gradeLabel}
-                  </label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="10"
-                    placeholder="0.00"
-                    className="form-input"
-                    value={form.grade ?? ''}
-                    disabled={!isPastDeadline || form.loading}
-                    onChange={(e) => handleInputChange(sub.username, 'grade', e.target.value)}
-                  />
-                </div>
+                  <td>
+                    {sub.filename && sub.filename !== 'Missing' ? (
+                      <FileChip
+                        filename={sub.filename}
+                        onDownload={() => assignmentService.downloadSubmission(sub)}
+                      />
+                    ) : (
+                      <span style={{ color: 'var(--color-text-faint)', fontSize: '13px' }}>—</span>
+                    )}
+                  </td>
 
-                <div>
-                  <label className="form-label" style={{ fontSize: '12px' }}>
-                    {STRINGS.assignments.feedbackLabel}
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Feedback for student..."
-                    className="form-input"
-                    value={form.feedback ?? ''}
-                    disabled={!isPastDeadline || form.loading}
-                    onChange={(e) => handleInputChange(sub.username, 'feedback', e.target.value)}
-                  />
-                  <FieldError message={form.error} />
-                </div>
+                  <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                    {sub.submittedAt ? new Date(sub.submittedAt).toLocaleString('en-US') : '—'}
+                  </td>
 
-                <div style={{ paddingTop: '22px' }}>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={!isPastDeadline || form.loading}
-                    onClick={() => handleSaveGrade(sub.username)}
-                    style={{ fontSize: '13px' }}
-                  >
-                    {form.loading ? <Loading label="" size={14} /> : STRINGS.assignments.saveGradeBtn}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )
-        })}
+                  <td>
+                    <input
+                      type="number"
+                      step="0.01"
+                      min="0"
+                      max="10"
+                      className="form-input"
+                      style={{ width: '90px', padding: '6px 8px', fontSize: '13px' }}
+                      value={form.grade ?? ''}
+                      onChange={(e) => handleInputChange(sub.username, 'grade', e.target.value)}
+                      disabled={!isPastDeadline || form.loading}
+                      placeholder="0 - 10"
+                    />
+                    {form.error && <FieldError message={form.error} />}
+                  </td>
+
+                  <td>
+                    <input
+                      type="text"
+                      className="form-input"
+                      style={{ padding: '6px 8px', fontSize: '13px' }}
+                      value={form.feedback ?? ''}
+                      onChange={(e) => handleInputChange(sub.username, 'feedback', e.target.value)}
+                      disabled={!isPastDeadline || form.loading}
+                      placeholder="Optional feedback..."
+                    />
+                  </td>
+
+                  <td style={{ textAlign: 'right' }}>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      style={{ padding: '6px 12px', fontSize: '13px' }}
+                      onClick={() => handleSaveGrade(sub.username)}
+                      disabled={!isPastDeadline || form.loading}
+                    >
+                      {form.loading ? <Loading size={14} label="" /> : 'Save'}
+                    </button>
+                  </td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
       </div>
     </div>
   )

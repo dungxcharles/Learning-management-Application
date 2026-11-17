@@ -23,6 +23,7 @@ These must be built from the spec text alone (§9.1, §9.2): 1. Public (Đăng n
 ## Binding rules (from Spec.md §1.4)
 
 - Images are **layout references only** — names, scores, dates, student counts shown in them are illustrative; never hard-code them.
+- **Colors are NOT taken from the images** (they are purple). Keep the current palette in `frontend/src/styles/tokens.css` (`FE-D-09`); see `docs/ui-spec.md` §6.7 for how each element of each image maps to LearnClass.
 - Product display name is fixed as **LearnClass**.
 - Do NOT add features (AI, bell notifications, discussion board, standalone student dashboard) just because an icon appears in an image.
 - Target desktop ≥1280px, compatible ≥768px; Chrome/Edge/Firefox; `<label>` on every input; status badges use text + color (§9.5).

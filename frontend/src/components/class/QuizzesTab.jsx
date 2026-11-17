@@ -4,13 +4,16 @@ import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
+import PageHeader from '../PageHeader.jsx'
+import StatusBadge from '../StatusBadge.jsx'
+import AssetImage from '../AssetImage.jsx'
 import QuizTakeView from './QuizTakeView.jsx'
 import QuizResultView from './QuizResultView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
 /**
- * QuizzesTab — ui-spec §6.2, FE-QZ-01, FE-QZ-02
+ * QuizzesTab — ui-spec §6.7, FE-VIS-04.01
  */
 export default function QuizzesTab({ classId, isTeacher }) {
   const { showToast } = useToast()
@@ -57,7 +60,6 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setEditingQuiz(null)
     setTitle('')
     setDescription('')
-    // default deadline: 7 days from now
     const d = new Date(Date.now() + 7 * 24 * 3600 * 1000)
     setDeadline(d.toISOString().slice(0, 16))
     setTimeLimit(30)
@@ -100,92 +102,90 @@ export default function QuizzesTab({ classId, isTeacher }) {
     ])
   }
 
-  const removeQuestion = (index) => {
-    if (questions.length <= 1) return
-    setQuestions(questions.filter((_, i) => i !== index))
+  const removeQuestion = (idx) => {
+    if (questions.length <= 1) {
+      setEditorError('Quiz must have at least one question.')
+      return
+    }
+    setQuestions(questions.filter((_, i) => i !== idx))
   }
 
-  const updateQuestionText = (index, val) => {
-    const updated = [...questions]
-    updated[index].text = val
-    setQuestions(updated)
+  const updateQuestionText = (idx, text) => {
+    const next = [...questions]
+    next[idx].text = text
+    setQuestions(next)
   }
 
-  const updateOptionText = (qIndex, optIndex, val) => {
-    const updated = [...questions]
-    updated[qIndex].options[optIndex] = val
-    setQuestions(updated)
+  const updateOptionText = (qIdx, optIdx, text) => {
+    const next = [...questions]
+    next[qIdx].options[optIdx] = text
+    setQuestions(next)
   }
 
-  const updateCorrectIndex = (qIndex, optIndex) => {
-    const updated = [...questions]
-    updated[qIndex].correctIndex = optIndex
-    setQuestions(updated)
+  const updateCorrectIndex = (qIdx, optIdx) => {
+    const next = [...questions]
+    next[qIdx].correctIndex = optIdx
+    setQuestions(next)
   }
 
-  const handleSaveDraft = async () => {
+  const handleSaveEditor = async (publishImmediate = false) => {
     setEditorError('')
     if (!title.trim()) {
       setEditorError(STRINGS.quizzes.errors.titleRequired)
       return
     }
 
+    if (questions.length === 0) {
+      setEditorError(STRINGS.quizzes.errors.questionsRequired)
+      return
+    }
+
+    for (let i = 0; i < questions.length; i++) {
+      const q = questions[i]
+      if (!q.text.trim()) {
+        setEditorError(`Question ${i + 1} text is required.`)
+        return
+      }
+      for (let j = 0; j < 4; j++) {
+        if (!q.options[j]?.trim()) {
+          setEditorError(`Question ${i + 1}, Option ${j + 1} cannot be empty.`)
+          return
+        }
+      }
+    }
+
     setEditorSubmitting(true)
     try {
       const payload = {
-        title,
-        description,
+        title: title.trim(),
+        description: description.trim(),
         deadline: new Date(deadline).toISOString(),
-        timeLimit: Number(timeLimit),
+        timeLimit: Number(timeLimit) || 30,
         shuffleQuestions,
         shuffleOptions,
         questions,
       }
 
+      let savedQuizId
       if (editingQuiz) {
         await quizService.updateQuiz(editingQuiz.id, payload)
-        showToast({ type: 'success', message: 'Quiz draft saved.' })
+        savedQuizId = editingQuiz.id
+        showToast({ type: 'success', message: 'Quiz updated successfully.' })
       } else {
-        await quizService.createQuiz(classId, payload)
-        showToast({ type: 'success', message: 'Quiz draft created.' })
+        const created = await quizService.createQuiz(classId, payload)
+        savedQuizId = created.id
+        showToast({ type: 'success', message: 'Quiz created successfully.' })
       }
+
+      if (publishImmediate && savedQuizId) {
+        await quizService.publishQuiz(savedQuizId)
+        showToast({ type: 'success', message: STRINGS.quizzes.publishSuccess })
+      }
+
       setActiveView('list')
       loadQuizzes()
     } catch (err) {
       setEditorError(err.message || 'Failed to save quiz.')
-    } finally {
-      setEditorSubmitting(false)
-    }
-  }
-
-  const handlePublish = async () => {
-    setEditorError('')
-    setEditorSubmitting(true)
-    try {
-      const payload = {
-        title,
-        description,
-        deadline: new Date(deadline).toISOString(),
-        timeLimit: Number(timeLimit),
-        shuffleQuestions,
-        shuffleOptions,
-        questions,
-      }
-
-      let qId = editingQuiz?.id
-      if (editingQuiz) {
-        await quizService.updateQuiz(editingQuiz.id, payload)
-      } else {
-        const created = await quizService.createQuiz(classId, payload)
-        qId = created.id
-      }
-
-      await quizService.publishQuiz(qId)
-      showToast({ type: 'success', message: 'Quiz published successfully!' })
-      setActiveView('list')
-      loadQuizzes()
-    } catch (err) {
-      setEditorError(err.message || 'Failed to publish quiz.')
     } finally {
       setEditorSubmitting(false)
     }
@@ -206,7 +206,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
     }
   }
 
-  // Switch to sub-views
+  // 1. QUIZ TAKE VIEW
   if (activeView === 'take' && selectedQuizId) {
     return (
       <QuizTakeView
@@ -214,7 +214,6 @@ export default function QuizzesTab({ classId, isTeacher }) {
         onFinished={(id) => {
           setSelectedQuizId(id)
           setActiveView('result')
-          loadQuizzes()
         }}
         onCancel={() => {
           setActiveView('list')
@@ -224,6 +223,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
     )
   }
 
+  // 2. QUIZ RESULT VIEW
   if (activeView === 'result' && selectedQuizId) {
     return (
       <QuizResultView
@@ -237,25 +237,16 @@ export default function QuizzesTab({ classId, isTeacher }) {
     )
   }
 
-  // Quiz Editor View (Teacher)
+  // 3. QUIZ EDITOR VIEW (Teacher)
   if (activeView === 'editor') {
     const isLocked = Boolean(editingQuiz?.isLocked)
 
     return (
-      <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-6)' }}>
-          <h2 style={{ fontSize: '22px', fontWeight: 700, margin: 0, color: 'var(--color-text)' }}>
-            {editingQuiz ? 'Edit Quiz' : STRINGS.quizzes.createBtn}
-          </h2>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => setActiveView('list')}
-            disabled={editorSubmitting}
-          >
-            {STRINGS.common.cancel}
-          </button>
-        </div>
+      <div>
+        <PageHeader
+          title={editingQuiz ? 'Edit Quiz' : 'New Quiz'}
+          onBack={() => setActiveView('list')}
+        />
 
         {isLocked && (
           <div
@@ -263,7 +254,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
               padding: 'var(--space-3) var(--space-4)',
               backgroundColor: 'var(--color-warning-bg)',
               border: '1px solid var(--color-warning-border)',
-              borderRadius: 'var(--radius-sm)',
+              borderRadius: 'var(--radius-md)',
               color: 'var(--color-warning)',
               fontSize: '13px',
               fontWeight: 500,
@@ -275,89 +266,108 @@ export default function QuizzesTab({ classId, isTeacher }) {
         )}
 
         <div className="content-card" style={{ marginBottom: 'var(--space-6)' }}>
-          <div className="form-group">
-            <label htmlFor="qz-title" className="form-label">{STRINGS.quizzes.quizTitleLabel} *</label>
-            <input
-              id="qz-title"
-              type="text"
-              className="form-input"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder={STRINGS.quizzes.quizTitlePlaceholder}
-              disabled={editorSubmitting}
-            />
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="qz-desc" className="form-label">{STRINGS.quizzes.descriptionLabel}</label>
-            <textarea
-              id="qz-desc"
-              rows={2}
-              className="form-textarea"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder={STRINGS.quizzes.descriptionPlaceholder}
-              disabled={editorSubmitting}
-            />
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)' }}>
-            <div className="form-group">
-              <label htmlFor="qz-deadline" className="form-label">{STRINGS.quizzes.deadlineLabel} *</label>
-              <input
-                id="qz-deadline"
-                type="datetime-local"
-                className="form-input"
-                value={deadline}
-                onChange={(e) => setDeadline(e.target.value)}
-                disabled={editorSubmitting}
-              />
+          <form className="form-horizontal" onSubmit={(e) => { e.preventDefault(); handleSaveEditor(false); }}>
+            <div className="form-horizontal-row">
+              <label htmlFor="qz-title" className="form-horizontal-label">
+                Quiz Title *
+              </label>
+              <div className="form-horizontal-control">
+                <input
+                  id="qz-title"
+                  type="text"
+                  className="form-input"
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="e.g. Midterm Assessment: Chapter 1-4"
+                  disabled={editorSubmitting}
+                  required
+                />
+              </div>
             </div>
 
-            <div className="form-group">
-              <label htmlFor="qz-timelimit" className="form-label">{STRINGS.quizzes.timeLimitLabel} *</label>
-              <input
-                id="qz-timelimit"
-                type="number"
-                min={1}
-                max={180}
-                className="form-input"
-                value={timeLimit}
-                onChange={(e) => setTimeLimit(e.target.value)}
-                disabled={isLocked || editorSubmitting}
-              />
+            <div className="form-horizontal-row">
+              <label htmlFor="qz-desc" className="form-horizontal-label">
+                Description
+              </label>
+              <div className="form-horizontal-control">
+                <textarea
+                  id="qz-desc"
+                  className="form-input"
+                  style={{ minHeight: '80px', resize: 'vertical' }}
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Brief instructions or topics covered..."
+                  disabled={editorSubmitting}
+                />
+              </div>
             </div>
-          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}>
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', cursor: isLocked ? 'not-allowed' : 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={shuffleQuestions}
-                disabled={isLocked || editorSubmitting}
-                onChange={(e) => setShuffleQuestions(e.target.checked)}
-                style={{ accentColor: 'var(--color-accent)' }}
-              />
-              {STRINGS.quizzes.shuffleQuestionsLabel}
-            </label>
+            <div className="form-horizontal-row">
+              <label className="form-horizontal-label">Settings *</label>
+              <div className="form-horizontal-control">
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-4)' }}>
+                  <div>
+                    <label style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                      Deadline *
+                    </label>
+                    <input
+                      type="datetime-local"
+                      className="form-input"
+                      value={deadline}
+                      onChange={(e) => setDeadline(e.target.value)}
+                      disabled={editorSubmitting}
+                      required
+                    />
+                  </div>
 
-            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', cursor: isLocked ? 'not-allowed' : 'pointer' }}>
-              <input
-                type="checkbox"
-                checked={shuffleOptions}
-                disabled={isLocked || editorSubmitting}
-                onChange={(e) => setShuffleOptions(e.target.checked)}
-                style={{ accentColor: 'var(--color-accent)' }}
-              />
-              {STRINGS.quizzes.shuffleOptionsLabel}
-            </label>
-          </div>
+                  <div>
+                    <label style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                      Time limit (minutes) *
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={180}
+                      className="form-input"
+                      value={timeLimit}
+                      onChange={(e) => setTimeLimit(e.target.value)}
+                      disabled={isLocked || editorSubmitting}
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: 'var(--space-4)', marginTop: 'var(--space-3)' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', cursor: isLocked ? 'not-allowed' : 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={shuffleQuestions}
+                      disabled={isLocked || editorSubmitting}
+                      onChange={(e) => setShuffleQuestions(e.target.checked)}
+                      style={{ accentColor: 'var(--color-accent)' }}
+                    />
+                    Shuffle questions
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', cursor: isLocked ? 'not-allowed' : 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={shuffleOptions}
+                      disabled={isLocked || editorSubmitting}
+                      onChange={(e) => setShuffleOptions(e.target.checked)}
+                      style={{ accentColor: 'var(--color-accent)' }}
+                    />
+                    Shuffle options
+                  </label>
+                </div>
+              </div>
+            </div>
+          </form>
         </div>
 
-        {/* Questions list */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)', marginBottom: 'var(--space-6)' }}>
+        {/* Questions Cards */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0, color: 'var(--color-text)' }}>
+            <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>
               Questions ({questions.length})
             </h3>
             {!isLocked && (
@@ -366,65 +376,61 @@ export default function QuizzesTab({ classId, isTeacher }) {
                 className="btn btn-secondary"
                 onClick={addQuestion}
                 disabled={editorSubmitting}
-                style={{ fontSize: '13px' }}
+                style={{ fontSize: '13px', padding: '6px 14px' }}
               >
-                + {STRINGS.quizzes.addQuestionBtn}
+                + Add Question
               </button>
             )}
           </div>
 
-          {questions.map((q, qIndex) => (
+          {questions.map((q, qIdx) => (
             <div key={q.id} className="content-card">
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
-                <span style={{ fontWeight: 600, fontSize: '15px' }}>
-                  {STRINGS.quizzes.questionNum} {qIndex + 1}
+                <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--color-text-muted)' }}>
+                  Question {qIdx + 1}
                 </span>
                 {!isLocked && questions.length > 1 && (
                   <button
                     type="button"
-                    onClick={() => removeQuestion(qIndex)}
-                    disabled={editorSubmitting}
-                    style={{ background: 'none', border: 'none', color: 'var(--color-danger)', cursor: 'pointer', fontSize: '13px' }}
+                    className="btn btn-secondary"
+                    onClick={() => removeQuestion(qIdx)}
+                    style={{ fontSize: '12px', padding: '4px 8px', color: 'var(--color-danger)' }}
                   >
                     Remove
                   </button>
                 )}
               </div>
 
-              <div className="form-group">
+              <div className="form-group" style={{ marginBottom: 'var(--space-4)' }}>
                 <input
                   type="text"
                   className="form-input"
+                  placeholder="Enter question text..."
                   value={q.text}
-                  onChange={(e) => updateQuestionText(qIndex, e.target.value)}
-                  placeholder={STRINGS.quizzes.questionTextPlaceholder}
+                  onChange={(e) => updateQuestionText(qIdx, e.target.value)}
                   disabled={isLocked || editorSubmitting}
                 />
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                <span style={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-text-muted)' }}>
-                  Options & Correct Answer:
-                </span>
-                {q.options.map((opt, optIndex) => (
-                  <div key={optIndex} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                {q.options.map((opt, optIdx) => (
+                  <div key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                     <input
                       type="radio"
                       name={`correct-${q.id}`}
-                      checked={q.correctIndex === optIndex}
+                      checked={q.correctIndex === optIdx}
                       disabled={isLocked || editorSubmitting}
-                      onChange={() => updateCorrectIndex(qIndex, optIndex)}
-                      style={{ accentColor: 'var(--color-accent)', width: '16px', height: '16px' }}
-                      title={STRINGS.quizzes.correctAnswerLabel}
+                      onChange={() => updateCorrectIndex(qIdx, optIdx)}
+                      style={{ accentColor: 'var(--color-accent)' }}
+                      title="Mark as correct answer"
                     />
                     <input
                       type="text"
                       className="form-input"
+                      placeholder={`Option ${optIdx + 1}`}
                       value={opt}
-                      onChange={(e) => updateOptionText(qIndex, optIndex, e.target.value)}
-                      placeholder={`${STRINGS.quizzes.optionPlaceholder} ${optIndex + 1}`}
+                      onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
                       disabled={isLocked || editorSubmitting}
-                      style={{ flex: 1 }}
                     />
                   </div>
                 ))}
@@ -433,43 +439,51 @@ export default function QuizzesTab({ classId, isTeacher }) {
           ))}
         </div>
 
-        <FieldError message={editorError} />
+        {editorError && <FieldError message={editorError} />}
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 'var(--space-3)', marginTop: 'var(--space-6)' }}>
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={handleSaveDraft}
+            onClick={() => setActiveView('list')}
             disabled={editorSubmitting}
           >
-            {STRINGS.quizzes.saveDraftBtn}
+            Cancel
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => handleSaveEditor(false)}
+            disabled={editorSubmitting}
+          >
+            {editorSubmitting ? <Loading size={14} label="" /> : 'Save as Draft'}
           </button>
           <button
             type="button"
             className="btn btn-primary"
-            onClick={handlePublish}
+            onClick={() => handleSaveEditor(true)}
             disabled={editorSubmitting}
           >
-            {editorSubmitting ? <Loading label={STRINGS.common.processing} /> : STRINGS.quizzes.publishBtn}
+            {editorSubmitting ? <Loading size={14} label="" /> : 'Save & Publish'}
           </button>
         </div>
       </div>
     )
   }
 
-  // Quizzes List View
+  // 4. MAIN QUIZZES LIST
   return (
     <div>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-6)' }}>
-        <h2 style={{ fontSize: '20px', fontWeight: 700, margin: 0, color: 'var(--color-text)' }}>
-          {STRINGS.quizzes.title}
-        </h2>
-        {isTeacher && (
-          <button type="button" className="btn btn-primary" onClick={openCreateEditor}>
-            + {STRINGS.quizzes.createBtn}
-          </button>
-        )}
-      </div>
+      <PageHeader
+        title={STRINGS.quizzes.title}
+        actions={
+          isTeacher && (
+            <button type="button" className="btn btn-primary" onClick={openCreateEditor}>
+              {STRINGS.quizzes.createBtn}
+            </button>
+          )
+        }
+      />
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
@@ -481,60 +495,40 @@ export default function QuizzesTab({ classId, isTeacher }) {
           slot="empty-quizzes"
         />
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+        <div className="list-rows-container">
           {quizzes.map((quiz) => {
             const isPublished = quiz.status === 'PUBLISHED'
-            const badgeClass = isTeacher
-              ? isPublished ? 'badge-published' : 'badge-draft'
-              : `badge-${(quiz.studentStatus || 'notstarted').toLowerCase().replace('_', '')}`
-
-            const badgeLabel = isTeacher
-              ? STRINGS.quizzes.badges[quiz.status.toLowerCase()] || quiz.status
-              : quiz.studentStatus?.replace('_', ' ') || 'Not Started'
+            const statusLabel = isTeacher
+              ? (isPublished ? 'Published' : 'Draft')
+              : (quiz.studentStatus ? quiz.studentStatus.replace('_', ' ') : 'Not Started')
 
             return (
-              <div
-                key={quiz.id}
-                className="content-card"
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  padding: 'var(--space-4) var(--space-6)',
-                }}
-              >
-                <div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: '4px' }}>
-                    <span className={`badge ${badgeClass}`}>{badgeLabel}</span>
-                    <h3 style={{ fontSize: '16px', fontWeight: 600, color: 'var(--color-text)', margin: 0 }}>
-                      {quiz.title}
-                    </h3>
-                  </div>
-
-                  {quiz.description && (
-                    <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', margin: '0 0 6px' }}>
-                      {quiz.description}
-                    </p>
-                  )}
-
-                  <div style={{ display: 'flex', gap: 'var(--space-4)', fontSize: '12px', color: 'var(--color-text-faint)' }}>
-                    <span>Deadline: {new Date(quiz.deadline).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                    <span>•</span>
-                    <span>{quiz.timeLimit} mins</span>
-                    <span>•</span>
-                    <span>{quiz.questions?.length || 0} questions</span>
-                    {isTeacher && (
-                      <>
-                        <span>•</span>
-                        <span>{quiz.attemptCount || 0} attempts</span>
-                      </>
-                    )}
+              <div key={quiz.id} className="list-row-card">
+                <div className="list-row-left">
+                  <div className="list-row-info">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                      <span className="list-row-title">{quiz.title}</span>
+                      <StatusBadge status={statusLabel} />
+                    </div>
+                    <div className="list-row-subtitle" style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '2px' }}>
+                      <span>{quiz.questions?.length || 0} questions</span>
+                      <span>•</span>
+                      <span>{quiz.timeLimit} mins</span>
+                      <span>•</span>
+                      <span>Deadline: {new Date(quiz.deadline).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                      {isTeacher && (
+                        <>
+                          <span>•</span>
+                          <span>{quiz.attemptCount || 0} attempts</span>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                <div className="list-row-right">
                   {isTeacher ? (
-                    <>
+                    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
                       <button
                         type="button"
                         className="btn btn-secondary"
@@ -544,15 +538,15 @@ export default function QuizzesTab({ classId, isTeacher }) {
                         }}
                         style={{ fontSize: '13px', padding: '6px 12px' }}
                       >
-                        Submissions ({quiz.attemptCount || 0})
+                        Results
                       </button>
                       <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => openEditEditor(quiz)}
-                        style={{ fontSize: '13px', padding: '6px 12px' }}
+                        style={{ fontSize: '13px', padding: '6px 10px' }}
                       >
-                        {STRINGS.common.edit}
+                        <AssetImage slot="ui-edit" alt="" width={14} height={14} />
                       </button>
                       <button
                         type="button"
@@ -560,11 +554,11 @@ export default function QuizzesTab({ classId, isTeacher }) {
                         onClick={() => setDeleteTarget(quiz)}
                         style={{ fontSize: '13px', padding: '6px 10px', color: 'var(--color-danger)' }}
                       >
-                        {STRINGS.common.delete}
+                        <AssetImage slot="ui-trash" alt="" width={14} height={14} />
                       </button>
-                    </>
+                    </div>
                   ) : (
-                    <>
+                    <div>
                       {quiz.studentStatus === 'SUBMITTED' ? (
                         <button
                           type="button"
@@ -575,11 +569,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                           }}
                           style={{ fontSize: '13px', padding: '6px 14px' }}
                         >
-                          {STRINGS.quizzes.viewResultsBtn} ({quiz.score !== null ? Number(quiz.score).toFixed(2) : '—'})
-                        </button>
-                      ) : quiz.studentStatus === 'EXPIRED' ? (
-                        <button type="button" className="btn btn-secondary" disabled style={{ fontSize: '13px' }}>
-                          Expired
+                          View Results
                         </button>
                       ) : (
                         <button
@@ -589,14 +579,12 @@ export default function QuizzesTab({ classId, isTeacher }) {
                             setSelectedQuizId(quiz.id)
                             setActiveView('take')
                           }}
-                          style={{ fontSize: '13px', padding: '6px 16px' }}
+                          style={{ fontSize: '13px', padding: '6px 14px' }}
                         >
-                          {quiz.studentStatus === 'IN_PROGRESS'
-                            ? STRINGS.quizzes.continueBtn
-                            : STRINGS.quizzes.startBtn}
+                          Take Quiz
                         </button>
                       )}
-                    </>
+                    </div>
                   )}
                 </div>
               </div>
@@ -605,12 +593,13 @@ export default function QuizzesTab({ classId, isTeacher }) {
         </div>
       )}
 
-      {/* Delete Quiz Modal */}
+      {/* Delete Confirmation */}
       <ConfirmModal
         open={Boolean(deleteTarget)}
-        title={STRINGS.quizzes.deleteConfirmTitle}
-        message={STRINGS.quizzes.deleteConfirmMsg}
+        title={STRINGS.quizzes.deleteModalTitle}
+        message={STRINGS.quizzes.deleteModalMsg}
         confirmLabel={STRINGS.common.delete}
+        cancelLabel={STRINGS.common.cancel}
         danger
         loading={deleteLoading}
         onConfirm={handleDeleteConfirm}

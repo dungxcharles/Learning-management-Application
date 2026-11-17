@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
-import { useParams, useNavigate, useLocation, Link, Routes, Route, Navigate } from 'react-router-dom'
+import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import { classService } from '../services/classService.js'
-import { authService } from '../services/authService.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
+import PageHeader from '../components/PageHeader.jsx'
+import TabStrip from '../components/TabStrip.jsx'
 import DocumentsTab from '../components/class/DocumentsTab.jsx'
 import QuizzesTab from '../components/class/QuizzesTab.jsx'
 import AssignmentsTab from '../components/class/AssignmentsTab.jsx'
@@ -15,14 +16,13 @@ import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 /**
- * ClassDetailPage — ui-spec §5, §6.2, FE-CLS-01
+ * ClassDetailPage — ui-spec §6.7, FE-VIS-02.02 (mockup 01/02 shell)
  */
 export default function ClassDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
   const { showToast } = useToast()
-  const currentUser = authService.getCurrentUser()
 
   const [cls, setCls] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -98,11 +98,11 @@ export default function ClassDetailPage() {
     try {
       await classService.deleteClass(id)
       showToast({ type: 'success', message: 'Class deleted successfully.' })
-      navigate('/classes', { replace: true })
-    } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot delete class.' })
       setShowDeleteModal(false)
-      loadClass()
+      navigate('/classes')
+    } catch (err) {
+      showToast({ type: 'error', message: err.message || 'Cannot delete class with existing data.' })
+      setShowDeleteModal(false)
     } finally {
       setDeleteLoading(false)
     }
@@ -112,12 +112,12 @@ export default function ClassDetailPage() {
     setLeaveLoading(true)
     try {
       await classService.leaveClass(id)
-      showToast({ type: 'success', message: 'You have left the class.' })
-      navigate('/classes', { replace: true })
-    } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot leave class.' })
+      showToast({ type: 'success', message: STRINGS.classes.leaveSuccess })
       setShowLeaveModal(false)
-      loadClass()
+      navigate('/classes')
+    } catch (err) {
+      showToast({ type: 'error', message: err.message || 'Failed to leave class.' })
+      setShowLeaveModal(false)
     } finally {
       setLeaveLoading(false)
     }
@@ -134,67 +134,33 @@ export default function ClassDetailPage() {
   if (!cls) return null
 
   const isTeacher = cls.isTeacher
-  const activeTab = location.pathname.split('/').pop() || 'documents'
+  // Derive active tab from URL path segment: /classes/:id/:tab
+  const pathParts = location.pathname.split('/')
+  const activeTab = pathParts[3] || 'documents'
+
+  const tabs = [
+    { id: 'documents', label: 'Documents', iconSlot: 'nav-documents' },
+    { id: 'quizzes', label: 'Quizzes', iconSlot: 'nav-quizzes' },
+    { id: 'assignments', label: 'Assignments', iconSlot: 'nav-assignments' },
+  ]
+
+  if (isTeacher) {
+    tabs.push({ id: 'members', label: 'Members', iconSlot: 'nav-members' })
+    tabs.push({ id: 'progress', label: 'Progress', iconSlot: 'nav-progress' })
+  }
+
+  const handleTabChange = (tabId) => {
+    navigate(`/classes/${id}/${tabId}`)
+  }
 
   return (
     <div>
-      {/* Class Banner / Header */}
-      <div
-        className="content-card"
-        style={{
-          marginBottom: 'var(--space-6)',
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
-        }}
-      >
-        <div style={{ maxWidth: '700px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
-            <h1 style={{ fontSize: '24px', fontWeight: 800, margin: 0, color: 'var(--color-text)' }}>
-              {cls.name}
-            </h1>
-            {isTeacher && (
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  backgroundColor: 'var(--color-surface)',
-                  padding: '4px 10px',
-                  borderRadius: 'var(--radius-sm)',
-                  fontSize: '13px',
-                  fontFamily: 'var(--font-mono)',
-                  border: '1px solid var(--color-border)',
-                }}
-              >
-                <span>Code: <strong>{cls.code}</strong></span>
-                <button
-                  type="button"
-                  onClick={handleCopyCode}
-                  title={STRINGS.classes.copyCode}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    padding: 0,
-                    display: 'inline-flex',
-                  }}
-                >
-                  <AssetImage slot="ui-copy" alt={STRINGS.classes.copyCode} width={14} height={14} />
-                </button>
-              </span>
-            )}
-          </div>
-
-          <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.5 }}>
-            {cls.description || 'No description provided.'}
-          </p>
-        </div>
-
-        {/* Action Buttons */}
-        <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-          {isTeacher ? (
-            <>
+      <PageHeader
+        title={cls.name}
+        backTo="/classes"
+        actions={
+          isTeacher ? (
+            <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
               <button
                 type="button"
                 className="btn btn-secondary"
@@ -213,7 +179,7 @@ export default function ClassDetailPage() {
                 <AssetImage slot="ui-trash" alt="" width={14} height={14} />
                 {STRINGS.classes.deleteClassBtn}
               </button>
-            </>
+            </div>
           ) : (
             <button
               type="button"
@@ -223,62 +189,73 @@ export default function ClassDetailPage() {
             >
               {STRINGS.classes.leaveClassBtn}
             </button>
-          )}
+          )
+        }
+      />
+
+      {/* Info card with Join Code for Teacher and description */}
+      <div
+        className="content-card"
+        style={{
+          padding: 'var(--space-4) var(--space-5)',
+          marginBottom: 'var(--space-5)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          flexWrap: 'wrap',
+          gap: 'var(--space-3)',
+        }}
+      >
+        <div style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>
+          {cls.description || 'Welcome to the class workspace.'}
         </div>
+
+        {isTeacher && cls.code && (
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-2)',
+              backgroundColor: 'var(--color-surface-subtle)',
+              border: '1px solid var(--color-border)',
+              borderRadius: 'var(--radius-md)',
+              padding: '4px 10px',
+              fontSize: '13px',
+            }}
+          >
+            <span style={{ color: 'var(--color-text-muted)' }}>Join Code:</span>
+            <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>{cls.code}</strong>
+            <button
+              type="button"
+              onClick={handleCopyCode}
+              title={STRINGS.classes.copyCode}
+              style={{
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                padding: '2px',
+                display: 'inline-flex',
+                color: 'var(--color-accent)',
+              }}
+            >
+              <AssetImage slot="ui-copy" alt={STRINGS.classes.copyCode} width={14} height={14} />
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Class Horizontal Navigation Tabs */}
-      <nav className="class-tabs" aria-label="Class sections">
-        <Link
-          to={`/classes/${id}/documents`}
-          className={activeTab === 'documents' ? 'active' : ''}
-        >
-          {STRINGS.classes.tabs.documents}
-        </Link>
-        <Link
-          to={`/classes/${id}/quizzes`}
-          className={activeTab === 'quizzes' ? 'active' : ''}
-        >
-          {STRINGS.classes.tabs.quizzes}
-        </Link>
-        <Link
-          to={`/classes/${id}/assignments`}
-          className={activeTab === 'assignments' ? 'active' : ''}
-        >
-          {STRINGS.classes.tabs.assignments}
-        </Link>
+      {/* Tab Navigation */}
+      <TabStrip tabs={tabs} activeTab={activeTab} onChange={handleTabChange} />
 
-        {/* Teacher Only Tabs (CL-02: students cannot see member list) */}
-        {isTeacher && (
-          <>
-            <Link
-              to={`/classes/${id}/members`}
-              className={activeTab === 'members' ? 'active' : ''}
-            >
-              {STRINGS.classes.tabs.members}
-            </Link>
-            <Link
-              to={`/classes/${id}/progress`}
-              className={activeTab === 'progress' ? 'active' : ''}
-            >
-              {STRINGS.classes.tabs.progress}
-            </Link>
-          </>
-        )}
-      </nav>
-
-      {/* Active Tab Content Router */}
-      <div style={{ marginTop: 'var(--space-6)' }}>
+      {/* Tab Content Routes */}
+      <div>
         <Routes>
+          <Route path="" element={<Navigate to="documents" replace />} />
           <Route path="documents" element={<DocumentsTab classId={id} isTeacher={isTeacher} />} />
           <Route path="quizzes/*" element={<QuizzesTab classId={id} isTeacher={isTeacher} />} />
           <Route path="assignments/*" element={<AssignmentsTab classId={id} isTeacher={isTeacher} />} />
-          {isTeacher && (
-            <>
-              <Route path="members" element={<MembersTab classId={id} />} />
-              <Route path="progress" element={<ProgressTab classId={id} />} />
-            </>
-          )}
+          {isTeacher && <Route path="members" element={<MembersTab classId={id} />} />}
+          {isTeacher && <Route path="progress" element={<ProgressTab classId={id} />} />}
           <Route path="*" element={<Navigate to="documents" replace />} />
         </Routes>
       </div>
@@ -296,10 +273,11 @@ export default function ClassDetailPage() {
             <h3 id="edit-class-title" className="modal-title">
               {STRINGS.classes.editClassBtn}
             </h3>
-
             <form onSubmit={handleEditSubmit}>
               <div className="form-group">
-                <label htmlFor="edit-name" className="form-label">{STRINGS.classes.classNameLabel} *</label>
+                <label htmlFor="edit-name" className="form-label">
+                  {STRINGS.classes.nameLabel} *
+                </label>
                 <input
                   id="edit-name"
                   type="text"
@@ -307,16 +285,18 @@ export default function ClassDetailPage() {
                   value={editName}
                   onChange={(e) => setEditName(e.target.value)}
                   disabled={editLoading}
-                  autoFocus
+                  required
                 />
               </div>
 
-              <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
-                <label htmlFor="edit-desc" className="form-label">{STRINGS.classes.descriptionLabel}</label>
+              <div className="form-group">
+                <label htmlFor="edit-desc" className="form-label">
+                  {STRINGS.classes.descLabel}
+                </label>
                 <textarea
                   id="edit-desc"
-                  rows={3}
-                  className="form-textarea"
+                  className="form-input"
+                  style={{ minHeight: '80px', resize: 'vertical' }}
                   value={editDesc}
                   onChange={(e) => setEditDesc(e.target.value)}
                   disabled={editLoading}
@@ -332,8 +312,12 @@ export default function ClassDetailPage() {
                 >
                   {STRINGS.common.cancel}
                 </button>
-                <button type="submit" className="btn btn-primary" disabled={editLoading}>
-                  {editLoading ? <Loading label={STRINGS.common.processing} /> : STRINGS.common.save}
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={editLoading}
+                >
+                  {editLoading ? <Loading size={16} label={STRINGS.common.saving} /> : STRINGS.common.save}
                 </button>
               </div>
             </form>
@@ -341,24 +325,26 @@ export default function ClassDetailPage() {
         </div>
       )}
 
-      {/* Delete Class Confirmation Modal */}
+      {/* Delete Class Confirmation (Teacher) */}
       <ConfirmModal
         open={showDeleteModal}
-        title={STRINGS.classes.deleteClassConfirmTitle}
-        message={STRINGS.classes.deleteClassConfirmMsg}
+        title={STRINGS.classes.deleteModalTitle}
+        message={STRINGS.classes.deleteModalMsg}
         confirmLabel={STRINGS.common.delete}
+        cancelLabel={STRINGS.common.cancel}
         danger
         loading={deleteLoading}
         onConfirm={handleDeleteClass}
         onCancel={() => setShowDeleteModal(false)}
       />
 
-      {/* Leave Class Confirmation Modal */}
+      {/* Leave Class Confirmation (Student) */}
       <ConfirmModal
         open={showLeaveModal}
-        title={STRINGS.classes.leaveClassConfirmTitle}
-        message={STRINGS.classes.leaveClassConfirmMsg}
-        confirmLabel="Leave Class"
+        title={STRINGS.classes.leaveModalTitle}
+        message={STRINGS.classes.leaveModalMsg}
+        confirmLabel="Leave"
+        cancelLabel={STRINGS.common.cancel}
         danger
         loading={leaveLoading}
         onConfirm={handleLeaveClass}

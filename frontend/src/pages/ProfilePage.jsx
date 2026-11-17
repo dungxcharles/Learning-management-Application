@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { authService } from '../services/authService.js'
 import FieldError from '../components/FieldError.jsx'
 import Loading from '../components/Loading.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 /**
- * ProfilePage — ui-spec §5, §6.2, FE-AUTH-01
+ * ProfilePage — ui-spec §5, §6.2, FE-AUTH-01, FE-VIS-01.06
  */
 export default function ProfilePage() {
   useDocumentTitle('Profile')
@@ -87,10 +88,12 @@ export default function ProfilePage() {
 
   return (
     <div style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+      <PageHeader title={STRINGS.auth.profileTitle} backTo="/classes" />
+
       {/* Account Info Card */}
       <div className="content-card">
-        <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 var(--space-4)', color: 'var(--color-text)' }}>
-          {STRINGS.auth.profileTitle}
+        <h2 style={{ fontSize: '18px', fontWeight: 600, margin: '0 0 var(--space-4)', color: 'var(--color-text)' }}>
+          Account Details
         </h2>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>

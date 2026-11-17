@@ -5,12 +5,22 @@ import { authService } from '../services/authService.js'
 import EmptyState from '../components/EmptyState.jsx'
 import Loading from '../components/Loading.jsx'
 import FieldError from '../components/FieldError.jsx'
+import PageHeader from '../components/PageHeader.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
+function getClassInitials(name) {
+  if (!name) return 'CL'
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase()
+  }
+  return name.slice(0, 2).toUpperCase()
+}
+
 /**
- * ClassListPage — ui-spec §5, §6.2, FE-CLS-01
+ * ClassListPage — ui-spec §6.7, FE-VIS-02.01 (mockup 01-class-list.png)
  */
 export default function ClassListPage() {
   useDocumentTitle('Classes')
@@ -101,20 +111,10 @@ export default function ClassListPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 'var(--space-6)',
-        }}
-      >
-        <h1 style={{ fontSize: '26px', fontWeight: 700, margin: 0, color: 'var(--color-text)' }}>
-          {STRINGS.classes.title}
-        </h1>
-
-        <div>
-          {isTeacher ? (
+      <PageHeader
+        title={STRINGS.classes.title}
+        actions={
+          isTeacher ? (
             <button
               type="button"
               className="btn btn-primary"
@@ -130,9 +130,9 @@ export default function ClassListPage() {
             >
               {STRINGS.classes.joinClassBtn}
             </button>
-          )}
-        </div>
-      </div>
+          )
+        }
+      />
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
@@ -144,91 +144,52 @@ export default function ClassListPage() {
           slot="empty-classes"
         />
       ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
-            gap: 'var(--space-6)',
-          }}
-        >
+        <div className="list-rows-container">
           {classes.map((c) => (
             <Link
               key={c.id}
               to={`/classes/${c.id}/documents`}
-              style={{ textDecoration: 'none', color: 'inherit' }}
+              className="list-row-card"
             >
-              <div
-                className="content-card"
-                style={{
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  transition: 'transform var(--dur-fast), box-shadow var(--dur-fast)',
-                  cursor: 'pointer',
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      marginBottom: 'var(--space-2)',
-                    }}
-                  >
-                    <span
-                      style={{
-                        fontSize: '11px',
-                        fontFamily: 'var(--font-mono)',
-                        backgroundColor: 'var(--color-surface)',
-                        padding: '2px 6px',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--color-text-muted)',
-                      }}
-                    >
-                      {c.code}
-                    </span>
-                    <span style={{ fontSize: '13px', color: 'var(--color-text-faint)' }}>
-                      {c.memberCount} {c.memberCount === 1 ? 'member' : 'members'}
-                    </span>
-                  </div>
-
-                  <h2
-                    style={{
-                      fontSize: '18px',
-                      fontWeight: 700,
-                      color: 'var(--color-text)',
-                      margin: '0 0 var(--space-2)',
-                    }}
-                  >
-                    {c.name}
-                  </h2>
-
-                  <p
-                    style={{
-                      fontSize: '14px',
-                      color: 'var(--color-text-muted)',
-                      lineHeight: 1.5,
-                      margin: 0,
-                    }}
-                  >
-                    {c.description || 'No description provided.'}
-                  </p>
+              <div className="list-row-left">
+                <div className="list-row-avatar">
+                  {getClassInitials(c.name)}
                 </div>
+                <div className="list-row-info">
+                  <div className="list-row-title">{c.name}</div>
+                  <div className="list-row-subtitle">
+                    {isTeacher
+                      ? `${c.memberCount || 0} ${c.memberCount === 1 ? 'student' : 'students'}`
+                      : (c.teacherName ? `Teacher: ${c.teacherName}` : (c.description || 'Enrolled'))}
+                  </div>
+                </div>
+              </div>
 
-                <div
+              <div className="list-row-right">
+                {isTeacher && c.code && (
+                  <span
+                    style={{
+                      fontSize: '12px',
+                      fontFamily: 'var(--font-mono)',
+                      backgroundColor: 'var(--color-surface)',
+                      border: '1px solid var(--color-border)',
+                      padding: '4px 8px',
+                      borderRadius: 'var(--radius-sm)',
+                      color: 'var(--color-text-muted)',
+                    }}
+                  >
+                    Code: {c.code}
+                  </span>
+                )}
+                <span
                   style={{
-                    marginTop: 'var(--space-6)',
-                    paddingTop: 'var(--space-4)',
-                    borderTop: '1px solid var(--color-border)',
                     fontSize: '13px',
-                    fontWeight: 500,
+                    fontWeight: 600,
                     color: 'var(--color-accent)',
                   }}
                 >
-                  Enter Class →
-                </div>
+                  Enter
+                </span>
               </div>
             </Link>
           ))}
@@ -248,36 +209,35 @@ export default function ClassListPage() {
             <h3 id="create-class-title" className="modal-title">
               {STRINGS.classes.createClassBtn}
             </h3>
-
             <form onSubmit={handleCreateSubmit}>
               <div className="form-group">
-                <label htmlFor="cls-name" className="form-label">
-                  {STRINGS.classes.classNameLabel} *
+                <label htmlFor="create-className" className="form-label">
+                  {STRINGS.classes.nameLabel} *
                 </label>
                 <input
-                  id="cls-name"
+                  id="create-className"
                   type="text"
-                  className="form-input"
+                  className={`form-input ${createError ? 'input-error' : ''}`}
                   value={className}
                   onChange={(e) => setClassName(e.target.value)}
-                  placeholder={STRINGS.classes.classNamePlaceholder}
+                  placeholder="e.g. Advanced Web Development"
                   disabled={createLoading}
                   autoFocus
                 />
-                <FieldError message={createError} />
+                {createError && <FieldError message={createError} />}
               </div>
 
-              <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
-                <label htmlFor="cls-desc" className="form-label">
-                  {STRINGS.classes.descriptionLabel}
+              <div className="form-group">
+                <label htmlFor="create-classDesc" className="form-label">
+                  {STRINGS.classes.descLabel}
                 </label>
                 <textarea
-                  id="cls-desc"
-                  rows={3}
-                  className="form-textarea"
+                  id="create-classDesc"
+                  className="form-input"
+                  style={{ minHeight: '80px', resize: 'vertical' }}
                   value={classDesc}
                   onChange={(e) => setClassDesc(e.target.value)}
-                  placeholder={STRINGS.classes.descriptionPlaceholder}
+                  placeholder="Brief overview of course topics..."
                   disabled={createLoading}
                 />
               </div>
@@ -291,8 +251,16 @@ export default function ClassListPage() {
                 >
                   {STRINGS.common.cancel}
                 </button>
-                <button type="submit" className="btn btn-primary" disabled={createLoading}>
-                  {createLoading ? <Loading label={STRINGS.common.processing} /> : STRINGS.common.save}
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={createLoading}
+                >
+                  {createLoading ? (
+                    <Loading size={16} label={STRINGS.common.saving} />
+                  ) : (
+                    STRINGS.common.create
+                  )}
                 </button>
               </div>
             </form>
@@ -313,25 +281,24 @@ export default function ClassListPage() {
             <h3 id="join-class-title" className="modal-title">
               {STRINGS.classes.joinClassBtn}
             </h3>
-
             <form onSubmit={handleJoinSubmit}>
-              <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
+              <div className="form-group">
                 <label htmlFor="join-code" className="form-label">
-                  {STRINGS.classes.joinCodeLabel} (6 characters)
+                  {STRINGS.classes.joinCodeLabel} *
                 </label>
                 <input
                   id="join-code"
                   type="text"
-                  className="form-input"
                   maxLength={6}
-                  style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontSize: '18px', textAlign: 'center' }}
+                  className={`form-input ${joinError ? 'input-error' : ''}`}
+                  style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700 }}
                   value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value)}
-                  placeholder="e.g. CS101A"
+                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                  placeholder="6-character code (e.g. CS101A)"
                   disabled={joinLoading}
                   autoFocus
                 />
-                <FieldError message={joinError} />
+                {joinError && <FieldError message={joinError} />}
               </div>
 
               <div className="modal-actions">
@@ -343,8 +310,16 @@ export default function ClassListPage() {
                 >
                   {STRINGS.common.cancel}
                 </button>
-                <button type="submit" className="btn btn-primary" disabled={joinLoading}>
-                  {joinLoading ? <Loading label={STRINGS.common.processing} /> : STRINGS.classes.joinClassBtn}
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={joinLoading}
+                >
+                  {joinLoading ? (
+                    <Loading size={16} label="Joining..." />
+                  ) : (
+                    STRINGS.classes.joinClassBtn
+                  )}
                 </button>
               </div>
             </form>

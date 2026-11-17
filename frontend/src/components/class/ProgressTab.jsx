@@ -2,30 +2,52 @@ import { useState, useEffect } from 'react'
 import { progressService } from '../../services/progressService.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
+import PageHeader from '../PageHeader.jsx'
+import TabStrip from '../TabStrip.jsx'
+import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+function getStudentInitials(name) {
+  if (!name) return 'ST'
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return (parts[0][0] + parts[1][0]).toUpperCase()
+  }
+  return name.slice(0, 2).toUpperCase()
+}
+
 /**
- * ProgressTab — ui-spec §6.2, FE-PRG-01
- * Teacher view of learning progress for any quiz or assignment.
+ * ProgressTab — ui-spec §6.7, FE-VIS-04.04 (mockup 08-progress-teacher.png)
+ * Teacher learning progress overview with TabStrip, item selector, 6 statistic cards, and roster table.
  */
 export default function ProgressTab({ classId }) {
   const { showToast } = useToast()
   const [loadingItems, setLoadingItems] = useState(true)
   const [items, setItems] = useState({ quizzes: [], assignments: [], all: [] })
-  const [selectedKey, setSelectedKey] = useState('') // format: `${type}:${id}`
+
+  // Active item type: 'quizzes' | 'assignments' (mockup 08)
+  const [activeType, setActiveType] = useState('quizzes')
+  const [selectedId, setSelectedId] = useState('')
+
   const [progressData, setProgressData] = useState(null)
   const [loadingData, setLoadingData] = useState(false)
 
+  // Load available quizzes and assignments
   useEffect(() => {
     const loadItems = async () => {
       try {
         setLoadingItems(true)
         const res = await progressService.getProgressItems(classId)
         setItems(res)
-        if (res.all.length > 0) {
-          const first = res.all[0]
-          setSelectedKey(`${first.type}:${first.id}`)
+
+        // Select first item of the default type
+        if (res.quizzes.length > 0) {
+          setActiveType('quizzes')
+          setSelectedId(res.quizzes[0].id)
+        } else if (res.assignments.length > 0) {
+          setActiveType('assignments')
+          setSelectedId(res.assignments[0].id)
         }
       } catch (err) {
         showToast({ type: 'error', message: err.message || 'Failed to load progress items.' })
@@ -36,14 +58,27 @@ export default function ProgressTab({ classId }) {
     loadItems()
   }, [classId])
 
+  // When switching type (Quizzes / Assignments), select first item of that type
+  const handleTypeChange = (newType) => {
+    setActiveType(newType)
+    const list = newType === 'quizzes' ? items.quizzes : items.assignments
+    if (list.length > 0) {
+      setSelectedId(list[0].id)
+    } else {
+      setSelectedId('')
+      setProgressData(null)
+    }
+  }
+
+  // Load progress details when selectedId changes
   useEffect(() => {
-    if (!selectedKey) return
-    const [type, id] = selectedKey.split(':')
+    if (!selectedId) return
+    const singularType = activeType === 'quizzes' ? 'quiz' : 'assignment'
 
     const loadProgress = async () => {
       try {
         setLoadingData(true)
-        const data = await progressService.getItemProgress(classId, id, type)
+        const data = await progressService.getItemProgress(classId, selectedId, singularType)
         setProgressData(data)
       } catch (err) {
         showToast({ type: 'error', message: err.message || 'Failed to load item progress.' })
@@ -52,7 +87,7 @@ export default function ProgressTab({ classId }) {
       }
     }
     loadProgress()
-  }, [selectedKey, classId])
+  }, [selectedId, activeType, classId])
 
   if (loadingItems) {
     return (
@@ -66,51 +101,67 @@ export default function ProgressTab({ classId }) {
     return <EmptyState message={STRINGS.progress.empty} slot="empty-progress" />
   }
 
-  const isAssignment = selectedKey.startsWith('assignment:')
+  const activeList = activeType === 'quizzes' ? items.quizzes : items.assignments
+  const isAssignment = activeType === 'assignments'
+
+  const typeTabs = [
+    { id: 'quizzes', label: `Quizzes (${items.quizzes.length})`, iconSlot: 'nav-quizzes' },
+    { id: 'assignments', label: `Assignments (${items.assignments.length})`, iconSlot: 'nav-assignments' },
+  ]
 
   return (
     <div>
-      {/* Selector Header */}
-      <div
-        className="content-card"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 'var(--space-6)',
-          padding: 'var(--space-4) var(--space-6)',
-        }}
-      >
-        <label htmlFor="progress-item-select" style={{ fontSize: '15px', fontWeight: 600, color: 'var(--color-text)' }}>
-          {STRINGS.progress.selectItemLabel}
-        </label>
-        <select
-          id="progress-item-select"
-          className="form-select"
-          style={{ maxWidth: '360px' }}
-          value={selectedKey}
-          onChange={(e) => setSelectedKey(e.target.value)}
+      <PageHeader
+        title={STRINGS.progress.title}
+        subtitle="Track class performance, submission completion, and student scores."
+      />
+
+      {/* TabStrip to switch between Quizzes and Assignments (mockup 08) */}
+      <TabStrip
+        tabs={typeTabs}
+        activeTab={activeType}
+        onChange={handleTypeChange}
+      />
+
+      {/* Item Selector Dropdown */}
+      {activeList.length > 0 ? (
+        <div
+          className="content-card"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            marginBottom: 'var(--space-6)',
+            padding: 'var(--space-4) var(--space-6)',
+          }}
         >
-          {items.quizzes.length > 0 && (
-            <optgroup label={STRINGS.progress.quizGroup}>
-              {items.quizzes.map((q) => (
-                <option key={`quiz:${q.id}`} value={`quiz:${q.id}`}>
-                  Quiz: {q.title}
-                </option>
-              ))}
-            </optgroup>
-          )}
-          {items.assignments.length > 0 && (
-            <optgroup label={STRINGS.progress.assignmentGroup}>
-              {items.assignments.map((a) => (
-                <option key={`assignment:${a.id}`} value={`assignment:${a.id}`}>
-                  Assignment: {a.title}
-                </option>
-              ))}
-            </optgroup>
-          )}
-        </select>
-      </div>
+          <label
+            htmlFor="progress-item-select"
+            style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}
+          >
+            Select {isAssignment ? 'Assignment' : 'Quiz'}:
+          </label>
+          <select
+            id="progress-item-select"
+            className="form-select"
+            style={{ maxWidth: '400px' }}
+            value={selectedId}
+            onChange={(e) => setSelectedId(e.target.value)}
+          >
+            {activeList.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      ) : (
+        <div className="content-card" style={{ textAlign: 'center', padding: '32px' }}>
+          <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
+            No {activeType} available in this class.
+          </p>
+        </div>
+      )}
 
       {loadingData || !progressData ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
@@ -188,43 +239,56 @@ export default function ProgressTab({ classId }) {
             </div>
           </div>
 
-          {/* Detailed Student Roster Table */}
-          <div className="content-card" style={{ padding: 0, overflow: 'hidden' }}>
-            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '14px' }}>
+          {/* Detailed Student Table */}
+          <div className="table-card">
+            <table className="data-table">
               <thead>
-                <tr style={{ backgroundColor: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
-                  <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.student}</th>
-                  <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.username}</th>
-                  <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.status}</th>
-                  <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.score}</th>
-                  <th style={{ padding: '12px 20px', fontWeight: 600 }}>{STRINGS.progress.table.submittedAt}</th>
+                <tr>
+                  <th>{STRINGS.progress.table.student}</th>
+                  <th>{STRINGS.progress.table.username}</th>
+                  <th>{STRINGS.progress.table.status}</th>
+                  <th>{STRINGS.progress.table.score}</th>
+                  <th>{STRINGS.progress.table.submittedAt}</th>
                 </tr>
               </thead>
               <tbody>
-                {progressData.students.map((student) => {
-                  const statusKey = student.status.toLowerCase().replace(/\s+/g, '')
-                  const badgeClass = `badge-${statusKey}`
-
-                  return (
-                    <tr key={student.username} style={{ borderBottom: '1px solid var(--color-border)' }}>
-                      <td style={{ padding: '14px 20px', fontWeight: 600, color: 'var(--color-text)' }}>
-                        {student.displayName}
-                      </td>
-                      <td style={{ padding: '14px 20px', color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
-                        {student.username}
-                      </td>
-                      <td style={{ padding: '14px 20px' }}>
-                        <span className={`badge ${badgeClass}`}>{student.status}</span>
-                      </td>
-                      <td style={{ padding: '14px 20px', fontWeight: 700, color: student.score !== '—' ? 'var(--color-accent-hover)' : 'var(--color-text-muted)' }}>
-                        {student.score}
-                      </td>
-                      <td style={{ padding: '14px 20px', color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                        {student.submittedAt ? new Date(student.submittedAt).toLocaleString('en-US') : '—'}
-                      </td>
-                    </tr>
-                  )
-                })}
+                {progressData.roster.map((row) => (
+                  <tr key={row.username}>
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                        <div
+                          style={{
+                            width: '32px',
+                            height: '32px',
+                            borderRadius: 'var(--radius-full)',
+                            backgroundColor: 'var(--color-accent-tint)',
+                            color: 'var(--color-accent)',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            fontSize: '12px',
+                            fontWeight: 700,
+                          }}
+                        >
+                          {getStudentInitials(row.displayName)}
+                        </div>
+                        <span style={{ fontWeight: 600 }}>{row.displayName}</span>
+                      </div>
+                    </td>
+                    <td style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
+                      {row.username}
+                    </td>
+                    <td>
+                      <StatusBadge status={row.status.replace('_', ' ')} />
+                    </td>
+                    <td style={{ fontWeight: 700, color: row.score !== null ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
+                      {row.score !== null ? Number(row.score).toFixed(2) : '—'}
+                    </td>
+                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                      {row.submittedAt ? new Date(row.submittedAt).toLocaleString('en-US') : '—'}
+                    </td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -233,4 +297,3 @@ export default function ProgressTab({ classId }) {
     </div>
   )
 }
-

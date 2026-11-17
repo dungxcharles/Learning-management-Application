@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { documentService } from '../../services/documentService.js'
 import AssetImage from '../AssetImage.jsx'
+import FileChip from '../FileChip.jsx'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
@@ -22,13 +23,11 @@ function formatDate(isoStr) {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
   })
 }
 
 /**
- * DocumentsTab — ui-spec §6.2, FE-DOC-01
+ * DocumentsTab — ui-spec §6.7, FE-VIS-02.03 (mockup 02-documents.png)
  */
 export default function DocumentsTab({ classId, isTeacher }) {
   const { showToast } = useToast()
@@ -47,6 +46,9 @@ export default function DocumentsTab({ classId, isTeacher }) {
   // Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
+
+  // More menu popover dropdown state
+  const [openMenuId, setOpenMenuId] = useState(null)
 
   const loadDocs = async () => {
     try {
@@ -80,6 +82,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setSelectedFile(null)
     setError('')
     setShowModal(true)
+    setOpenMenuId(null)
   }
 
   const handleFormSubmit = async (e) => {
@@ -100,18 +103,18 @@ export default function DocumentsTab({ classId, isTeacher }) {
     try {
       if (editingDoc) {
         await documentService.updateDocument(editingDoc.id, {
-          title,
-          description,
+          title: title.trim(),
+          description: description.trim(),
           file: selectedFile,
         })
         showToast({ type: 'success', message: 'Document updated successfully.' })
       } else {
         await documentService.uploadDocument(classId, {
-          title,
-          description,
+          title: title.trim(),
+          description: description.trim(),
           file: selectedFile,
         })
-        showToast({ type: 'success', message: 'Document uploaded successfully.' })
+        showToast({ type: 'success', message: STRINGS.documents.uploadSuccess })
       }
       setShowModal(false)
       loadDocs()
@@ -137,10 +140,27 @@ export default function DocumentsTab({ classId, isTeacher }) {
     }
   }
 
-  const getFileIconSlot = (type) => {
-    if (type === 'pdf') return 'ui-file-pdf'
-    if (type === 'docx') return 'ui-file-docx'
-    return 'ui-file-txt'
+  const handleFileChange = (e) => {
+    const file = e.target.files[0]
+    if (!file) return
+
+    // 10 MB limit
+    if (file.size > 10 * 1024 * 1024) {
+      setError(STRINGS.documents.errors.fileTooLarge)
+      return
+    }
+
+    const name = file.name.toLowerCase()
+    if (!name.endsWith('.pdf') && !name.endsWith('.docx') && !name.endsWith('.txt')) {
+      setError(STRINGS.documents.errors.fileTypeInvalid)
+      return
+    }
+
+    setSelectedFile(file)
+    setError('')
+    if (!title && !editingDoc) {
+      setTitle(file.name.replace(/\.[^/.]+$/, ''))
+    }
   }
 
   return (
@@ -171,104 +191,138 @@ export default function DocumentsTab({ classId, isTeacher }) {
       ) : documents.length === 0 ? (
         <EmptyState message={STRINGS.documents.empty} slot="empty-documents" />
       ) : (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-          {documents.map((doc) => (
-            <div
-              key={doc.id}
-              className="content-card"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: 'var(--space-4) var(--space-6)',
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--space-4)' }}>
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: 'var(--radius-sm)',
-                    backgroundColor: 'var(--color-surface)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    flexShrink: 0,
-                  }}
-                >
-                  <AssetImage slot={getFileIconSlot(doc.fileType)} alt={doc.fileType} width={24} height={24} />
-                </div>
+        <div className="table-card">
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Date posted</th>
+                <th>Size</th>
+                <th style={{ textAlign: 'right' }}>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {documents.map((doc) => (
+                <tr key={doc.id}>
+                  <td>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                      <FileChip
+                        filename={doc.fileName || `${doc.title}.${doc.fileType || 'pdf'}`}
+                        onDownload={() => {
+                          documentService.downloadDocument(doc.id)
+                          showToast({ type: 'success', message: 'Downloading document...' })
+                        }}
+                      />
+                      {doc.description && (
+                        <span style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
+                          {doc.description}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td style={{ color: 'var(--color-text-muted)' }}>
+                    {formatDate(doc.createdAt)}
+                  </td>
+                  <td style={{ color: 'var(--color-text-muted)' }}>
+                    {formatFileSize(doc.fileSize)}
+                  </td>
+                  <td style={{ textAlign: 'right' }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        style={{ padding: '6px 12px', fontSize: '13px' }}
+                        onClick={() => {
+                          documentService.downloadDocument(doc.id)
+                          showToast({ type: 'success', message: 'Downloading document...' })
+                        }}
+                      >
+                        <AssetImage slot="ui-download" alt="" width={14} height={14} />
+                        Download
+                      </button>
 
-                <div>
-                  <h3
-                    style={{
-                      fontSize: '16px',
-                      fontWeight: 600,
-                      margin: '0 0 2px',
-                      color: 'var(--color-text)',
-                    }}
-                  >
-                    {doc.title}
-                  </h3>
-                  {doc.description && (
-                    <p style={{ fontSize: '13px', color: 'var(--color-text-muted)', margin: '0 0 4px' }}>
-                      {doc.description}
-                    </p>
-                  )}
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 'var(--space-4)',
-                      fontSize: '12px',
-                      color: 'var(--color-text-faint)',
-                    }}
-                  >
-                    <span>{doc.originalFilename}</span>
-                    <span>•</span>
-                    <span>{formatFileSize(doc.fileSizeBytes)}</span>
-                    <span>•</span>
-                    <span>{formatDate(doc.uploadedAt)}</span>
-                  </div>
-                </div>
-              </div>
+                      {isTeacher && (
+                        <div style={{ position: 'relative' }}>
+                          <button
+                            type="button"
+                            className="btn btn-secondary"
+                            style={{ padding: '6px 10px', fontSize: '13px' }}
+                            onClick={() => setOpenMenuId(openMenuId === doc.id ? null : doc.id)}
+                            aria-label="More actions"
+                            title="More actions"
+                          >
+                            <AssetImage slot="ui-more" alt="" width={16} height={16} />
+                          </button>
 
-              <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => documentService.downloadDocument(doc)}
-                  style={{ fontSize: '13px', padding: '6px 12px' }}
-                >
-                  <AssetImage slot="ui-download" alt="" width={14} height={14} />
-                  {STRINGS.documents.downloadBtn}
-                </button>
-
-                {isTeacher && (
-                  <>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => openEditModal(doc)}
-                      style={{ fontSize: '13px', padding: '6px 12px' }}
-                    >
-                      <AssetImage slot="ui-edit" alt="" width={14} height={14} />
-                      {STRINGS.common.edit}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => setDeleteTarget(doc)}
-                      style={{ fontSize: '13px', padding: '6px 10px', color: 'var(--color-danger)' }}
-                      aria-label={STRINGS.common.delete}
-                    >
-                      <AssetImage slot="ui-trash" alt="" width={14} height={14} />
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          ))}
+                          {openMenuId === doc.id && (
+                            <div
+                              style={{
+                                position: 'absolute',
+                                right: 0,
+                                top: '100%',
+                                marginTop: '4px',
+                                backgroundColor: 'var(--color-bg)',
+                                border: '1px solid var(--color-border)',
+                                borderRadius: 'var(--radius-md)',
+                                boxShadow: 'var(--shadow-md)',
+                                zIndex: 10,
+                                minWidth: '130px',
+                                display: 'flex',
+                                flexDirection: 'column',
+                                overflow: 'hidden',
+                              }}
+                            >
+                              <button
+                                type="button"
+                                style={{
+                                  padding: '8px 12px',
+                                  textAlign: 'left',
+                                  border: 'none',
+                                  background: 'none',
+                                  cursor: 'pointer',
+                                  fontSize: '13px',
+                                  color: 'var(--color-text)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '8px',
+                                }}
+                                onClick={() => openEditModal(doc)}
+                              >
+                                <AssetImage slot="ui-edit" alt="" width={14} height={14} />
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                style={{
+                                  padding: '8px 12px',
+                                  textAlign: 'left',
+                                  border: 'none',
+                                  background: 'none',
+                                  cursor: 'pointer',
+                                  fontSize: '13px',
+                                  color: 'var(--color-danger)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: '8px',
+                                }}
+                                onClick={() => {
+                                  setDeleteTarget(doc)
+                                  setOpenMenuId(null)
+                                }}
+                              >
+                                <AssetImage slot="ui-trash" alt="" width={14} height={14} />
+                                Delete
+                              </button>
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
 
@@ -283,13 +337,12 @@ export default function DocumentsTab({ classId, isTeacher }) {
             onClick={(e) => e.stopPropagation()}
           >
             <h3 id="doc-modal-title" className="modal-title">
-              {editingDoc ? STRINGS.documents.editDocBtn : STRINGS.documents.uploadBtn}
+              {editingDoc ? 'Edit Document' : STRINGS.documents.uploadModalTitle}
             </h3>
-
             <form onSubmit={handleFormSubmit}>
               <div className="form-group">
                 <label htmlFor="doc-title" className="form-label">
-                  {STRINGS.documents.docTitleLabel} *
+                  {STRINGS.documents.titleLabel} *
                 </label>
                 <input
                   id="doc-title"
@@ -297,42 +350,52 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   className="form-input"
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder={STRINGS.documents.docTitlePlaceholder}
                   disabled={submitting}
-                  autoFocus
+                  required
                 />
               </div>
 
               <div className="form-group">
                 <label htmlFor="doc-desc" className="form-label">
-                  {STRINGS.documents.descriptionLabel}
+                  {STRINGS.documents.descLabel}
                 </label>
                 <textarea
                   id="doc-desc"
-                  rows={2}
-                  className="form-textarea"
+                  className="form-input"
+                  style={{ minHeight: '80px', resize: 'vertical' }}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder={STRINGS.documents.descriptionPlaceholder}
                   disabled={submitting}
                 />
               </div>
 
-              <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
+              <div className="form-group">
                 <label htmlFor="doc-file" className="form-label">
-                  {editingDoc ? 'Replace file (optional)' : `${STRINGS.documents.fileLabel} *`}
+                  {editingDoc ? 'Replace file (Optional)' : `${STRINGS.documents.fileLabel} *`}
                 </label>
                 <input
                   id="doc-file"
                   type="file"
                   accept=".pdf,.docx,.txt"
                   className="form-input"
-                  onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                  onChange={handleFileChange}
                   disabled={submitting}
                 />
-                <span className="form-hint">{STRINGS.documents.hint}</span>
-                <FieldError message={error} />
+                <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px', display: 'block' }}>
+                  {STRINGS.documents.supportedFormats}
+                </span>
+                {selectedFile && (
+                  <div style={{ marginTop: '8px' }}>
+                    <FileChip
+                      filename={selectedFile.name}
+                      size={formatFileSize(selectedFile.size)}
+                      onRemove={() => setSelectedFile(null)}
+                    />
+                  </div>
+                )}
               </div>
+
+              {error && <FieldError message={error} />}
 
               <div className="modal-actions">
                 <button
@@ -344,7 +407,13 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   {STRINGS.common.cancel}
                 </button>
                 <button type="submit" className="btn btn-primary" disabled={submitting}>
-                  {submitting ? <Loading label={STRINGS.common.processing} /> : STRINGS.common.save}
+                  {submitting ? (
+                    <Loading size={16} label={STRINGS.common.saving} />
+                  ) : editingDoc ? (
+                    STRINGS.common.save
+                  ) : (
+                    STRINGS.documents.uploadBtn
+                  )}
                 </button>
               </div>
             </form>
@@ -352,12 +421,13 @@ export default function DocumentsTab({ classId, isTeacher }) {
         </div>
       )}
 
-      {/* Delete Confirmation Modal */}
+      {/* Delete Confirmation */}
       <ConfirmModal
         open={Boolean(deleteTarget)}
-        title={STRINGS.documents.deleteConfirmTitle}
-        message={STRINGS.documents.deleteConfirmMsg}
+        title={STRINGS.documents.deleteModalTitle}
+        message={STRINGS.documents.deleteModalMsg}
         confirmLabel={STRINGS.common.delete}
+        cancelLabel={STRINGS.common.cancel}
         danger
         loading={deleteLoading}
         onConfirm={handleDeleteConfirm}

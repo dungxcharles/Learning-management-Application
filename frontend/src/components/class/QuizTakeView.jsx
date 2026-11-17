@@ -3,12 +3,13 @@ import { quizService } from '../../services/quizService.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
+import PageHeader from '../PageHeader.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
 /**
- * QuizTakeView — ui-spec §6.2, §6.4, FE-QZ-02
- * Student quiz attempt interface with countdown timer, autosave, and auto-collection.
+ * QuizTakeView — ui-spec §6.7, FE-VIS-04.02 (mockup 05-quiz-take-student.png)
+ * One question per screen with Previous/Next controls, timer countdown, and autosave.
  */
 export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const { showToast } = useToast()
@@ -16,6 +17,9 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const [quiz, setQuiz] = useState(null)
   const [attempt, setAttempt] = useState(null)
   const [answers, setAnswers] = useState({})
+
+  // Current question index (0 to N - 1)
+  const [currentQIndex, setCurrentQIndex] = useState(0)
 
   // Autosave status: 'idle' | 'saving' | 'saved'
   const [saveStatus, setSaveStatus] = useState('idle')
@@ -91,19 +95,20 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     setIsTimesUp(true)
     setSubmitting(true)
 
-    // Collect quiz automatically
     try {
       await quizService.submitAttempt(quizId, answers)
       showToast({ type: 'info', message: STRINGS.quizzes.timesUpMessage })
       setTimeout(() => {
         onFinished?.(quizId)
       }, 1200)
-    } catch {
+    } catch (err) {
+      showToast({ type: 'error', message: err.message || 'Auto-submit failed.' })
       onFinished?.(quizId)
     }
   }
 
-  const handleOptionSelect = async (questionId, optionIndex) => {
+  // Answer selection & autosave
+  const handleSelectOption = async (questionId, optionIndex) => {
     if (isTimesUp || submitting) return
 
     const newAnswers = { ...answers, [questionId]: optionIndex }
@@ -113,40 +118,35 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     try {
       await quizService.saveAnswer(quizId, questionId, optionIndex)
       setSaveStatus('saved')
+      setTimeout(() => setSaveStatus('idle'), 2500)
     } catch {
       setSaveStatus('idle')
     }
   }
 
   const handleSubmitClick = () => {
-    if (!quiz) return
-    const total = quiz.questions.length
-    const answeredCount = Object.keys(answers).length
-    const unanswered = total - answeredCount
-
-    if (unanswered > 0) {
-      setShowSubmitModal(true)
-    } else {
-      doSubmit()
-    }
+    setShowSubmitModal(true)
   }
 
-  const doSubmit = async () => {
+  const handleConfirmSubmit = async () => {
+    if (isCollectedRef.current) return
+    isCollectedRef.current = true
+    setShowSubmitModal(false)
     setSubmitting(true)
+
     try {
       await quizService.submitAttempt(quizId, answers)
-      showToast({ type: 'success', message: 'Quiz submitted successfully!' })
-      setShowSubmitModal(false)
+      showToast({ type: 'success', message: 'Quiz submitted successfully.' })
       onFinished?.(quizId)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to submit quiz.' })
-    } finally {
+      showToast({ type: 'error', message: err.message || 'Submission failed.' })
       setSubmitting(false)
+      isCollectedRef.current = false
     }
   }
 
   const formatTimer = (secs) => {
-    if (secs === null || secs < 0) return '00:00'
+    if (secs === null) return '--:--'
     const m = Math.floor(secs / 60)
     const s = secs % 60
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
@@ -162,67 +162,54 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
   if (!quiz) return null
 
-  const unansweredCount = quiz.questions.length - Object.keys(answers).length
+  const questions = quiz.questions || []
+  const totalQuestions = questions.length
+  const currentQ = questions[currentQIndex] || questions[0]
+  const unansweredCount = totalQuestions - Object.keys(answers).length
+  const isLastQuestion = currentQIndex === totalQuestions - 1
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
-      {/* Sticky Quiz Header with Countdown & Autosave Indicator */}
-      <div
-        style={{
-          position: 'sticky',
-          top: '60px',
-          zIndex: 50,
-          backgroundColor: 'var(--color-bg)',
-          borderRadius: 'var(--radius-lg)',
-          border: '1px solid var(--color-border)',
-          padding: 'var(--space-4) var(--space-6)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          marginBottom: 'var(--space-6)',
-          boxShadow: 'var(--shadow-md)',
-        }}
-      >
-        <div>
-          <h2 style={{ fontSize: '18px', fontWeight: 700, margin: '0 0 2px', color: 'var(--color-text)' }}>
-            {quiz.title}
-          </h2>
-          <div style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
+      {/* Header with Clock Pill */}
+      <PageHeader
+        title={`Quiz: ${quiz.title}`}
+        onBack={onCancel}
+        subtitle={
+          <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
             {saveStatus === 'saving' && (
-              <span style={{ color: 'var(--color-accent)' }}>
+              <span style={{ color: 'var(--color-accent)', fontWeight: 600 }}>
                 {STRINGS.quizzes.savingIndicator}
               </span>
             )}
             {saveStatus === 'saved' && (
-              <span style={{ color: 'var(--color-success)' }}>
+              <span style={{ color: 'var(--color-success)', fontWeight: 600 }}>
                 {STRINGS.quizzes.savedIndicator}
               </span>
             )}
             {saveStatus === 'idle' && <span>Autosave active</span>}
+          </span>
+        }
+        actions={
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-2)',
+              padding: '6px 14px',
+              backgroundColor: 'var(--color-danger-bg)',
+              border: '1px solid var(--color-danger-border)',
+              borderRadius: 'var(--radius-full)',
+              color: 'var(--color-danger)',
+              fontWeight: 700,
+              fontSize: '16px',
+              fontFamily: 'var(--font-mono)',
+            }}
+          >
+            <AssetImage slot="ui-clock" width={18} height={18} alt="" />
+            <span>{formatTimer(secondsRemaining)}</span>
           </div>
-        </div>
-
-        {/* Timer display */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 'var(--space-2)',
-            padding: '8px 16px',
-            backgroundColor: (secondsRemaining !== null && secondsRemaining < 60) ? 'var(--color-danger-bg)' : 'var(--color-surface)',
-            border: '1px solid',
-            borderColor: (secondsRemaining !== null && secondsRemaining < 60) ? 'var(--color-danger-border)' : 'var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            color: (secondsRemaining !== null && secondsRemaining < 60) ? 'var(--color-danger)' : 'var(--color-text)',
-            fontWeight: 700,
-            fontSize: '18px',
-            fontFamily: 'var(--font-mono)',
-          }}
-        >
-          <AssetImage slot="ui-clock" alt="" width={18} height={18} />
-          <span>{formatTimer(secondsRemaining)}</span>
-        </div>
-      </div>
+        }
+      />
 
       {isTimesUp && (
         <div
@@ -241,103 +228,136 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         </div>
       )}
 
-      {/* Questions list */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-        {quiz.questions.map((q, qIndex) => (
-          <div key={q.id} className="content-card" style={{ padding: 'var(--space-6)' }}>
-            <h3
-              style={{
-                fontSize: '16px',
-                fontWeight: 600,
-                color: 'var(--color-text)',
-                margin: '0 0 var(--space-4)',
-                lineHeight: 1.5,
-              }}
-            >
-              <span style={{ color: 'var(--color-accent)', marginRight: '6px' }}>
-                {STRINGS.quizzes.questionNum} {qIndex + 1}:
-              </span>
-              {q.text}
-            </h3>
-
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-              {q.options.map((opt, optIndex) => {
-                const isChecked = answers[q.id] === optIndex
-                return (
-                  <label
-                    key={optIndex}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 'var(--space-3)',
-                      padding: '12px 16px',
-                      borderRadius: 'var(--radius-md)',
-                      border: '1px solid',
-                      borderColor: isChecked ? 'var(--color-accent)' : 'var(--color-border)',
-                      backgroundColor: isChecked ? 'var(--color-accent-tint)' : 'var(--color-surface)',
-                      cursor: (isTimesUp || submitting) ? 'not-allowed' : 'pointer',
-                      fontSize: '14px',
-                      color: 'var(--color-text)',
-                      transition: 'all var(--dur-fast)',
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name={`question-${q.id}`}
-                      checked={isChecked}
-                      disabled={isTimesUp || submitting}
-                      onChange={() => handleOptionSelect(q.id, optIndex)}
-                      style={{ accentColor: 'var(--color-accent)', width: '16px', height: '16px' }}
-                    />
-                    <span>{opt}</span>
-                  </label>
-                )
-              })}
-            </div>
+      {/* Single Question Card (mockup 05) */}
+      {currentQ && (
+        <div className="content-card">
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: 'var(--space-4)',
+              paddingBottom: 'var(--space-3)',
+              borderBottom: '1px solid var(--color-border)',
+            }}
+          >
+            <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-text-muted)' }}>
+              Question {currentQIndex + 1} / {totalQuestions}
+            </span>
+            <span style={{ fontSize: '12px', color: 'var(--color-text-faint)' }}>
+              Single Choice
+            </span>
           </div>
-        ))}
-      </div>
 
-      {/* Bottom Submit Bar */}
-      <div
-        style={{
-          marginTop: 'var(--space-8)',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={onCancel}
-          disabled={submitting}
-        >
-          {STRINGS.common.back}
-        </button>
+          <h2
+            style={{
+              fontSize: '18px',
+              fontWeight: 600,
+              color: 'var(--color-text)',
+              marginBottom: 'var(--space-6)',
+              lineHeight: 1.5,
+            }}
+          >
+            {currentQ.text}
+          </h2>
 
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={handleSubmitClick}
-          disabled={isTimesUp || submitting}
-          style={{ padding: '12px 28px', fontSize: '15px' }}
-        >
-          {submitting ? <Loading label={STRINGS.common.processing} /> : STRINGS.quizzes.submitQuizBtn}
-        </button>
-      </div>
+          {/* 4 Options as radio rows */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+            {currentQ.options.map((opt, oIdx) => {
+              const isSelected = answers[currentQ.id] === oIdx
+              return (
+                <label
+                  key={oIdx}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 'var(--space-3)',
+                    padding: 'var(--space-4)',
+                    borderRadius: 'var(--radius-md)',
+                    border: '1px solid',
+                    borderColor: isSelected ? 'var(--color-accent)' : 'var(--color-border)',
+                    backgroundColor: isSelected ? 'var(--color-accent-tint)' : 'var(--color-bg)',
+                    cursor: isTimesUp || submitting ? 'not-allowed' : 'pointer',
+                    transition: 'all var(--dur-fast) var(--ease-out)',
+                  }}
+                >
+                  <input
+                    type="radio"
+                    name={`q-${currentQ.id}`}
+                    value={oIdx}
+                    checked={isSelected}
+                    disabled={isTimesUp || submitting}
+                    onChange={() => handleSelectOption(currentQ.id, oIdx)}
+                    style={{ accentColor: 'var(--color-accent)', width: '18px', height: '18px' }}
+                  />
+                  <span style={{ fontSize: '15px', color: 'var(--color-text)', fontWeight: isSelected ? 600 : 400 }}>
+                    {opt}
+                  </span>
+                </label>
+              )
+            })}
+          </div>
 
-      {/* Unanswered questions confirmation modal */}
+          {/* Card Footer: Previous & Next / Submit quiz */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginTop: 'var(--space-8)',
+              paddingTop: 'var(--space-4)',
+              borderTop: '1px solid var(--color-border)',
+            }}
+          >
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setCurrentQIndex((prev) => Math.max(0, prev - 1))}
+              disabled={currentQIndex === 0 || isTimesUp || submitting}
+              style={{ opacity: currentQIndex === 0 ? 0.4 : 1 }}
+            >
+              Previous
+            </button>
+
+            {isLastQuestion ? (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={handleSubmitClick}
+                disabled={isTimesUp || submitting}
+              >
+                {submitting ? <Loading size={16} label="Submitting..." /> : 'Submit quiz'}
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setCurrentQIndex((prev) => Math.min(totalQuestions - 1, prev + 1))}
+                disabled={isTimesUp || submitting}
+              >
+                Next
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Confirmation Modal */}
       <ConfirmModal
         open={showSubmitModal}
-        title={STRINGS.quizzes.submitQuizBtn}
-        message={STRINGS.quizzes.unansweredWarning.replace('{count}', unansweredCount)}
-        confirmLabel={STRINGS.quizzes.submitQuizBtn}
+        title={STRINGS.quizzes.submitModalTitle}
+        message={
+          unansweredCount > 0
+            ? STRINGS.quizzes.unansweredWarning.replace('{count}', unansweredCount)
+            : 'Are you sure you want to finish and submit your quiz now?'
+        }
+        confirmLabel="Submit quiz"
+        cancelLabel={STRINGS.common.cancel}
         loading={submitting}
-        onConfirm={doSubmit}
+        danger={unansweredCount > 0}
+        onConfirm={handleConfirmSubmit}
         onCancel={() => setShowSubmitModal(false)}
       />
     </div>
   )
 }
-

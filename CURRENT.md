@@ -58,4 +58,26 @@
 
 **FE-SET-01..FE-QA-01 (UI PROTOTYPE) HOÀN TẤT**
 
-Next action: Sẵn sàng kết nối backend API thật hoặc nghiệm thu prototype giao diện.
+- FE-WEL-07: PASS - 2026-11-15 06:40:00 (UTC+07:00)
+  - Hoàn tất gói `ui-testimonials-patch` (`FE-WEL-07` / `FE-D-08`).
+  - Tích hợp thành công Testimonials Marquee vào `WelcomePage.jsx` nằm giữa Hero và FeatureSwitcher.
+  - 24 testimonial giả định (12 giáo viên, 12 học sinh) không dấu, vòng tròn avatar chữ cái CSS với 4 màu luân phiên, không dùng icon/emoji.
+  - 2 hàng cuộn ngược chiều vô tận (120s hàng trên chạy trái, 140s hàng dưới chạy phải), dừng khi hover, hỗ trợ `prefers-reduced-motion` chuyển sang thanh cuộn ngang tĩnh.
+  - Cập nhật tài liệu tham chiếu: `Spec.md`, `ui-spec.md`, `ui-sample-content.md`, `plans/ui/fe-wel-07-testimonials.md`, `tests/ui/fe-wel-07.md`, `docs/ui-index.md`, và `evidence/ui.md`.
+
+**FE-WEL-07 (UI TESTIMONIALS PATCH) HOÀN TẤT**
+
+- FE-VIS-01 đến FE-VIS-04: PASS - 2026-11-15 22:56:00 (UTC+07:00)
+  - Hoàn tất toàn bộ gói `ui-mockup-patch` (Việc B trong giao-viec-phien-2.md, quyết định `FE-D-09`).
+  - Khung ứng dụng mới: Sidebar 240px cố định với điều hướng ngữ cảnh theo lớp, topbar avatar tròn CSS hiển thị chữ cái đầu, các component dùng chung (`PageHeader`, `TabStrip`, `FileChip`, `StatusBadge`), `app.css` không dùng mã hex (100% token CSS).
+  - Bám sát bố cục 9 ảnh mockup trong `docs/mockups/` nhưng giữ nguyên bảng màu cam hiện tại trong `tokens.css` (không dùng màu tím).
+  - Khớp bố cục các màn hình: Danh sách lớp (`01-class-list.png`), Documents (`02-documents.png`), Soạn assignment (`03-assignment-create-teacher.png`), Nộp assignment (`04-assignment-student.png`), Làm quiz 1 câu/màn hình (`05-quiz-take-student.png`), Chấm bài tự luận (`06-grading-teacher.png`), Kết quả quiz kèm Time taken (`07-results-student.png`), Báo cáo tiến độ (`08-progress-teacher.png`).
+  - Đã cập nhật bảng tra `docs/ui-index.md` và bằng chứng `evidence/ui.md`.
+
+**FE-VIS-01..FE-VIS-04 (UI MOCKUP PATCH) HOÀN TẤT**
+
+- ASSETS SYNC: PASS - 2026-11-15 23:18:00 (UTC+07:00)
+  - Đã tích hợp và giải nén đủ toàn bộ 13 file SVG mới từ `ui-mockup-patch-assets.zip` vào `public/assets/nav/` (8 icon) và `public/assets/ui/` (5 icon).
+  - Kiểm tra hệ thống: 58/58 slot SVG đạt 100% (0 slot thiếu). Toàn bộ biểu tượng trên Sidebar, PageHeader, bảng tài liệu, bài tập, quiz đã hiển thị vector sắc nét, không còn bất kỳ khung nét đứt nào.
+
+Next action: Prototype hoàn chỉnh, sẵn sàng nghiệm thu hoặc kết nối backend API thật.
