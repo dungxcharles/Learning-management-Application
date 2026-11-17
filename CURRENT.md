@@ -101,3 +101,13 @@ Next action: AU-02 (đăng nhập / JWT)
 **AU-02 (backend) HOÀN TẤT**
 
 Next action: AU-04 (JWT filter + phân quyền backend)
+
+---
+
+- AU-04 (backend: JWT filter + tokenVersion check + 401/403 JSON chuẩn §10.2): PASS - 2026-11-18 01:55:18 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#au-04](evidence/sprint-1.md#au-04)
+  - 39/39 tests pass (7 mới JwtAuthFilterIntegrationTest trên server thật RANDOM_PORT): không token/token rác/sai secret/hết hạn/tokenVersion lệch → 401 UNAUTHORIZED; token hợp lệ → pass filter; register/login public không bị chặn. Curl trên port 8080: chưa chạy (backend đang chạy code cũ, cần restart). TC-AU-04-01 (403 thật): chưa chạy — cần route CL/AS.
+
+**AU-04 (backend) HOÀN TẤT**
+
+Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song song được

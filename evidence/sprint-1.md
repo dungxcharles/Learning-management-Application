@@ -477,3 +477,46 @@ File: `frontend/src/components/Layout.jsx`
   vào DB nguyên space → dead account, không login được bằng cách nào).
 - Đã sửa AuthService.register(): trim().toLowerCase(). Thêm test
   usernameWithSpacesTrimmedBeforeSave. mvn test: 32 tests, 0 failures, 0 errors (31 cũ + 1 mới) — BUILD SUCCESS.
+
+## AU-04 — Phân quyền tài nguyên ở backend (JWT filter + 401/403 chuẩn) — 2026-11-18 01:55:18 (UTC+0700)
+
+### Phạm vi thực hiện
+- AU-04.01 → AU-04.05 (backend). Files: `config/JwtAuthFilter.java` (mới), `config/SecurityConfig.java` (sửa), `common/CurrentUser.java` (mới), `common/GlobalExceptionHandler.java` (thêm handler 404), `backend/src/test/java/com/learnclass/config/JwtAuthFilterIntegrationTest.java` (mới, 7 tests).
+- Không sửa: Spec.md, AGENTS.md, frontend/**, schema.sql, docs/api.md, AuthService.
+
+### AU-04.01 — Route công khai vs yêu cầu phiên
+- permitAll đúng 2 route: `POST /auth/register`, `POST /auth/login` (dùng `requestMatchers(HttpMethod.POST, ...)`, không còn /auth/** rộng). Mọi route khác: authenticated.
+
+### AU-04.02 — JwtAuthFilter (trước UsernamePasswordAuthenticationFilter)
+- Đọc Bearer token → parse chữ ký/hạn → load user theo claim username → so claim tokenVersion với DB (lệch → vô hiệu, cơ chế U-12/U-20) → hợp lệ thì set SecurityContext (principal = User, authority ROLE_<role>). Mọi trường hợp lỗi để trống context → 401 từ entry point.
+
+### AU-04.03 — 401/403 chuẩn §10.2
+- authenticationEntryPoint → 401 {errorCode:"UNAUTHORIZED", message:"Phiên không hợp lệ hoặc đã hết hạn"}; accessDeniedHandler → 403 {errorCode:"FORBIDDEN", ...} — đều là JSON ApiError, ghi đè hành vi mặc định của Spring.
+- Bổ sung: NoHandlerFoundException/NoResourceFoundException → 404 NOT_FOUND (trước đây bị catch-all nuốt thành 500, lệch §10.2).
+
+### AU-04.04 — Cơ chế dùng chung
+- `common/CurrentUser.get()/id()/role()` đọc từ SecurityContext. Điểm gắn kiểm "chủ lớp / thành viên lớp / chủ bài nộp" sẽ nằm ở service của CL/DOC/QZ/AS khi các case đó thêm route (ma trận §4.2, §11.10–11.11) — AU-04 chỉ dựng cơ chế + ROLE_ authority.
+
+### AU-04.05 — Gắn vào route hiện có
+- Đã gắn vào filter chain; kiểm chứng bằng integration test (server thật RANDOM_PORT): không token → 401 JSON; token hợp lệ → qua filter (404 do route /users/me chưa tồn tại ở AU-05).
+
+### Kết quả test — `mvn test` (2026-11-17T18:55:19Z)
+- **39 tests, 0 failures, 0 errors — BUILD SUCCESS** (32 cũ + 7 mới JwtAuthFilterIntegrationTest).
+- 7 test mới: (1) không token → 401 + body đúng format UNAUTHORIZED; (2) token rác "abc.def" → 401; (3) token ký sai secret → 401; (4) token hết hạn → 401; (5) token hợp lệ → 404 (pass filter, không phải 401); (6) token hợp lệ nhưng bump token_version trong DB → 401; (7) POST /auth/register → 201 và /auth/login đúng → 200 + token (route public không bị filter chặn).
+
+### Curl verification
+- Chưa chạy (cần restart backend) — backend ở port 8080 vẫn đang chạy code cũ, đúng quy tắc không bịa kết quả.
+
+### Chưa chạy
+- TC-AU-04-01 (403 với lớp/bài nộp thật): Chưa chạy — cần route CL/AS (các case sau). accessDeniedHandler đã cấu hình nhưng chưa có route nào dùng hasRole.
+- TC-AU-04-02/03: cơ chế tương đương đã pass ở test (4) và (6); bản đầy đủ cần route upload/private thật.
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| AU-04.01 | PASS |
+| AU-04.02 | PASS |
+| AU-04.03 | PASS |
+| AU-04.04 | PASS (cơ chế dùng chung đã định nghĩa) |
+| AU-04.05 | PASS (test) / curl: chưa chạy (cần restart backend) |
+| **AU-04 (backend)** | **PASS** |
