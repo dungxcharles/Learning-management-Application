@@ -1,7 +1,7 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-1 (UTC+07:00)
-- **Nhánh làm việc:** `UI-prototype_01`
+- **Cập nhật:** 2026-11-18 (UTC+07:00)
+- **Nhánh làm việc:** `feature/AU-backend`
 - **Trạng thái:** Đã bàn giao roadmap, plan, bộ test tham chiếu và quy tắc cập nhật theo phiên. Chưa chạy các kịch bản trên ứng dụng.
 
 ## Ngữ cảnh cần đọc
@@ -81,3 +81,13 @@
   - Kiểm tra hệ thống: 58/58 slot SVG đạt 100% (0 slot thiếu). Toàn bộ biểu tượng trên Sidebar, PageHeader, bảng tài liệu, bài tập, quiz đã hiển thị vector sắc nét, không còn bất kỳ khung nét đứt nào.
 
 Next action: Prototype hoàn chỉnh, sẵn sàng nghiệm thu hoặc kết nối backend API thật.
+
+---
+
+- AU-01 (backend: AU-01.01→01.04 + 01.06, bỏ AU-01.05 frontend): PASS - 2026-11-18 01:13:09 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#au-01](evidence/sprint-1.md#au-01)
+  - 25/25 tests pass (`mvn test` BUILD SUCCESS). Curl AC-AU-01 trên backend thật (port 8080): đăng ký hợp lệ → 201 không lộ hash; trùng username (khác hoa/thường) → 400; role sai → 400; confirmPassword sai → 400; thiếu trường → 400 đủ fieldErrors. DB: username lowercase, password_hash BCrypt (`$2a$10$`), token_version=1.
+
+**AU-01 (backend) HOÀN TẤT**
+
+Next action: AU-02 (đăng nhập / JWT)

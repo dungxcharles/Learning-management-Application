@@ -383,3 +383,49 @@ File: `frontend/src/components/Layout.jsx`
 | STO-01.05 | ✅ PASS (revoke & cleanup) |
 | STO-01.06 | ✅ PASS (orphan detection) |
 | **STO-01 (case)** | **✅ HOÀN TẤT** |
+
+## AU-01 — Đăng ký tài khoản (backend) — 2026-11-18 01:13:09 (UTC+07:00)
+
+### Phạm vi thực hiện
+- Thực hiện AU-01.01 → AU-01.04 và AU-01.06. Bỏ qua AU-01.05 (dựng form frontend — dành cho agent frontend).
+- Files được tạo (đúng phạm vi giao): `backend/src/main/java/com/learnclass/user/` (Role, User, UserRepository, AuthService, AuthController, dto/RegisterRequest, dto/UserResponse), `backend/src/main/java/com/learnclass/common/` (ApiError, BusinessException, GlobalExceptionHandler), `backend/src/main/java/com/learnclass/config/SecurityConfig.java`, `backend/src/test/java/com/learnclass/user/AuthServiceTest.java`.
+- Không sửa: Spec.md, AGENTS.md, frontend/**, schema.sql, docker-compose.yml.
+
+### AU-01.01 — Đối chiếu API contract
+- `POST /api/v1/auth/register` khớp docs/api.md và Spec §10.2 (error format `{timestamp,status,errorCode,message,fieldErrors}`).
+- Request: `username, password, confirmPassword, displayName, role`. Response 201: `{id, username, displayName, role, tokenVersion, createdAt}` — KHÔNG chứa password/passwordHash.
+
+### AU-01.02 + AU-01.03 — Entity & validation (Spec §5.1)
+- Entity `User` map đúng bảng `users`: id IDENTITY, username UNIQUE, password_hash, display_name, role, token_version default 1, created_at.
+- username được lowercase cả khi lưu và khi check trùng (kể cả request đồng thời: pre-check `existsByUsername` + catch `DataIntegrityViolationException` trên `uq_users_username` → 400 `fieldErrors.username`).
+- Validation: username 4–30, regex `^[a-zA-Z0-9_]+$`; password 6–72, không space đầu/cuối; displayName 2–100 (trim); role ∈ {TEACHER, STUDENT}; confirmPassword phải khớp. Lỗi → 400 kèm fieldErrors từng trường.
+
+### AU-01.04 — Hash BCrypt (NFR-01)
+- `BCryptPasswordEncoder` hash trước khi lưu; response không lộ hash.
+
+### Kết quả unit/integration test — `mvn test`
+- **25 tests, 0 failures, 0 errors — BUILD SUCCESS** (AuthServiceTest 11, FileValidatorTest 7, FileStorageServiceTest 6, context test 1).
+- AuthServiceTest: đăng ký hợp lệ, lowercase + BCrypt lưu DB, trùng username, trùng khác hoa/thường, role sai, confirmPassword sai, thiếu trường, username quá ngắn/ký tự lạ, password quá ngắn/có space đầu.
+
+### AU-01.06 — Kiểm chứng AC-AU-01 bằng curl thật (backend đang chạy port 8080)
+
+| Kịch bản | Mong đợi | Thực tế | Kết quả |
+|---|---|---|---|
+| Đăng ký hợp lệ (`DemoTeacher`) | HTTP 201, body không có hash | `201 {"id":5,"username":"demoteacher","displayName":"Demo Teacher","role":"TEACHER","tokenVersion":1,...}` | PASS |
+| Trùng username (gửi `testuser`, đã có `TestUser`) | 400 `fieldErrors.username` | 400 VALIDATION_ERROR "Tên đăng nhập đã tồn tại" | PASS |
+| Role sai (`ADMIN`) | 400 `fieldErrors.role` | 400 "Vai trò phải là TEACHER hoặc STUDENT" | PASS |
+| confirmPassword không khớp | 400 `fieldErrors.confirmPassword` | 400 "Mật khẩu xác nhận không khớp" | PASS |
+| Thiếu trường (`{"username":"abc"}`) | 400 nhiều fieldErrors | 400 đủ 5 field (username/password/confirmPassword/displayName/role) | PASS |
+
+- Kiểm tra DB trong container: `SELECT id,username,role,token_version,left(password_hash,7) FROM users` → username lưu lowercase (`demoteacher`), hash prefix `$2a$10$` (BCrypt), `token_version = 1`.
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| AU-01.01 | PASS |
+| AU-01.02 | PASS |
+| AU-01.03 | PASS |
+| AU-01.04 | PASS |
+| AU-01.05 | Bỏ qua (frontend) |
+| AU-01.06 | PASS (AC-AU-01 đạt đủ) |
+| **AU-01 (backend)** | **HOÀN TẤT** |

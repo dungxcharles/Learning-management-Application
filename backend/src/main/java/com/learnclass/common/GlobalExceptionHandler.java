@@ -1,0 +1,69 @@
+package com.learnclass.common;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/**
+ * Global exception handler — produces unified error body per Spec §10.2.
+ */
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
+    /** Business exceptions (409 conflict, 400 validation, etc.) */
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ApiError> handleBusiness(BusinessException ex) {
+        return ResponseEntity.status(ex.status())
+                .body(ApiError.of(ex.status(), ex.errorCode(), ex.getMessage(), ex.fieldErrors()));
+    }
+
+    /** Bean Validation errors → 400 with fieldErrors (Spec §10.2) */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        ex.getBindingResult().getFieldErrors().forEach(fe ->
+                fieldErrors.putIfAbsent(fe.getField(), fe.getDefaultMessage()));
+        return ResponseEntity.badRequest()
+                .body(ApiError.of(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", fieldErrors));
+    }
+
+    /** Duplicate username race → unique constraint violation → 400/409 (AC-AU-01) */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ApiError> handleDataIntegrity(DataIntegrityViolationException ex) {
+        String msg = ex.getMessage();
+        if (msg != null && msg.contains("uq_users_username")) {
+            Map<String, String> fe = Map.of("username", "Tên đăng nhập đã tồn tại");
+            return ResponseEntity.badRequest()
+                    .body(ApiError.of(400, "VALIDATION_ERROR", "Tên đăng nhập đã tồn tại", fe));
+        }
+        log.error("Data integrity violation", ex);
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiError.of(409, "CONFLICT", "Xung đột dữ liệu"));
+    }
+
+    /** Malformed JSON body → 400 */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> handleUnreadable(HttpMessageNotReadableException ex) {
+        return ResponseEntity.badRequest()
+                .body(ApiError.of(400, "BAD_REQUEST", "JSON không hợp lệ"));
+    }
+
+    /** Catch-all → 500 */
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiError> handleAll(Exception ex) {
+        log.error("Unhandled exception", ex);
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(ApiError.of(500, "INTERNAL_ERROR", "Lỗi hệ thống"));
+    }
+}
