@@ -124,14 +124,14 @@ Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song
 
 **AU-03 + AU-05 (backend) HOÀN TẤT**
 
-Next action: CL-03 (tham gia lớp bằng mã — cần CL-01 ✅)
+Next action: CL-02 (danh sách, chi tiết và sửa lớp — cần CL-01 + CL-03 ✅)
 
 ## Việc còn lại — phân công cho các phiên sau (cập nhật 2026-11-18)
 
 ### Backend (nhánh `feature/AU-backend`)
 - **Module AU backend HOÀN TẤT** — AU-01 ✅ AU-02 ✅ AU-03 ✅ AU-04 ✅ AU-05 ✅ AU-06 ✅ (55/55 tests)
 - Restart backend port 8080 (hiện đang dừng) rồi **curl verify live** toàn bộ AU: register → login → GET/PUT /users/me → đổi mật khẩu → logout → JWT cũ bị 401.
-- **CL-01 ✅** (tạo lớp + sinh join code — 61/61 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend)); tiếp theo **CL-03** (tham gia lớp bằng mã — cần CL-01), rồi CL-02 → CL-04 → CL-05; sau đó **DOC-01 → DOC-05** (dùng STO-01 đã xong).
+- **CL-01 ✅ CL-03 ✅** (tạo lớp + sinh join code; student tham gia lớp bằng mã — tổng 68/68 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend)); tiếp theo **CL-02** (danh sách/chi tiết/sửa lớp — cần CL-01 + CL-03), rồi CL-04 → CL-05; sau đó **DOC-01 → DOC-05** (dùng STO-01 đã xong).
 
 ### Frontend (nhánh `feature/UI-prototype_01` — nối API thật, thay mock trong src/services)
 - **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
@@ -140,6 +140,7 @@ Next action: CL-03 (tham gia lớp bằng mã — cần CL-01 ✅)
 - **AU-03.04**: nút logout → `POST /auth/logout` rồi xóa token trình duyệt; **AU-05.04**: màn hình hồ sơ → `GET/PUT /users/me` (username/role chỉ đọc)
 - **AU-06.04**: form đổi mật khẩu → `PUT /users/me/password` {currentPassword, newPassword, confirmPassword}; chỉ thay token trong localStorage khi nhận 200
 - **CL-01.04**: form tạo lớp (modal) → `POST /api/v1/classes` {name, description}; sau 201 làm mới danh sách và hiển thị join code
+- **CL-03.04**: form nhập mã tham gia → `POST /api/v1/classes/join` {joinCode}; mã tự trim+uppercase; 200 → làm mới danh sách lớp
 - Hợp đồng API đầy đủ: `docs/api.md`; error format §10.2 (interceptor đã khớp)
 
 ### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
@@ -162,3 +163,13 @@ Next action: CL-03 (tham gia lớp bằng mã — cần CL-01 ✅)
 - CL-01 (backend: POST /classes — tạo lớp + sinh join code, CL-01.01→03+test): PASS - 2026-11-18 14:53:46 (UTC+0700)
   - Evidence: [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend)
   - 61/61 tests pass (6 mới). AC-CL-01/TC-CL-01-01: Teacher tạo 2 lớp → 2×201, joinCode ^[A-Z0-9]{6}$ khác nhau, teacherId từ phiên; Student → 403; validation §5.1 name/description; không token → 401. CL-01.04 là frontend (đã ghi trong "Việc còn lại").
+
+---
+
+- CL-03 (backend: POST /classes/join — student tham gia lớp bằng mã, CL-03.01→03+test): PASS - 2026-11-18 16:16:58 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend)
+  - 68/68 tests pass (7 mới ClassJoinIntegrationTest, chạy 2 lần liên tiếp đều xanh). AC-CL-03/TC-CL-03-01/02: join mã thường → 200, 1 membership, joined_at giờ server; join lặp → 200 idempotent, joinedAt gốc; 2 request đồng thời → đúng 1 membership (uq_class_member, §11 case 1); mã sai định dạng → 400 fieldErrors.joinCode; mã không tồn tại → 404 NOT_FOUND; Teacher → 403 FORBIDDEN; không token → 401. CL-03.04 là frontend (đã ghi trong "Việc còn lại").
+
+**CL-03 (backend) HOÀN TẤT**
+
+Next action: CL-02 (danh sách, chi tiết và sửa lớp — cần CL-01 + CL-03)

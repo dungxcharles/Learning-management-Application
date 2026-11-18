@@ -642,3 +642,47 @@ File: `frontend/src/components/Layout.jsx`
 | CL-01.03 | PASS |
 | CL-01.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-01 (backend)** | **PASS** |
+
+## CL-03 (backend) — Tham gia lớp bằng mã Join Code — 2026-11-18 16:16:58 (UTC+0700)
+
+- Phạm vi: `backend/src/main/java/com/learnclass/classes/` (mới: ClassMember, ClassMemberRepository, dto/JoinClassRequest, dto/JoinClassResponse; sửa: ClassRepository +findByJoinCode, ClassService +joinClass, ClassController +POST /join) và `backend/src/test/java/com/learnclass/classes/ClassJoinIntegrationTest.java`. Không đụng ngoài scope (Spec/frontend/schema.sql/docs/api.md/user/config/common không sửa; Clazz entity giữ nguyên).
+- CL-03.01 — Endpoint + bảng ánh xạ lỗi (POST /api/v1/classes/join, authenticated):
+
+  | Tình huống | HTTP | errorCode | Frontend xử lý |
+  |---|---|---|---|
+  | Mã sai định dạng sau trim+uppercase (rỗng, "abc12", "ABC12!", "ABCDEFG") | 400 | VALIDATION_ERROR + fieldErrors.joinCode | FieldError dưới ô nhập mã |
+  | Mã đúng định dạng nhưng không tồn tại ("ZZZZZZ") | 404 | NOT_FOUND "Không tìm thấy lớp với mã này" | Toast lỗi |
+  | Teacher gọi join | 403 | FORBIDDEN "Chỉ Student mới được tham gia lớp bằng mã" | Toast "Không có quyền" |
+  | Không token | 401 | UNAUTHORIZED (JwtAuthFilter) | Interceptor dọn phiên về /login |
+
+- CL-03.02 — Chuẩn hóa: joinCode trim + toUpperCase trước khi đối chiếu (§5.1 — gõ "abc123" vẫn vào được lớp ABC123); kiểm vai trò TRƯỚC: role != STUDENT → 403 (ma trận §4.2: Teacher không tham gia lớp).
+- CL-03.03 — Ghi thành viên + idempotent + đồng thời (§11 case 1):
+  - Đã là thành viên (findByClassIdAndStudentId) → 200 với joinedAt GỐC, không tạo bản ghi mới.
+  - Chưa là thành viên: ghi trong TransactionTemplate + saveAndFlush ClassMember(classId, studentId, Instant.now() — giờ SERVER); race 2 request đồng thời bị uq_class_member chặn → catch DataIntegrityViolationException NGOÀI transaction → re-fetch membership thắng → 200. Kết cục: đúng 1 bản ghi trong DB bất kể bao nhiêu request đồng thời.
+- CL-03.04 — Frontend: BỎ QUA, đã ghi vào CURRENT.md "Việc còn lại".
+- Sửa kèm (test isolation): thêm @AfterEach dọn class_member/classes/users vào ClassCreateIntegrationTest + ClassJoinIntegrationTest — lần chạy trước để sót row classes mồ côi (FK classes_teacher_id_fkey) làm hỏng @BeforeEach của các test class khác ở lần chạy sau.
+
+### Kết quả test mvn test (2026-11-18T09:16:58Z)
+
+- **68 tests, 0 failures, 0 errors — BUILD SUCCESS** (61 cũ + 7 mới ClassJoinIntegrationTest, server thật RANDOM_PORT); chạy 2 lần liên tiếp đều xanh sau khi thêm @AfterEach:
+  1. Student join bằng mã thường có space ("  abc123  ") → 200; DB đúng 1 membership, joined_at = giờ server không null (TC-CL-03-01)
+  2. Join lặp lần 2 (mã thường) → 200; DB vẫn đúng 1 bản ghi, joinedAt trả về = bản ghi gốc trong DB (idempotent)
+  3. 2 request đồng thời (2 thread, mã thường + mã hoa) → cả hai đều 200; DB đúng 1 membership nhờ uq_class_member (§11 case 1, TC-CL-03-01)
+  4. Mã sai định dạng ("", "abc12", "ABC12!", "ABCDEFG") → 400 fieldErrors.joinCode; 0 membership (TC-CL-03-02)
+  5. "ZZZZZZ" đúng định dạng nhưng không tồn tại → 404 NOT_FOUND; 0 membership (TC-CL-03-02)
+  6. Teacher (role TEACHER) join lớp của teacher khác → 403 FORBIDDEN; 0 membership (§4.2)
+  7. Không token → 401 UNAUTHORIZED
+
+### Curl verification
+
+- Chưa chạy — backend port 8080 đang dừng (theo yêu cầu không khởi động).
+
+### Tổng hợp
+
+| Step | Trạng thái |
+|------|-----------|
+| CL-03.01 | PASS |
+| CL-03.02 | PASS |
+| CL-03.03 | PASS |
+| CL-03.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
+| **CL-03 (backend)** | **PASS** |

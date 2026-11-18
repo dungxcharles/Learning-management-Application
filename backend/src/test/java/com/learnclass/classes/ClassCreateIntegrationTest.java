@@ -6,6 +6,7 @@ import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.RegisterRequest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,6 +59,13 @@ class ClassCreateIntegrationTest {
         classRepository.deleteAll();
         userRepository.deleteAll();
         rest.getRestTemplate().setRequestFactory(new JdkClientHttpRequestFactory());
+    }
+
+    @AfterEach
+    void tearDown() {
+        // Dọn cả sau test cuối để không để row classes mồ côi làm hỏng các test class khác ở lần chạy sau
+        classRepository.deleteAll();
+        userRepository.deleteAll();
     }
 
     private String registerAndLogin(String username, Role role) {
