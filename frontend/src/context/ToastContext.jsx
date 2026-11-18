@@ -10,8 +10,10 @@ const ToastContext = createContext(null)
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null)
 
-  const showToast = useCallback((type, message, duration) => {
-    setToast({ type, message, duration })
+  // Chấp nhận cả showToast({ type, message }) lẫn showToast(type, message, duration)
+  const showToast = useCallback((payload, message, duration) => {
+    const t = typeof payload === 'object' && payload !== null ? payload : { type: payload, message, duration }
+    setToast(t)
   }, [])
 
   const close = useCallback(() => setToast(null), [])

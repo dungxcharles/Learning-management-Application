@@ -603,9 +603,6 @@ export default function DemoStatesPage() {
           <Link to="/login" style={{ color: 'var(--color-accent)' }}>
             Sign In (/login)
           </Link>
-          <Link to="/login/demo" style={{ color: 'var(--color-accent)' }}>
-            Demo Login Picker (/login/demo)
-          </Link>
           <Link to="/classes" style={{ color: 'var(--color-accent)' }}>
             Class Dashboard (/classes)
           </Link>

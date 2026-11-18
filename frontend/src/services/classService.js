@@ -1,306 +1,79 @@
-import { mockDb } from '../mock/db.js'
+import api from '../api/axios.js'
+
 import { authService } from './authService.js'
 
-function delay(ms = 350) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
+// FE-API-01 — classService nối API thật (CL-01/02/03/04/05 backend).
+// Backend trả joinCode / teacherId (Long) / joinedAt; các trang vẫn đọc shape cũ
+// (code, isTeacher) nên ở đây adapt đúng một chỗ:
+//   list item  → { ...item, code: item.joinCode ?? null }
+//   detail     → { ...item, code: item.joinCode ?? null, isTeacher }
+// Student không nhận được joinCode từ API (U-14) nên code = null ở phía student.
 
-function generateJoinCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  let code = ''
-  for (let i = 0; i < 6; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length))
-  }
-  return code
+function adaptClass(c, currentUser) {
+  const isTeacher = currentUser?.role === 'TEACHER' && c.teacherId === currentUser.id
+  return { ...c, code: c.joinCode ?? null, isTeacher }
 }
 
 export const classService = {
+  // CL-02.01 — GET /classes (Teacher: lớp sở hữu kèm joinCode / Student: lớp đã join, không joinCode)
   async getClasses() {
-    await delay()
+    const res = await api.get('/classes')
     const currentUser = authService.getCurrentUser()
-    if (!currentUser) {
-      const err = new Error('Unauthorized')
-      err.status = 401
-      throw err
-    }
-
-    const db = mockDb.get()
-    if (currentUser.role === 'TEACHER') {
-      return db.classes
-        .filter((c) => c.teacherId === currentUser.username)
-        .map((c) => ({
-          ...c,
-          memberCount: c.members.length,
-        }))
-    } else {
-      return db.classes
-        .filter((c) => c.members.some((m) => m.username === currentUser.username))
-        .map((c) => ({
-          ...c,
-          memberCount: c.members.length,
-        }))
-    }
+    return res.data.map((c) => adaptClass(c, currentUser))
   },
 
+  // CL-02.02 — GET /classes/{id} (owner đủ joinCode; student member không có joinCode)
   async getClassById(classId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser) {
-      const err = new Error('Unauthorized')
-      err.status = 401
-      throw err
-    }
-
-    const db = mockDb.get()
-    const found = db.classes.find((c) => c.id === classId)
-    if (!found) {
-      const err = new Error('Class not found')
-      err.status = 404
-      throw err
-    }
-
-    const isTeacher = found.teacherId === currentUser.username
-    const isMember = found.members.some((m) => m.username === currentUser.username)
-
-    if (!isTeacher && !isMember) {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    return {
-      ...found,
-      isTeacher,
-      memberCount: found.members.length,
-    }
+    const res = await api.get(`/classes/${classId}`)
+    return adaptClass(res.data, authService.getCurrentUser())
   },
 
+  // CL-01.04 — POST /classes {name, description} → 201 kèm joinCode
   async createClass({ name, description }) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    if (!name || !name.trim()) {
-      const err = new Error('Class name is required.')
-      err.status = 400
-      throw err
-    }
-
-    const db = mockDb.get()
-    let code = generateJoinCode()
-    while (db.classes.some((c) => c.code === code)) {
-      code = generateJoinCode()
-    }
-
-    const newClass = {
-      id: `cls-${Date.now()}`,
-      name: name.trim(),
-      description: description?.trim() || '',
-      code,
-      teacherId: currentUser.username,
-      createdAt: new Date().toISOString(),
-      members: [],
-    }
-
-    db.classes.push(newClass)
-    return { ...newClass, memberCount: 0, isTeacher: true }
-  },
-
-  async updateClass(classId, { name, description }) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const found = db.classes.find((c) => c.id === classId)
-    if (!found) {
-      const err = new Error('Class not found')
-      err.status = 404
-      throw err
-    }
-    if (found.teacherId !== currentUser?.username) {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    if (!name || !name.trim()) {
-      const err = new Error('Class name is required.')
-      err.status = 400
-      throw err
-    }
-
-    found.name = name.trim()
-    found.description = description?.trim() || ''
-
-    return { ...found, memberCount: found.members.length, isTeacher: true }
-  },
-
-  async joinClass(rawCode) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'STUDENT') {
-      const err = new Error('Forbidden: Only students can join classes.')
-      err.status = 403
-      throw err
-    }
-
-    const normalizedCode = (rawCode || '').trim().toUpperCase()
-    const db = mockDb.get()
-    const found = db.classes.find((c) => c.code === normalizedCode)
-
-    if (!found) {
-      const err = new Error('Invalid join code. Please check and try again.')
-      err.status = 400
-      err.code = 'INVALID_JOIN_CODE'
-      throw err
-    }
-
-    if (found.members.some((m) => m.username === currentUser.username)) {
-      const err = new Error('You are already a member of this class.')
-      err.status = 409
-      err.code = 'ALREADY_JOINED'
-      throw err
-    }
-
-    found.members.push({
-      username: currentUser.username,
-      displayName: currentUser.displayName,
-      joinedAt: new Date().toISOString(),
+    const res = await api.post('/classes', {
+      name: (name || '').trim(),
+      description: (description || '').trim(),
     })
-
-    return { ...found, memberCount: found.members.length, isTeacher: false }
+    return adaptClass(res.data, authService.getCurrentUser())
   },
 
+  // CL-02.03 — PUT /classes/{id} {name, description} → 200 ClassResponse mới
+  async updateClass(classId, { name, description }) {
+    const res = await api.put(`/classes/${classId}`, {
+      name: (name || '').trim(),
+      description: (description || '').trim(),
+    })
+    return adaptClass(res.data, authService.getCurrentUser())
+  },
+
+  // CL-03.04 — POST /classes/join {joinCode}; mã tự trim + uppercase trước khi gửi
+  async joinClass(rawCode) {
+    const joinCode = (rawCode || '').trim().toUpperCase()
+    const res = await api.post('/classes/join', { joinCode })
+    return adaptClass(res.data, authService.getCurrentUser())
+  },
+
+  // CL-05.03 — DELETE /classes/{id}; 409 CLASS_NOT_EMPTY nếu còn dữ liệu (message backend liệt kê lý do)
   async deleteClass(classId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const idx = db.classes.findIndex((c) => c.id === classId)
-    if (idx === -1) {
-      const err = new Error('Class not found')
-      err.status = 404
-      throw err
-    }
-    const cls = db.classes[idx]
-    if (cls.teacherId !== currentUser?.username) {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    // Business rule: Class can only be deleted if completely empty
-    const hasMembers = cls.members.length > 0
-    const hasDocs = db.documents.some((d) => d.classId === classId)
-    const hasQuizzes = db.quizzes.some((q) => q.classId === classId)
-    const hasAssignments = db.assignments.some((a) => a.classId === classId)
-
-    if (hasMembers || hasDocs || hasQuizzes || hasAssignments) {
-      const err = new Error(
-        'Cannot delete class: Class still contains members, documents, quizzes or assignments. Delete content first.'
-      )
-      err.status = 409
-      err.code = 'CLASS_NOT_EMPTY'
-      throw err
-    }
-
-    db.classes.splice(idx, 1)
+    await api.delete(`/classes/${classId}`)
     return { success: true }
   },
 
+  // CL-02.02 — GET /classes/{id}/members (chỉ Teacher chủ lớp) → [{id, username, displayName, joinedAt}]
   async getMembers(classId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const cls = db.classes.find((c) => c.id === classId)
-    if (!cls) {
-      const err = new Error('Class not found')
-      err.status = 404
-      throw err
-    }
-    if (cls.teacherId !== currentUser?.username) {
-      const err = new Error('Forbidden: Only the teacher can view member roster.')
-      err.status = 403
-      throw err
-    }
-    return cls.members
+    const res = await api.get(`/classes/${classId}/members`)
+    return res.data
   },
 
-  async removeMember(classId, memberUsername) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const cls = db.classes.find((c) => c.id === classId)
-    if (!cls || cls.teacherId !== currentUser?.username) {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    // Check if student has quiz attempts or assignment submissions in this class
-    const classQuizIds = db.quizzes.filter((q) => q.classId === classId).map((q) => q.id)
-    const hasQuizAttempt = db.quizAttempts.some(
-      (att) => att.username === memberUsername && classQuizIds.includes(att.quizId)
-    )
-
-    const classAssignmentIds = db.assignments.filter((a) => a.classId === classId).map((a) => a.id)
-    const hasAssignmentSub = db.assignmentSubmissions.some(
-      (sub) => sub.username === memberUsername && classAssignmentIds.includes(sub.assignmentId)
-    )
-
-    if (hasQuizAttempt || hasAssignmentSub) {
-      const err = new Error(
-        'Cannot remove student: Student has already started quizzes or submitted assignments in this class.'
-      )
-      err.status = 409
-      err.code = 'STUDENT_HAS_ACTIVITY'
-      throw err
-    }
-
-    cls.members = cls.members.filter((m) => m.username !== memberUsername)
+  // CL-04.04 — DELETE /classes/{id}/members/{studentId}; 409 MEMBER_HAS_ACTIVITY nếu đã có hoạt động
+  async removeMember(classId, studentId) {
+    await api.delete(`/classes/${classId}/members/${studentId}`)
     return { success: true }
   },
 
+  // CL-04.04 — POST /classes/{id}/leave (Student tự rời); cùng rule 409
   async leaveClass(classId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'STUDENT') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    const db = mockDb.get()
-    const cls = db.classes.find((c) => c.id === classId)
-    if (!cls) {
-      const err = new Error('Class not found')
-      err.status = 404
-      throw err
-    }
-
-    const classQuizIds = db.quizzes.filter((q) => q.classId === classId).map((q) => q.id)
-    const hasQuizAttempt = db.quizAttempts.some(
-      (att) => att.username === currentUser.username && classQuizIds.includes(att.quizId)
-    )
-
-    const classAssignmentIds = db.assignments.filter((a) => a.classId === classId).map((a) => a.id)
-    const hasAssignmentSub = db.assignmentSubmissions.some(
-      (sub) => sub.username === currentUser.username && classAssignmentIds.includes(sub.assignmentId)
-    )
-
-    if (hasQuizAttempt || hasAssignmentSub) {
-      const err = new Error(
-        'Cannot leave class: You have active quiz attempts or assignment submissions in this class.'
-      )
-      err.status = 409
-      err.code = 'STUDENT_HAS_ACTIVITY'
-      throw err
-    }
-
-    cls.members = cls.members.filter((m) => m.username !== currentUser.username)
+    await api.post(`/classes/${classId}/leave`)
     return { success: true }
   },
 }
-

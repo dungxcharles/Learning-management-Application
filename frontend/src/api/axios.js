@@ -23,10 +23,22 @@ api.interceptors.response.use(
     const status = error.response?.status
     if (status === 401) {
       localStorage.removeItem('jwt')
+      localStorage.removeItem('learnclass_auth_user')
       window.location.href = '/login'
     }
-    // 403 and 409 are re-thrown with the response body attached so callers
-    // can show toast messages per Spec §9.2.
+    // Normalize the unified error body of Spec §10.2 onto the axios error so
+    // callers can read err.status / err.code / err.fieldErrors / err.message:
+    //   { timestamp, status, errorCode, message, fieldErrors }
+    // 400 → fieldErrors per field; 403/409 → message shown via toast (§9.2).
+    const data = error.response?.data
+    if (data && typeof data === 'object') {
+      error.status = status
+      error.code = data.errorCode
+      error.fieldErrors = data.fieldErrors
+      if (data.message) error.message = data.message
+    } else if (!error.status) {
+      error.status = status
+    }
     return Promise.reject(error)
   },
 )

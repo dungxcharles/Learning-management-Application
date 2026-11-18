@@ -46,7 +46,8 @@ export default function ProfilePage() {
       await authService.updateProfile({ displayName: displayName.trim() })
       showToast({ type: 'success', message: 'Profile updated successfully.' })
     } catch (err) {
-      setNameError(err.message || 'Failed to update profile.')
+      // 400 từ backend có fieldErrors.displayName
+      setNameError(err.fieldErrors?.displayName || err.message || 'Failed to update profile.')
     } finally {
       setNameLoading(false)
     }
@@ -59,7 +60,7 @@ export default function ProfilePage() {
     if (!currentPassword) {
       errs.current = 'Current password is required.'
     }
-    if (!newPassword || newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
+    if (!newPassword || newPassword.length < 6 || newPassword.length > 72 || newPassword !== newPassword.trim()) {
       errs.new = STRINGS.auth.errors.passwordInvalid
     }
     if (newPassword !== confirmNewPassword) {
@@ -71,14 +72,21 @@ export default function ProfilePage() {
 
     setPassLoading(true)
     try {
-      await authService.changePassword({ currentPassword, newPassword })
+      // AU-06.04 — PUT /users/me/password {currentPassword, newPassword, confirmPassword};
+      // chỉ khi nhận 200 thì service mới thay token trong localStorage
+      await authService.changePassword({ currentPassword, newPassword, confirmPassword: confirmNewPassword })
       showToast({ type: 'success', message: 'Password changed successfully.' })
       setCurrentPassword('')
       setNewPassword('')
       setConfirmNewPassword('')
     } catch (err) {
-      if (err.code === 'WRONG_CURRENT_PASSWORD') {
-        setPassErrors({ current: STRINGS.auth.errors.wrongCurrentPassword })
+      // 400 từ backend kèm fieldErrors: currentPassword / newPassword / confirmPassword
+      if (err.status === 400 && err.fieldErrors) {
+        setPassErrors({
+          current: err.fieldErrors.currentPassword,
+          new: err.fieldErrors.newPassword,
+          confirm: err.fieldErrors.confirmPassword,
+        })
       } else {
         showToast({ type: 'error', message: err.message || 'Failed to change password.' })
       }

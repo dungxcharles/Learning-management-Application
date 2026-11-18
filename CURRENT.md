@@ -1,7 +1,7 @@
 # LearnClass — Trạng thái hiện tại
 
 - **Cập nhật:** 2026-11-18 (UTC+07:00)
-- **Nhánh làm việc:** `feature/AU-backend`
+- **Nhánh làm việc:** `main`
 - **Trạng thái:** Đã bàn giao roadmap, plan, bộ test tham chiếu và quy tắc cập nhật theo phiên. Chưa chạy các kịch bản trên ứng dụng.
 
 ## Ngữ cảnh cần đọc
@@ -130,28 +130,30 @@ Next action: DOC-01 (tải tài liệu lên lớp — cần STO-01 ✅ + CL-02 �
 
 ### Backend (nhánh `feature/AU-backend`)
 - **Module AU backend HOÀN TẤT** — AU-01 ✅ AU-02 ✅ AU-03 ✅ AU-04 ✅ AU-05 ✅ AU-06 ✅ (55/55 tests)
-- Restart backend port 8080 (hiện đang dừng) rồi **curl verify live** toàn bộ AU: register → login → GET/PUT /users/me → đổi mật khẩu → logout → JWT cũ bị 401.
+- ~~Restart backend port 8080 rồi curl verify live toàn bộ AU~~ **DONE - 2026-11-18 21:35 (UTC+0700)**: backend đã restart với code mới nhất (sau merge UI), curl verify live toàn bộ AU + CL đều đạt — register/login → GET/PUT /users/me → đổi mật khẩu (JWT cũ 401, JWT mới 200) → logout (JWT 401 ngay) → login lại 200; vòng CL: tạo lớp (joinCode) → student join → xóa lớp còn thành viên 409 → rời lớp 200 → xóa lớp rỗng 200. Evidence: [evidence/sprint-1.md#live-curl-sau-merge](evidence/sprint-1.md#live-curl-sau-merge).
 - **Module CL backend HOÀN TẤT** — CL-01 ✅ CL-03 ✅ CL-02 ✅ CL-04 ✅ CL-05 ✅ (tạo lớp + join code; tham gia lớp bằng mã; danh sách/chi tiết/sửa lớp; rời lớp/xóa thành viên rule 409; xóa lớp rỗng rule 409 — tổng 94/94 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend), [evidence/sprint-1.md#cl-02-backend](evidence/sprint-1.md#cl-02-backend), [evidence/sprint-1.md#cl-04-backend](evidence/sprint-1.md#cl-04-backend), [evidence/sprint-1.md#cl-05-backend](evidence/sprint-1.md#cl-05-backend)); tiếp theo **DOC-01 → DOC-05** (dùng STO-01 ✅ + requireClassOwner của CL-02). Lưu ý bàn giao Sprint 2: QZ-04/AS-03 phải PESSIMISTIC_WRITE lock dòng class_member trước khi ghi attempt/submission (CL-04.03); DOC-01/QZ-01/AS-01 phải lock dòng classes trước khi insert (CL-05.02).
 
-### Frontend (nhánh `feature/UI-prototype_01` — nối API thật, thay mock trong src/services)
-- **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
-- **AU-02.04**: form đăng nhập → `POST /api/v1/auth/login`, lưu JWT (`localStorage['jwt']`), trạng thái loading; **AU-02.05**: định tuyến theo role sau login
-- **AU-03.01**: khôi phục phiên khi F5 (đối chiếu `GET /users/me`); **AU-03.02**: JWT hết hạn/tokenVersion lệch → dọn phiên về /login (interceptor 401 đã có sẵn trong axios.js)
-- **AU-03.04**: nút logout → `POST /auth/logout` rồi xóa token trình duyệt; **AU-05.04**: màn hình hồ sơ → `GET/PUT /users/me` (username/role chỉ đọc)
-- **AU-06.04**: form đổi mật khẩu → `PUT /users/me/password` {currentPassword, newPassword, confirmPassword}; chỉ thay token trong localStorage khi nhận 200
-- **CL-01.04**: form tạo lớp (modal) → `POST /api/v1/classes` {name, description}; sau 201 làm mới danh sách và hiển thị join code
-- **CL-03.04**: form nhập mã tham gia → `POST /api/v1/classes/join` {joinCode}; mã tự trim+uppercase; 200 → làm mới danh sách lớp
-- **CL-02.04**: trang danh sách lớp + trang chi tiết theo vai trò → `GET /classes`, `GET /classes/{id}`, `GET /classes/{id}/members` (Teacher), `PUT /classes/{id}` (Teacher, form sửa)
-- **CL-04.04**: nút Rời lớp (Student) + nút Xóa thành viên (Teacher) → `POST /classes/{id}/leave`, `DELETE /classes/{id}/members/{studentId}`; 409 MEMBER_HAS_ACTIVITY → toast lý do, giữ nguyên dữ liệu
-- **CL-05.03**: hộp thoại xác nhận xóa lớp (Teacher) → `DELETE /classes/{id}`; 200 → làm mới danh sách; 409 CLASS_NOT_EMPTY → hiển thị message liệt kê nhóm còn dữ liệu
+### Frontend (nay làm trên nhánh `feature/AU-backend` — UI đã merge vào AU ngày 2026-11-18, commit e58f17a; nối API thật, thay mock trong src/services)
+- [x] **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
+- [x] **AU-02.04**: form đăng nhập → `POST /api/v1/auth/login`, lưu JWT (`localStorage['jwt']`), trạng thái loading; **AU-02.05**: định tuyến theo role sau login
+- [x] **AU-03.01**: khôi phục phiên khi F5 (đối chiếu `GET /users/me`); **AU-03.02**: JWT hết hạn/tokenVersion lệch → dọn phiên về /login (interceptor 401 đã có sẵn trong axios.js)
+- [x] **AU-03.04**: nút logout → `POST /auth/logout` rồi xóa token trình duyệt; **AU-05.04**: màn hình hồ sơ → `GET/PUT /users/me` (username/role chỉ đọc)
+- [x] **AU-06.04**: form đổi mật khẩu → `PUT /users/me/password` {currentPassword, newPassword, confirmPassword}; chỉ thay token trong localStorage khi nhận 200
+- [x] **CL-01.04**: form tạo lớp (modal) → `POST /api/v1/classes` {name, description}; sau 201 làm mới danh sách và hiển thị join code
+- [x] **CL-03.04**: form nhập mã tham gia → `POST /api/v1/classes/join` {joinCode}; mã tự trim+uppercase; 200 → làm mới danh sách lớp
+- [x] **CL-02.04**: trang danh sách lớp + trang chi tiết theo vai trò → `GET /classes`, `GET /classes/{id}`, `GET /classes/{id}/members` (Teacher), `PUT /classes/{id}` (Teacher, form sửa)
+- [x] **CL-04.04**: nút Rời lớp (Student) + nút Xóa thành viên (Teacher) → `POST /classes/{id}/leave`, `DELETE /classes/{id}/members/{studentId}`; 409 MEMBER_HAS_ACTIVITY → toast lý do, giữ nguyên dữ liệu
+- [x] **CL-05.03**: hộp thoại xác nhận xóa lớp (Teacher) → `DELETE /classes/{id}`; 200 → làm mới danh sách; 409 CLASS_NOT_EMPTY → hiển thị message liệt kê nhóm còn dữ liệu
 - Hợp đồng API đầy đủ: `docs/api.md`; error format §10.2 (interceptor đã khớp)
 
 ### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
-- `TC-AU-03-01/02` bản đầy đủ (F5 giữ phiên, hết hạn về login): cần frontend nối API thật
+- `TC-AU-03-01/02` bản đầy đủ (F5 giữ phiên qua `GET /users/me`, JWT hết hạn/tokenVersion lệch về login qua interceptor 401): đã nối API thật qua FE-API-01 — chờ duyệt trình duyệt
 
-### Trước khi merge `feature/UI-prototype_01` → main (thứ tự đã chốt: UI trước, AU sau)
-- Dọn thư mục staging rác: `frontend/ui-mockup-patch/`, `frontend/ui-testimonials-patch/`, `frontend/ui-spec-pack/`, `frontend/Spec.md` (bản sao trùng root)
-- Nhóm duyệt các sửa đổi đi kèm trong nhánh UI: `Spec.md` (FE-D-01..09), `AGENTS.md`, xóa thư mục `Skills/`
+### Trước khi merge `feature/AU-backend` → main (cập nhật sau merge UI 2026-11-18)
+- ~~Dọn thư mục staging rác~~ **DONE** — thành viên UI đã chuyển vào `frontend/docs/patches/` (Prototype 1.3), `favicon.svg` đã xóa, `frontend/README.md` đã thêm.
+- ~~Xóa thư mục `Skills/`~~ **DONE** (commit 4af9d95).
+- Còn: nhóm duyệt các sửa đổi đi kèm trong `Spec.md` (FE-D-01..09) và `AGENTS.md` — việc của con người, không giao agent.
+- Sau khi xong module DOC backend + frontend nối API: merge `feature/AU-backend` → main (nhánh AU đã chứa toàn bộ UI).
 
 
 ---
@@ -195,3 +197,16 @@ Next action: CL-04 (rời lớp và xóa thành viên)
 **CL-05 (backend) HOÀN TẤT — MODULE CL BACKEND HOÀN TẤT**
 
 Next action: DOC-01 (tải tài liệu lên lớp)
+
+---
+
+- FE-API-01 (frontend: nối API thật cho 10 task AU/CL trong "Việc còn lại"): PASS - 2026-11-18 23:23:43 (UTC+0700)
+  - Evidence: [evidence/ui.md#fe-api-01](evidence/ui.md#fe-api-01)
+  - Files đổi (chỉ trong frontend/src): api/axios.js (interceptor chuẩn hóa lỗi §10.2 lên err.status/err.code/err.fieldErrors; 401 dọn cả learnclass_auth_user), services/authService.js (login/register/fetchMe/initSession/updateProfile/changePassword/logout gọi API thật, key localStorage giữ nguyên jwt + learnclass_auth_user; loginAs chỉ còn là login thật với mật khẩu demo cho trang /demo-states), services/classService.js (đủ endpoint CL, adapt joinCode→code, student không nhận code theo U-14), context/ToastContext.jsx (fix chữ ký showToast nhận cả object lẫn (type,message)), App.jsx (gate sessionReady + initSession khôi phục phiên khi F5 — AU-03.01), routes.jsx (xóa route /login/demo), components/Layout.jsx (logout await POST /auth/logout rồi mới navigate — AU-03.04), components/class/MembersTab.jsx (removeMember truyền id số), pages Login/Register/Profile/ClassList/ClassDetail/DemoStates (xóa demo login buttons, map fieldErrors từ backend, modal tạo lớp hiển thị join code sau 201, 409 hiện message qua toast), constants/strings.js (placeholder + message mới khớp Spec §5.1).
+  - npm run build: PASS 2 lần (170 modules). Không start/restart server nào (8080/5173 là của người dùng). Không commit/push.
+  - KHÔNG đụng: documentService, quizService, assignmentService, progressService, notificationService, overviewService, streamService, mock/db.js — các tab Documents/Quizzes/Assignments/Progress trong ClassDetail vẫn mock (chờ DOC/QZ/AS backend).
+  - Browser acceptance (đăng ký → F5 giữ phiên → tạo lớp → join → rời lớp): Chưa chạy — chờ người duyệt trên trình duyệt. TC-AU-03-01/02 chuyển sang "chờ duyệt trình duyệt".
+
+**FE-API-01 HOÀN TẤT** — 10 task AU/CL frontend đã nối API thật
+
+Next action: DOC-01 (backend: tải tài liệu lên lớp — dùng STO-01 đã xong)

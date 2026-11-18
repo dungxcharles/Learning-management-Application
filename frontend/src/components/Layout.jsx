@@ -22,9 +22,13 @@ export default function Layout() {
   const location = useLocation()
   const currentUser = authService.getCurrentUser()
 
-  const handleLogout = () => {
-    authService.logout()
-    navigate('/login')
+  // AU-03.04 — gọi POST /auth/logout (có JWT) trước, rồi mới xóa token ở trình duyệt
+  const handleLogout = async () => {
+    try {
+      await authService.logout()
+    } finally {
+      navigate('/login')
+    }
   }
 
   const isHomeActive = location.pathname === '/home'

@@ -42,11 +42,39 @@ Development is managed using an Iterative and Incremental Agile framework. All t
 
 *Global ICT Program (IT-E7), Class ICT-K69*
 
-## 🚀 Getting Started
+## 🚀 Getting Started — Cách chạy dự án
 
-### Chạy và Thử nghiệm Frontend (Quick Test)
+Dự án gồm 3 thành phần chạy cùng lúc: **PostgreSQL (Docker)**, **Backend (Spring Boot)**, **Frontend (React + Vite)**.
 
-Chi tiết đầy đủ xem tại [frontend/README.md](frontend/README.md).
+### Yêu cầu trước khi chạy
+
+* Docker Desktop (chỉ dùng để chạy PostgreSQL, app không bị container hóa)
+* JDK 17+ và Maven
+* Node.js 18+ và npm
+
+### Bước 1 — Khởi động Database
+
+```bash
+docker compose up -d postgres
+docker compose ps        # chờ trạng thái "healthy" (container: learnclass-postgres)
+```
+
+Áp dụng schema lần đầu (chỉ cần 1 lần cho DB mới, chạy lại được nhờ IF NOT EXISTS):
+
+```bash
+docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
+```
+
+### Bước 2 — Chạy Backend (terminal 1)
+
+```bash
+cd backend
+mvn spring-boot:run
+```
+
+Backend chạy tại `http://localhost:8080/api/v1` — thấy log `Started LearnClassApplication` là OK.
+
+### Bước 3 — Chạy Frontend (terminal 2)
 
 ```bash
 cd frontend
@@ -54,13 +82,20 @@ npm install
 npm run dev
 ```
 
-* **Cổng chạy Localhost:** [http://localhost:5173/](http://localhost:5173/)
-* **Đăng nhập nhanh 1-Click:** [http://localhost:5173/login/demo](http://localhost:5173/login/demo) (chọn Teacher hoặc Student)
-* **Bảng điều khiển kiểm thử trạng thái & lỗi:** [http://localhost:5173/demo-states](http://localhost:5173/demo-states) (thử nghiệm 401, 403, 404, 409, Network Error, đổi vai trò)
+Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — Vite tự động proxy `/api` sang backend ở port 8080.
 
-**Tài khoản mẫu:**
-* **Giáo viên:** `teacher_demo` / `Teacher123@`
-* **Sinh viên:** `student1_demo` / `Student123@`
+### Đăng nhập thử
+
+Tài khoản demo có sẵn trong DB dev hiện tại:
+
+* **Giáo viên (Teacher):** `demo_teacher` / `demo123`
+* **Sinh viên (Student):** `demo_student` / `demo123`
+
+Nếu dùng DB mới (chưa có tài khoản demo), tự đăng ký tại trang **Đăng ký** (`/register`) — tạo 1 tài khoản Teacher và 1 tài khoản Student để thử đủ 2 vai trò.
+
+* **Bảng điều khiển kiểm thử trạng thái & lỗi:** [http://localhost:5173/demo-states](http://localhost:5173/demo-states)
+
+Chi tiết riêng về frontend xem tại [frontend/README.md](frontend/README.md).
 
 ---
 

@@ -1,9 +1,17 @@
-import { mockDb } from '../mock/db.js'
+import api from '../api/axios.js'
+
+// FE-API-01 — authService nối API thật (backend port 8080, prefix /api/v1).
+// JWT lưu ở localStorage['jwt'] (axios.js đọc key này — KHÔNG đổi key),
+// user object cache ở localStorage['learnclass_auth_user'] để route guard đọc đồng bộ.
 
 const AUTH_STORAGE_KEY = 'learnclass_auth_user'
+const JWT_KEY = 'jwt'
 
-function delay(ms = 350) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
+// Demo accounts có thật trong DB (dùng cho trang /demo-states)
+const DEMO_PASSWORD = 'demo123'
+
+function cacheUser(user) {
+  if (user) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user))
 }
 
 export const authService = {
@@ -16,166 +24,88 @@ export const authService = {
     }
   },
 
+  // AU-02.04 — POST /auth/login → 200 { accessToken, user }.
+  // Lưu JWT rồi cache user; định tuyến theo role ở routes (home = /classes cho cả 2 role, U-18).
   async login(username, password) {
-    await delay()
-    const db = mockDb.get()
-    const user = db.users.find((u) => u.username === username && u.password === password)
-
-    if (!user) {
-      const error = new Error('Invalid username or password.')
-      error.status = 401
-      error.code = 'INVALID_CREDENTIALS'
-      throw error
-    }
-
-    const session = {
-      username: user.username,
-      displayName: user.displayName,
-      role: user.role,
-    }
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session))
-    return session
-  },
-
-  async demoLogin(role = 'TEACHER') {
-    await delay(150)
-    const db = mockDb.get()
-    const user = db.users.find((u) => u.role === role)
-    if (!user) {
-      throw new Error('Demo account not found')
-    }
-    const session = {
-      username: user.username,
-      displayName: user.displayName,
-      role: user.role,
-    }
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session))
-    return session
-  },
-
-  async loginAs(username) {
-    await delay(150)
-    const db = mockDb.get()
-    const user = db.users.find((u) => u.username === username)
-    if (!user) {
-      throw new Error(`Demo account ${username} not found`)
-    }
-    const session = {
-      username: user.username,
-      displayName: user.displayName,
-      role: user.role,
-    }
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session))
-    return session
-  },
-
-  async register({ username, password, displayName, role }) {
-    await delay()
-    const db = mockDb.get()
-
-    // Validation
-    if (!/^[a-z0-9_]{3,50}$/.test(username)) {
-      const error = new Error('Username must be 3-50 alphanumeric characters or underscores.')
-      error.status = 400
-      error.code = 'INVALID_USERNAME'
-      throw error
-    }
-
-    if (db.users.some((u) => u.username.toLowerCase() === username.toLowerCase())) {
-      const error = new Error('Username is already taken.')
-      error.status = 409
-      error.code = 'USERNAME_TAKEN'
-      throw error
-    }
-
-    if (!password || password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
-      const error = new Error('Password must be at least 8 characters and contain both letters and numbers.')
-      error.status = 400
-      error.code = 'INVALID_PASSWORD'
-      throw error
-    }
-
-    if (!displayName || displayName.trim().length < 2 || displayName.trim().length > 100) {
-      const error = new Error('Display name must be between 2 and 100 characters.')
-      error.status = 400
-      error.code = 'INVALID_DISPLAY_NAME'
-      throw error
-    }
-
-    const newUser = {
-      username,
+    const res = await api.post('/auth/login', {
+      username: (username || '').trim(),
       password,
-      displayName: displayName.trim(),
-      role: role === 'TEACHER' ? 'TEACHER' : 'STUDENT',
-    }
+    })
+    const { accessToken, user } = res.data
+    localStorage.setItem(JWT_KEY, accessToken)
+    cacheUser(user)
+    return user
+  },
 
-    db.users.push(newUser)
-
+  // AU-01.05 — POST /auth/register → 201. Trả về bản tóm tắt để trang register điều hướng về /login.
+  async register({ username, password, confirmPassword, displayName, role }) {
+    await api.post('/auth/register', {
+      username: (username || '').trim(),
+      password,
+      confirmPassword,
+      displayName: (displayName || '').trim(),
+      role,
+    })
     return {
-      username: newUser.username,
-      displayName: newUser.displayName,
-      role: newUser.role,
+      username: (username || '').trim().toLowerCase(),
+      displayName: (displayName || '').trim(),
+      role,
     }
   },
 
+  // AU-03.01 — GET /users/me: khôi phục phiên khi F5 (có jwt mà chưa có cache user).
+  // 401 thì interceptor của axios.js tự dọn token + về /login (AU-03.02).
+  async fetchMe() {
+    const res = await api.get('/users/me')
+    cacheUser(res.data)
+    return res.data
+  },
+
+  // Gọi một lần khi app khởi động (App.jsx): nếu có jwt thì khôi phục user từ /users/me.
+  async initSession() {
+    if (!localStorage.getItem(JWT_KEY)) return null
+    const cached = this.getCurrentUser()
+    if (cached) return cached
+    try {
+      return await this.fetchMe()
+    } catch {
+      return null
+    }
+  },
+
+  // AU-05.04 — PUT /users/me { displayName } → 200 user mới (username/role chỉ đọc, backend tự bỏ qua).
   async updateProfile({ displayName }) {
-    await delay()
-    const current = this.getCurrentUser()
-    if (!current) {
-      const error = new Error('Unauthorized')
-      error.status = 401
-      throw error
-    }
-
-    if (!displayName || displayName.trim().length < 2 || displayName.trim().length > 100) {
-      const error = new Error('Display name must be between 2 and 100 characters.')
-      error.status = 400
-      error.code = 'INVALID_DISPLAY_NAME'
-      throw error
-    }
-
-    const db = mockDb.get()
-    const user = db.users.find((u) => u.username === current.username)
-    if (user) {
-      user.displayName = displayName.trim()
-    }
-
-    const updatedSession = { ...current, displayName: displayName.trim() }
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(updatedSession))
-    return updatedSession
+    const res = await api.put('/users/me', { displayName: (displayName || '').trim() })
+    cacheUser(res.data)
+    return res.data
   },
 
-  async changePassword({ currentPassword, newPassword }) {
-    await delay()
-    const current = this.getCurrentUser()
-    if (!current) {
-      const error = new Error('Unauthorized')
-      error.status = 401
-      throw error
-    }
-
-    const db = mockDb.get()
-    const user = db.users.find((u) => u.username === current.username)
-    if (!user || user.password !== currentPassword) {
-      const error = new Error('Current password is incorrect.')
-      error.status = 400
-      error.code = 'WRONG_CURRENT_PASSWORD'
-      throw error
-    }
-
-    if (!newPassword || newPassword.length < 8 || !/[A-Za-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
-      const error = new Error('New password must be at least 8 characters and contain both letters and numbers.')
-      error.status = 400
-      error.code = 'INVALID_NEW_PASSWORD'
-      throw error
-    }
-
-    user.password = newPassword
-    return { success: true }
+  // AU-06.04 — PUT /users/me/password → 200 { accessToken, user }.
+  // CHỈ khi nhận 200 mới thay token trong localStorage bằng accessToken mới.
+  async changePassword({ currentPassword, newPassword, confirmPassword }) {
+    const res = await api.put('/users/me/password', {
+      currentPassword,
+      newPassword,
+      confirmPassword,
+    })
+    const { accessToken, user } = res.data
+    if (accessToken) localStorage.setItem(JWT_KEY, accessToken)
+    if (user) cacheUser(user)
+    return res.data
   },
 
-  logout() {
-    localStorage.removeItem(AUTH_STORAGE_KEY)
+  // AU-03.04 — POST /auth/logout (có JWT) → 200; sau đó mới xóa token + cache ở trình duyệt.
+  async logout() {
+    try {
+      await api.post('/auth/logout')
+    } finally {
+      localStorage.removeItem(JWT_KEY)
+      localStorage.removeItem(AUTH_STORAGE_KEY)
+    }
+  },
+
+  // Chỉ còn cho trang /demo-states: đăng nhập tài khoản demo thật (demo_teacher/demo_student).
+  async loginAs(username) {
+    return this.login(username, DEMO_PASSWORD)
   },
 }
-

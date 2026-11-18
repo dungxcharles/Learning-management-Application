@@ -9,9 +9,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 /**
  * LoginPage — ui-spec §5, §6.2, FE-PL-03 (mockup 00-demo.png)
- * Supports standard /login and /login/demo via showDemo prop.
+ * FE-API-01 / AU-02.04: form đăng nhập gọi API thật POST /auth/login,
+ * có trạng thái loading, lỗi 401 hiện message từ backend. Không còn nút demo giả.
  */
-export default function LoginPage({ showDemo = false }) {
+export default function LoginPage() {
   useDocumentTitle(STRINGS.auth.signInTitle || 'Sign in')
   const navigate = useNavigate()
   const location = useLocation()
@@ -38,19 +39,6 @@ export default function LoginPage({ showDemo = false }) {
       navigate(from, { replace: true })
     } catch (err) {
       setGeneralError(err.message || STRINGS.auth.errors.invalidCredentials)
-    } finally {
-      setLoading(false)
-    }
-  }
-
-  const handleDemoLogin = async (role) => {
-    setLoading(true)
-    setGeneralError('')
-    try {
-      await authService.demoLogin(role)
-      navigate(from, { replace: true })
-    } catch (err) {
-      setGeneralError(err.message)
     } finally {
       setLoading(false)
     }
@@ -144,38 +132,6 @@ export default function LoginPage({ showDemo = false }) {
           {loading ? <Loading label={STRINGS.common.processing} /> : STRINGS.auth.signInBtn}
         </button>
       </form>
-
-      {showDemo && (
-        <>
-          <div className="auth-divider">
-            <hr />
-            <span className="auth-divider-text">
-              OR DEMO ACCOUNTS
-            </span>
-          </div>
-
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => handleDemoLogin('TEACHER')}
-              disabled={loading}
-              style={{ fontSize: '13px' }}
-            >
-              {STRINGS.auth.demoTeacherBtn}
-            </button>
-            <button
-              type="button"
-              className="btn btn-secondary"
-              onClick={() => handleDemoLogin('STUDENT')}
-              disabled={loading}
-              style={{ fontSize: '13px' }}
-            >
-              {STRINGS.auth.demoStudentBtn}
-            </button>
-          </div>
-        </>
-      )}
 
       <div style={{ marginTop: 'var(--space-6)', textAlign: 'center', fontSize: '14px' }}>
         <span style={{ color: 'var(--color-text-muted)' }}>

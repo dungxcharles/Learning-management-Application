@@ -41,6 +41,8 @@ export default function ClassListPage() {
   const [classDesc, setClassDesc] = useState('')
   const [createLoading, setCreateLoading] = useState(false)
   const [createError, setCreateError] = useState('')
+  // CL-01.04: joinCode trả về sau khi tạo lớp thành công (201) — hiện ngay trong modal
+  const [createdCode, setCreatedCode] = useState('')
 
   // Join form
   const [joinCode, setJoinCode] = useState('')
@@ -74,17 +76,29 @@ export default function ClassListPage() {
 
     setCreateLoading(true)
     try {
-      await classService.createClass({ name: className, description: classDesc })
-      showToast({ type: 'success', message: STRINGS.classes.createSuccess })
-      setShowCreateModal(false)
-      setClassName('')
-      setClassDesc('')
+      const created = await classService.createClass({ name: className, description: classDesc })
+      setCreatedCode(created.code || '')
       loadClasses()
     } catch (err) {
-      setCreateError(err.message || 'Failed to create class.')
+      // 400 từ backend có fieldErrors.name
+      setCreateError(err.fieldErrors?.name || err.message || 'Failed to create class.')
     } finally {
       setCreateLoading(false)
     }
+  }
+
+  const closeCreateModal = () => {
+    setShowCreateModal(false)
+    setCreatedCode('')
+    setClassName('')
+    setClassDesc('')
+    setCreateError('')
+  }
+
+  const copyCreatedCode = () => {
+    if (!createdCode) return
+    navigator.clipboard.writeText(createdCode)
+    showToast({ type: 'success', message: STRINGS.classes.codeCopied })
   }
 
   const handleJoinSubmit = async (e) => {
@@ -104,7 +118,8 @@ export default function ClassListPage() {
       setJoinCode('')
       loadClasses()
     } catch (err) {
-      setJoinError(err.message || 'Failed to join class.')
+      // 400 fieldErrors.joinCode / 404 NOT_FOUND / 403 FORBIDDEN — hiện message từ backend
+      setJoinError(err.fieldErrors?.joinCode || err.message || 'Failed to join class.')
     } finally {
       setJoinLoading(false)
     }
@@ -157,8 +172,9 @@ export default function ClassListPage() {
       ) : (
         <div className="list-rows-container">
           {classes.map((c) => {
+            // API list không trả memberCount; teacher xem ngày tạo, student xem tên teacher
             const subText = isTeacher
-              ? `${c.memberCount || 0} ${c.memberCount === 1 ? 'student' : 'students'}`
+              ? (c.createdAt ? `Created ${new Date(c.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}` : '')
               : (c.teacherName ? `Teacher: ${c.teacherName}` : '')
 
             return (
@@ -215,7 +231,7 @@ export default function ClassListPage() {
 
       {/* Modal Create Class */}
       {showCreateModal && (
-        <div className="modal-backdrop" onClick={() => setShowCreateModal(false)}>
+        <div className="modal-backdrop" onClick={closeCreateModal}>
           <div
             className="modal"
             role="dialog"
@@ -226,6 +242,37 @@ export default function ClassListPage() {
             <h3 id="create-class-title" className="modal-title">
               {STRINGS.classes.createClassBtn}
             </h3>
+            {createdCode ? (
+              <div>
+                <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', margin: '0 0 var(--space-3)' }}>
+                  {STRINGS.classes.createdWithCode}
+                </p>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '28px',
+                    fontWeight: 700,
+                    letterSpacing: '0.2em',
+                    textAlign: 'center',
+                    padding: 'var(--space-4)',
+                    backgroundColor: 'var(--color-surface)',
+                    border: '1px dashed var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    marginBottom: 'var(--space-4)',
+                  }}
+                >
+                  {createdCode}
+                </div>
+                <div className="modal-actions">
+                  <button type="button" className="btn btn-secondary" onClick={copyCreatedCode}>
+                    {STRINGS.classes.copyCode}
+                  </button>
+                  <button type="button" className="btn btn-primary" onClick={closeCreateModal}>
+                    {STRINGS.common.close}
+                  </button>
+                </div>
+              </div>
+            ) : (
             <form onSubmit={handleCreateSubmit}>
               <div className="form-group">
                 <label htmlFor="create-className" className="form-label">
@@ -281,6 +328,7 @@ export default function ClassListPage() {
                 </button>
               </div>
             </form>
+            )}
           </div>
         </div>
       )}

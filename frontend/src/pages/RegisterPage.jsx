@@ -26,15 +26,16 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false)
   const [generalError, setGeneralError] = useState('')
 
+  // Validation khớp Spec §5.1 (backend cũng kiểm lại — phần này chỉ chặn sớm ở client)
   const validate = () => {
     const errs = {}
-    if (!/^[a-z0-9_]{3,50}$/.test(username.toLowerCase())) {
+    if (!/^[A-Za-z0-9_]{4,30}$/.test(username.trim())) {
       errs.username = STRINGS.auth.errors.usernameInvalid
     }
     if (!displayName.trim() || displayName.trim().length < 2 || displayName.trim().length > 100) {
       errs.displayName = STRINGS.auth.errors.displayNameInvalid
     }
-    if (!password || password.length < 8 || !/[A-Za-z]/.test(password) || !/[0-9]/.test(password)) {
+    if (!password || password.length < 6 || password.length > 72 || password !== password.trim()) {
       errs.password = STRINGS.auth.errors.passwordInvalid
     }
     if (password !== confirmPassword) {
@@ -52,17 +53,25 @@ export default function RegisterPage() {
 
     setLoading(true)
     try {
+      // AU-01.05 — POST /auth/register thật; 201 là thành công, lỗi 400 kèm fieldErrors từng trường (§10.2)
       await authService.register({
-        username: username.trim().toLowerCase(),
+        username: username.trim(),
         displayName: displayName.trim(),
         password,
+        confirmPassword,
         role,
       })
       showToast({ type: 'success', message: 'Account registered successfully! Please sign in.' })
       navigate('/login')
     } catch (err) {
-      if (err.code === 'USERNAME_TAKEN') {
-        setErrors((prev) => ({ ...prev, username: STRINGS.auth.errors.usernameTaken }))
+      // 400 VALIDATION_ERROR: hiện fieldErrors từng trường ngay dưới input
+      if (err.status === 400 && err.fieldErrors) {
+        setErrors({
+          username: err.fieldErrors.username,
+          displayName: err.fieldErrors.displayName,
+          password: err.fieldErrors.password,
+          confirmPassword: err.fieldErrors.confirmPassword,
+        })
       } else {
         setGeneralError(err.message || 'Registration failed.')
       }

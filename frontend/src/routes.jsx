@@ -54,7 +54,6 @@ export default function AppRoutes() {
       {/* Public Pages */}
       <Route path="/" element={<WelcomePage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/login/demo" element={<LoginPage showDemo />} />
       <Route path="/register" element={<RegisterPage />} />
       <Route path="/401" element={<UnauthorizedPage />} />
       <Route path="/403" element={<ForbiddenPage />} />

@@ -806,3 +806,36 @@ File: `frontend/src/components/Layout.jsx`
 | CL-05.04 (bảo toàn dữ liệu phụ thuộc) | PASS (assert trong test: không cascade) |
 | Ca cạnh tranh thật | Chưa chạy — chờ DOC-01/QZ-01/AS-01 (Sprint 2) |
 | **CL-05 (backend)** | **PASS** |
+
+## Live curl sau merge (backend 8080, code CL-05 mới nhất) — 2026-11-18 21:35 (UTC+0700)
+
+Người chạy: phiên review (Mistral Vibe), sau khi merge `feature/UI-prototype_01` vào `feature/AU-backend` (e58f17a) và restart backend với code mới.
+
+Lưu ý môi trường: bảng `users` bị trống 0 dòng trước lần chạy này (khả năng do cleanup khi agent chạy test) — đã tạo lại `demo_teacher` (TEACHER) và `demo_student` (STUDENT) qua `POST /auth/register`. Trường JWT trong response login là `accessToken`.
+
+Kết quả (tất cả qua curl trên http://localhost:8080/api/v1):
+
+| # | Thao tác | Kết quả |
+|---|---|---|
+| 1 | POST /auth/register demo_teacher + demo_student | 2×201, không lộ hash |
+| 2 | POST /auth/login 2 role | 200, JWT HS256 237 chars |
+| 3 | GET /users/me không token | 401 UNAUTHORIZED |
+| 4 | GET /users/me có JWT | 200 đúng user |
+| 5 | PUT /users/me đổi displayName | 200 |
+| 6 | PUT /users/me/password đổi demo123→demo456 | 200 + JWT mới |
+| 7 | JWT cũ sau đổi mật khẩu | 401 |
+| 8 | JWT mới | 200 |
+| 9 | POST /auth/logout | 200 |
+| 10 | JWT sau logout | 401 ngay |
+| 11 | Login lại mật khẩu mới | 200 |
+| 12 | POST /classes (Teacher) | 201, joinCode VEI13J |
+| 13 | POST /classes/join (Student) | 200 |
+| 14 | GET /classes (Teacher) | 200, thấy lớp vừa tạo |
+| 15 | DELETE /classes/{id} còn 1 thành viên | 409 CLASS_NOT_EMPTY "còn 1 thành viên" |
+| 16 | POST /classes/{id}/leave (Student) | 200 |
+| 17 | DELETE /classes/{id} lớp rỗng | 200 "Đã xóa lớp học" |
+| 18 | Proxy 5173 → 8080 (/api/v1/users/me) | 401 chuẩn (proxy hoạt động) |
+
+Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayName về "Demo Teacher" (login xác nhận 200). Frontend Vite 5173 trả 200, title "LearnClass".
+
+**Kết luận: toàn bộ module AU + CL đã được xác nhận trên backend thật sau merge. Các dòng "Chưa chạy" (curl) trong các section AU-03/05/06, CL-01..CL-05 ở trên được thay thế bằng lần chạy này.**

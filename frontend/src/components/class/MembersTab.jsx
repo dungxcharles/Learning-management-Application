@@ -48,7 +48,8 @@ export default function MembersTab({ classId }) {
     if (!removeTarget) return
     setRemoveLoading(true)
     try {
-      await classService.removeMember(classId, removeTarget.username)
+      // CL-04.04 backend xóa theo studentId (Long), không phải username
+      await classService.removeMember(classId, removeTarget.id)
       showToast({ type: 'success', message: 'Student removed from class.' })
       setRemoveTarget(null)
       loadMembers()
