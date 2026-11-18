@@ -124,14 +124,14 @@ Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song
 
 **AU-03 + AU-05 (backend) HOÀN TẤT**
 
-Next action: Module AU backend HOÀN TẤT → CL-01 (tạo lớp + sinh join code)
+Next action: CL-03 (tham gia lớp bằng mã — cần CL-01 ✅)
 
 ## Việc còn lại — phân công cho các phiên sau (cập nhật 2026-11-18)
 
 ### Backend (nhánh `feature/AU-backend`)
 - **Module AU backend HOÀN TẤT** — AU-01 ✅ AU-02 ✅ AU-03 ✅ AU-04 ✅ AU-05 ✅ AU-06 ✅ (55/55 tests)
 - Restart backend port 8080 (hiện đang dừng) rồi **curl verify live** toàn bộ AU: register → login → GET/PUT /users/me → đổi mật khẩu → logout → JWT cũ bị 401.
-- Sau AU: **CL-01 → CL-05** (tạo lớp + join code → thành viên → xóa lớp), rồi **DOC-01 → DOC-05** (dùng STO-01 đã xong).
+- **CL-01 ✅** (tạo lớp + sinh join code — 61/61 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend)); tiếp theo **CL-03** (tham gia lớp bằng mã — cần CL-01), rồi CL-02 → CL-04 → CL-05; sau đó **DOC-01 → DOC-05** (dùng STO-01 đã xong).
 
 ### Frontend (nhánh `feature/UI-prototype_01` — nối API thật, thay mock trong src/services)
 - **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
@@ -139,6 +139,7 @@ Next action: Module AU backend HOÀN TẤT → CL-01 (tạo lớp + sinh join co
 - **AU-03.01**: khôi phục phiên khi F5 (đối chiếu `GET /users/me`); **AU-03.02**: JWT hết hạn/tokenVersion lệch → dọn phiên về /login (interceptor 401 đã có sẵn trong axios.js)
 - **AU-03.04**: nút logout → `POST /auth/logout` rồi xóa token trình duyệt; **AU-05.04**: màn hình hồ sơ → `GET/PUT /users/me` (username/role chỉ đọc)
 - **AU-06.04**: form đổi mật khẩu → `PUT /users/me/password` {currentPassword, newPassword, confirmPassword}; chỉ thay token trong localStorage khi nhận 200
+- **CL-01.04**: form tạo lớp (modal) → `POST /api/v1/classes` {name, description}; sau 201 làm mới danh sách và hiển thị join code
 - Hợp đồng API đầy đủ: `docs/api.md`; error format §10.2 (interceptor đã khớp)
 
 ### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
@@ -155,3 +156,9 @@ Next action: Module AU backend HOÀN TẤT → CL-01 (tạo lớp + sinh join co
 - AU-06 (backend: PUT /users/me/password — đổi mật khẩu + bump tokenVersion + JWT mới, AU-06.01→03+05): PASS - 2026-11-18 10:36:22 (UTC+0700)
   - Evidence: [evidence/sprint-1.md#au-06-backend](evidence/sprint-1.md#au-06-backend)
   - 55/55 tests pass (7 mới). AC-AU-06/TC-AU-06-01/02: đổi hợp lệ → hash mới + token_version tăng + JWT mới; mật khẩu cũ 401, JWT cũ 401, JWT mới 200 ngay; request sai không đổi gì trong DB. AU-06.04 là frontend (đã ghi vào section "Việc còn lại" phía trên).
+
+---
+
+- CL-01 (backend: POST /classes — tạo lớp + sinh join code, CL-01.01→03+test): PASS - 2026-11-18 14:53:46 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend)
+  - 61/61 tests pass (6 mới). AC-CL-01/TC-CL-01-01: Teacher tạo 2 lớp → 2×201, joinCode ^[A-Z0-9]{6}$ khác nhau, teacherId từ phiên; Student → 403; validation §5.1 name/description; không token → 401. CL-01.04 là frontend (đã ghi trong "Việc còn lại").

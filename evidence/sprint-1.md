@@ -604,3 +604,41 @@ File: `frontend/src/components/Layout.jsx`
 | AU-06.04 | Frontend — đã ghi việc vào CURRENT.md "Việc còn lại" |
 | AU-06.05 (test) | PASS (AC-AU-06, TC-AU-06-01/02) |
 | **AU-06 (backend)** | **HOÀN TẤT — module AU backend xong** |
+
+## CL-01 (backend) — Tạo lớp và sinh mã tham gia — 2026-11-18 14:53:12 (UTC+0700)
+
+### Phạm vi
+- CL-01.01 → CL-01.03 + test (bỏ CL-01.04 — frontend, đã ghi vào CURRENT.md section "Việc còn lại").
+- Files MỚI trong package `classes/`: `Clazz.java` (entity @Table("classes"), tên Clazz vì "Class" là keyword Java), `ClassRepository.java`, `ClassService.java`, `ClassController.java`, `dto/CreateClassRequest.java`, `dto/ClassResponse.java`; test mới `ClassCreateIntegrationTest.java` (6 tests). Không sửa user/**, config/**, common/**, Spec/api.md/schema.sql.
+
+### CL-01.01 — POST /api/v1/classes → 201 ClassResponse
+- Request {name, description?}; Response {id, name, description, joinCode, teacherId, createdAt}.
+
+### CL-01.02 — Chủ lớp từ phiên đã xác minh
+- teacher = CurrentUser.get(); teacher_id = teacher.getId() (không nhận từ payload). Role != TEACHER → BusinessException 403 FORBIDDEN "Chỉ Teacher mới được tạo lớp" (qua GlobalExceptionHandler, không đụng SecurityConfig).
+
+### CL-01.03 — Sinh join code 6 ký tự
+- SecureRandom trên [A-Z0-9], đúng 6 ký tự (^[A-Z0-9]{6}$); kiểm tra existsByJoinCode, trùng thì sinh lại (tối đa 10 lần); race condition → catch DataIntegrityViolationException trên uq_classes_join_code khi save → thử mã mới.
+- Validation §5.1: name bắt buộc 3–150 sau trim → 400 fieldErrors.name; description tùy chọn ≤ 5000 → 400 fieldErrors.description.
+- Lưu ý kỹ thuật: cột join_code CHAR(6) trong DB là bpchar — entity cần @JdbcTypeCode(SqlTypes.CHAR) + columnDefinition char(6), nếu không ddl-auto: validate báo "wrong column type" và context không khởi động được (đã fix trong Clazz.java).
+
+### Kết quả test — mvn test (2026-11-18T07:53:12Z)
+- **61 tests, 0 failures, 0 errors — BUILD SUCCESS** (55 cũ + 6 mới ClassCreateIntegrationTest, server thật RANDOM_PORT):
+  1. Teacher tạo 2 lớp → 2 lần 201; joinCode khớp ^[A-Z0-9]{6}$, 2 mã KHÁC nhau; teacherId đúng chủ từ phiên; DB có 2 lớp (TC-CL-01-01)
+  2. Student gọi POST /classes → 403 FORBIDDEN, không có lớp mới trong DB
+  3. name rỗng / 2 ký tự / 151 ký tự / chỉ space → 400 fieldErrors.name
+  4. description 5001 ký tự → 400 fieldErrors.description
+  5. Không token → 401 UNAUTHORIZED
+  6. name có space đầu/cuối → lưu đã trim
+
+### Curl verification
+- Chưa chạy — backend port 8080 đang dừng (theo yêu cầu không khởi động).
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| CL-01.01 | PASS |
+| CL-01.02 | PASS |
+| CL-01.03 | PASS |
+| CL-01.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
+| **CL-01 (backend)** | **PASS** |
