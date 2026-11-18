@@ -72,5 +72,8 @@
   --dur-fast: 200ms;
   --dur-base: 500ms;
   --dur-slow: 700ms;
+
+  /* Controls & Layout */
+  --control-height: 40px;
 }
 

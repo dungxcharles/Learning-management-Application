@@ -5,35 +5,44 @@
    1. APP SHELL LAYOUT (Sidebar + Topbar + Main Content)
    ========================================================================== */
 
+:root {
+  --sidebar-width: 240px;
+}
+
 .app-container {
   display: flex;
   min-height: 100vh;
   background-color: var(--color-surface);
   color: var(--color-text);
-  overflow-x: hidden;
+  /* FE-PL-13: overflow-x: hidden removed to fix sticky/fixed scroll container trapping */
 }
 
-/* Sidebar: Desktop 240px fixed width */
+/* Sidebar: Desktop fixed width — FE-PL-13, FE-D-19 */
 .app-sidebar {
-  width: 240px;
-  min-width: 240px;
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
   background-color: var(--color-bg);
   border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  bottom: 0;
   height: 100vh;
+  height: 100dvh;
   z-index: 50;
   box-sizing: border-box;
 }
 
 .sidebar-brand {
   height: 64px;
+  min-height: 64px;
   display: flex;
   align-items: center;
-  padding: 0 var(--space-5);
+  padding: 0 var(--space-4);
   border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
 }
 
 .sidebar-brand-link {
@@ -51,9 +60,15 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   padding: var(--space-4) 0;
   overflow-y: auto;
+  min-height: 0;
+}
+
+.sidebar-footer {
+  flex-shrink: 0;
+  padding-bottom: var(--space-4);
+  background-color: var(--color-bg);
 }
 
 .sidebar-nav-section {
@@ -120,12 +135,14 @@
   font-family: inherit;
 }
 
-/* Main Area (Topbar + View Content) */
+/* Main Area (Topbar + View Content) — FE-PL-13 */
 .app-content-wrapper {
   flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
+  margin-left: var(--sidebar-width);
+  overflow-x: clip;
 }
 
 .app-topbar {
@@ -135,6 +152,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
+  gap: var(--space-3);
   padding: 0 var(--space-6);
   position: sticky;
   top: 0;
@@ -197,6 +215,115 @@
   width: 100%;
   margin: 0 auto;
   box-sizing: border-box;
+}
+
+/* Page Panel (FE-D-13, FE-PL-04, FE-PL-14) */
+.page-panel {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: calc(100vh - 64px - 2 * var(--space-6));
+  min-height: calc(100dvh - 64px - 2 * var(--space-6));
+  display: flex;
+  flex-direction: column;
+}
+
+/* Empty State Component — Spec §9.2, ui-spec §4.3, §6.3, FE-PL-14, FE-D-20 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-6) var(--space-4);
+}
+
+.empty-state .empty-icon-wrap {
+  margin-bottom: var(--space-4);
+  display: flex;
+  justify-content: center;
+}
+
+.empty-state .empty-message {
+  color: var(--color-text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 var(--space-4);
+  max-width: 480px;
+}
+
+.empty-state .empty-action {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* Empty State Hero Variant (chưa có lớp) — FE-PL-14, FE-D-20 */
+.empty-state--hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8) var(--space-4);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.empty-state--hero .empty-icon-wrap {
+  margin-bottom: var(--space-5);
+}
+
+.empty-state--hero .empty-message {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.4;
+  max-width: 480px;
+  margin: 0 0 var(--space-5);
+  text-wrap: balance;
+}
+
+.empty-state--hero .empty-action {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* AttachButton block — FE-PL-06 */
+.attach-block {
+  width: 100%;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.attach-block-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.page-panel .table-card {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0;
+}
+
+.page-panel .content-card {
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -518,7 +645,7 @@
 
 .form-horizontal-row {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 160px 1fr;
   align-items: start;
   gap: var(--space-4);
 }
@@ -559,9 +686,15 @@
     width: 100%;
     min-width: 100%;
     height: auto;
-    position: relative;
+    position: sticky;
+    top: 0;
+    left: auto;
+    bottom: auto;
     border-right: none;
     border-bottom: 1px solid var(--color-border);
+    z-index: 100;
+    flex-direction: row;
+    overflow-x: auto;
   }
 
   .sidebar-brand {
@@ -570,7 +703,7 @@
 
   .sidebar-nav-container {
     flex-direction: row;
-    overflow-x: auto;
+    overflow-x: visible;
     padding: var(--space-2) var(--space-4);
     align-items: center;
     gap: var(--space-2);
@@ -580,6 +713,15 @@
     flex-direction: row;
     align-items: center;
     gap: var(--space-1);
+  }
+
+  .sidebar-footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: var(--space-2) var(--space-4) var(--space-2) 0;
+    border-top: none;
+    background: transparent;
   }
 
   .sidebar-nav-divider {
@@ -604,6 +746,10 @@
     border-bottom-color: var(--color-accent);
   }
 
+  .app-content-wrapper {
+    margin-left: 0;
+  }
+
   .app-topbar {
     position: relative;
   }
@@ -614,6 +760,20 @@
 }
 
 @media (max-width: 768px) {
+  .page-panel {
+    padding: var(--space-4);
+  }
+
+  .empty-state--hero .empty-icon-wrap img,
+  .empty-state--hero .empty-icon-wrap .asset-placeholder {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .empty-state--hero .empty-message {
+    font-size: 18px;
+  }
+
   .form-horizontal-row {
     grid-template-columns: 1fr;
     gap: var(--space-1);

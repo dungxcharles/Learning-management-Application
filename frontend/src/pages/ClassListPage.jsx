@@ -5,6 +5,7 @@ import { authService } from '../services/authService.js'
 import EmptyState from '../components/EmptyState.jsx'
 import Loading from '../components/Loading.jsx'
 import FieldError from '../components/FieldError.jsx'
+import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
@@ -110,7 +111,7 @@ export default function ClassListPage() {
   }
 
   return (
-    <div>
+    <PagePanel>
       <PageHeader
         title={STRINGS.classes.title}
         actions={
@@ -135,64 +136,80 @@ export default function ClassListPage() {
       />
 
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0' }}>
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} size={24} />
         </div>
       ) : classes.length === 0 ? (
         <EmptyState
+          variant="hero"
           message={isTeacher ? STRINGS.classes.emptyTeacher : STRINGS.classes.emptyStudent}
           slot="empty-classes"
+          action={
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => (isTeacher ? setShowCreateModal(true) : setShowJoinModal(true))}
+            >
+              {isTeacher ? STRINGS.classes.createClassBtn : STRINGS.classes.joinClassBtn}
+            </button>
+          }
         />
       ) : (
         <div className="list-rows-container">
-          {classes.map((c) => (
-            <Link
-              key={c.id}
-              to={`/classes/${c.id}/documents`}
-              className="list-row-card"
-            >
-              <div className="list-row-left">
-                <div className="list-row-avatar">
-                  {getClassInitials(c.name)}
-                </div>
-                <div className="list-row-info">
-                  <div className="list-row-title">{c.name}</div>
-                  <div className="list-row-subtitle">
-                    {isTeacher
-                      ? `${c.memberCount || 0} ${c.memberCount === 1 ? 'student' : 'students'}`
-                      : (c.teacherName ? `Teacher: ${c.teacherName}` : (c.description || 'Enrolled'))}
+          {classes.map((c) => {
+            const subText = isTeacher
+              ? `${c.memberCount || 0} ${c.memberCount === 1 ? 'student' : 'students'}`
+              : (c.teacherName ? `Teacher: ${c.teacherName}` : '')
+
+            return (
+              <Link
+                key={c.id}
+                to={`/classes/${c.id}/stream`}
+                className="list-row-card"
+              >
+                <div className="list-row-left">
+                  <div className="list-row-avatar">
+                    {getClassInitials(c.name)}
+                  </div>
+                  <div className="list-row-info">
+                    <div className="list-row-title">{c.name}</div>
+                    {subText && (
+                      <div className="list-row-subtitle">
+                        {subText}
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
 
-              <div className="list-row-right">
-                {isTeacher && c.code && (
+                <div className="list-row-right">
+                  {isTeacher && c.code && (
+                    <span
+                      style={{
+                        fontSize: '12px',
+                        fontFamily: 'var(--font-mono)',
+                        backgroundColor: 'var(--color-surface)',
+                        border: '1px solid var(--color-border)',
+                        padding: '4px 8px',
+                        borderRadius: 'var(--radius-sm)',
+                        color: 'var(--color-text-muted)',
+                      }}
+                    >
+                      Code: {c.code}
+                    </span>
+                  )}
                   <span
                     style={{
-                      fontSize: '12px',
-                      fontFamily: 'var(--font-mono)',
-                      backgroundColor: 'var(--color-surface)',
-                      border: '1px solid var(--color-border)',
-                      padding: '4px 8px',
-                      borderRadius: 'var(--radius-sm)',
-                      color: 'var(--color-text-muted)',
+                      fontSize: '13px',
+                      fontWeight: 600,
+                      color: 'var(--color-accent)',
                     }}
                   >
-                    Code: {c.code}
+                    Enter
                   </span>
-                )}
-                <span
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 600,
-                    color: 'var(--color-accent)',
-                  }}
-                >
-                  Enter
-                </span>
-              </div>
-            </Link>
-          ))}
+                </div>
+              </Link>
+            )
+          })}
         </div>
       )}
 
@@ -326,6 +343,6 @@ export default function ClassListPage() {
           </div>
         </div>
       )}
-    </div>
+    </PagePanel>
   )
 }

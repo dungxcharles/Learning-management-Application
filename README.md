@@ -44,7 +44,25 @@ Development is managed using an Iterative and Incremental Agile framework. All t
 
 ## 🚀 Getting Started
 
-*(Note: Specific build commands will be updated as the CI/CD pipeline is finalized)*
+### Chạy và Thử nghiệm Frontend (Quick Test)
+
+Chi tiết đầy đủ xem tại [frontend/README.md](frontend/README.md).
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+* **Cổng chạy Localhost:** [http://localhost:5173/](http://localhost:5173/)
+* **Đăng nhập nhanh 1-Click:** [http://localhost:5173/login/demo](http://localhost:5173/login/demo) (chọn Teacher hoặc Student)
+* **Bảng điều khiển kiểm thử trạng thái & lỗi:** [http://localhost:5173/demo-states](http://localhost:5173/demo-states) (thử nghiệm 401, 403, 404, 409, Network Error, đổi vai trò)
+
+**Tài khoản mẫu:**
+* **Giáo viên:** `teacher_demo` / `Teacher123@`
+* **Sinh viên:** `student1_demo` / `Student123@`
+
+---
 
 **Clone the repository:**
 ```bash

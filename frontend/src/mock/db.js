@@ -31,6 +31,18 @@ function createInitialState() {
         displayName: 'Sophia Davis',
         role: 'STUDENT',
       },
+      {
+        username: 'teacher_empty',
+        password: 'Teacher123@',
+        displayName: 'Professor Blank',
+        role: 'TEACHER',
+      },
+      {
+        username: 'student_empty',
+        password: 'Student123@',
+        displayName: 'Oliver Empty',
+        role: 'STUDENT',
+      },
     ],
 
     classes: [
@@ -55,6 +67,17 @@ function createInitialState() {
         teacherId: 'teacher_demo',
         createdAt: '2026-11-01T08:00:00.000Z',
         members: [],
+      },
+      {
+        id: 'cls-c',
+        name: 'Empty Sandbox Class',
+        description: 'A sandbox classroom with zero materials, quizzes, or assignments.',
+        code: 'EMPTY1',
+        teacherId: 'teacher_demo',
+        createdAt: '2026-11-15T08:00:00.000Z',
+        members: [
+          { username: 'student1_demo', displayName: 'Emma Watson', joinedAt: '2026-11-15T09:00:00.000Z' },
+        ],
       },
     ],
 
@@ -98,6 +121,7 @@ function createInitialState() {
         title: 'Algorithms Basics',
         description: 'Check your understanding of asymptotic notations and basic sorting.',
         status: 'PUBLISHED',
+        publishedAt: '2026-10-25T10:00:00.000Z',
         deadline: '2026-11-01T23:59:00.000Z', // Past deadline
         timeLimit: 30,
         shuffleQuestions: true,
@@ -123,6 +147,7 @@ function createInitialState() {
         title: 'Data Structures Sprint',
         description: 'Quick assessment on dynamic arrays and linked lists.',
         status: 'PUBLISHED',
+        publishedAt: '2026-11-05T09:00:00.000Z',
         deadline: '2026-12-01T23:59:00.000Z', // Future deadline
         timeLimit: 20,
         shuffleQuestions: false,
@@ -148,6 +173,7 @@ function createInitialState() {
         title: 'Object-Oriented Design',
         description: 'Encapsulation, inheritance, and polymorphism patterns.',
         status: 'PUBLISHED',
+        publishedAt: '2026-11-10T14:00:00.000Z',
         deadline: '2026-12-15T23:59:00.000Z', // Future deadline
         timeLimit: 45,
         shuffleQuestions: true,
@@ -178,6 +204,7 @@ function createInitialState() {
         title: 'Final Exam Prep',
         description: 'Comprehensive review draft covering all topics.',
         status: 'DRAFT',
+        publishedAt: null,
         deadline: '2026-12-20T23:59:00.000Z',
         timeLimit: 60,
         shuffleQuestions: false,
@@ -197,6 +224,7 @@ function createInitialState() {
         title: 'Quick Check: Variables & Types',
         description: 'A 1-minute quick test to verify timer countdown, autosave, and auto-submission.',
         status: 'PUBLISHED',
+        publishedAt: '2026-11-14T08:30:00.000Z',
         deadline: '2026-12-31T23:59:00.000Z',
         timeLimit: 1, // 1 minute for fast testing
         shuffleQuestions: false,
@@ -282,7 +310,31 @@ function createInitialState() {
         totalQuestions: 2,
         answers: { q1: 0 },
       },
-      // qz-3: 0 attempts
+      // qz-3: student1 medium score (5.0), student2 low score (2.5) for FE-PL-07 testing
+      {
+        id: 'att-3-1',
+        quizId: 'qz-3',
+        username: 'student1_demo',
+        status: 'SUBMITTED',
+        startedAt: '2026-11-12T09:00:00.000Z',
+        submittedAt: '2026-11-12T09:20:00.000Z',
+        score: 5.0,
+        correctCount: 1,
+        totalQuestions: 2,
+        answers: { q1: 1, q2: 0 },
+      },
+      {
+        id: 'att-3-2',
+        quizId: 'qz-3',
+        username: 'student2_demo',
+        status: 'SUBMITTED',
+        startedAt: '2026-11-12T10:00:00.000Z',
+        submittedAt: '2026-11-12T10:20:00.000Z',
+        score: 2.5,
+        correctCount: 0,
+        totalQuestions: 2,
+        answers: { q1: 0, q2: 0 },
+      },
       // qz-4: 0 attempts (draft)
       // qz-5: 0 attempts
     ],
@@ -294,6 +346,7 @@ function createInitialState() {
         title: 'Programming Assignment 1: Syntax & Loops',
         instructions: 'Implement iterative Fibonacci and Prime checker in your favorite language. Submit your report as PDF or DOCX.',
         status: 'PUBLISHED',
+        publishedAt: '2026-10-28T09:00:00.000Z',
         deadline: '2026-11-05T23:59:00.000Z', // Past deadline
         attachmentFilename: 'Assignment1_Starter.pdf',
         attachmentType: 'pdf',
@@ -305,6 +358,7 @@ function createInitialState() {
         title: 'Programming Assignment 2: Arrays & Functions',
         instructions: 'Build an in-memory student record manager using arrays and functions. Include unit tests.',
         status: 'PUBLISHED',
+        publishedAt: '2026-11-08T11:00:00.000Z',
         deadline: '2026-12-10T23:59:00.000Z', // Future deadline
         attachmentFilename: 'Assignment2_Spec.pdf',
         attachmentType: 'pdf',
@@ -316,6 +370,7 @@ function createInitialState() {
         title: 'Bonus Project: Mini CLI',
         instructions: 'Optional command-line calculator for extra credit.',
         status: 'DRAFT',
+        publishedAt: null,
         deadline: '2026-12-25T23:59:00.000Z',
         attachmentFilename: null,
         attachmentType: null,

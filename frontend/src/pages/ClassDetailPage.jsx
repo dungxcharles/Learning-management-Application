@@ -4,8 +4,11 @@ import { classService } from '../services/classService.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
+import ErrorBoundary from '../components/ErrorBoundary.jsx'
+import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import TabStrip from '../components/TabStrip.jsx'
+import StreamTab from '../components/class/StreamTab.jsx'
 import DocumentsTab from '../components/class/DocumentsTab.jsx'
 import QuizzesTab from '../components/class/QuizzesTab.jsx'
 import AssignmentsTab from '../components/class/AssignmentsTab.jsx'
@@ -136,9 +139,10 @@ export default function ClassDetailPage() {
   const isTeacher = cls.isTeacher
   // Derive active tab from URL path segment: /classes/:id/:tab
   const pathParts = location.pathname.split('/')
-  const activeTab = pathParts[3] || 'documents'
+  const activeTab = pathParts[3] || 'stream'
 
   const tabs = [
+    { id: 'stream', label: STRINGS.classes?.tabs?.stream || 'Stream', iconSlot: 'nav-stream' },
     { id: 'documents', label: 'Documents', iconSlot: 'nav-documents' },
     { id: 'quizzes', label: 'Quizzes', iconSlot: 'nav-quizzes' },
     { id: 'assignments', label: 'Assignments', iconSlot: 'nav-assignments' },
@@ -154,13 +158,46 @@ export default function ClassDetailPage() {
   }
 
   return (
-    <div>
+    <PagePanel>
       <PageHeader
         title={cls.name}
         backTo="/classes"
         actions={
           isTeacher ? (
-            <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+              {cls.code && (
+                <div
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 'var(--space-2)',
+                    backgroundColor: 'var(--color-surface-subtle)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    padding: '4px 10px',
+                    fontSize: '13px',
+                    marginRight: 'var(--space-1)',
+                  }}
+                >
+                  <span style={{ color: 'var(--color-text-muted)' }}>Join Code:</span>
+                  <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>{cls.code}</strong>
+                  <button
+                    type="button"
+                    onClick={handleCopyCode}
+                    title={STRINGS.classes.copyCode}
+                    style={{
+                      background: 'none',
+                      border: 'none',
+                      cursor: 'pointer',
+                      padding: '2px',
+                      display: 'inline-flex',
+                      color: 'var(--color-accent)',
+                    }}
+                  >
+                    <AssetImage slot="ui-copy" alt={STRINGS.classes.copyCode} width={14} height={14} />
+                  </button>
+                </div>
+              )}
               <button
                 type="button"
                 className="btn btn-secondary"
@@ -193,71 +230,23 @@ export default function ClassDetailPage() {
         }
       />
 
-      {/* Info card with Join Code for Teacher and description */}
-      <div
-        className="content-card"
-        style={{
-          padding: 'var(--space-4) var(--space-5)',
-          marginBottom: 'var(--space-5)',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          flexWrap: 'wrap',
-          gap: 'var(--space-3)',
-        }}
-      >
-        <div style={{ fontSize: '14px', color: 'var(--color-text-muted)' }}>
-          {cls.description || 'Welcome to the class workspace.'}
-        </div>
-
-        {isTeacher && cls.code && (
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 'var(--space-2)',
-              backgroundColor: 'var(--color-surface-subtle)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
-              padding: '4px 10px',
-              fontSize: '13px',
-            }}
-          >
-            <span style={{ color: 'var(--color-text-muted)' }}>Join Code:</span>
-            <strong style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-text)' }}>{cls.code}</strong>
-            <button
-              type="button"
-              onClick={handleCopyCode}
-              title={STRINGS.classes.copyCode}
-              style={{
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                padding: '2px',
-                display: 'inline-flex',
-                color: 'var(--color-accent)',
-              }}
-            >
-              <AssetImage slot="ui-copy" alt={STRINGS.classes.copyCode} width={14} height={14} />
-            </button>
-          </div>
-        )}
-      </div>
-
       {/* Tab Navigation */}
       <TabStrip tabs={tabs} activeTab={activeTab} onChange={handleTabChange} />
 
       {/* Tab Content Routes */}
       <div>
-        <Routes>
-          <Route path="" element={<Navigate to="documents" replace />} />
-          <Route path="documents" element={<DocumentsTab classId={id} isTeacher={isTeacher} />} />
-          <Route path="quizzes/*" element={<QuizzesTab classId={id} isTeacher={isTeacher} />} />
-          <Route path="assignments/*" element={<AssignmentsTab classId={id} isTeacher={isTeacher} />} />
-          {isTeacher && <Route path="members" element={<MembersTab classId={id} />} />}
-          {isTeacher && <Route path="progress" element={<ProgressTab classId={id} />} />}
-          <Route path="*" element={<Navigate to="documents" replace />} />
-        </Routes>
+        <ErrorBoundary key={activeTab}>
+          <Routes>
+            <Route path="" element={<Navigate to="stream" replace />} />
+            <Route path="stream" element={<StreamTab classId={id} />} />
+            <Route path="documents" element={<DocumentsTab classId={id} isTeacher={isTeacher} />} />
+            <Route path="quizzes/*" element={<QuizzesTab classId={id} isTeacher={isTeacher} />} />
+            <Route path="assignments/*" element={<AssignmentsTab classId={id} isTeacher={isTeacher} />} />
+            {isTeacher && <Route path="members" element={<MembersTab classId={id} />} />}
+            {isTeacher && <Route path="progress" element={<ProgressTab classId={id} />} />}
+            <Route path="*" element={<Navigate to="stream" replace />} />
+          </Routes>
+        </ErrorBoundary>
       </div>
 
       {/* Edit Class Modal */}
@@ -350,6 +339,6 @@ export default function ClassDetailPage() {
         onConfirm={handleLeaveClass}
         onCancel={() => setShowLeaveModal(false)}
       />
-    </div>
+    </PagePanel>
   )
 }

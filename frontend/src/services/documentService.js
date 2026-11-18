@@ -139,17 +139,45 @@ export const documentService = {
   },
 
   downloadDocument(doc) {
-    // Generate a mock blob with filename
-    const content = `Mock file content for ${doc.originalFilename || doc.title}`
-    const blob = new Blob([content], { type: 'application/octet-stream' })
+    this.openDocument(doc)
+  },
+
+  openDocument(doc) {
+    const ext = (doc.fileType || '').toLowerCase()
+    let mime = 'application/octet-stream'
+    if (ext === 'pdf') mime = 'application/pdf'
+    else if (ext === 'txt') mime = 'text/plain'
+
+    const content = `Mock content for: ${doc.originalFilename || doc.title}\nCourse Document\nLearnClass System`
+    const blob = new Blob([content], { type: mime })
     const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = doc.originalFilename || `${doc.title}.${doc.fileType || 'pdf'}`
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+
+    if (ext === 'pdf' || ext === 'txt') {
+      window.open(url, '_blank')
+    } else {
+      const a = document.createElement('a')
+      a.href = url
+      a.download = doc.originalFilename || `${doc.title}.${ext || 'docx'}`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+    }
+    setTimeout(() => URL.revokeObjectURL(url), 10000)
+  },
+
+  getPreview(doc) {
+    const ext = (doc.fileType || '').toLowerCase()
+    const sizeStr = doc.fileSizeBytes
+      ? `${(doc.fileSizeBytes / 1024).toFixed(1)} KB`
+      : 'Unknown size'
+
+    return `--- Document Preview: ${doc.originalFilename || doc.title} ---
+Type: ${ext.toUpperCase()} | Size: ${sizeStr}
+Uploaded: ${doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString('en-US') : '—'}
+
+${doc.description ? `Description:\n${doc.description}\n\n` : ''}Sample Content:
+This is a sample preview of "${doc.title}". In this learning management application prototype, full document rendering is simulated.
+Course materials, lecture notes, and assignments are securely managed and accessible to enrolled members.`
   },
 }
 

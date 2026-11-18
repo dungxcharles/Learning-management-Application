@@ -2,22 +2,24 @@ import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { authService } from '../services/authService.js'
 import AssetImage from '../components/AssetImage.jsx'
-import FieldError from '../components/FieldError.jsx'
+import AuthSplitLayout from '../components/AuthSplitLayout.jsx'
 import Loading from '../components/Loading.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
 /**
- * LoginPage — ui-spec §5, §6.2, FE-AUTH-01
+ * LoginPage — ui-spec §5, §6.2, FE-PL-03 (mockup 00-demo.png)
+ * Supports standard /login and /login/demo via showDemo prop.
  */
-export default function LoginPage() {
-  useDocumentTitle('Sign In')
+export default function LoginPage({ showDemo = false }) {
+  useDocumentTitle(STRINGS.auth.signInTitle || 'Sign in')
   const navigate = useNavigate()
   const location = useLocation()
   const from = location.state?.from?.pathname || '/classes'
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [generalError, setGeneralError] = useState('')
 
@@ -55,149 +57,134 @@ export default function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'var(--color-surface)',
-        padding: 'var(--space-4)',
-      }}
-    >
-      <div
-        className="content-card"
-        style={{
-          width: '100%',
-          maxWidth: '420px',
-          padding: 'var(--space-8)',
-          boxShadow: 'var(--shadow-lg)',
-          borderRadius: 'var(--radius-lg)',
-        }}
-      >
-        <div style={{ textAlign: 'center', marginBottom: 'var(--space-6)' }}>
-          <div style={{ display: 'inline-flex', marginBottom: 'var(--space-2)' }}>
-            <AssetImage slot="brand-mark" alt={STRINGS.brand.name} width={36} height={36} />
-          </div>
-          <h1
-            style={{
-              fontSize: '24px',
-              fontWeight: 700,
-              color: 'var(--color-text)',
-              margin: '0 0 var(--space-1)',
-            }}
-          >
-            {STRINGS.auth.loginTitle}
-          </h1>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '14px', margin: 0 }}>
-            {STRINGS.brand.tagline}
-          </p>
+    <AuthSplitLayout>
+      <h2 className="auth-form-title">
+        {STRINGS.auth.signInTitle}
+      </h2>
+
+      {generalError && (
+        <div
+          style={{
+            padding: 'var(--space-3) var(--space-4)',
+            backgroundColor: 'var(--color-danger-bg)',
+            border: '1px solid var(--color-danger-border)',
+            borderRadius: 'var(--radius-sm)',
+            color: 'var(--color-danger)',
+            fontSize: '13px',
+            marginBottom: 'var(--space-4)',
+            textAlign: 'center',
+          }}
+          role="alert"
+        >
+          {generalError}
         </div>
+      )}
 
-        {generalError && (
-          <div
-            style={{
-              padding: 'var(--space-3) var(--space-4)',
-              backgroundColor: 'var(--color-danger-bg)',
-              border: '1px solid var(--color-danger-border)',
-              borderRadius: 'var(--radius-sm)',
-              color: 'var(--color-danger)',
-              fontSize: '13px',
-              marginBottom: 'var(--space-4)',
-              textAlign: 'center',
-            }}
-          >
-            {generalError}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="login-username" className="form-label">
-              {STRINGS.auth.usernameLabel}
-            </label>
+      <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="login-username" className="form-label">
+            {STRINGS.auth.usernameLabel}
+          </label>
+          <div className="auth-input-group">
+            <span className="auth-input-icon">
+              <AssetImage slot="auth-field-user" alt="" width={18} height={18} />
+            </span>
             <input
               id="login-username"
               type="text"
-              className="form-input"
+              className="form-input auth-input-field"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="e.g. teacher_demo"
+              placeholder="Username"
               disabled={loading}
               autoComplete="username"
+              required
             />
           </div>
+        </div>
 
-          <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
-            <label htmlFor="login-password" className="form-label">
-              {STRINGS.auth.passwordLabel}
-            </label>
+        <div className="form-group" style={{ marginBottom: 'var(--space-6)' }}>
+          <label htmlFor="login-password" className="form-label">
+            {STRINGS.auth.passwordLabel}
+          </label>
+          <div className="auth-input-group">
+            <span className="auth-input-icon">
+              <AssetImage slot="auth-field-lock" alt="" width={18} height={18} />
+            </span>
             <input
               id="login-password"
-              type="password"
-              className="form-input"
+              type={showPassword ? 'text' : 'password'}
+              className="form-input auth-input-field"
+              style={{ paddingRight: '56px' }}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
               disabled={loading}
               autoComplete="current-password"
+              required
             />
+            <button
+              type="button"
+              className="auth-password-toggle"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-pressed={showPassword}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? STRINGS.auth.hidePassword : STRINGS.auth.showPassword}
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          className="btn btn-primary"
+          style={{ width: '100%', padding: '12px', fontSize: '15px' }}
+          disabled={loading}
+        >
+          {loading ? <Loading label={STRINGS.common.processing} /> : STRINGS.auth.signInBtn}
+        </button>
+      </form>
+
+      {showDemo && (
+        <>
+          <div className="auth-divider">
+            <hr />
+            <span className="auth-divider-text">
+              OR DEMO ACCOUNTS
+            </span>
           </div>
 
-          <button
-            type="submit"
-            className="btn btn-primary"
-            style={{ width: '100%', padding: '12px', fontSize: '15px' }}
-            disabled={loading}
-          >
-            {loading ? <Loading label={STRINGS.common.processing} /> : STRINGS.auth.signInBtn}
-          </button>
-        </form>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => handleDemoLogin('TEACHER')}
+              disabled={loading}
+              style={{ fontSize: '13px' }}
+            >
+              {STRINGS.auth.demoTeacherBtn}
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => handleDemoLogin('STUDENT')}
+              disabled={loading}
+              style={{ fontSize: '13px' }}
+            >
+              {STRINGS.auth.demoStudentBtn}
+            </button>
+          </div>
+        </>
+      )}
 
-        <div style={{ margin: 'var(--space-6) 0', position: 'relative', textAlign: 'center' }}>
-          <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)', margin: 0 }} />
-          <span
-            style={{
-              position: 'relative',
-              top: '-10px',
-              backgroundColor: 'var(--color-bg)',
-              padding: '0 var(--space-3)',
-              color: 'var(--color-text-faint)',
-              fontSize: '12px',
-              fontWeight: 500,
-            }}
-          >
-            OR DEMO ACCOUNTS
-          </span>
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-3)' }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => handleDemoLogin('TEACHER')}
-            disabled={loading}
-            style={{ fontSize: '13px' }}
-          >
-            {STRINGS.auth.demoTeacherBtn}
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => handleDemoLogin('STUDENT')}
-            disabled={loading}
-            style={{ fontSize: '13px' }}
-          >
-            {STRINGS.auth.demoStudentBtn}
-          </button>
-        </div>
-
-        <div style={{ marginTop: 'var(--space-6)', textAlign: 'center', fontSize: '14px' }}>
-          <Link to="/register" style={{ color: 'var(--color-accent)' }}>
-            {STRINGS.auth.switchToRegister}
-          </Link>
-        </div>
+      <div style={{ marginTop: 'var(--space-6)', textAlign: 'center', fontSize: '14px' }}>
+        <span style={{ color: 'var(--color-text-muted)' }}>
+          {STRINGS.auth.noAccount}{' '}
+        </span>
+        <Link to="/register" style={{ color: 'var(--color-accent)', fontWeight: 600 }}>
+          {STRINGS.auth.signUpLink}
+        </Link>
       </div>
-    </div>
+    </AuthSplitLayout>
   )
 }

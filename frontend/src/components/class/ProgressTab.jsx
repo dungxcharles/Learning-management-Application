@@ -18,7 +18,7 @@ function getStudentInitials(name) {
 }
 
 /**
- * ProgressTab — ui-spec §6.7, FE-VIS-04.04 (mockup 08-progress-teacher.png)
+ * ProgressTab — ui-spec §6.7, FE-VIS-04.04 (mockup 08-progress-teacher.png), FE-PL-02
  * Teacher learning progress overview with TabStrip, item selector, 6 statistic cards, and roster table.
  */
 export default function ProgressTab({ classId }) {
@@ -32,13 +32,18 @@ export default function ProgressTab({ classId }) {
 
   const [progressData, setProgressData] = useState(null)
   const [loadingData, setLoadingData] = useState(false)
+  const [loadError, setLoadError] = useState(null)
+  const [retryCounter, setRetryCounter] = useState(0)
 
   // Load available quizzes and assignments
   useEffect(() => {
+    let cancelled = false
+
     const loadItems = async () => {
       try {
         setLoadingItems(true)
         const res = await progressService.getProgressItems(classId)
+        if (cancelled) return
         setItems(res)
 
         // Select first item of the default type
@@ -50,12 +55,20 @@ export default function ProgressTab({ classId }) {
           setSelectedId(res.assignments[0].id)
         }
       } catch (err) {
-        showToast({ type: 'error', message: err.message || 'Failed to load progress items.' })
+        if (!cancelled) {
+          showToast({ type: 'error', message: err.message || 'Failed to load progress items.' })
+        }
       } finally {
-        setLoadingItems(false)
+        if (!cancelled) {
+          setLoadingItems(false)
+        }
       }
     }
     loadItems()
+
+    return () => {
+      cancelled = true
+    }
   }, [classId])
 
   // When switching type (Quizzes / Assignments), select first item of that type
@@ -70,24 +83,37 @@ export default function ProgressTab({ classId }) {
     }
   }
 
-  // Load progress details when selectedId changes
+  // Load progress details when selectedId changes or retry triggered
   useEffect(() => {
     if (!selectedId) return
+    let cancelled = false
     const singularType = activeType === 'quizzes' ? 'quiz' : 'assignment'
 
     const loadProgress = async () => {
       try {
         setLoadingData(true)
+        setLoadError(null)
         const data = await progressService.getItemProgress(classId, selectedId, singularType)
-        setProgressData(data)
+        if (!cancelled) {
+          setProgressData(data)
+        }
       } catch (err) {
-        showToast({ type: 'error', message: err.message || 'Failed to load item progress.' })
+        if (!cancelled) {
+          setLoadError(err.message || 'Failed to load item progress.')
+          showToast({ type: 'error', message: err.message || 'Failed to load item progress.' })
+        }
       } finally {
-        setLoadingData(false)
+        if (!cancelled) {
+          setLoadingData(false)
+        }
       }
     }
     loadProgress()
-  }, [selectedId, activeType, classId])
+
+    return () => {
+      cancelled = true
+    }
+  }, [selectedId, activeType, classId, retryCounter])
 
   if (loadingItems) {
     return (
@@ -108,6 +134,8 @@ export default function ProgressTab({ classId }) {
     { id: 'quizzes', label: `Quizzes (${items.quizzes.length})`, iconSlot: 'nav-quizzes' },
     { id: 'assignments', label: `Assignments (${items.assignments.length})`, iconSlot: 'nav-assignments' },
   ]
+
+  const studentList = progressData ? (progressData.students || progressData.roster || []) : []
 
   return (
     <div>
@@ -163,7 +191,20 @@ export default function ProgressTab({ classId }) {
         </div>
       )}
 
-      {loadingData || !progressData ? (
+      {loadError ? (
+        <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
+          <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
+            {loadError}
+          </p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setRetryCounter((c) => c + 1)}
+          >
+            Retry
+          </button>
+        </div>
+      ) : loadingData || !progressData ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} />
         </div>
@@ -252,7 +293,7 @@ export default function ProgressTab({ classId }) {
                 </tr>
               </thead>
               <tbody>
-                {progressData.roster.map((row) => (
+                {studentList.map((row) => (
                   <tr key={row.username}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
@@ -281,8 +322,8 @@ export default function ProgressTab({ classId }) {
                     <td>
                       <StatusBadge status={row.status.replace('_', ' ')} />
                     </td>
-                    <td style={{ fontWeight: 700, color: row.score !== null ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
-                      {row.score !== null ? Number(row.score).toFixed(2) : '—'}
+                    <td style={{ fontWeight: 700, color: row.numericScore !== null && row.numericScore !== undefined ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
+                      {row.numericScore !== null && row.numericScore !== undefined ? row.numericScore.toFixed(2) : '—'}
                     </td>
                     <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
                       {row.submittedAt ? new Date(row.submittedAt).toLocaleString('en-US') : '—'}
