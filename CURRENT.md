@@ -1,7 +1,7 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-13 (UTC+07:00)
-- **Nhánh làm việc:** `plan-and-setup`
+- **Cập nhật:** 2026-11-1 (UTC+07:00)
+- **Nhánh làm việc:** `UI-prototype_01`
 - **Trạng thái:** Đã bàn giao roadmap, plan, bộ test tham chiếu và quy tắc cập nhật theo phiên. Chưa chạy các kịch bản trên ứng dụng.
 
 ## Ngữ cảnh cần đọc
