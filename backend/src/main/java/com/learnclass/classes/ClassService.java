@@ -13,6 +13,7 @@ import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
@@ -48,15 +49,18 @@ public class ClassService {
     private final ClassRepository classRepository;
     private final ClassMemberRepository memberRepository;
     private final UserRepository userRepository;
+    private final JdbcTemplate jdbcTemplate;
     private final TransactionTemplate txTemplate;
 
     public ClassService(ClassRepository classRepository,
                         ClassMemberRepository memberRepository,
                         UserRepository userRepository,
+                        JdbcTemplate jdbcTemplate,
                         PlatformTransactionManager txManager) {
         this.classRepository = classRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
+        this.jdbcTemplate = jdbcTemplate;
         this.txTemplate = new TransactionTemplate(txManager);
     }
 
@@ -277,5 +281,77 @@ public class ClassService {
 
     private static boolean isClassOwner(Clazz clazz, User user) {
         return user.getRole() == Role.TEACHER && clazz.getTeacherId().equals(user.getId());
+    }
+
+    // ================= CL-04 — rời lớp / xóa thành viên =================
+
+    /**
+     * CL-04.01 — POST /classes/{id}/leave (Student tự rời lớp):
+     * lớp không tồn tại → 404; caller không phải STUDENT → 403 (Teacher gọi leave → 403);
+     * Student không là thành viên lớp → 403; có hoạt động trong lớp → 409 (xem checkNoActivity);
+     * hợp lệ → xóa membership, trả {"message":"Bạn đã rời lớp học"} ở controller.
+     *
+     * CL-04.03 — cơ chế khóa dùng chung (bàn giao Sprint 2, §11 case 5): trong transaction,
+     * (1) PESSIMISTIC_WRITE lock dòng class_member (lockByClassIdAndStudentId),
+     * (2) kiểm lại hasActivityInClass, (3) xóa. QZ-04 (bắt đầu làm bài) và AS-03 (nộp bài)
+     * ở Sprint 2 PHẢI khóa dòng class_member tương tự trước khi ghi attempt/submission —
+     * cùng một hàng khóa ⇒ không thể xảy ra đồng thời "xóa member" và "ghi hoạt động".
+     */
+    @Transactional
+    public void leaveClass(Long classId) {
+        Clazz clazz = classRepository.findById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        User user = CurrentUser.get();
+        if (user.getRole() != Role.STUDENT) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được tự rời lớp");
+        }
+        ClassMember membership = memberRepository.lockByClassIdAndStudentId(clazz.getId(), user.getId())
+                .orElseThrow(() -> new BusinessException(403, "FORBIDDEN", "Bạn không phải thành viên của lớp này"));
+        checkNoActivity(clazz.getId(), membership.getStudentId());
+        memberRepository.delete(membership);
+    }
+
+    /**
+     * CL-04.01 — DELETE /classes/{id}/members/{studentId} (Teacher CHỦ lớp xóa thành viên):
+     * requireClassOwner tái sử dụng từ CL-02 (Teacher ngoài lớp → 403, lớp không tồn tại → 404);
+     * studentId không là thành viên → 404; có hoạt động trong lớp → 409; hợp lệ → xóa membership.
+     */
+    @Transactional
+    public void removeMember(Long classId, Long studentId) {
+        requireClassOwner(classId);
+        ClassMember membership = memberRepository.lockByClassIdAndStudentId(classId, studentId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Thành viên không thuộc lớp này"));
+        checkNoActivity(classId, membership.getStudentId());
+        memberRepository.delete(membership);
+    }
+
+    /**
+     * CL-04.02 — điều kiện 409, giới hạn ĐÚNG phạm vi lớp: chỉ tính Attempt/Submission
+     * của học sinh đó trong LỚP ĐÓ (JOIN qua bảng cha đúng class_id); hoạt động ở lớp
+     * khác không ảnh hưởng. Nếu có ít nhất 1 attempt HOẶC 1 submission → 409
+     * MEMBER_HAS_ACTIVITY, KHÔNG xóa membership (transaction rollback giữ nguyên dữ liệu).
+     */
+    private void checkNoActivity(Long classId, Long studentId) {
+        if (hasActivityInClass(classId, studentId)) {
+            throw new BusinessException(409, "MEMBER_HAS_ACTIVITY",
+                    "Thành viên đã có Quiz Attempt hoặc Assignment Submission trong lớp này");
+        }
+    }
+
+    /**
+     * CL-04.02 — kiểm hoạt động trong lớp qua JdbcTemplate (chưa có entity QuizAttempt/
+     * Submission — Sprint 2 sẽ thay bằng repository check khi entity có thật, giữ nguyên
+     * chữ ký method này để các chỗ gọi không đổi).
+     */
+    private boolean hasActivityInClass(Long classId, Long studentId) {
+        Integer attempts = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM quiz_attempt qa JOIN quiz q ON qa.quiz_id = q.id "
+                        + "WHERE qa.student_id = ? AND q.class_id = ?",
+                Integer.class, studentId, classId);
+        Integer submissions = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM submission s JOIN assignment a ON s.assignment_id = a.id "
+                        + "WHERE s.student_id = ? AND a.class_id = ?",
+                Integer.class, studentId, classId);
+        return (attempts != null && attempts > 0) || (submissions != null && submissions > 0);
     }
 }

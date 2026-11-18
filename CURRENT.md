@@ -124,14 +124,14 @@ Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song
 
 **AU-03 + AU-05 (backend) HOÀN TẤT**
 
-Next action: CL-04 (rời lớp và xóa thành viên — 409 nếu đã có attempt/submission)
+Next action: CL-05 (xóa lớp rỗng — case cuối module CL)
 
 ## Việc còn lại — phân công cho các phiên sau (cập nhật 2026-11-18)
 
 ### Backend (nhánh `feature/AU-backend`)
 - **Module AU backend HOÀN TẤT** — AU-01 ✅ AU-02 ✅ AU-03 ✅ AU-04 ✅ AU-05 ✅ AU-06 ✅ (55/55 tests)
 - Restart backend port 8080 (hiện đang dừng) rồi **curl verify live** toàn bộ AU: register → login → GET/PUT /users/me → đổi mật khẩu → logout → JWT cũ bị 401.
-- **CL-01 ✅ CL-03 ✅ CL-02 ✅** (tạo lớp + join code; student tham gia lớp bằng mã; danh sách/chi tiết/sửa lớp — tổng 77/77 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend), [evidence/sprint-1.md#cl-02-backend](evidence/sprint-1.md#cl-02-backend)); tiếp theo **CL-04** (rời lớp/xóa thành viên), rồi CL-05; sau đó **DOC-01 → DOC-05** (dùng STO-01 đã xong).
+- **CL-01 ✅ CL-03 ✅ CL-02 ✅ CL-04 ✅** (tạo lớp + join code; tham gia lớp bằng mã; danh sách/chi tiết/sửa lớp; rời lớp/xóa thành viên với rule 409 — tổng 85/85 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend), [evidence/sprint-1.md#cl-02-backend](evidence/sprint-1.md#cl-02-backend), [evidence/sprint-1.md#cl-04-backend](evidence/sprint-1.md#cl-04-backend)); tiếp theo **CL-05** (xóa lớp rỗng — case cuối CL); sau đó **DOC-01 → DOC-05** (dùng STO-01 đã xong). Lưu ý bàn giao Sprint 2: QZ-04/AS-03 phải PESSIMISTIC_WRITE lock dòng class_member trước khi ghi attempt/submission (xem CL-04.03).
 
 ### Frontend (nhánh `feature/UI-prototype_01` — nối API thật, thay mock trong src/services)
 - **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
@@ -142,6 +142,7 @@ Next action: CL-04 (rời lớp và xóa thành viên — 409 nếu đã có att
 - **CL-01.04**: form tạo lớp (modal) → `POST /api/v1/classes` {name, description}; sau 201 làm mới danh sách và hiển thị join code
 - **CL-03.04**: form nhập mã tham gia → `POST /api/v1/classes/join` {joinCode}; mã tự trim+uppercase; 200 → làm mới danh sách lớp
 - **CL-02.04**: trang danh sách lớp + trang chi tiết theo vai trò → `GET /classes`, `GET /classes/{id}`, `GET /classes/{id}/members` (Teacher), `PUT /classes/{id}` (Teacher, form sửa)
+- **CL-04.04**: nút Rời lớp (Student) + nút Xóa thành viên (Teacher) → `POST /classes/{id}/leave`, `DELETE /classes/{id}/members/{studentId}`; 409 MEMBER_HAS_ACTIVITY → toast lý do, giữ nguyên dữ liệu
 - Hợp đồng API đầy đủ: `docs/api.md`; error format §10.2 (interceptor đã khớp)
 
 ### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
@@ -183,3 +184,13 @@ Next action: CL-02 (danh sách, chi tiết và sửa lớp — cần CL-01 + CL-
 **CL-02 (backend) HOÀN TẤT**
 
 Next action: CL-04 (rời lớp và xóa thành viên)
+
+---
+
+- CL-04 (backend: POST /classes/{id}/leave + DELETE /classes/{id}/members/{studentId} — rule 409 MEMBER_HAS_ACTIVITY, CL-04.01→03+test): PASS - 2026-11-18 17:21:19 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#cl-04-backend](evidence/sprint-1.md#cl-04-backend)
+  - 85/85 tests pass (8 mới ClassLeaveRemoveIntegrationTest, chạy 2 lần liên tiếp đều xanh). AC-CL-04/TC-CL-04-01/02: rời/xóa thành viên sạch → 200; có attempt HOẶC submission trong lớp → 409, membership + dữ liệu còn nguyên; hoạt động ở lớp khác không ảnh hưởng; quyền: Teacher leave → 403, Student xóa member → 403, Teacher ngoài lớp → 403. Cơ chế khóa (PESSIMISTIC_WRITE trên class_member + kiểm lại trong transaction) đã ghi javadoc/evidence — bàn giao Sprint 2 cho QZ-04/AS-03. CL-04.05 (ca cạnh tranh thật): chưa chạy — chờ QZ-04/AS-03. CL-04.04 là frontend (đã ghi trong "Việc còn lại").
+
+**CL-04 (backend) HOÀN TẤT**
+
+Next action: CL-05 (xóa lớp rỗng)

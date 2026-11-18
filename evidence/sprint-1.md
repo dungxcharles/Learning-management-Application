@@ -732,3 +732,41 @@ File: `frontend/src/components/Layout.jsx`
 | CL-02.03 | PASS |
 | CL-02.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-02 (backend)** | **PASS** |
+
+## CL-04 (backend) — Rời lớp (Student) / xóa thành viên (Teacher), rule 409 — 2026-11-18 17:21:19 (UTC+0700)
+
+- Phạm vi: `backend/src/main/java/com/learnclass/classes/` (mới: dto/MessageResponse; sửa: ClassMemberRepository +lockByClassIdAndStudentId (PESSIMISTIC_WRITE), ClassService +leaveClass/removeMember/checkNoActivity/hasActivityInClass, inject JdbcTemplate; ClassController +POST /classes/{id}/leave, +DELETE /classes/{id}/members/{studentId}) và `backend/src/test/java/com/learnclass/classes/ClassLeaveRemoveIntegrationTest.java`. Không đụng ngoài scope (Spec/frontend/schema.sql/docs/api.md/user/config/common/quiz/assignment không sửa; Clazz/ClassMember entity giữ nguyên).
+- CL-04.01 — Hai endpoint, hai quyền:
+  - `POST /classes/{id}/leave`: lớp không tồn tại → 404; caller không phải STUDENT → 403 (Teacher gọi leave → 403); Student ngoài lớp → 403; thành công → 200 {"message":"Bạn đã rời lớp học"}.
+  - `DELETE /classes/{id}/members/{studentId}`: `requireClassOwner` tái dùng từ CL-02 (Teacher ngoài lớp → 403, lớp không tồn tại → 404); studentId không là thành viên → 404; thành công → 200 {"message":"Đã xóa thành viên khỏi lớp"}.
+- CL-04.02 — Rule 409 đúng phạm vi lớp: trước khi xóa membership, `hasActivityInClass(classId, studentId)` kiểm qua JdbcTemplate (chưa có entity Sprint 2 — javadoc ghi rõ sẽ thay bằng repository check, giữ nguyên chữ ký): attempt = `quiz_attempt JOIN quiz ON class_id`, submission = `submission JOIN assignment ON class_id`. Có ≥1 attempt HOẶC ≥1 submission trong lớp đó → 409 `MEMBER_HAS_ACTIVITY`, rollback giữ nguyên 100% membership + dữ liệu hoạt động. Hoạt động ở lớp KHÁC không ảnh hưởng (test riêng).
+- CL-04.03 — Cơ chế khóa bàn giao Sprint 2 (§11 case 5): trong transaction xóa membership: (1) `PESSIMISTIC_WRITE` lock dòng `class_member` (`SELECT ... FOR UPDATE` qua `lockByClassIdAndStudentId`), (2) kiểm lại `hasActivityInClass`, (3) xóa. **QZ-04 (bắt đầu làm bài) và AS-03 (nộp bài) ở Sprint 2 PHẢI khóa dòng class_member tương tự trước khi ghi attempt/submission** — cùng một hàng khóa ⇒ không thể xảy ra đồng thời "xóa member" và "ghi hoạt động". Ghi trong javadoc của leaveClass.
+- CL-04.04 — Frontend: BỎ QUA, đã ghi vào CURRENT.md "Việc còn lại".
+- CL-04.05 — Chưa nghiệm thu: ca cạnh tranh THẬT (xóa member đúng lúc học sinh bấm bắt đầu Quiz/nộp bài) chưa tái lập được vì luồng ghi attempt/submission chưa tồn tại → **Chưa chạy — chờ QZ-04/AS-03 (Sprint 2)**, sẽ xác nhận lại khi các luồng ghi có thật.
+
+### Kết quả test mvn test (2026-11-18T10:21:19Z)
+
+- **85 tests, 0 failures, 0 errors — BUILD SUCCESS** (77 cũ + 8 mới ClassLeaveRemoveIntegrationTest, server thật RANDOM_PORT, dữ liệu attempt/submission INSERT trực tiếp qua JdbcTemplate); chạy 2 lần liên tiếp đều xanh:
+  1. Student rời lớp sạch → 200 + message; membership bị xóa; GET /classes của student không còn lớp (TC-CL-04-01)
+  2. Teacher xóa thành viên → 200 + message; chỉ còn đúng 1 membership (TC-CL-04-01)
+  3. Student có attempt trong lớp → leave 409 MEMBER_HAS_ACTIVITY; Teacher xóa cùng bạn đó cũng 409; membership + attempt còn nguyên trong DB (TC-CL-04-02)
+  4. Student có submission trong lớp → leave/xóa đều 409; submission còn nguyên (TC-CL-04-02)
+  5. Student có hoạt động ở lớp Y nhưng là thành viên X sạch → rời X → 200; membership Y + attempt Y không đụng (CL-04.02 scope đúng lớp)
+  6. Teacher gọi leave → 403; Student gọi DELETE members → 403; Teacher ngoài lớp xóa → 403; Student ngoài lớp leave → 403; không membership nào đổi
+  7. Leave lớp 999999 → 404 NOT_FOUND; xóa studentId không phải thành viên → 404
+  8. Không token → 401 cả 2 route
+
+### Curl verification
+
+- Chưa chạy — backend port 8080 đang dừng (theo yêu cầu không khởi động).
+
+### Tổng hợp
+
+| Step | Trạng thái |
+|------|-----------|
+| CL-04.01 | PASS |
+| CL-04.02 | PASS |
+| CL-04.03 | PASS (cơ chế khóa đã ghi javadoc + evidence — bàn giao Sprint 2) |
+| CL-04.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
+| CL-04.05 | Chưa chạy — chờ QZ-04/AS-03 (Sprint 2) |
+| **CL-04 (backend)** | **PASS** |

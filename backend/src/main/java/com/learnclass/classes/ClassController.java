@@ -7,6 +7,7 @@ import com.learnclass.classes.dto.CreateClassRequest;
 import com.learnclass.classes.dto.JoinClassRequest;
 import com.learnclass.classes.dto.JoinClassResponse;
 import com.learnclass.classes.dto.MemberResponse;
+import com.learnclass.classes.dto.MessageResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,8 @@ import java.util.List;
  * PUT  /classes/{id}       — CL-02.03: sửa lớp, chỉ chủ lớp.
  * GET  /classes/{id}/members — CL-02.02: danh sách thành viên, chỉ Teacher chủ lớp (U-14).
  * POST /classes/join       — CL-03: Student tham gia lớp bằng mã, trả 200 + JoinClassResponse.
+ * POST /classes/{id}/leave — CL-04.01: Student tự rời lớp (409 nếu đã có attempt/submission).
+ * DELETE /classes/{id}/members/{studentId} — CL-04.01: Teacher chủ lớp xóa thành viên (cùng rule 409).
  */
 @RestController
 @RequestMapping("/classes")
@@ -61,5 +64,17 @@ public class ClassController {
     @PostMapping("/join")
     public ResponseEntity<JoinClassResponse> join(@RequestBody JoinClassRequest request) {
         return ResponseEntity.ok(classService.joinClass(request));
+    }
+
+    @PostMapping("/{id}/leave")
+    public ResponseEntity<MessageResponse> leave(@PathVariable Long id) {
+        classService.leaveClass(id);
+        return ResponseEntity.ok(new MessageResponse("Bạn đã rời lớp học"));
+    }
+
+    @DeleteMapping("/{id}/members/{studentId}")
+    public ResponseEntity<MessageResponse> removeMember(@PathVariable Long id, @PathVariable Long studentId) {
+        classService.removeMember(id, studentId);
+        return ResponseEntity.ok(new MessageResponse("Đã xóa thành viên khỏi lớp"));
     }
 }
