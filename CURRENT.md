@@ -125,3 +125,27 @@ Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song
 **AU-03 + AU-05 (backend) HOÀN TẤT**
 
 Next action: AU-06 (đổi mật khẩu: PUT /users/me/password — cần cả AU-03 lẫn AU-05)
+
+## Việc còn lại — phân công cho các phiên sau (cập nhật 2026-11-18)
+
+### Backend (nhánh `feature/AU-backend`)
+- **AU-06** · Đổi mật khẩu: `PUT /users/me/password` — verify mật khẩu cũ, validate mật khẩu mới theo §5.1, hash BCrypt mới, **bump tokenVersion**, trả JWT mới (AC-AU-06, U-12/U-20). Case cuối module AU backend.
+- Restart backend port 8080 (hiện đang dừng) rồi **curl verify live** toàn bộ AU: register → login → GET/PUT /users/me → logout → JWT cũ bị 401.
+- Sau AU: **CL-01 → CL-05** (tạo lớp + join code → thành viên → xóa lớp), rồi **DOC-01 → DOC-05** (dùng STO-01 đã xong).
+
+### Frontend (nhánh `feature/UI-prototype_01` — nối API thật, thay mock trong src/services)
+- **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
+- **AU-02.04**: form đăng nhập → `POST /api/v1/auth/login`, lưu JWT (`localStorage['jwt']`), trạng thái loading; **AU-02.05**: định tuyến theo role sau login
+- **AU-03.01**: khôi phục phiên khi F5 (đối chiếu `GET /users/me`); **AU-03.02**: JWT hết hạn/tokenVersion lệch → dọn phiên về /login (interceptor 401 đã có sẵn trong axios.js)
+- **AU-03.04**: nút logout → `POST /auth/logout` rồi xóa token trình duyệt; **AU-05.04**: màn hình hồ sơ → `GET/PUT /users/me` (username/role chỉ đọc)
+- Sau khi backend xong AU-06: form đổi mật khẩu → `PUT /users/me/password`
+- Hợp đồng API đầy đủ: `docs/api.md`; error format §10.2 (interceptor đã khớp)
+
+### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
+- `TC-AU-04-01` (403 thật với lớp/bài nộp): cần route CL/AS — nghiệm thu cùng CL-01/DOC-03
+- `TC-AU-03-01/02` bản đầy đủ (F5 giữ phiên, hết hạn về login): cần frontend nối API thật
+
+### Trước khi merge `feature/UI-prototype_01` → main (thứ tự đã chốt: UI trước, AU sau)
+- Dọn thư mục staging rác: `frontend/ui-mockup-patch/`, `frontend/ui-testimonials-patch/`, `frontend/ui-spec-pack/`, `frontend/Spec.md` (bản sao trùng root)
+- Nhóm duyệt các sửa đổi đi kèm trong nhánh UI: `Spec.md` (FE-D-01..09), `AGENTS.md`, xóa thư mục `Skills/`
+
