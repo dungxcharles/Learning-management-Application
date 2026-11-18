@@ -563,3 +563,44 @@ File: `frontend/src/components/Layout.jsx`
 |------|-----------|
 | AU-03 (backend) | PASS |
 | AU-05 (backend) | PASS |
+
+## AU-06 (backend) — Đổi mật khẩu và thay phiên — 2026-11-18 10:36:22 (UTC+0700)
+
+### Phạm vi
+- AU-06.01 → AU-06.03 + AU-06.05 test (bỏ AU-06.04 — form frontend, đã ghi việc vào CURRENT.md).
+- Files: `user/UserController.java` (thêm PUT /users/me/password), `user/dto/ChangePasswordRequest.java` (mới), `test/.../ChangePasswordIntegrationTest.java` (mới, 7 tests). Không sửa AuthService/AuthController/SecurityConfig/JwtService/Spec/api.md/schema.
+
+### AU-06.01 — PUT /users/me/password (authenticated)
+- Validate theo thứ tự, sai dừng tại đó, KHÔNG đụng DB (TC-AU-06-02):
+  1. currentPassword sai (BCrypt matches = false) → 400 fieldErrors.currentPassword "Mật khẩu hiện tại không đúng"
+  2. newPassword sai §5.1 (bắt buộc, 6–72, không space đầu/cuối) → 400 fieldErrors.newPassword
+  3. confirmPassword ≠ newPassword → 400 fieldErrors.confirmPassword
+
+### AU-06.02 — Hash mới + bump tokenVersion cùng giao dịch
+- Method @Transactional: setPasswordHash(encoder.encode(new)) + bumpTokenVersion() + save — 2 thay đổi ràng buộc cùng nhau (U-20).
+
+### AU-06.03 — Cấp JWT mới
+- issueToken(user) sau save (claims tự mang tokenVersion mới) → 200 LoginResponse {accessToken, user} — cùng format login, frontend thay token như cũ.
+
+### Kết quả test — mvn test (2026-11-18T03:36:22Z)
+- **55 tests, 0 failures, 0 errors — BUILD SUCCESS** (48 cũ + 7 mới ChangePasswordIntegrationTest, server thật RANDOM_PORT):
+  1. Đổi hợp lệ → 200 + accessToken mới; DB hash mới (a$), token_version 1→2; claim tokenVersion=2
+  2. Login mật khẩu CŨ → 401 AUTH_INVALID; mật khẩu MỚI → 200 (TC-AU-06-01)
+  3. JWT CŨ → /users/me 401 UNAUTHORIZED; JWT MỚI → 200 ngay (điều kiện hoàn tất case)
+  4. currentPassword sai → 400 fieldErrors.currentPassword; DB hash + token_version KHÔNG đổi (TC-AU-06-02)
+  5. confirm không khớp → 400; DB không đổi
+  6. newPassword 5 ký tự / space đầu / rỗng → 400 fieldErrors.newPassword
+  7. Không token → 401
+
+### Curl verification
+- Chưa chạy — backend port 8080 đang dừng (theo yêu cầu không khởi động); phép kiểm chính là integration test ở trên.
+
+### Tổng hợp
+| Step | Trạng thái |
+|------|-----------|
+| AU-06.01 | PASS |
+| AU-06.02 | PASS |
+| AU-06.03 | PASS |
+| AU-06.04 | Frontend — đã ghi việc vào CURRENT.md "Việc còn lại" |
+| AU-06.05 (test) | PASS (AC-AU-06, TC-AU-06-01/02) |
+| **AU-06 (backend)** | **HOÀN TẤT — module AU backend xong** |
