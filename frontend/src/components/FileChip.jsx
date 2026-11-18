@@ -1,6 +1,6 @@
 import AssetImage from './AssetImage.jsx'
 
-function getFileSlot(filename = '') {
+export function getFileSlot(filename = '') {
   const lower = filename.toLowerCase()
   if (lower.endsWith('.pdf')) return 'ui-file-pdf'
   if (lower.endsWith('.docx') || lower.endsWith('.doc')) return 'ui-file-docx'

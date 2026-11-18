@@ -5,7 +5,7 @@ const ToastContext = createContext(null)
 
 /**
  * Toast provider — wraps the app so any component can call `useToast()`.
- * Usage: const { showToast } = useToast(); showToast('success', 'Đã lưu')
+ * Usage: const { showToast } = useToast(); showToast({ type: 'success', message: 'Saved' })
  */
 export function ToastProvider({ children }) {
   const [toast, setToast] = useState(null)

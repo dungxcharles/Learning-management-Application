@@ -1,5 +1,6 @@
 import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
 import AssetImage from './AssetImage.jsx'
+import NotificationBell from './NotificationBell.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { authService } from '../services/authService.js'
 
@@ -26,33 +27,33 @@ export default function Layout() {
     navigate('/login')
   }
 
-  // Detect if user is inside a specific class: /classes/:id/*
-  const classMatch = location.pathname.match(/^\/classes\/([^/]+)/)
-  const currentClassId = classMatch ? classMatch[1] : null
-  const isInsideClass = Boolean(currentClassId && currentClassId !== 'new')
-  const isTeacher = currentUser?.role === 'TEACHER'
-
-  const isClassesActive = location.pathname === '/classes'
-  const isDocsActive = isInsideClass && location.pathname.includes('/documents')
-  const isQuizzesActive = isInsideClass && location.pathname.includes('/quizzes')
-  const isAssignmentsActive = isInsideClass && location.pathname.includes('/assignments')
-  const isMembersActive = isInsideClass && location.pathname.includes('/members')
-  const isProgressActive = isInsideClass && location.pathname.includes('/progress')
+  const isHomeActive = location.pathname === '/home'
+  const isClassesActive = location.pathname === '/classes' || location.pathname.startsWith('/classes/')
+  const isDocsActive = location.pathname === '/documents'
+  const isQuizzesActive = location.pathname === '/quizzes'
+  const isResultsActive = location.pathname === '/results'
   const isProfileActive = location.pathname === '/profile'
 
   return (
     <div className="app-container">
-      {/* 240px Sidebar */}
+      {/* 240px Sidebar — FE-D-12, FE-PL-09 */}
       <aside className="app-sidebar" aria-label="Sidebar navigation">
         <div className="sidebar-brand">
-          <Link to="/classes" className="sidebar-brand-link">
-            <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
-            <span>{STRINGS.brand.name}</span>
+          <Link to="/home" className="sidebar-brand-link">
+            <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={208} height={28} />
           </Link>
         </div>
 
         <nav className="sidebar-nav-container">
           <div className="sidebar-nav-section">
+            <Link
+              to="/home"
+              className={`sidebar-link ${isHomeActive ? 'active' : ''}`}
+            >
+              <AssetImage slot="nav-home" width={20} height={20} alt="" />
+              <span>Home</span>
+            </Link>
+
             <Link
               to="/classes"
               className={`sidebar-link ${isClassesActive ? 'active' : ''}`}
@@ -61,78 +62,57 @@ export default function Layout() {
               <span>Classes</span>
             </Link>
 
-            {/* Contextual navigation when inside a class */}
-            {isInsideClass && (
-              <>
-                <div className="sidebar-nav-divider" />
-                <div className="sidebar-section-title">Current Class</div>
-                <Link
-                  to={`/classes/${currentClassId}/documents`}
-                  className={`sidebar-link ${isDocsActive ? 'active' : ''}`}
-                >
-                  <AssetImage slot="nav-documents" width={20} height={20} alt="" />
-                  <span>Documents</span>
-                </Link>
-                <Link
-                  to={`/classes/${currentClassId}/quizzes`}
-                  className={`sidebar-link ${isQuizzesActive ? 'active' : ''}`}
-                >
-                  <AssetImage slot="nav-quizzes" width={20} height={20} alt="" />
-                  <span>Quizzes</span>
-                </Link>
-                <Link
-                  to={`/classes/${currentClassId}/assignments`}
-                  className={`sidebar-link ${isAssignmentsActive ? 'active' : ''}`}
-                >
-                  <AssetImage slot="nav-assignments" width={20} height={20} alt="" />
-                  <span>Assignments</span>
-                </Link>
-                {isTeacher && (
-                  <>
-                    <Link
-                      to={`/classes/${currentClassId}/members`}
-                      className={`sidebar-link ${isMembersActive ? 'active' : ''}`}
-                    >
-                      <AssetImage slot="nav-members" width={20} height={20} alt="" />
-                      <span>Members</span>
-                    </Link>
-                    <Link
-                      to={`/classes/${currentClassId}/progress`}
-                      className={`sidebar-link ${isProgressActive ? 'active' : ''}`}
-                    >
-                      <AssetImage slot="nav-progress" width={20} height={20} alt="" />
-                      <span>Progress</span>
-                    </Link>
-                  </>
-                )}
-              </>
-            )}
-          </div>
-
-          <div className="sidebar-nav-section">
-            <div className="sidebar-nav-divider" />
             <Link
-              to="/profile"
-              className={`sidebar-link ${isProfileActive ? 'active' : ''}`}
+              to="/documents"
+              className={`sidebar-link ${isDocsActive ? 'active' : ''}`}
             >
-              <AssetImage slot="nav-profile" width={20} height={20} alt="" />
-              <span>Profile</span>
+              <AssetImage slot="nav-documents" width={20} height={20} alt="" />
+              <span>Documents</span>
             </Link>
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="sidebar-link sidebar-link-btn"
+
+            <Link
+              to="/quizzes"
+              className={`sidebar-link ${isQuizzesActive ? 'active' : ''}`}
             >
-              <AssetImage slot="nav-logout" width={20} height={20} alt="" />
-              <span>{STRINGS.auth.signOutBtn}</span>
-            </button>
+              <AssetImage slot="nav-quizzes" width={20} height={20} alt="" />
+              <span>Quizzes</span>
+            </Link>
+
+            <Link
+              to="/results"
+              className={`sidebar-link ${isResultsActive ? 'active' : ''}`}
+            >
+              <AssetImage slot="nav-results" width={20} height={20} alt="" />
+              <span>Results</span>
+            </Link>
           </div>
         </nav>
+
+        {/* Bottom Pinned Nav (Profile & Logout) — FE-PL-13 */}
+        <div className="sidebar-footer">
+          <div className="sidebar-nav-divider" />
+          <Link
+            to="/profile"
+            className={`sidebar-link ${isProfileActive ? 'active' : ''}`}
+          >
+            <AssetImage slot="nav-profile" width={20} height={20} alt="" />
+            <span>Profile</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="sidebar-link sidebar-link-btn"
+          >
+            <AssetImage slot="nav-logout" width={20} height={20} alt="" />
+            <span>{STRINGS.auth.signOutBtn}</span>
+          </button>
+        </div>
       </aside>
 
       {/* Main Content Area */}
       <div className="app-content-wrapper">
         <header className="app-topbar">
+          <NotificationBell />
           <Link to="/profile" className="topbar-user-profile" aria-label="View profile">
             <div className="topbar-avatar" aria-hidden="true">
               {getInitials(currentUser?.displayName)}

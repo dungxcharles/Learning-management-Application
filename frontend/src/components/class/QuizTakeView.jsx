@@ -175,7 +175,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         title={`Quiz: ${quiz.title}`}
         onBack={onCancel}
         subtitle={
-          <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
+          <span style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'inline-block', minHeight: '18px' }}>
             {saveStatus === 'saving' && (
               <span style={{ color: 'var(--color-accent)', fontWeight: 600 }}>
                 {STRINGS.quizzes.savingIndicator}
@@ -186,7 +186,6 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
                 {STRINGS.quizzes.savedIndicator}
               </span>
             )}
-            {saveStatus === 'idle' && <span>Autosave active</span>}
           </span>
         }
         actions={

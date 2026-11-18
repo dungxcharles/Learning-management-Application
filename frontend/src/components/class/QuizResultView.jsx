@@ -6,6 +6,7 @@ import AssetImage from '../AssetImage.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 
 function formatTimeTaken(startedAt, submittedAt) {
   if (!startedAt || !submittedAt) return '—'
@@ -62,6 +63,8 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
   if (!resultData) return null
 
   const { quiz, attempt, score, correctCount, totalQuestions, isDetailedAnswersUnlocked } = resultData
+  const scoreTone = getScoreTone(score, 10)
+  const toneStyle = scoreToneVars(scoreTone)
 
   return (
     <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
@@ -73,12 +76,12 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
       {/* Student Result View (mockup 07) */}
       {!isTeacher && attempt && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-          {/* Green Completed Banner */}
+          {/* Neutral Completed Banner */}
           <div
             style={{
               padding: 'var(--space-8)',
-              backgroundColor: 'var(--color-success-bg)',
-              border: '1px solid var(--color-success-border)',
+              backgroundColor: 'var(--color-surface-subtle)',
+              border: '1px solid var(--color-border)',
               borderRadius: 'var(--radius-lg)',
               textAlign: 'center',
               display: 'flex',
@@ -91,16 +94,16 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
               <AssetImage slot="ui-check-circle" width={48} height={48} alt="" />
             </div>
 
-            <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-success)', margin: '0 0 var(--space-4)' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: 700, color: 'var(--color-text)', margin: '0 0 var(--space-4)' }}>
               You have completed the quiz!
             </h2>
 
-            {/* Large Score */}
+            {/* Large Score with Color-Coded Tone */}
             <div
               style={{
                 fontSize: '56px',
                 fontWeight: 800,
-                color: 'var(--color-success)',
+                color: toneStyle.color,
                 lineHeight: 1,
                 letterSpacing: '-0.02em',
                 marginBottom: 'var(--space-6)',
@@ -121,7 +124,7 @@ export default function QuizResultView({ quizId, isTeacher, onBack }) {
                 width: '100%',
                 maxWidth: '540px',
                 paddingTop: 'var(--space-4)',
-                borderTop: '1px solid var(--color-success-border)',
+                borderTop: '1px solid var(--color-border)',
                 marginBottom: 'var(--space-6)',
               }}
             >

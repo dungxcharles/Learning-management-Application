@@ -269,6 +269,7 @@ export const STRINGS = {
     delete: 'Delete',
     download: 'Download',
     upload: 'Upload',
+    attach: 'Attach',
     close: 'Close',
     back: 'Back',
     submit: 'Submit',
@@ -288,6 +289,7 @@ export const STRINGS = {
 
   auth: {
     loginTitle: 'Sign In to LearnClass',
+    signInTitle: 'Sign in',
     registerTitle: 'Create an Account',
     usernameLabel: 'Username',
     usernamePlaceholder: '3-50 lowercase letters, numbers or underscores',
@@ -306,6 +308,10 @@ export const STRINGS = {
     demoStudentBtn: 'Demo as Student',
     switchToRegister: 'Don\'t have an account? Register',
     switchToLogin: 'Already have an account? Sign In',
+    noAccount: "Don't have an account?",
+    signUpLink: 'Sign up',
+    showPassword: 'Show',
+    hidePassword: 'Hide',
     profileTitle: 'My Profile',
     changePasswordTitle: 'Change Password',
     currentPasswordLabel: 'Current Password',
@@ -342,6 +348,7 @@ export const STRINGS = {
     codeCopied: 'Join code copied to clipboard!',
     copyCode: 'Copy code',
     tabs: {
+      stream: 'Stream',
       documents: 'Documents',
       quizzes: 'Quizzes',
       assignments: 'Assignments',
@@ -361,8 +368,33 @@ export const STRINGS = {
     editClassBtn: 'Edit Class',
   },
 
+  stream: {
+    empty: 'No posts yet.',
+    today: 'Today',
+    yesterday: 'Yesterday',
+    due: 'Due',
+    postedBy: 'Posted by',
+    types: {
+      document: 'Document',
+      quiz: 'Quiz',
+      assignment: 'Assignment',
+    },
+  },
+
   documents: {
     title: 'Class Documents',
+    columns: {
+      name: 'Name',
+      date: 'Date posted',
+      size: 'Size',
+    },
+    menu: {
+      open: 'Open',
+      preview: 'Preview',
+      edit: 'Edit',
+      delete: 'Delete',
+    },
+    previewSample: 'Preview is a sample in this prototype.',
     uploadBtn: 'Upload Document',
     docTitleLabel: 'Title',
     docTitlePlaceholder: 'Document title',
@@ -514,7 +546,67 @@ export const STRINGS = {
     empty: 'No items available to track progress.',
   },
 
+  overview: {
+    home: {
+      title: 'Home',
+      recentActivity: 'Recent activity',
+      upcomingDeadlines: 'Upcoming deadlines',
+      noActivity: 'No recent activity yet.',
+      noDeadlines: 'No upcoming deadlines.',
+    },
+    documents: {
+      title: 'Documents',
+      allClasses: 'All classes',
+      noDocuments: 'No documents shared across your classes yet.',
+    },
+    quizzes: {
+      title: 'Quizzes',
+      allClasses: 'All classes',
+      noQuizzes: 'No quizzes found across your classes.',
+      columns: {
+        title: 'Title',
+        class: 'Class',
+        deadline: 'Deadline',
+        status: 'Status',
+        score: 'Score',
+      },
+    },
+    results: {
+      title: 'Results',
+      allClasses: 'All classes',
+      noResults: 'No results recorded yet.',
+      awaitingGrade: 'Awaiting grade',
+      studentColumns: {
+        title: 'Title',
+        type: 'Type',
+        class: 'Class',
+        submittedAt: 'Submitted at',
+        score: 'Score',
+      },
+      teacherColumns: {
+        title: 'Title',
+        type: 'Type',
+        class: 'Class',
+        completed: 'Completed',
+        average: 'Average',
+      },
+    },
+  },
+
+  notifications: {
+    title: 'Notifications',
+    markAllRead: 'Mark all as read',
+    empty: "You're all caught up.",
+    unreadBadge: 'Notifications, {count} unread',
+    openLabel: 'Notifications',
+  },
+
   system: {
+    page401: {
+      title: 'Session Expired or Unauthorized',
+      message: 'You are not authenticated or your login session has expired. Please sign in to continue.',
+      action: 'Sign In',
+    },
     page403: {
       title: 'Access Forbidden',
       message: 'You don\'t have permission to access this.',
@@ -524,6 +616,16 @@ export const STRINGS = {
       title: 'Page Not Found',
       message: 'The page you are looking for does not exist.',
       action: 'Go to Home',
+    },
+    page409: {
+      title: 'Conflict Detected',
+      message: 'The requested operation conflicts with the current resource state or business rules (e.g. attempting to delete or edit a resource with existing dependent data).',
+      action: 'Go to Home',
+    },
+    pageNetwork: {
+      title: 'Network Connection Lost',
+      message: 'Unable to reach the LearnClass server. Please check your internet connection or try again.',
+      action: 'Try Again',
     },
     demoStates: {
       title: 'Demo States & Simulation Panel',

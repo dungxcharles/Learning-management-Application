@@ -249,6 +249,7 @@ export const assignmentService = {
     }
 
     assignment.status = 'PUBLISHED'
+    assignment.publishedAt = new Date().toISOString()
     return assignment
   },
 
@@ -470,6 +471,92 @@ export const assignmentService = {
     }
 
     return sub
+  },
+
+  async gradeSubmissions(asId, entries = []) {
+    await delay()
+    const currentUser = authService.getCurrentUser()
+    if (!currentUser || currentUser.role !== 'TEACHER') {
+      const err = new Error('Forbidden')
+      err.status = 403
+      throw err
+    }
+
+    const db = mockDb.get()
+    const assignment = db.assignments.find((a) => a.id === asId)
+    if (!assignment) {
+      const err = new Error('Assignment not found')
+      err.status = 404
+      throw err
+    }
+
+    // Spec AS-06 rule: Grading is locked before deadline!
+    if (new Date(assignment.deadline) > new Date()) {
+      const err = new Error('Grading opens after the assignment deadline has passed.')
+      err.status = 400
+      err.code = 'GRADING_LOCKED_BEFORE_DEADLINE'
+      throw err
+    }
+
+    // Validate ALL entries atomically before applying any mutations
+    const validated = []
+    for (const entry of entries) {
+      const { username, grade, feedback } = entry
+      const numGrade = Number(grade)
+      if (isNaN(numGrade) || numGrade < 0 || numGrade > 10) {
+        const err = new Error(`Grade for ${username} must be a number between 0.00 and 10.00.`)
+        err.status = 400
+        err.username = username
+        throw err
+      }
+
+      const decimalPlaces = (grade.toString().split('.')[1] || '').length
+      if (decimalPlaces > 2) {
+        const err = new Error(`Grade for ${username} can have at most 2 decimal places.`)
+        err.status = 400
+        err.username = username
+        throw err
+      }
+
+      validated.push({
+        username,
+        grade: Number(numGrade.toFixed(2)),
+        feedback: feedback?.trim() || '',
+      })
+    }
+
+    // Apply all updates
+    const now = new Date().toISOString()
+    const results = []
+
+    for (const v of validated) {
+      let sub = db.assignmentSubmissions.find(
+        (s) => s.assignmentId === asId && s.username === v.username
+      )
+
+      if (!sub) {
+        sub = {
+          id: `sub-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          assignmentId: asId,
+          username: v.username,
+          filename: 'Missing',
+          fileType: '',
+          fileSizeBytes: 0,
+          submittedAt: null,
+          grade: v.grade,
+          feedback: v.feedback,
+          gradedAt: now,
+        }
+        db.assignmentSubmissions.push(sub)
+      } else {
+        sub.grade = v.grade
+        sub.feedback = v.feedback
+        sub.gradedAt = now
+      }
+      results.push(sub)
+    }
+
+    return results
   },
 
   downloadSubmission(sub) {

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { authService } from '../services/authService.js'
 import FieldError from '../components/FieldError.jsx'
 import Loading from '../components/Loading.jsx'
+import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
@@ -87,8 +88,9 @@ export default function ProfilePage() {
   }
 
   return (
-    <div style={{ maxWidth: '640px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-      <PageHeader title={STRINGS.auth.profileTitle} backTo="/classes" />
+    <PagePanel style={{ maxWidth: '680px', margin: '0 auto' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+        <PageHeader title={STRINGS.auth.profileTitle} backTo="/classes" />
 
       {/* Account Info Card */}
       <div className="content-card">
@@ -210,5 +212,6 @@ export default function ProfilePage() {
         </form>
       </div>
     </div>
+    </PagePanel>
   )
 }

@@ -53,6 +53,22 @@ export const authService = {
     return session
   },
 
+  async loginAs(username) {
+    await delay(150)
+    const db = mockDb.get()
+    const user = db.users.find((u) => u.username === username)
+    if (!user) {
+      throw new Error(`Demo account ${username} not found`)
+    }
+    const session = {
+      username: user.username,
+      displayName: user.displayName,
+      role: user.role,
+    }
+    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session))
+    return session
+  },
+
   async register({ username, password, displayName, role }) {
     await delay()
     const db = mockDb.get()

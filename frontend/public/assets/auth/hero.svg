@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8F9FA" />
+      <stop offset="55%" stop-color="#F3F4F6" />
+      <stop offset="100%" stop-color="#FFF7ED" />
+    </linearGradient>
+    <linearGradient id="orangeWave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F97316" />
+      <stop offset="100%" stop-color="#EA580C" />
+    </linearGradient>
+    <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFF7ED" />
+    </linearGradient>
+    <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#1F2937" flood-opacity="0.10" />
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#bgGrad)" />
+  <circle cx="1480" cy="540" r="540" fill="#FDBA74" opacity="0.32" />
+
+  <path d="M1385 0 C1495 180, 1705 135, 1920 315 L1920 0 Z" fill="#FDBA74" opacity="0.45" />
+  <path d="M1505 0 C1615 142, 1760 112, 1920 248 L1920 0 Z" fill="url(#orangeWave)" />
+  <path d="M1575 98 C1655 188, 1745 165, 1820 198 C1745 142, 1675 122, 1575 98 Z" fill="#9CA3AF" opacity="0.55" />
+
+  <path d="M0 795 C215 765, 385 922, 655 968 C865 1005, 1025 915, 1280 998 L1280 1080 L0 1080 Z" fill="#D1D5DB" opacity="0.55" />
+  <path d="M0 840 C195 818, 335 960, 575 1028 C668 1053, 748 1072, 828 1080 L0 1080 Z" fill="url(#orangeWave)" />
+
+  <g transform="translate(180, 390) scale(1.35)">
+    <path d="M5 75 H115 C128 75 138 65 138 53 C138 42 129 33 118 32 C114 13 97 0 77 0 C59 0 44 11 38 27 C35 26 31 25 27 25 C12 25 0 37 0 52 C0 65 -8 75 5 75 Z" fill="#FFFFFF" opacity="0.92" />
+  </g>
+  <g transform="translate(1190, 62) scale(1.35)">
+    <path d="M5 49 H75 C83 49 90 42 90 34 C90 27 84 21 77 20 C74 8 63 0 51 0 C39 0 29 7 26 17 C23 16 21 16 18 16 C8 16 0 24 0 34 C0 42 -3 49 5 49 Z" fill="#FFFFFF" opacity="0.95" />
+  </g>
+  <g transform="translate(1685, 415) scale(1.35)">
+    <path d="M5 69 H105 C117 69 126 60 126 49 C126 39 118 30 108 29 C104 12 89 0 71 0 C54 0 40 10 35 25 C32 24 28 23 25 23 C11 23 0 34 0 48 C0 60 -7 69 5 69 Z" fill="#FFFFFF" opacity="0.95" />
+  </g>
+
+  <circle cx="315" cy="175" r="5.5" fill="#9CA3AF" opacity="0.6" />
+  <circle cx="235" cy="295" r="8" fill="#F97316" />
+  <circle cx="848" cy="245" r="6" fill="#F97316" />
+  <circle cx="905" cy="348" r="6.5" fill="#9CA3AF" opacity="0.6" />
+  <circle cx="928" cy="418" r="9.5" fill="#F97316" />
+  <circle cx="884" cy="475" r="6" fill="#F97316" />
+  <circle cx="175" cy="655" r="4" fill="#FDBA74" />
+  <circle cx="204" cy="655" r="4" fill="#FDBA74" />
+  <circle cx="236" cy="655" r="8" fill="#F97316" />
+  <circle cx="274" cy="655" r="4.5" fill="#9CA3AF" opacity="0.6" />
+
+  <g transform="translate(1720, 860) scale(1.35)">
+    <path d="M0 0 C3 13, 7 17, 20 20 C7 23, 3 27, 0 40 C-3 27, -7 23, -20 20 C-7 17, -3 13, 0 0 Z" fill="#FDBA74" opacity="0.85" />
+    <circle cx="48" cy="3" r="3.5" fill="#F97316" />
+    <circle cx="74" cy="3" r="3.5" fill="#FDBA74" />
+    <circle cx="48" cy="30" r="3.5" fill="#FDBA74" />
+    <circle cx="74" cy="30" r="3.5" fill="#F97316" />
+  </g>
+
+  <g transform="translate(260, 565) scale(1.35)">
+    <path d="M35 215 C25 145, 75 95, 135 90 C165 25, 245 0, 320 25 C395 5, 475 45, 495 115 C545 130, 580 175, 575 215 Z" fill="#FDBA74" opacity="0.5" />
+  </g>
+
+  <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="580" y="290" font-size="84" font-weight="800" fill="#1F2937" letter-spacing="-2">LearnClass</text>
+    <text x="580" y="360" font-size="32" font-weight="500" fill="#374151">Nền tảng quản lý lớp học</text>
+    <text x="580" y="406" font-size="32" font-weight="500" fill="#374151">và học tập trực tuyến</text>
+  </g>
+
+  <g transform="translate(245, 505) scale(1.35)" filter="url(#softShadow)">
+    <rect x="20" y="232" width="490" height="10" rx="5" fill="#4B5563" />
+
+    <g transform="translate(38, 134)">
+      <path d="M35 28 C25 6, 62 -4, 92 14 C74 28, 52 32, 35 28 Z" fill="#2A9D8F" />
+      <path d="M37 27 C55 21, 72 17, 89 14" stroke="#E0F2F1" stroke-width="2" stroke-linecap="round" />
+
+      <rect x="6" y="28" width="128" height="22" rx="6" fill="#FBBF24" />
+      <rect x="14" y="32" width="108" height="14" rx="3" fill="#FEF3C7" />
+      <line x1="22" y1="39" x2="112" y2="39" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" />
+
+      <rect x="0" y="51" width="134" height="22" rx="6" fill="#E5E7EB" />
+      <rect x="12" y="55" width="114" height="14" rx="3" fill="#FFFFFF" />
+
+      <rect x="4" y="74" width="132" height="24" rx="6" fill="#F97316" />
+      <rect x="14" y="78" width="110" height="16" rx="3" fill="#FFEDD5" />
+      <line x1="24" y1="86" x2="114" y2="86" stroke="#EA580C" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <g transform="translate(148, 22)">
+      <rect x="18" y="0" width="248" height="178" rx="16" fill="#374151" transform="rotate(-7 18 0)" />
+      <rect x="31" y="13" width="222" height="150" rx="10" fill="url(#screenGrad)" transform="rotate(-7 18 0)" />
+
+      <g transform="translate(142, 76) rotate(-7)">
+        <polygon points="0,-30 56,-8 0,14 -56,-8" fill="#F97316" />
+        <path d="M-32,3 L-32,20 C-32,29 32,29 32,20 L32,3 L0,16 Z" fill="#EA580C" />
+        <path d="M44,-3 L44,24" stroke="#F97316" stroke-width="4" stroke-linecap="round" />
+        <circle cx="44" cy="26" r="4.5" fill="#EA580C" />
+      </g>
+
+      <rect x="34" y="176" width="242" height="14" rx="7" fill="#1F2937" transform="rotate(-5 34 176)" />
+      <path d="M22 196 H335 C342 196 347 201 347 208 H12 C12 201 16 196 22 196 Z" fill="#6B7280" />
+      <rect x="145" y="196" width="70" height="5" rx="2.5" fill="#D1D5DB" />
+    </g>
+  </g>
+</svg>

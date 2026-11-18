@@ -90,8 +90,11 @@ export const ASSET_MANIFEST = {
   'empty-assignments': { src: '/assets/empty/assignments.svg', width: 160, height: 160, type: 'image' },
   'empty-members': { src: '/assets/empty/members.svg', width: 160, height: 160, type: 'image' },
   'empty-progress': { src: '/assets/empty/progress.svg', width: 160, height: 160, type: 'image' },
+  'system-401': { src: '/assets/system/401.svg', width: 240, height: 180, type: 'image' },
   'system-403': { src: '/assets/system/403.svg', width: 240, height: 180, type: 'image' },
   'system-404': { src: '/assets/system/404.svg', width: 240, height: 180, type: 'image' },
+  'system-409': { src: '/assets/system/409.svg', width: 240, height: 180, type: 'image' },
+  'system-network': { src: '/assets/system/network-error.svg', width: 240, height: 180, type: 'image' },
 
   // Navigation & Mockup-aligned UI (FE-VIS-01.01)
   'nav-classes': { src: '/assets/nav/classes.svg', width: 20, height: 20, type: 'image' },
@@ -107,5 +110,15 @@ export const ASSET_MANIFEST = {
   'ui-calendar': { src: '/assets/ui/calendar.svg', width: 20, height: 20, type: 'image' },
   'ui-attach': { src: '/assets/ui/attach.svg', width: 20, height: 20, type: 'image' },
   'ui-check-circle': { src: '/assets/ui/check-circle.svg', width: 20, height: 20, type: 'image' },
+
+  // UI Polish Slots (FE-PL-03..10)
+  'auth-hero': { src: '/assets/auth/hero.svg', width: 1920, height: 1080, type: 'image' },
+  'auth-field-user': { src: '/assets/auth/field-user.svg', width: 20, height: 20, type: 'image' },
+  'auth-field-lock': { src: '/assets/auth/field-lock.svg', width: 20, height: 20, type: 'image' },
+  'nav-stream': { src: '/assets/nav/stream.svg', width: 20, height: 20, type: 'image' },
+  'empty-stream': { src: '/assets/empty/stream.svg', width: 160, height: 160, type: 'image' },
+  'nav-home': { src: '/assets/nav/home.svg', width: 20, height: 20, type: 'image' },
+  'nav-results': { src: '/assets/nav/results.svg', width: 20, height: 20, type: 'image' },
+  'ui-bell': { src: '/assets/ui/bell.svg', width: 20, height: 20, type: 'image' },
 }
 

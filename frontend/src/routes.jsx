@@ -9,8 +9,15 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ClassListPage from './pages/ClassListPage.jsx'
 import ClassDetailPage from './pages/ClassDetailPage.jsx'
+import HomePage from './pages/HomePage.jsx'
+import OverviewDocumentsPage from './pages/OverviewDocumentsPage.jsx'
+import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
+import ResultsPage from './pages/ResultsPage.jsx'
+import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
 import ForbiddenPage from './pages/ForbiddenPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
+import ConflictPage from './pages/ConflictPage.jsx'
+import NetworkErrorPage from './pages/NetworkErrorPage.jsx'
 import DemoStatesPage from './pages/DemoStatesPage.jsx'
 
 /**
@@ -47,9 +54,13 @@ export default function AppRoutes() {
       {/* Public Pages */}
       <Route path="/" element={<WelcomePage />} />
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/login/demo" element={<LoginPage showDemo />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/401" element={<UnauthorizedPage />} />
       <Route path="/403" element={<ForbiddenPage />} />
       <Route path="/404" element={<NotFoundPage />} />
+      <Route path="/409" element={<ConflictPage />} />
+      <Route path="/network-error" element={<NetworkErrorPage />} />
       <Route path="/demo-states" element={<DemoStatesPage />} />
 
       {/* Authenticated Pages wrapped in Layout */}
@@ -60,9 +71,13 @@ export default function AppRoutes() {
           </RequireAuth>
         }
       >
-        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/classes" element={<ClassListPage />} />
         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
+        <Route path="/documents" element={<OverviewDocumentsPage />} />
+        <Route path="/quizzes" element={<OverviewQuizzesPage />} />
+        <Route path="/results" element={<ResultsPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
       </Route>
 
       {/* Catch-all */}

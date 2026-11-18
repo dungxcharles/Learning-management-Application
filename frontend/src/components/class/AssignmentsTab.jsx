@@ -6,11 +6,13 @@ import FieldError from '../FieldError.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
 import PageHeader from '../PageHeader.jsx'
 import FileChip from '../FileChip.jsx'
+import AttachButton from '../AttachButton.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import AssetImage from '../AssetImage.jsx'
 import AssignmentGradingView from './AssignmentGradingView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 
 /**
  * AssignmentsTab — ui-spec §6.7, FE-VIS-03 (mockup 03, 04, 06)
@@ -255,22 +257,24 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             <div className="form-horizontal-row">
               <label className="form-horizontal-label">Deadline *</label>
               <div className="form-horizontal-control">
-                <div style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <AssetImage slot="ui-calendar" width={18} height={18} alt="" />
                     <input
                       type="date"
                       className="form-input"
+                      style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineDate}
                       onChange={(e) => setDeadlineDate(e.target.value)}
                       required
                     />
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <AssetImage slot="ui-clock" width={18} height={18} alt="" />
                     <input
                       type="time"
                       className="form-input"
+                      style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineTime}
                       onChange={(e) => setDeadlineTime(e.target.value)}
                       required
@@ -284,33 +288,21 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               <label htmlFor="as-attachment" className="form-horizontal-label">
                 Attachment
               </label>
-              <div className="form-horizontal-control">
-                {attachmentFile ? (
-                  <FileChip
-                    filename={attachmentFile.name}
-                    onRemove={() => setAttachmentFile(null)}
-                  />
-                ) : existingAttachment ? (
-                  <FileChip
-                    filename={existingAttachment}
-                    onRemove={() => setExistingAttachment('')}
-                  />
-                ) : (
-                  <div>
-                    <input
-                      id="as-attachment"
-                      type="file"
-                      accept=".pdf,.docx,.txt"
-                      className="form-input"
-                      onChange={(e) => {
-                        if (e.target.files[0]) setAttachmentFile(e.target.files[0])
-                      }}
-                    />
-                    <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px', display: 'block' }}>
-                      Attach reference instructions or rubric (PDF, DOCX up to 10 MB).
-                    </span>
-                  </div>
-                )}
+              <div className="form-horizontal-control" style={{ flex: 1, width: '100%' }}>
+                <AttachButton
+                  id="as-attachment"
+                  file={attachmentFile}
+                  existingFileName={existingAttachment}
+                  onSelect={(file) => setAttachmentFile(file)}
+                  onRemove={() => {
+                    setAttachmentFile(null)
+                    setExistingAttachment('')
+                  }}
+                  accept=".pdf,.docx,.txt"
+                  maxSizeMB={10}
+                  helper="Attach reference instructions or rubric (PDF, DOCX up to 10 MB)."
+                  disabled={formLoading}
+                />
               </div>
             </div>
 
@@ -397,13 +389,20 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             <div
               style={{
                 padding: 'var(--space-4)',
-                backgroundColor: 'var(--color-success-bg)',
-                border: '1px solid var(--color-success-border)',
+                backgroundColor: 'var(--color-surface-subtle)',
+                border: '1px solid var(--color-border)',
                 borderRadius: 'var(--radius-md)',
                 marginBottom: 'var(--space-6)',
               }}
             >
-              <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--color-success)', marginBottom: '4px' }}>
+              <div
+                style={{
+                  fontSize: '16px',
+                  fontWeight: 700,
+                  color: scoreToneVars(getScoreTone(sub.grade, 10)).color,
+                  marginBottom: '4px',
+                }}
+              >
                 Score: {Number(sub.grade).toFixed(2)} / 10
               </div>
               {sub.feedback && (
@@ -439,29 +438,26 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
             {!isPastDeadline ? (
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', marginBottom: 'var(--space-2)' }}>
-                  <AssetImage slot="ui-attach" width={20} height={20} alt="" />
-                  <input
-                    type="file"
+                <div style={{ marginBottom: 'var(--space-4)' }}>
+                  <AttachButton
+                    id="student-submission-file"
+                    file={submissionFile}
+                    onSelect={(file) => {
+                      setSubmitError('')
+                      if (sub) {
+                        setShowReplaceConfirm(true)
+                        setPendingFile(file)
+                      } else {
+                        setSubmissionFile(file)
+                      }
+                    }}
+                    onRemove={() => setSubmissionFile(null)}
                     accept=".pdf,.docx"
-                    className="form-input"
-                    onChange={handleStudentFileSelect}
+                    maxSizeMB={10}
+                    helper="Supported formats: PDF, DOCX. Maximum size 10 MB."
                     disabled={submitLoading}
                   />
                 </div>
-
-                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: 'var(--space-4)' }}>
-                  Supported formats: PDF, DOCX. Maximum size 10 MB.
-                </div>
-
-                {submissionFile && (
-                  <div style={{ marginBottom: 'var(--space-4)' }}>
-                    <FileChip
-                      filename={submissionFile.name}
-                      onRemove={() => setSubmissionFile(null)}
-                    />
-                  </div>
-                )}
 
                 {submitError && <FieldError message={submitError} />}
 

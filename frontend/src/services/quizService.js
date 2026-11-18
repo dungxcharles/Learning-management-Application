@@ -225,6 +225,7 @@ export const quizService = {
     }
 
     quiz.status = 'PUBLISHED'
+    quiz.publishedAt = new Date().toISOString()
     return quiz
   },
 
