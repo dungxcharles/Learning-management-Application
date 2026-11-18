@@ -354,4 +354,56 @@ public class ClassService {
                 Integer.class, studentId, classId);
         return (attempts != null && attempts > 0) || (submissions != null && submissions > 0);
     }
+
+    // ================= CL-05 — xóa lớp rỗng =================
+
+    /**
+     * CL-05 — DELETE /classes/{id}: chỉ Teacher CHỦ lớp (kiểm trên dòng đã lock);
+     * lớp không tồn tại → 404. Điều kiện xóa (AC-CL-05, Spec §8.4 hard delete, KHÔNG cascade):
+     * 0 class_member, 0 document, 0 quiz (kể cả DRAFT), 0 assignment (kể cả DRAFT).
+     * Còn dữ liệu → 409 CLASS_NOT_EMPTY, message liệt kê rõ từng nhóm còn bao nhiêu bản ghi;
+     * mọi bản ghi phụ thuộc giữ nguyên 100% (transaction rollback).
+     *
+     * Cơ chế khóa bàn giao Sprint 2 (giống CL-04.03): trong transaction, (1) PESSIMISTIC_WRITE
+     * lock dòng class (lockById), (2) đếm lại 4 nhóm, (3) hard delete. DOC-01/QZ-01/AS-01 ở
+     * Sprint 2 PHẢI khóa dòng class tương tự trước khi insert document/quiz/assignment —
+     * cùng một hàng khóa ⇒ không thể xảy ra đồng thời "xóa lớp" và "tạo dữ liệu trong lớp".
+     */
+    @Transactional
+    public void deleteClass(Long classId) {
+        Clazz clazz = classRepository.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (!isClassOwner(clazz, CurrentUser.get())) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Teacher chủ lớp mới có quyền này");
+        }
+
+        // Đếm lại 4 nhóm SAU KHI đã lock dòng class (trong cùng transaction)
+        long members = memberRepository.countByClassId(classId);
+        long documents = countOf("document", classId);
+        long quizzes = countOf("quiz", classId);
+        long assignments = countOf("assignment", classId);
+
+        List<String> reasons = new ArrayList<>();
+        if (members > 0) reasons.add("còn " + members + " thành viên");
+        if (documents > 0) reasons.add("còn " + documents + " tài liệu");
+        if (quizzes > 0) reasons.add("còn " + quizzes + " quiz (kể cả bản nháp)");
+        if (assignments > 0) reasons.add("còn " + assignments + " assignment (kể cả bản nháp)");
+        if (!reasons.isEmpty()) {
+            throw new BusinessException(409, "CLASS_NOT_EMPTY",
+                    "Không thể xóa lớp vì " + String.join("; ", reasons));
+        }
+
+        classRepository.delete(clazz); // hard delete, không cascade (§8.4)
+    }
+
+    /**
+     * CL-05.02 — đếm bản ghi theo class_id bằng JdbcTemplate (chưa có entity Document/Quiz/
+     * Assignment — Sprint 2 sẽ thay bằng repository check khi entity có thật, giữ nguyên
+     * chữ ký để các chỗ gọi không đổi). Đếm cả bản nháp (DRAFT) vì schema không phân biệt ở đây.
+     */
+    private long countOf(String table, Long classId) {
+        Long n = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM " + table + " WHERE class_id = ?", Long.class, classId);
+        return n == null ? 0 : n;
+    }
 }

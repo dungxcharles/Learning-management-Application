@@ -25,6 +25,7 @@ import java.util.List;
  * POST /classes/join       — CL-03: Student tham gia lớp bằng mã, trả 200 + JoinClassResponse.
  * POST /classes/{id}/leave — CL-04.01: Student tự rời lớp (409 nếu đã có attempt/submission).
  * DELETE /classes/{id}/members/{studentId} — CL-04.01: Teacher chủ lớp xóa thành viên (cùng rule 409).
+ * DELETE /classes/{id}     — CL-05: Teacher chủ lớp xóa lớp RỖNG (409 CLASS_NOT_EMPTY nếu còn dữ liệu).
  */
 @RestController
 @RequestMapping("/classes")
@@ -76,5 +77,11 @@ public class ClassController {
     public ResponseEntity<MessageResponse> removeMember(@PathVariable Long id, @PathVariable Long studentId) {
         classService.removeMember(id, studentId);
         return ResponseEntity.ok(new MessageResponse("Đã xóa thành viên khỏi lớp"));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<MessageResponse> delete(@PathVariable Long id) {
+        classService.deleteClass(id);
+        return ResponseEntity.ok(new MessageResponse("Đã xóa lớp học"));
     }
 }

@@ -21,6 +21,9 @@ public interface ClassMemberRepository extends JpaRepository<ClassMember, Long> 
     // CL-02.02: danh sách thành viên của một lớp (theo joinedAt tăng dần)
     List<ClassMember> findByClassIdOrderByJoinedAtAsc(Long classId);
 
+    // CL-05.02: đếm thành viên của lớp để kiểm điều kiện xóa lớp rỗng
+    long countByClassId(Long classId);
+
     // CL-04.03: khóa dòng membership (PESSIMISTIC_WRITE / SELECT FOR UPDATE) trong
     // transaction trước khi kiểm điều kiện và xóa — cùng cơ chế QZ-04/AS-03 Sprint 2 dùng
     @Lock(LockModeType.PESSIMISTIC_WRITE)

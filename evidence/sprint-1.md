@@ -770,3 +770,39 @@ File: `frontend/src/components/Layout.jsx`
 | CL-04.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | CL-04.05 | Chưa chạy — chờ QZ-04/AS-03 (Sprint 2) |
 | **CL-04 (backend)** | **PASS** |
+
+## CL-05 (backend) — Xóa lớp rỗng (DELETE /classes/{id}, 409 nếu còn dữ liệu) — 2026-11-18 21:19:28 (UTC+0700)
+
+- Phạm vi: `backend/src/main/java/com/learnclass/classes/` (sửa: ClassRepository +lockById (PESSIMISTIC_WRITE), ClassMemberRepository +countByClassId, ClassService +deleteClass/countOf; ClassController +DELETE /classes/{id}) và `backend/src/test/java/com/learnclass/classes/ClassDeleteIntegrationTest.java`. Không đụng ngoài scope (Spec/schema.sql/frontend/docs/api.md/user/config/common không sửa; không tạo entity Document/Quiz/Assignment — đếm bằng JdbcTemplate như CL-04, javadoc ghi rõ sẽ thay bằng repository check ở Sprint 2).
+- CL-05.01/02 — Điều kiện + quyền: chỉ Teacher CHỦ lớp (kiểm trên dòng class đã lock); lớp không tồn tại → 404; Student/Teacher ngoài lớp → 403; không token → 401. Điều kiện xóa (AC-CL-05, §8.4 hard delete, KHÔNG cascade): 0 class_member, 0 document, 0 quiz (kể cả DRAFT), 0 assignment (kể cả DRAFT). Còn dữ liệu → 409 `CLASS_NOT_EMPTY`, message liệt kê rõ từng nhóm còn bao nhiêu ("còn 1 thành viên; còn 1 tài liệu; ..."), rollback giữ nguyên 100% bản ghi phụ thuộc. Lớp rỗng → hard delete dòng class, trả 200 {"message":"Đã xóa lớp học"}.
+- Cơ chế khóa bàn giao Sprint 2 (giống CL-04.03): trong transaction, (1) PESSIMISTIC_WRITE lock dòng `classes` (lockById), (2) đếm lại 4 nhóm, (3) xóa. **DOC-01/QZ-01/AS-01 ở Sprint 2 PHẢI khóa dòng class tương tự trước khi insert document/quiz/assignment** — cùng một hàng khóa ⇒ không thể đồng thời "xóa lớp" và "tạo dữ liệu trong lớp". Ghi trong javadoc của deleteClass.
+- CL-05.03 — Frontend (hộp thoại xác nhận + làm mới danh sách): BỎ QUA, đã ghi vào CURRENT.md "Việc còn lại".
+- Chưa nghiệm thu: ca cạnh tranh THẬT (xóa lớp đúng lúc tạo document/quiz/assignment) chưa tái lập được vì luồng ghi của DOC/QZ/AS chưa tồn tại → **Chưa chạy — chờ DOC-01/QZ-01/AS-01 (Sprint 2)**.
+
+### Kết quả test mvn test (2026-11-18T14:19:28Z)
+
+- **94 tests, 0 failures, 0 errors — BUILD SUCCESS** (85 cũ + 9 mới ClassDeleteIntegrationTest, server thật RANDOM_PORT); chạy 2 lần liên tiếp đều xanh (TC-CL-05-01):
+  1. Xóa lớp rỗng → 200 + message; lớp mất khỏi DB (hard delete), không còn trong GET /classes của teacher
+  2. Lớp có 1 thành viên → 409 CLASS_NOT_EMPTY, message có "thành viên"; lớp + membership còn nguyên
+  3. Lớp có 1 document → 409, message có "tài liệu"; document còn nguyên 100%
+  4. Lớp có 1 quiz DRAFT → 409, message có "quiz"; quiz DRAFT còn nguyên (kể cả nháp cũng chặn)
+  5. Lớp có 1 assignment DRAFT → 409, message có "assignment"; còn nguyên
+  6. Lớp có đủ 4 nhóm → 409 liệt kê ĐỦ cả 4 lý do; không cascade — member/document/quiz/assignment đều còn nguyên
+  7. Teacher ngoài lớp → 403; Student → 403; lớp không bị xóa
+  8. DELETE /classes/999999 → 404 NOT_FOUND
+  9. Không token → 401
+
+### Curl verification
+
+- Chưa chạy — backend port 8080 là instance demo của người dùng, không khởi động (theo yêu cầu).
+
+### Tổng hợp
+
+| Step | Trạng thái |
+|------|-----------|
+| CL-05.01 (4 nhóm + FK) | PASS |
+| CL-05.02 (lock + kiểm trong transaction + hard delete) | PASS |
+| CL-05.03 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
+| CL-05.04 (bảo toàn dữ liệu phụ thuộc) | PASS (assert trong test: không cascade) |
+| Ca cạnh tranh thật | Chưa chạy — chờ DOC-01/QZ-01/AS-01 (Sprint 2) |
+| **CL-05 (backend)** | **PASS** |
