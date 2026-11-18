@@ -520,3 +520,46 @@ File: `frontend/src/components/Layout.jsx`
 | AU-04.04 | PASS (cơ chế dùng chung đã định nghĩa) |
 | AU-04.05 | PASS (test) / curl: chưa chạy (cần restart backend) |
 | **AU-04 (backend)** | **PASS** |
+
+## AU-03 (backend) — Đăng xuất vô hiệu hóa JWT — 2026-11-18 09:33:55 (UTC+0700)
+
+### Phạm vi
+- AU-03.03 + AU-03.05 (bỏ AU-03.01/03.02/03.04 — frontend: reload phiên, xử lý hết hạn, nút logout).
+- Files: `user/AuthService.java` (thêm logout()), `user/AuthController.java` (thêm POST /auth/logout), `user/dto/LogoutResponse.java` (mới), `test/.../AuthLogoutIntegrationTest.java` (mới, 4 tests). Không sửa SecurityConfig (logout nằm ngoài permitAll, đúng yêu cầu).
+
+### AU-03.03 — POST /api/v1/auth/logout
+- Route có JWT: CurrentUser.get() → bumpTokenVersion() → save → 200 {"message":"Đã đăng xuất"}.
+- Mọi JWT cũ tự vô hiệu vì JwtAuthFilter so tokenVersion lệch → 401 (U-12).
+
+### Kết quả test (mvn test, 2026-11-18T02:33:55Z) — phần AU-03
+- AuthLogoutIntegrationTest 4/4 pass (server thật RANDOM_PORT): (1) logout → 200 + DB token_version 1→2; (2) JWT cũ sau logout → 401 UNAUTHORIZED ngay (TC-AU-03-01 phần backend); (3) login lại bằng mật khẩu cũ → 200, token mới claim tokenVersion=2 và qua filter (GET /users/me → 200); (4) logout không token → 401.
+- Lưu ý kỹ thuật: TestRestTemplate mặc định (JDK HttpURLConnection) không đọc được response 401 của POST ("cannot retry ... streaming mode") nên test dùng `JdkClientHttpRequestFactory`.
+
+### Curl verification
+- Chưa chạy — backend port 8080 vẫn chạy code cũ (theo yêu cầu không restart).
+
+## AU-05 (backend) — Xem/sửa hồ sơ — 2026-11-18 09:33:55 (UTC+0700)
+
+### Phạm vi
+- AU-05.01 → AU-05.03 (bỏ AU-05.04 — nối màn hình frontend).
+- Files MỚI (không đụng AuthController/AuthService ngoài logout của AU-03): `user/UserController.java`, `user/dto/UpdateProfileRequest.java`, `test/.../UserProfileIntegrationTest.java` (5 tests).
+
+### AU-05.01 — GET /users/me
+- Trả UserResponse.from(CurrentUser.get()) — chỉ dữ liệu của chính người gọi, không nhận id từ URL, không có hash.
+
+### AU-05.02/03 — PUT /users/me
+- DTO chỉ chứa displayName; validate §5.1 (bắt buộc, 2–100, trim) → lỗi 400 fieldErrors.displayName; username/role trong payload bị Jackson bỏ qua, không bao giờ đổi (AC-AU-05, TC-AU-05-02).
+
+### Kết quả test (mvn test, 2026-11-18T02:33:55Z) — phần AU-05
+- UserProfileIntegrationTest 5/5 pass: (1) GET không token → 401; (2) GET có token → 200 đúng user, đủ trường, không hash; (3) PUT "  New Name  " → 200, DB lưu "New Name" (trim); (4) PUT kèm username:"hack"/role:"TEACHER" → 200 nhưng DB username/role không đổi; (5) displayName null/rỗng/chỉ space/1 ký tự/101 ký tự → 400 fieldErrors.displayName.
+
+### Sửa test cũ hợp lệ
+- `JwtAuthFilterIntegrationTest.validTokenPassesFilter_not401` đổi route kiểm chứng từ /users/me sang /nonexistent (vì /users/me đã tồn tại từ AU-05 và trả 200) — vẫn expect 404 để chứng minh pass filter. Không phải test giả.
+
+### Tổng hợp mvn test
+- **48 tests, 0 failures, 0 errors — BUILD SUCCESS** (39 cũ + 4 AU-03 + 5 AU-05).
+
+| Case | Trạng thái |
+|------|-----------|
+| AU-03 (backend) | PASS |
+| AU-05 (backend) | PASS |

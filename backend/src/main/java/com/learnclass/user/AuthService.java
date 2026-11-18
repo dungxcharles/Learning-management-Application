@@ -1,6 +1,7 @@
 package com.learnclass.user;
 
 import com.learnclass.common.BusinessException;
+import com.learnclass.common.CurrentUser;
 import com.learnclass.config.JwtService;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.LoginResponse;
@@ -106,6 +107,17 @@ public class AuthService {
 
         String token = jwtService.issueToken(user);
         return new LoginResponse(token, UserResponse.from(user));
+    }
+
+    /**
+     * AU-03.03 — logout: bump tokenVersion của user hiện tại. Mọi JWT đã phát hành
+     * trước đó tự vô hiệu vì JwtAuthFilter so claim tokenVersion lệch → 401 (U-12).
+     */
+    @Transactional
+    public void logout() {
+        User user = CurrentUser.get();
+        user.bumpTokenVersion();
+        userRepository.save(user);
     }
 
     private Map<String, String> validate(RegisterRequest req) {

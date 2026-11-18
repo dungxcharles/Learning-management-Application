@@ -111,3 +111,17 @@ Next action: AU-04 (JWT filter + phân quyền backend)
 **AU-04 (backend) HOÀN TẤT**
 
 Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song song được
+
+---
+
+- AU-03 (backend: logout bump token_version, AU-03.03+03.05): PASS - 2026-11-18 09:33:55 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#au-03-backend](evidence/sprint-1.md#au-03-backend)
+  - POST /auth/logout (có JWT) → 200 + token_version 1→2; JWT cũ → 401 ngay; login lại được token mới tokenVersion=2. 4/4 tests pass. AU-03.01/02/04 là frontend.
+- AU-05 (backend: GET/PUT /users/me, AU-05.01→03): PASS - 2026-11-18 09:33:55 (UTC+0700)
+  - Evidence: [evidence/sprint-1.md#au-05-backend](evidence/sprint-1.md#au-05-backend)
+  - GET /users/me trả đúng user hiện tại không hash; PUT chỉ đổi displayName (validate §5.1, trim), username/role trong payload bị bỏ qua. 5/5 tests pass. AU-05.04 là frontend.
+  - Tổng mvn test: 48/48 pass. Curl port 8080: chưa chạy (backend code cũ, không restart theo yêu cầu).
+
+**AU-03 + AU-05 (backend) HOÀN TẤT**
+
+Next action: AU-06 (đổi mật khẩu: PUT /users/me/password — cần cả AU-03 lẫn AU-05)

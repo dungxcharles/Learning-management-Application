@@ -69,7 +69,8 @@ class JwtAuthFilterIntegrationTest {
 
     private ResponseEntity<String> getProtected(String token) {
         HttpHeaders h = token == null ? new HttpHeaders() : bearer(token);
-        return rest.exchange(base() + "/users/me", HttpMethod.GET, new HttpEntity<>(h), String.class);
+        // Dùng route không tồn tại thật: /users/me đã có từ AU-05 nên không còn 404 nữa
+        return rest.exchange(base() + "/nonexistent", HttpMethod.GET, new HttpEntity<>(h), String.class);
     }
 
     @Test
@@ -113,8 +114,9 @@ class JwtAuthFilterIntegrationTest {
         User u = seed();
         String token = jwtService.issueToken(u);
         ResponseEntity<String> res = getProtected(token);
-        // /users/me chưa có route (AU-05) → 404 chứng minh request đã đi qua filter
-        assertEquals(404, res.getStatusCode().value(), "Expected 404 (route chưa tồn tại), got: " + res.getStatusCode());
+        // Route không tồn tại (/nonexistent) → 404 chứng minh request đã đi qua filter.
+        // (Lúc AU-04 test này dùng /users/me; từ AU-05 route đó trả 200 nên đổi sang /nonexistent.)
+        assertEquals(404, res.getStatusCode().value(), "Expected 404 (route không tồn tại), got: " + res.getStatusCode());
     }
 
     @Test
