@@ -686,3 +686,49 @@ File: `frontend/src/components/Layout.jsx`
 | CL-03.03 | PASS |
 | CL-03.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-03 (backend)** | **PASS** |
+
+## CL-02 (backend) — Danh sách, chi tiết và sửa lớp — 2026-11-18 16:53:23 (UTC+0700)
+
+- Phạm vi: `backend/src/main/java/com/learnclass/classes/` (mới: dto/ClassListItemResponse, dto/ClassDetailResponse, dto/MemberResponse; sửa: ClassMemberRepository +2 query, ClassService +listClasses/getClassDetail/getMembers/updateClass/requireClassOwner + hàm validate chung, ClassController +4 endpoint; inject thêm UserRepository để lấy teacherName) và `backend/src/test/java/com/learnclass/classes/ClassViewsIntegrationTest.java`. Không đụng ngoài scope (Spec/frontend/schema.sql/docs/api.md/user/config/common không sửa; Clazz/ClassMember entity giữ nguyên).
+- CL-02.01 — GET /classes theo vai trò:
+  | Vai trò | Kết quả |
+  |---|---|
+  | Teacher | các lớp SỞ HỮU (`findByTeacherIdOrderByCreatedAtDesc`): id, name, description, joinCode, createdAt |
+  | Student | các lớp ĐÃ THAM GIA (qua class_member, joinedAt mới nhất trước): id, name, description, createdAt, joinedAt — KHÔNG joinCode (U-14) |
+  - Các DTO response dùng `@JsonInclude(NON_NULL)` nên field không áp dụng thì không xuất hiện trong JSON (student không nhận key joinCode trong JSON).
+- CL-02.02 — GET /classes/{id} + GET /classes/{id}/members (ma trận §4.2, U-14):
+  | Vai trò | GET /classes/{id} | GET /classes/{id}/members |
+  |---|---|---|
+  | Teacher CHỦ lớp | đầy đủ: id, name, description, joinCode, teacherId, teacherName, createdAt | 200: [{id, username, displayName, joinedAt}] theo joinedAt |
+  | Student THÀNH VIÊN | thông tin chung + teacherName, KHÔNG joinCode/teacherId | 403 FORBIDDEN (U-14) |
+  | Teacher khác / Student ngoài lớp | 403 FORBIDDEN, KHÔNG trả dữ liệu lớp (TC-AU-04-01 ĐẠT tại đây — test `outsiderGets403_andNoClassData_TC_AU_04_01`) | 403 |
+  | Lớp không tồn tại | 404 NOT_FOUND | 404 |
+- CL-02.03 — PUT /classes/{id}: chỉ chủ lớp (requireClassOwner); validation như CL-01 (name 3–150 trim, description ≤5000) → 400 fieldErrors; thành công → 200 ClassResponse mới, GET lại phản ánh ngay. `requireClassOwner` chính là "điểm gắn kiểm chủ lớp" mà AU-04.04 đã hẹn — javadoc ghi rõ sẽ tái dùng cho DOC/QZ/AS/LP.
+- CL-02.04 — Frontend: BỎ QUA, đã ghi vào CURRENT.md "Việc còn lại".
+
+### Kết quả test mvn test (2026-11-18T09:53:23Z)
+
+- **77 tests, 0 failures, 0 errors — BUILD SUCCESS** (68 cũ + 9 mới ClassViewsIntegrationTest, server thật RANDOM_PORT); chạy 2 lần liên tiếp đều xanh:
+  1. Teacher A tạo 2 lớp → GET /classes của A đúng 2 lớp kèm joinCode ^[A-Z0-9]{6}$; Teacher B chỉ thấy 1 lớp của mình (TC-CL-02-01)
+  2. Student đã join → GET /classes có joinedAt, raw JSON KHÔNG chứa key "joinCode" (U-14)
+  3. GET /classes/{id}: owner đủ trường incl joinCode + teacherName; student member thấy thông tin chung + teacherName, không joinCode (AC-CL-02)
+  4. GET /classes/{id}/members: owner 200 kèm {username, displayName, joinedAt} của S; student thành viên → 403 (U-14)
+  5. PUT của owner → 200, GET lại thấy tên/mô tả mới; Teacher khác và Student PUT → 403, DB không đổi
+  6. TC-AU-04-01: Teacher ngoài lớp GET/PUT/members → 403 FORBIDDEN, body không chứa tên lớp hay mã; Student ngoài lớp GET → 403
+  7. PUT name rỗng / 2 ký tự / toàn space → 400 fieldErrors.name
+  8. GET /classes/999999 → 404 NOT_FOUND
+  9. Không token → 401 cả 4 route
+
+### Curl verification
+
+- Chưa chạy — backend port 8080 đang dừng (theo yêu cầu không khởi động).
+
+### Tổng hợp
+
+| Step | Trạng thái |
+|------|-----------|
+| CL-02.01 | PASS |
+| CL-02.02 | PASS (TC-AU-04-01 ĐẠT tại đây) |
+| CL-02.03 | PASS |
+| CL-02.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
+| **CL-02 (backend)** | **PASS** |

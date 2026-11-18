@@ -1,13 +1,17 @@
 package com.learnclass.classes;
 
+import com.learnclass.classes.dto.ClassDetailResponse;
+import com.learnclass.classes.dto.ClassListItemResponse;
 import com.learnclass.classes.dto.ClassResponse;
 import com.learnclass.classes.dto.CreateClassRequest;
 import com.learnclass.classes.dto.JoinClassRequest;
 import com.learnclass.classes.dto.JoinClassResponse;
+import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
+import com.learnclass.user.UserRepository;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -16,7 +20,10 @@ import org.springframework.transaction.support.TransactionTemplate;
 
 import java.security.SecureRandom;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -40,13 +47,16 @@ public class ClassService {
 
     private final ClassRepository classRepository;
     private final ClassMemberRepository memberRepository;
+    private final UserRepository userRepository;
     private final TransactionTemplate txTemplate;
 
     public ClassService(ClassRepository classRepository,
                         ClassMemberRepository memberRepository,
+                        UserRepository userRepository,
                         PlatformTransactionManager txManager) {
         this.classRepository = classRepository;
         this.memberRepository = memberRepository;
+        this.userRepository = userRepository;
         this.txTemplate = new TransactionTemplate(txManager);
     }
 
@@ -58,21 +68,13 @@ public class ClassService {
         }
         User teacher = CurrentUser.get();
 
-        // Validation §5.1
-        Map<String, String> errors = new LinkedHashMap<>();
-        String name = req.name() == null ? null : req.name().trim();
-        if (name == null || name.isEmpty()) {
-            errors.put("name", "Tên lớp không được để trống");
-        } else if (name.length() < 3 || name.length() > 150) {
-            errors.put("name", "Tên lớp phải từ 3 đến 150 ký tự");
-        }
-        String description = req.description() == null ? null : req.description().trim();
-        if (description != null && description.length() > 5000) {
-            errors.put("description", "Mô tả tối đa 5000 ký tự");
-        }
+        // Validation §5.1 (dùng chung với CL-02.03 update)
+        Map<String, String> errors = validateClassFields(req.name(), req.description());
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
+        String name = req.name().trim();
+        String description = req.description() == null ? null : req.description().trim();
 
         // CL-01.03: sinh mã duy nhất, race → unique constraint → thử lại
         for (int attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
@@ -148,5 +150,132 @@ public class ClassService {
                     .orElseThrow(() -> new BusinessException(500, "INTERNAL_ERROR", "Lỗi đồng thời khi tham gia lớp"));
             return JoinClassResponse.of(clazz, winner);
         }
+    }
+
+    // ================= CL-02 — danh sách / chi tiết / sửa lớp =================
+
+    /**
+     * Validation §5.1 dùng chung cho tạo lớp (CL-01) và sửa lớp (CL-02.03):
+     * name bắt buộc 3–150 sau trim; description tùy chọn ≤ 5000.
+     */
+    private static Map<String, String> validateClassFields(String rawName, String rawDescription) {
+        Map<String, String> errors = new LinkedHashMap<>();
+        String name = rawName == null ? null : rawName.trim();
+        if (name == null || name.isEmpty()) {
+            errors.put("name", "Tên lớp không được để trống");
+        } else if (name.length() < 3 || name.length() > 150) {
+            errors.put("name", "Tên lớp phải từ 3 đến 150 ký tự");
+        }
+        String description = rawDescription == null ? null : rawDescription.trim();
+        if (description != null && description.length() > 5000) {
+            errors.put("description", "Mô tả tối đa 5000 ký tự");
+        }
+        return errors;
+    }
+
+    /**
+     * CL-02.01 — GET /classes theo vai trò:
+     * - Teacher: các lớp SỞ HỮU (kèm joinCode).
+     * - Student: các lớp ĐÃ THAM GIA (kèm joinedAt của mình, KHÔNG joinCode — U-14).
+     */
+    @Transactional(readOnly = true)
+    public List<ClassListItemResponse> listClasses() {
+        User user = CurrentUser.get();
+        if (user.getRole() == Role.TEACHER) {
+            return classRepository.findByTeacherIdOrderByCreatedAtDesc(user.getId())
+                    .stream().map(ClassListItemResponse::forOwner).toList();
+        }
+        List<ClassMember> memberships = memberRepository.findByStudentIdOrderByJoinedAtDesc(user.getId());
+        Map<Long, Clazz> classesById = new HashMap<>();
+        classRepository.findAllById(memberships.stream().map(ClassMember::getClassId).toList())
+                .forEach(c -> classesById.put(c.getId(), c));
+        List<ClassListItemResponse> result = new ArrayList<>();
+        for (ClassMember m : memberships) {
+            Clazz c = classesById.get(m.getClassId());
+            if (c != null) {
+                result.add(ClassListItemResponse.forMember(c, m));
+            }
+        }
+        return result;
+    }
+
+    /**
+     * CL-02.02 — GET /classes/{id} theo vai trò (ma trận §4.2 "Xem thông tin chung của lớp"):
+     * - Teacher CHỦ lớp: đầy đủ (kèm joinCode, teacherId, teacherName).
+     * - Student THÀNH VIÊN: thông tin chung + teacherName, KHÔNG joinCode (U-14, AC-CL-02).
+     * - Teacher khác / Student ngoài lớp: 403, KHÔNG trả dữ liệu (TC-AU-04-01).
+     * - Lớp không tồn tại: 404.
+     */
+    @Transactional(readOnly = true)
+    public ClassDetailResponse getClassDetail(Long classId) {
+        Clazz clazz = classRepository.findById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        User user = CurrentUser.get();
+        String teacherName = userRepository.findById(clazz.getTeacherId())
+                .map(User::getDisplayName).orElse(null);
+        if (isClassOwner(clazz, user)) {
+            return ClassDetailResponse.forOwner(clazz, teacherName);
+        }
+        if (user.getRole() == Role.STUDENT
+                && memberRepository.existsByClassIdAndStudentId(classId, user.getId())) {
+            return ClassDetailResponse.forMember(clazz, teacherName);
+        }
+        throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền xem lớp học này");
+    }
+
+    /**
+     * CL-02.02 — GET /classes/{id}/members: CHỈ Teacher chủ lớp (U-14 — Student kể cả
+     * thành viên cũng 403). Trả {id, username, displayName, joinedAt} theo joinedAt.
+     */
+    @Transactional(readOnly = true)
+    public List<MemberResponse> getMembers(Long classId) {
+        requireClassOwner(classId);
+        List<ClassMember> members = memberRepository.findByClassIdOrderByJoinedAtAsc(classId);
+        Map<Long, User> usersById = new HashMap<>();
+        userRepository.findAllById(members.stream().map(ClassMember::getStudentId).toList())
+                .forEach(u -> usersById.put(u.getId(), u));
+        List<MemberResponse> result = new ArrayList<>();
+        for (ClassMember m : members) {
+            User u = usersById.get(m.getStudentId());
+            if (u != null) {
+                result.add(MemberResponse.of(u, m));
+            }
+        }
+        return result;
+    }
+
+    /**
+     * CL-02.03 — PUT /classes/{id}: chỉ Teacher CHỦ lớp được sửa; validation như CL-01
+     * (name 3–150 trim, description ≤ 5000) → 400 fieldErrors. Thành công → 200 ClassResponse mới.
+     */
+    @Transactional
+    public ClassResponse updateClass(Long classId, CreateClassRequest req) {
+        Clazz clazz = requireClassOwner(classId);
+        Map<String, String> errors = validateClassFields(req.name(), req.description());
+        if (!errors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        }
+        clazz.setName(req.name().trim());
+        clazz.setDescription(req.description() == null ? null : req.description().trim());
+        return ClassResponse.from(classRepository.save(clazz));
+    }
+
+    /**
+     * Điểm gắn kiểm "chủ lớp" mà AU-04.04 đã hẹn (ma trận §4.2, §11.10–11.11):
+     * chỉ Teacher sở hữu lớp mới qua được; Teacher ngoài lớp / Student → 403 FORBIDDEN,
+     * lớp không tồn tại → 404. Các case sau (DOC/QZ/AS/LP) tái sử dụng cơ chế này
+     * cho tài nguyên con của lớp.
+     */
+    private Clazz requireClassOwner(Long classId) {
+        Clazz clazz = classRepository.findById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (!isClassOwner(clazz, CurrentUser.get())) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Teacher chủ lớp mới có quyền này");
+        }
+        return clazz;
+    }
+
+    private static boolean isClassOwner(Clazz clazz, User user) {
+        return user.getRole() == Role.TEACHER && clazz.getTeacherId().equals(user.getId());
     }
 }
