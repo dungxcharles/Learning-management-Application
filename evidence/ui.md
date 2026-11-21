@@ -119,3 +119,40 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - Build: `npm run build` PASS 2 lần (170 modules, dist/index.html + assets, không lỗi, không thêm dependency).
 - Server: KHÔNG start/restart gì (8080 và 5173 đang chạy của người dùng).
 - Browser acceptance (đăng ký → F5 giữ phiên → tạo lớp → join → rời lớp): **Chưa chạy — chờ người duyệt trên trình duyệt** (TC-AU-03-01/02 bản đầy đủ cũng chờ duyệt trình duyệt).
+
+## DOC-01 — Upload tài liệu lớp — 2026-11-21 08:57 (UTC+07:00)
+
+- `documentService.uploadDocument` gửi multipart qua shared Axios client, để interceptor gắn JWT và chuẩn hóa lỗi §10.2. Response API được adapt sang shape mà Documents UI sử dụng.
+- `DocumentsTab` gửi form với trạng thái submitting/loading, giữ danh sách hiện tại nếu upload lỗi, thêm tài liệu mới sau 201; hiển thị lỗi validation tiếng Anh từ `constants/strings.js`.
+- Không thêm dependency, không thay service quiz/assignment/progress, không thêm icon ngoài `AssetImage` hiện có.
+- `npm run build`: PASS (Vite 5.4.21, 170 modules).
+- Browser acceptance `TC-FE-DOC-01-01..04` và `TC-FE-VIS-02-03..04`: **Chưa chạy — chờ người duyệt trình duyệt**.
+
+## DOC-02 — Danh sách tài liệu từ API — 2026-11-21 09:05 (UTC+07:00)
+
+- Documents tab tải danh sách qua `documentService.getDocuments(classId)` và shared Axios; không đọc DB mock cho danh sách.
+- Bảng hiển thị Title, Description, file type, original filename, size và date posted; empty/loading states hiện có được giữ.
+- `npm run build`: PASS (170 modules). Browser checks `TC-FE-DOC-01-02`, `TC-FE-DOC-01-04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — chờ người duyệt trình duyệt**.
+
+## DOC-03 — Download tài liệu riêng tư — 2026-11-21 09:10 (UTC+07:00)
+
+- Nút file name và menu Download gọi `documentService.downloadDocument`, tải blob qua API có JWT; lỗi auth/quyền dùng shared Axios interceptor và toast.
+- Tên tải lấy từ `originalFileName` metadata gốc; không mở đường dẫn public hay nội dung giả. Backend trả UTF-8 `filename*`.
+- `npm run build`: PASS (170 modules). Browser `TC-FE-DOC-01-02`, `TC-FE-VIS-02-03`: **Chưa chạy — chờ người duyệt trình duyệt**.
+
+## DOC-04 — Sửa metadata/thay file — 2026-11-21 09:14 (UTC+07:00)
+
+- Form Edit gửi `PUT` multipart qua `documentService.updateDocument`; chọn file là tùy chọn. Lỗi backend map thành thông báo tiếng Anh, danh sách refresh chỉ sau phản hồi thành công.
+- `npm run build`: PASS (170 modules). Browser `TC-FE-DOC-01-03`: **Chưa chạy — chờ người duyệt trình duyệt**.
+
+## DOC-05 — Xóa và thu hồi tài liệu — 2026-11-21 09:18 (UTC+07:00)
+
+- ConfirmModal hiện có được giữ; xác nhận gọi `documentService.deleteDocument`, chỉ refresh danh sách khi DELETE thành công; hủy modal không gửi request.
+- `npm run build`: PASS (170 modules). Browser `TC-FE-DOC-01-02/04`, `TC-FE-VIS-02-03/04`: **Chưa chạy — chờ người duyệt trình duyệt**.
+
+## DOC follow-up — 2026-11-21 10:02 (UTC+07:00)
+
+- `AttachButton` xóa file cũ khỏi lựa chọn khi file mới sai định dạng hoặc vượt giới hạn; form Documents nhận lỗi tiếng Anh và chặn gửi cho tới khi người dùng chọn file hợp lệ. Hủy hộp thoại chọn file không xóa lỗi đang chờ xử lý.
+- Lỗi tải danh sách và xóa tài liệu hiển thị chuỗi tiếng Anh từ `constants/strings.js`; không lộ thông báo backend.
+- Test tiện ích lựa chọn file: PASS 3/3. `npm run build`: PASS.
+- Browser acceptance `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — dừng sau backend test fail; không khởi động/restart server**.

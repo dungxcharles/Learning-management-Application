@@ -117,7 +117,7 @@ export default function DocumentRowMenu({
               onOpen(doc)
             }}
           >
-            {STRINGS.documents.menu.open}
+            {STRINGS.documents.menu.download}
           </button>
 
           <button

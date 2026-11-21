@@ -9,8 +9,10 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import com.learnclass.storage.FileStorageException;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -66,6 +68,22 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleUnreadable(HttpMessageNotReadableException ex) {
         return ResponseEntity.badRequest()
                 .body(ApiError.of(400, "BAD_REQUEST", "JSON không hợp lệ"));
+    }
+
+    /** File validation & storage errors → 400 or 413 (Spec §5.3, §10.2) */
+    @ExceptionHandler(FileStorageException.class)
+    public ResponseEntity<ApiError> handleFileStorage(FileStorageException ex) {
+        String code = ex.status() == 413 ? "PAYLOAD_TOO_LARGE" : "VALIDATION_ERROR";
+        return ResponseEntity.status(ex.status())
+                .body(ApiError.of(ex.status(), code, ex.getMessage(), Map.of("file", ex.getMessage())));
+    }
+
+    /** Spring multipart cap exceeded (> 10MB) → 413 (Spec §10.2, §5.3) */
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<ApiError> handleMaxUploadSize(MaxUploadSizeExceededException ex) {
+        String msg = "File vượt quá dung lượng tối đa 10 MB (10,485,760 bytes)";
+        return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE)
+                .body(ApiError.of(413, "PAYLOAD_TOO_LARGE", msg, Map.of("file", msg)));
     }
 
     /** Catch-all → 500 */

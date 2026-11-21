@@ -50,6 +50,16 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 | PUT/DELETE | `/documents/{id}` | DOC-04 edit/replace file (atomic, old file kept on failure); DOC-05 delete + purge file |
 | GET | `/documents/{id}/download` | DOC-03 stream with original name; 403 outside class |
 
+`POST /classes/{id}/documents` accepts multipart fields `title` (required, 3–200 characters after trim), `description` (optional, up to 5,000 characters), and `file` (required; `.pdf`, `.docx`, `.txt`, matching MIME, 1–10,485,760 bytes). Only the class owner may upload. On `201 Created`, the response includes `id`, `classId`, `title`, `description`, `originalFileName`, `fileType`, `contentType`, `fileSize`, `createdAt`, and `updatedAt`; it never exposes `storedFilePath`. Validation errors use the standard §10.2 body, with file size excess returning `413 PAYLOAD_TOO_LARGE`.
+
+`GET /classes/{id}/documents` returns the same metadata fields as a JSON array, ordered by `createdAt` descending (then `id` descending). The class owner and current Student members may list documents; unauthenticated requests return `401`, and non-members/non-owner Teachers receive `403`.
+
+`GET /documents/{id}/download` streams the current stored bytes as `application/octet-stream` after checking class-owner or Student-member access. It returns `Content-Disposition: attachment` with the original filename encoded using `filename*=UTF-8''...`; unauthorized requests return `401`/`403`, and missing documents/files return `404`.
+
+`PUT /documents/{id}` accepts multipart `title`, `description`, and optional `file`. Metadata-only updates keep the current file. A replacement is validated and written first; the DB pointer/metadata change is transactional, the new file is removed on rollback, and the previous file is deleted only after commit.
+
+`DELETE /documents/{id}` is owner-only. It deletes the row transactionally and removes the physical file only after commit; subsequent list omits the row and download by the old ID returns `404`.
+
 ### QZ — quiz
 | Method | Path | Summary |
 | :--- | :--- | :--- |

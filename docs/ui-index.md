@@ -62,6 +62,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Danh sách lớp học (`/classes`) | `pages/ClassListPage.jsx` | `default` (ClassListPage) | `classService`, `authService` | FE-VIS-02.01 |
 | Khung chi tiết lớp (`/classes/:id/*`) | `pages/ClassDetailPage.jsx` | `default` (ClassDetailPage) | `classService`, `authService` | FE-VIS-02.02 |
 | Tab Tài liệu lớp học | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | FE-VIS-02.03 |
+| Danh sách/bảng tài liệu | `components/DocumentList.jsx` | `default` (DocumentList) | `documentService`, `useToast` | DOC-02.03, DOC-03.04 |
+| Menu thao tác tài liệu | `components/DocumentRowMenu.jsx` | `default` (DocumentRowMenu) | callback từ `DocumentList` | DOC-03.04, DOC-04.04, DOC-05.03 |
 | Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService` | FE-VIS-04.01 |
 | Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService` | FE-VIS-04.02 |
 | Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService` | FE-VIS-04.03 |
@@ -79,7 +81,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 |---|---|---|---|---|
 | Tài khoản & Phiên | `services/authService.js` | `login`, `demoLogin`, `register`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 409 | FE-SET-01.06 |
 | Lớp học | `services/classService.js` | `getClasses`, `getClassById`, `createClass`, `updateClass`, `joinClass`, `deleteClass`, `getMembers`, `removeMember`, `leaveClass` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
-| Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument` | 400, 401, 403, 404 | FE-SET-01.06 |
+| Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument`, `openDocument` | 400, 401, 403, 404, 413 | DOC-01..DOC-05 |
 | Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `updateQuiz`, `publishQuiz`, `deleteQuiz`, `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
 | Bài tập | `services/assignmentService.js` | `getAssignments`, `getAssignmentById`, `createAssignment`, `updateAssignment`, `publishAssignment`, `deleteAssignment`, `getSubmissions`, `submitAssignment`, `gradeSubmission`, `downloadSubmission` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
 | Tiến độ | `services/progressService.js` | `getProgressItems`, `getItemProgress` | 401, 403, 404 | FE-SET-01.06 |
@@ -93,6 +95,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Trang Welcome | `constants/strings.js` | `STRINGS.welcome` | FE-SET-01.02 |
 | Lời chứng thực mẫu | `constants/sampleTestimonials.js` | `SAMPLE_TESTIMONIALS` | FE-WEL-07.01 |
 | Dùng chung | `constants/strings.js` | `STRINGS.common` | FE-SET-01.02 |
+| Tài liệu | `constants/strings.js` | `STRINGS.documents` | DOC-01..DOC-05 |
 | Xác thực & Hồ sơ | `constants/strings.js` | `STRINGS.auth` | FE-SET-01.02 |
 | Lớp học | `constants/strings.js` | `STRINGS.classes` | FE-SET-01.02 |
 | Tài liệu | `constants/strings.js` | `STRINGS.documents` | FE-SET-01.02 |

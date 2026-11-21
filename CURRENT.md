@@ -1,7 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-18 (UTC+07:00)
-- **Nhánh làm việc:** `main`
+- **Cập nhật:** 2026-11-21 10:02 (UTC+07:00)
+- **Nhánh làm việc:** `feature/docs`
+- **Phiên hiện tại (bắt đầu 2026-11-21 10:00):** Follow-up sửa luồng chọn file AttachButton và lỗi DocumentsTab. Sửa xong; frontend unit test 3/3 PASS, `npm run build` PASS. `mvn test` lượt 1 FAIL: DB connection attempt failed, 108 tests run / 0 failures / 95 errors khi Spring contexts không khởi tạo; lượt 2 dừng theo quy trình. Browser acceptance TC-FE-DOC-01-01..04 và TC-FE-VIS-02-03..04 **Chưa chạy — dừng sau phép kiểm backend không đạt; không khởi động/restart server**. Evidence: [evidence/sprint-1.md#doc-follow-up-2026-11-21](evidence/sprint-1.md#doc-follow-up-2026-11-21), [evidence/ui.md#doc-follow-up-2026-11-21](evidence/ui.md#doc-follow-up-2026-11-21). Next action: khôi phục khả năng kết nối test tới PostgreSQL/Docker rồi chạy lại `mvn test` hai lượt; sau khi đạt mới tiếp tục browser acceptance.
 - **Trạng thái:** Đã bàn giao roadmap, plan, bộ test tham chiếu và quy tắc cập nhật theo phiên. Chưa chạy các kịch bản trên ứng dụng.
 
 ## Ngữ cảnh cần đọc

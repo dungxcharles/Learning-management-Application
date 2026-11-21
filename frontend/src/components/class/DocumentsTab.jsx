@@ -36,6 +36,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const [selectedFile, setSelectedFile] = useState(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [fileSelectionError, setFileSelectionError] = useState('')
 
   // Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -47,7 +48,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
       const data = await documentService.getDocuments(classId)
       setDocuments(data || [])
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load documents.' })
+      showToast({ type: 'error', message: STRINGS.documents.errors.loadFailed })
     } finally {
       setLoading(false)
     }
@@ -63,6 +64,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setDescription('')
     setSelectedFile(null)
     setError('')
+    setFileSelectionError('')
     setShowModal(true)
   }
 
@@ -72,6 +74,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setDescription(doc.description || '')
     setSelectedFile(null)
     setError('')
+    setFileSelectionError('')
     setShowModal(true)
   }
 
@@ -81,6 +84,11 @@ export default function DocumentsTab({ classId, isTeacher }) {
 
     if (!title.trim()) {
       setError(STRINGS.documents.errors.titleRequired)
+      return
+    }
+
+    if (fileSelectionError) {
+      setError(fileSelectionError)
       return
     }
 
@@ -99,17 +107,26 @@ export default function DocumentsTab({ classId, isTeacher }) {
         })
         showToast({ type: 'success', message: 'Document updated successfully.' })
       } else {
-        await documentService.uploadDocument(classId, {
+        const created = await documentService.uploadDocument(classId, {
           title: title.trim(),
           description: description?.trim() || '',
           file: selectedFile,
         })
+        setDocuments((current) => [created, ...current.filter((doc) => doc.id !== created.id)])
         showToast({ type: 'success', message: 'Document uploaded successfully.' })
       }
       setShowModal(false)
-      loadDocs()
+      if (editingDoc) loadDocs()
     } catch (err) {
-      setError(err.message || 'Failed to save document.')
+      const field = Object.keys(err.fieldErrors || {})[0]
+      const fieldMessage = field === 'title'
+        ? STRINGS.documents.errors.titleInvalid
+        : field === 'description'
+          ? STRINGS.documents.errors.descriptionTooLong
+          : field === 'file'
+            ? (err.status === 413 ? STRINGS.documents.errors.fileSizeExceeded : STRINGS.documents.errors.fileTypeInvalid)
+            : null
+      setError(fieldMessage || STRINGS.documents.errors.uploadFailed)
     } finally {
       setSubmitting(false)
     }
@@ -124,31 +141,9 @@ export default function DocumentsTab({ classId, isTeacher }) {
       setDeleteTarget(null)
       loadDocs()
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to delete document.' })
+      showToast({ type: 'error', message: STRINGS.documents.errors.deleteFailed })
     } finally {
       setDeleteLoading(false)
-    }
-  }
-
-  const handleFileChange = (e) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-
-    const ext = file.name.slice(((file.name.lastIndexOf('.') - 1) >>> 0) + 2).toLowerCase()
-    if (!['pdf', 'docx', 'txt'].includes(ext)) {
-      setError(STRINGS.documents.errors.fileTypeInvalid)
-      return
-    }
-
-    if (file.size > 10 * 1024 * 1024) {
-      setError(STRINGS.documents.errors.fileSizeExceeded)
-      return
-    }
-
-    setSelectedFile(file)
-    setError('')
-    if (!title && !editingDoc) {
-      setTitle(file.name.replace(/\.[^/.]+$/, ''))
     }
   }
 
@@ -238,12 +233,19 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   existingFileName={editingDoc ? (editingDoc.originalFilename || editingDoc.title) : undefined}
                   onSelect={(file) => {
                     setSelectedFile(file)
-                    setError('')
-                    if (!title && !editingDoc) {
+                    if (file && !title && !editingDoc) {
                       setTitle(file.name.replace(/\.[^/.]+$/, ''))
                     }
                   }}
-                  onRemove={() => setSelectedFile(null)}
+                  onValidationChange={(message) => {
+                    setFileSelectionError(message)
+                    setError(message)
+                  }}
+                  onRemove={() => {
+                    setSelectedFile(null)
+                    setFileSelectionError('')
+                    setError('')
+                  }}
                   accept=".pdf,.docx,.txt"
                   maxSizeMB={10}
                   helper={STRINGS.documents.supportedFormats || 'Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.'}
