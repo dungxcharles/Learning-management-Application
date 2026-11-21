@@ -156,3 +156,21 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - Lỗi tải danh sách và xóa tài liệu hiển thị chuỗi tiếng Anh từ `constants/strings.js`; không lộ thông báo backend.
 - Test tiện ích lựa chọn file: PASS 3/3. `npm run build`: PASS.
 - Browser acceptance `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — dừng sau backend test fail; không khởi động/restart server**.
+
+## DOC bug upload MIME — 2026-11-21 23:15 (UTC+07:00)
+
+Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy trên UI thật (nhánh `feature/docs`, backend 8080 + Vite 5173 đang chạy).
+
+- **Triệu chứng:** Teacher chủ lớp (phucnguyen, lớp "Toán" id 446) upload lần lượt file PDF, TXT, DOCX qua UI — cả ba đều fail, modal hiện đỏ "Only PDF, DOCX, and TXT files are supported." (khớp nhánh catch map `fieldErrors.file` + status 400 → `fileTypeInvalid`).
+- **Vết tích:** DB không có document nào trong lớp 446, thư mục `backend/uploads/` không có file mới từ các lần upload — request chết ở `FileValidator` (trước khi ghi file).
+- **Chẩn đoán:** backend + proxy đều đúng — reviewer upload bằng curl cả 3 loại (PDF id 73, TXT id 74, DOCX id 75 vào lớp test 447, qua cả 8080 trực tiếp lẫn proxy 5173) đều 201/200 thành công. Curl gửi MIME `application/octet-stream` cho file .pdf → backend trả đúng 400 "Kiểu MIME 'application/octet-stream' không khớp với phần mở rộng .pdf". Kết luận: browser trên Windows máy người duyệt gửi MIME sai (`application/octet-stream`/rỗng) cho cả .pdf/.docx/.txt — do app chiếm file association trong registry mà không có mục "Content Type".
+- **Sửa (frontend, `src/services/documentService.js`):** thêm `DOC_MIME_BY_EXT` + hàm `withDocMime(file)` — chuẩn hóa MIME theo extension (.pdf→application/pdf, .docx→vnd.openxmlformats..., .txt→text/plain) trước khi append vào FormData, áp cho cả `uploadDocument` và `updateDocument`. Extension đã được lọc client-side sẵn (AttachButton accept .pdf,.docx,.txt), backend giữ nguyên kiểm tra extension+MIME §5.3 — không giảm an toàn.
+- **Verify sau sửa:** `npm run build` PASS, `npm run test:documents` 3/3 pass. **Retest trên browser: Chưa chạy — chờ người duyệt upload lại sau fix (Vite HMR tự nạp).**
+- **Trạng thái:** fix CHƯA COMMIT — chờ retest của người duyệt xong rồi commit cùng.
+
+### Kết luận bug upload MIME — 2026-11-21 23:40 (UTC+07:00)
+
+- **Retest bởi người duyệt sau fix `withDocMime`: ĐẠT** — file PDF/TXT/DOCX ở các vị trí bình thường upload thành công qua UI. Fix MIME có hiệu lực.
+- **Phát hiện thêm:** các file trên Desktop của người duyệt vẫn fail "y hệt" — hóa ra là **file 0 byte** (người duyệt tạo file mới nhưng chưa ghi nội dung). Backend từ chối **đúng luật Spec §5.3** ("Không cho phép tải lên file rỗng (0 byte)") — không phải bug backend.
+- **Lỗ hổng UX đã sửa:** mọi lỗi `fieldErrors.file` 400 đều hiện chung một dòng "Only PDF, DOCX, and TXT files are supported." khiến file rỗng bị hiểu nhầm là sai định dạng. Fix: thêm check `candidate.size === 0` trong `resolveFileSelection` (`documentFileSelection.js`) → lỗi `fileEmpty` hiện **ngay lúc chọn file** với thông điệp riêng "File is empty. Please select a file with content." (`strings.js`). Unit test mới "empty selection is rejected": 4/4 pass. `npm run build` PASS.
+- Trạng thái: cả 2 fix (MIME + empty file) CHƯA COMMIT — chờ người duyệt chạy nốt kịch bản acceptance còn lại.

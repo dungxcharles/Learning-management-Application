@@ -11,6 +11,9 @@ export function resolveFileSelection(currentFile, candidate, { accept, maxSizeMB
   if (!allowedExtensions.includes(extension)) {
     return { file: null, error: 'fileTypeInvalid' }
   }
+  if (candidate.size === 0) {
+    return { file: null, error: 'fileEmpty' }
+  }
   if (candidate.size > maxSizeMB * 1024 * 1024) {
     return { file: null, error: 'fileSizeExceeded' }
   }

@@ -912,3 +912,11 @@ Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayN
 - Full `mvn test` lượt 1: **FAIL** — 108 tests run, 0 failures, 95 errors do Spring integration contexts không kết nối được PostgreSQL (`The connection attempt failed`). Docker CLI cũng không truy cập được Docker Desktop engine trong môi trường thực thi. Theo quy trình dừng sau test fail, lượt 2 chưa chạy.
 - Browser acceptance `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — dừng sau phép kiểm backend không đạt; không khởi động/restart server**.
 - Kết quả follow-up: chưa nghiệm thu trọn gói; cần khôi phục kết nối test tới PostgreSQL, chạy đủ hai lượt backend tests, rồi tiếp tục browser acceptance.
+
+### DOC — verify chốt 2026-11-21
+
+- Bối cảnh lượt fail 10:02 (xem section "DOC follow-up — 2026-11-21 10:02" ở trên): Docker Desktop bị tắt → PostgreSQL không chạy → `mvn test` lượt 1: 108 tests run / 0 failures / 95 errors do Spring contexts không kết nối được DB ("The connection attempt failed"). Lượt sập đó để lại dữ liệu mồ côi trong DB; lượt chạy review đầu tiên sau đó vướng 6 lỗi FK ở ClassCreateIntegrationTest do rác đó — không phải lỗi code. Sau khi dọn sạch (DB về 0 dòng, bảng `users` trống — tài khoản demo đã mất, không tạo lại; người duyệt sẽ đăng ký qua UI), DB sạch hoàn toàn.
+- Trước khi verify lại: xóa 1 dòng import trùng `org.springframework.transaction.support.TransactionSynchronization` trong `backend/.../document/DocumentService.java` (xuất hiện 2 lần trong phần import).
+- Khôi phục môi trường: bật lại Docker Desktop, `docker compose up -d postgres` → container `learnclass-postgres` healthy, schema đủ 11 bảng, dữ liệu 0 dòng (đúng trạng thái đã dọn).
+- Verify chốt 2026-11-21 (UTC+07:00), sau commit DOC-01→DOC-05 trên nhánh `feature/docs` (HEAD 4c49dd3): `mvn test` **2 lượt liên tiếp đều 108/108 PASS** (0 failures, 0 errors, exit=0/BUILD SUCCESS cả 2 lượt). `npm run build`: PASS (170 modules). `npm run test:documents`: 3/3 pass.
+- Kết luận: commit DOC-01→DOC-05 **ĐẠT** automated acceptance (backend integration tests + frontend build/unit). Browser acceptance còn **Chưa chạy — chờ người duyệt trình duyệt** (TC-FE-DOC-01-01..04, TC-FE-VIS-02-03..04; kịch bản: đăng ký qua UI → tạo lớp → upload PDF → student join + tải → thay file → xóa tài liệu → xóa lớp). Không start/restart server 8080/5173 trong phiên verify này.

@@ -22,7 +22,6 @@ import org.springframework.transaction.support.TransactionSynchronization;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.io.IOException;
-import org.springframework.transaction.support.TransactionSynchronization;
 
 /**
  * DOC module service — Spec §7.3, §5.3, §8.4.

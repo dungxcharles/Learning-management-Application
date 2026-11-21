@@ -17,6 +17,12 @@ test('oversized selection clears a previously selected file', () => {
   assert.equal(result.error, 'fileSizeExceeded')
 })
 
+test('empty selection is rejected (Spec 5.3: no 0-byte file)', () => {
+  const result = resolveFileSelection(previousPdf, { name: 'blank.pdf', size: 0 }, options)
+  assert.equal(result.file, null)
+  assert.equal(result.error, 'fileEmpty')
+})
+
 test('valid selection replaces the previous file and cancel keeps it', () => {
   const replacement = { name: 'notes.txt', size: 20 }
   assert.deepEqual(resolveFileSelection(previousPdf, replacement, options), { file: replacement, error: null })

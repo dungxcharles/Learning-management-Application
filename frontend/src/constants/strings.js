@@ -416,6 +416,7 @@ export const STRINGS = {
       descriptionTooLong: 'Description must not exceed 5,000 characters.',
       fileRequired: 'Please select a file to upload.',
       fileTypeInvalid: 'Only PDF, DOCX, and TXT files are supported.',
+      fileEmpty: 'File is empty. Please select a file with content.',
       fileSizeExceeded: 'File size must not exceed 10 MB.',
       uploadFailed: 'The document could not be uploaded. Please try again.',
       downloadFailed: 'The document could not be downloaded. Please try again.',

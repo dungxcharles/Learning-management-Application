@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-21 10:02 (UTC+07:00)
+- **Cập nhật:** 2026-11-21 22:27 (UTC+07:00)
 - **Nhánh làm việc:** `feature/docs`
-- **Phiên hiện tại (bắt đầu 2026-11-21 10:00):** Follow-up sửa luồng chọn file AttachButton và lỗi DocumentsTab. Sửa xong; frontend unit test 3/3 PASS, `npm run build` PASS. `mvn test` lượt 1 FAIL: DB connection attempt failed, 108 tests run / 0 failures / 95 errors khi Spring contexts không khởi tạo; lượt 2 dừng theo quy trình. Browser acceptance TC-FE-DOC-01-01..04 và TC-FE-VIS-02-03..04 **Chưa chạy — dừng sau phép kiểm backend không đạt; không khởi động/restart server**. Evidence: [evidence/sprint-1.md#doc-follow-up-2026-11-21](evidence/sprint-1.md#doc-follow-up-2026-11-21), [evidence/ui.md#doc-follow-up-2026-11-21](evidence/ui.md#doc-follow-up-2026-11-21). Next action: khôi phục khả năng kết nối test tới PostgreSQL/Docker rồi chạy lại `mvn test` hai lượt; sau khi đạt mới tiếp tục browser acceptance.
+- **Phiên hiện tại (2026-11-21 23:40 UTC+07:00 — browser acceptance module DOC):** người duyệt chạy browser acceptance (phucnguyen TEACHER, lớp "Toán" id 446; tiendung STUDENT). **Bug TC-FE-DOC-01-01 (đã giải quyết xong 2 tầng):** (1) upload fail do browser Windows gửi MIME `application/octet-stream` → đã fix `withDocMime` chuẩn hóa MIME theo extension trong `documentService.js` — **retest ĐẠT** (file ở vị trí bình thường upload OK); (2) file 0 byte trên Desktop vẫn fail — backend từ chối **đúng §5.3**, lỗ hổng là UI báo nhầm "Only PDF, DOCX..." → đã thêm check `size === 0` trong `resolveFileSelection` + string `fileEmpty` ("File is empty...") hiện ngay lúc chọn file. Unit test 4/4 pass, `npm run build` PASS. **Cả 2 fix CHƯA COMMIT.** Evidence: [evidence/ui.md#doc-bug-upload-mime-2026-11-21](evidence/ui.md#doc-bug-upload-mime-2026-11-21). Next action: người duyệt chạy nốt kịch bản acceptance (student join + tải file → thay file → xóa tài liệu → xóa lớp) → commit cả 2 fix + docs → merge `feature/docs` → main (thủ công).
 - **Trạng thái:** Đã bàn giao roadmap, plan, bộ test tham chiếu và quy tắc cập nhật theo phiên. Chưa chạy các kịch bản trên ứng dụng.
 
 ## Ngữ cảnh cần đọc
@@ -125,14 +125,14 @@ Next action: AU-03 (logout bump token_version) + AU-05 (profile) — chạy song
 
 **AU-03 + AU-05 (backend) HOÀN TẤT**
 
-Next action: DOC-01 (tải tài liệu lên lớp — cần STO-01 ✅ + CL-02 ✅)
+Next action: người duyệt browser acceptance (module DOC) → người dùng tự merge feature/docs → main (thủ công) → Sprint 2 QZ-01
 
 ## Việc còn lại — phân công cho các phiên sau (cập nhật 2026-11-18)
 
 ### Backend (nhánh `feature/AU-backend`)
 - **Module AU backend HOÀN TẤT** — AU-01 ✅ AU-02 ✅ AU-03 ✅ AU-04 ✅ AU-05 ✅ AU-06 ✅ (55/55 tests)
 - ~~Restart backend port 8080 rồi curl verify live toàn bộ AU~~ **DONE - 2026-11-18 21:35 (UTC+0700)**: backend đã restart với code mới nhất (sau merge UI), curl verify live toàn bộ AU + CL đều đạt — register/login → GET/PUT /users/me → đổi mật khẩu (JWT cũ 401, JWT mới 200) → logout (JWT 401 ngay) → login lại 200; vòng CL: tạo lớp (joinCode) → student join → xóa lớp còn thành viên 409 → rời lớp 200 → xóa lớp rỗng 200. Evidence: [evidence/sprint-1.md#live-curl-sau-merge](evidence/sprint-1.md#live-curl-sau-merge).
-- **Module CL backend HOÀN TẤT** — CL-01 ✅ CL-03 ✅ CL-02 ✅ CL-04 ✅ CL-05 ✅ (tạo lớp + join code; tham gia lớp bằng mã; danh sách/chi tiết/sửa lớp; rời lớp/xóa thành viên rule 409; xóa lớp rỗng rule 409 — tổng 94/94 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend), [evidence/sprint-1.md#cl-02-backend](evidence/sprint-1.md#cl-02-backend), [evidence/sprint-1.md#cl-04-backend](evidence/sprint-1.md#cl-04-backend), [evidence/sprint-1.md#cl-05-backend](evidence/sprint-1.md#cl-05-backend)); tiếp theo **DOC-01 → DOC-05** (dùng STO-01 ✅ + requireClassOwner của CL-02). Lưu ý bàn giao Sprint 2: QZ-04/AS-03 phải PESSIMISTIC_WRITE lock dòng class_member trước khi ghi attempt/submission (CL-04.03); DOC-01/QZ-01/AS-01 phải lock dòng classes trước khi insert (CL-05.02).
+- **Module CL backend HOÀN TẤT** — CL-01 ✅ CL-03 ✅ CL-02 ✅ CL-04 ✅ CL-05 ✅ (tạo lớp + join code; tham gia lớp bằng mã; danh sách/chi tiết/sửa lớp; rời lớp/xóa thành viên rule 409; xóa lớp rỗng rule 409 — tổng 94/94 tests, [evidence/sprint-1.md#cl-01-backend](evidence/sprint-1.md#cl-01-backend), [evidence/sprint-1.md#cl-03-backend](evidence/sprint-1.md#cl-03-backend), [evidence/sprint-1.md#cl-02-backend](evidence/sprint-1.md#cl-02-backend), [evidence/sprint-1.md#cl-04-backend](evidence/sprint-1.md#cl-04-backend), [evidence/sprint-1.md#cl-05-backend](evidence/sprint-1.md#cl-05-backend)); **Module DOC backend+frontend HOÀN TẤT — DOC-01..05 ✅** (verify chốt 2026-11-21: mvn test 108/108 × 2 lượt xanh, npm run build PASS, test:documents 3/3 — xem log bàn giao bên dưới). Lưu ý bàn giao Sprint 2: QZ-04/AS-03 phải PESSIMISTIC_WRITE lock dòng class_member trước khi ghi attempt/submission (CL-04.03); DOC-01/QZ-01/AS-01 phải lock dòng classes trước khi insert (CL-05.02).
 
 ### Frontend (nay làm trên nhánh `feature/AU-backend` — UI đã merge vào AU ngày 2026-11-18, commit e58f17a; nối API thật, thay mock trong src/services)
 - [x] **AU-01.05**: form đăng ký → `POST /api/v1/auth/register`
@@ -150,11 +150,15 @@ Next action: DOC-01 (tải tài liệu lên lớp — cần STO-01 ✅ + CL-02 �
 ### Chờ nghiệm thu (đang ghi "Chưa chạy" trong evidence)
 - `TC-AU-03-01/02` bản đầy đủ (F5 giữ phiên qua `GET /users/me`, JWT hết hạn/tokenVersion lệch về login qua interceptor 401): đã nối API thật qua FE-API-01 — chờ duyệt trình duyệt
 
+### Chờ duyệt trình duyệt (browser acceptance — người duyệt tự chạy, agent không chạy)
+- `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04` (module DOC, nhánh `feature/docs`): Chưa chạy — chờ người duyệt. Kịch bản: đăng ký tài khoản mới qua UI (DB đang trống 0 dòng, không có tài khoản demo) → Teacher tạo lớp → upload PDF → Student join bằng mã → tải tài liệu → thay file → xóa tài liệu → xóa lớp.
+- Sau khi browser acceptance đạt: người dùng tự merge `feature/docs` → main (thủ công — agent không merge), rồi Sprint 2 bắt đầu bằng QZ-01.
+
 ### Trước khi merge `feature/AU-backend` → main (cập nhật sau merge UI 2026-11-18)
 - ~~Dọn thư mục staging rác~~ **DONE** — thành viên UI đã chuyển vào `frontend/docs/patches/` (Prototype 1.3), `favicon.svg` đã xóa, `frontend/README.md` đã thêm.
 - ~~Xóa thư mục `Skills/`~~ **DONE** (commit 4af9d95).
 - Còn: nhóm duyệt các sửa đổi đi kèm trong `Spec.md` (FE-D-01..09) và `AGENTS.md` — việc của con người, không giao agent.
-- Sau khi xong module DOC backend + frontend nối API: merge `feature/AU-backend` → main (nhánh AU đã chứa toàn bộ UI).
+- Sau browser acceptance module DOC đạt: người dùng **tự merge `feature/docs` → main (thủ công — agent không merge)**.
 
 
 ---
@@ -197,7 +201,7 @@ Next action: CL-04 (rời lớp và xóa thành viên)
 
 **CL-05 (backend) HOÀN TẤT — MODULE CL BACKEND HOÀN TẤT**
 
-Next action: DOC-01 (tải tài liệu lên lớp)
+Next action: người duyệt browser acceptance (module DOC) → người dùng tự merge feature/docs → main (thủ công) → Sprint 2 QZ-01
 
 ---
 
@@ -210,4 +214,22 @@ Next action: DOC-01 (tải tài liệu lên lớp)
 
 **FE-API-01 HOÀN TẤT** — 10 task AU/CL frontend đã nối API thật
 
-Next action: DOC-01 (backend: tải tài liệu lên lớp — dùng STO-01 đã xong)
+Next action: người duyệt browser acceptance (module DOC) → người dùng tự merge feature/docs → main (thủ công) → Sprint 2 QZ-01
+
+---
+
+- DOC-01 (backend+frontend: POST /classes/{id}/documents multipart — validate pdf/docx/txt ≤10MB, 201 + bản ghi DB + file vật lý, 413 khi quá 10MB, 400/401/403): PASS - 2026-11-21 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#doc-01-nghiệm-thu-tiếp-tục-2026-11-21-0857](evidence/sprint-1.md#doc-01-nghiệm-thu-tiếp-tục-2026-11-21-0857)
+- DOC-02 (backend+frontend: GET danh sách tài liệu theo quyền — owner/member, newest-first (createdAt DESC), không lộ storedFilePath; 403 ngoài lớp, 404 lớp không tồn tại): PASS - 2026-11-21 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#doc-02-nghiệm-thu-2026-11-21-0905](evidence/sprint-1.md#doc-02-nghiệm-thu-2026-11-21-0905)
+- DOC-03 (backend+frontend: GET /documents/{id}/download — stream octet-stream, Content-Disposition UTF-8 filename*, đúng bytes; 403 ngoài lớp, 401, 404): PASS - 2026-11-21 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#doc-03-nghiệm-thu-2026-11-21-0910](evidence/sprint-1.md#doc-03-nghiệm-thu-2026-11-21-0910)
+- DOC-04 (backend+frontend: PUT /documents/{id} atomic replace — metadata-only giữ file cũ; thay file hợp lệ ghi file mới + xóa file cũ sau commit; file mới lỗi (.exe) → 400 và giữ nguyên file cũ): PASS - 2026-11-21 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#doc-04-nghiệm-thu-2026-11-21-0914](evidence/sprint-1.md#doc-04-nghiệm-thu-2026-11-21-0914)
+- DOC-05 (backend+frontend: DELETE /documents/{id} — xóa bản ghi DB trong transaction rồi xóa file vật lý sau commit; download ID cũ 404; DELETE class khi còn document vẫn 409): PASS - 2026-11-21 (UTC+07:00)
+  - Evidence: [evidence/sprint-1.md#doc-05-nghiệm-thu-2026-11-21-0918](evidence/sprint-1.md#doc-05-nghiệm-thu-2026-11-21-0918)
+  - Verify chốt toàn module (sau commit DOC-01→05, đã xóa import trùng trong DocumentService.java): `mvn test` 2 lượt liên tiếp **108/108 PASS**, `npm run build` PASS, `npm run test:documents` 3/3. Evidence: [evidence/sprint-1.md#doc-verify-chốt-2026-11-21](evidence/sprint-1.md#doc-verify-chốt-2026-11-21)
+
+**MODULE DOC (backend + frontend) HOÀN TẤT — automated acceptance ĐẠT; browser acceptance (TC-FE-DOC-01-01..04, TC-FE-VIS-02-03..04) còn chờ người duyệt chạy**
+
+Next action: người duyệt browser acceptance (đăng ký → tạo lớp → upload PDF → student join + tải → thay file → xóa tài liệu → xóa lớp) → người dùng tự merge feature/docs → main (thủ công) → Sprint 2 QZ-01

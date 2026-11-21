@@ -1,5 +1,28 @@
 import api from '../api/axios.js'
 
+// Canonical MIME per whitelisted extension (Spec §5.3: backend checks BOTH
+// extension and MIME). On Windows the browser derives file.type from the
+// registry; when an app took over the association without a "Content Type"
+// entry, the browser sends application/octet-stream (or empty) and the
+// backend correctly rejects it. Normalize from the extension — the extension
+// whitelist is already enforced client-side (AttachButton accept).
+const DOC_MIME_BY_EXT = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  txt: 'text/plain',
+}
+
+function withDocMime(file) {
+  if (!file?.name) return file
+  const dot = file.name.lastIndexOf('.')
+  if (dot < 0) return file
+  const expected = DOC_MIME_BY_EXT[file.name.slice(dot + 1).toLowerCase()]
+  if (expected && file.type !== expected) {
+    return new File([file], file.name, { type: expected })
+  }
+  return file
+}
+
 function adaptDocument(document) {
   return {
     ...document,
@@ -19,7 +42,7 @@ export const documentService = {
     const form = new FormData()
     form.append('title', title)
     if (description?.trim()) form.append('description', description.trim())
-    form.append('file', file)
+    form.append('file', withDocMime(file))
     const response = await api.post(`/classes/${classId}/documents`, form)
     return adaptDocument(response.data)
   },
@@ -28,7 +51,7 @@ export const documentService = {
     const form = new FormData()
     form.append('title', title)
     if (description?.trim()) form.append('description', description.trim())
-    if (file) form.append('file', file)
+    if (file) form.append('file', withDocMime(file))
     const response = await api.put(`/documents/${docId}`, form)
     return adaptDocument(response.data)
   },
