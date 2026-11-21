@@ -174,3 +174,11 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - **Phát hiện thêm:** các file trên Desktop của người duyệt vẫn fail "y hệt" — hóa ra là **file 0 byte** (người duyệt tạo file mới nhưng chưa ghi nội dung). Backend từ chối **đúng luật Spec §5.3** ("Không cho phép tải lên file rỗng (0 byte)") — không phải bug backend.
 - **Lỗ hổng UX đã sửa:** mọi lỗi `fieldErrors.file` 400 đều hiện chung một dòng "Only PDF, DOCX, and TXT files are supported." khiến file rỗng bị hiểu nhầm là sai định dạng. Fix: thêm check `candidate.size === 0` trong `resolveFileSelection` (`documentFileSelection.js`) → lỗi `fileEmpty` hiện **ngay lúc chọn file** với thông điệp riêng "File is empty. Please select a file with content." (`strings.js`). Unit test mới "empty selection is rejected": 4/4 pass. `npm run build` PASS.
 - Trạng thái: cả 2 fix (MIME + empty file) CHƯA COMMIT — chờ người duyệt chạy nốt kịch bản acceptance còn lại.
+
+### Bug menu 3 chấm bị cắt ở dòng cuối (e1.png, e2.png) — 2026-11-21 23:55 (UTC+07:00)
+
+- **Triệu chứng (người duyệt, kèm ảnh e1.png/e2.png):** bấm menu 3 chấm ở các document cuối danh sách → menu bị cắt ngang, mất nút Delete (và các action cuối); Ctrl+'+' zoom to vẫn không hiện/bấm được.
+- **Nguyên nhân:** menu `DocumentRowMenu` luôn mở xuống dưới (`top: calc(100% + 4px)`), trong khi container `.table-card` có `overflow: hidden` (app.css — dùng để bo góc bảng). Dòng cuối → menu tràn qua mép dưới table-card → bị cắt đúng phần cuối (Delete). Zoom chỉ làm menu dài hơn → cắt nặng hơn.
+- **Sửa (`src/components/DocumentRowMenu.jsx`):** thêm `useLayoutEffect` đo không gian khi mở menu — so sánh đáy nút với đáy tổ tiên có khả năng cắt (`.table-card`/`.content-card`/`.page-panel`, fallback viewport) và chiều cao menu thật; không đủ chỗ dưới (spaceBelow < menuH + 8px) mà đủ chỗ trên → lật menu lên (`bottom: calc(100% + 4px)`). Dòng giữa vẫn mở xuống như cũ.
+- **Verify:** `npm run build` PASS, `npm run test:documents` 4/4 pass. **Retest browser: Chưa chạy — chờ người duyệt** (F5 → bấm 3 chấm ở dòng cuối).
+- Trạng thái: CHƯA COMMIT — gộp chung vào commit fix của phiên browser acceptance.

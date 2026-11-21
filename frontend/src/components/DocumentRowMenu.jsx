@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import AssetImage from './AssetImage.jsx'
 import { STRINGS } from '../constants/strings.js'
 
@@ -19,6 +19,23 @@ export default function DocumentRowMenu({
 }) {
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
+  // FE-PL fix: menu bị .table-card (overflow:hidden, bo góc bảng) cắt når dòng
+  // cuối — không đủ chỗ phía dưới thì lật menu lên trên (flip up).
+  const [flipUp, setFlipUp] = useState(false)
+
+  useLayoutEffect(() => {
+    if (!isOpen || !buttonRef.current || !menuRef.current) return
+    const btn = buttonRef.current.getBoundingClientRect()
+    // Tổ tiên gần nhất có khả năng cắt (overflow:hidden) — đo theo nó, fallback viewport
+    const clipper = buttonRef.current.closest('.table-card, .content-card, .page-panel')
+    const clip = clipper ? clipper.getBoundingClientRect() : null
+    const limitBottom = clip ? Math.min(clip.bottom, window.innerHeight) : window.innerHeight
+    const limitTop = clip ? Math.max(clip.top, 0) : 0
+    const menuH = menuRef.current.offsetHeight
+    const spaceBelow = limitBottom - btn.bottom
+    const spaceAbove = btn.top - limitTop
+    setFlipUp(spaceBelow < menuH + 8 && spaceAbove > menuH + 8)
+  }, [isOpen])
 
   useEffect(() => {
     if (!isOpen) return
@@ -97,7 +114,7 @@ export default function DocumentRowMenu({
           style={{
             position: 'absolute',
             right: 0,
-            top: 'calc(100% + 4px)',
+            ...(flipUp ? { bottom: 'calc(100% + 4px)' } : { top: 'calc(100% + 4px)' }),
             backgroundColor: 'var(--color-bg)',
             border: '1px solid var(--color-border)',
             borderRadius: 'var(--radius-md)',
