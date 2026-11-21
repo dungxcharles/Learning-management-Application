@@ -5,6 +5,7 @@ import DocumentPreviewModal from './DocumentPreviewModal.jsx'
 import { getFileSlot } from './FileChip.jsx'
 import { documentService } from '../services/documentService.js'
 import { STRINGS } from '../constants/strings.js'
+import { useToast } from '../context/ToastContext.jsx'
 
 function formatFileSize(bytes) {
   if (!bytes) return '0 B'
@@ -34,11 +35,16 @@ export default function DocumentList({
   onEdit,
   onDelete,
 }) {
+  const { showToast } = useToast()
   const [openMenuId, setOpenMenuId] = useState(null)
   const [previewDoc, setPreviewDoc] = useState(null)
 
-  const handleOpen = (doc) => {
-    documentService.openDocument(doc)
+  const handleOpen = async (doc) => {
+    try {
+      await documentService.downloadDocument(doc)
+    } catch {
+      showToast({ type: 'error', message: STRINGS.documents.errors.downloadFailed })
+    }
   }
 
   const handlePreview = (doc) => {
@@ -83,44 +89,46 @@ export default function DocumentList({
                 >
                   {/* Name column */}
                   <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)', minWidth: 0 }}>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 'var(--space-3)', minWidth: 0 }}>
                       <span style={{ flexShrink: 0, display: 'inline-flex' }}>
                         <AssetImage slot={slot} width={20} height={20} alt="" />
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => handleOpen(doc)}
-                        title={filename}
-                        style={{
-                          background: 'none',
-                          border: 'none',
-                          padding: 0,
-                          color: 'var(--color-text)',
-                          fontWeight: 500,
-                          fontSize: '14px',
-                          textAlign: 'left',
-                          cursor: 'pointer',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                          textDecoration: 'none',
-                          fontFamily: 'inherit',
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.textDecoration = 'underline'
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.textDecoration = 'none'
-                        }}
-                        onFocus={(e) => {
-                          e.currentTarget.style.textDecoration = 'underline'
-                        }}
-                        onBlur={(e) => {
-                          e.currentTarget.style.textDecoration = 'none'
-                        }}
-                      >
-                        {filename}
-                      </button>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ color: 'var(--color-text)', fontWeight: 600, fontSize: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          {doc.title}
+                        </div>
+                        {doc.description && (
+                          <div style={{ color: 'var(--color-text-muted)', fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                            {doc.description}
+                          </div>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleOpen(doc)}
+                          title={filename}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            padding: 0,
+                            color: 'var(--color-text-muted)',
+                            fontWeight: 400,
+                            fontSize: '12px',
+                            textAlign: 'left',
+                            cursor: 'pointer',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            textDecoration: 'none',
+                            fontFamily: 'inherit',
+                          }}
+                          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
+                          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none' }}
+                          onFocus={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
+                          onBlur={(e) => { e.currentTarget.style.textDecoration = 'none' }}
+                        >
+                          {filename} · {doc.fileType}
+                        </button>
+                      </div>
                     </div>
                   </td>
 

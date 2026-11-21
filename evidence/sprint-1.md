@@ -839,3 +839,76 @@ Kết quả (tất cả qua curl trên http://localhost:8080/api/v1):
 Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayName về "Demo Teacher" (login xác nhận 200). Frontend Vite 5173 trả 200, title "LearnClass".
 
 **Kết luận: toàn bộ module AU + CL đã được xác nhận trên backend thật sau merge. Các dòng "Chưa chạy" (curl) trong các section AU-03/05/06, CL-01..CL-05 ở trên được thay thế bằng lần chạy này.**
+# DOC-01 — phiên 2026-11-20
+
+- **Ngày giờ, nhánh:** 2026-11-20 22:30, 23:47 và 2026-11-21 08:40–08:47 (UTC+07:00), `feature/docs`.
+- **Case / step:** DOC-01, DOC-01.01→01.04 đang triển khai; chưa nghiệm thu case.
+- **Đầu ra / file liên quan:** Backend `com.learnclass.document` (entity, repository, response, service, controller và integration test đã có trong worktree); `GlobalExceptionHandler`; nối upload API trong `frontend/src/services/documentService.js` và `frontend/src/components/class/DocumentsTab.jsx`; thông báo lỗi tại `frontend/src/constants/strings.js`.
+- **TC/AC và phép kiểm:** TC-DOC-01-01, AC-DOC-01, §5.3/§10.2; `mvn test` và `npm run build`.
+- **Kết quả mong đợi / thực tế:** Mong đợi toàn bộ backend tests xanh, gồm DOC-01 401/403/validation/413 và lưu file+DB; build frontend PASS. Hai lần chạy đầu (20:29, 23:44 local) không kết nối DB. Sau khi chạy với quyền localhost, lượt test thứ ba kết nối DB thành công; 102/103 test đạt, 1 lỗi ở `DocumentUploadIntegrationTest.uploadFileSizeExceeds10MB_413`: TestRestTemplate/JDK client gặp `chunked transfer encoding, state: READING_LENGTH` khi đọc response cho file 10 MiB + 1 byte, chưa xác minh được 413. Dừng theo quy trình, không chạy lượt thứ hai. Dependencies được cài xong (`npm ci`: 91 packages); `npm run build` PASS (Vite 5.4.21, 170 modules, 2026-11-21 08:40 local). `git diff --check` PASS.
+- **Phần còn thiếu / điều kiện tiếp tục:** DOC-01 chưa PASS; cần chốt/khắc phục test nhánh quá giới hạn và chạy `mvn test` hai lần liên tiếp đạt. Chưa chạy trình duyệt — chờ người duyệt trình duyệt. Không chạy/restart server 8080/5173.
+- **Bằng chứng:** `backend/target/surefire-reports/com.learnclass.document.DocumentUploadIntegrationTest.txt`; kết quả lệnh trong phiên.
+
+### DOC-01 — nghiệm thu tiếp tục 2026-11-21 08:57 (UTC+07:00)
+
+- Nhánh: `feature/docs`; các step DOC-01.01→01.04 đã triển khai backend và frontend.
+- Đầu ra: backend `com.learnclass.document`, integration test, GlobalExceptionHandler; frontend `documentService.js`, `DocumentsTab.jsx`, strings; hợp đồng multipart DOC-01 được ghi rõ trong `docs/api.md`.
+- Sửa test 413: test context nâng giới hạn parser multipart lên 11 MB để payload 10 MiB + 1 byte được kiểm tra bởi `FileValidator`; cấu hình production vẫn giữ giới hạn 10 MB. Test riêng `uploadFileSizeExceeds10MB_413`: PASS.
+- TC-DOC-01-01: PASS trong cả hai lượt full suite liên tiếp; gồm Teacher owner 201 + DB/file, PDF/DOCX/TXT, 401, Student/Teacher ngoài lớp 403, validation 400, file >10 MB trả 413. Hai lượt `mvn test`: mỗi lượt 103/103 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
+- Browser acceptance và `TC-FE-DOC-01-01..04` / `TC-FE-VIS-02-03..04`: **Chưa chạy — chờ người duyệt trình duyệt**. Không đánh dấu các kiểm tra trình duyệt là PASS. Không start/restart 8080/5173.
+- Kết quả case: DOC-01 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+### DOC-02 — đang triển khai 2026-11-21 09:04 (UTC+07:00)
+
+- Nhánh `feature/docs`; DOC-02.01→02.04 đang dở. Đã thêm GET list có quyền Teacher owner/Student member, mới nhất trước; frontend gọi API và hiển thị title/description/file type/original filename/size/date; `docs/api.md` được cập nhật.
+- Phép kiểm: chạy `mvn -Dtest=DocumentUploadIntegrationTest#listDocuments* test` với PostgreSQL.
+- Kết quả: list owner/member (metadata/order/scope) đạt; test quyền dừng khi helper `list()` khai báo `ResponseEntity<List>` nhưng gọi với Teacher outsider nhận 403 body là JSON object. Thực tế lỗi deserialize `START_OBJECT` thành `ArrayList`; chưa kết luận API sai/đạt. TC-DOC-02-01 và case chưa PASS.
+- Next action: xác nhận/chỉnh test helper dùng response chung rồi kiểm tra status/body 401/403/404 và chạy full suite hai lần + frontend build.
+- Browser acceptance: Chưa chạy — chờ người duyệt trình duyệt.
+
+### DOC-02 — nghiệm thu 2026-11-21 09:05 (UTC+07:00)
+
+- Nhánh `feature/docs`; DOC-02.01→02.04 backend/frontend hoàn tất.
+- `GET /classes/{id}/documents`: class owner và Student member được xem; lớp không thuộc quyền trả 403; lớp không tồn tại trả 404. Danh sách sắp xếp `createdAt DESC, id DESC`, response không lộ `storedFilePath`.
+- Frontend `documentService.getDocuments` gọi API qua Axios; Documents list hiển thị title, description, file type, original filename, size và date posted. Hợp đồng GET được ghi trong `docs/api.md`.
+- `TC-DOC-02-01` integration: PASS (owner/member cùng metadata, đúng thứ tự, không lẫn lớp); auth checks 401, Teacher ngoài lớp/Student ngoài lớp 403, missing class 404.
+- Full `mvn test` hai lượt liên tiếp: mỗi lượt 105/105 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
+- Browser `TC-FE-DOC-01-02`, `TC-FE-DOC-01-04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — chờ người duyệt trình duyệt**.
+- Kết quả case: DOC-02 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+### DOC-03 — nghiệm thu 2026-11-21 09:10 (UTC+07:00)
+
+- Nhánh `feature/docs`; DOC-03.01→03.04 backend/frontend hoàn tất.
+- `GET /documents/{id}/download` xác minh owner hoặc Student member trước khi mở file từ STO-01, stream nội dung hiện hành với `application/octet-stream`, `Content-Disposition` UTF-8 `filename*` và đúng kích thước. Người ngoài không nhận file.
+- `TC-DOC-03-01` integration: PASS — Student thành viên nhận đúng bytes và tên Unicode; Teacher ngoài lớp/Student ngoài lớp 403; thiếu JWT 401; ID không tồn tại 404.
+- Hai lượt full `mvn test` liên tiếp: mỗi lượt 106/106 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
+- Browser `TC-FE-DOC-01-02`, `TC-FE-VIS-02-03`: **Chưa chạy — chờ người duyệt trình duyệt**.
+- Kết quả case: DOC-03 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+### DOC-04 — nghiệm thu 2026-11-21 09:14 (UTC+07:00)
+
+- Nhánh `feature/docs`; DOC-04.01→04.04 backend/frontend hoàn tất.
+- `PUT /documents/{id}` khóa Document trong transaction; metadata-only giữ file hiện hành. Thay file validate/ghi file mới trước, rollback dọn file mới; commit mới cập nhật pointer và dọn file cũ sau commit.
+- `TC-DOC-04-01` integration: PASS — metadata-only giữ A; `.exe` trả 400 và giữ nguyên metadata/path/nội dung A; thay TXT hợp lệ tải đúng B, file A bị xóa. Có kiểm tra 401/403.
+- Hai lượt full `mvn test` liên tiếp: mỗi lượt 107/107 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
+- Browser `TC-FE-DOC-01-03`: **Chưa chạy — chờ người duyệt trình duyệt**.
+- Kết quả case: DOC-04 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+### DOC-05 — nghiệm thu 2026-11-21 09:18 (UTC+07:00)
+
+- Nhánh `feature/docs`; DOC-05.01→05.04 backend/frontend hoàn tất.
+- `DELETE /documents/{id}` xác minh chủ lớp, xóa bản ghi trong transaction, chỉ dọn file sau commit. List không còn bản ghi; download ID cũ 404. DELETE class khi document còn tồn tại vẫn 409.
+- `TC-DOC-05-01` integration: PASS — class 409 khi còn document; outsider 403, thiếu JWT 401; xóa document trả 200, DB row/file vật lý biến mất, list rỗng, tải ID cũ 404; sau đó xóa lớp rỗng 200.
+- Hai lượt full `mvn test` liên tiếp: mỗi lượt 108/108 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
+- Browser `TC-FE-DOC-01-02/04`, `TC-FE-VIS-02-03/04`: **Chưa chạy — chờ người duyệt trình duyệt**.
+- Kết quả case: DOC-05 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+### DOC follow-up — 2026-11-21 10:02 (UTC+07:00)
+
+- Nhánh `feature/docs`; follow-up theo yêu cầu rà soát TC-FE-DOC-01-01..04 và TC-FE-VIS-02-03..04.
+- Sửa AttachButton để file mới sai định dạng/quá cỡ xóa lựa chọn trước đó, báo lỗi tiếng Anh về form Documents và chặn submit cho tới khi có lựa chọn hợp lệ. Hủy hộp chọn file giữ nguyên trạng thái lỗi để không vô tình bỏ qua lỗi.
+- DocumentsTab dùng thông báo tiếng Anh trong `constants/strings.js` khi tải danh sách/xóa thất bại, không hiển thị `err.message` từ backend.
+- Unit test chọn file: PASS 3/3 (`npm run test:documents`). `npm run build`: PASS. `git diff --check`: PASS.
+- Full `mvn test` lượt 1: **FAIL** — 108 tests run, 0 failures, 95 errors do Spring integration contexts không kết nối được PostgreSQL (`The connection attempt failed`). Docker CLI cũng không truy cập được Docker Desktop engine trong môi trường thực thi. Theo quy trình dừng sau test fail, lượt 2 chưa chạy.
+- Browser acceptance `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — dừng sau phép kiểm backend không đạt; không khởi động/restart server**.
+- Kết quả follow-up: chưa nghiệm thu trọn gói; cần khôi phục kết nối test tới PostgreSQL, chạy đủ hai lượt backend tests, rồi tiếp tục browser acceptance.

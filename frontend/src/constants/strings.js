@@ -391,6 +391,7 @@ export const STRINGS = {
     },
     menu: {
       open: 'Open',
+      download: 'Download',
       preview: 'Preview',
       edit: 'Edit',
       delete: 'Delete',
@@ -411,9 +412,15 @@ export const STRINGS = {
     deleteConfirmMsg: 'Are you sure you want to delete this document?',
     errors: {
       titleRequired: 'Title is required.',
+      titleInvalid: 'Title must be between 3 and 200 characters.',
+      descriptionTooLong: 'Description must not exceed 5,000 characters.',
       fileRequired: 'Please select a file to upload.',
       fileTypeInvalid: 'Only PDF, DOCX, and TXT files are supported.',
       fileSizeExceeded: 'File size must not exceed 10 MB.',
+      uploadFailed: 'The document could not be uploaded. Please try again.',
+      downloadFailed: 'The document could not be downloaded. Please try again.',
+      loadFailed: 'Documents could not be loaded. Please try again.',
+      deleteFailed: 'The document could not be deleted. Please try again.',
     },
   },
 

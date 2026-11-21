@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import AssetImage from './AssetImage.jsx'
 import FileChip from './FileChip.jsx'
 import { STRINGS } from '../constants/strings.js'
+import { resolveFileSelection } from './documentFileSelection.js'
 
 function formatFileSize(bytes) {
   if (!bytes) return ''
@@ -20,6 +21,7 @@ export default function AttachButton({
   file,
   existingFileName,
   onSelect,
+  onValidationChange,
   onRemove,
   accept = '.pdf,.docx,.txt',
   maxSizeMB = 10,
@@ -39,39 +41,19 @@ export default function AttachButton({
 
   const handleChange = (e) => {
     const selected = e.target.files?.[0]
-    setInternalError('')
     // Clear input value so selecting the same file again triggers change
     e.target.value = ''
-
     if (!selected) return
 
-    // Validate size
-    if (selected.size > maxSizeMB * 1024 * 1024) {
-      setInternalError(`File size must not exceed ${maxSizeMB} MB.`)
-      return
-    }
-
-    // Validate extension if accept provided
-    if (accept) {
-      const allowedExts = accept
-        .split(',')
-        .map((ext) => ext.trim().toLowerCase().replace('.', ''))
-      const fileExt = selected.name
-        .slice(((selected.name.lastIndexOf('.') - 1) >>> 0) + 2)
-        .toLowerCase()
-
-      if (!allowedExts.includes(fileExt)) {
-        setInternalError(`Supported formats: ${allowedExts.map((e) => e.toUpperCase()).join(', ')}.`)
-        return
-      }
-    }
-
-    if (onSelect) {
-      onSelect(selected)
-    }
+    setInternalError('')
+    const result = resolveFileSelection(file, selected, { accept, maxSizeMB })
+    const message = result.error ? STRINGS.documents.errors[result.error] : ''
+    onSelect?.(result.file)
+    onValidationChange?.(message)
+    setInternalError(message)
   }
 
-  const activeError = externalError || internalError
+  const activeError = externalError || (onValidationChange ? '' : internalError)
   const hasFile = Boolean(file || existingFileName)
   const filename = file ? file.name : existingFileName
   const filesize = file ? formatFileSize(file.size) : undefined
@@ -119,6 +101,7 @@ export default function AttachButton({
               !disabled && onRemove
                 ? () => {
                     setInternalError('')
+                    onValidationChange?.('')
                     onRemove()
                   }
                 : undefined
