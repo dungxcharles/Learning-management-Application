@@ -182,3 +182,9 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - **Sửa (`src/components/DocumentRowMenu.jsx`):** thêm `useLayoutEffect` đo không gian khi mở menu — so sánh đáy nút với đáy tổ tiên có khả năng cắt (`.table-card`/`.content-card`/`.page-panel`, fallback viewport) và chiều cao menu thật; không đủ chỗ dưới (spaceBelow < menuH + 8px) mà đủ chỗ trên → lật menu lên (`bottom: calc(100% + 4px)`). Dòng giữa vẫn mở xuống như cũ.
 - **Verify:** `npm run build` PASS, `npm run test:documents` 4/4 pass. **Retest browser: Chưa chạy — chờ người duyệt** (F5 → bấm 3 chấm ở dòng cuối).
 - Trạng thái: CHƯA COMMIT — gộp chung vào commit fix của phiên browser acceptance.
+
+### Sprint 1 browser acceptance — khép lại 2026-11-22 (UTC+07:00)
+
+- Người duyệt xác nhận (tự chạy trên UI thật, backend 8080 + Vite 5173): student join lớp bằng mã, tải tài liệu về, teacher thay file, xóa tài liệu, xóa lớp rỗng, F5 giữ phiên, menu 3 chấm dòng cuối sau fix — **toàn bộ đạt, không lỗi**.
+- `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **PASS** (theo xác nhận người duyệt). `TC-AU-03-01/02` (F5 giữ phiên / hết hạn về login): **PASS** qua acceptance này.
+- Kết luận: **SPRINT 1 HOÀN TẤT** — 19/19 case (SET, UI-01, STO-01, AU-01..06, CL-01..05, DOC-01..05) đạt cả automated lẫn browser acceptance. Việc còn lại của nhóm (con người): duyệt Spec.md FE-D-01..09 + AGENTS.md.

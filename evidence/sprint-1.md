@@ -920,3 +920,60 @@ Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayN
 - Khôi phục môi trường: bật lại Docker Desktop, `docker compose up -d postgres` → container `learnclass-postgres` healthy, schema đủ 11 bảng, dữ liệu 0 dòng (đúng trạng thái đã dọn).
 - Verify chốt 2026-11-21 (UTC+07:00), sau commit DOC-01→DOC-05 trên nhánh `feature/docs` (HEAD 4c49dd3): `mvn test` **2 lượt liên tiếp đều 108/108 PASS** (0 failures, 0 errors, exit=0/BUILD SUCCESS cả 2 lượt). `npm run build`: PASS (170 modules). `npm run test:documents`: 3/3 pass.
 - Kết luận: commit DOC-01→DOC-05 **ĐẠT** automated acceptance (backend integration tests + frontend build/unit). Browser acceptance còn **Chưa chạy — chờ người duyệt trình duyệt** (TC-FE-DOC-01-01..04, TC-FE-VIS-02-03..04; kịch bản: đăng ký qua UI → tạo lớp → upload PDF → student join + tải → thay file → xóa tài liệu → xóa lớp). Không start/restart server 8080/5173 trong phiên verify này.
+
+---
+
+# Sprint 1 — Tổng kết (chuyển từ CURRENT.md, 2026-11-22)
+
+**Kết quả: 19/19 case PASS — cả automated lẫn browser acceptance. `mvn test` 108/108 (2 lượt xanh), `npm run build` PASS, unit test 4/4.**
+
+## Danh mục case
+
+| Case | Ngày PASS (UTC+07) | Kết quả chính | Evidence chi tiết |
+|---|---|---|---|
+| SET-01 | 2026-11-13 | Java 25/Maven, Node 24/npm, Docker Desktop, biến môi trường khai báo đủ | [sprint-1.md#set-01](#set-01) |
+| SET-02 | 2026-11-13 | PostgreSQL 16 container `learnclass-postgres` healthy, 11 bảng + 15 FK, persistent | [sprint-1.md#set-02](#set-02) |
+| SET-03 | 2026-11-13 | Backend 8080 + frontend 5173 + proxy OK, trình tự khởi động | [sprint-1.md#set-03](#set-03) |
+| UI-01 | 2026-11-14 | Layout, định tuyến, trạng thái dùng chung | [sprint-1.md#ui-01](#ui-01) |
+| STO-01 | 2026-11-14 | FileStorageService/Validator/Atomic replace, 14 tests | [sprint-1.md#sto-01](#sto-01) |
+| FE-SET..FE-QA-01 | 2026-11-14 | Toàn bộ UI prototype (mock): Welcome, Auth, Classes, Documents, Quizzes, Assignments, Progress, System states | [ui.md](ui.md) |
+| FE-WEL-07 | 2026-11-15 | Testimonials Marquee (24 item, 2 hàng cuộn ngược chiều, prefers-reduced-motion) | [ui.md](ui.md) |
+| FE-VIS-01..04 | 2026-11-15 | ui-mockup-patch: Sidebar 240px, PageHeader/TabStrip/FileChip/StatusBadge, khớp 9 ảnh mockup, 100% token CSS | [ui.md](ui.md) |
+| ASSETS SYNC | 2026-11-15 | 58/58 slot SVG (13 file mới解 nén vào public/assets) | [ui.md](ui.md) |
+| AU-01 | 2026-11-18 | Register + BCrypt + validation §5.1 (25 tests) | [#au-01](#au-01) |
+| AU-02 | 2026-11-18 | Login + JWT HS256 claims {userId, username, role, tokenVersion}, exp 24h (31 tests) | [#au-02](#au-02) |
+| AU-04 | 2026-11-18 | JwtAuthFilter + tokenVersion check + 401/403 JSON §10.2 (39 tests) | [#au-04](#au-04) |
+| AU-03 | 2026-11-18 | Logout bump token_version, JWT cũ chết ngay (48 tests tổng) | [#au-03-backend](#au-03-backend) |
+| AU-05 | 2026-11-18 | GET/PUT /users/me, chỉ đổi displayName | [#au-05-backend](#au-05-backend) |
+| AU-06 | 2026-11-18 | PUT /users/me/password + bump version + JWT mới (55 tests) | [#au-06-backend](#au-06-backend) |
+| CL-01 | 2026-11-18 | POST /classes + joinCode ^[A-Z0-9]{6}$ (61 tests) | [#cl-01-backend](#cl-01-backend) |
+| CL-03 | 2026-11-18 | Join bằng mã — idempotent + concurrent-safe UNIQUE (68 tests) | [#cl-03-backend](#cl-03-backend) |
+| CL-02 | 2026-11-18 | List/detail/edit theo role, U-14 student không thấy joinCode/members; TC-AU-04-01 đạt (77 tests) | [#cl-02-backend](#cl-02-backend) |
+| CL-04 | 2026-11-18 | Leave/remove member + 409 MEMBER_HAS_ACTIVITY theo phạm vi lớp (85 tests) | [#cl-04-backend](#cl-04-backend) |
+| CL-05 | 2026-11-18 | DELETE lớp rỗng + 409 CLASS_NOT_EMPTY liệt kê lý do, không cascade (94 tests) | [#cl-05-backend](#cl-05-backend) |
+| FE-API-01 | 2026-11-18 | Frontend AU+CL nối API thật (10 task): authService/classService thật, initSession F5, interceptor §10.2, xóa demo buttons | [ui.md#fe-api-01](ui.md#fe-api-01) |
+| DOC-01..05 | 2026-11-21 | Upload multipart (400/413 hai lớp), list quyền + newest-first, download stream + tên Unicode, atomic replace, delete sau commit (108 tests) | [#doc-01-nghiệm-thu-tiếp-tục-2026-11-21-0857](#doc-01-nghiệm-thu-tiếp-tục-2026-11-21-0857) → [#doc-05-nghiệm-thu-2026-11-21-0918](#doc-05-nghiệm-thu-2026-11-21-0918) |
+
+## Live verify sau merge (2026-11-18 21:35)
+
+Backend restart code mới, curl 18 bước toàn bộ AU + CL đều đạt — xem section [Live curl sau merge](#live-curl-sau-merge) ở trên trong file này.
+
+## Browser acceptance & 3 bug đã sửa (2026-11-21..22)
+
+Người duyệt chạy đủ kịch bản trên UI thật: đăng ký → tạo lớp → upload → student join + tải → thay file → xóa tài liệu → xóa lớp, F5 giữ phiên. 3 bug tìm thấy đều đã fix + commit `d4ee2f5` + merge main:
+1. Upload MIME `application/octet-stream` trên Windows → fix `withDocMime` chuẩn hóa theo extension (`documentService.js`).
+2. File 0 byte bị báo nhầm "sai định dạng" → thêm check `size === 0` + string `fileEmpty` (`documentFileSelection.js`).
+3. Menu 3 chấm dòng cuối bị `.table-card` overflow:hidden cắt → menu tự lật lên khi không đủ chỗ (`DocumentRowMenu.jsx`).
+
+Chi tiết: [ui.md#doc-bug-upload-mime-2026-11-21](ui.md#doc-bug-upload-mime-2026-11-21).
+
+## Lịch sử nhánh
+
+`feature/UI-prototype_01` (prototype + polish) → merge vào `feature/AU-backend` (e58f17a, 2026-11-18) → FE-API-01 (04554c3) → nhánh `feature/docs` làm module DOC (4c49dd3) + fix acceptance (d4ee2f5) → **merge vào main 2026-11-22, push GitLab**. main = feature/docs = d4ee2f5.
+
+## Bàn giao kỹ thuật cho Sprint 2 (BẮT BUỘC)
+
+1. **QZ-04/AS-03**: PESSIMISTIC_WRITE lock dòng `class_member` trước khi ghi attempt/submission (cơ chế CL-04.03 — cùng hàng khóa ⇒ không thể "xóa member" và "ghi hoạt động" đồng thời).
+2. **QZ-01/AS-01**: lock dòng `classes` trước khi insert quiz/assignment (cơ chế CL-05.02 — DOC-01 đã làm mẫu).
+3. **Kiểm tra cạnh tranh** CL-04.05 (xóa member đúng lúc ghi attempt/submission) và CL-05.02 (xóa lớp đúng lúc tạo dữ liệu): chạy lại khi có luồng QZ/AS.
+4. Quy ước: mọi frontend task của case backend ghi vào "Việc còn lại" CURRENT.md; agent không commit/merge — người dùng tự làm.
