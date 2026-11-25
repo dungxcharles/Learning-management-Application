@@ -414,3 +414,30 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-04.03` (tạo bản ghi `QuizAttempt` với `startTime = Instant.now()`, `effectiveEndTime = min(deadline, startTime + timeLimit)` và chặn bắt đầu sau hạn `400 DEADLINE_EXCEEDED`), `QZ-04.04` (ràng buộc duy nhất + idempotent 2 tab + chặn làm lại lượt `SUBMITTED`), `QZ-04.05` (định tuyến trạng thái & frontend): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
+
+
+---
+
+## QZ-04.03 — Tạo `QuizAttempt` với `startTime` server UTC, `effectiveEndTime = min(deadline, startTime + timeLimit)` và biên hạn
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 21:02 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-04` / `QZ-04.03` (Tạo bản ghi `QuizAttempt` trong giao dịch khóa `quiz` → `class_member` với `startTime = Instant.now()` theo giờ server UTC `§5.2/NFR-07`, kiểm biên `startTime <= deadline` trả `400 DEADLINE_EXCEEDED` nếu vượt hạn và cho phép dấu bằng `startTime.equals(deadline)`, tính `effectiveEndTime = min(deadline, startTime + timeLimit)`, đóng băng thứ tự hiển thị ban đầu vào `presentation_order` JSONB, trả `QuizAttemptResponse` kèm `serverTime` và tuyệt đối không lộ `isCorrect`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/AttemptOptionResponse.java` (`id`, `content` — không có trường `isCorrect`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/AttemptQuestionResponse.java` (`id`, `content`, `options`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuizAttemptResponse.java` (`id`, `quizId`, `studentId`, `quizTitle`, `status`, `startTime`, `effectiveEndTime`, `submitTime`, `serverTime`, `score`, `questions`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (`startOrResume` → `startOrResumeAt(quizId, user, Instant.now())`: xử lý lượt đã có (`409 ATTEMPT_ALREADY_SUBMITTED` nếu `SUBMITTED`, mở lại nếu `IN_PROGRESS`), kiểm `startTime <= deadline` (`400 DEADLINE_EXCEEDED`), tính `computeEffectiveEndTime`, lưu `QuizAttempt` kèm `presentation_order` JSONB, dựng `QuizAttemptResponse` không lộ `isCorrect`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java` (`POST /api/v1/quizzes/{quizId}/attempts` trả `QuizAttemptResponse`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAttemptStartIntegrationTest.java` (thêm `startAttempt_createsAttemptWithMinEffectiveEndTime_andNeverLeaksIsCorrect_QZ0403` kiểm cả 2 nhánh `min(deadline, startTime + timeLimit)`, không lộ `"isCorrect"`, xác minh `409 QUIZ_LOCKED` trên `PUT /quizzes/{id}/questions` và `409 MEMBER_HAS_ACTIVITY` trên `POST /classes/{id}/leave`; thêm `startAttempt_deadlineBoundary_TC_QZ_04_02_pastRejected400_exactEqualityAllowed` kiểm vượt hạn `400 DEADLINE_EXCEEDED` và dấu bằng `startTime == deadline`)
+  - `docs/api.md` (cập nhật hợp đồng phản hồi `POST /quizzes/{id}/attempts` với `QuizAttemptResponse` và `serverTime`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-04`, `§5.2`, `NFR-07`, `TC-QZ-04-01`, `TC-QZ-04-02`, `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: `startTime` lấy theo giờ server UTC; `effectiveEndTime = min(deadline, startTime + timeLimit)` đúng cả 2 nhánh; bắt đầu sau hạn bị từ chối `400 DEADLINE_EXCEEDED` và không tạo Attempt; dấu bằng `startTime == deadline` được phép; response chứa `serverTime` và không chứa `isCorrect`; sau khi tạo Attempt, `PUT /quizzes/{id}/questions` trả `409 QUIZ_LOCKED` và `POST /classes/{id}/leave` trả `409 MEMBER_HAS_ACTIVITY`.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **142/142 PASS** (5/5 trong `QuizAttemptStartIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-04.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-04.04` (kiểm thử cạnh tranh 2 tab đồng thời + ràng buộc duy nhất `UNIQUE(quiz_id, student_id)` + idempotent mở lại lượt `IN_PROGRESS` + chặn làm lại lượt `SUBMITTED` `409 ATTEMPT_ALREADY_SUBMITTED` theo `TC-QZ-04-01`/`TC-QZ-04-02`), `QZ-04.05` (định tuyến trạng thái/thời gian còn lại & nối frontend): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.

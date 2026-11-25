@@ -33,8 +33,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * QZ-04.01 & QZ-04.02 integration tests — POST /api/v1/quizzes/{quizId}/attempts
- * (kiểm lớp, Joined At <= Deadline, PUBLISHED và khóa giao dịch PESSIMISTIC_WRITE dùng chung với QuizService & ClassService).
+ * QZ-04.01..QZ-04.03 integration tests — POST /api/v1/quizzes/{quizId}/attempts
+ * (kiểm lớp, Joined At <= Deadline, PUBLISHED, khóa giao dịch PESSIMISTIC_WRITE, Start Time / Effective End Time, biên deadline).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class QuizAttemptStartIntegrationTest {
@@ -59,6 +59,12 @@ class QuizAttemptStartIntegrationTest {
 
     @Autowired
     QuizRepository quizRepository;
+
+    @Autowired
+    QuestionRepository questionRepository;
+
+    @Autowired
+    QuestionOptionRepository questionOptionRepository;
 
     @Autowired
     QuizAttemptRepository quizAttemptRepository;
@@ -110,13 +116,24 @@ class QuizAttemptStartIntegrationTest {
         Quiz pub = new Quiz(clazz.getId(), "Published QZ04", "Ready", deadline, 30, false, false);
         pub.setStatus(QuizStatus.PUBLISHED);
         publishedQuiz = quizRepository.saveAndFlush(pub);
+        seedQuestion(publishedQuiz.getId(), "Q1?");
 
-        // Eligible: joined before deadline
-        classMemberRepository.save(new ClassMember(clazz.getId(), eligible.getId(), deadline.minusSeconds(1800)));
+        // Eligible: joined in the past (well before deadline)
+        classMemberRepository.save(new ClassMember(clazz.getId(), eligible.getId(), Instant.now().minusSeconds(1800)));
         // Boundary: joined_at == deadline (CL-06: joined_at <= deadline -> eligible)
         classMemberRepository.save(new ClassMember(clazz.getId(), exactEq.getId(), deadline));
         // Late joiner: joined_at > deadline -> ineligible (CL-06)
         classMemberRepository.save(new ClassMember(clazz.getId(), late.getId(), deadline.plusSeconds(1)));
+    }
+
+    private void seedQuestion(Long quizId, String content) {
+        Question q = questionRepository.saveAndFlush(new Question(quizId, content, 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(q.getId(), "Opt A", true),
+                new QuestionOption(q.getId(), "Opt B", false),
+                new QuestionOption(q.getId(), "Opt C", false),
+                new QuestionOption(q.getId(), "Opt D", false)
+        ));
     }
 
     @AfterEach
@@ -188,18 +205,80 @@ class QuizAttemptStartIntegrationTest {
     }
 
     @Test
-    void startAttempt_eligibleStudentAndExactBoundary_passEligibilityGate_QZ0401() {
-        ResponseEntity<Map> okRes = rest.exchange(
+    @SuppressWarnings("unchecked")
+    void startAttempt_createsAttemptWithMinEffectiveEndTime_andNeverLeaksIsCorrect_QZ0403() {
+        // Case A: deadline (now + 60m) > start + timeLimit (30m) -> effectiveEndTime == startTime + 30m
+        ResponseEntity<String> rawRes = rest.exchange(
                 base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
-                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
-        assertEquals(HttpStatus.OK, okRes.getStatusCode());
-        assertEquals(true, okRes.getBody().get("eligible"));
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), String.class);
+        assertEquals(HttpStatus.OK, rawRes.getStatusCode());
+        assertFalse(rawRes.getBody().contains("isCorrect"), "Attempt response must never expose isCorrect");
 
-        ResponseEntity<Map> eqRes = rest.exchange(
-                base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
-                HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
-        assertEquals(HttpStatus.OK, eqRes.getStatusCode());
-        assertEquals(true, eqRes.getBody().get("eligible"));
+        QuizAttempt saved = quizAttemptRepository.findByQuizIdAndStudentId(
+                publishedQuiz.getId(), userRepository.findByUsername("qz04_student_ok").orElseThrow().getId()).orElseThrow();
+        assertEquals(QuizAttemptStatus.IN_PROGRESS, saved.getStatus());
+        assertEquals(saved.getStartTime().plusSeconds(30 * 60), saved.getEffectiveEndTime());
+
+        // Starting an attempt locks quiz edits (409 QUIZ_LOCKED) and student leave (409 MEMBER_HAS_ACTIVITY)
+        HttpHeaders teacherJson = authHeaders(teacherToken);
+        teacherJson.setContentType(MediaType.APPLICATION_JSON);
+        ResponseEntity<Map> lockedEdit = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId() + "/questions",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("questions", java.util.List.of()), teacherJson),
+                Map.class);
+        assertEquals(HttpStatus.CONFLICT, lockedEdit.getStatusCode());
+        assertEquals("QUIZ_LOCKED", lockedEdit.getBody().get("errorCode"));
+
+        ResponseEntity<Map> lockedLeave = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/leave",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, lockedLeave.getStatusCode());
+        assertEquals("MEMBER_HAS_ACTIVITY", lockedLeave.getBody().get("errorCode"));
+
+        // Case B (TC-QZ-04-01): deadline (now + 10m) < start + timeLimit (30m) -> effectiveEndTime == deadline
+        Instant shortDeadline = Instant.now().plusSeconds(600).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        Quiz shortQuiz = new Quiz(clazz.getId(), "Short Deadline Quiz", null, shortDeadline, 30, false, false);
+        shortQuiz.setStatus(QuizStatus.PUBLISHED);
+        shortQuiz = quizRepository.saveAndFlush(shortQuiz);
+        seedQuestion(shortQuiz.getId(), "Short Q?");
+
+        ResponseEntity<Map> shortRes = rest.exchange(
+                base() + "/quizzes/" + shortQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.OK, shortRes.getStatusCode());
+        assertEquals(shortDeadline, Instant.parse((String) shortRes.getBody().get("effectiveEndTime")));
+        assertNotNull(shortRes.getBody().get("serverTime"));
+    }
+
+    @Test
+    void startAttempt_deadlineBoundary_TC_QZ_04_02_pastRejected400_exactEqualityAllowed() {
+        // 1. Past deadline -> 400 DEADLINE_EXCEEDED, no attempt created
+        Instant pastDeadline = Instant.now().minusSeconds(30).truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
+        Quiz expiredQuiz = new Quiz(clazz.getId(), "Expired Quiz", null, pastDeadline, 30, false, false);
+        expiredQuiz.setStatus(QuizStatus.PUBLISHED);
+        expiredQuiz = quizRepository.saveAndFlush(expiredQuiz);
+        seedQuestion(expiredQuiz.getId(), "Expired Q?");
+
+        // Make eligibleUser joined before pastDeadline so CL-06 passes and deadline check runs
+        User eligibleUser = userRepository.findByUsername("qz04_student_ok").orElseThrow();
+        jdbc.update("UPDATE class_member SET joined_at = ? WHERE class_id = ? AND student_id = ?",
+                java.sql.Timestamp.from(pastDeadline.minusSeconds(120)), clazz.getId(), eligibleUser.getId());
+
+        ResponseEntity<Map> pastRes = rest.exchange(
+                base() + "/quizzes/" + expiredQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, pastRes.getStatusCode());
+        assertEquals("DEADLINE_EXCEEDED", pastRes.getBody().get("errorCode"));
+        assertFalse(quizAttemptRepository.existsByQuizId(expiredQuiz.getId()));
+
+        // 2. Exact equality boundary: startTime == deadline -> allowed (Spec §5.2, TC-QZ-04-02)
+        com.learnclass.quiz.dto.QuizAttemptResponse exactRes = quizAttemptService.startOrResumeAt(
+                expiredQuiz.getId(), eligibleUser, pastDeadline);
+        assertNotNull(exactRes.id());
+        assertEquals(pastDeadline, exactRes.startTime());
+        assertEquals(pastDeadline, exactRes.effectiveEndTime());
+        assertEquals(QuizAttemptStatus.IN_PROGRESS, exactRes.status());
     }
 
     @Test

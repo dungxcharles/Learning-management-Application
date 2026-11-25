@@ -1,46 +1,111 @@
 package com.learnclass.quiz;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.quiz.dto.AttemptOptionResponse;
+import com.learnclass.quiz.dto.AttemptQuestionResponse;
+import com.learnclass.quiz.dto.QuizAttemptResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
- * QuizAttempt lifecycle service — Spec §7.4 (QZ-04..QZ-10), §5.2, §5.5 (CL-06), §11.3, §11.5.
+ * QuizAttempt lifecycle service — Spec §7.4 (QZ-04..QZ-10), §5.2, §5.5 (CL-06), §11.2–11.3, §11.5.
  *
- * QZ-04.01 & QZ-04.02:
- *  - Trong một `@Transactional`, khóa đồng thời theo thứ tự nhất quán (không deadlock):
- *    (1) `quizRepository.lockById(quizId)` (`PESSIMISTIC_WRITE` — đồng bộ với `QuizService` §11 case 3)
- *    (2) `classMemberRepository.lockByClassIdAndStudentId(classId, studentId)` (`PESSIMISTIC_WRITE` — đồng bộ với `ClassService` CL-04.03 / §11 case 5)
- *  - Kiểm tra lại `PUBLISHED` và `joined_at <= deadline` sau khi đã giữ cả hai khóa để không tạo Attempt
- *    từ dữ liệu lớp hoặc đề đã mất hiệu lực.
- *  - Tạo Attempt với `Start Time`/`Effective End Time` sẽ chốt ở QZ-04.03–QZ-04.04.
+ * QZ-04.01..QZ-04.03:
+ *  - Khóa đồng thời theo thứ tự cố định (không deadlock): `quiz` → `class_member`.
+ *  - Kiểm tra `STUDENT`, thành viên lớp, `PUBLISHED` và `joined_at <= deadline` (CL-06).
+ *  - Tạo Attempt với `startTime = Instant.now()` (giờ server UTC, NFR-07), biên `startTime <= deadline`
+ *    (vượt hạn → `400 DEADLINE_EXCEEDED`), và `effectiveEndTime = min(deadline, startTime + timeLimit)`.
+ *  - Không bao giờ lộ `isCorrect` trong response làm bài.
  */
 @Service
 public class QuizAttemptService {
 
     record LockedStartContext(Quiz quiz, ClassMember member) {}
 
+    record PresentationEntry(Long questionId, List<Long> optionIds) {}
+
+    private static final TypeReference<List<PresentationEntry>> PRESENTATION_LIST_TYPE = new TypeReference<>() {};
+
     private final QuizRepository quizRepository;
+    private final QuestionRepository questionRepository;
+    private final QuestionOptionRepository questionOptionRepository;
+    private final QuizAttemptRepository quizAttemptRepository;
     private final ClassMemberRepository classMemberRepository;
+    private final ObjectMapper objectMapper;
 
     public QuizAttemptService(QuizRepository quizRepository,
-                              ClassMemberRepository classMemberRepository) {
+                              QuestionRepository questionRepository,
+                              QuestionOptionRepository questionOptionRepository,
+                              QuizAttemptRepository quizAttemptRepository,
+                              ClassMemberRepository classMemberRepository,
+                              ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
+        this.questionRepository = questionRepository;
+        this.questionOptionRepository = questionOptionRepository;
+        this.quizAttemptRepository = quizAttemptRepository;
         this.classMemberRepository = classMemberRepository;
+        this.objectMapper = objectMapper;
     }
 
     @Transactional
-    public Map<String, Object> startOrResume(Long quizId) {
-        User user = CurrentUser.get();
+    public QuizAttemptResponse startOrResume(Long quizId) {
+        return startOrResumeAt(quizId, CurrentUser.get(), Instant.now());
+    }
+
+    @Transactional
+    QuizAttemptResponse startOrResumeAt(Long quizId, User user, Instant serverNow) {
         LockedStartContext ctx = lockStartContext(quizId, user);
-        return Map.of("quizId", ctx.quiz().getId(), "eligible", true);
+        Quiz quiz = ctx.quiz();
+
+        Optional<QuizAttempt> existingOpt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId());
+        if (existingOpt.isPresent()) {
+            QuizAttempt existing = existingOpt.get();
+            if (existing.getStatus() == QuizAttemptStatus.SUBMITTED) {
+                throw new BusinessException(409, "ATTEMPT_ALREADY_SUBMITTED",
+                        "Bạn đã nộp bài Quiz này, không thể làm lại");
+            }
+            return buildAttemptResponse(quiz, existing, serverNow);
+        }
+
+        // Spec §5.2 & TC-QZ-04-02: chỉ tạo Attempt mới khi Start Time <= Deadline (cho phép dấu bằng)
+        if (quiz.getDeadline() != null && serverNow.isAfter(quiz.getDeadline())) {
+            throw new BusinessException(400, "DEADLINE_EXCEEDED", "Quiz đã hết hạn nộp, không thể bắt đầu làm bài");
+        }
+
+        Instant effectiveEndTime = computeEffectiveEndTime(serverNow, quiz.getTimeLimit(), quiz.getDeadline());
+        List<Question> orderedQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+        Map<Long, List<QuestionOption>> optionsByQuestion = loadOptionsByQuestion(orderedQuestions);
+        String presentationJson = buildPresentationOrderJson(orderedQuestions, optionsByQuestion);
+
+        QuizAttempt created = quizAttemptRepository.saveAndFlush(
+                new QuizAttempt(quiz.getId(), user.getId(), serverNow, effectiveEndTime, presentationJson));
+        return buildAttemptResponse(quiz, created, serverNow, orderedQuestions, optionsByQuestion);
+    }
+
+    /** Spec §5.2: Effective End Time = min(Deadline, Start Time + Time Limit). */
+    static Instant computeEffectiveEndTime(Instant startTime, Integer timeLimitMinutes, Instant deadline) {
+        Instant limitEnd = startTime.plus(Duration.ofMinutes(timeLimitMinutes));
+        if (deadline == null) {
+            return limitEnd;
+        }
+        return deadline.isBefore(limitEnd) ? deadline : limitEnd;
     }
 
     /**
@@ -67,5 +132,87 @@ public class QuizAttemptService {
             throw new BusinessException(403, "QUIZ_NOT_ELIGIBLE", "Bạn tham gia lớp sau hạn nộp của Quiz này");
         }
         return new LockedStartContext(quiz, member);
+    }
+
+    private Map<Long, List<QuestionOption>> loadOptionsByQuestion(List<Question> questions) {
+        if (questions.isEmpty()) {
+            return Map.of();
+        }
+        List<Long> qIds = questions.stream().map(Question::getId).toList();
+        return questionOptionRepository.findByQuestionIdInOrderByIdAsc(qIds)
+                .stream()
+                .collect(Collectors.groupingBy(QuestionOption::getQuestionId));
+    }
+
+    /** QZ-04.03 (trộn đề sẽ bổ sung ở QZ-05): Lưu cố định thứ tự câu hỏi và lựa chọn dạng JSONB §8.1. */
+    private String buildPresentationOrderJson(List<Question> questions,
+                                              Map<Long, List<QuestionOption>> optionsByQuestion) {
+        List<PresentationEntry> entries = questions.stream()
+                .map(q -> new PresentationEntry(
+                        q.getId(),
+                        optionsByQuestion.getOrDefault(q.getId(), List.of())
+                                .stream().map(QuestionOption::getId).toList()))
+                .toList();
+        try {
+            return objectMapper.writeValueAsString(entries);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Không thể tuần tự hóa presentation_order", e);
+        }
+    }
+
+    private QuizAttemptResponse buildAttemptResponse(Quiz quiz, QuizAttempt attempt, Instant serverNow) {
+        List<Question> questions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+        Map<Long, List<QuestionOption>> optionsByQuestion = loadOptionsByQuestion(questions);
+        return buildAttemptResponse(quiz, attempt, serverNow, questions, optionsByQuestion);
+    }
+
+    private QuizAttemptResponse buildAttemptResponse(Quiz quiz, QuizAttempt attempt, Instant serverNow,
+                                                     List<Question> questions,
+                                                     Map<Long, List<QuestionOption>> optionsByQuestion) {
+        Map<Long, Question> questionById = new LinkedHashMap<>();
+        for (Question q : questions) {
+            questionById.put(q.getId(), q);
+        }
+        Map<Long, QuestionOption> optionById = new LinkedHashMap<>();
+        for (List<QuestionOption> opts : optionsByQuestion.values()) {
+            for (QuestionOption o : opts) {
+                optionById.put(o.getId(), o);
+            }
+        }
+
+        List<PresentationEntry> order;
+        try {
+            order = objectMapper.readValue(attempt.getPresentationOrder(), PRESENTATION_LIST_TYPE);
+        } catch (JsonProcessingException e) {
+            throw new IllegalStateException("Không thể đọc presentation_order", e);
+        }
+
+        List<AttemptQuestionResponse> renderedQuestions = new ArrayList<>();
+        for (PresentationEntry entry : order) {
+            Question q = questionById.get(entry.questionId());
+            if (q == null) continue;
+            List<AttemptOptionResponse> renderedOpts = new ArrayList<>();
+            for (Long optId : entry.optionIds()) {
+                QuestionOption opt = optionById.get(optId);
+                if (opt != null) {
+                    renderedOpts.add(AttemptOptionResponse.from(opt));
+                }
+            }
+            renderedQuestions.add(new AttemptQuestionResponse(q.getId(), q.getContent(), renderedOpts));
+        }
+
+        return new QuizAttemptResponse(
+                attempt.getId(),
+                attempt.getQuizId(),
+                attempt.getStudentId(),
+                quiz.getTitle(),
+                attempt.getStatus(),
+                attempt.getStartTime(),
+                attempt.getEffectiveEndTime(),
+                attempt.getSubmitTime(),
+                serverNow,
+                attempt.getScore(),
+                renderedQuestions
+        );
     }
 }
