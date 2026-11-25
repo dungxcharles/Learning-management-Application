@@ -167,15 +167,63 @@ class QuizPublishIntegrationTest {
     }
 
     @Test
-    void publish_teacherOwnerOnDraft_passesEligibilityGate_QZ0301() {
+    @SuppressWarnings("unchecked")
+    void publish_validDraft_transitionsToPublished_andVisibleToStudent_TC_QZ_03_01() {
+        // Before publish: Student cannot see draft in list or open directly
+        assertEquals(HttpStatus.NOT_FOUND, rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId(),
+                HttpMethod.GET, new HttpEntity<>(authHeaders(studentToken)), Map.class).getStatusCode());
+
+        // Publish valid draft -> 200 PUBLISHED + questionCount
         ResponseEntity<Map> res = rest.exchange(
                 base() + "/quizzes/" + draftQuiz.getId() + "/publish",
                 HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
 
         assertEquals(HttpStatus.OK, res.getStatusCode());
         assertEquals(draftQuiz.getId().intValue(), ((Number) res.getBody().get("id")).intValue());
-        // Remains DRAFT until QZ-03.03..QZ-03.04 complete per-question checks and state transition
-        assertEquals("DRAFT", res.getBody().get("status"));
+        assertEquals("PUBLISHED", res.getBody().get("status"));
+        assertEquals(1, ((Number) res.getBody().get("questionCount")).intValue());
+        assertEquals(QuizStatus.PUBLISHED, quizRepository.findById(draftQuiz.getId()).orElseThrow().getStatus());
+
+        // Teacher sees PUBLISHED + questionCount in class list
+        ResponseEntity<java.util.List<Map<String, Object>>> teacherList = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET,
+                new HttpEntity<>(authHeaders(ownerToken)),
+                new org.springframework.core.ParameterizedTypeReference<>() {});
+        assertEquals(HttpStatus.OK, teacherList.getStatusCode());
+        Map<String, Object> teacherRow = teacherList.getBody().stream()
+                .filter(m -> ((Number) m.get("id")).longValue() == draftQuiz.getId())
+                .findFirst().orElseThrow();
+        assertEquals("PUBLISHED", teacherRow.get("status"));
+        assertEquals(1, ((Number) teacherRow.get("questionCount")).intValue());
+
+        // Enrolled Student now sees the published quiz in class list and can open detail
+        ResponseEntity<java.util.List<Map<String, Object>>> studentList = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET,
+                new HttpEntity<>(authHeaders(studentToken)),
+                new org.springframework.core.ParameterizedTypeReference<>() {});
+        assertEquals(HttpStatus.OK, studentList.getStatusCode());
+        Map<String, Object> studentRow = studentList.getBody().stream()
+                .filter(m -> ((Number) m.get("id")).longValue() == draftQuiz.getId())
+                .findFirst().orElseThrow();
+        assertEquals("PUBLISHED", studentRow.get("status"));
+        assertEquals(1, ((Number) studentRow.get("questionCount")).intValue());
+
+        ResponseEntity<Map> studentDetail = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId(),
+                HttpMethod.GET, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+        assertEquals(HttpStatus.OK, studentDetail.getStatusCode());
+        assertEquals("PUBLISHED", studentDetail.getBody().get("status"));
+        assertEquals(1, ((Number) studentDetail.getBody().get("questionCount")).intValue());
+
+        // Second publish attempt -> 409 QUIZ_ALREADY_PUBLISHED
+        ResponseEntity<Map> secondPublish = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, secondPublish.getStatusCode());
+        assertEquals("QUIZ_ALREADY_PUBLISHED", secondPublish.getBody().get("errorCode"));
     }
 
     @Test
@@ -250,6 +298,8 @@ class QuizPublishIntegrationTest {
                     base() + "/quizzes/" + q.getId() + "/publish",
                     HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
             assertEquals(HttpStatus.OK, res.getStatusCode());
+            assertEquals("PUBLISHED", res.getBody().get("status"));
+            assertEquals(1, ((Number) res.getBody().get("questionCount")).intValue());
         }
     }
 

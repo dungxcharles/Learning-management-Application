@@ -18,9 +18,14 @@ public record QuizResponse(
         Integer timeLimit,
         boolean shuffleQuestions,
         boolean shuffleOptions,
+        long questionCount,
         Instant createdAt
 ) {
     public static QuizResponse from(Quiz q) {
+        return from(q, 0L);
+    }
+
+    public static QuizResponse from(Quiz q, long questionCount) {
         return new QuizResponse(
                 q.getId(),
                 q.getClassId(),
@@ -31,6 +36,7 @@ public record QuizResponse(
                 q.getTimeLimit(),
                 q.isShuffleQuestions(),
                 q.isShuffleOptions(),
+                questionCount,
                 q.getCreatedAt()
         );
     }

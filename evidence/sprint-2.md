@@ -304,3 +304,28 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-03.04` (chuyển `DRAFT → PUBLISHED` trong giao dịch + bổ sung `questionCount` vào `QuizResponse` + xác minh Student thấy bài sau khi giao — `TC-QZ-03-01`), và `QZ-03.05` (nối nút giao + thông báo validation trên frontend): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.
+
+---
+
+## QZ-03.04 — Chuyển trạng thái `DRAFT → PUBLISHED` trong giao dịch và bổ sung `questionCount`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:23 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-03` / `QZ-03.04` (Chuyển trạng thái `DRAFT → PUBLISHED` trong `@Transactional publish(quizId)`, bổ sung trường `questionCount` vào `QuizResponse` không N+1 bằng truy vấn `GROUP BY` duy nhất, và xác minh Student thành viên thấy bài ngay sau khi giao).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuestionRepository.java` (thêm `countGroupedByQuizIds` dùng `SELECT q.quizId, COUNT(q) FROM Question q WHERE q.quizId IN :quizIds GROUP BY q.quizId`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java` (bổ sung `questionCount` vào record và `QuizResponse.from(Quiz, long)`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (`listByClass` nạp `questionCount` trong 1 query gộp; `getDetail` trả `countByQuizId`; `publish` chuyển `quiz.setStatus(QuizStatus.PUBLISHED)` + `saveAndFlush` trong giao dịch và trả `QuizResponse` kèm `questionCount`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizPublishIntegrationTest.java` (cập nhật `publish_validDraft_transitionsToPublished_andVisibleToStudent_TC_QZ_03_01`: trước giao Student nhận `404`; sau giao Teacher và Student đều thấy `PUBLISHED` + `questionCount=1` ở danh sách và chi tiết; gọi giao lần 2 trả `409 QUIZ_ALREADY_PUBLISHED`)
+  - `docs/api.md` (cập nhật `questionCount` trong `QuizResponse` và kết quả `200 OK` của `POST /quizzes/{id}/publish`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-03`, `AC-QZ-03`, `§8.2` và `TC-QZ-03-01` (phần backend; bắt đầu làm bài thuộc `QZ-04`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Quiz hợp lệ chuyển sang `PUBLISHED` bền vững trong DB; Teacher và Student trong lớp thấy bài kèm `questionCount` chính xác; gọi giao lại trả `409 QUIZ_ALREADY_PUBLISHED`.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **136/136 PASS** (6/6 trong `QuizPublishIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-03.04`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-03.05` (nối nút giao bài `POST /quizzes/{id}/publish`, hiển thị `questionCount` trên dòng danh sách và ánh xạ thông báo validation trên frontend): chưa triển khai — chờ duyệt bước tiếp theo.
+  - Lưu ý: Phần "Student bắt đầu làm bài" trong `TC-QZ-03-01` thuộc `QZ-04`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.

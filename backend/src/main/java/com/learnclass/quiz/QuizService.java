@@ -67,15 +67,25 @@ public class QuizService {
         Clazz clazz = classRepository.findById(classId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         User user = CurrentUser.get();
+        List<Quiz> quizzes;
         if (isOwner(clazz, user)) {
-            return quizRepository.findByClassIdOrderByCreatedAtDescIdDesc(classId)
-                    .stream().map(QuizResponse::from).toList();
+            quizzes = quizRepository.findByClassIdOrderByCreatedAtDescIdDesc(classId);
+        } else if (isStudentMember(classId, user)) {
+            quizzes = quizRepository.findByClassIdAndStatusOrderByCreatedAtDescIdDesc(classId, QuizStatus.PUBLISHED);
+        } else {
+            throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền xem danh sách Quiz của lớp này");
         }
-        if (isStudentMember(classId, user)) {
-            return quizRepository.findByClassIdAndStatusOrderByCreatedAtDescIdDesc(classId, QuizStatus.PUBLISHED)
-                    .stream().map(QuizResponse::from).toList();
+        if (quizzes.isEmpty()) {
+            return List.of();
         }
-        throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền xem danh sách Quiz của lớp này");
+        List<Long> quizIds = quizzes.stream().map(Quiz::getId).toList();
+        Map<Long, Long> countsByQuizId = new LinkedHashMap<>();
+        for (Object[] row : questionRepository.countGroupedByQuizIds(quizIds)) {
+            countsByQuizId.put((Long) row[0], ((Number) row[1]).longValue());
+        }
+        return quizzes.stream()
+                .map(q -> QuizResponse.from(q, countsByQuizId.getOrDefault(q.getId(), 0L)))
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -86,13 +96,13 @@ public class QuizService {
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         User user = CurrentUser.get();
         if (isOwner(clazz, user)) {
-            return QuizResponse.from(quiz);
+            return QuizResponse.from(quiz, questionRepository.countByQuizId(quiz.getId()));
         }
         if (isStudentMember(clazz.getId(), user)) {
             if (quiz.getStatus() != QuizStatus.PUBLISHED) {
                 throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
             }
-            return QuizResponse.from(quiz);
+            return QuizResponse.from(quiz, questionRepository.countByQuizId(quiz.getId()));
         }
         throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền truy cập Quiz này");
     }
@@ -187,13 +197,13 @@ public class QuizService {
     // ================= QZ-03 =================
 
     /**
-     * QZ-03.01..QZ-03.03: POST /quizzes/{id}/publish.
+     * QZ-03.01..QZ-03.04: POST /quizzes/{id}/publish.
      *  - QZ-03.01: Khóa `quiz` (PESSIMISTIC_WRITE) → kiểm tồn tại (404), chủ lớp (403), trạng thái DRAFT (409).
      *  - QZ-03.02: Gom lỗi cấu hình (title, deadline tương lai theo giờ server UTC §5.2/NFR-07,
      *    timeLimit 1–180 phút, số câu ≥1) vào map `fieldErrors`.
      *  - QZ-03.03: Kiểm từng câu trong DB (nội dung 1–2000, đủ 4 lựa chọn 1–500 khác rỗng, đúng 1 đáp án đúng)
      *    và gom `questions[i].*` vào cùng map `fieldErrors` → 400 VALIDATION_ERROR, giữ DRAFT (AC-QZ-02, TC-QZ-02-02).
-     *  - QZ-03.04 sẽ chuyển trạng thái sang PUBLISHED.
+     *  - QZ-03.04: Chuyển trạng thái sang PUBLISHED trong cùng transaction và trả QuizResponse kèm questionCount.
      */
     @Transactional
     public QuizResponse publish(Long quizId) {
@@ -212,7 +222,8 @@ public class QuizService {
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
         }
-        return QuizResponse.from(quiz);
+        quiz.setStatus(QuizStatus.PUBLISHED);
+        return QuizResponse.from(quizRepository.saveAndFlush(quiz), questions.size());
     }
 
     static void validatePublishQuestions(List<Question> questions,
