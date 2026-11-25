@@ -56,4 +56,10 @@ public class QuizController {
             @RequestBody(required = false) UpdateQuestionsRequest request) {
         return quizService.replaceQuestions(quizId, request);
     }
+
+    /** QZ-03: Teacher chủ lớp giao Quiz (DRAFT -> PUBLISHED). */
+    @PostMapping("/quizzes/{quizId}/publish")
+    public QuizResponse publish(@PathVariable Long quizId) {
+        return quizService.publish(quizId);
+    }
 }

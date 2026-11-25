@@ -183,6 +183,32 @@ public class QuizService {
         return savedResponses;
     }
 
+    // ================= QZ-03 =================
+
+    /**
+     * QZ-03.01: Cổng kiểm chủ lớp và trạng thái DRAFT cho POST /quizzes/{id}/publish.
+     * Khóa dòng `quiz` (PESSIMISTIC_WRITE) → 404 nếu không tồn tại → 403 nếu không phải Teacher chủ lớp
+     * → 409 QUIZ_ALREADY_PUBLISHED nếu không còn ở trạng thái DRAFT (§8.2).
+     * Validation cấu hình/câu hỏi sẽ bổ sung ở QZ-03.02–QZ-03.03 và chuyển trạng thái PUBLISHED ở QZ-03.04.
+     */
+    @Transactional
+    public QuizResponse publish(Long quizId) {
+        Quiz quiz = loadDraftForPublish(quizId);
+        return QuizResponse.from(quiz);
+    }
+
+    Quiz loadDraftForPublish(Long quizId) {
+        Quiz quiz = quizRepository.lockById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.findById(quiz.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+        if (quiz.getStatus() != QuizStatus.DRAFT) {
+            throw new BusinessException(409, "QUIZ_ALREADY_PUBLISHED", "Quiz đã được giao trước đó");
+        }
+        return quiz;
+    }
+
     // ================= helpers =================
 
     /** Ma trận §4.2: Tạo/Sửa/Xóa/Giao Quiz — chỉ Teacher chủ lớp. */

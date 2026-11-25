@@ -229,3 +229,34 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **Deferred issue ghi nhận cho `QZ-03`:** `QuizResponse` từ `GET /classes/{id}/quizzes` chưa có trường `questionCount`, nên sau khi reload, dòng danh sách tạm hiển thị `0 questions` cho tới khi mở editor (`GET /quizzes/{id}/questions`) — bổ sung `questionCount` vào `QuizResponse` và `QuizzesTab` ở **`QZ-03`**.
   - Bàn giao `QZ-04`: `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` trong cùng transaction trước khi insert `quiz_attempt` và chuyển `requireUnlockedForStructureEdit` sang `QuizAttemptRepository`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** Output `vite build` (171 modules, `dist/assets/index-C_1iqXR6.js`) và `mvn clean test` (130/130 ở `QZ-02.03`).
+
+---
+
+## QZ-02 — Nghiệm thu trình duyệt `TC-QZ-02-01` (ĐÓNG CASE)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:02 (UTC+07:00), nhánh `feature/quiz`, người duyệt tự kiểm trên trình duyệt.
+- **Kết quả:** Người duyệt xác nhận `TC-QZ-02-01` **PASS** trên ứng dụng thật (ghi nhận mục `questionCount` trên dòng danh sách chuyển sang `QZ-03`) và duyệt đóng case `QZ-02`.
+- **Trạng thái case `QZ-02` (`QZ-02.01`..`QZ-02.04`):** **PASS · Đạt**.
+
+---
+
+## QZ-03.01 — Kiểm chủ lớp và trạng thái nháp (`POST /api/v1/quizzes/{id}/publish`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:03 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-03` / `QZ-03.01` (Dựng cổng kiểm chủ lớp và trạng thái `DRAFT` cho `POST /api/v1/quizzes/{id}/publish` dưới khóa `PESSIMISTIC_WRITE` trên dòng `quiz`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (thêm `publish(Long quizId)` và `loadDraftForPublish(Long quizId)`: `lockById` → `404` nếu thiếu, `requireOwner` → `403` nếu không phải Teacher chủ lớp, `status != DRAFT` → `409 QUIZ_ALREADY_PUBLISHED`; giữ trạng thái `DRAFT` chờ `QZ-03.02`..`QZ-03.04` bổ sung validation và chuyển sang `PUBLISHED`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizController.java` (thêm `POST /quizzes/{quizId}/publish`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizPublishIntegrationTest.java` (3 integration tests: `401`/`403`/`404` access control, `409 QUIZ_ALREADY_PUBLISHED` khi Quiz đã giao, `200` vượt cổng kiểm hợp lệ đối với Teacher chủ lớp trên Quiz `DRAFT`)
+  - `docs/api.md` (bổ sung mô tả cổng kiểm quyền và `409 QUIZ_ALREADY_PUBLISHED` của `POST /quizzes/{id}/publish`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-03`, `§8.2`, `§10.2` và `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Chưa đăng nhập `401`, Student/Teacher khác `403`, Quiz không tồn tại `404`, Quiz đã `PUBLISHED` trả `409 QUIZ_ALREADY_PUBLISHED`; Teacher chủ lớp trên Quiz `DRAFT` đi qua cổng kiểm (`200`).
+  - Thực tế: `mvn -f backend/pom.xml clean test` **133/133 PASS** (130 cũ + 3 mới `QuizPublishIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-03.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-03.02` (kiểm `title`, `deadline` tương lai, `timeLimit` 1–180 và số câu ≥1), `QZ-03.03` (kiểm 4 lựa chọn + 1 đáp án đúng từng câu), `QZ-03.04` (chuyển sang `PUBLISHED` + `questionCount`), `QZ-03.05` (nối UI): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.

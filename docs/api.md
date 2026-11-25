@@ -81,6 +81,8 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 
 `GET /quizzes/{id}/questions` and `PUT /quizzes/{id}/questions` are Teacher class-owner only (Students and non-owners receive `403`). `PUT` acquires a `PESSIMISTIC_WRITE` lock on `quiz` and rejects with `409 QUIZ_LOCKED` if ≥ 1 `quiz_attempt` exists (leaving existing questions intact; `QZ-04` must acquire the same `quiz` lock before inserting an attempt per §11 case 3). When unlocked (0 attempts), `PUT` atomically replaces all questions using `{ questions: [{ content, options: [{ content, isCorrect }] }] }` where each question has `content` (1–2,000 chars trimmed), exactly 4 options (`content` 1–500 chars trimmed), and exactly 1 `isCorrect: true` option; `questions: []` clears all questions on a `DRAFT` quiz, while on a `PUBLISHED` quiz it returns `400 VALIDATION_ERROR` (must keep ≥ 1 question per `QZ-03`). Both return `[{ id, content, orderIndex, options: [{ id, content, isCorrect }] }]` ordered by `orderIndex ASC, id ASC`. Validation errors return `400 VALIDATION_ERROR` with indexed `fieldErrors` without modifying existing questions.
 
+`POST /quizzes/{id}/publish` is Teacher class-owner only (`401` unauthenticated, `403` Student/non-owner, `404` missing quiz). It locks the `quiz` row (`PESSIMISTIC_WRITE`) and rejects non-`DRAFT` quizzes with `409 QUIZ_ALREADY_PUBLISHED`.
+
 ### AS — assignment
 | Method | Path | Summary |
 | :--- | :--- | :--- |
