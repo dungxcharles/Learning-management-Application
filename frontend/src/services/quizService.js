@@ -15,6 +15,7 @@ function adaptQuiz(quiz) {
     timeLimit: quiz.timeLimit ?? null,
     shuffleQuestions: Boolean(quiz.shuffleQuestions),
     shuffleOptions: Boolean(quiz.shuffleOptions),
+    questionCount: quiz.questionCount ?? (Array.isArray(quiz.questions) ? quiz.questions.length : 0),
     questions: Array.isArray(quiz.questions) ? quiz.questions : [],
     attemptCount: quiz.attemptCount ?? 0,
     isLocked: Boolean(quiz.isLocked),
@@ -81,124 +82,21 @@ export const quizService = {
   },
 
   async updateQuiz(quizId, data) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
+    const payload = {
+      title: data.title,
+      description: data.description?.trim() ? data.description.trim() : null,
+      deadline: data.deadline || null,
+      timeLimit: data.timeLimit === '' || data.timeLimit == null ? null : Number(data.timeLimit),
+      shuffleQuestions: Boolean(data.shuffleQuestions),
+      shuffleOptions: Boolean(data.shuffleOptions),
     }
-
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
-    }
-
-    const attempts = db.quizAttempts.filter((a) => a.quizId === quizId)
-    const isLocked = attempts.length > 0
-
-    if (isLocked) {
-      // Only title, description, and extending deadline are permitted
-      if (data.title) quiz.title = data.title.trim()
-      if (data.description !== undefined) quiz.description = data.description.trim()
-      if (data.deadline) {
-        if (new Date(data.deadline) < new Date(quiz.deadline)) {
-          const err = new Error('Cannot shorten deadline for a quiz that has active attempts.')
-          err.status = 400
-          throw err
-        }
-        quiz.deadline = data.deadline
-      }
-      return quiz
-    }
-
-    // Unlocked: full edit
-    if (!data.title || !data.title.trim()) {
-      const err = new Error('Title is required.')
-      err.status = 400
-      throw err
-    }
-
-    quiz.title = data.title.trim()
-    quiz.description = data.description?.trim() || ''
-    quiz.deadline = data.deadline
-    quiz.timeLimit = Number(data.timeLimit)
-    quiz.shuffleQuestions = Boolean(data.shuffleQuestions)
-    quiz.shuffleOptions = Boolean(data.shuffleOptions)
-    if (data.questions) {
-      quiz.questions = data.questions
-    }
-
-    return quiz
+    const response = await api.put(`/quizzes/${quizId}`, payload)
+    return adaptQuiz(response.data)
   },
 
   async publishQuiz(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
-    }
-
-    // Check QZ-03 rules
-    if (!quiz.title || !quiz.title.trim()) {
-      const err = new Error('Quiz title is required.')
-      err.status = 400
-      throw err
-    }
-
-    if (!quiz.deadline || new Date(quiz.deadline) <= new Date()) {
-      const err = new Error('Deadline must be in the future to publish.')
-      err.status = 400
-      throw err
-    }
-
-    if (!quiz.timeLimit || quiz.timeLimit < 1 || quiz.timeLimit > 180) {
-      const err = new Error('Time limit must be between 1 and 180 minutes.')
-      err.status = 400
-      throw err
-    }
-
-    if (!quiz.questions || quiz.questions.length === 0) {
-      const err = new Error('Quiz must have at least one question to publish.')
-      err.status = 400
-      throw err
-    }
-
-    for (let i = 0; i < quiz.questions.length; i++) {
-      const q = quiz.questions[i]
-      if (!q.text || !q.text.trim()) {
-        const err = new Error(`Question ${i + 1} is missing text.`)
-        err.status = 400
-        throw err
-      }
-      if (!q.options || q.options.length !== 4 || q.options.some((opt) => !opt || !opt.trim())) {
-        const err = new Error(`Question ${i + 1} must have exactly four non-empty options.`)
-        err.status = 400
-        throw err
-      }
-      if (q.correctIndex === undefined || q.correctIndex < 0 || q.correctIndex > 3) {
-        const err = new Error(`Question ${i + 1} must have a correct option selected.`)
-        err.status = 400
-        throw err
-      }
-    }
-
-    quiz.status = 'PUBLISHED'
-    quiz.publishedAt = new Date().toISOString()
-    return quiz
+    const response = await api.post(`/quizzes/${quizId}/publish`)
+    return adaptQuiz(response.data)
   },
 
   async deleteQuiz(quizId) {

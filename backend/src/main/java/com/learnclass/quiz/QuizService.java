@@ -134,6 +134,44 @@ public class QuizService {
         return QuizResponse.from(quizRepository.saveAndFlush(quiz));
     }
 
+    /**
+     * QZ-03.05 (hỗ trợ luồng sửa nháp trước khi giao): PUT /quizzes/{id} cập nhật metadata
+     * cho Quiz chưa khóa (0 attempt). Khóa nâng cao sau khi có attempt thuộc QZ-11.
+     */
+    @Transactional
+    public QuizResponse updateMetadata(Long quizId, CreateQuizRequest req) {
+        Quiz quiz = quizRepository.lockById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.findById(quiz.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+        requireUnlockedForStructureEdit(quiz.getId());
+
+        CreateQuizRequest body = req == null
+                ? new CreateQuizRequest(null, null, null, null, null, null)
+                : req;
+        Map<String, String> errors = validateDraft(body);
+        if (quiz.getStatus() == QuizStatus.PUBLISHED) {
+            if (body.deadline() == null || !body.deadline().isAfter(Instant.now())) {
+                errors.put("deadline", "Hạn nộp phải lớn hơn thời điểm hiện tại");
+            }
+            if (body.timeLimit() == null) {
+                errors.put("timeLimit", "Thời gian làm bài phải từ 1 đến 180 phút");
+            }
+        }
+        if (!errors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        }
+
+        quiz.setTitle(body.title().trim());
+        quiz.setDescription(normalizeDescription(body.description()));
+        quiz.setDeadline(body.deadline());
+        quiz.setTimeLimit(body.timeLimit());
+        quiz.setShuffleQuestions(Boolean.TRUE.equals(body.shuffleQuestions()));
+        quiz.setShuffleOptions(Boolean.TRUE.equals(body.shuffleOptions()));
+        return QuizResponse.from(quizRepository.saveAndFlush(quiz), questionRepository.countByQuizId(quiz.getId()));
+    }
+
     // ================= QZ-02 =================
 
     @Transactional(readOnly = true)

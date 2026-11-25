@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 20:23 (UTC+07:00)
+- **Cập nhật:** 2026-11-25 20:30 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**. `QZ-03.01`..**`QZ-03.04` PASS** (136/136 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-03.05`).
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**. `QZ-03.01`..`QZ-03.05` đã xong phần automated (137/137 backend + frontend build PASS, chưa commit `QZ-03.05`); **case `QZ-03` CHƯA chốt PASS — chờ nghiệm thu trình duyệt `TC-QZ-03-01`/`TC-QZ-03-02`**.
 
 ## Ngữ cảnh cần đọc
 
@@ -45,11 +45,10 @@
 - **`QZ-03.01` — PASS (2026-11-25 20:03 UTC+07:00, nhánh `feature/quiz`):** `POST /api/v1/quizzes/{id}/publish` cổng kiểm chủ lớp (`401`/`403`/`404`) và trạng thái `DRAFT` (`409 QUIZ_ALREADY_PUBLISHED`) dưới khóa `PESSIMISTIC_WRITE` trên `quiz`. Evidence: [evidence/sprint-2.md — QZ-03.01](evidence/sprint-2.md#qz-0301--kiểm-chủ-lớp-và-trạng-thái-nháp-post-apiv1quizzesidpublish).
 - **`QZ-03.02` — PASS (2026-11-25 20:10 UTC+07:00, nhánh `feature/quiz`):** Kiểm cấu hình giao bài (`title`, `deadline` tương lai theo giờ server UTC `Instant.now()`, `timeLimit` 1–180, số câu ≥1), gom toàn bộ lỗi vào 1 map `fieldErrors` trả `400 VALIDATION_ERROR` và giữ `DRAFT` (`TC-QZ-03-02` PASS). Evidence: [evidence/sprint-2.md — QZ-03.02](evidence/sprint-2.md#qz-0302--kiểm-hạn-tương-lai-thời-lượng-và-số-câu-khi-giao-quiz-tc-qz-03-02).
 - **`QZ-03.03` — PASS (2026-11-25 20:17 UTC+07:00, nhánh `feature/quiz`):** Kiểm 4 lựa chọn khác rỗng + đúng 1 đáp án đúng trên từng câu trong DB khi publish (`TC-QZ-02-02` PASS). Evidence: [evidence/sprint-2.md — QZ-03.03](evidence/sprint-2.md#qz-0303--kiểm-bốn-lựa-chọn-và-một-đáp-án-đúng-trên-từng-câu-khi-giao-quiz-tc-qz-02-02).
-- **`QZ-03.04` — PASS (2026-11-25 20:23 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Chuyển `DRAFT → PUBLISHED` trong giao dịch `POST /quizzes/{id}/publish`, bổ sung `questionCount` vào `QuizResponse` bằng 1 query `GROUP BY` không N+1, xác minh Teacher/Student thấy bài sau khi giao và giao lần 2 trả `409 QUIZ_ALREADY_PUBLISHED`. Kiểm chứng `mvn -f backend/pom.xml clean test`: **136/136 PASS** (6/6 trong `QuizPublishIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-03.04](evidence/sprint-2.md#qz-0304--chuyển-trạng-thái-draft--published-trong-giao-dịch-và-bổ-sung-questioncount).
-- **Deferred issues ghi nhận cho bước sau:**
-  - Xem xét mở `PUT /quizzes/{id}` (cập nhật metadata nháp chưa khóa: `title`, `description`, `deadline`, `timeLimit`, `shuffle*`) cùng `QZ-03.05` để Teacher bổ sung hạn/thời lượng cho Quiz nháp trước khi giao.
-- **Bàn giao kỹ thuật cho `QZ-04`:** `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` trong cùng transaction trước khi insert `quiz_attempt` (§11 case 3) và chuyển `requireUnlockedForStructureEdit` từ `JdbcTemplate` sang `QuizAttemptRepository`.
+- **`QZ-03.04` — PASS (2026-11-25 20:23 UTC+07:00, nhánh `feature/quiz`):** Chuyển `DRAFT → PUBLISHED` trong giao dịch `POST /quizzes/{id}/publish`, bổ sung `questionCount` vào `QuizResponse` bằng 1 query `GROUP BY` không N+1. Evidence: [evidence/sprint-2.md — QZ-03.04](evidence/sprint-2.md#qz-0304--chuyển-trạng-thái-draft--published-trong-giao-dịch-và-bổ-sung-questioncount).
+- **`QZ-03.05` — PASS automated (2026-11-25 20:30 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Bổ sung `PUT /api/v1/quizzes/{id}` (cập nhật metadata nháp/quiz chưa khóa 0 attempt), nối thật `quizService.updateQuiz` & `publishQuiz`, hiển thị `questionCount` trên dòng danh sách (đóng deferred item `QZ-02.04`) và ánh xạ lỗi validation `400`/`409`. Kiểm chứng: `mvn -f backend/pom.xml clean test` **137/137 PASS**, `npm --prefix frontend run build` **PASS** (171 modules), `test:documents` **4/4 PASS**. Browser acceptance `TC-QZ-03-01`/`TC-QZ-03-02`: **Chưa chạy — chờ người duyệt**. Evidence: [evidence/sprint-2.md — QZ-03.05](evidence/sprint-2.md#qz-0305--nối-nút-giao-cập-nhật-metadata-nháp-và-hiển-thị-questioncount-backend--frontend).
+- **Bàn giao kỹ thuật cho `QZ-04`:** `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` (đồng bộ §11 case 3) và `classMemberRepository.lockByClassIdAndStudentId` (đồng bộ `CL-04.03`) trong cùng transaction trước khi insert `quiz_attempt`, đồng thời chuyển `requireUnlockedForStructureEdit` từ `JdbcTemplate` sang `QuizAttemptRepository`.
 
 ## Next action
 
-Chờ người phụ trách review và duyệt **`QZ-03.04`** trước khi tiếp tục **`QZ-03.05`** (nối nút giao `POST /quizzes/{id}/publish`, hiển thị `questionCount` trên danh sách và thông báo validation trên `QuizzesTab` + `quizService`).
+Chờ người phụ trách review `QZ-03.05` và xác nhận nghiệm thu trình duyệt **`TC-QZ-03-01` / `TC-QZ-03-02`** để chốt case `QZ-03` PASS trước khi bắt đầu **`QZ-04.01`**.

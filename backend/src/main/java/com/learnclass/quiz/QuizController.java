@@ -43,6 +43,14 @@ public class QuizController {
         return quizService.getDetail(quizId);
     }
 
+    /** QZ-03.05: Teacher chủ lớp cập nhật metadata Quiz chưa khóa (0 attempt). */
+    @PutMapping("/quizzes/{quizId}")
+    public QuizResponse updateMetadata(
+            @PathVariable Long quizId,
+            @RequestBody(required = false) CreateQuizRequest request) {
+        return quizService.updateMetadata(quizId, request);
+    }
+
     /** QZ-02: Teacher chủ lớp xem danh sách câu hỏi và đáp án đúng để soạn đề. */
     @GetMapping("/quizzes/{quizId}/questions")
     public List<QuestionResponse> getQuestions(@PathVariable Long quizId) {

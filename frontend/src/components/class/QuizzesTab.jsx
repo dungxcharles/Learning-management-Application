@@ -193,6 +193,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const mapSaveError = (err) => {
+    if (err?.code === 'QUIZ_ALREADY_PUBLISHED') return STRINGS.quizzes.errors.alreadyPublished
     if (err?.status === 409) return STRINGS.quizzes.errors.lockedEditing
     if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
     const fe = err?.fieldErrors
@@ -211,16 +212,17 @@ export default function QuizzesTab({ classId, isTeacher }) {
       })
       if (Object.keys(perQuestion).length > 0) {
         setQuestionErrors(perQuestion)
-        return STRINGS.quizzes.errors.saveFailed
       }
+      if (fe.title) return title.trim() ? STRINGS.quizzes.errors.titleInvalid : STRINGS.quizzes.errors.titleRequired
+      if (fe.description) return STRINGS.quizzes.errors.descriptionTooLong
+      if (fe.deadline) return STRINGS.quizzes.errors.deadlineFuture
+      if (fe.timeLimit) return STRINGS.quizzes.errors.timeLimitRange
       if (fe.questions) {
         return editingQuiz?.status === 'PUBLISHED'
           ? STRINGS.quizzes.errors.needQuestionsPublished
           : STRINGS.quizzes.errors.needQuestions
       }
-      if (fe.title) return title.trim() ? STRINGS.quizzes.errors.titleInvalid : STRINGS.quizzes.errors.titleRequired
-      if (fe.description) return STRINGS.quizzes.errors.descriptionTooLong
-      if (fe.timeLimit) return STRINGS.quizzes.errors.timeLimitRange
+      if (Object.keys(perQuestion).length > 0) return STRINGS.quizzes.errors.saveFailed
     }
     return STRINGS.quizzes.errors.saveFailed
   }
@@ -230,24 +232,22 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setQuestionErrors({})
 
     const trimmedTitle = title.trim()
-    if (!editingQuiz) {
-      if (!trimmedTitle) {
-        setEditorError(STRINGS.quizzes.errors.titleRequired)
-        return
-      }
-      if (trimmedTitle.length < 3 || trimmedTitle.length > 200) {
-        setEditorError(STRINGS.quizzes.errors.titleInvalid)
-        return
-      }
-      if (description.trim().length > 5000) {
-        setEditorError(STRINGS.quizzes.errors.descriptionTooLong)
-        return
-      }
+    if (!trimmedTitle) {
+      setEditorError(STRINGS.quizzes.errors.titleRequired)
+      return
+    }
+    if (trimmedTitle.length < 3 || trimmedTitle.length > 200) {
+      setEditorError(STRINGS.quizzes.errors.titleInvalid)
+      return
+    }
+    if (description.trim().length > 5000) {
+      setEditorError(STRINGS.quizzes.errors.descriptionTooLong)
+      return
     }
 
     const hasTimeLimit = timeLimit !== '' && timeLimit != null
     const parsedTimeLimit = hasTimeLimit ? Number(timeLimit) : null
-    if (!editingQuiz && hasTimeLimit && (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1 || parsedTimeLimit > 180)) {
+    if (hasTimeLimit && (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1 || parsedTimeLimit > 180)) {
       setEditorError(STRINGS.quizzes.errors.timeLimitRange)
       return
     }
@@ -295,9 +295,13 @@ export default function QuizzesTab({ classId, isTeacher }) {
 
       let savedQuizId
       if (editingQuiz) {
+        const updated = await quizService.updateQuiz(editingQuiz.id, payload)
+        setEditingQuiz(updated)
         await quizService.saveQuestions(editingQuiz.id, questions)
         savedQuizId = editingQuiz.id
-        showToast({ type: 'success', message: STRINGS.quizzes.questionsSaved })
+        if (!publishImmediate) {
+          showToast({ type: 'success', message: STRINGS.quizzes.updateSuccess })
+        }
       } else {
         const created = await quizService.createQuiz(classId, payload)
         setEditingQuiz(created)
@@ -305,7 +309,9 @@ export default function QuizzesTab({ classId, isTeacher }) {
         if (questions.length > 0) {
           await quizService.saveQuestions(created.id, questions)
         }
-        showToast({ type: 'success', message: STRINGS.quizzes.createSuccess })
+        if (!publishImmediate) {
+          showToast({ type: 'success', message: STRINGS.quizzes.createSuccess })
+        }
       }
 
       if (publishImmediate && savedQuizId) {
@@ -316,7 +322,11 @@ export default function QuizzesTab({ classId, isTeacher }) {
       setActiveView('list')
       loadQuizzes()
     } catch (err) {
-      if (err?.status === 409 && editingQuiz) {
+      if (err?.code === 'QUIZ_ALREADY_PUBLISHED') {
+        showToast({ type: 'info', message: STRINGS.quizzes.errors.alreadyPublished })
+        setActiveView('list')
+        loadQuizzes()
+      } else if (err?.status === 409 && editingQuiz) {
         setEditingQuiz((prev) => (prev ? { ...prev, isLocked: true } : prev))
         setEditorError(STRINGS.quizzes.errors.lockedEditing)
         showToast({ type: 'error', message: STRINGS.quizzes.errors.lockedEditing })
@@ -604,16 +614,18 @@ export default function QuizzesTab({ classId, isTeacher }) {
             onClick={() => handleSaveEditor(false)}
             disabled={editorSubmitting}
           >
-            {editorSubmitting ? <Loading size={14} label="" /> : 'Save as Draft'}
+            {editorSubmitting ? <Loading size={14} label="" /> : (editingQuiz?.status === 'PUBLISHED' ? STRINGS.quizzes.saveChangesBtn : 'Save as Draft')}
           </button>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => handleSaveEditor(true)}
-            disabled={editorSubmitting}
-          >
-            {editorSubmitting ? <Loading size={14} label="" /> : 'Save & Publish'}
-          </button>
+          {editingQuiz?.status !== 'PUBLISHED' && (
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => handleSaveEditor(true)}
+              disabled={editorSubmitting}
+            >
+              {editorSubmitting ? <Loading size={14} label="" /> : 'Save & Publish'}
+            </button>
+          )}
         </div>
       </div>
     )
@@ -659,7 +671,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       <StatusBadge status={statusLabel} />
                     </div>
                     <div className="list-row-subtitle" style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '2px' }}>
-                      <span>{quiz.questions?.length || 0} questions</span>
+                      <span>{quiz.questionCount ?? quiz.questions?.length ?? 0} questions</span>
                       <span>•</span>
                       <span>{quiz.timeLimit != null ? `${quiz.timeLimit} mins` : STRINGS.quizzes.noTimeLimit}</span>
                       <span>•</span>

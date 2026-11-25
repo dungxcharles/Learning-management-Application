@@ -396,4 +396,69 @@ class QuizPublishIntegrationTest {
         assertFalse(combinedFe.keySet().stream().anyMatch(k -> k.startsWith("questions[0]")));
         assertEquals(QuizStatus.DRAFT, quizRepository.findById(combined.getId()).orElseThrow().getStatus());
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void titleOnlyDraft_updateMetadataAddQuestionAndPublish_endToEnd_andLocked409() {
+        // 1. Create title-only draft (no deadline, no timeLimit, no questions)
+        HttpHeaders jsonHeaders = authHeaders(ownerToken);
+        jsonHeaders.setContentType(MediaType.APPLICATION_JSON);
+
+        Quiz titleOnly = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Title Only Draft", null, null, null, false, false));
+
+        // 2. Update metadata via PUT /quizzes/{id}
+        String futureDeadline = Instant.now().plusSeconds(7200).toString();
+        ResponseEntity<Map> updated = rest.exchange(
+                base() + "/quizzes/" + titleOnly.getId(),
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of(
+                        "title", "Ready To Publish",
+                        "description", "Updated instructions",
+                        "deadline", futureDeadline,
+                        "timeLimit", 25,
+                        "shuffleQuestions", true,
+                        "shuffleOptions", true
+                ), jsonHeaders),
+                Map.class);
+        assertEquals(HttpStatus.OK, updated.getStatusCode());
+        assertEquals("Ready To Publish", updated.getBody().get("title"));
+        assertEquals(25, ((Number) updated.getBody().get("timeLimit")).intValue());
+        assertEquals(true, updated.getBody().get("shuffleQuestions"));
+        assertEquals(0, ((Number) updated.getBody().get("questionCount")).intValue());
+
+        // 3. Add 1 valid question, then publish
+        seedValidQuestion(titleOnly.getId());
+        ResponseEntity<Map> pubRes = rest.exchange(
+                base() + "/quizzes/" + titleOnly.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.OK, pubRes.getStatusCode());
+        assertEquals("PUBLISHED", pubRes.getBody().get("status"));
+        assertEquals(1, ((Number) pubRes.getBody().get("questionCount")).intValue());
+
+        // 4. Non-owner PUT -> 403
+        HttpHeaders studentJson = authHeaders(studentToken);
+        studentJson.setContentType(MediaType.APPLICATION_JSON);
+        assertEquals(HttpStatus.FORBIDDEN, rest.exchange(
+                base() + "/quizzes/" + titleOnly.getId(),
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("title", "Hack"), studentJson),
+                Map.class).getStatusCode());
+
+        // 5. Locked quiz (with attempt) PUT -> 409 QUIZ_LOCKED
+        User student = userRepository.findByUsername("qz03_student").orElseThrow();
+        Instant now = Instant.now();
+        jdbc.update(
+                "INSERT INTO quiz_attempt (quiz_id, student_id, start_time, effective_end_time, status, presentation_order) " +
+                "VALUES (?, ?, ?, ?, 'IN_PROGRESS', '[]'::jsonb)",
+                titleOnly.getId(), student.getId(), java.sql.Timestamp.from(now), java.sql.Timestamp.from(now.plusSeconds(1500)));
+
+        ResponseEntity<Map> lockedPut = rest.exchange(
+                base() + "/quizzes/" + titleOnly.getId(),
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("title", "Locked Edit", "deadline", futureDeadline, "timeLimit", 25), jsonHeaders),
+                Map.class);
+        assertEquals(HttpStatus.CONFLICT, lockedPut.getStatusCode());
+        assertEquals("QUIZ_LOCKED", lockedPut.getBody().get("errorCode"));
+    }
 }

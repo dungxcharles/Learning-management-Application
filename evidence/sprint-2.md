@@ -329,3 +329,31 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `QZ-03.05` (nối nút giao bài `POST /quizzes/{id}/publish`, hiển thị `questionCount` trên dòng danh sách và ánh xạ thông báo validation trên frontend): chưa triển khai — chờ duyệt bước tiếp theo.
   - Lưu ý: Phần "Student bắt đầu làm bài" trong `TC-QZ-03-01` thuộc `QZ-04`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.
+
+---
+
+## QZ-03.05 — Nối nút giao, cập nhật metadata nháp và hiển thị `questionCount` (Backend + Frontend)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:30 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-03` / `QZ-03.05` (Bổ sung `PUT /api/v1/quizzes/{id}` cập nhật metadata cho Quiz chưa khóa 0 attempt để khép trọn luồng nháp-chỉ-tiêu-đề → giao bài; nối `quizService.updateQuiz` & `publishQuiz` với API thật; hiển thị `questionCount` trên dòng danh sách; ánh xạ đầy đủ lỗi validation `400` và `409 QUIZ_ALREADY_PUBLISHED` / `QUIZ_LOCKED` sang tiếng Anh).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` & `QuizController.java` (thêm `PUT /quizzes/{quizId}` — kiểm chủ lớp `403`, kiểm khóa `409 QUIZ_LOCKED` khi có ≥1 attempt, validate metadata theo `DRAFT`/`PUBLISHED`, trả `QuizResponse` kèm `questionCount`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizPublishIntegrationTest.java` (thêm `titleOnlyDraft_updateMetadataAddQuestionAndPublish_endToEnd_andLocked409`: kiểm trọn luồng nháp chỉ tiêu đề → `PUT /quizzes/{id}` → thêm câu → `POST /quizzes/{id}/publish` → `403` ngoài chủ lớp → `409 QUIZ_LOCKED` khi có attempt)
+  - `docs/api.md` (bổ sung mô tả hợp đồng `PUT /quizzes/{id}`)
+  - `frontend/src/services/quizService.js` (`adaptQuiz` ánh xạ `questionCount`; nối thật `updateQuiz` → `PUT /quizzes/{id}` và `publishQuiz` → `POST /quizzes/{id}/publish`, xóa hai hàm mock trùng cũ)
+  - `frontend/src/components/class/QuizzesTab.jsx` (hiển thị `quiz.questionCount` trên dòng danh sách — đóng deferred item `QZ-02.04`; hỗ trợ sửa metadata + câu hỏi + giao bài trên cả nháp tạo mới lẫn nháp mở lại; ẩn nút `Save & Publish` khi đã `PUBLISHED`; ánh xạ `400 fieldErrors` gồm `deadline`/`timeLimit`/`questions`/`questions[i].*` và `409 QUIZ_ALREADY_PUBLISHED`)
+  - `frontend/src/constants/strings.js` (`saveChangesBtn`, `updateSuccess`, `errors.alreadyPublished`)
+  - `docs/ui-index.md` (cập nhật cột Step cho `QuizzesTab.jsx`, `services/quizService.js`, `STRINGS.quizzes` sang `QZ-03.05`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `npm --prefix frontend run build` và `npm --prefix frontend run test:documents`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Toàn bộ backend test xanh, frontend build xanh không lỗi, unit test sẵn có không hồi quy.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **137/137 PASS** (7/7 trong `QuizPublishIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `npm --prefix frontend run build` **PASS** (Vite 5.4.21, 171 modules, 1.15s); `test:documents` **4/4 PASS**; `git diff --check` **PASS**.
+  - Trạng thái step `QZ-03.05`: **PASS · Đạt (automated)**.
+  - Trạng thái cả case `QZ-03`: **Chưa chốt PASS — đang chờ nghiệm thu trình duyệt `TC-QZ-03-01` & `TC-QZ-03-02`**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Browser acceptance `TC-QZ-03-01` (nháp chỉ tiêu đề → bổ sung hạn/thời lượng/câu hỏi → `Save & Publish` → Teacher thấy `Published` + đúng `questionCount`, Student thấy bài) & `TC-QZ-03-02` (hạn quá khứ / thời lượng sai / 0 câu bị chặn và giữ `Draft`): **Chưa chạy — chờ người phụ trách kiểm tra trên trình duyệt**.
+  - Lưu ý: Phần "Student bắt đầu làm bài" và khóa sửa nâng cao sau khi có attempt thuộc `QZ-04` và `QZ-11`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt` và output `vite build` (`dist/assets/index-D7ApEtHu.js`).
