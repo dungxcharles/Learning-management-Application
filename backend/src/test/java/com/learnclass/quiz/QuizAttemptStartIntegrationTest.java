@@ -21,20 +21,26 @@ import org.springframework.http.*;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import org.springframework.dao.DataIntegrityViolationException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * QZ-04.01..QZ-04.03 integration tests — POST /api/v1/quizzes/{quizId}/attempts
- * (kiểm lớp, Joined At <= Deadline, PUBLISHED, khóa giao dịch PESSIMISTIC_WRITE, Start Time / Effective End Time, biên deadline).
+ * QZ-04.01..QZ-04.04 integration tests — POST /api/v1/quizzes/{quizId}/attempts
+ * (kiểm lớp, Joined At <= Deadline, PUBLISHED, khóa giao dịch PESSIMISTIC_WRITE, Start Time / Effective End Time,
+ * biên deadline, idempotent 2 tab đồng thời, chặn SUBMITTED và cạnh tranh CL-04.05 với leave/remove).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class QuizAttemptStartIntegrationTest {
@@ -336,6 +342,157 @@ class QuizAttemptStartIntegrationTest {
             assertFalse(leaveCompletedBeforeRelease.get());
         } finally {
             releaseLock.countDown();
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void startAttempt_concurrentTwoTabsAndReload_idempotentSameAttempt_TC_QZ_04_01() throws Exception {
+        // TC-QZ-04-01: Deadline (now + 10m) < Start + TimeLimit (30m) -> Effective End Time == Deadline
+        Instant shortDeadline = Instant.now().plusSeconds(600).truncatedTo(ChronoUnit.MILLIS);
+        Quiz shortQuiz = new Quiz(clazz.getId(), "Concurrent 2-Tab Quiz", null, shortDeadline, 30, false, false);
+        shortQuiz.setStatus(QuizStatus.PUBLISHED);
+        shortQuiz = quizRepository.saveAndFlush(shortQuiz);
+        seedQuestion(shortQuiz.getId(), "Concurrent Q?");
+        Long quizId = shortQuiz.getId();
+
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> tab1 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + quizId + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+            });
+            Future<ResponseEntity<Map>> tab2 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + quizId + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+            });
+
+            ResponseEntity<Map> res1 = tab1.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> res2 = tab2.get(10, TimeUnit.SECONDS);
+
+            assertEquals(HttpStatus.OK, res1.getStatusCode());
+            assertEquals(HttpStatus.OK, res2.getStatusCode());
+            assertEquals(res1.getBody().get("id"), res2.getBody().get("id"),
+                    "Two concurrent tabs must receive the exact same Attempt ID");
+            assertEquals(res1.getBody().get("startTime"), res2.getBody().get("startTime"));
+            assertEquals(shortDeadline, Instant.parse((String) res1.getBody().get("effectiveEndTime")));
+            assertEquals(shortDeadline, Instant.parse((String) res2.getBody().get("effectiveEndTime")));
+            assertEquals(1L, quizAttemptRepository.countByQuizId(quizId));
+
+            // Simulate F5 reload -> resumes the exact same attempt without creating a second one
+            ResponseEntity<Map> reloadRes = rest.exchange(
+                    base() + "/quizzes/" + quizId + "/attempts",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+            assertEquals(HttpStatus.OK, reloadRes.getStatusCode());
+            assertEquals(res1.getBody().get("id"), reloadRes.getBody().get("id"));
+            assertEquals(1L, quizAttemptRepository.countByQuizId(quizId));
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @Test
+    void startAttempt_whenAlreadySubmitted_rejected409AndUniqueConstraintEnforced_TC_QZ_04_02() {
+        ResponseEntity<Map> first = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.OK, first.getStatusCode());
+        assertEquals(1L, quizAttemptRepository.countByQuizId(publishedQuiz.getId()));
+
+        User eligible = userRepository.findByUsername("qz04_student_ok").orElseThrow();
+        QuizAttempt attempt = quizAttemptRepository.findByQuizIdAndStudentId(publishedQuiz.getId(), eligible.getId())
+                .orElseThrow();
+        attempt.setStatus(QuizAttemptStatus.SUBMITTED);
+        attempt.setSubmitTime(Instant.now());
+        attempt.setScore(new BigDecimal("10.00"));
+        quizAttemptRepository.saveAndFlush(attempt);
+
+        // Retry after SUBMITTED -> 409 ATTEMPT_ALREADY_SUBMITTED, no new attempt created
+        ResponseEntity<Map> retry = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, retry.getStatusCode());
+        assertEquals("ATTEMPT_ALREADY_SUBMITTED", retry.getBody().get("errorCode"));
+        assertEquals(1L, quizAttemptRepository.countByQuizId(publishedQuiz.getId()));
+
+        // DB UNIQUE(quiz_id, student_id) constraint rejects duplicate insert at schema level
+        assertThrows(DataIntegrityViolationException.class, () -> quizAttemptRepository.saveAndFlush(
+                new QuizAttempt(publishedQuiz.getId(), eligible.getId(),
+                        Instant.now(), publishedQuiz.getDeadline(), "[]")));
+    }
+
+    @Test
+    void startAttempt_concurrentWithTeacherRemoveAndStudentLeave_mutuallyExclusive_CL0405() throws Exception {
+        User eligible = userRepository.findByUsername("qz04_student_ok").orElseThrow();
+        User exactEq = userRepository.findByUsername("qz04_student_eq").orElseThrow();
+
+        // Race A: Student start attempt vs Teacher DELETE /classes/{id}/members/{studentId}
+        CyclicBarrier barrierA = new CyclicBarrier(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> startFutureA = pool.submit(() -> {
+                barrierA.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+            });
+            Future<ResponseEntity<Map>> removeFutureA = pool.submit(() -> {
+                barrierA.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/classes/" + clazz.getId() + "/members/" + eligible.getId(),
+                        HttpMethod.DELETE, new HttpEntity<>(authHeaders(teacherToken)), Map.class);
+            });
+
+            ResponseEntity<Map> startResA = startFutureA.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> removeResA = removeFutureA.get(10, TimeUnit.SECONDS);
+
+            if (startResA.getStatusCode() == HttpStatus.OK) {
+                assertEquals(HttpStatus.CONFLICT, removeResA.getStatusCode());
+                assertEquals("MEMBER_HAS_ACTIVITY", removeResA.getBody().get("errorCode"));
+                assertTrue(quizAttemptRepository.findByQuizIdAndStudentId(publishedQuiz.getId(), eligible.getId()).isPresent());
+                assertTrue(classMemberRepository.existsByClassIdAndStudentId(clazz.getId(), eligible.getId()));
+            } else {
+                assertEquals(HttpStatus.FORBIDDEN, startResA.getStatusCode());
+                assertEquals(HttpStatus.OK, removeResA.getStatusCode());
+                assertTrue(quizAttemptRepository.findByQuizIdAndStudentId(publishedQuiz.getId(), eligible.getId()).isEmpty());
+                assertFalse(classMemberRepository.existsByClassIdAndStudentId(clazz.getId(), eligible.getId()));
+            }
+
+            // Race B: Student start attempt vs Student POST /classes/{id}/leave
+            CyclicBarrier barrierB = new CyclicBarrier(2);
+            Future<ResponseEntity<Map>> startFutureB = pool.submit(() -> {
+                barrierB.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
+            });
+            Future<ResponseEntity<Map>> leaveFutureB = pool.submit(() -> {
+                barrierB.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/classes/" + clazz.getId() + "/leave",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
+            });
+
+            ResponseEntity<Map> startResB = startFutureB.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> leaveResB = leaveFutureB.get(10, TimeUnit.SECONDS);
+
+            if (startResB.getStatusCode() == HttpStatus.OK) {
+                assertEquals(HttpStatus.CONFLICT, leaveResB.getStatusCode());
+                assertEquals("MEMBER_HAS_ACTIVITY", leaveResB.getBody().get("errorCode"));
+                assertTrue(quizAttemptRepository.findByQuizIdAndStudentId(publishedQuiz.getId(), exactEq.getId()).isPresent());
+                assertTrue(classMemberRepository.existsByClassIdAndStudentId(clazz.getId(), exactEq.getId()));
+            } else {
+                assertEquals(HttpStatus.FORBIDDEN, startResB.getStatusCode());
+                assertEquals(HttpStatus.OK, leaveResB.getStatusCode());
+                assertTrue(quizAttemptRepository.findByQuizIdAndStudentId(publishedQuiz.getId(), exactEq.getId()).isEmpty());
+                assertFalse(classMemberRepository.existsByClassIdAndStudentId(clazz.getId(), exactEq.getId()));
+            }
+        } finally {
             pool.shutdownNow();
         }
     }

@@ -441,3 +441,28 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-04.04` (kiểm thử cạnh tranh 2 tab đồng thời + ràng buộc duy nhất `UNIQUE(quiz_id, student_id)` + idempotent mở lại lượt `IN_PROGRESS` + chặn làm lại lượt `SUBMITTED` `409 ATTEMPT_ALREADY_SUBMITTED` theo `TC-QZ-04-01`/`TC-QZ-04-02`), `QZ-04.05` (định tuyến trạng thái/thời gian còn lại & nối frontend): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
+
+
+---
+
+## QZ-04.04 — Ràng buộc duy nhất, idempotent 2 tab đồng thời, chặn `SUBMITTED` và kiểm cạnh tranh `CL-04.05`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 21:09 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-04` / `QZ-04.04` (Xác minh và chốt luồng idempotent 2 tab đồng thời nhấn bắt đầu + F5 mở lại cùng `Attempt` nhờ khóa `PESSIMISTIC_WRITE` + `UNIQUE(quiz_id, student_id)` theo `TC-QZ-04-01`, chặn làm lại lượt `SUBMITTED` với `409 ATTEMPT_ALREADY_SUBMITTED` theo `TC-QZ-04-02`, đồng thời chạy kiểm thử cạnh tranh liên module `CL-04.05` giữa `POST /quizzes/{id}/attempts` với `DELETE /classes/{id}/members/{studentId}` và `POST /classes/{id}/leave`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (làm tròn `Instant.now().truncatedTo(ChronoUnit.MICROS)` trong `startOrResume` để `startTime` trả về ở lượt tạo đầu khớp chính xác độ chính xác microsecond của PostgreSQL `TIMESTAMPTZ` khi tab thứ hai/F5 đọc lại từ DB; cập nhật Javadoc `QZ-04.01..QZ-04.04`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAttemptStartIntegrationTest.java`:
+    - `startAttempt_concurrentTwoTabsAndReload_idempotentSameAttempt_TC_QZ_04_01`: 2 luồng qua `CyclicBarrier(2)` gọi song song `POST /quizzes/{id}/attempts` khi `deadline < start + timeLimit`, cả 2 nhận `200 OK` cùng `id`, cùng `startTime`, `effectiveEndTime == deadline`, `countByQuizId == 1`; gọi thêm lượt F5 vẫn trả đúng `id` cũ và `countByQuizId == 1`.
+    - `startAttempt_whenAlreadySubmitted_rejected409AndUniqueConstraintEnforced_TC_QZ_04_02`: lượt đã `SUBMITTED` gọi lại `POST /quizzes/{id}/attempts` bị chặn `409 ATTEMPT_ALREADY_SUBMITTED`, `countByQuizId == 1`; chèn trùng trực tiếp qua repository bị `UNIQUE(quiz_id, student_id)` từ chối bằng `DataIntegrityViolationException`.
+    - `startAttempt_concurrentWithTeacherRemoveAndStudentLeave_mutuallyExclusive_CL0405`: kiểm thử cạnh tranh `CyclicBarrier(2)` cho cả 2 cặp (`POST /quizzes/{id}/attempts` vs `DELETE /classes/{id}/members/{studentId}` và vs `POST /classes/{id}/leave`), xác minh loại trừ lẫn nhau tuyệt đối (không phát sinh Attempt mồ côi, không deadlock).
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-04`, `AC-QZ-04`, `§11.2`, `§11.5`, `TC-QZ-04-01`, `TC-QZ-04-02`, bàn giao `CL-04.05`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Hai tab đồng thời + F5 nhận cùng một `Attempt ID` và `countByQuizId == 1`; `SUBMITTED` bị chặn `409 ATTEMPT_ALREADY_SUBMITTED`; `UNIQUE(quiz_id, student_id)` chặn chèn trùng ở tầng DB; cuộc đua `startAttempt` vs `removeMember`/`leaveClass` chỉ cho phép đúng 1 phía thắng (hoặc `200`/`409 MEMBER_HAS_ACTIVITY`, hoặc `403`/`200`).
+  - Thực tế: `mvn -f backend/pom.xml clean test` **145/145 PASS** (8/8 trong `QuizAttemptStartIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-04.04`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-04.05` (định tuyến theo trạng thái & thời gian còn lại + nối frontend `QuizTakeView` / `QuizzesTab` cho `POST /quizzes/{id}/attempts`): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.

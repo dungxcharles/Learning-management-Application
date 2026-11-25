@@ -17,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -27,11 +28,13 @@ import java.util.stream.Collectors;
 /**
  * QuizAttempt lifecycle service — Spec §7.4 (QZ-04..QZ-10), §5.2, §5.5 (CL-06), §11.2–11.3, §11.5.
  *
- * QZ-04.01..QZ-04.03:
+ * QZ-04.01..QZ-04.04:
  *  - Khóa đồng thời theo thứ tự cố định (không deadlock): `quiz` → `class_member`.
  *  - Kiểm tra `STUDENT`, thành viên lớp, `PUBLISHED` và `joined_at <= deadline` (CL-06).
  *  - Tạo Attempt với `startTime = Instant.now()` (giờ server UTC, NFR-07), biên `startTime <= deadline`
  *    (vượt hạn → `400 DEADLINE_EXCEEDED`), và `effectiveEndTime = min(deadline, startTime + timeLimit)`.
+ *  - Ràng buộc `UNIQUE(quiz_id, student_id)` + khóa hàng đảm bảo idempotent khi bắt đầu lặp/2 tab (trả cùng Attempt `IN_PROGRESS`),
+ *    và chặn làm lại lượt `SUBMITTED` (`409 ATTEMPT_ALREADY_SUBMITTED`).
  *  - Không bao giờ lộ `isCorrect` trong response làm bài.
  */
 @Service
@@ -66,7 +69,7 @@ public class QuizAttemptService {
 
     @Transactional
     public QuizAttemptResponse startOrResume(Long quizId) {
-        return startOrResumeAt(quizId, CurrentUser.get(), Instant.now());
+        return startOrResumeAt(quizId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
     }
 
     @Transactional
