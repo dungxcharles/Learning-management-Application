@@ -197,3 +197,35 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Ca cạnh tranh thật (§11 case 3: Teacher bấm lưu câu hỏi đúng lúc Student bấm bắt đầu Quiz): **Chưa chạy** — cần luồng `POST /quizzes/{id}/attempts` ở `QZ-04` (phải cùng khóa `quizRepository.lockById`).
   - `QZ-02.04` (nối giao diện soạn đề frontend `QuizzesTab` + `quizService` với kiểm lỗi từng câu): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizQuestionsIntegrationTest.txt`.
+
+---
+
+## QZ-02.04 — Nối giao diện soạn đề với kiểm lỗi từng câu (Frontend)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 19:47 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-02` / `QZ-02.04` (Nối trình soạn câu hỏi `QuizzesTab` + `quizService` với API thật `GET/PUT /api/v1/quizzes/{id}/questions`, kiểm lỗi từng câu, xử lý `409 QUIZ_LOCKED` và giải quyết 2 deferred items từ `QZ-01.04`).
+- **Đầu ra / file liên quan:**
+  - `frontend/src/services/quizService.js` (thêm `adaptQuestion`, `getQuestions(quizId)` → `GET /quizzes/{id}/questions`, `saveQuestions(quizId, questions)` → `PUT /quizzes/{id}/questions`)
+  - `frontend/src/components/class/QuizzesTab.jsx`:
+    - `openEditEditor`: nạp câu hỏi thật từ `GET /quizzes/{id}/questions` (kèm trạng thái `questionsLoading`); sửa lỗi lệch UTC→`datetime-local` bằng `toDatetimeLocal(iso)` (đóng deferred item từ `QZ-01.04`).
+    - `removeQuestion`: cho phép xóa về `0` câu hỏi khi soạn `DRAFT` / tạo mới (đóng deferred item từ `QZ-01.04`); chỉ giữ ≥1 câu khi chỉnh Quiz đã `PUBLISHED`.
+    - Kiểm lỗi từng câu (`questionErrors[qIdx]` hiển thị `<FieldError>` ngay trong từng thẻ câu hỏi) ở cả client lẫn ánh xạ từ `fieldErrors` backend (`questions[i].*`).
+    - Luồng lưu sạch: tạo mới gọi `POST /classes/{id}/quizzes` → `setEditingQuiz(created)` ngay lập tức (tránh tạo trùng bản nháp nếu `saveQuestions` gặp lỗi mạng tạm thời rồi bấm thử lại) → `PUT /quizzes/{id}/questions` (nếu có câu hỏi); sửa quiz hiện có gọi `PUT /quizzes/{id}/questions` (không gọi `PUT /quizzes/{id}` chưa tồn tại — dành cho `QZ-03`/`QZ-11`).
+    - Xử lý `409 QUIZ_LOCKED`: hiện thông báo tiếng Anh `STRINGS.quizzes.errors.lockedEditing`, chuyển editor sang trạng thái khóa và tự refresh danh sách + câu hỏi từ server.
+  - `frontend/src/constants/strings.js` (bổ sung chuỗi tiếng Anh `questionsSaved`, `errors.needQuestionsPublished`, `questionContentInvalid`, `optionContentInvalid`, `questionsLoadFailed`)
+  - `docs/ui-index.md` (cập nhật cột Step cho `QuizzesTab.jsx`, `services/quizService.js`, `STRINGS.quizzes` sang `QZ-02.04`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Lệnh: `npm --prefix frontend run build`
+  - Lệnh: `npm --prefix frontend run test:documents`
+  - Lệnh: `git diff --check`
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Build frontend xanh, không thêm dependency/icon, toàn bộ chữ tiếng Anh, unit test sẵn có không hồi quy.
+  - Thực tế: `npm --prefix frontend run build` **PASS** (Vite 5.4.21, 171 modules, 1.05s); `test:documents` **4/4 PASS**; `git diff --check` **PASS**.
+  - Trạng thái step `QZ-02.04`: **PASS · Đạt (automated build)**.
+  - Trạng thái cả case `QZ-02`: **Chưa chốt PASS — đang chờ nghiệm thu trình duyệt `TC-QZ-02-01`**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Browser acceptance `TC-QZ-02-01` (Teacher thêm, sửa, xóa câu hỏi 4 lựa chọn + 1 đáp án đúng, F5 kiểm tra giữ đúng thứ tự và nội dung): **Chưa chạy — chờ người phụ trách kiểm tra trên trình duyệt**.
+  - Lưu ý: `PUT /quizzes/{id}` (sửa metadata) và `POST /quizzes/{id}/publish` (giao bài) thuộc `QZ-03` / `QZ-11`.
+  - **Deferred issue ghi nhận cho `QZ-03`:** `QuizResponse` từ `GET /classes/{id}/quizzes` chưa có trường `questionCount`, nên sau khi reload, dòng danh sách tạm hiển thị `0 questions` cho tới khi mở editor (`GET /quizzes/{id}/questions`) — bổ sung `questionCount` vào `QuizResponse` và `QuizzesTab` ở **`QZ-03`**.
+  - Bàn giao `QZ-04`: `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` trong cùng transaction trước khi insert `quiz_attempt` và chuyển `requireUnlockedForStructureEdit` sang `QuizAttemptRepository`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** Output `vite build` (171 modules, `dist/assets/index-C_1iqXR6.js`) và `mvn clean test` (130/130 ở `QZ-02.03`).

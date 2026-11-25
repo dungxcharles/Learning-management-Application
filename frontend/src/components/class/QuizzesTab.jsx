@@ -12,8 +12,16 @@ import QuizResultView from './QuizResultView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+function toDatetimeLocal(iso) {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
+}
+
 /**
- * QuizzesTab — ui-spec §6.7, FE-VIS-04.01
+ * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
  */
 export default function QuizzesTab({ classId, isTeacher }) {
   const { showToast } = useToast()
@@ -29,10 +37,12 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [deadline, setDeadline] = useState('')
-  const [timeLimit, setTimeLimit] = useState(30)
+  const [timeLimit, setTimeLimit] = useState('')
   const [shuffleQuestions, setShuffleQuestions] = useState(false)
   const [shuffleOptions, setShuffleOptions] = useState(false)
   const [questions, setQuestions] = useState([])
+  const [questionsLoading, setQuestionsLoading] = useState(false)
+  const [questionErrors, setQuestionErrors] = useState({})
   const [editorSubmitting, setEditorSubmitting] = useState(false)
   const [editorError, setEditorError] = useState('')
 
@@ -68,21 +78,36 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setShuffleQuestions(false)
     setShuffleOptions(false)
     setQuestions([])
+    setQuestionErrors({})
+    setQuestionsLoading(false)
     setEditorError('')
     setActiveView('editor')
   }
 
-  const openEditEditor = (quiz) => {
+  const openEditEditor = async (quiz) => {
     setEditingQuiz(quiz)
     setTitle(quiz.title)
     setDescription(quiz.description || '')
-    setDeadline(quiz.deadline ? new Date(quiz.deadline).toISOString().slice(0, 16) : '')
+    setDeadline(toDatetimeLocal(quiz.deadline))
     setTimeLimit(quiz.timeLimit ?? '')
     setShuffleQuestions(Boolean(quiz.shuffleQuestions))
     setShuffleOptions(Boolean(quiz.shuffleOptions))
-    setQuestions(quiz.questions || [])
+    setQuestions([])
+    setQuestionErrors({})
     setEditorError('')
     setActiveView('editor')
+    setQuestionsLoading(true)
+    try {
+      const loaded = await quizService.getQuestions(quiz.id)
+      setQuestions(loaded)
+    } catch (err) {
+      showToast({
+        type: 'error',
+        message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.questionsLoadFailed,
+      })
+    } finally {
+      setQuestionsLoading(false)
+    }
   }
 
   const addQuestion = () => {
@@ -98,60 +123,137 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const removeQuestion = (idx) => {
-    if (questions.length <= 1) {
-      setEditorError('Quiz must have at least one question.')
+    if (editingQuiz?.status === 'PUBLISHED' && questions.length <= 1) {
+      setEditorError(STRINGS.quizzes.errors.needQuestionsPublished)
       return
     }
     setQuestions(questions.filter((_, i) => i !== idx))
+    setQuestionErrors({})
   }
 
   const updateQuestionText = (idx, text) => {
     const next = [...questions]
-    next[idx].text = text
+    next[idx] = { ...next[idx], text }
     setQuestions(next)
+    if (questionErrors[idx]) {
+      const nextErr = { ...questionErrors }
+      delete nextErr[idx]
+      setQuestionErrors(nextErr)
+    }
   }
 
   const updateOptionText = (qIdx, optIdx, text) => {
     const next = [...questions]
-    next[qIdx].options[optIdx] = text
+    const nextOpts = [...next[qIdx].options]
+    nextOpts[optIdx] = text
+    next[qIdx] = { ...next[qIdx], options: nextOpts }
     setQuestions(next)
+    if (questionErrors[qIdx]) {
+      const nextErr = { ...questionErrors }
+      delete nextErr[qIdx]
+      setQuestionErrors(nextErr)
+    }
   }
 
   const updateCorrectIndex = (qIdx, optIdx) => {
     const next = [...questions]
-    next[qIdx].correctIndex = optIdx
+    next[qIdx] = { ...next[qIdx], correctIndex: optIdx }
     setQuestions(next)
+    if (questionErrors[qIdx]) {
+      const nextErr = { ...questionErrors }
+      delete nextErr[qIdx]
+      setQuestionErrors(nextErr)
+    }
+  }
+
+  const validateQuestionsClient = () => {
+    const perQuestion = {}
+    questions.forEach((q, i) => {
+      const text = (q.text || '').trim()
+      if (!text || text.length > 2000) {
+        perQuestion[i] = STRINGS.quizzes.errors.questionContentInvalid
+        return
+      }
+      if (!Array.isArray(q.options) || q.options.length !== 4) {
+        perQuestion[i] = STRINGS.quizzes.errors.fourOptionsRequired
+        return
+      }
+      for (let j = 0; j < 4; j++) {
+        const opt = (q.options[j] || '').trim()
+        if (!opt || opt.length > 500) {
+          perQuestion[i] = STRINGS.quizzes.errors.optionContentInvalid
+          return
+        }
+      }
+      if (!Number.isInteger(q.correctIndex) || q.correctIndex < 0 || q.correctIndex > 3) {
+        perQuestion[i] = STRINGS.quizzes.errors.correctAnswerRequired
+      }
+    })
+    return perQuestion
   }
 
   const mapSaveError = (err) => {
+    if (err?.status === 409) return STRINGS.quizzes.errors.lockedEditing
     if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
     const fe = err?.fieldErrors
-    if (fe?.title) return title.trim() ? STRINGS.quizzes.errors.titleInvalid : STRINGS.quizzes.errors.titleRequired
-    if (fe?.description) return STRINGS.quizzes.errors.descriptionTooLong
-    if (fe?.timeLimit) return STRINGS.quizzes.errors.timeLimitRange
+    if (fe) {
+      const perQuestion = {}
+      Object.keys(fe).forEach((key) => {
+        const match = key.match(/^questions\[(\d+)\]\.(.+)$/)
+        if (!match) return
+        const idx = Number(match[1])
+        const sub = match[2]
+        if (perQuestion[idx]) return
+        if (sub === 'content') perQuestion[idx] = STRINGS.quizzes.errors.questionContentInvalid
+        else if (sub === 'correctOption') perQuestion[idx] = STRINGS.quizzes.errors.correctAnswerRequired
+        else if (sub === 'options') perQuestion[idx] = STRINGS.quizzes.errors.fourOptionsRequired
+        else perQuestion[idx] = STRINGS.quizzes.errors.optionContentInvalid
+      })
+      if (Object.keys(perQuestion).length > 0) {
+        setQuestionErrors(perQuestion)
+        return STRINGS.quizzes.errors.saveFailed
+      }
+      if (fe.questions) {
+        return editingQuiz?.status === 'PUBLISHED'
+          ? STRINGS.quizzes.errors.needQuestionsPublished
+          : STRINGS.quizzes.errors.needQuestions
+      }
+      if (fe.title) return title.trim() ? STRINGS.quizzes.errors.titleInvalid : STRINGS.quizzes.errors.titleRequired
+      if (fe.description) return STRINGS.quizzes.errors.descriptionTooLong
+      if (fe.timeLimit) return STRINGS.quizzes.errors.timeLimitRange
+    }
     return STRINGS.quizzes.errors.saveFailed
   }
 
   const handleSaveEditor = async (publishImmediate = false) => {
     setEditorError('')
+    setQuestionErrors({})
+
     const trimmedTitle = title.trim()
-    if (!trimmedTitle) {
-      setEditorError(STRINGS.quizzes.errors.titleRequired)
-      return
-    }
-    if (trimmedTitle.length < 3 || trimmedTitle.length > 200) {
-      setEditorError(STRINGS.quizzes.errors.titleInvalid)
-      return
-    }
-    if (description.trim().length > 5000) {
-      setEditorError(STRINGS.quizzes.errors.descriptionTooLong)
-      return
+    if (!editingQuiz) {
+      if (!trimmedTitle) {
+        setEditorError(STRINGS.quizzes.errors.titleRequired)
+        return
+      }
+      if (trimmedTitle.length < 3 || trimmedTitle.length > 200) {
+        setEditorError(STRINGS.quizzes.errors.titleInvalid)
+        return
+      }
+      if (description.trim().length > 5000) {
+        setEditorError(STRINGS.quizzes.errors.descriptionTooLong)
+        return
+      }
     }
 
     const hasTimeLimit = timeLimit !== '' && timeLimit != null
     const parsedTimeLimit = hasTimeLimit ? Number(timeLimit) : null
-    if (hasTimeLimit && (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1 || parsedTimeLimit > 180)) {
+    if (!editingQuiz && hasTimeLimit && (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1 || parsedTimeLimit > 180)) {
       setEditorError(STRINGS.quizzes.errors.timeLimitRange)
+      return
+    }
+
+    if (editingQuiz?.status === 'PUBLISHED' && questions.length === 0) {
+      setEditorError(STRINGS.quizzes.errors.needQuestionsPublished)
       return
     }
 
@@ -168,18 +270,14 @@ export default function QuizzesTab({ classId, isTeacher }) {
         setEditorError(STRINGS.quizzes.errors.needQuestions)
         return
       }
-      for (let i = 0; i < questions.length; i++) {
-        const q = questions[i]
-        if (!q.text.trim()) {
-          setEditorError(`Question ${i + 1} text is required.`)
-          return
-        }
-        for (let j = 0; j < 4; j++) {
-          if (!q.options[j]?.trim()) {
-            setEditorError(`Question ${i + 1}, Option ${j + 1} cannot be empty.`)
-            return
-          }
-        }
+    }
+
+    if (questions.length > 0) {
+      const perQuestion = validateQuestionsClient()
+      if (Object.keys(perQuestion).length > 0) {
+        setQuestionErrors(perQuestion)
+        setEditorError(STRINGS.quizzes.errors.saveFailed)
+        return
       }
     }
 
@@ -197,12 +295,16 @@ export default function QuizzesTab({ classId, isTeacher }) {
 
       let savedQuizId
       if (editingQuiz) {
-        await quizService.updateQuiz(editingQuiz.id, payload)
+        await quizService.saveQuestions(editingQuiz.id, questions)
         savedQuizId = editingQuiz.id
-        showToast({ type: 'success', message: 'Quiz updated successfully.' })
+        showToast({ type: 'success', message: STRINGS.quizzes.questionsSaved })
       } else {
         const created = await quizService.createQuiz(classId, payload)
+        setEditingQuiz(created)
         savedQuizId = created.id
+        if (questions.length > 0) {
+          await quizService.saveQuestions(created.id, questions)
+        }
         showToast({ type: 'success', message: STRINGS.quizzes.createSuccess })
       }
 
@@ -214,7 +316,15 @@ export default function QuizzesTab({ classId, isTeacher }) {
       setActiveView('list')
       loadQuizzes()
     } catch (err) {
-      setEditorError(mapSaveError(err))
+      if (err?.status === 409 && editingQuiz) {
+        setEditingQuiz((prev) => (prev ? { ...prev, isLocked: true } : prev))
+        setEditorError(STRINGS.quizzes.errors.lockedEditing)
+        showToast({ type: 'error', message: STRINGS.quizzes.errors.lockedEditing })
+        loadQuizzes()
+        quizService.getQuestions(editingQuiz.id).then(setQuestions).catch(() => {})
+      } else {
+        setEditorError(mapSaveError(err))
+      }
     } finally {
       setEditorSubmitting(false)
     }
@@ -412,60 +522,69 @@ export default function QuizzesTab({ classId, isTeacher }) {
             )}
           </div>
 
-          {questions.map((q, qIdx) => (
-            <div key={q.id} className="content-card">
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
-                <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--color-text-muted)' }}>
-                  Question {qIdx + 1}
-                </span>
-                {!isLocked && questions.length > 1 && (
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => removeQuestion(qIdx)}
-                    style={{ fontSize: '12px', padding: '4px 8px', color: 'var(--color-danger)' }}
-                  >
-                    Remove
-                  </button>
-                )}
-              </div>
-
-              <div className="form-group" style={{ marginBottom: 'var(--space-4)' }}>
-                <input
-                  type="text"
-                  className="form-input"
-                  placeholder="Enter question text..."
-                  value={q.text}
-                  onChange={(e) => updateQuestionText(qIdx, e.target.value)}
-                  disabled={isLocked || editorSubmitting}
-                />
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                {q.options.map((opt, optIdx) => (
-                  <div key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-                    <input
-                      type="radio"
-                      name={`correct-${q.id}`}
-                      checked={q.correctIndex === optIdx}
-                      disabled={isLocked || editorSubmitting}
-                      onChange={() => updateCorrectIndex(qIdx, optIdx)}
-                      style={{ accentColor: 'var(--color-accent)' }}
-                      title="Mark as correct answer"
-                    />
-                    <input
-                      type="text"
-                      className="form-input"
-                      placeholder={`Option ${optIdx + 1}`}
-                      value={opt}
-                      onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
-                      disabled={isLocked || editorSubmitting}
-                    />
-                  </div>
-                ))}
-              </div>
+          {questionsLoading ? (
+            <div style={{ textAlign: 'center', padding: '24px 0' }}>
+              <Loading label={STRINGS.common.loading} />
             </div>
-          ))}
+          ) : (
+            questions.map((q, qIdx) => (
+              <div key={q.id} className="content-card">
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
+                  <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--color-text-muted)' }}>
+                    Question {qIdx + 1}
+                  </span>
+                  {!isLocked && (editingQuiz?.status !== 'PUBLISHED' || questions.length > 1) && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => removeQuestion(qIdx)}
+                      disabled={editorSubmitting}
+                      style={{ fontSize: '12px', padding: '4px 8px', color: 'var(--color-danger)' }}
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+
+                <div className="form-group" style={{ marginBottom: 'var(--space-4)' }}>
+                  <input
+                    type="text"
+                    className="form-input"
+                    placeholder="Enter question text..."
+                    value={q.text}
+                    onChange={(e) => updateQuestionText(qIdx, e.target.value)}
+                    disabled={isLocked || editorSubmitting}
+                  />
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                  {q.options.map((opt, optIdx) => (
+                    <div key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                      <input
+                        type="radio"
+                        name={`correct-${q.id}`}
+                        checked={q.correctIndex === optIdx}
+                        disabled={isLocked || editorSubmitting}
+                        onChange={() => updateCorrectIndex(qIdx, optIdx)}
+                        style={{ accentColor: 'var(--color-accent)' }}
+                        title="Mark as correct answer"
+                      />
+                      <input
+                        type="text"
+                        className="form-input"
+                        placeholder={`Option ${optIdx + 1}`}
+                        value={opt}
+                        onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
+                        disabled={isLocked || editorSubmitting}
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                {questionErrors[qIdx] && <FieldError message={questionErrors[qIdx]} />}
+              </div>
+            ))
+          )}
         </div>
 
         {editorError && <FieldError message={editorError} />}

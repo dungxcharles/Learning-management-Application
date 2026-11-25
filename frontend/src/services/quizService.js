@@ -24,6 +24,19 @@ function adaptQuiz(quiz) {
   }
 }
 
+function adaptQuestion(q) {
+  const opts = Array.isArray(q.options) ? q.options : []
+  const correctIndex = Math.max(0, opts.findIndex((o) => Boolean(o.isCorrect)))
+  return {
+    id: q.id,
+    orderIndex: q.orderIndex,
+    text: q.content ?? '',
+    options: [0, 1, 2, 3].map((i) => opts[i]?.content ?? ''),
+    optionIds: opts.map((o) => o.id),
+    correctIndex,
+  }
+}
+
 export const quizService = {
   async getQuizzes(classId) {
     const response = await api.get(`/classes/${classId}/quizzes`)
@@ -46,6 +59,25 @@ export const quizService = {
     }
     const response = await api.post(`/classes/${classId}/quizzes`, payload)
     return adaptQuiz(response.data)
+  },
+
+  async getQuestions(quizId) {
+    const response = await api.get(`/quizzes/${quizId}/questions`)
+    return response.data.map(adaptQuestion)
+  },
+
+  async saveQuestions(quizId, questions) {
+    const payload = {
+      questions: questions.map((q) => ({
+        content: q.text ?? '',
+        options: (q.options || []).map((optText, idx) => ({
+          content: optText ?? '',
+          isCorrect: idx === q.correctIndex,
+        })),
+      })),
+    }
+    const response = await api.put(`/quizzes/${quizId}/questions`, payload)
+    return response.data.map(adaptQuestion)
   },
 
   async updateQuiz(quizId, data) {
