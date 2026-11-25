@@ -104,3 +104,43 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
     2. `QuizzesTab.jsx` (`removeQuestion`): điều kiện `if (questions.length <= 1)` chặn xóa về 0 câu hỏi nếu Teacher lỡ bấm thêm câu khi đang soạn nháp — cần nới lỏng khi làm trình soạn câu hỏi ở **`QZ-02.04`**.
   - Điều kiện tiếp tục: Người phụ trách chạy kiểm tra trình duyệt `TC-QZ-01-01` và xác nhận kết quả trước khi chốt `QZ-01` PASS và chuyển sang **`QZ-02.01`**.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** Output `vite build` (171 modules, `dist/assets/index-BF9XOjyp.js`) và `mvn clean test` (121/121 ở `QZ-01.03`).
+
+---
+
+## QZ-01 — Nghiệm thu trình duyệt `TC-QZ-01-01` (ĐÓNG CASE)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 18:28 (UTC+07:00), nhánh `feature/quiz` (chưa commit), người duyệt tự kiểm trên trình duyệt.
+- **Kết quả:** Người duyệt xác nhận `TC-QZ-01-01` **PASS** trên ứng dụng thật và duyệt đóng case `QZ-01`.
+- **Trạng thái case `QZ-01` (`QZ-01.01`..`QZ-01.04`):** **PASS · Đạt**.
+
+---
+
+## QZ-02.01 — Ánh xạ `Question` & `QuestionOption` và tách Test DB (`learnclass_test`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 18:47 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-02` / `QZ-02.01` (Ánh xạ entity `Question`, `QuestionOption` và repository theo `question`, `question_option` trong `schema.sql`) + tách database test `learnclass_test` trong container `learnclass-postgres` để cô lập hoàn toàn khỏi dev DB `learnclass`.
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/Question.java`
+  - `backend/src/main/java/com/learnclass/quiz/QuestionOption.java`
+  - `backend/src/main/java/com/learnclass/quiz/QuestionRepository.java`
+  - `backend/src/main/java/com/learnclass/quiz/QuestionOptionRepository.java`
+  - `backend/src/test/java/com/learnclass/quiz/QuestionEntityMappingTest.java` (3 integration tests: `order_index ASC`, phạm vi quiz/option, FK, `ON DELETE CASCADE`)
+  - `backend/src/test/resources/application.properties` (trỏ `spring.datasource.url` sang `${TEST_DB_NAME:learnclass_test}`, `spring.sql.init.mode=always`, và cô lập `app.storage.dir=./target/test-uploads` khỏi `backend/uploads/`, kế thừa toàn bộ cấu hình khác từ `application.yml`)
+  - `README.md` (ghi hướng dẫn 1 lệnh tạo `learnclass_test` cho các thành viên)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Khởi tạo DB `learnclass_test` trong `learnclass-postgres`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` (lượt 1) và `mvn -f backend/pom.xml test` (lượt 2 liên tiếp) trên `learnclass_test`.
+  - Đối chiếu `pg_stat_database` (`tup_inserted`, `tup_updated`, `tup_deleted`) giữa `learnclass` và `learnclass_test` trước/sau 2 lượt chạy.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Cả 2 lượt full suite xanh `124/124 PASS`; `learnclass` dev DB không bị thay đổi.
+  - Thực tế:
+    - Lượt 1 (`mvn clean test`): **124/124 PASS** (0 failures, 0 errors — `BUILD SUCCESS`, `ddl-auto: validate` PASS trên `learnclass_test`).
+    - Lượt 2 (`mvn test`): **124/124 PASS** (0 failures, 0 errors — `BUILD SUCCESS`).
+    - Cô lập DB (`pg_stat_database`): `learnclass` giữ nguyên tuyệt đối (`tup_inserted=4417`, `tup_updated=267`, `tup_deleted=3527` trước và sau — 0 ghi/sửa/xóa); toàn bộ hoạt động test chạy trên `learnclass_test` (`tup_inserted=1541`, `tup_updated=108`, `tup_deleted=646`).
+    - `git diff --check`: **PASS**.
+  - Trạng thái step `QZ-02.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `TC-QZ-02-01` / `TC-QZ-02-02` qua REST API và giao diện: **Chưa chạy** — cần các endpoint soạn đề ở `QZ-02.02`, kiểm khóa ở `QZ-02.03` và nối UI ở `QZ-02.04`.
+  - Điều kiện tiếp tục: Người phụ trách review và duyệt `QZ-02.01` trước khi triển khai `QZ-02.02`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuestionEntityMappingTest.txt`.
