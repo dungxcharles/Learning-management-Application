@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-22 (UTC+07:00)
-- **Nhánh làm việc:** `feature/docs` (đã merge vào `main`, push GitLab — main = feature/docs = `d4ee2f5`)
-- **Trạng thái:** Sprint 1 hoàn tất. Đang bắt đầu Sprint 2.
+- **Cập nhật:** 2026-11-25 17:46 (UTC+07:00)
+- **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
+- **Trạng thái:** Sprint 1 hoàn tất. Đang triển khai Sprint 2 — `QZ-01.01` PASS (chưa commit, chờ duyệt bước tiếp theo).
 
 ## Ngữ cảnh cần đọc
 
@@ -32,6 +32,10 @@
 
 **Việc con người còn treo:** nhóm duyệt các sửa đổi `Spec.md` (FE-D-01..09) và `AGENTS.md` — không giao agent.
 
+## Tiến độ Sprint 2 (đang triển khai)
+
+- **`QZ-01.01` — PASS (2026-11-25 17:46 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Ánh xạ `Quiz` + `QuizStatus` (`DRAFT`/`PUBLISHED`) theo bảng `quiz` (`schema.sql`, Spec §8.1, QZ-01) và `QuizRepository` (query theo lớp sắp xếp `createdAt DESC, id DESC`, lọc theo status, `lockById`). Kiểm chứng `mvn -f backend/pom.xml test`: **111/111 PASS** (108 cũ + 3 mới `QuizEntityMappingTest`, `ddl-auto: validate` PASS, FK `class_id` enforced). Evidence: [evidence/sprint-2.md — QZ-01.01](evidence/sprint-2.md#qz-0101--ánh-xạ-quiz-theo-lớp-và-trạng-thái-draft).
+
 ## Next action
 
-QZ-01 (backend: POST /classes/{id}/quizzes tạo Quiz DRAFT + GET danh sách/chi tiết, Student không thấy DRAFT) — prompt đã viết, đang chờ giao agent.
+Chờ duyệt `QZ-01.01` trước khi tiếp tục **`QZ-01.02`** (chốt payload tạo Quiz nháp `POST /classes/{id}/quizzes` + validation `title` 3–200, `description` ≤ 5000, lock dòng `classes` theo bàn giao CL-05.02).
