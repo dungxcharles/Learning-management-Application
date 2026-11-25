@@ -79,6 +79,8 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 
 `GET /quizzes/{id}` returns quiz detail for the class owner (`DRAFT` and `PUBLISHED`) or an enrolled Student member (`PUBLISHED` only; opening a `DRAFT` quiz as a Student returns `404`). Non-members/other Teachers receive `403`, unauthenticated requests return `401`, and missing quizzes return `404`.
 
+`GET /quizzes/{id}/questions` and `PUT /quizzes/{id}/questions` are Teacher class-owner only (Students and non-owners receive `403`). `PUT` atomically replaces all questions of the quiz using `{ questions: [{ content, options: [{ content, isCorrect }] }] }` where each question has `content` (1–2,000 chars trimmed), exactly 4 options (`content` 1–500 chars trimmed), and exactly 1 `isCorrect: true` option; `questions: []` clears all questions on a `DRAFT` quiz, while on a `PUBLISHED` quiz it returns `400 VALIDATION_ERROR` (must keep ≥ 1 question per `QZ-03`). Both return `[{ id, content, orderIndex, options: [{ id, content, isCorrect }] }]` ordered by `orderIndex ASC, id ASC`. Validation errors return `400 VALIDATION_ERROR` with indexed `fieldErrors` without modifying existing questions.
+
 ### AS — assignment
 | Method | Path | Summary |
 | :--- | :--- | :--- |

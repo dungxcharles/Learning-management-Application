@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 18:47 (UTC+07:00)
-- **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`, đã commit `QZ-01` tới `ee594c1`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS** (đã commit `ab76d0e..ee594c1`). **`QZ-02.01` PASS** (124/124 × 2 lượt trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-02.02`).
+- **Cập nhật:** 2026-11-25 19:29 (UTC+07:00)
+- **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**. `QZ-02.01`, **`QZ-02.02` PASS** (129/129 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-02.03`).
 
 ## Ngữ cảnh cần đọc
 
@@ -38,11 +38,12 @@
 - **`QZ-01.02` — PASS (commit `8f85e31`):** `POST /api/v1/classes/{id}/quizzes` tạo Quiz `DRAFT` (chỉ bắt buộc `title` 3–200 sau trim, tùy chọn `description`/`deadline`/`timeLimit`/`shuffle*`, `PESSIMISTIC_WRITE` lock dòng `classes` theo `CL-05.02`). Evidence: [evidence/sprint-2.md — QZ-01.02](evidence/sprint-2.md#qz-0102--chốt-payload-nháp-và-kiểm-tiêu-đề-post-apiv1classesidquizzes).
 - **`QZ-01.03` — PASS (commit `8787889`):** `GET /api/v1/classes/{id}/quizzes` & `GET /api/v1/quizzes/{id}` tách truy vấn Teacher/Student (Teacher thấy `DRAFT`+`PUBLISHED`, Student chỉ thấy `PUBLISHED` và nhận `404` khi mở `DRAFT`, ngoài lớp `403`). Evidence: [evidence/sprint-2.md — QZ-01.03](evidence/sprint-2.md#qz-0103--tách-truy-vấn-teacher-và-student-get-classesidquizzes-get-quizzesid).
 - **`QZ-01.04` & case `QZ-01` — PASS (commit `ee594c1`, browser `TC-QZ-01-01` PASS):** Nối `quizService` (`getQuizzes`, `getQuizById`, `createQuiz`), `QuizzesTab` với API thật và cập nhật `docs/ui-index.md`. Người duyệt xác nhận browser acceptance `TC-QZ-01-01` **PASS** → **case `QZ-01` PASS**. Evidence: [evidence/sprint-2.md — QZ-01](evidence/sprint-2.md#qz-01--nghiệm-thu-trình-duyệt-tc-qz-01-01-đóng-case).
-- **`QZ-02.01` — PASS (2026-11-25 18:47 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Ánh xạ `Question`, `QuestionOption`, `QuestionRepository`, `QuestionOptionRepository` và `QuestionEntityMappingTest` (**3/3 PASS**); tách test DB `learnclass_test` (`backend/src/test/resources/application.properties` + hướng dẫn trong `README.md`). Kiểm chứng: `mvn clean test` + `mvn test` **124/124 PASS** 2 lượt liên tiếp, dev DB `learnclass` không thay đổi (0 ghi/sửa/xóa qua `pg_stat_database`). Evidence: [evidence/sprint-2.md — QZ-02.01](evidence/sprint-2.md#qz-0201--ánh-xạ-question--questionoption-và-tách-test-db-learnclass_test).
+- **`QZ-02.01` — PASS (2026-11-25 18:47 UTC+07:00, nhánh `feature/quiz`):** Ánh xạ `Question`, `QuestionOption`, `QuestionRepository`, `QuestionOptionRepository` và tách test DB `learnclass_test` + `target/test-uploads`. Evidence: [evidence/sprint-2.md — QZ-02.01](evidence/sprint-2.md#qz-0201--ánh-xạ-question--questionoption-và-tách-test-db-learnclass_test).
+- **`QZ-02.02` — PASS (2026-11-25 19:29 UTC+07:00, nhánh `feature/quiz`, chưa commit):** `GET/PUT /api/v1/quizzes/{id}/questions` (bulk thay thế nguyên tử, 4 lựa chọn, 1 đáp án đúng, kiểm nội dung §5.1 1–2000 / 1–500, chặn `questions: []` khi Quiz đã `PUBLISHED`, chỉ Teacher chủ lớp). Kiểm chứng `mvn -f backend/pom.xml clean test`: **129/129 PASS** (124 cũ + 5 mới `QuizQuestionsIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-02.02](evidence/sprint-2.md#qz-0202--chốt-thao-tác-ghi-cho-trình-soạn-đề-getput-apiv1quizzesidquestions).
 - **Deferred issues ghi nhận cho bước sau (từ review `QZ-01.04`):**
   - `QuizzesTab.jsx` UTC-to-`datetime-local` offset khi mở lại quiz có deadline → xử lý ở **`QZ-02` / `QZ-03` / `QZ-11`**.
   - `QuizzesTab.jsx` `removeQuestion` chặn xóa về 0 câu hỏi trong draft → nới lỏng ở **`QZ-02.04`**.
 
 ## Next action
 
-Chờ người phụ trách review và duyệt **`QZ-02.01`** trước khi tiếp tục **`QZ-02.02`** (chốt thao tác ghi `PUT /api/v1/quizzes/{id}/questions` cho trình soạn đề: 4 lựa chọn, 1 đáp án đúng, kiểm nội dung theo §5.1).
+Chờ người phụ trách review và duyệt **`QZ-02.02`** trước khi tiếp tục **`QZ-02.03`** (kiểm quyền và chuẩn bị kiểm trạng thái khóa `409` khi Quiz đã có ≥1 `quiz_attempt` tại điểm ghi `PUT /quizzes/{id}/questions`).

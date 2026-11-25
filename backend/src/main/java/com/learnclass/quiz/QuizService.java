@@ -6,15 +6,21 @@ import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.quiz.dto.CreateQuizRequest;
+import com.learnclass.quiz.dto.QuestionOptionRequest;
+import com.learnclass.quiz.dto.QuestionRequest;
+import com.learnclass.quiz.dto.QuestionResponse;
 import com.learnclass.quiz.dto.QuizResponse;
+import com.learnclass.quiz.dto.UpdateQuestionsRequest;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * QZ module service — Spec §7.4, §5.1, §8.2.
@@ -32,13 +38,19 @@ import java.util.Map;
 public class QuizService {
 
     private final QuizRepository quizRepository;
+    private final QuestionRepository questionRepository;
+    private final QuestionOptionRepository questionOptionRepository;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
 
     public QuizService(QuizRepository quizRepository,
+                       QuestionRepository questionRepository,
+                       QuestionOptionRepository questionOptionRepository,
                        ClassRepository classRepository,
                        ClassMemberRepository classMemberRepository) {
         this.quizRepository = quizRepository;
+        this.questionRepository = questionRepository;
+        this.questionOptionRepository = questionOptionRepository;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
     }
@@ -107,6 +119,65 @@ public class QuizService {
         return QuizResponse.from(quizRepository.saveAndFlush(quiz));
     }
 
+    // ================= QZ-02 =================
+
+    @Transactional(readOnly = true)
+    public List<QuestionResponse> getQuestionsForTeacher(Long quizId) {
+        Quiz quiz = quizRepository.findById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.findById(quiz.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+
+        List<Question> questions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quizId);
+        if (questions.isEmpty()) {
+            return List.of();
+        }
+        List<Long> qIds = questions.stream().map(Question::getId).toList();
+        Map<Long, List<QuestionOption>> optionsByQuestion = questionOptionRepository
+                .findByQuestionIdInOrderByIdAsc(qIds)
+                .stream()
+                .collect(Collectors.groupingBy(QuestionOption::getQuestionId));
+
+        return questions.stream()
+                .map(q -> QuestionResponse.from(q, optionsByQuestion.getOrDefault(q.getId(), List.of())))
+                .toList();
+    }
+
+    @Transactional
+    public List<QuestionResponse> replaceQuestions(Long quizId, UpdateQuestionsRequest req) {
+        Quiz quiz = quizRepository.lockById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.findById(quiz.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+
+        Map<String, String> errors = validateQuestions(req, quiz.getStatus());
+        if (!errors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        }
+
+        questionRepository.deleteByQuizId(quiz.getId());
+        questionRepository.flush();
+
+        List<QuestionResponse> savedResponses = new ArrayList<>();
+        List<QuestionRequest> items = req.questions();
+        for (int i = 0; i < items.size(); i++) {
+            QuestionRequest item = items.get(i);
+            Question savedQ = questionRepository.saveAndFlush(
+                    new Question(quiz.getId(), item.content().trim(), i));
+            List<QuestionOption> optsToSave = item.options().stream()
+                    .map(opt -> new QuestionOption(
+                            savedQ.getId(),
+                            opt.content().trim(),
+                            Boolean.TRUE.equals(opt.isCorrect())))
+                    .toList();
+            List<QuestionOption> savedOpts = questionOptionRepository.saveAllAndFlush(optsToSave);
+            savedResponses.add(QuestionResponse.from(savedQ, savedOpts));
+        }
+        return savedResponses;
+    }
+
     // ================= helpers =================
 
     /** Ma trận §4.2: Tạo/Sửa/Xóa/Giao Quiz — chỉ Teacher chủ lớp. */
@@ -147,5 +218,60 @@ public class QuizService {
         if (raw == null) return null;
         String d = raw.trim();
         return d.isEmpty() ? null : d;
+    }
+
+    /**
+     * §5.1 & QZ-02: Mỗi câu 1–2000 ký tự sau trim, đúng 4 lựa chọn (1–500 ký tự), đúng 1 đáp án đúng.
+     * Quiz đã PUBLISHED phải giữ ít nhất 1 câu hỏi (bất biến QZ-03 / QZ-09); DRAFT cho phép danh sách rỗng.
+     */
+    private static Map<String, String> validateQuestions(UpdateQuestionsRequest req, QuizStatus status) {
+        Map<String, String> errors = new LinkedHashMap<>();
+        if (req == null || req.questions() == null) {
+            errors.put("questions", "Danh sách câu hỏi không được để trống");
+            return errors;
+        }
+        List<QuestionRequest> questions = req.questions();
+        if (status == QuizStatus.PUBLISHED && questions.isEmpty()) {
+            errors.put("questions", "Quiz đã giao phải có ít nhất 1 câu hỏi");
+            return errors;
+        }
+        for (int i = 0; i < questions.size(); i++) {
+            String prefix = "questions[" + i + "]";
+            QuestionRequest q = questions.get(i);
+            if (q == null) {
+                errors.put(prefix, "Câu hỏi không hợp lệ");
+                continue;
+            }
+            String qContent = q.content() == null ? "" : q.content().trim();
+            if (qContent.isEmpty()) {
+                errors.put(prefix + ".content", "Nội dung câu hỏi không được để trống");
+            } else if (qContent.length() > 2000) {
+                errors.put(prefix + ".content", "Nội dung câu hỏi tối đa 2000 ký tự");
+            }
+
+            List<QuestionOptionRequest> opts = q.options();
+            if (opts == null || opts.size() != 4) {
+                errors.put(prefix + ".options", "Mỗi câu hỏi phải có đúng 4 lựa chọn");
+            }
+            if (opts != null) {
+                int correctCount = 0;
+                for (int j = 0; j < opts.size(); j++) {
+                    QuestionOptionRequest opt = opts.get(j);
+                    String optContent = (opt == null || opt.content() == null) ? "" : opt.content().trim();
+                    if (optContent.isEmpty()) {
+                        errors.put(prefix + ".options[" + j + "].content", "Nội dung lựa chọn không được để trống");
+                    } else if (optContent.length() > 500) {
+                        errors.put(prefix + ".options[" + j + "].content", "Nội dung lựa chọn tối đa 500 ký tự");
+                    }
+                    if (opt != null && Boolean.TRUE.equals(opt.isCorrect())) {
+                        correctCount++;
+                    }
+                }
+                if (opts.size() == 4 && correctCount != 1) {
+                    errors.put(prefix + ".correctOption", "Mỗi câu hỏi phải có đúng 1 đáp án đúng");
+                }
+            }
+        }
+        return errors;
     }
 }

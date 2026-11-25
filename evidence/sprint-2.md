@@ -144,3 +144,33 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `TC-QZ-02-01` / `TC-QZ-02-02` qua REST API và giao diện: **Chưa chạy** — cần các endpoint soạn đề ở `QZ-02.02`, kiểm khóa ở `QZ-02.03` và nối UI ở `QZ-02.04`.
   - Điều kiện tiếp tục: Người phụ trách review và duyệt `QZ-02.01` trước khi triển khai `QZ-02.02`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuestionEntityMappingTest.txt`.
+
+---
+
+## QZ-02.02 — Chốt thao tác ghi cho trình soạn đề (`GET/PUT /api/v1/quizzes/{id}/questions`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 19:20 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-02` / `QZ-02.02` (Chốt thao tác ghi bulk câu hỏi/lựa chọn cho trình soạn đề: 4 lựa chọn, 1 đáp án đúng, nội dung theo §5.1).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuestionOptionRequest.java`
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuestionRequest.java`
+  - `backend/src/main/java/com/learnclass/quiz/dto/UpdateQuestionsRequest.java`
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuestionOptionResponse.java`
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuestionResponse.java`
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (thêm `getQuestionsForTeacher` và `replaceQuestions`: lock `quiz` bằng `PESSIMISTIC_WRITE`, kiểm chủ lớp `403/404`, validate `questions` không null, mỗi câu 1–2000 ký tự sau trim, đúng 4 lựa chọn 1–500 ký tự, đúng 1 `isCorrect = true`; thay thế nguyên tử trong 1 transaction; cho phép `questions: []` trên `DRAFT`, từ chối `400 VALIDATION_ERROR` khi `PUBLISHED` để giữ bất biến ≥1 câu hỏi của `QZ-03`/`QZ-09`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizController.java` (thêm `GET /quizzes/{quizId}/questions` và `PUT /quizzes/{quizId}/questions`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizQuestionsIntegrationTest.java` (5 integration tests: thêm/sửa/xóa `TC-QZ-02-01`, lỗi validation `400` giữ nguyên dữ liệu cũ, biên hợp lệ 2000/500 ký tự, kiểm quyền `401`/`403`/`404`, và chặn `questions: []` trên Quiz `PUBLISHED`)
+  - `docs/api.md` (bổ sung mô tả hợp đồng `GET/PUT /quizzes/{id}/questions`, gồm quy tắc `PUBLISHED` phải giữ ≥1 câu hỏi)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-02`, `§5.1`, `§10.2`, `TC-QZ-02-01` và `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Teacher chủ lớp thêm/sửa/xóa câu hỏi giữ đúng nội dung, `orderIndex` và 4 lựa chọn; `questions: []` hợp lệ trên `DRAFT` nhưng trả `400 VALIDATION_ERROR` trên `PUBLISHED` và giữ nguyên câu hỏi cũ; payload sai trả `400 VALIDATION_ERROR` kèm `fieldErrors` theo chỉ số câu và giữ nguyên câu hỏi cũ; Student/Teacher khác nhận `403`, không token `401`, Quiz không tồn tại `404`.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **129/129 PASS** (124 cũ + 5 mới `QuizQuestionsIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-02.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-02.03` (kiểm trạng thái khóa trả `409` khi Quiz đã có ≥1 `quiz_attempt` tại điểm ghi): chưa triển khai — chờ duyệt bước tiếp theo.
+  - `QZ-02.04` (nối giao diện soạn đề frontend): chưa triển khai.
+  - Điều kiện tiếp tục: Người phụ trách review và duyệt `QZ-02.02` trước khi triển khai `QZ-02.03`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizQuestionsIntegrationTest.txt`.

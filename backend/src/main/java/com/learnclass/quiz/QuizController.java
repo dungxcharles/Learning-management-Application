@@ -1,7 +1,9 @@
 package com.learnclass.quiz;
 
 import com.learnclass.quiz.dto.CreateQuizRequest;
+import com.learnclass.quiz.dto.QuestionResponse;
 import com.learnclass.quiz.dto.QuizResponse;
+import com.learnclass.quiz.dto.UpdateQuestionsRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,5 +41,19 @@ public class QuizController {
     @GetMapping("/quizzes/{quizId}")
     public QuizResponse getDetail(@PathVariable Long quizId) {
         return quizService.getDetail(quizId);
+    }
+
+    /** QZ-02: Teacher chủ lớp xem danh sách câu hỏi và đáp án đúng để soạn đề. */
+    @GetMapping("/quizzes/{quizId}/questions")
+    public List<QuestionResponse> getQuestions(@PathVariable Long quizId) {
+        return quizService.getQuestionsForTeacher(quizId);
+    }
+
+    /** QZ-02: Teacher chủ lớp cập nhật toàn bộ danh sách câu hỏi (4 lựa chọn, 1 đáp án đúng). */
+    @PutMapping("/quizzes/{quizId}/questions")
+    public List<QuestionResponse> replaceQuestions(
+            @PathVariable Long quizId,
+            @RequestBody(required = false) UpdateQuestionsRequest request) {
+        return quizService.replaceQuestions(quizId, request);
     }
 }
