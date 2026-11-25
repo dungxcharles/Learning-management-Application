@@ -46,7 +46,10 @@ export default function QuizzesTab({ classId, isTeacher }) {
       const data = await quizService.getQuizzes(classId)
       setQuizzes(data)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load quizzes.' })
+      showToast({
+        type: 'error',
+        message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.loadFailed,
+      })
     } finally {
       setLoading(false)
     }
@@ -60,19 +63,11 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setEditingQuiz(null)
     setTitle('')
     setDescription('')
-    const d = new Date(Date.now() + 7 * 24 * 3600 * 1000)
-    setDeadline(d.toISOString().slice(0, 16))
-    setTimeLimit(30)
+    setDeadline('')
+    setTimeLimit('')
     setShuffleQuestions(false)
     setShuffleOptions(false)
-    setQuestions([
-      {
-        id: `q-${Date.now()}-1`,
-        text: '',
-        options: ['', '', '', ''],
-        correctIndex: 0,
-      },
-    ])
+    setQuestions([])
     setEditorError('')
     setActiveView('editor')
   }
@@ -81,8 +76,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setEditingQuiz(quiz)
     setTitle(quiz.title)
     setDescription(quiz.description || '')
-    setDeadline(new Date(quiz.deadline).toISOString().slice(0, 16))
-    setTimeLimit(quiz.timeLimit || 30)
+    setDeadline(quiz.deadline ? new Date(quiz.deadline).toISOString().slice(0, 16) : '')
+    setTimeLimit(quiz.timeLimit ?? '')
     setShuffleQuestions(Boolean(quiz.shuffleQuestions))
     setShuffleOptions(Boolean(quiz.shuffleOptions))
     setQuestions(quiz.questions || [])
@@ -128,28 +123,62 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setQuestions(next)
   }
 
+  const mapSaveError = (err) => {
+    if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
+    const fe = err?.fieldErrors
+    if (fe?.title) return title.trim() ? STRINGS.quizzes.errors.titleInvalid : STRINGS.quizzes.errors.titleRequired
+    if (fe?.description) return STRINGS.quizzes.errors.descriptionTooLong
+    if (fe?.timeLimit) return STRINGS.quizzes.errors.timeLimitRange
+    return STRINGS.quizzes.errors.saveFailed
+  }
+
   const handleSaveEditor = async (publishImmediate = false) => {
     setEditorError('')
-    if (!title.trim()) {
+    const trimmedTitle = title.trim()
+    if (!trimmedTitle) {
       setEditorError(STRINGS.quizzes.errors.titleRequired)
       return
     }
-
-    if (questions.length === 0) {
-      setEditorError(STRINGS.quizzes.errors.questionsRequired)
+    if (trimmedTitle.length < 3 || trimmedTitle.length > 200) {
+      setEditorError(STRINGS.quizzes.errors.titleInvalid)
+      return
+    }
+    if (description.trim().length > 5000) {
+      setEditorError(STRINGS.quizzes.errors.descriptionTooLong)
       return
     }
 
-    for (let i = 0; i < questions.length; i++) {
-      const q = questions[i]
-      if (!q.text.trim()) {
-        setEditorError(`Question ${i + 1} text is required.`)
+    const hasTimeLimit = timeLimit !== '' && timeLimit != null
+    const parsedTimeLimit = hasTimeLimit ? Number(timeLimit) : null
+    if (hasTimeLimit && (!Number.isInteger(parsedTimeLimit) || parsedTimeLimit < 1 || parsedTimeLimit > 180)) {
+      setEditorError(STRINGS.quizzes.errors.timeLimitRange)
+      return
+    }
+
+    if (publishImmediate) {
+      if (!deadline || new Date(deadline) <= new Date()) {
+        setEditorError(STRINGS.quizzes.errors.deadlineFuture)
         return
       }
-      for (let j = 0; j < 4; j++) {
-        if (!q.options[j]?.trim()) {
-          setEditorError(`Question ${i + 1}, Option ${j + 1} cannot be empty.`)
+      if (!hasTimeLimit) {
+        setEditorError(STRINGS.quizzes.errors.timeLimitRange)
+        return
+      }
+      if (questions.length === 0) {
+        setEditorError(STRINGS.quizzes.errors.needQuestions)
+        return
+      }
+      for (let i = 0; i < questions.length; i++) {
+        const q = questions[i]
+        if (!q.text.trim()) {
+          setEditorError(`Question ${i + 1} text is required.`)
           return
+        }
+        for (let j = 0; j < 4; j++) {
+          if (!q.options[j]?.trim()) {
+            setEditorError(`Question ${i + 1}, Option ${j + 1} cannot be empty.`)
+            return
+          }
         }
       }
     }
@@ -157,10 +186,10 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setEditorSubmitting(true)
     try {
       const payload = {
-        title: title.trim(),
+        title: trimmedTitle,
         description: description.trim(),
-        deadline: new Date(deadline).toISOString(),
-        timeLimit: Number(timeLimit) || 30,
+        deadline: deadline ? new Date(deadline).toISOString() : null,
+        timeLimit: parsedTimeLimit,
         shuffleQuestions,
         shuffleOptions,
         questions,
@@ -174,7 +203,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       } else {
         const created = await quizService.createQuiz(classId, payload)
         savedQuizId = created.id
-        showToast({ type: 'success', message: 'Quiz created successfully.' })
+        showToast({ type: 'success', message: STRINGS.quizzes.createSuccess })
       }
 
       if (publishImmediate && savedQuizId) {
@@ -185,7 +214,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       setActiveView('list')
       loadQuizzes()
     } catch (err) {
-      setEditorError(err.message || 'Failed to save quiz.')
+      setEditorError(mapSaveError(err))
     } finally {
       setEditorSubmitting(false)
     }
@@ -303,28 +332,29 @@ export default function QuizzesTab({ classId, isTeacher }) {
             </div>
 
             <div className="form-horizontal-row">
-              <label className="form-horizontal-label">Settings *</label>
+              <label className="form-horizontal-label">Settings</label>
               <div className="form-horizontal-control">
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-4)' }}>
                   <div>
-                    <label style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
-                      Deadline *
+                    <label htmlFor="qz-deadline" style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                      Deadline (optional for draft)
                     </label>
                     <input
+                      id="qz-deadline"
                       type="datetime-local"
                       className="form-input"
                       value={deadline}
                       onChange={(e) => setDeadline(e.target.value)}
                       disabled={editorSubmitting}
-                      required
                     />
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
-                      Time limit (minutes) *
+                    <label htmlFor="qz-time-limit" style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
+                      Time limit in minutes (optional for draft)
                     </label>
                     <input
+                      id="qz-time-limit"
                       type="number"
                       min={1}
                       max={180}
@@ -332,7 +362,6 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       value={timeLimit}
                       onChange={(e) => setTimeLimit(e.target.value)}
                       disabled={isLocked || editorSubmitting}
-                      required
                     />
                   </div>
                 </div>
@@ -513,9 +542,13 @@ export default function QuizzesTab({ classId, isTeacher }) {
                     <div className="list-row-subtitle" style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '2px' }}>
                       <span>{quiz.questions?.length || 0} questions</span>
                       <span>•</span>
-                      <span>{quiz.timeLimit} mins</span>
+                      <span>{quiz.timeLimit != null ? `${quiz.timeLimit} mins` : STRINGS.quizzes.noTimeLimit}</span>
                       <span>•</span>
-                      <span>Deadline: {new Date(quiz.deadline).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                      <span>
+                        {quiz.deadline
+                          ? `Deadline: ${new Date(quiz.deadline).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
+                          : STRINGS.quizzes.noDeadline}
+                      </span>
                       {isTeacher && (
                         <>
                           <span>•</span>

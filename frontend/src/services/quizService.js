@@ -1,3 +1,4 @@
+import api from '../api/axios.js'
 import { mockDb } from '../mock/db.js'
 import { authService } from './authService.js'
 
@@ -5,107 +6,46 @@ function delay(ms = 350) {
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
 
+function adaptQuiz(quiz) {
+  const deadlinePassed = quiz.deadline ? new Date(quiz.deadline) < new Date() : false
+  return {
+    ...quiz,
+    description: quiz.description ?? '',
+    deadline: quiz.deadline ?? null,
+    timeLimit: quiz.timeLimit ?? null,
+    shuffleQuestions: Boolean(quiz.shuffleQuestions),
+    shuffleOptions: Boolean(quiz.shuffleOptions),
+    questions: Array.isArray(quiz.questions) ? quiz.questions : [],
+    attemptCount: quiz.attemptCount ?? 0,
+    isLocked: Boolean(quiz.isLocked),
+    studentStatus: quiz.studentStatus ?? (deadlinePassed ? 'EXPIRED' : 'NOT_STARTED'),
+    score: quiz.score ?? null,
+    attemptId: quiz.attemptId ?? null,
+  }
+}
+
 export const quizService = {
   async getQuizzes(classId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser) {
-      const err = new Error('Unauthorized')
-      err.status = 401
-      throw err
-    }
-
-    const db = mockDb.get()
-    const isTeacher = currentUser.role === 'TEACHER'
-
-    if (isTeacher) {
-      return db.quizzes
-        .filter((q) => q.classId === classId)
-        .map((q) => {
-          const attempts = db.quizAttempts.filter((a) => a.quizId === q.id)
-          return {
-            ...q,
-            attemptCount: attempts.length,
-            isLocked: attempts.length > 0,
-          }
-        })
-    } else {
-      // Student: only PUBLISHED quizzes
-      const now = new Date()
-      return db.quizzes
-        .filter((q) => q.classId === classId && q.status === 'PUBLISHED')
-        .map((q) => {
-          const attempt = db.quizAttempts.find(
-            (a) => a.quizId === q.id && a.username === currentUser.username
-          )
-          let studentStatus = 'NOT_STARTED'
-          if (attempt) {
-            studentStatus = attempt.status
-          } else if (new Date(q.deadline) < now) {
-            studentStatus = 'EXPIRED'
-          }
-          return {
-            ...q,
-            studentStatus,
-            score: attempt?.score ?? null,
-            attemptId: attempt?.id,
-          }
-        })
-    }
+    const response = await api.get(`/classes/${classId}/quizzes`)
+    return response.data.map(adaptQuiz)
   },
 
   async getQuizById(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
-    }
-
-    const attempts = db.quizAttempts.filter((a) => a.quizId === quizId)
-    const isLocked = attempts.length > 0
-
-    return {
-      ...quiz,
-      attemptCount: attempts.length,
-      isLocked,
-    }
+    const response = await api.get(`/quizzes/${quizId}`)
+    return adaptQuiz(response.data)
   },
 
   async createQuiz(classId, data) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    if (!data.title || !data.title.trim()) {
-      const err = new Error('Title is required.')
-      err.status = 400
-      throw err
-    }
-
-    const db = mockDb.get()
-    const newQuiz = {
-      id: `qz-${Date.now()}`,
-      classId,
-      title: data.title.trim(),
-      description: data.description?.trim() || '',
-      status: 'DRAFT',
-      deadline: data.deadline || new Date(Date.now() + 7 * 24 * 3600 * 1000).toISOString(),
-      timeLimit: Number(data.timeLimit) || 30,
+    const payload = {
+      title: data.title,
+      description: data.description?.trim() ? data.description.trim() : null,
+      deadline: data.deadline || null,
+      timeLimit: data.timeLimit === '' || data.timeLimit == null ? null : Number(data.timeLimit),
       shuffleQuestions: Boolean(data.shuffleQuestions),
       shuffleOptions: Boolean(data.shuffleOptions),
-      questions: data.questions || [],
     }
-
-    db.quizzes.push(newQuiz)
-    return newQuiz
+    const response = await api.post(`/classes/${classId}/quizzes`, payload)
+    return adaptQuiz(response.data)
   },
 
   async updateQuiz(quizId, data) {

@@ -75,3 +75,32 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `QZ-01.04` (nối form tạo và danh sách Quiz của Teacher trên frontend với API thật): chưa triển khai — chờ duyệt bước tiếp theo.
   - Lưu ý: Lọc Quiz đã quá hạn với học sinh vào lớp muộn (`joined_at <= deadline`) thuộc `CL-06` sau khi có `QZ-04`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizReadVisibilityIntegrationTest.txt`.
+
+---
+
+## QZ-01.04 — Nối form tạo và danh sách Quiz của Teacher (Frontend)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 18:09 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-01` / `QZ-01.04` (Nối `quizService.getQuizzes`, `getQuizById`, `createQuiz` và `QuizzesTab` với API thật `GET/POST /api/v1/classes/{id}/quizzes`, `GET /api/v1/quizzes/{id}`).
+- **Đầu ra / file liên quan:**
+  - `frontend/src/services/quizService.js` (nối `getQuizzes`, `getQuizById`, `createQuiz` qua shared Axios client; adapter `adaptQuiz` cấp giá trị mặc định an toàn `questions: []`, `attemptCount: 0`, `isLocked: false`, `studentStatus`, `deadline: null`, `timeLimit: null` cho tới khi `QZ-02..QZ-04` bổ sung; giữ nguyên các hàm mock còn lại)
+  - `frontend/src/components/class/QuizzesTab.jsx` (cho phép lưu `DRAFT` chỉ với `title` 3–200 ký tự mà không bắt buộc `deadline`, `timeLimit` hay câu hỏi; chỉ bắt buộc đầy đủ khi bấm `Save & Publish`; hiển thị an toàn `No deadline` / `No time limit` khi `null`; ánh xạ lỗi backend sang thông báo tiếng Anh `STRINGS.quizzes.errors`)
+  - `frontend/src/constants/strings.js` (bổ sung chuỗi tiếng Anh `noDeadline`, `noTimeLimit`, `createSuccess`, `publishSuccess`, `errors.titleInvalid`, `descriptionTooLong`, `loadFailed`, `saveFailed`, `forbidden`)
+  - `docs/ui-index.md` (cập nhật cột Step cho `QuizzesTab.jsx`, `services/quizService.js`, `STRINGS.quizzes` sang `QZ-01.04`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Lệnh: `npm --prefix frontend run build`
+  - Lệnh: `npm --prefix frontend run test:documents`
+  - Lệnh: `git diff --check`
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Build frontend xanh không lỗi, không thêm dependency, không thêm icon, chữ hiển thị tiếng Anh; unit test sẵn có không hồi quy.
+  - Thực tế: `npm --prefix frontend run build` **PASS** (Vite 5.4.21, 171 modules, 1.37s); `test:documents` **4/4 PASS**; `git diff --check` **PASS**.
+  - Trạng thái step `QZ-01.04`: **PASS · Đạt (automated build)**.
+  - Trạng thái cả case `QZ-01`: **Chưa chốt PASS — đang chờ nghiệm thu trình duyệt `TC-QZ-01-01`**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Browser acceptance trên UI thật cho `TC-QZ-01-01` (Teacher tạo Quiz nháp chỉ với tiêu đề, thấy trong danh sách lớp; Student cùng lớp không thấy và không mở trực tiếp được): **Chưa chạy — đang chờ người phụ trách xác nhận kết quả trên trình duyệt**.
+  - Lưu ý: `updateQuiz` / `publishQuiz` / `deleteQuiz` trong `quizService.js` vẫn giữ mock và sẽ được nối API thật ở `QZ-02`, `QZ-03`, `QZ-11`.
+  - **Các điểm tồn đọng từ prototype ghi nhận chuyển bước sau (Deferred issues):**
+    1. `QuizzesTab.jsx` (`openEditEditor`): `new Date(quiz.deadline).toISOString().slice(0, 16)` đưa timestamp UTC vào `<input type="datetime-local">` (vốn đọc theo giờ local GMT+7) — không ảnh hưởng tạo draft không deadline ở `QZ-01`, cần sửa khi chỉnh deadline ở **`QZ-02` / `QZ-03` / `QZ-11`**.
+    2. `QuizzesTab.jsx` (`removeQuestion`): điều kiện `if (questions.length <= 1)` chặn xóa về 0 câu hỏi nếu Teacher lỡ bấm thêm câu khi đang soạn nháp — cần nới lỏng khi làm trình soạn câu hỏi ở **`QZ-02.04`**.
+  - Điều kiện tiếp tục: Người phụ trách chạy kiểm tra trình duyệt `TC-QZ-01-01` và xác nhận kết quả trước khi chốt `QZ-01` PASS và chuyển sang **`QZ-02.01`**.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** Output `vite build` (171 modules, `dist/assets/index-BF9XOjyp.js`) và `mvn clean test` (121/121 ở `QZ-01.03`).
