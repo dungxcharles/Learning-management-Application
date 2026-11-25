@@ -552,3 +552,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-05.03` (xác minh lưu `presentation_order` cùng lần tạo Attempt và yêu cầu tiếp tục không sinh lại thứ tự), `QZ-05.04` (dựng payload & nhãn A/B/C/D theo vị trí, gửi `optionId` thực tế), `QZ-05.05` (đối chiếu sau tải lại & khi trộn tắt, không lộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
+
+
+---
+
+## QZ-05.03 — Lưu bất biến `presentation_order` cùng lần tạo lượt và không sinh lại khi tiếp tục
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 01:09 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-05` / `QZ-05.03` (Khóa bất biến cột `presentation_order` ở tầng ánh xạ JPA bằng `updatable = false` trên `QuizAttempt` (không có setter); xác minh `POST /api/v1/quizzes/{id}/attempts` chỉ tạo và lưu `presentation_order` duy nhất một lần trong giao dịch khởi tạo, mọi lần gọi tiếp tục/F5 lặp lại và yêu cầu đồng thời 2 tab đều nhận đúng thứ tự đã lưu và không làm thay đổi `presentation_order` trong DB).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttempt.java` (thêm `updatable = false` trên `@Column(name = "presentation_order", nullable = false, updatable = false, columnDefinition = "jsonb")`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizShufflePresentationTest.java`:
+    - `resumeAttempt_repeatedCallsNeverRegeneratePresentationOrder_QZ0503`: bật cả 2 cờ trộn, gọi `POST /quizzes/{id}/attempts` tạo lượt đầu rồi gọi tiếp tục thêm 5 lần liên tiếp; xác minh cả `id`, payload `questions`/`optionIds` và chuỗi `presentation_order` JSONB trong DB giữ nguyên tuyệt đối, `countByQuizId == 1`.
+    - `concurrentStartAndResume_shareExactSameImmutablePresentationOrder_QZ0503`: 2 luồng đồng thời qua `CyclicBarrier(2)` gọi `POST /quizzes/{id}/attempts` trên đề bật trộn cả 2 cờ rồi gọi tải lại sau đó; xác minh cả 2 tab và lượt tải lại nhận cùng `attemptId`, cùng thứ tự câu & lựa chọn, cùng `presentation_order` DB và `countByQuizId == 1`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-05`, `AC-QZ-05`, `§8.1`, `plans/sprint-2/qz-05-shuffle-presentation.md` (`QZ-05.03`), `docs/tests/sprint-2/qz-05.md` (`TC-QZ-05-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: `presentation_order` lưu cùng lần tạo Attempt và bất biến qua mọi lần tiếp tục/F5/2 tab đồng thời; không hồi quy 150 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **152/152 PASS** (6/6 trong `QuizShufflePresentationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-05.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-05.04` (dựng payload làm bài từ thứ tự đã lưu, giao diện hiện nhãn A/B/C/D theo vị trí và vẫn gửi `optionId` thực tế), `QZ-05.05` (đối chiếu payload sau tải lại và khi trộn tắt, không lộ khóa đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.

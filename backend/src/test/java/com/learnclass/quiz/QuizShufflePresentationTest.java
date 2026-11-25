@@ -34,6 +34,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.Set;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -354,6 +359,98 @@ class QuizShufflePresentationTest {
             assertEquals(persisted.get(i).questionId(), ((Number) payloadQuestions.get(i).get("id")).longValue());
             assertEquals(persisted.get(i).optionIds(), extractOptionIds(payloadQuestions.get(i)));
         }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void resumeAttempt_repeatedCallsNeverRegeneratePresentationOrder_QZ0503() {
+        Quiz quiz = seedPublishedQuizWithQuestions("Immutable Order Quiz", true, true, 6);
+
+        ResponseEntity<Map> initialRes = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+        assertEquals(HttpStatus.OK, initialRes.getStatusCode());
+
+        Long attemptId = ((Number) initialRes.getBody().get("id")).longValue();
+        List<QuizAttemptService.PresentationEntry> initialPayloadOrder = extractPayloadOrder(initialRes.getBody());
+        String initialDbJson = quizAttemptRepository.findById(attemptId).orElseThrow().getPresentationOrder();
+        assertNotNull(initialDbJson);
+
+        // Repeated resume/reload calls must return the exact same attempt & order and never alter DB presentation_order
+        for (int i = 0; i < 5; i++) {
+            ResponseEntity<Map> resumeRes = rest.exchange(
+                    base() + "/quizzes/" + quiz.getId() + "/attempts",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+            assertEquals(HttpStatus.OK, resumeRes.getStatusCode());
+            assertEquals(attemptId, ((Number) resumeRes.getBody().get("id")).longValue());
+            assertEquals(initialPayloadOrder, extractPayloadOrder(resumeRes.getBody()),
+                    "Resume call #" + (i + 1) + " must keep exact presentation order");
+            assertEquals(initialDbJson, quizAttemptRepository.findById(attemptId).orElseThrow().getPresentationOrder(),
+                    "DB presentation_order must remain immutable after resume call #" + (i + 1));
+        }
+        assertEquals(1L, quizAttemptRepository.countByQuizId(quiz.getId()));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void concurrentStartAndResume_shareExactSameImmutablePresentationOrder_QZ0503() throws Exception {
+        Quiz quiz = seedPublishedQuizWithQuestions("Concurrent Shuffled Quiz", true, true, 6);
+        Long quizId = quiz.getId();
+
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> tab1 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + quizId + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+            });
+            Future<ResponseEntity<Map>> tab2 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/quizzes/" + quizId + "/attempts",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+            });
+
+            ResponseEntity<Map> res1 = tab1.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> res2 = tab2.get(10, TimeUnit.SECONDS);
+
+            assertEquals(HttpStatus.OK, res1.getStatusCode());
+            assertEquals(HttpStatus.OK, res2.getStatusCode());
+
+            Long attemptId = ((Number) res1.getBody().get("id")).longValue();
+            assertEquals(attemptId, ((Number) res2.getBody().get("id")).longValue());
+            assertEquals(1L, quizAttemptRepository.countByQuizId(quizId));
+
+            List<QuizAttemptService.PresentationEntry> order1 = extractPayloadOrder(res1.getBody());
+            List<QuizAttemptService.PresentationEntry> order2 = extractPayloadOrder(res2.getBody());
+            assertEquals(order1, order2, "Two concurrent tabs must receive the exact same presentation order");
+
+            String dbJsonAfterConcurrent = quizAttemptRepository.findById(attemptId).orElseThrow().getPresentationOrder();
+
+            // Follow-up reload after concurrent start must still return the exact same order & DB JSONB
+            ResponseEntity<Map> reloadRes = rest.exchange(
+                    base() + "/quizzes/" + quizId + "/attempts",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+            assertEquals(HttpStatus.OK, reloadRes.getStatusCode());
+            assertEquals(order1, extractPayloadOrder(reloadRes.getBody()));
+            assertEquals(dbJsonAfterConcurrent, quizAttemptRepository.findById(attemptId).orElseThrow().getPresentationOrder());
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private List<QuizAttemptService.PresentationEntry> extractPayloadOrder(Map<?, ?> attemptBody) {
+        List<Map<String, Object>> questions = (List<Map<String, Object>>) attemptBody.get("questions");
+        List<QuizAttemptService.PresentationEntry> result = new ArrayList<>(questions.size());
+        for (Map<String, Object> q : questions) {
+            result.add(new QuizAttemptService.PresentationEntry(
+                    ((Number) q.get("id")).longValue(),
+                    extractOptionIds(q)));
+        }
+        return result;
     }
 
     private Map<Long, List<Long>> loadExpectedOptionIds(Long quizId) {

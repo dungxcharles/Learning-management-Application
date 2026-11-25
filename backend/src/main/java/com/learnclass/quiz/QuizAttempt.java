@@ -45,7 +45,7 @@ public class QuizAttempt {
     private BigDecimal score;
 
     @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "presentation_order", nullable = false, columnDefinition = "jsonb")
+    @Column(name = "presentation_order", nullable = false, updatable = false, columnDefinition = "jsonb")
     private String presentationOrder;
 
     protected QuizAttempt() {}
