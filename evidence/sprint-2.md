@@ -466,3 +466,35 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-04.05` (định tuyến theo trạng thái & thời gian còn lại + nối frontend `QuizTakeView` / `QuizzesTab` cho `POST /quizzes/{id}/attempts`): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
+
+
+---
+
+## QZ-04.05 — Định tuyến theo trạng thái & thời gian còn lại + nối frontend `POST /quizzes/{id}/attempts`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 21:16 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-04` / `QZ-04.05` (Bổ sung tổng hợp trạng thái theo vai trò không N+1 cho `GET /classes/{id}/quizzes` & `GET /quizzes/{id}` — Student nhận `studentStatus` (`NOT_STARTED`/`IN_PROGRESS`/`SUBMITTED`/`EXPIRED`), `attemptId`, `score`, `effectiveEndTime`, `serverTime`; Teacher nhận `attemptCount`, `isLocked`, `serverTime`; nối `quizService.startAttempt` với `POST /quizzes/{id}/attempts`; cập nhật định tuyến `QuizzesTab` và `QuizTakeView` đồng bộ đồng hồ server, khóa giao diện ở trạng thái *Waiting for submission* khi `serverTime >= effectiveEndTime`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptRepository.java` (thêm `countGroupedByQuizIds` cho Teacher và `findByQuizIdInAndStudentId` cho Student — 1 batch query không N+1)
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java` (bổ sung `attemptCount`, `isLocked`, `studentStatus`, `attemptId`, `score`, `effectiveEndTime`, `serverTime` và factory `forTeacher` / `forStudent`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (dùng batch query trong `listByClass` và query đơn trong `getDetail`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAttemptStartIntegrationTest.java` (thêm `listAndDetailQuizzes_enrichStudentStatusAndTeacherLockSummary_QZ0405` kiểm đủ `NOT_STARTED`, `EXPIRED`, `IN_PROGRESS`, `SUBMITTED` + `score`, và `attemptCount`/`isLocked` của Teacher)
+  - `frontend/src/services/quizService.js` (nối thật `startAttempt(quizId)` → `POST /quizzes/${quizId}/attempts`, giữ `effectiveEndTime` & `serverTime` trong `adaptQuiz`)
+  - `frontend/src/components/class/QuizzesTab.jsx` (định tuyến nút & nhãn Student: `Start Quiz` / `Continue Quiz` / `Waiting for submission` / `View Results` / `Expired`)
+  - `frontend/src/components/class/QuizTakeView.jsx` (khởi tạo/tiếp tục lượt qua API thật, đồng hồ đếm ngược theo độ lệch `serverTime`, khóa toàn bộ lựa chọn & nút khi `serverTime >= effectiveEndTime`, ánh xạ lỗi `409 ATTEMPT_ALREADY_SUBMITTED` → chuyển thẳng kết quả, `400 DEADLINE_EXCEEDED`/`403 QUIZ_NOT_ELIGIBLE` → thông báo tiếng Anh + quay lại danh sách)
+  - `frontend/src/components/StatusBadge.jsx` (hỗ trợ biến thể `warning` cho `Waiting for submission`)
+  - `frontend/src/constants/strings.js` (chuỗi tiếng Anh cho `Waiting for submission` và các mã lỗi bắt đầu lượt)
+  - `docs/api.md`, `docs/ui-index.md` (đồng bộ hợp đồng API và bảng tra UI)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-04`, `AC-QZ-04`, `§8.2`, `§9.3`, `§9.6`, `TC-QZ-04-01`, `TC-QZ-04-02`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `npm --prefix frontend run build`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: `GET /classes/{id}/quizzes` & `GET /quizzes/{id}` trả đúng `studentStatus`/`attemptId`/`score`/`effectiveEndTime`/`serverTime` cho Student và `attemptCount`/`isLocked` cho Teacher không N+1; frontend build xanh, định tuyến chính xác từng trạng thái và khóa chỉnh sửa khi hết giờ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **146/146 PASS** (9/9 `QuizAttemptStartIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `npm --prefix frontend run build` **PASS** (1.16s); `git diff --check` **PASS**.
+  - Trạng thái step `QZ-04.05`: **PASS · Đạt** (chờ duyệt để đóng case **`QZ-04`** và chuyển sang **`QZ-05`**).
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Chưa nối autosave (`QZ-06`), thu bài tự động (`QZ-07`), nộp bài thủ công (`QZ-08`), trộn đề (`QZ-05`), và xem kết quả thật (`QZ-10`) — đúng phạm vi từng case sau trong lộ trình Sprint 2.
+  - Chờ người phụ trách review và duyệt **`QZ-04.05`** (và chốt đóng case **`QZ-04`**) trước khi sang **`QZ-05`**.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.

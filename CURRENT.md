@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 21:09 (UTC+07:00)
+- **Cập nhật:** 2026-11-25 21:16 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**, **`QZ-03` PASS**. `QZ-04.01`, `QZ-04.02`, `QZ-04.03`, **`QZ-04.04` PASS** (145/145 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-04.05`).
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**, **`QZ-03` PASS**. `QZ-04.01..QZ-04.04` PASS, **`QZ-04.05` PASS** (146/146 backend + `npm run build` PASS, chưa commit, chờ duyệt để đóng case `QZ-04` và sang `QZ-05`).
 
 ## Ngữ cảnh cần đọc
 
@@ -50,10 +50,11 @@
 - **`QZ-04.01` — PASS (2026-11-25 20:47 UTC+07:00, nhánh `feature/quiz`):** Ánh xạ `QuizAttempt` (`JSONB` + `UNIQUE`) + `QuizAttemptRepository`, chuyển `QuizService.requireUnlockedForStructureEdit` sang `QuizAttemptRepository`, dựng cổng kiểm `POST /quizzes/{id}/attempts` (`STUDENT`, thành viên lớp, `PUBLISHED`, `joined_at <= deadline` per `CL-06`). Evidence: [evidence/sprint-2.md — QZ-04.01](evidence/sprint-2.md#qz-0401--ánh-xạ-quizattempt-và-cổng-kiểm-lớp-joined-at--deadline-published).
 - **`QZ-04.02` — PASS (2026-11-25 20:54 UTC+07:00, nhánh `feature/quiz`):** Chốt giao dịch `@Transactional` khóa chung theo thứ tự cố định `quizRepository.lockById` → `classMemberRepository.lockByClassIdAndStudentId` (không deadlock với `QuizService`/`ClassService`), kiểm lại `PUBLISHED` và `CL-06` dưới khóa. Evidence: [evidence/sprint-2.md — QZ-04.02](evidence/sprint-2.md#qz-0402--chốt-giao-dịch-khóa-chung-quiz--class_member-pessimistic_write).
 - **`QZ-04.03` — PASS (2026-11-25 21:02 UTC+07:00, nhánh `feature/quiz`):** Tạo `QuizAttempt` với `startTime = Instant.now()` (server UTC), biên `startTime <= deadline` (`400 DEADLINE_EXCEEDED` nếu vượt hạn, cho phép dấu bằng), `effectiveEndTime = min(deadline, startTime + timeLimit)`, trả `QuizAttemptResponse` kèm `serverTime` và không lộ `isCorrect`. Evidence: [evidence/sprint-2.md — QZ-04.03](evidence/sprint-2.md#qz-0403--tạo-quizattempt-với-starttime-server-utc-effectiveendtime--mindeadline-starttime--timelimit-và-biên-hạn).
-- **`QZ-04.04` — PASS (2026-11-25 21:09 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Làm tròn `Instant.now()` về `ChronoUnit.MICROS` khớp PostgreSQL `TIMESTAMPTZ`; xác minh idempotent 2 tab đồng thời + F5 (`TC-QZ-04-01`), chặn `SUBMITTED` `409 ATTEMPT_ALREADY_SUBMITTED` + `UNIQUE(quiz_id, student_id)` (`TC-QZ-04-02`), và kiểm cạnh tranh liên module `CL-04.05` (`startAttempt` vs `removeMember`/`leaveClass`). Kiểm chứng `mvn -f backend/pom.xml clean test`: **145/145 PASS** (8/8 `QuizAttemptStartIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-04.04](evidence/sprint-2.md#qz-0404--ràng-buộc-duy-nhất-idempotent-2-tab-đồng-thời-chặn-submitted-và-kiểm-cạnh-tranh-cl-0405).
+- **`QZ-04.04` — PASS (2026-11-25 21:09 UTC+07:00, nhánh `feature/quiz`):** Làm tròn `Instant.now()` về `ChronoUnit.MICROS` khớp PostgreSQL `TIMESTAMPTZ`; xác minh idempotent 2 tab đồng thời + F5 (`TC-QZ-04-01`), chặn `SUBMITTED` `409 ATTEMPT_ALREADY_SUBMITTED` + `UNIQUE(quiz_id, student_id)` (`TC-QZ-04-02`), và kiểm cạnh tranh liên module `CL-04.05`. Evidence: [evidence/sprint-2.md — QZ-04.04](evidence/sprint-2.md#qz-0404--ràng-buộc-duy-nhất-idempotent-2-tab-đồng-thời-chặn-submitted-và-kiểm-cạnh-tranh-cl-0405).
+- **`QZ-04.05` — PASS (2026-11-25 21:16 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Bổ sung `studentStatus`/`attemptId`/`score`/`effectiveEndTime`/`serverTime` (Student) và `attemptCount`/`isLocked` (Teacher) không N+1 vào `GET /classes/{id}/quizzes` & `GET /quizzes/{id}`; nối thật `quizService.startAttempt` với `POST /quizzes/{id}/attempts`, định tuyến `QuizzesTab` (`Start Quiz` / `Continue Quiz` / `Waiting for submission` / `View Results` / `Expired`) và khóa `QuizTakeView` khi `serverTime >= effectiveEndTime`. Kiểm chứng: `mvn -f backend/pom.xml clean test` **146/146 PASS** (9/9 `QuizAttemptStartIntegrationTest`), `npm --prefix frontend run build` **PASS**. Evidence: [evidence/sprint-2.md — QZ-04.05](evidence/sprint-2.md#qz-0405--định-tuyến-theo-trạng-thái--thời-gian-còn-lại--nối-frontend-post-quizzesidattempts).
 - **Deferred issues ghi nhận cho bước sau:**
   - `QuizService.updateMetadata` hiện yêu cầu `deadline > now` trên Quiz `PUBLISHED` chưa khóa (0 attempt); cần rà lại theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn) ở **`QZ-11` (Sprint 3)**.
 
 ## Next action
 
-Chờ người phụ trách review và duyệt **`QZ-04.04`** trước khi tiếp tục **`QZ-04.05`** (định tuyến theo trạng thái & thời gian còn lại + nối frontend cho `POST /quizzes/{id}/attempts`).
+Chờ người phụ trách review và duyệt **`QZ-04.05`** (chốt đóng case **`QZ-04`**) trước khi tiếp tục **`QZ-05`** (trộn đề & lựa chọn, lưu cố định trong `presentation_order` JSONB theo từng Attempt).

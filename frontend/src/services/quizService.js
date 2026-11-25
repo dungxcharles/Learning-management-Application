@@ -7,7 +7,8 @@ function delay(ms = 350) {
 }
 
 function adaptQuiz(quiz) {
-  const deadlinePassed = quiz.deadline ? new Date(quiz.deadline) < new Date() : false
+  const referenceNow = quiz.serverTime ? new Date(quiz.serverTime) : new Date()
+  const deadlinePassed = quiz.deadline ? new Date(quiz.deadline) < referenceNow : false
   return {
     ...quiz,
     description: quiz.description ?? '',
@@ -22,6 +23,8 @@ function adaptQuiz(quiz) {
     studentStatus: quiz.studentStatus ?? (deadlinePassed ? 'EXPIRED' : 'NOT_STARTED'),
     score: quiz.score ?? null,
     attemptId: quiz.attemptId ?? null,
+    effectiveEndTime: quiz.effectiveEndTime ?? null,
+    serverTime: quiz.serverTime ?? null,
   }
 }
 
@@ -129,61 +132,28 @@ export const quizService = {
   },
 
   async startAttempt(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'STUDENT') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
+    const response = await api.post(`/quizzes/${quizId}/attempts`)
+    const data = response.data
+    return {
+      id: data.id,
+      quizId: data.quizId,
+      studentId: data.studentId,
+      quizTitle: data.quizTitle ?? '',
+      status: data.status,
+      startTime: data.startTime,
+      effectiveEndTime: data.effectiveEndTime,
+      submitTime: data.submitTime ?? null,
+      serverTime: data.serverTime,
+      score: data.score ?? null,
+      questions: (data.questions || []).map((q) => ({
+        id: q.id,
+        text: q.content ?? '',
+        options: (q.options || []).map((o) => ({
+          id: o.id,
+          text: o.content ?? '',
+        })),
+      })),
     }
-
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz || quiz.status !== 'PUBLISHED') {
-      const err = new Error('Quiz not available')
-      err.status = 404
-      throw err
-    }
-
-    // Check existing attempt
-    let attempt = db.quizAttempts.find(
-      (a) => a.quizId === quizId && a.username === currentUser.username
-    )
-
-    if (attempt) {
-      if (attempt.status === 'SUBMITTED') {
-        const err = new Error('You have already submitted this quiz.')
-        err.status = 400
-        err.code = 'ALREADY_SUBMITTED'
-        throw err
-      }
-      return { attempt, quiz }
-    }
-
-    // Check deadline
-    if (new Date(quiz.deadline) <= new Date()) {
-      const err = new Error('Quiz deadline has passed.')
-      err.status = 400
-      err.code = 'DEADLINE_EXCEEDED'
-      throw err
-    }
-
-    // Create new attempt
-    attempt = {
-      id: `att-${Date.now()}`,
-      quizId,
-      username: currentUser.username,
-      status: 'IN_PROGRESS',
-      startedAt: new Date().toISOString(),
-      submittedAt: null,
-      score: null,
-      correctCount: 0,
-      totalQuestions: quiz.questions.length,
-      answers: {},
-    }
-
-    db.quizAttempts.push(attempt)
-    return { attempt, quiz }
   },
 
   async getAttempt(quizId) {

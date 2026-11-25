@@ -496,4 +496,84 @@ class QuizAttemptStartIntegrationTest {
             pool.shutdownNow();
         }
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void listAndDetailQuizzes_enrichStudentStatusAndTeacherLockSummary_QZ0405() {
+        // Seed an expired published quiz (no attempt) so Student sees EXPIRED
+        Instant pastDeadline = Instant.now().minusSeconds(60).truncatedTo(ChronoUnit.MILLIS);
+        Quiz expiredQuiz = new Quiz(clazz.getId(), "Expired Summary Quiz", null, pastDeadline, 15, false, false);
+        expiredQuiz.setStatus(QuizStatus.PUBLISHED);
+        expiredQuiz = quizRepository.saveAndFlush(expiredQuiz);
+        seedQuestion(expiredQuiz.getId(), "Expired Q?");
+
+        // Before start: Student sees NOT_STARTED on publishedQuiz, EXPIRED on expiredQuiz; Teacher sees attemptCount=0, isLocked=false
+        ResponseEntity<java.util.List> studentListBefore = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(eligibleStudentToken)), java.util.List.class);
+        assertEquals(HttpStatus.OK, studentListBefore.getStatusCode());
+        Map<String, Object> pubBefore = findQuizInList(studentListBefore.getBody(), publishedQuiz.getId());
+        Map<String, Object> expBefore = findQuizInList(studentListBefore.getBody(), expiredQuiz.getId());
+        assertEquals("NOT_STARTED", pubBefore.get("studentStatus"));
+        assertNull(pubBefore.get("attemptId"));
+        assertEquals("EXPIRED", expBefore.get("studentStatus"));
+        assertNotNull(pubBefore.get("serverTime"));
+
+        ResponseEntity<java.util.List> teacherListBefore = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(teacherToken)), java.util.List.class);
+        Map<String, Object> teacherPubBefore = findQuizInList(teacherListBefore.getBody(), publishedQuiz.getId());
+        assertEquals(0, ((Number) teacherPubBefore.get("attemptCount")).intValue());
+        assertEquals(false, teacherPubBefore.get("isLocked"));
+
+        // Student starts publishedQuiz -> IN_PROGRESS + attemptId + effectiveEndTime; Teacher sees attemptCount=1, isLocked=true
+        ResponseEntity<Map> started = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.OK, started.getStatusCode());
+        Long attemptId = ((Number) started.getBody().get("id")).longValue();
+
+        ResponseEntity<Map> studentDetailInProgress = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId(),
+                HttpMethod.GET, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+        assertEquals(HttpStatus.OK, studentDetailInProgress.getStatusCode());
+        assertEquals("IN_PROGRESS", studentDetailInProgress.getBody().get("studentStatus"));
+        assertEquals(attemptId, ((Number) studentDetailInProgress.getBody().get("attemptId")).longValue());
+        assertNotNull(studentDetailInProgress.getBody().get("effectiveEndTime"));
+        assertNotNull(studentDetailInProgress.getBody().get("serverTime"));
+
+        ResponseEntity<java.util.List> teacherListAfter = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(teacherToken)), java.util.List.class);
+        Map<String, Object> teacherPubAfter = findQuizInList(teacherListAfter.getBody(), publishedQuiz.getId());
+        assertEquals(1, ((Number) teacherPubAfter.get("attemptCount")).intValue());
+        assertEquals(true, teacherPubAfter.get("isLocked"));
+
+        // Mark attempt SUBMITTED -> Student sees SUBMITTED + score
+        QuizAttempt attempt = quizAttemptRepository.findById(attemptId).orElseThrow();
+        attempt.setStatus(QuizAttemptStatus.SUBMITTED);
+        attempt.setSubmitTime(Instant.now());
+        attempt.setScore(new BigDecimal("8.50"));
+        quizAttemptRepository.saveAndFlush(attempt);
+
+        ResponseEntity<java.util.List> studentListSubmitted = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(eligibleStudentToken)), java.util.List.class);
+        Map<String, Object> pubSubmitted = findQuizInList(studentListSubmitted.getBody(), publishedQuiz.getId());
+        assertEquals("SUBMITTED", pubSubmitted.get("studentStatus"));
+        assertEquals(attemptId, ((Number) pubSubmitted.get("attemptId")).longValue());
+        assertEquals(0, new BigDecimal("8.50").compareTo(new BigDecimal(pubSubmitted.get("score").toString())));
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> findQuizInList(java.util.List<?> list, Long quizId) {
+        for (Object item : list) {
+            Map<String, Object> m = (Map<String, Object>) item;
+            if (quizId.equals(((Number) m.get("id")).longValue())) {
+                return m;
+            }
+        }
+        fail("Quiz id " + quizId + " not found in list");
+        return Map.of();
+    }
 }

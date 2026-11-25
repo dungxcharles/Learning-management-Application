@@ -66,8 +66,9 @@ public class QuizService {
         Clazz clazz = classRepository.findById(classId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         User user = CurrentUser.get();
+        boolean owner = isOwner(clazz, user);
         List<Quiz> quizzes;
-        if (isOwner(clazz, user)) {
+        if (owner) {
             quizzes = quizRepository.findByClassIdOrderByCreatedAtDescIdDesc(classId);
         } else if (isStudentMember(classId, user)) {
             quizzes = quizRepository.findByClassIdAndStatusOrderByCreatedAtDescIdDesc(classId, QuizStatus.PUBLISHED);
@@ -77,13 +78,35 @@ public class QuizService {
         if (quizzes.isEmpty()) {
             return List.of();
         }
+        Instant serverNow = Instant.now();
         List<Long> quizIds = quizzes.stream().map(Quiz::getId).toList();
-        Map<Long, Long> countsByQuizId = new LinkedHashMap<>();
+        Map<Long, Long> questionCounts = new LinkedHashMap<>();
         for (Object[] row : questionRepository.countGroupedByQuizIds(quizIds)) {
-            countsByQuizId.put((Long) row[0], ((Number) row[1]).longValue());
+            questionCounts.put((Long) row[0], ((Number) row[1]).longValue());
+        }
+        if (owner) {
+            Map<Long, Long> attemptCounts = new LinkedHashMap<>();
+            for (Object[] row : quizAttemptRepository.countGroupedByQuizIds(quizIds)) {
+                attemptCounts.put((Long) row[0], ((Number) row[1]).longValue());
+            }
+            return quizzes.stream()
+                    .map(q -> QuizResponse.forTeacher(
+                            q,
+                            questionCounts.getOrDefault(q.getId(), 0L),
+                            attemptCounts.getOrDefault(q.getId(), 0L),
+                            serverNow))
+                    .toList();
+        }
+        Map<Long, QuizAttempt> attemptsByQuizId = new LinkedHashMap<>();
+        for (QuizAttempt attempt : quizAttemptRepository.findByQuizIdInAndStudentId(quizIds, user.getId())) {
+            attemptsByQuizId.put(attempt.getQuizId(), attempt);
         }
         return quizzes.stream()
-                .map(q -> QuizResponse.from(q, countsByQuizId.getOrDefault(q.getId(), 0L)))
+                .map(q -> QuizResponse.forStudent(
+                        q,
+                        questionCounts.getOrDefault(q.getId(), 0L),
+                        attemptsByQuizId.get(q.getId()),
+                        serverNow))
                 .toList();
     }
 
@@ -94,14 +117,19 @@ public class QuizService {
         Clazz clazz = classRepository.findById(quiz.getClassId())
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         User user = CurrentUser.get();
+        Instant serverNow = Instant.now();
         if (isOwner(clazz, user)) {
-            return QuizResponse.from(quiz, questionRepository.countByQuizId(quiz.getId()));
+            long questionCount = questionRepository.countByQuizId(quiz.getId());
+            long attemptCount = quizAttemptRepository.countByQuizId(quiz.getId());
+            return QuizResponse.forTeacher(quiz, questionCount, attemptCount, serverNow);
         }
         if (isStudentMember(clazz.getId(), user)) {
             if (quiz.getStatus() != QuizStatus.PUBLISHED) {
                 throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
             }
-            return QuizResponse.from(quiz, questionRepository.countByQuizId(quiz.getId()));
+            long questionCount = questionRepository.countByQuizId(quiz.getId());
+            QuizAttempt attempt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId()).orElse(null);
+            return QuizResponse.forStudent(quiz, questionCount, attempt, serverNow);
         }
         throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền truy cập Quiz này");
     }

@@ -8,54 +8,65 @@ import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
 /**
- * QuizTakeView — ui-spec §6.7, FE-VIS-04.02 (mockup 05-quiz-take-student.png)
- * One question per screen with Previous/Next controls, timer countdown, and autosave.
+ * QuizTakeView — ui-spec §6.7, FE-VIS-04.02, QZ-04.05 (mockup 05-quiz-take-student.png)
+ * One question per screen with Previous/Next controls, server-synced countdown timer, and locked collecting state.
  */
 export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const { showToast } = useToast()
   const [loading, setLoading] = useState(true)
-  const [quiz, setQuiz] = useState(null)
   const [attempt, setAttempt] = useState(null)
   const [answers, setAnswers] = useState({})
 
   // Current question index (0 to N - 1)
   const [currentQIndex, setCurrentQIndex] = useState(0)
 
-  // Autosave status: 'idle' | 'saving' | 'saved'
+  // Autosave status: 'idle' | 'saving' | 'saved' (backend autosave wired in QZ-06)
   const [saveStatus, setSaveStatus] = useState('idle')
   const [secondsRemaining, setSecondsRemaining] = useState(null)
   const [isTimesUp, setIsTimesUp] = useState(false)
   const [showSubmitModal, setShowSubmitModal] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  const isCollectedRef = useRef(false)
+  const effectiveEndMsRef = useRef(null)
+  const serverOffsetMsRef = useRef(0)
 
-  // Load quiz and attempt
+  const mapStartError = (err) => {
+    if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
+    if (err?.code === 'DEADLINE_EXCEEDED') return STRINGS.quizzes.errors.deadlineExceeded
+    if (err?.code === 'QUIZ_NOT_ELIGIBLE') return STRINGS.quizzes.errors.notEligible
+    if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
+    return STRINGS.quizzes.errors.startFailed
+  }
+
+  // Start or resume attempt via real POST /api/v1/quizzes/{quizId}/attempts (QZ-04)
   useEffect(() => {
     let mounted = true
     const init = async () => {
       try {
         setLoading(true)
-        const res = await quizService.startAttempt(quizId)
+        const data = await quizService.startAttempt(quizId)
         if (!mounted) return
-        setQuiz(res.quiz)
-        setAttempt(res.attempt)
-        setAnswers(res.attempt.answers || {})
+        setAttempt(data)
+        setAnswers({})
 
-        // Calculate timer
-        const started = new Date(res.attempt.startedAt).getTime()
-        const limitMs = res.quiz.timeLimit * 60 * 1000
-        const deadline = new Date(res.quiz.deadline).getTime()
-        const effectiveEnd = Math.min(started + limitMs, deadline)
-        const diffSecs = Math.max(0, Math.floor((effectiveEnd - Date.now()) / 1000))
+        const serverNowMs = data.serverTime ? new Date(data.serverTime).getTime() : Date.now()
+        const effectiveEndMs = new Date(data.effectiveEndTime).getTime()
+        serverOffsetMsRef.current = serverNowMs - Date.now()
+        effectiveEndMsRef.current = effectiveEndMs
 
+        const diffSecs = Math.max(0, Math.floor((effectiveEndMs - serverNowMs) / 1000))
         setSecondsRemaining(diffSecs)
         if (diffSecs <= 0) {
           setIsTimesUp(true)
         }
       } catch (err) {
-        showToast({ type: 'error', message: err.message || 'Cannot start quiz.' })
-        onCancel?.()
+        if (!mounted) return
+        showToast({ type: 'error', message: mapStartError(err) })
+        if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
+          onFinished?.(quizId)
+        } else {
+          onCancel?.()
+        }
       } finally {
         if (mounted) setLoading(false)
       }
@@ -66,74 +77,45 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     }
   }, [quizId])
 
-  // Countdown timer
+  // Server-offset countdown timer; locks UI into waiting-for-collection state at 0 (auto-submit wired in QZ-07)
   useEffect(() => {
     if (secondsRemaining === null || isTimesUp || submitting) return
 
     if (secondsRemaining <= 0) {
-      handleTimeOut()
+      setIsTimesUp(true)
       return
     }
 
     const timer = setInterval(() => {
-      setSecondsRemaining((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer)
-          handleTimeOut()
-          return 0
-        }
-        return prev - 1
-      })
+      if (effectiveEndMsRef.current == null) return
+      const nowSynced = Date.now() + serverOffsetMsRef.current
+      const next = Math.max(0, Math.floor((effectiveEndMsRef.current - nowSynced) / 1000))
+      setSecondsRemaining(next)
+      if (next <= 0) {
+        clearInterval(timer)
+        setIsTimesUp(true)
+      }
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [secondsRemaining, isTimesUp, submitting])
+  }, [secondsRemaining === null, isTimesUp, submitting])
 
-  const handleTimeOut = async () => {
-    if (isCollectedRef.current) return
-    isCollectedRef.current = true
-    setIsTimesUp(true)
-    setSubmitting(true)
-
-    try {
-      await quizService.submitAttempt(quizId, answers)
-      showToast({ type: 'info', message: STRINGS.quizzes.timesUpMessage })
-      setTimeout(() => {
-        onFinished?.(quizId)
-      }, 1200)
-    } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Auto-submit failed.' })
-      onFinished?.(quizId)
-    }
-  }
-
-  // Answer selection & autosave
-  const handleSelectOption = async (questionId, optionIndex) => {
+  // Answer selection (autosave API PUT /attempts/{id}/answers will be wired in QZ-06)
+  const handleSelectOption = (questionId, optionId) => {
     if (isTimesUp || submitting) return
-
-    const newAnswers = { ...answers, [questionId]: optionIndex }
-    setAnswers(newAnswers)
-    setSaveStatus('saving')
-
-    try {
-      await quizService.saveAnswer(quizId, questionId, optionIndex)
-      setSaveStatus('saved')
-      setTimeout(() => setSaveStatus('idle'), 2500)
-    } catch {
-      setSaveStatus('idle')
-    }
+    setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
+    setSaveStatus('idle')
   }
 
   const handleSubmitClick = () => {
+    if (isTimesUp || submitting) return
     setShowSubmitModal(true)
   }
 
   const handleConfirmSubmit = async () => {
-    if (isCollectedRef.current) return
-    isCollectedRef.current = true
+    if (isTimesUp || submitting) return
     setShowSubmitModal(false)
     setSubmitting(true)
-
     try {
       await quizService.submitAttempt(quizId, answers)
       showToast({ type: 'success', message: 'Quiz submitted successfully.' })
@@ -141,7 +123,6 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     } catch (err) {
       showToast({ type: 'error', message: err.message || 'Submission failed.' })
       setSubmitting(false)
-      isCollectedRef.current = false
     }
   }
 
@@ -160,9 +141,9 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     )
   }
 
-  if (!quiz) return null
+  if (!attempt) return null
 
-  const questions = quiz.questions || []
+  const questions = attempt.questions || []
   const totalQuestions = questions.length
   const currentQ = questions[currentQIndex] || questions[0]
   const unansweredCount = totalQuestions - Object.keys(answers).length
@@ -172,7 +153,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
       {/* Header with Clock Pill */}
       <PageHeader
-        title={`Quiz: ${quiz.title}`}
+        title={`Quiz: ${attempt.quizTitle}`}
         onBack={onCancel}
         subtitle={
           <span style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'inline-block', minHeight: '18px' }}>
@@ -262,11 +243,11 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
           {/* 4 Options as radio rows */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-            {currentQ.options.map((opt, oIdx) => {
-              const isSelected = answers[currentQ.id] === oIdx
+            {currentQ.options.map((opt) => {
+              const isSelected = answers[currentQ.id] === opt.id
               return (
                 <label
-                  key={oIdx}
+                  key={opt.id}
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -283,14 +264,14 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
                   <input
                     type="radio"
                     name={`q-${currentQ.id}`}
-                    value={oIdx}
+                    value={opt.id}
                     checked={isSelected}
                     disabled={isTimesUp || submitting}
-                    onChange={() => handleSelectOption(currentQ.id, oIdx)}
+                    onChange={() => handleSelectOption(currentQ.id, opt.id)}
                     style={{ accentColor: 'var(--color-accent)', width: '18px', height: '18px' }}
                   />
                   <span style={{ fontSize: '15px', color: 'var(--color-text)', fontWeight: isSelected ? 600 : 400 }}>
-                    {opt}
+                    {opt.text}
                   </span>
                 </label>
               )

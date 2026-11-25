@@ -17,6 +17,11 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
 
     long countByQuizId(Long quizId);
 
+    @Query("SELECT a.quizId, COUNT(a) FROM QuizAttempt a WHERE a.quizId IN :quizIds GROUP BY a.quizId")
+    List<Object[]> countGroupedByQuizIds(@Param("quizIds") List<Long> quizIds);
+
+    List<QuizAttempt> findByQuizIdInAndStudentId(List<Long> quizIds, Long studentId);
+
     List<QuizAttempt> findByQuizIdOrderByStartTimeDescIdDesc(Long quizId);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)

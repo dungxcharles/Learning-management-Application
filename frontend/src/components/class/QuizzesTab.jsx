@@ -658,9 +658,25 @@ export default function QuizzesTab({ classId, isTeacher }) {
         <div className="list-rows-container">
           {quizzes.map((quiz) => {
             const isPublished = quiz.status === 'PUBLISHED'
-            const statusLabel = isTeacher
-              ? (isPublished ? 'Published' : 'Draft')
-              : (quiz.studentStatus ? quiz.studentStatus.replace('_', ' ') : 'Not Started')
+            const isWaitingCollection =
+              !isTeacher &&
+              quiz.studentStatus === 'IN_PROGRESS' &&
+              Boolean(quiz.effectiveEndTime && quiz.serverTime && new Date(quiz.serverTime) >= new Date(quiz.effectiveEndTime))
+
+            let statusLabel
+            if (isTeacher) {
+              statusLabel = isPublished ? STRINGS.quizzes.badges.published : STRINGS.quizzes.badges.draft
+            } else if (quiz.studentStatus === 'SUBMITTED') {
+              statusLabel = STRINGS.quizzes.badges.submitted
+            } else if (isWaitingCollection) {
+              statusLabel = STRINGS.quizzes.badges.waitingSubmission
+            } else if (quiz.studentStatus === 'IN_PROGRESS') {
+              statusLabel = STRINGS.quizzes.badges.inProgress
+            } else if (quiz.studentStatus === 'EXPIRED') {
+              statusLabel = STRINGS.quizzes.badges.expired
+            } else {
+              statusLabel = STRINGS.quizzes.badges.notStarted
+            }
 
             return (
               <div key={quiz.id} className="list-row-card">
@@ -733,7 +749,28 @@ export default function QuizzesTab({ classId, isTeacher }) {
                           }}
                           style={{ fontSize: '13px', padding: '6px 14px' }}
                         >
-                          View Results
+                          {STRINGS.quizzes.viewResultsBtn}
+                        </button>
+                      ) : isWaitingCollection ? (
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          onClick={() => {
+                            setSelectedQuizId(quiz.id)
+                            setActiveView('take')
+                          }}
+                          style={{ fontSize: '13px', padding: '6px 14px' }}
+                        >
+                          {STRINGS.quizzes.waitingSubmissionBtn}
+                        </button>
+                      ) : quiz.studentStatus === 'EXPIRED' ? (
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          disabled
+                          style={{ fontSize: '13px', padding: '6px 14px', opacity: 0.6 }}
+                        >
+                          {STRINGS.quizzes.badges.expired}
                         </button>
                       ) : (
                         <button
@@ -745,7 +782,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                           }}
                           style={{ fontSize: '13px', padding: '6px 14px' }}
                         >
-                          Take Quiz
+                          {quiz.studentStatus === 'IN_PROGRESS' ? STRINGS.quizzes.continueBtn : STRINGS.quizzes.startBtn}
                         </button>
                       )}
                     </div>
