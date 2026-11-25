@@ -260,3 +260,25 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-03.02` (kiểm `title`, `deadline` tương lai, `timeLimit` 1–180 và số câu ≥1), `QZ-03.03` (kiểm 4 lựa chọn + 1 đáp án đúng từng câu), `QZ-03.04` (chuyển sang `PUBLISHED` + `questionCount`), `QZ-03.05` (nối UI): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.
+
+---
+
+## QZ-03.02 — Kiểm hạn tương lai, thời lượng và số câu khi giao Quiz (`TC-QZ-03-02`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:10 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-03` / `QZ-03.02` (Gom toàn bộ lỗi cấu hình `title`, `deadline` tương lai theo giờ server UTC, `timeLimit` 1–180 phút, số câu ≥1 vào cùng map `fieldErrors` và trả `400 VALIDATION_ERROR`, giữ Quiz ở `DRAFT`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (thêm `validatePublishConfig(quiz, questionCount, Instant.now(), errors)` gọi trong `publish(quizId)` — đối chiếu `deadline` theo giờ server UTC `Instant.now()` per §5.2/NFR-07, gom tất cả lỗi vào một `LinkedHashMap` sẵn sàng cho `QZ-03.03` nối tiếp lỗi từng câu)
+  - `backend/src/test/java/com/learnclass/quiz/QuizPublishIntegrationTest.java` (thêm 2 tests: `publish_invalidConfig_TC_QZ_03_02_returns400FieldErrorsAndKeepsDraft` kiểm đủ các biến thể deadline null/quá khứ, timeLimit null/0/181, 0 câu hỏi, gom nhiều lỗi cùng lúc; và `publish_validBoundaries_timeLimit1And180_passConfigValidation`)
+  - `docs/api.md` (bổ sung mô tả validation cấu hình cho `POST /quizzes/{id}/publish`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-03`, `AC-QZ-02`, `§5.1`, `§5.2`, `NFR-07` và `TC-QZ-03-02`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Mỗi biến thể thiếu/sai `deadline` (null/quá khứ), `timeLimit` (null/0/181) hoặc 0 câu hỏi đều trả `400 VALIDATION_ERROR` với đúng khóa trong `fieldErrors` và giữ trạng thái `DRAFT`; nhiều lỗi đồng thời được gom đủ trong 1 response; biên hợp lệ `timeLimit` 1 và 180 vượt qua bước kiểm cấu hình.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **135/135 PASS** (133 cũ + 2 mới trong `QuizPublishIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-03.02` & `TC-QZ-03-02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-03.03` (kiểm 4 lựa chọn khác rỗng + đúng 1 đáp án đúng trên từng câu trong DB khi publish — `TC-QZ-02-02`), `QZ-03.04` (chuyển sang `PUBLISHED` + `questionCount`), `QZ-03.05` (nối UI + xem xét `PUT /quizzes/{id}` cập nhật metadata nháp): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.

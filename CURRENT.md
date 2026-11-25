@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 20:03 (UTC+07:00)
+- **Cập nhật:** 2026-11-25 20:10 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS** (người duyệt xác nhận `TC-QZ-02-01`). **`QZ-03.01` PASS** (133/133 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-03.02`).
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**. `QZ-03.01`, **`QZ-03.02` PASS** (135/135 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-03.03`).
 
 ## Ngữ cảnh cần đọc
 
@@ -42,11 +42,13 @@
 - **`QZ-02.02` — PASS (2026-11-25 19:29 UTC+07:00, nhánh `feature/quiz`):** `GET/PUT /api/v1/quizzes/{id}/questions` (bulk thay thế nguyên tử, 4 lựa chọn, 1 đáp án đúng, kiểm nội dung §5.1 1–2000 / 1–500, chặn `questions: []` khi Quiz đã `PUBLISHED`, chỉ Teacher chủ lớp). Evidence: [evidence/sprint-2.md — QZ-02.02](evidence/sprint-2.md#qz-0202--chốt-thao-tác-ghi-cho-trình-soạn-đề-getput-apiv1quizzesidquestions).
 - **`QZ-02.03` — PASS (2026-11-25 19:36 UTC+07:00, nhánh `feature/quiz`):** Bảo vệ `PUT /quizzes/{id}/questions` dưới `PESSIMISTIC_WRITE` lock trên `quiz`, trả `409 QUIZ_LOCKED` khi có ≥1 `quiz_attempt` (130/130 PASS). Evidence: [evidence/sprint-2.md — QZ-02.03](evidence/sprint-2.md#qz-0203--kiểm-quyền-và-khóa-ghi-câu-hỏi-khi-đã-có-attempt-409-quiz_locked).
 - **`QZ-02.04` & case `QZ-02` — PASS (browser `TC-QZ-02-01` PASS):** Nối `QuizzesTab` + `quizService` với `GET/PUT /quizzes/{id}/questions`, kiểm lỗi từng câu, xử lý `409 QUIZ_LOCKED` + refresh, đóng cả 2 deferred items từ `QZ-01.04`. Người duyệt xác nhận `TC-QZ-02-01` **PASS** → **case `QZ-02` PASS**. Evidence: [evidence/sprint-2.md — QZ-02](evidence/sprint-2.md#qz-02--nghiệm-thu-trình-duyệt-tc-qz-02-01-đóng-case).
-- **`QZ-03.01` — PASS (2026-11-25 20:03 UTC+07:00, nhánh `feature/quiz`, chưa commit):** `POST /api/v1/quizzes/{id}/publish` cổng kiểm chủ lớp (`401`/`403`/`404`) và trạng thái `DRAFT` (`409 QUIZ_ALREADY_PUBLISHED`) dưới khóa `PESSIMISTIC_WRITE` trên `quiz`. Kiểm chứng `mvn -f backend/pom.xml clean test`: **133/133 PASS** (3/3 trong `QuizPublishIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-03.01](evidence/sprint-2.md#qz-0301--kiểm-chủ-lớp-và-trạng-thái-nháp-post-apiv1quizzesidpublish).
+- **`QZ-03.01` — PASS (2026-11-25 20:03 UTC+07:00, nhánh `feature/quiz`):** `POST /api/v1/quizzes/{id}/publish` cổng kiểm chủ lớp (`401`/`403`/`404`) và trạng thái `DRAFT` (`409 QUIZ_ALREADY_PUBLISHED`) dưới khóa `PESSIMISTIC_WRITE` trên `quiz`. Evidence: [evidence/sprint-2.md — QZ-03.01](evidence/sprint-2.md#qz-0301--kiểm-chủ-lớp-và-trạng-thái-nháp-post-apiv1quizzesidpublish).
+- **`QZ-03.02` — PASS (2026-11-25 20:10 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Kiểm cấu hình giao bài (`title`, `deadline` tương lai theo giờ server UTC `Instant.now()`, `timeLimit` 1–180, số câu ≥1), gom toàn bộ lỗi vào 1 map `fieldErrors` trả `400 VALIDATION_ERROR` và giữ `DRAFT` (`TC-QZ-03-02` PASS). Kiểm chứng `mvn -f backend/pom.xml clean test`: **135/135 PASS** (5/5 trong `QuizPublishIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-03.02](evidence/sprint-2.md#qz-0302--kiểm-hạn-tương-lai-thời-lượng-và-số-câu-khi-giao-quiz-tc-qz-03-02).
 - **Deferred issues ghi nhận cho bước sau:**
   - `QuizResponse` (`GET /classes/{id}/quizzes`) chưa có `questionCount` nên dòng danh sách hiển thị `0 questions` sau reload cho tới khi mở editor → bổ sung ở **`QZ-03.04`**.
+  - Xem xét mở `PUT /quizzes/{id}` (cập nhật metadata nháp chưa khóa: `title`, `description`, `deadline`, `timeLimit`, `shuffle*`) cùng `QZ-03.04`/`QZ-03.05` để Teacher bổ sung hạn/thời lượng cho Quiz nháp trước khi giao.
 - **Bàn giao kỹ thuật cho `QZ-04`:** `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` trong cùng transaction trước khi insert `quiz_attempt` (§11 case 3) và chuyển `requireUnlockedForStructureEdit` từ `JdbcTemplate` sang `QuizAttemptRepository`.
 
 ## Next action
 
-Chờ người phụ trách review và duyệt **`QZ-03.01`** trước khi tiếp tục **`QZ-03.02`** (kiểm `title`, `deadline` tương lai theo giờ server UTC, `timeLimit` 1–180 phút và số câu ≥1 khi gọi `POST /quizzes/{id}/publish`, trả `400 VALIDATION_ERROR` kèm `fieldErrors`, xác minh `TC-QZ-03-02`).
+Chờ người phụ trách review và duyệt **`QZ-03.02`** trước khi tiếp tục **`QZ-03.03`** (kiểm 4 lựa chọn khác rỗng và đúng 1 đáp án đúng trên từng câu trong DB khi gọi `POST /quizzes/{id}/publish`, gom vào cùng `fieldErrors` map, xác minh `TC-QZ-02-02`).

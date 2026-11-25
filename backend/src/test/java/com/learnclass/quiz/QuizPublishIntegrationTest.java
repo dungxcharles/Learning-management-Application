@@ -54,11 +54,18 @@ class QuizPublishIntegrationTest {
     QuizRepository quizRepository;
 
     @Autowired
+    QuestionRepository questionRepository;
+
+    @Autowired
+    QuestionOptionRepository questionOptionRepository;
+
+    @Autowired
     JdbcTemplate jdbc;
 
     private String ownerToken;
     private String otherTeacherToken;
     private String studentToken;
+    private Clazz clazz;
     private Quiz draftQuiz;
     private Quiz publishedQuiz;
 
@@ -77,15 +84,26 @@ class QuizPublishIntegrationTest {
 
         User owner = userRepository.findByUsername("qz03_owner").orElseThrow();
         User student = userRepository.findByUsername("qz03_student").orElseThrow();
-        Clazz clazz = classRepository.save(new Clazz("Publish Class", "Desc", "QZ0301", owner.getId()));
+        clazz = classRepository.save(new Clazz("Publish Class", "Desc", "QZ0301", owner.getId()));
         classMemberRepository.save(new ClassMember(clazz.getId(), student.getId(), Instant.now()));
 
         draftQuiz = quizRepository.saveAndFlush(
                 new Quiz(clazz.getId(), "Draft Quiz", null, Instant.now().plusSeconds(3600), 30, false, false));
+        seedValidQuestion(draftQuiz.getId());
 
         Quiz pub = new Quiz(clazz.getId(), "Already Published", null, Instant.now().plusSeconds(3600), 30, false, false);
         pub.setStatus(QuizStatus.PUBLISHED);
         publishedQuiz = quizRepository.saveAndFlush(pub);
+    }
+
+    private void seedValidQuestion(Long quizId) {
+        Question q = questionRepository.saveAndFlush(new Question(quizId, "Valid Q?", 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(q.getId(), "A", true),
+                new QuestionOption(q.getId(), "B", false),
+                new QuestionOption(q.getId(), "C", false),
+                new QuestionOption(q.getId(), "D", false)
+        ));
     }
 
     @AfterEach
@@ -156,7 +174,82 @@ class QuizPublishIntegrationTest {
 
         assertEquals(HttpStatus.OK, res.getStatusCode());
         assertEquals(draftQuiz.getId().intValue(), ((Number) res.getBody().get("id")).intValue());
-        // Remains DRAFT until QZ-03.02..QZ-03.04 add validation and state transition
+        // Remains DRAFT until QZ-03.03..QZ-03.04 complete per-question checks and state transition
         assertEquals("DRAFT", res.getBody().get("status"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void publish_invalidConfig_TC_QZ_03_02_returns400FieldErrorsAndKeepsDraft() {
+        // 1. Missing deadline
+        Quiz noDeadline = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "No Deadline", null, null, 30, false, false));
+        seedValidQuestion(noDeadline.getId());
+        ResponseEntity<Map> resNoDeadline = rest.exchange(
+                base() + "/quizzes/" + noDeadline.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resNoDeadline.getStatusCode());
+        assertEquals("VALIDATION_ERROR", resNoDeadline.getBody().get("errorCode"));
+        assertTrue(((Map<String, String>) resNoDeadline.getBody().get("fieldErrors")).containsKey("deadline"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(noDeadline.getId()).orElseThrow().getStatus());
+
+        // 2. Past deadline (server UTC)
+        Quiz pastDeadline = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Past Deadline", null, Instant.now().minusSeconds(60), 30, false, false));
+        seedValidQuestion(pastDeadline.getId());
+        ResponseEntity<Map> resPast = rest.exchange(
+                base() + "/quizzes/" + pastDeadline.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resPast.getStatusCode());
+        assertTrue(((Map<String, String>) resPast.getBody().get("fieldErrors")).containsKey("deadline"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(pastDeadline.getId()).orElseThrow().getStatus());
+
+        // 3. Invalid timeLimit: null, 0, 181
+        for (Integer badLimit : new Integer[]{null, 0, 181}) {
+            Quiz badTimeQuiz = quizRepository.saveAndFlush(
+                    new Quiz(clazz.getId(), "Bad Limit " + badLimit, null, Instant.now().plusSeconds(3600), badLimit, false, false));
+            seedValidQuestion(badTimeQuiz.getId());
+            ResponseEntity<Map> resTime = rest.exchange(
+                    base() + "/quizzes/" + badTimeQuiz.getId() + "/publish",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+            assertEquals(HttpStatus.BAD_REQUEST, resTime.getStatusCode());
+            assertTrue(((Map<String, String>) resTime.getBody().get("fieldErrors")).containsKey("timeLimit"));
+            assertEquals(QuizStatus.DRAFT, quizRepository.findById(badTimeQuiz.getId()).orElseThrow().getStatus());
+        }
+
+        // 4. Zero questions
+        Quiz noQuestions = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "No Questions", null, Instant.now().plusSeconds(3600), 30, false, false));
+        ResponseEntity<Map> resNoQ = rest.exchange(
+                base() + "/quizzes/" + noQuestions.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resNoQ.getStatusCode());
+        assertTrue(((Map<String, String>) resNoQ.getBody().get("fieldErrors")).containsKey("questions"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(noQuestions.getId()).orElseThrow().getStatus());
+
+        // 5. All missing together -> collected into ONE fieldErrors map
+        Quiz allMissing = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "All Missing", null, null, null, false, false));
+        ResponseEntity<Map> resAll = rest.exchange(
+                base() + "/quizzes/" + allMissing.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resAll.getStatusCode());
+        Map<String, String> allFe = (Map<String, String>) resAll.getBody().get("fieldErrors");
+        assertTrue(allFe.containsKey("deadline"));
+        assertTrue(allFe.containsKey("timeLimit"));
+        assertTrue(allFe.containsKey("questions"));
+    }
+
+    @Test
+    void publish_validBoundaries_timeLimit1And180_passConfigValidation() {
+        for (int validLimit : new int[]{1, 180}) {
+            Quiz q = quizRepository.saveAndFlush(
+                    new Quiz(clazz.getId(), "Valid Limit " + validLimit, null, Instant.now().plusSeconds(3600), validLimit, false, false));
+            seedValidQuestion(q.getId());
+            ResponseEntity<Map> res = rest.exchange(
+                    base() + "/quizzes/" + q.getId() + "/publish",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+            assertEquals(HttpStatus.OK, res.getStatusCode());
+        }
     }
 }

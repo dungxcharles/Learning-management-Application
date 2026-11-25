@@ -17,6 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -186,15 +187,43 @@ public class QuizService {
     // ================= QZ-03 =================
 
     /**
-     * QZ-03.01: Cổng kiểm chủ lớp và trạng thái DRAFT cho POST /quizzes/{id}/publish.
-     * Khóa dòng `quiz` (PESSIMISTIC_WRITE) → 404 nếu không tồn tại → 403 nếu không phải Teacher chủ lớp
-     * → 409 QUIZ_ALREADY_PUBLISHED nếu không còn ở trạng thái DRAFT (§8.2).
-     * Validation cấu hình/câu hỏi sẽ bổ sung ở QZ-03.02–QZ-03.03 và chuyển trạng thái PUBLISHED ở QZ-03.04.
+     * QZ-03.01 & QZ-03.02: POST /quizzes/{id}/publish.
+     *  - QZ-03.01: Khóa `quiz` (PESSIMISTIC_WRITE) → kiểm tồn tại (404), chủ lớp (403), trạng thái DRAFT (409).
+     *  - QZ-03.02: Gom toàn bộ lỗi cấu hình (title, deadline tương lai theo giờ server UTC §5.2/NFR-07,
+     *    timeLimit 1–180 phút, số câu ≥1) vào một map `fieldErrors` duy nhất → 400 VALIDATION_ERROR, giữ DRAFT.
+     *  - QZ-03.03 sẽ bổ sung kiểm 4 lựa chọn + 1 đáp án đúng từng câu vào cùng map `fieldErrors`;
+     *    QZ-03.04 sẽ chuyển trạng thái sang PUBLISHED.
      */
     @Transactional
     public QuizResponse publish(Long quizId) {
         Quiz quiz = loadDraftForPublish(quizId);
+        Map<String, String> errors = new LinkedHashMap<>();
+        long questionCount = questionRepository.countByQuizId(quiz.getId());
+        validatePublishConfig(quiz, questionCount, Instant.now(), errors);
+        if (!errors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
+        }
         return QuizResponse.from(quiz);
+    }
+
+    static void validatePublishConfig(Quiz quiz, long questionCount, Instant serverNow, Map<String, String> errors) {
+        String title = quiz.getTitle() == null ? "" : quiz.getTitle().trim();
+        if (title.isEmpty()) {
+            errors.put("title", "Tiêu đề không được để trống");
+        } else if (title.length() < 3 || title.length() > 200) {
+            errors.put("title", "Tiêu đề phải từ 3 đến 200 ký tự");
+        }
+        if (quiz.getDeadline() == null) {
+            errors.put("deadline", "Hạn nộp là bắt buộc khi giao Quiz");
+        } else if (!quiz.getDeadline().isAfter(serverNow)) {
+            errors.put("deadline", "Hạn nộp phải lớn hơn thời điểm hiện tại");
+        }
+        if (quiz.getTimeLimit() == null || quiz.getTimeLimit() < 1 || quiz.getTimeLimit() > 180) {
+            errors.put("timeLimit", "Thời gian làm bài phải từ 1 đến 180 phút");
+        }
+        if (questionCount < 1) {
+            errors.put("questions", "Quiz phải có ít nhất 1 câu hỏi trước khi giao");
+        }
     }
 
     Quiz loadDraftForPublish(Long quizId) {
