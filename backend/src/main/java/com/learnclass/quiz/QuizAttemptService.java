@@ -19,10 +19,13 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
 /**
@@ -95,7 +98,13 @@ public class QuizAttemptService {
         Instant effectiveEndTime = computeEffectiveEndTime(serverNow, quiz.getTimeLimit(), quiz.getDeadline());
         List<Question> orderedQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
         Map<Long, List<QuestionOption>> optionsByQuestion = loadOptionsByQuestion(orderedQuestions);
-        String presentationJson = buildPresentationOrderJson(orderedQuestions, optionsByQuestion);
+        List<PresentationEntry> presentationOrder = buildPresentationOrder(
+                orderedQuestions,
+                optionsByQuestion,
+                quiz.isShuffleQuestions(),
+                quiz.isShuffleOptions(),
+                ThreadLocalRandom.current());
+        String presentationJson = serializePresentationOrder(presentationOrder);
 
         QuizAttempt created = quizAttemptRepository.saveAndFlush(
                 new QuizAttempt(quiz.getId(), user.getId(), serverNow, effectiveEndTime, presentationJson));
@@ -147,15 +156,36 @@ public class QuizAttemptService {
                 .collect(Collectors.groupingBy(QuestionOption::getQuestionId));
     }
 
-    /** QZ-04.03 (trộn đề sẽ bổ sung ở QZ-05): Lưu cố định thứ tự câu hỏi và lựa chọn dạng JSONB §8.1. */
-    private String buildPresentationOrderJson(List<Question> questions,
-                                              Map<Long, List<QuestionOption>> optionsByQuestion) {
-        List<PresentationEntry> entries = questions.stream()
-                .map(q -> new PresentationEntry(
-                        q.getId(),
-                        optionsByQuestion.getOrDefault(q.getId(), List.of())
-                                .stream().map(QuestionOption::getId).toList()))
-                .toList();
+    /**
+     * QZ-05.01: Đọc cấu hình `shuffleQuestions` và `shuffleOptions` độc lập —
+     * mỗi cờ chỉ trộn phần tương ứng và giữ nguyên phần còn lại theo thứ tự gốc.
+     */
+    static List<PresentationEntry> buildPresentationOrder(List<Question> orderedQuestions,
+                                                          Map<Long, List<QuestionOption>> optionsByQuestion,
+                                                          boolean shuffleQuestions,
+                                                          boolean shuffleOptions,
+                                                          Random random) {
+        List<Question> questionOrder = new ArrayList<>(orderedQuestions);
+        if (shuffleQuestions) {
+            Collections.shuffle(questionOrder, random);
+        }
+
+        List<PresentationEntry> entries = new ArrayList<>(questionOrder.size());
+        for (Question q : questionOrder) {
+            List<Long> optionIds = new ArrayList<>(
+                    optionsByQuestion.getOrDefault(q.getId(), List.of())
+                            .stream()
+                            .map(QuestionOption::getId)
+                            .toList());
+            if (shuffleOptions) {
+                Collections.shuffle(optionIds, random);
+            }
+            entries.add(new PresentationEntry(q.getId(), List.copyOf(optionIds)));
+        }
+        return List.copyOf(entries);
+    }
+
+    private String serializePresentationOrder(List<PresentationEntry> entries) {
         try {
             return objectMapper.writeValueAsString(entries);
         } catch (JsonProcessingException e) {

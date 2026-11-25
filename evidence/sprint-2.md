@@ -498,3 +498,34 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Chưa nối autosave (`QZ-06`), thu bài tự động (`QZ-07`), nộp bài thủ công (`QZ-08`), trộn đề (`QZ-05`), và xem kết quả thật (`QZ-10`) — đúng phạm vi từng case sau trong lộ trình Sprint 2.
   - Chờ người phụ trách review và duyệt **`QZ-04.05`** (và chốt đóng case **`QZ-04`**) trước khi sang **`QZ-05`**.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
+
+---
+
+## QZ-04 — Nghiệm thu trình duyệt `TC-QZ-04-01`, `TC-QZ-04-02` và đóng case (`QZ-04.01`..`QZ-04.05`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 00:47 (UTC+07:00), nhánh `feature/quiz` (commit `9049c2a`), Supervisor đã review & duyệt độc lập `QZ-04.05`, người phụ trách xác nhận browser acceptance **`TC-QZ-04-01`** và **`TC-QZ-04-02`** **PASS**.
+- **Trạng thái case `QZ-04` (`QZ-04.01`..`QZ-04.05`):** **PASS · Đạt**.
+- **Ghi chú kỹ thuật cho bước sau (`QZ-06`/`QZ-07`):** Khi `QZ-06`/`QZ-07` chỉnh `frontend/src/components/class/QuizTakeView.jsx`, tách `const timerReady = secondsRemaining !== null` để giữ `useEffect` dependency array sạch lint.
+
+
+---
+
+## QZ-05.01 — Đọc cấu hình `shuffleQuestions` và `shuffleOptions` độc lập
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 00:50 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-05` / `QZ-05.01` (Tách hàm `QuizAttemptService.buildPresentationOrder(...)` đọc độc lập hai cờ `quiz.isShuffleQuestions()` và `quiz.isShuffleOptions()` khi khởi tạo Attempt: mỗi cờ chỉ xáo trộn phần tương ứng bằng `Collections.shuffle(..., random)`, giữ nguyên thứ tự gốc DB cho phần cờ tắt; `startOrResumeAt` dùng `ThreadLocalRandom.current()`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (thêm `buildPresentationOrder(orderedQuestions, optionsByQuestion, shuffleQuestions, shuffleOptions, random)` và `serializePresentationOrder`, nối vào `startOrResumeAt` đọc độc lập `quiz.isShuffleQuestions()` và `quiz.isShuffleOptions()`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizShufflePresentationTest.java`:
+    - `buildPresentationOrder_respectsShuffleFlagsIndependently_QZ0501`: kiểm đủ 4 tổ hợp `(false, false)`, `(true, false)`, `(false, true)`, `(true, true)` với `new Random(42L)` xác định.
+    - `startAttempt_readsQuizShuffleFlagsIndependently_QZ0501`: kiểm tích hợp qua `POST /api/v1/quizzes/{id}/attempts` rằng `(true, false)` giữ nguyên thứ tự lựa chọn gốc của từng câu và `(false, true)` giữ nguyên thứ tự câu hỏi gốc theo `orderIndex`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-05`, `AC-QZ-05`, `§8.1`, `plans/sprint-2/qz-05-shuffle-presentation.md` (`QZ-05.01`), `docs/tests/sprint-2/qz-05.md` (`TC-QZ-05-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Mỗi cờ trộn chỉ thay đổi đúng phần được bật (`shuffleQuestions` chỉ đổi thứ tự câu hỏi, `shuffleOptions` chỉ đổi thứ tự lựa chọn trong từng câu); không hồi quy 146 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **148/148 PASS** (2/2 trong `QuizShufflePresentationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-05.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-05.02` (tạo và kiểm đủ toàn vẹn danh sách ID câu hỏi & ID lựa chọn khi tạo Attempt), `QZ-05.03` (xác minh lưu `presentation_order` cùng lần tạo và resume không sinh lại), `QZ-05.04` (dựng payload & nhãn A/B/C/D theo vị trí, gửi `optionId` thực tế), `QZ-05.05` (đối chiếu sau tải lại & khi trộn tắt, không lộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
