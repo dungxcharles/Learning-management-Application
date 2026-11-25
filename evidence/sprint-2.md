@@ -599,3 +599,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-05.05` (đối chiếu payload sau tải lại và khi trộn tắt, xác minh cố định thứ tự và không lộ khóa đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
+
+
+---
+
+## QZ-05.05 — Đối chiếu payload sau tải lại & khi trộn tắt, xác minh không lộ khóa đáp án (`TC-QZ-05-01`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 01:31 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-05` / `QZ-05.05` (Đối chiếu toàn diện payload JSON thô và cấu trúc thứ tự giữa lần bắt đầu đầu tiên và nhiều lần tải lại cho cả hai chế độ trộn tắt `(false, false)` và trộn bật `(true, true)`, đồng thời kiểm tra không lộ khóa đáp án `isCorrect` / `is_correct` / `correctIndex` / `correctOption` trên toàn bộ endpoint Student khi đang làm bài `POST /quizzes/{id}/attempts`, `GET /classes/{id}/quizzes`, `GET /quizzes/{id}`; cập nhật `docs/ui-index.md` ghi nhận `QZ-05.04` trên `QuizTakeView.jsx`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/test/java/com/learnclass/quiz/QuizShufflePresentationTest.java`:
+    - `startAndReload_withShuffleOnAndOff_keepsFixedOrderAndNeverLeaksAnswerKey_TC_QZ_05_01`: kiểm chế độ trộn tắt giữ nguyên đúng thứ tự DB trên cả lần tạo đầu và lần tải lại; kiểm chế độ trộn bật giữ cố định tuyệt đối thứ tự qua 3 lần tải lại liên tiếp; kiểm chuỗi JSON thô của mọi phản hồi (`POST /quizzes/{id}/attempts`, `GET /classes/{id}/quizzes`, `GET /quizzes/{id}`) không bao giờ chứa `isCorrect`, `is_correct`, `correctIndex`, `correctOption`.
+  - `docs/ui-index.md` (bổ sung `QZ-05.04` vào dòng `QuizTakeView.jsx`).
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-05`, `AC-QZ-05`, `§8.1`, `plans/sprint-2/qz-05-shuffle-presentation.md` (`QZ-05.05`), `docs/tests/sprint-2/qz-05.md` (`TC-QZ-05-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Trộn tắt giữ đúng thứ tự DB; trộn bật giữ nguyên thứ tự qua mọi lần tải lại; tuyệt đối không lộ khóa đáp án trên mọi payload Student; không hồi quy 153 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **154/154 PASS** (8/8 trong `QuizShufflePresentationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-05.05`: **PASS · Đạt** (chờ duyệt để đóng case **`QZ-05`** và sang **`QZ-06`**).
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Phần chấm điểm theo `optionId` cuối kịch bản `TC-QZ-05-01` ("nộp các optionId đúng ... điểm dựa trên optionId") thuộc phạm vi **`QZ-09`** (chấm điểm dùng chung) và **`QZ-08`** (nộp thủ công), sẽ được kiểm chứng nối tiếp sau khi triển khai hai case đó.
+  - Chờ người phụ trách review và duyệt **`QZ-05.05`** (và chốt đóng case **`QZ-05`**) trước khi chuyển sang **`QZ-06`**.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.

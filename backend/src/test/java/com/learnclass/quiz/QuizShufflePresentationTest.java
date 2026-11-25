@@ -497,6 +497,80 @@ class QuizShufflePresentationTest {
         }
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    void startAndReload_withShuffleOnAndOff_keepsFixedOrderAndNeverLeaksAnswerKey_TC_QZ_05_01() throws Exception {
+        // Case A: Shuffle OFF (false, false) -> exact DB order on initial start & reload, zero answer-key leakage
+        Quiz noShuffleQuiz = seedPublishedQuizWithQuestions("No Shuffle Quiz", false, false, 5);
+        List<Question> dbQuestionsOff = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(noShuffleQuiz.getId());
+        Map<Long, List<Long>> dbOptsOff = loadExpectedOptionIds(noShuffleQuiz.getId());
+        List<QuizAttemptService.PresentationEntry> expectedDbOrderOff = dbQuestionsOff.stream()
+                .map(q -> new QuizAttemptService.PresentationEntry(q.getId(), dbOptsOff.get(q.getId())))
+                .toList();
+
+        ResponseEntity<String> offStartRaw = rest.exchange(
+                base() + "/quizzes/" + noShuffleQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), String.class);
+        assertEquals(HttpStatus.OK, offStartRaw.getStatusCode());
+        assertNoAnswerKeyLeak(offStartRaw.getBody());
+        Map<String, Object> offStartBody = objectMapper.readValue(offStartRaw.getBody(), new TypeReference<>() {});
+        assertEquals(expectedDbOrderOff, extractPayloadOrder(offStartBody),
+                "With shuffle OFF, initial payload must match DB question and option order");
+
+        ResponseEntity<String> offReloadRaw = rest.exchange(
+                base() + "/quizzes/" + noShuffleQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), String.class);
+        assertEquals(HttpStatus.OK, offReloadRaw.getStatusCode());
+        assertNoAnswerKeyLeak(offReloadRaw.getBody());
+        Map<String, Object> offReloadBody = objectMapper.readValue(offReloadRaw.getBody(), new TypeReference<>() {});
+        assertEquals(offStartBody.get("id"), offReloadBody.get("id"));
+        assertEquals(expectedDbOrderOff, extractPayloadOrder(offReloadBody),
+                "With shuffle OFF, reloaded payload must match initial DB order");
+
+        // Case B: Shuffle ON (true, true) -> fixed order across repeated reloads, zero answer-key leakage on every response
+        Quiz shuffleOnQuiz = seedPublishedQuizWithQuestions("Full Shuffle Quiz", true, true, 5);
+        ResponseEntity<String> onStartRaw = rest.exchange(
+                base() + "/quizzes/" + shuffleOnQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), String.class);
+        assertEquals(HttpStatus.OK, onStartRaw.getStatusCode());
+        assertNoAnswerKeyLeak(onStartRaw.getBody());
+        Map<String, Object> onStartBody = objectMapper.readValue(onStartRaw.getBody(), new TypeReference<>() {});
+        List<QuizAttemptService.PresentationEntry> initialShuffledOrder = extractPayloadOrder(onStartBody);
+
+        for (int i = 0; i < 3; i++) {
+            ResponseEntity<String> onReloadRaw = rest.exchange(
+                    base() + "/quizzes/" + shuffleOnQuiz.getId() + "/attempts",
+                    HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), String.class);
+            assertEquals(HttpStatus.OK, onReloadRaw.getStatusCode());
+            assertNoAnswerKeyLeak(onReloadRaw.getBody());
+            Map<String, Object> onReloadBody = objectMapper.readValue(onReloadRaw.getBody(), new TypeReference<>() {});
+            assertEquals(onStartBody.get("id"), onReloadBody.get("id"));
+            assertEquals(initialShuffledOrder, extractPayloadOrder(onReloadBody),
+                    "Reload #" + (i + 1) + " with shuffle ON must preserve exact presentation order");
+        }
+
+        // Student quiz list & detail endpoints while IN_PROGRESS must also never leak answer keys
+        ResponseEntity<String> listRaw = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/quizzes",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(studentToken)), String.class);
+        assertEquals(HttpStatus.OK, listRaw.getStatusCode());
+        assertNoAnswerKeyLeak(listRaw.getBody());
+
+        ResponseEntity<String> detailRaw = rest.exchange(
+                base() + "/quizzes/" + shuffleOnQuiz.getId(),
+                HttpMethod.GET, new HttpEntity<>(authHeaders(studentToken)), String.class);
+        assertEquals(HttpStatus.OK, detailRaw.getStatusCode());
+        assertNoAnswerKeyLeak(detailRaw.getBody());
+    }
+
+    private void assertNoAnswerKeyLeak(String rawJson) {
+        assertNotNull(rawJson);
+        assertFalse(rawJson.contains("isCorrect"), "Response must never leak isCorrect");
+        assertFalse(rawJson.contains("is_correct"), "Response must never leak is_correct");
+        assertFalse(rawJson.contains("correctIndex"), "Response must never leak correctIndex");
+        assertFalse(rawJson.contains("correctOption"), "Response must never leak correctOption");
+    }
+
     @SuppressWarnings("unchecked")
     private List<QuizAttemptService.PresentationEntry> extractPayloadOrder(Map<?, ?> attemptBody) {
         List<Map<String, Object>> questions = (List<Map<String, Object>>) attemptBody.get("questions");
