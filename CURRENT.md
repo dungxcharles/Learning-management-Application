@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 17:46 (UTC+07:00)
+- **Cập nhật:** 2026-11-25 17:51 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Đang triển khai Sprint 2 — `QZ-01.01` PASS (chưa commit, chờ duyệt bước tiếp theo).
+- **Trạng thái:** Sprint 1 hoàn tất. Đang triển khai Sprint 2 — `QZ-01.01`, `QZ-01.02` PASS (chưa commit, chờ duyệt bước tiếp theo).
 
 ## Ngữ cảnh cần đọc
 
@@ -34,8 +34,9 @@
 
 ## Tiến độ Sprint 2 (đang triển khai)
 
-- **`QZ-01.01` — PASS (2026-11-25 17:46 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Ánh xạ `Quiz` + `QuizStatus` (`DRAFT`/`PUBLISHED`) theo bảng `quiz` (`schema.sql`, Spec §8.1, QZ-01) và `QuizRepository` (query theo lớp sắp xếp `createdAt DESC, id DESC`, lọc theo status, `lockById`). Kiểm chứng `mvn -f backend/pom.xml test`: **111/111 PASS** (108 cũ + 3 mới `QuizEntityMappingTest`, `ddl-auto: validate` PASS, FK `class_id` enforced). Evidence: [evidence/sprint-2.md — QZ-01.01](evidence/sprint-2.md#qz-0101--ánh-xạ-quiz-theo-lớp-và-trạng-thái-draft).
+- **`QZ-01.01` — PASS (2026-11-25 17:46 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Ánh xạ `Quiz` + `QuizStatus` (`DRAFT`/`PUBLISHED`) theo bảng `quiz` (`schema.sql`, Spec §8.1, QZ-01) và `QuizRepository`. Evidence: [evidence/sprint-2.md — QZ-01.01](evidence/sprint-2.md#qz-0101--ánh-xạ-quiz-theo-lớp-và-trạng-thái-draft).
+- **`QZ-01.02` — PASS (2026-11-25 17:58 UTC+07:00, nhánh `feature/quiz`, chưa commit):** `POST /api/v1/classes/{id}/quizzes` tạo Quiz `DRAFT` (chỉ bắt buộc `title` 3–200 sau trim, tùy chọn `description`/`deadline`/`timeLimit`/`shuffle*`, `PESSIMISTIC_WRITE` lock dòng `classes` theo `CL-05.02`). Kiểm chứng `mvn -f backend/pom.xml clean test`: **117/117 PASS** (111 cũ + 6 mới `QuizCreateDraftIntegrationTest`, gồm empty body + biên hợp lệ 3/200, 5000, 1/180). Evidence: [evidence/sprint-2.md — QZ-01.02](evidence/sprint-2.md#qz-0102--chốt-payload-nháp-và-kiểm-tiêu-đề-post-apiv1classesidquizzes).
 
 ## Next action
 
-Chờ duyệt `QZ-01.01` trước khi tiếp tục **`QZ-01.02`** (chốt payload tạo Quiz nháp `POST /classes/{id}/quizzes` + validation `title` 3–200, `description` ≤ 5000, lock dòng `classes` theo bàn giao CL-05.02).
+Chờ duyệt `QZ-01.02` trước khi tiếp tục **`QZ-01.03`** (tách truy vấn Teacher và Student cho `GET /classes/{id}/quizzes` và `GET /quizzes/{id}` — mọi route phía Student lọc bỏ `DRAFT`, hoàn tất kiểm chứng backend `TC-QZ-01-01`).

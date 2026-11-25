@@ -73,6 +73,8 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 | GET | `/attempts/{id}` | QZ-10 result: student sees full detail only after deadline; teacher always |
 | GET | `/quizzes/{id}/attempts` | teacher: all attempts (QZ-10) |
 
+`POST /classes/{id}/quizzes` is owner-only (acquires `PESSIMISTIC_WRITE` lock on `classes` per `CL-05.02`). It accepts JSON `{ title, description?, deadline?, timeLimit?, shuffleQuestions?, shuffleOptions? }`: only `title` (3–200 chars after trim) is required for `DRAFT`; `description` (≤ 5,000 chars) and `timeLimit` (1–180 minutes when provided) are validated, and `shuffleQuestions`/`shuffleOptions` default to `false`. On `201 Created`, it returns `{ id, classId, title, description, status: "DRAFT", deadline, timeLimit, shuffleQuestions, shuffleOptions, createdAt }`.
+
 ### AS — assignment
 | Method | Path | Summary |
 | :--- | :--- | :--- |
