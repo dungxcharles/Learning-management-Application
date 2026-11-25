@@ -441,6 +441,62 @@ class QuizShufflePresentationTest {
         }
     }
 
+    @Test
+    @SuppressWarnings("unchecked")
+    void resumeAttempt_buildsPayloadStrictlyFromSavedPresentationOrderWithRealOptionIds_QZ0504() throws Exception {
+        Quiz quiz = seedPublishedQuizWithQuestions("Saved Order Payload Quiz", false, false, 3);
+        List<Question> dbQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+        Map<Long, List<QuestionOption>> dbOptions = new LinkedHashMap<>();
+        for (Question q : dbQuestions) {
+            dbOptions.put(q.getId(), questionOptionRepository.findByQuestionIdInOrderByIdAsc(List.of(q.getId())));
+        }
+
+        // Persist an attempt with an explicitly reversed question order and reversed option order
+        List<QuizAttemptService.PresentationEntry> customOrder = new ArrayList<>();
+        for (int i = dbQuestions.size() - 1; i >= 0; i--) {
+            Question q = dbQuestions.get(i);
+            List<QuestionOption> opts = dbOptions.get(q.getId());
+            List<Long> reversedOptIds = new ArrayList<>();
+            for (int j = opts.size() - 1; j >= 0; j--) {
+                reversedOptIds.add(opts.get(j).getId());
+            }
+            customOrder.add(new QuizAttemptService.PresentationEntry(q.getId(), reversedOptIds));
+        }
+
+        User student = userRepository.findByUsername("qz05_student").orElseThrow();
+        Instant start = Instant.now().minusSeconds(60);
+        quizAttemptRepository.saveAndFlush(new QuizAttempt(
+                quiz.getId(), student.getId(), start, quiz.getDeadline(),
+                objectMapper.writeValueAsString(customOrder)));
+
+        // Resume must build payload strictly from saved presentation_order (not DB orderIndex / option id order)
+        ResponseEntity<Map> res = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+        assertEquals(HttpStatus.OK, res.getStatusCode());
+
+        assertEquals(customOrder, extractPayloadOrder(res.getBody()),
+                "Attempt payload must follow saved presentation_order strictly");
+
+        List<Map<String, Object>> payloadQuestions = (List<Map<String, Object>>) res.getBody().get("questions");
+        for (int i = 0; i < customOrder.size(); i++) {
+            QuizAttemptService.PresentationEntry expectedEntry = customOrder.get(i);
+            Map<String, Object> renderedQ = payloadQuestions.get(i);
+            List<Map<String, Object>> renderedOpts = (List<Map<String, Object>>) renderedQ.get("options");
+            Map<Long, String> contentById = dbOptions.get(expectedEntry.questionId()).stream()
+                    .collect(Collectors.toMap(QuestionOption::getId, QuestionOption::getContent));
+
+            for (int j = 0; j < expectedEntry.optionIds().size(); j++) {
+                Map<String, Object> opt = renderedOpts.get(j);
+                Long expectedOptId = expectedEntry.optionIds().get(j);
+                assertEquals(expectedOptId, ((Number) opt.get("id")).longValue());
+                assertEquals(contentById.get(expectedOptId), opt.get("content"));
+                assertEquals(Set.of("id", "content"), opt.keySet(),
+                        "Option payload must contain only id and content (no isCorrect or hardcoded label)");
+            }
+        }
+    }
+
     @SuppressWarnings("unchecked")
     private List<QuizAttemptService.PresentationEntry> extractPayloadOrder(Map<?, ?> attemptBody) {
         List<Map<String, Object>> questions = (List<Map<String, Object>>) attemptBody.get("questions");

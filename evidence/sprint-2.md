@@ -575,3 +575,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-05.04` (dựng payload làm bài từ thứ tự đã lưu, giao diện hiện nhãn A/B/C/D theo vị trí và vẫn gửi `optionId` thực tế), `QZ-05.05` (đối chiếu payload sau tải lại và khi trộn tắt, không lộ khóa đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
+
+
+---
+
+## QZ-05.04 — Dựng payload làm bài từ `presentation_order` đã lưu + nhãn vị trí A/B/C/D gắn `optionId` thực tế
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 01:22 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-05` / `QZ-05.04` (Siết kiểm `q.getId().equals(opt.getQuestionId())` khi dựng `QuizAttemptResponse` từ `presentation_order` đã lưu; xác minh bằng integration test với `presentation_order` đảo ngược lưu sẵn trong DB rằng payload làm bài dựng đúng tuyệt đối theo thứ tự đã lưu và mỗi option chỉ chứa `{id, content}`; cập nhật `QuizTakeView.jsx` hiển thị nhãn vị trí `A.`, `B.`, `C.`, `D.` theo chỉ số hiển thị trong khi vẫn gắn `value={opt.id}`, `answers[currentQ.id] === opt.id` và `handleSelectOption(currentQ.id, opt.id)` bằng `optionId` thực tế từ backend).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (thêm kiểm tra `q.getId().equals(opt.getQuestionId())` khi dựng danh sách `AttemptOptionResponse` từ `presentation_order`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizShufflePresentationTest.java`:
+    - `resumeAttempt_buildsPayloadStrictlyFromSavedPresentationOrderWithRealOptionIds_QZ0504`: lưu sẵn `QuizAttempt` với `presentation_order` đảo ngược cả thứ tự câu lẫn thứ tự lựa chọn trên đề không bật trộn, gọi `POST /quizzes/{id}/attempts` và xác minh payload trả về khớp tuyệt đối thứ tự `presentation_order` đã lưu, khớp nội dung theo từng `optionId`, và mỗi option chỉ có 2 trường `id`, `content` (không có `isCorrect` hay chữ cái cứng).
+  - `frontend/src/components/class/QuizTakeView.jsx` (thêm `OPTION_LABELS = ['A', 'B', 'C', 'D']`, hiển thị nhãn `{positionLabel}.` theo `optIdx` hiển thị; giữ nguyên ràng buộc chọn và lưu theo `opt.id` thực tế)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-05`, `AC-QZ-05`, `§8.1`, `plans/sprint-2/qz-05-shuffle-presentation.md` (`QZ-05.04`), `docs/tests/sprint-2/qz-05.md` (`TC-QZ-05-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `npm --prefix frontend run build`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Payload dựng đúng theo `presentation_order` đã lưu (không dùng thứ tự DB), mỗi lựa chọn chỉ trả `id` & `content`; giao diện hiển thị nhãn `A.`/`B.`/`C.`/`D.` theo vị trí hiển thị và vẫn lưu/gửi `optionId` thực tế; frontend build xanh và không hồi quy 152 test backend cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **153/153 PASS** (7/7 trong `QuizShufflePresentationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `npm --prefix frontend run build` **PASS** (1.10s).
+  - Trạng thái step `QZ-05.04`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-05.05` (đối chiếu payload sau tải lại và khi trộn tắt, xác minh cố định thứ tự và không lộ khóa đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.

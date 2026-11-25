@@ -7,8 +7,10 @@ import PageHeader from '../PageHeader.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
+const OPTION_LABELS = ['A', 'B', 'C', 'D']
+
 /**
- * QuizTakeView — ui-spec §6.7, FE-VIS-04.02, QZ-04.05 (mockup 05-quiz-take-student.png)
+ * QuizTakeView — ui-spec §6.7, FE-VIS-04.02, QZ-04.05, QZ-05.04 (mockup 05-quiz-take-student.png)
  * One question per screen with Previous/Next controls, server-synced countdown timer, and locked collecting state.
  */
 export default function QuizTakeView({ quizId, onFinished, onCancel }) {
@@ -241,10 +243,11 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
             {currentQ.text}
           </h2>
 
-          {/* 4 Options as radio rows */}
+          {/* 4 Options as radio rows — positional A/B/C/D label by display index, bound to real backend optionId (QZ-05.04) */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-            {currentQ.options.map((opt) => {
+            {currentQ.options.map((opt, optIdx) => {
               const isSelected = answers[currentQ.id] === opt.id
+              const positionLabel = OPTION_LABELS[optIdx] || String.fromCharCode(65 + optIdx)
               return (
                 <label
                   key={opt.id}
@@ -270,6 +273,16 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
                     onChange={() => handleSelectOption(currentQ.id, opt.id)}
                     style={{ accentColor: 'var(--color-accent)', width: '18px', height: '18px' }}
                   />
+                  <span
+                    style={{
+                      fontSize: '14px',
+                      fontWeight: 700,
+                      color: isSelected ? 'var(--color-accent)' : 'var(--color-text-muted)',
+                      minWidth: '20px',
+                    }}
+                  >
+                    {positionLabel}.
+                  </span>
                   <span style={{ fontSize: '15px', color: 'var(--color-text)', fontWeight: isSelected ? 600 : 400 }}>
                     {opt.text}
                   </span>

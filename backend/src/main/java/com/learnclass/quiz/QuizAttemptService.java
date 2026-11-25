@@ -271,7 +271,7 @@ public class QuizAttemptService {
             List<AttemptOptionResponse> renderedOpts = new ArrayList<>();
             for (Long optId : entry.optionIds()) {
                 QuestionOption opt = optionById.get(optId);
-                if (opt != null) {
+                if (opt != null && q.getId().equals(opt.getQuestionId())) {
                     renderedOpts.add(AttemptOptionResponse.from(opt));
                 }
             }
