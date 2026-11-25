@@ -21,10 +21,13 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.stream.Collectors;
 
@@ -157,30 +160,71 @@ public class QuizAttemptService {
     }
 
     /**
-     * QZ-05.01: Đọc cấu hình `shuffleQuestions` và `shuffleOptions` độc lập —
-     * mỗi cờ chỉ trộn phần tương ứng và giữ nguyên phần còn lại theo thứ tự gốc.
+     * QZ-05.01 & QZ-05.02: Tạo danh sách ID câu hỏi và ID 4 lựa chọn cho Attempt (thuần hàm, nhận {@link Random}
+     * để kiểm thử xác định):
+     *  - Đọc `shuffleQuestions` và `shuffleOptions` độc lập — mỗi cờ chỉ trộn phần tương ứng.
+     *  - Kiểm toàn vẹn trước khi sinh: có ít nhất 1 câu, không trùng `questionId`, mỗi câu có đủ đúng 4 lựa chọn
+     *    khác nhau thuộc đúng câu hỏi đó (`Spec.md` QZ-02/QZ-03/QZ-05).
      */
     static List<PresentationEntry> buildPresentationOrder(List<Question> orderedQuestions,
                                                           Map<Long, List<QuestionOption>> optionsByQuestion,
                                                           boolean shuffleQuestions,
                                                           boolean shuffleOptions,
                                                           Random random) {
-        List<Question> questionOrder = new ArrayList<>(orderedQuestions);
-        if (shuffleQuestions) {
-            Collections.shuffle(questionOrder, random);
+        Objects.requireNonNull(random, "Random không được rỗng");
+        if (orderedQuestions == null || orderedQuestions.isEmpty()) {
+            throw new IllegalStateException("Quiz phải có ít nhất 1 câu hỏi để tạo presentation_order");
+        }
+        Map<Long, List<QuestionOption>> safeOptionsMap = optionsByQuestion != null ? optionsByQuestion : Map.of();
+
+        Set<Long> seenQuestionIds = new LinkedHashSet<>(orderedQuestions.size());
+        Map<Long, List<Long>> validatedOptionIdsByQuestion = new LinkedHashMap<>(orderedQuestions.size());
+        for (Question q : orderedQuestions) {
+            if (q == null || q.getId() == null) {
+                throw new IllegalStateException("Câu hỏi không hợp lệ khi tạo presentation_order");
+            }
+            if (!seenQuestionIds.add(q.getId())) {
+                throw new IllegalStateException("Trùng questionId trong đề: " + q.getId());
+            }
+
+            List<QuestionOption> opts = safeOptionsMap.get(q.getId());
+            if (opts == null || opts.size() != 4) {
+                int actual = opts == null ? 0 : opts.size();
+                throw new IllegalStateException(
+                        "Câu hỏi " + q.getId() + " phải có đủ 4 lựa chọn, thực tế: " + actual);
+            }
+
+            Set<Long> seenOptionIds = new LinkedHashSet<>(4);
+            List<Long> optionIds = new ArrayList<>(4);
+            for (QuestionOption opt : opts) {
+                if (opt == null || opt.getId() == null) {
+                    throw new IllegalStateException("Lựa chọn không hợp lệ ở câu hỏi " + q.getId());
+                }
+                if (!q.getId().equals(opt.getQuestionId())) {
+                    throw new IllegalStateException(
+                            "Lựa chọn " + opt.getId() + " không thuộc câu hỏi " + q.getId());
+                }
+                if (!seenOptionIds.add(opt.getId())) {
+                    throw new IllegalStateException(
+                            "Trùng optionId " + opt.getId() + " ở câu hỏi " + q.getId());
+                }
+                optionIds.add(opt.getId());
+            }
+            validatedOptionIdsByQuestion.put(q.getId(), optionIds);
         }
 
-        List<PresentationEntry> entries = new ArrayList<>(questionOrder.size());
-        for (Question q : questionOrder) {
-            List<Long> optionIds = new ArrayList<>(
-                    optionsByQuestion.getOrDefault(q.getId(), List.of())
-                            .stream()
-                            .map(QuestionOption::getId)
-                            .toList());
+        List<Long> questionIds = new ArrayList<>(seenQuestionIds);
+        if (shuffleQuestions) {
+            Collections.shuffle(questionIds, random);
+        }
+
+        List<PresentationEntry> entries = new ArrayList<>(questionIds.size());
+        for (Long qId : questionIds) {
+            List<Long> optionIds = new ArrayList<>(validatedOptionIdsByQuestion.get(qId));
             if (shuffleOptions) {
                 Collections.shuffle(optionIds, random);
             }
-            entries.add(new PresentationEntry(q.getId(), List.copyOf(optionIds)));
+            entries.add(new PresentationEntry(qId, List.copyOf(optionIds)));
         }
         return List.copyOf(entries);
     }

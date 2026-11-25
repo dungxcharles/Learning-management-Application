@@ -1,5 +1,7 @@
 package com.learnclass.quiz;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
@@ -69,6 +71,12 @@ class QuizShufflePresentationTest {
 
     @Autowired
     QuestionOptionRepository questionOptionRepository;
+
+    @Autowired
+    QuizAttemptRepository quizAttemptRepository;
+
+    @Autowired
+    ObjectMapper objectMapper;
 
     @Autowired
     JdbcTemplate jdbc;
@@ -248,6 +256,103 @@ class QuizShufflePresentationTest {
         for (Map<String, Object> q : oOnlyQuestions) {
             Long qId = ((Number) q.get("id")).longValue();
             assertEquals(Set.copyOf(expectedOOnlyOptions.get(qId)), Set.copyOf(extractOptionIds(q)));
+        }
+    }
+
+    @Test
+    void buildPresentationOrder_enforcesExactCompletenessAndIntegrity_QZ0502() {
+        Quiz quiz = seedPublishedQuizWithQuestions("Completeness Quiz", true, true, 5);
+        List<Question> orderedQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+        Map<Long, List<QuestionOption>> optionsByQuestion = new LinkedHashMap<>();
+        for (Question q : orderedQuestions) {
+            optionsByQuestion.put(q.getId(), questionOptionRepository.findByQuestionIdInOrderByIdAsc(List.of(q.getId())));
+        }
+
+        // Exact bijection & no duplicates across all 4 shuffle flag combinations
+        boolean[][] flagPairs = {{false, false}, {true, false}, {false, true}, {true, true}};
+        Set<Long> expectedQSet = orderedQuestions.stream().map(Question::getId).collect(Collectors.toSet());
+        for (boolean[] pair : flagPairs) {
+            List<QuizAttemptService.PresentationEntry> entries = QuizAttemptService.buildPresentationOrder(
+                    orderedQuestions, optionsByQuestion, pair[0], pair[1], new Random(123L));
+
+            List<Long> generatedQIds = entries.stream().map(QuizAttemptService.PresentationEntry::questionId).toList();
+            assertEquals(orderedQuestions.size(), generatedQIds.size());
+            assertEquals(expectedQSet, Set.copyOf(generatedQIds), "Generated question IDs must be an exact bijection");
+
+            for (QuizAttemptService.PresentationEntry entry : entries) {
+                List<Long> expectedOptIds = optionsByQuestion.get(entry.questionId())
+                        .stream().map(QuestionOption::getId).toList();
+                assertEquals(4, entry.optionIds().size());
+                assertEquals(4, Set.copyOf(entry.optionIds()).size(), "Option IDs must be distinct");
+                assertEquals(Set.copyOf(expectedOptIds), Set.copyOf(entry.optionIds()),
+                        "Generated option IDs must match the exact options of that question");
+            }
+        }
+
+        // Integrity guards: empty question list, duplicate question, incomplete options (<4), cross-question option, duplicate option
+        assertThrows(IllegalStateException.class, () -> QuizAttemptService.buildPresentationOrder(
+                List.of(), optionsByQuestion, false, false, new Random(1L)));
+
+        List<Question> duplicateQuestions = List.of(orderedQuestions.get(0), orderedQuestions.get(0));
+        assertThrows(IllegalStateException.class, () -> QuizAttemptService.buildPresentationOrder(
+                duplicateQuestions, optionsByQuestion, false, false, new Random(1L)));
+
+        Question firstQ = orderedQuestions.get(0);
+        Question secondQ = orderedQuestions.get(1);
+        List<QuestionOption> firstOpts = optionsByQuestion.get(firstQ.getId());
+        List<QuestionOption> secondOpts = optionsByQuestion.get(secondQ.getId());
+
+        Map<Long, List<QuestionOption>> missingOptionMap = new LinkedHashMap<>(optionsByQuestion);
+        missingOptionMap.put(firstQ.getId(), firstOpts.subList(0, 3));
+        assertThrows(IllegalStateException.class, () -> QuizAttemptService.buildPresentationOrder(
+                orderedQuestions, missingOptionMap, true, true, new Random(1L)));
+
+        Map<Long, List<QuestionOption>> duplicateOptionMap = new LinkedHashMap<>(optionsByQuestion);
+        duplicateOptionMap.put(firstQ.getId(), List.of(firstOpts.get(0), firstOpts.get(0), firstOpts.get(2), firstOpts.get(3)));
+        assertThrows(IllegalStateException.class, () -> QuizAttemptService.buildPresentationOrder(
+                orderedQuestions, duplicateOptionMap, true, true, new Random(1L)));
+
+        Map<Long, List<QuestionOption>> foreignOptionMap = new LinkedHashMap<>(optionsByQuestion);
+        foreignOptionMap.put(firstQ.getId(), List.of(firstOpts.get(0), firstOpts.get(1), firstOpts.get(2), secondOpts.get(0)));
+        assertThrows(IllegalStateException.class, () -> QuizAttemptService.buildPresentationOrder(
+                orderedQuestions, foreignOptionMap, true, true, new Random(1L)));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void startAttempt_persistsCompleteQuestionAndOptionIdLists_QZ0502() throws Exception {
+        Quiz quiz = seedPublishedQuizWithQuestions("Full Shuffled Attempt", true, true, 5);
+        List<Long> expectedQIds = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId())
+                .stream().map(Question::getId).toList();
+        Map<Long, List<Long>> expectedOptsByQ = loadExpectedOptionIds(quiz.getId());
+
+        ResponseEntity<Map> res = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(studentToken)), Map.class);
+        assertEquals(HttpStatus.OK, res.getStatusCode());
+
+        Long attemptId = ((Number) res.getBody().get("id")).longValue();
+        QuizAttempt saved = quizAttemptRepository.findById(attemptId).orElseThrow();
+
+        // 1. Verify persisted presentation_order JSONB has exact complete question & option ID lists
+        List<QuizAttemptService.PresentationEntry> persisted = objectMapper.readValue(
+                saved.getPresentationOrder(), new TypeReference<>() {});
+        List<Long> persistedQIds = persisted.stream().map(QuizAttemptService.PresentationEntry::questionId).toList();
+        assertEquals(expectedQIds.size(), persistedQIds.size());
+        assertEquals(Set.copyOf(expectedQIds), Set.copyOf(persistedQIds));
+        for (QuizAttemptService.PresentationEntry entry : persisted) {
+            List<Long> expectedOpts = expectedOptsByQ.get(entry.questionId());
+            assertNotNull(expectedOpts);
+            assertEquals(4, entry.optionIds().size());
+            assertEquals(Set.copyOf(expectedOpts), Set.copyOf(entry.optionIds()));
+        }
+
+        // 2. Verify HTTP payload matches the exact persisted question & option ID lists
+        List<Map<String, Object>> payloadQuestions = (List<Map<String, Object>>) res.getBody().get("questions");
+        assertEquals(persisted.size(), payloadQuestions.size());
+        for (int i = 0; i < persisted.size(); i++) {
+            assertEquals(persisted.get(i).questionId(), ((Number) payloadQuestions.get(i).get("id")).longValue());
+            assertEquals(persisted.get(i).optionIds(), extractOptionIds(payloadQuestions.get(i)));
         }
     }
 

@@ -529,3 +529,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-05.02` (tạo và kiểm đủ toàn vẹn danh sách ID câu hỏi & ID lựa chọn khi tạo Attempt), `QZ-05.03` (xác minh lưu `presentation_order` cùng lần tạo và resume không sinh lại), `QZ-05.04` (dựng payload & nhãn A/B/C/D theo vị trí, gửi `optionId` thực tế), `QZ-05.05` (đối chiếu sau tải lại & khi trộn tắt, không lộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
+
+
+---
+
+## QZ-05.02 — Tạo và kiểm toàn vẹn danh sách ID câu hỏi & ID lựa chọn khi tạo Attempt
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 01:02 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-05` / `QZ-05.02` (Giữ nguyên `QuizAttemptService.buildPresentationOrder(...)` thuần hàm, nhận `Random` để kiểm thử xác định; bổ sung kiểm toàn vẹn đầu vào/đầu ra: từ chối đề rỗng, trùng `questionId`, câu thiếu/sai số lượng 4 lựa chọn, trùng `optionId`, hoặc lựa chọn thuộc câu hỏi khác — đảm bảo danh sách sinh ra khớp song ánh 1-1 đủ toàn bộ câu hỏi và 4 lựa chọn của từng câu).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (siết kiểm toàn vẹn trong `buildPresentationOrder(...)`: non-null `random`, ≥1 câu hỏi, `questionId` không trùng, mỗi câu có đúng 4 `optionId` khác nhau thuộc đúng câu hỏi đó)
+  - `backend/src/test/java/com/learnclass/quiz/QuizShufflePresentationTest.java`:
+    - `buildPresentationOrder_enforcesExactCompletenessAndIntegrity_QZ0502`: kiểm song ánh đủ ID câu & 4 ID lựa chọn không trùng trên cả 4 tổ hợp cờ trộn với `new Random(123L)`, đồng thời kiểm đủ 5 nhánh lỗi toàn vẹn (rỗng, trùng câu, thiếu lựa chọn, trùng lựa chọn, lựa chọn lẫn từ câu khác).
+    - `startAttempt_persistsCompleteQuestionAndOptionIdLists_QZ0502`: kiểm tích hợp `POST /api/v1/quizzes/{id}/attempts` (bật cả 2 cờ trộn) rằng `presentation_order` JSONB lưu trong DB và payload HTTP trả về đều khớp đủ toàn bộ ID câu hỏi và 4 ID lựa chọn của đề.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-02`, `QZ-03`, `QZ-05`, `AC-QZ-05`, `§8.1`, `plans/sprint-2/qz-05-shuffle-presentation.md` (`QZ-05.02`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Danh sách ID câu và ID 4 lựa chọn sinh ra luôn đủ đúng, không thiếu/thừa/trùng trên mọi tổ hợp trộn; dữ liệu hỏng bị chặn sớm bằng `IllegalStateException`; không hồi quy 148 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **150/150 PASS** (4/4 trong `QuizShufflePresentationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-05.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-05.03` (xác minh lưu `presentation_order` cùng lần tạo Attempt và yêu cầu tiếp tục không sinh lại thứ tự), `QZ-05.04` (dựng payload & nhãn A/B/C/D theo vị trí, gửi `optionId` thực tế), `QZ-05.05` (đối chiếu sau tải lại & khi trộn tắt, không lộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
