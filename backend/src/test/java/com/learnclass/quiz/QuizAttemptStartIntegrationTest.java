@@ -23,11 +23,18 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.time.Instant;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * QZ-04.01 integration tests — POST /api/v1/quizzes/{quizId}/attempts (kiểm lớp, Joined At <= Deadline và PUBLISHED).
+ * QZ-04.01 & QZ-04.02 integration tests — POST /api/v1/quizzes/{quizId}/attempts
+ * (kiểm lớp, Joined At <= Deadline, PUBLISHED và khóa giao dịch PESSIMISTIC_WRITE dùng chung với QuizService & ClassService).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class QuizAttemptStartIntegrationTest {
@@ -57,8 +64,15 @@ class QuizAttemptStartIntegrationTest {
     QuizAttemptRepository quizAttemptRepository;
 
     @Autowired
+    QuizAttemptService quizAttemptService;
+
+    @Autowired
+    org.springframework.transaction.support.TransactionTemplate transactionTemplate;
+
+    @Autowired
     JdbcTemplate jdbc;
 
+    private Clazz clazz;
     private String teacherToken;
     private String eligibleStudentToken;
     private String exactBoundaryStudentToken;
@@ -87,7 +101,7 @@ class QuizAttemptStartIntegrationTest {
         User exactEq = userRepository.findByUsername("qz04_student_eq").orElseThrow();
         User late = userRepository.findByUsername("qz04_student_late").orElseThrow();
 
-        Clazz clazz = classRepository.save(new Clazz("Attempt Class", "Desc", "QZ0401", teacher.getId()));
+        clazz = classRepository.save(new Clazz("Attempt Class", "Desc", "QZ0401", teacher.getId()));
 
         Instant deadline = Instant.now().plusSeconds(3600);
         draftQuiz = quizRepository.saveAndFlush(
@@ -186,5 +200,64 @@ class QuizAttemptStartIntegrationTest {
                 HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
         assertEquals(HttpStatus.OK, eqRes.getStatusCode());
         assertEquals(true, eqRes.getBody().get("eligible"));
+    }
+
+    @Test
+    void startAttempt_afterStudentLeavesOrRemoved_rejected403_andHoldsSharedRowLocks_QZ0402() throws Exception {
+        // 1. After Student leaves class, start attempt is immediately rejected (403)
+        ResponseEntity<Map> leaveRes = rest.exchange(
+                base() + "/classes/" + clazz.getId() + "/leave",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
+        assertEquals(HttpStatus.OK, leaveRes.getStatusCode());
+
+        ResponseEntity<Map> afterLeave = rest.exchange(
+                base() + "/quizzes/" + publishedQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(exactBoundaryStudentToken)), Map.class);
+        assertEquals(HttpStatus.FORBIDDEN, afterLeave.getStatusCode());
+
+        // 2. Verify PESSIMISTIC_WRITE locks on BOTH `quiz` and `class_member` serialize concurrent ClassService leave
+        User eligibleUser = userRepository.findByUsername("qz04_student_ok").orElseThrow();
+        CountDownLatch locksAcquired = new CountDownLatch(1);
+        CountDownLatch releaseLock = new CountDownLatch(1);
+        AtomicBoolean leaveCompletedBeforeRelease = new AtomicBoolean(false);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> holder = pool.submit(() -> transactionTemplate.executeWithoutResult(status -> {
+                quizAttemptService.lockStartContext(publishedQuiz.getId(), eligibleUser);
+                locksAcquired.countDown();
+                try {
+                    assertTrue(releaseLock.await(5, TimeUnit.SECONDS));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }));
+
+            assertTrue(locksAcquired.await(5, TimeUnit.SECONDS));
+
+            // Concurrent leave on the same class_member must wait for the PESSIMISTIC_WRITE lock
+            Future<ResponseEntity<Map>> concurrentLeave = pool.submit(() -> {
+                ResponseEntity<Map> r = rest.exchange(
+                        base() + "/classes/" + clazz.getId() + "/leave",
+                        HttpMethod.POST, new HttpEntity<>(authHeaders(eligibleStudentToken)), Map.class);
+                if (releaseLock.getCount() > 0) {
+                    leaveCompletedBeforeRelease.set(true);
+                }
+                return r;
+            });
+
+            // Wait briefly to confirm concurrentLeave is blocked on the row lock
+            Thread.sleep(250);
+            assertFalse(concurrentLeave.isDone(), "Concurrent leave should block on class_member PESSIMISTIC_WRITE lock");
+
+            releaseLock.countDown();
+            holder.get(5, TimeUnit.SECONDS);
+            ResponseEntity<Map> leaveResult = concurrentLeave.get(5, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.OK, leaveResult.getStatusCode());
+            assertFalse(leaveCompletedBeforeRelease.get());
+        } finally {
+            releaseLock.countDown();
+            pool.shutdownNow();
+        }
     }
 }

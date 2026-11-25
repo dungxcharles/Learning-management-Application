@@ -12,14 +12,20 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.Map;
 
 /**
- * QuizAttempt lifecycle service — Spec §7.4 (QZ-04..QZ-10), §5.2, §5.5 (CL-06).
+ * QuizAttempt lifecycle service — Spec §7.4 (QZ-04..QZ-10), §5.2, §5.5 (CL-06), §11.3, §11.5.
  *
- * QZ-04.01: Cổng kiểm tư cách Student, thành viên lớp, trạng thái PUBLISHED và điều kiện
- * `joined_at <= deadline` (CL-06) trước khi tạo Attempt.
- * Giao dịch khóa chung (quiz + class_member) sẽ chốt ở QZ-04.02 và tạo Attempt ở QZ-04.03–04.04.
+ * QZ-04.01 & QZ-04.02:
+ *  - Trong một `@Transactional`, khóa đồng thời theo thứ tự nhất quán (không deadlock):
+ *    (1) `quizRepository.lockById(quizId)` (`PESSIMISTIC_WRITE` — đồng bộ với `QuizService` §11 case 3)
+ *    (2) `classMemberRepository.lockByClassIdAndStudentId(classId, studentId)` (`PESSIMISTIC_WRITE` — đồng bộ với `ClassService` CL-04.03 / §11 case 5)
+ *  - Kiểm tra lại `PUBLISHED` và `joined_at <= deadline` sau khi đã giữ cả hai khóa để không tạo Attempt
+ *    từ dữ liệu lớp hoặc đề đã mất hiệu lực.
+ *  - Tạo Attempt với `Start Time`/`Effective End Time` sẽ chốt ở QZ-04.03–QZ-04.04.
  */
 @Service
 public class QuizAttemptService {
+
+    record LockedStartContext(Quiz quiz, ClassMember member) {}
 
     private final QuizRepository quizRepository;
     private final ClassMemberRepository classMemberRepository;
@@ -30,28 +36,29 @@ public class QuizAttemptService {
         this.classMemberRepository = classMemberRepository;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public Map<String, Object> startOrResume(Long quizId) {
         User user = CurrentUser.get();
-        Quiz quiz = validateStartEligibility(quizId, user);
-        return Map.of("quizId", quiz.getId(), "eligible", true);
+        LockedStartContext ctx = lockStartContext(quizId, user);
+        return Map.of("quizId", ctx.quiz().getId(), "eligible", true);
     }
 
     /**
-     * QZ-04.01: Kiểm tra đầy đủ điều kiện đầu vào trước khi tạo/tiếp tục lượt làm bài:
+     * QZ-04.01 & QZ-04.02: Khóa `quiz` rồi khóa `class_member` (PESSIMISTIC_WRITE), sau đó kiểm tra lại
+     * trạng thái mới nhất trong DB:
      *  1. Vai trò phải là STUDENT (403 — Spec §4.2).
-     *  2. Quiz tồn tại (404).
-     *  3. Student đang là thành viên lớp của Quiz (403).
-     *  4. Quiz ở trạng thái PUBLISHED (DRAFT → 404, đồng nhất QZ-01.03).
+     *  2. Lock `quiz` (404 nếu không tồn tại).
+     *  3. Lock `class_member` (403 nếu không còn là thành viên lớp).
+     *  4. Quiz phải ở trạng thái PUBLISHED (DRAFT → 404, đồng nhất QZ-01.03).
      *  5. CL-06 (§5.5): `joined_at <= deadline` (vào lớp sau hạn → 403 QUIZ_NOT_ELIGIBLE).
      */
-    Quiz validateStartEligibility(Long quizId, User user) {
+    LockedStartContext lockStartContext(Long quizId, User user) {
         if (user.getRole() != Role.STUDENT) {
             throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được làm Quiz");
         }
-        Quiz quiz = quizRepository.findById(quizId)
+        Quiz quiz = quizRepository.lockById(quizId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
-        ClassMember member = classMemberRepository.findByClassIdAndStudentId(quiz.getClassId(), user.getId())
+        ClassMember member = classMemberRepository.lockByClassIdAndStudentId(quiz.getClassId(), user.getId())
                 .orElseThrow(() -> new BusinessException(403, "FORBIDDEN", "Bạn không phải thành viên của lớp này"));
         if (quiz.getStatus() != QuizStatus.PUBLISHED) {
             throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
@@ -59,6 +66,6 @@ public class QuizAttemptService {
         if (quiz.getDeadline() != null && member.getJoinedAt().isAfter(quiz.getDeadline())) {
             throw new BusinessException(403, "QUIZ_NOT_ELIGIBLE", "Bạn tham gia lớp sau hạn nộp của Quiz này");
         }
-        return quiz;
+        return new LockedStartContext(quiz, member);
     }
 }

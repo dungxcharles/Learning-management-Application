@@ -392,3 +392,25 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-04.02` (chốt giao dịch khóa đồng thời `quiz` + `class_member` theo §11 case 3 & `CL-04.03`), `QZ-04.03` (tạo Attempt với `Start Time` & `Effective End Time = min(Deadline, Start + TimeLimit)`), `QZ-04.04` (ràng buộc duy nhất + idempotent 2 tab), `QZ-04.05` (định tuyến trạng thái/thời gian còn lại): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
+
+---
+
+## QZ-04.02 — Chốt giao dịch khóa chung `quiz` + `class_member` (`PESSIMISTIC_WRITE`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:54 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-04` / `QZ-04.02` (Chốt giao dịch `@Transactional` khóa đồng thời theo thứ tự cố định: `quizRepository.lockById` → `classMemberRepository.lockByClassIdAndStudentId` không deadlock với `QuizService` và `ClassService`, sau đó kiểm lại `PUBLISHED` và `joined_at <= deadline` dưới khóa).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (chuyển `startOrResume` sang `@Transactional`, thay bằng `lockStartContext(quizId, user)` giữ `PESSIMISTIC_WRITE` trên `quiz` trước rồi `class_member`, kiểm lại `PUBLISHED` và `CL-06` sau khi giữ cả hai khóa)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAttemptStartIntegrationTest.java` (thêm `startAttempt_afterStudentLeavesOrRemoved_rejected403_andHoldsSharedRowLocks_QZ0402`: kiểm tra Student vừa rời lớp bị chặn `403`, đồng thời xác minh bằng đa luồng rằng `lockStartContext` thực sự giữ khóa `PESSIMISTIC_WRITE` làm `POST /classes/{id}/leave` chờ tuần tự cho đến khi giao dịch kết thúc)
+  - `docs/api.md` (cập nhật mô tả khóa `PESSIMISTIC_WRITE` trên `quiz` và `class_member` của `POST /quizzes/{id}/attempts`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-04`, `§11` case 3, `§11` case 5, bàn giao `CL-04.03` và `QZ-02.03`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Student sau khi rời lớp không vượt qua được cổng bắt đầu (`403`); khóa `PESSIMISTIC_WRITE` trên `quiz` và `class_member` tuần tự hóa an toàn với `ClassService`/`QuizService` không deadlock.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **141/141 PASS** (4/4 trong `QuizAttemptStartIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-04.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-04.03` (tạo bản ghi `QuizAttempt` với `startTime = Instant.now()`, `effectiveEndTime = min(deadline, startTime + timeLimit)` và chặn bắt đầu sau hạn `400 DEADLINE_EXCEEDED`), `QZ-04.04` (ràng buộc duy nhất + idempotent 2 tab + chặn làm lại lượt `SUBMITTED`), `QZ-04.05` (định tuyến trạng thái & frontend): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
