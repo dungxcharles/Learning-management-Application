@@ -174,3 +174,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `QZ-02.04` (nối giao diện soạn đề frontend): chưa triển khai.
   - Điều kiện tiếp tục: Người phụ trách review và duyệt `QZ-02.02` trước khi triển khai `QZ-02.03`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizQuestionsIntegrationTest.txt`.
+
+---
+
+## QZ-02.03 — Kiểm quyền và khóa ghi câu hỏi khi đã có Attempt (`409 QUIZ_LOCKED`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 19:36 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-02` / `QZ-02.03` (Bảo vệ điểm ghi câu hỏi `PUT /api/v1/quizzes/{id}/questions` dưới khóa `PESSIMISTIC_WRITE` trên dòng `quiz`, từ chối `409 QUIZ_LOCKED` khi đã có ≥1 bản ghi `quiz_attempt`, sẵn sàng đồng bộ với `QZ-04` và tái sử dụng cho `QZ-11`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (inject `JdbcTemplate`, thêm `requireUnlockedForStructureEdit(quizId)` gọi ngay sau `quizRepository.lockById` + `requireOwner` trong `replaceQuestions`; trả `409 QUIZ_LOCKED` nếu có ≥1 `quiz_attempt`, giữ nguyên câu hỏi hiện hành; ghi rõ bàn giao `QZ-04` phải khóa dòng `quiz` bằng `lockById` trước khi insert `quiz_attempt` theo §11 case 3)
+  - `backend/src/test/java/com/learnclass/quiz/QuizQuestionsIntegrationTest.java` (thêm `replaceQuestions_whenQuizHasAttempt_returns409QuizLocked_andPreservesQuestions`: xác minh Quiz `PUBLISHED` có 0 attempt vẫn sửa được `200`, khi có 1 `quiz_attempt` thì `PUT` trả `409 QUIZ_LOCKED`, `GET` vẫn trả `200` và dữ liệu cũ giữ nguyên 100%)
+  - `docs/api.md` (cập nhật mô tả khóa `PESSIMISTIC_WRITE` và mã lỗi `409 QUIZ_LOCKED` cho `PUT /quizzes/{id}/questions`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-02`, `QZ-11`, `§5.4`, `§11` case 3 và `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Quiz `PUBLISHED` với 0 attempt cho phép sửa câu hỏi (`200`); khi có ≥1 `quiz_attempt` thì `PUT /quizzes/{id}/questions` bị từ chối `409 QUIZ_LOCKED` và không làm thay đổi câu hỏi/lựa chọn hiện có; `GET /quizzes/{id}/questions` vẫn hoạt động cho Teacher chủ lớp.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **130/130 PASS** (129 cũ + 1 mới trong `QuizQuestionsIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-02.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Ca cạnh tranh thật (§11 case 3: Teacher bấm lưu câu hỏi đúng lúc Student bấm bắt đầu Quiz): **Chưa chạy** — cần luồng `POST /quizzes/{id}/attempts` ở `QZ-04` (phải cùng khóa `quizRepository.lockById`).
+  - `QZ-02.04` (nối giao diện soạn đề frontend `QuizzesTab` + `quizService` với kiểm lỗi từng câu): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizQuestionsIntegrationTest.txt`.

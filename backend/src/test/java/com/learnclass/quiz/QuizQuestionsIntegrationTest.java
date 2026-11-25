@@ -97,6 +97,8 @@ class QuizQuestionsIntegrationTest {
     }
 
     private void cleanDb() {
+        jdbc.update("DELETE FROM quiz_answer");
+        jdbc.update("DELETE FROM quiz_attempt");
         jdbc.update("DELETE FROM question_option");
         jdbc.update("DELETE FROM question");
         jdbc.update("DELETE FROM quiz");
@@ -380,5 +382,56 @@ class QuizQuestionsIntegrationTest {
         List<Question> stillThere = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(draftQuiz.getId());
         assertEquals(1, stillThere.size());
         assertEquals("Published Q1", stillThere.get(0).getContent());
+    }
+
+    @Test
+    void replaceQuestions_whenQuizHasAttempt_returns409QuizLocked_andPreservesQuestions() {
+        // Seed 1 question and publish quiz
+        ResponseEntity<List<Map<String, Object>>> seed = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId() + "/questions",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("questions", List.of(validQuestion("Locked Q1", 2))), authHeaders(ownerToken)),
+                new ParameterizedTypeReference<>() {});
+        assertEquals(HttpStatus.OK, seed.getStatusCode());
+
+        draftQuiz.setStatus(QuizStatus.PUBLISHED);
+        draftQuiz.setDeadline(Instant.now().plusSeconds(3600));
+        draftQuiz.setTimeLimit(30);
+        quizRepository.saveAndFlush(draftQuiz);
+
+        // With 0 attempts, PUBLISHED quiz is still unlocked and editable (QZ-11 case 1)
+        ResponseEntity<List<Map<String, Object>>> unlockedEdit = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId() + "/questions",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("questions", List.of(validQuestion("Edited Before Attempt", 1))), authHeaders(ownerToken)),
+                new ParameterizedTypeReference<>() {});
+        assertEquals(HttpStatus.OK, unlockedEdit.getStatusCode());
+        assertEquals("Edited Before Attempt", unlockedEdit.getBody().get(0).get("content"));
+
+        // Insert a quiz_attempt (IN_PROGRESS) -> quiz is now locked
+        User student = userRepository.findByUsername("qz0202_student").orElseThrow();
+        Instant now = Instant.now();
+        jdbc.update(
+                "INSERT INTO quiz_attempt (quiz_id, student_id, start_time, effective_end_time, status, presentation_order) " +
+                "VALUES (?, ?, ?, ?, 'IN_PROGRESS', '[]'::jsonb)",
+                draftQuiz.getId(), student.getId(), java.sql.Timestamp.from(now), java.sql.Timestamp.from(now.plusSeconds(1800)));
+
+        ResponseEntity<Map> lockedRes = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId() + "/questions",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("questions", List.of(validQuestion("Should Fail", 0))), authHeaders(ownerToken)),
+                Map.class);
+        assertEquals(HttpStatus.CONFLICT, lockedRes.getStatusCode());
+        assertEquals("QUIZ_LOCKED", lockedRes.getBody().get("errorCode"));
+
+        // Teacher can still read questions (GET 200) and previous content is untouched
+        ResponseEntity<List<Map<String, Object>>> afterLock = rest.exchange(
+                base() + "/quizzes/" + draftQuiz.getId() + "/questions",
+                HttpMethod.GET,
+                new HttpEntity<>(authHeaders(ownerToken)),
+                new ParameterizedTypeReference<>() {});
+        assertEquals(HttpStatus.OK, afterLock.getStatusCode());
+        assertEquals(1, afterLock.getBody().size());
+        assertEquals("Edited Before Attempt", afterLock.getBody().get(0).get("content"));
     }
 }
