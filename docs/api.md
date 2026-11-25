@@ -75,6 +75,10 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 
 `POST /classes/{id}/quizzes` is owner-only (acquires `PESSIMISTIC_WRITE` lock on `classes` per `CL-05.02`). It accepts JSON `{ title, description?, deadline?, timeLimit?, shuffleQuestions?, shuffleOptions? }`: only `title` (3–200 chars after trim) is required for `DRAFT`; `description` (≤ 5,000 chars) and `timeLimit` (1–180 minutes when provided) are validated, and `shuffleQuestions`/`shuffleOptions` default to `false`. On `201 Created`, it returns `{ id, classId, title, description, status: "DRAFT", deadline, timeLimit, shuffleQuestions, shuffleOptions, createdAt }`.
 
+`GET /classes/{id}/quizzes` returns the class's quizzes ordered by `createdAt DESC, id DESC`. The class owner sees both `DRAFT` and `PUBLISHED` quizzes; enrolled Student members see only `PUBLISHED` quizzes (drafts are filtered out at the query level). Unauthenticated requests return `401`, non-members/other Teachers receive `403`, and missing classes return `404`.
+
+`GET /quizzes/{id}` returns quiz detail for the class owner (`DRAFT` and `PUBLISHED`) or an enrolled Student member (`PUBLISHED` only; opening a `DRAFT` quiz as a Student returns `404`). Non-members/other Teachers receive `403`, unauthenticated requests return `401`, and missing quizzes return `404`.
+
 ### AS — assignment
 | Method | Path | Summary |
 | :--- | :--- | :--- |

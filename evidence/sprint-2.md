@@ -51,3 +51,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `TC-QZ-01-01` (Teacher xem/mở sửa và Student không thấy hoặc mở được bản nháp): **Chưa chạy đủ** — cần tách truy vấn `GET` theo vai trò ở `QZ-01.03`.
   - Điều kiện tiếp tục: Người phụ trách duyệt `QZ-01.02` và cho phép triển khai `QZ-01.03`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizCreateDraftIntegrationTest.txt`.
+
+---
+
+## QZ-01.03 — Tách truy vấn Teacher và Student (`GET /classes/{id}/quizzes`, `GET /quizzes/{id}`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 18:01 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-01` / `QZ-01.03` (Tách truy vấn danh sách và chi tiết Quiz theo vai trò; mọi route phía Student lọc bỏ `DRAFT` trước khi trả dữ liệu).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (thêm `listByClass`, `getDetail`, inject `ClassMemberRepository`; Teacher chủ lớp thấy cả `DRAFT`/`PUBLISHED`; Student thành viên chỉ thấy `PUBLISHED` ở tầng query và nhận `404` khi mở trực tiếp `DRAFT`; ngoài lớp/vai trò sai nhận `403`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizController.java` (thêm `GET /classes/{classId}/quizzes` và `GET /quizzes/{quizId}`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizReadVisibilityIntegrationTest.java` (4 integration tests trên server thật `RANDOM_PORT`: list theo role + thứ tự giảm dần + không lẫn lớp, detail Teacher/Student + chặn Student mở `DRAFT`, kiểm quyền `401`/`403`/`404` không lộ dữ liệu)
+  - `docs/api.md` (bổ sung mô tả hợp đồng `GET /classes/{id}/quizzes` và `GET /quizzes/{id}`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-01`, `AC-QZ-01`, `AC-AU-04`, `§4.2`, `§10.2` và `TC-QZ-01-01`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên PostgreSQL 16 (`learnclass-postgres`, `localhost:5432`).
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Teacher chủ lớp thấy cả `DRAFT` và `PUBLISHED` theo thứ tự `createdAt DESC, id DESC` và mở được chi tiết cả hai; Student thành viên chỉ thấy `PUBLISHED` trong danh sách, mở `PUBLISHED` trả `200`, mở trực tiếp `DRAFT` trả `404` không lộ dữ liệu; chưa đăng nhập `401`, Teacher khác / Student ngoài lớp `403`, lớp/Quiz không tồn tại `404`.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **121/121 PASS** (117 cũ + 4 mới `QuizReadVisibilityIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-01.03`: **PASS · Đạt** (phần backend `QZ-01` và `TC-QZ-01-01` về tạo/xem/chặn `DRAFT` đã kiểm chứng).
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-01.04` (nối form tạo và danh sách Quiz của Teacher trên frontend với API thật): chưa triển khai — chờ duyệt bước tiếp theo.
+  - Lưu ý: Lọc Quiz đã quá hạn với học sinh vào lớp muộn (`joined_at <= deadline`) thuộc `CL-06` sau khi có `QZ-04`.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizReadVisibilityIntegrationTest.txt`.

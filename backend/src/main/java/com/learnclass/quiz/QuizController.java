@@ -6,8 +6,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 /**
- * QZ module REST controller — /api/v1/classes/{classId}/quizzes (docs/api.md, Spec §7.4).
+ * QZ module REST controller — /api/v1/classes/{classId}/quizzes, /api/v1/quizzes/{quizId} (docs/api.md, Spec §7.4).
  */
 @RestController
 public class QuizController {
@@ -18,6 +20,12 @@ public class QuizController {
         this.quizService = quizService;
     }
 
+    /** QZ-01: Danh sách Quiz theo lớp (Teacher thấy cả DRAFT; Student chỉ thấy PUBLISHED). */
+    @GetMapping("/classes/{classId}/quizzes")
+    public List<QuizResponse> listByClass(@PathVariable Long classId) {
+        return quizService.listByClass(classId);
+    }
+
     /** QZ-01: Teacher chủ lớp tạo Quiz nháp (DRAFT). */
     @PostMapping("/classes/{classId}/quizzes")
     public ResponseEntity<QuizResponse> createDraft(
@@ -25,5 +33,11 @@ public class QuizController {
             @RequestBody(required = false) CreateQuizRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(quizService.createDraft(classId, request));
+    }
+
+    /** QZ-01: Chi tiết Quiz (Teacher xem được DRAFT/PUBLISHED; Student chỉ xem được PUBLISHED). */
+    @GetMapping("/quizzes/{quizId}")
+    public QuizResponse getDetail(@PathVariable Long quizId) {
+        return quizService.getDetail(quizId);
     }
 }
