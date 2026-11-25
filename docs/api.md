@@ -85,6 +85,8 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 
 `POST /quizzes/{id}/publish` is Teacher class-owner only (`401` unauthenticated, `403` Student/non-owner, `404` missing quiz). It locks the `quiz` row (`PESSIMISTIC_WRITE`), rejects non-`DRAFT` quizzes with `409 QUIZ_ALREADY_PUBLISHED`, and validates both publish configuration (`title` 3–200 chars, `deadline` strictly in the future against server UTC time, `timeLimit` 1–180 minutes, ≥ 1 question) and every persisted question (`questions[i].content` 1–2,000 chars, exact 4 non-empty `questions[i].options[j].content` 1–500 chars, exact 1 `isCorrect` option `questions[i].correctOption`), returning `400 VALIDATION_ERROR` with all failing keys in a single `fieldErrors` map while keeping the quiz `DRAFT`. When valid, it transitions the quiz to `PUBLISHED` transactionally and returns `200 OK` with the updated `QuizResponse` (including `questionCount`).
 
+`POST /quizzes/{id}/attempts` is Student-only (`401` unauthenticated, `403` Teacher or non-member Student, `404` missing or `DRAFT` quiz). Enforces `CL-06` (`joined_at <= deadline`; late joiners receive `403 QUIZ_NOT_ELIGIBLE`).
+
 ### AS — assignment
 | Method | Path | Summary |
 | :--- | :--- | :--- |

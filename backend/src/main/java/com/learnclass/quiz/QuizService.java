@@ -13,7 +13,6 @@ import com.learnclass.quiz.dto.QuizResponse;
 import com.learnclass.quiz.dto.UpdateQuestionsRequest;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,22 +41,22 @@ public class QuizService {
     private final QuizRepository quizRepository;
     private final QuestionRepository questionRepository;
     private final QuestionOptionRepository questionOptionRepository;
+    private final QuizAttemptRepository quizAttemptRepository;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
-    private final JdbcTemplate jdbcTemplate;
 
     public QuizService(QuizRepository quizRepository,
                        QuestionRepository questionRepository,
                        QuestionOptionRepository questionOptionRepository,
+                       QuizAttemptRepository quizAttemptRepository,
                        ClassRepository classRepository,
-                       ClassMemberRepository classMemberRepository,
-                       JdbcTemplate jdbcTemplate) {
+                       ClassMemberRepository classMemberRepository) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
+        this.quizAttemptRepository = quizAttemptRepository;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
-        this.jdbcTemplate = jdbcTemplate;
     }
 
     // ================= QZ-01 =================
@@ -354,15 +353,9 @@ public class QuizService {
      * QZ-02.03 / QZ-11 (§5.4, §11 case 3): Kiểm tra lại trạng thái mới nhất trong DB dưới khóa
      * PESSIMISTIC_WRITE trên dòng `quiz` (`quizRepository.lockById`). Khi đã có ≥1 bản ghi
      * `quiz_attempt`, khóa chỉnh sửa cấu trúc câu hỏi và trả `409 QUIZ_LOCKED`.
-     *
-     * Bàn giao QZ-04: luồng bắt đầu làm bài (`POST /quizzes/{id}/attempts`) PHẢI khóa dòng `quiz`
-     * bằng `quizRepository.lockById` trong cùng transaction trước khi insert `quiz_attempt` để đồng bộ
-     * tuần tự với điểm ghi này. (Sẽ chuyển sang `QuizAttemptRepository` khi entity có ở QZ-04.)
      */
     private void requireUnlockedForStructureEdit(Long quizId) {
-        Integer count = jdbcTemplate.queryForObject(
-                "SELECT COUNT(*) FROM quiz_attempt WHERE quiz_id = ?", Integer.class, quizId);
-        if (count != null && count > 0) {
+        if (quizAttemptRepository.existsByQuizId(quizId)) {
             throw new BusinessException(409, "QUIZ_LOCKED",
                     "Quiz đã có học sinh bắt đầu làm, không thể chỉnh sửa câu hỏi");
         }

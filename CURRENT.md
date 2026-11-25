@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-25 20:30 (UTC+07:00)
+- **Cập nhật:** 2026-11-25 20:47 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**. `QZ-03.01`..`QZ-03.05` đã xong phần automated (137/137 backend + frontend build PASS, chưa commit `QZ-03.05`); **case `QZ-03` CHƯA chốt PASS — chờ nghiệm thu trình duyệt `TC-QZ-03-01`/`TC-QZ-03-02`**.
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**, **`QZ-03` PASS**. **`QZ-04.01` PASS** (140/140 trên `learnclass_test`, chưa commit, chờ duyệt trước khi sang `QZ-04.02`).
 
 ## Ngữ cảnh cần đọc
 
@@ -46,9 +46,12 @@
 - **`QZ-03.02` — PASS (2026-11-25 20:10 UTC+07:00, nhánh `feature/quiz`):** Kiểm cấu hình giao bài (`title`, `deadline` tương lai theo giờ server UTC `Instant.now()`, `timeLimit` 1–180, số câu ≥1), gom toàn bộ lỗi vào 1 map `fieldErrors` trả `400 VALIDATION_ERROR` và giữ `DRAFT` (`TC-QZ-03-02` PASS). Evidence: [evidence/sprint-2.md — QZ-03.02](evidence/sprint-2.md#qz-0302--kiểm-hạn-tương-lai-thời-lượng-và-số-câu-khi-giao-quiz-tc-qz-03-02).
 - **`QZ-03.03` — PASS (2026-11-25 20:17 UTC+07:00, nhánh `feature/quiz`):** Kiểm 4 lựa chọn khác rỗng + đúng 1 đáp án đúng trên từng câu trong DB khi publish (`TC-QZ-02-02` PASS). Evidence: [evidence/sprint-2.md — QZ-03.03](evidence/sprint-2.md#qz-0303--kiểm-bốn-lựa-chọn-và-một-đáp-án-đúng-trên-từng-câu-khi-giao-quiz-tc-qz-02-02).
 - **`QZ-03.04` — PASS (2026-11-25 20:23 UTC+07:00, nhánh `feature/quiz`):** Chuyển `DRAFT → PUBLISHED` trong giao dịch `POST /quizzes/{id}/publish`, bổ sung `questionCount` vào `QuizResponse` bằng 1 query `GROUP BY` không N+1. Evidence: [evidence/sprint-2.md — QZ-03.04](evidence/sprint-2.md#qz-0304--chuyển-trạng-thái-draft--published-trong-giao-dịch-và-bổ-sung-questioncount).
-- **`QZ-03.05` — PASS automated (2026-11-25 20:30 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Bổ sung `PUT /api/v1/quizzes/{id}` (cập nhật metadata nháp/quiz chưa khóa 0 attempt), nối thật `quizService.updateQuiz` & `publishQuiz`, hiển thị `questionCount` trên dòng danh sách (đóng deferred item `QZ-02.04`) và ánh xạ lỗi validation `400`/`409`. Kiểm chứng: `mvn -f backend/pom.xml clean test` **137/137 PASS**, `npm --prefix frontend run build` **PASS** (171 modules), `test:documents` **4/4 PASS**. Browser acceptance `TC-QZ-03-01`/`TC-QZ-03-02`: **Chưa chạy — chờ người duyệt**. Evidence: [evidence/sprint-2.md — QZ-03.05](evidence/sprint-2.md#qz-0305--nối-nút-giao-cập-nhật-metadata-nháp-và-hiển-thị-questioncount-backend--frontend).
-- **Bàn giao kỹ thuật cho `QZ-04`:** `POST /quizzes/{id}/attempts` phải khóa `quizRepository.lockById(quizId)` (đồng bộ §11 case 3) và `classMemberRepository.lockByClassIdAndStudentId` (đồng bộ `CL-04.03`) trong cùng transaction trước khi insert `quiz_attempt`, đồng thời chuyển `requireUnlockedForStructureEdit` từ `JdbcTemplate` sang `QuizAttemptRepository`.
+- **`QZ-03.05` & case `QZ-03` — PASS:** Bổ sung `PUT /api/v1/quizzes/{id}`, nối thật `quizService.updateQuiz` & `publishQuiz`, hiển thị `questionCount` trên danh sách. Người duyệt xác nhận chốt **case `QZ-03` PASS**. Evidence: [evidence/sprint-2.md — QZ-03](evidence/sprint-2.md#qz-03--duyệt-và-đóng-case-qz-0301qz-0305).
+- **`QZ-04.01` — PASS (2026-11-25 20:47 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Ánh xạ `QuizAttempt` (`JSONB` + `UNIQUE`) + `QuizAttemptRepository`, chuyển `QuizService.requireUnlockedForStructureEdit` sang `QuizAttemptRepository`, dựng cổng kiểm `POST /quizzes/{id}/attempts` (`STUDENT`, thành viên lớp, `PUBLISHED`, `joined_at <= deadline` per `CL-06`). Kiểm chứng `mvn -f backend/pom.xml clean test`: **140/140 PASS** (3/3 `QuizAttemptStartIntegrationTest`). Evidence: [evidence/sprint-2.md — QZ-04.01](evidence/sprint-2.md#qz-0401--ánh-xạ-quizattempt-và-cổng-kiểm-lớp-joined-at--deadline-published).
+- **Deferred issues ghi nhận cho bước sau:**
+  - `QuizService.updateMetadata` hiện yêu cầu `deadline > now` trên Quiz `PUBLISHED` chưa khóa (0 attempt); cần rà lại theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn) ở **`QZ-11` (Sprint 3)**.
+- **Bàn giao kỹ thuật cho `QZ-04.02`:** Khóa đồng thời `quizRepository.lockById(quizId)` (§11 case 3) và `classMemberRepository.lockByClassIdAndStudentId` (`CL-04.03`) theo thứ tự nhất quán trong cùng transaction trước khi tạo `quiz_attempt`.
 
 ## Next action
 
-Chờ người phụ trách review `QZ-03.05` và xác nhận nghiệm thu trình duyệt **`TC-QZ-03-01` / `TC-QZ-03-02`** để chốt case `QZ-03` PASS trước khi bắt đầu **`QZ-04.01`**.
+Chờ người phụ trách review và duyệt **`QZ-04.01`** trước khi tiếp tục **`QZ-04.02`** (chốt giao dịch tạo lượt dùng chung với khóa sửa Quiz `quizRepository.lockById` và khóa xóa thành viên `classMemberRepository.lockByClassIdAndStudentId`).

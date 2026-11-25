@@ -357,3 +357,38 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Browser acceptance `TC-QZ-03-01` (nháp chỉ tiêu đề → bổ sung hạn/thời lượng/câu hỏi → `Save & Publish` → Teacher thấy `Published` + đúng `questionCount`, Student thấy bài) & `TC-QZ-03-02` (hạn quá khứ / thời lượng sai / 0 câu bị chặn và giữ `Draft`): **Chưa chạy — chờ người phụ trách kiểm tra trên trình duyệt**.
   - Lưu ý: Phần "Student bắt đầu làm bài" và khóa sửa nâng cao sau khi có attempt thuộc `QZ-04` và `QZ-11`.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt` và output `vite build` (`dist/assets/index-D7ApEtHu.js`).
+
+---
+
+## QZ-03 — Duyệt và đóng case (`QZ-03.01`..`QZ-03.05`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:44 (UTC+07:00), nhánh `feature/quiz`, người duyệt xác nhận chốt `QZ-03`.
+- **Trạng thái case `QZ-03` (`QZ-03.01`..`QZ-03.05`):** **PASS · Đạt**.
+- **Deferred finding ghi nhận cho `QZ-11` (Sprint 3):** `QuizService.updateMetadata` hiện yêu cầu `body.deadline().isAfter(Instant.now())` khi `quiz.getStatus() == PUBLISHED`. Hợp lý cho `QZ-03`, nhưng `Spec.md` `QZ-11` trường hợp 1 cho phép sửa Quiz chưa có Attempt (0 Attempt) kể cả khi đã qua Deadline — cần xem lại khi triển khai đầy đủ quy tắc sửa/gia hạn ở **`QZ-11`**.
+
+---
+
+## QZ-04.01 — Ánh xạ `QuizAttempt` và cổng kiểm lớp, `Joined At <= Deadline`, `PUBLISHED`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:47 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-04` / `QZ-04.01` (Ánh xạ `QuizAttempt` + `QuizAttemptStatus` + `QuizAttemptRepository` khớp bảng `quiz_attempt` `JSONB`/`UNIQUE`; chuyển `QuizService.requireUnlockedForStructureEdit` sang `QuizAttemptRepository`; dựng cổng kiểm đầu vào cho `POST /api/v1/quizzes/{id}/attempts`: `STUDENT`, thành viên lớp, `PUBLISHED` và `joined_at <= deadline` theo `CL-06`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptStatus.java` (`IN_PROGRESS`, `SUBMITTED`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttempt.java` (entity 1:1 bảng `quiz_attempt`, `UNIQUE(quiz_id, student_id)`, `presentation_order` `JSONB`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptRepository.java` (`findByQuizIdAndStudentId`, `existsByQuizId`, `countByQuizId`, `findByQuizIdOrderByStartTimeDescIdDesc`, `lockById`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (`validateStartEligibility`: `403` Teacher/ngoài lớp, `404` thiếu Quiz/`DRAFT`, `403 QUIZ_NOT_ELIGIBLE` khi `joined_at > deadline` theo `CL-06`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java` (`POST /quizzes/{quizId}/attempts`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (chuyển `requireUnlockedForStructureEdit` từ `JdbcTemplate` sang `quizAttemptRepository.existsByQuizId`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAttemptStartIntegrationTest.java` (3 integration tests: `401`/`403`/`404` + chặn `DRAFT`, chặn học sinh vào muộn `joined_at > deadline` trả `403 QUIZ_NOT_ELIGIBLE`, học sinh hợp lệ và biên `joined_at == deadline` vượt cổng kiểm)
+  - `docs/api.md` (bổ sung mô tả cổng kiểm `POST /quizzes/{id}/attempts`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-04`, `§4.2`, `§5.5` (`CL-06`), `§8.1`, `schema.sql` và `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test` (`ddl-auto: validate`).
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Hibernate `ddl-auto: validate` khớp bảng `quiz_attempt`; Teacher/Student ngoài lớp `403`, chưa đăng nhập `401`, thiếu Quiz/`DRAFT` `404`, Student vào sau hạn `403 QUIZ_NOT_ELIGIBLE`, Student `joined_at <= deadline` qua cổng kiểm `200`; không hồi quy 137 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **140/140 PASS** (137 cũ + 3 mới `QuizAttemptStartIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-04.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-04.02` (chốt giao dịch khóa đồng thời `quiz` + `class_member` theo §11 case 3 & `CL-04.03`), `QZ-04.03` (tạo Attempt với `Start Time` & `Effective End Time = min(Deadline, Start + TimeLimit)`), `QZ-04.04` (ràng buộc duy nhất + idempotent 2 tab), `QZ-04.05` (định tuyến trạng thái/thời gian còn lại): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAttemptStartIntegrationTest.txt`.
