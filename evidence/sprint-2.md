@@ -282,3 +282,25 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-03.03` (kiểm 4 lựa chọn khác rỗng + đúng 1 đáp án đúng trên từng câu trong DB khi publish — `TC-QZ-02-02`), `QZ-03.04` (chuyển sang `PUBLISHED` + `questionCount`), `QZ-03.05` (nối UI + xem xét `PUT /quizzes/{id}` cập nhật metadata nháp): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.
+
+---
+
+## QZ-03.03 — Kiểm bốn lựa chọn và một đáp án đúng trên từng câu khi giao Quiz (`TC-QZ-02-02`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-25 20:17 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-03` / `QZ-03.03` (Kiểm từng câu trong DB khi gọi `POST /quizzes/{id}/publish`: nội dung câu 1–2000 ký tự, đúng 4 lựa chọn 1–500 ký tự khác rỗng, đúng 1 đáp án đúng; gom cùng lỗi cấu hình vào 1 map `fieldErrors` và giữ `DRAFT`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java` (trong `publish(quizId)` nạp `questions` theo `orderIndex ASC, id ASC`, batch-load options qua `findByQuestionIdInOrderByIdAsc` và gọi `validatePublishQuestions(questions, optionsByQuestion, errors)` vào cùng `errors` map của `validatePublishConfig`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizPublishIntegrationTest.java` (thêm `publish_invalidQuestionsInDb_TC_QZ_02_02_returns400IndexedFieldErrorsAndKeepsDraft`: seed trực tiếp DB các biến thể 3 lựa chọn, lựa chọn rỗng, 0 đáp án đúng, 2 đáp án đúng, và kết hợp lỗi cấu hình + lỗi câu 1 trong 1 response duy nhất)
+  - `docs/api.md` (cập nhật mô tả kiểm từng câu `questions[i].*` cho `POST /quizzes/{id}/publish`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-03`, `AC-QZ-02`, `§5.1` và `TC-QZ-02-02`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `git diff --check`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Mọi câu thiếu lựa chọn, có lựa chọn rỗng, có 0 hoặc ≥2 đáp án đúng đều làm `POST /quizzes/{id}/publish` trả `400 VALIDATION_ERROR` kèm khóa chỉ số `questions[i].*` (và gộp chung lỗi cấu hình nếu có), Quiz vẫn giữ trạng thái `DRAFT`.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **136/136 PASS** (135 cũ + 1 mới trong `QuizPublishIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `git diff --check` PASS.
+  - Trạng thái step `QZ-03.03` & `TC-QZ-02-02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-03.04` (chuyển `DRAFT → PUBLISHED` trong giao dịch + bổ sung `questionCount` vào `QuizResponse` + xác minh Student thấy bài sau khi giao — `TC-QZ-03-01`), và `QZ-03.05` (nối nút giao + thông báo validation trên frontend): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizPublishIntegrationTest.txt`.

@@ -187,23 +187,68 @@ public class QuizService {
     // ================= QZ-03 =================
 
     /**
-     * QZ-03.01 & QZ-03.02: POST /quizzes/{id}/publish.
+     * QZ-03.01..QZ-03.03: POST /quizzes/{id}/publish.
      *  - QZ-03.01: Khóa `quiz` (PESSIMISTIC_WRITE) → kiểm tồn tại (404), chủ lớp (403), trạng thái DRAFT (409).
-     *  - QZ-03.02: Gom toàn bộ lỗi cấu hình (title, deadline tương lai theo giờ server UTC §5.2/NFR-07,
-     *    timeLimit 1–180 phút, số câu ≥1) vào một map `fieldErrors` duy nhất → 400 VALIDATION_ERROR, giữ DRAFT.
-     *  - QZ-03.03 sẽ bổ sung kiểm 4 lựa chọn + 1 đáp án đúng từng câu vào cùng map `fieldErrors`;
-     *    QZ-03.04 sẽ chuyển trạng thái sang PUBLISHED.
+     *  - QZ-03.02: Gom lỗi cấu hình (title, deadline tương lai theo giờ server UTC §5.2/NFR-07,
+     *    timeLimit 1–180 phút, số câu ≥1) vào map `fieldErrors`.
+     *  - QZ-03.03: Kiểm từng câu trong DB (nội dung 1–2000, đủ 4 lựa chọn 1–500 khác rỗng, đúng 1 đáp án đúng)
+     *    và gom `questions[i].*` vào cùng map `fieldErrors` → 400 VALIDATION_ERROR, giữ DRAFT (AC-QZ-02, TC-QZ-02-02).
+     *  - QZ-03.04 sẽ chuyển trạng thái sang PUBLISHED.
      */
     @Transactional
     public QuizResponse publish(Long quizId) {
         Quiz quiz = loadDraftForPublish(quizId);
         Map<String, String> errors = new LinkedHashMap<>();
-        long questionCount = questionRepository.countByQuizId(quiz.getId());
-        validatePublishConfig(quiz, questionCount, Instant.now(), errors);
+        List<Question> questions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+        validatePublishConfig(quiz, questions.size(), Instant.now(), errors);
+        if (!questions.isEmpty()) {
+            List<Long> qIds = questions.stream().map(Question::getId).toList();
+            Map<Long, List<QuestionOption>> optionsByQuestion = questionOptionRepository
+                    .findByQuestionIdInOrderByIdAsc(qIds)
+                    .stream()
+                    .collect(Collectors.groupingBy(QuestionOption::getQuestionId));
+            validatePublishQuestions(questions, optionsByQuestion, errors);
+        }
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
         }
         return QuizResponse.from(quiz);
+    }
+
+    static void validatePublishQuestions(List<Question> questions,
+                                         Map<Long, List<QuestionOption>> optionsByQuestion,
+                                         Map<String, String> errors) {
+        for (int i = 0; i < questions.size(); i++) {
+            String prefix = "questions[" + i + "]";
+            Question q = questions.get(i);
+            String qContent = q.getContent() == null ? "" : q.getContent().trim();
+            if (qContent.isEmpty()) {
+                errors.put(prefix + ".content", "Nội dung câu hỏi không được để trống");
+            } else if (qContent.length() > 2000) {
+                errors.put(prefix + ".content", "Nội dung câu hỏi tối đa 2000 ký tự");
+            }
+
+            List<QuestionOption> opts = optionsByQuestion.getOrDefault(q.getId(), List.of());
+            if (opts.size() != 4) {
+                errors.put(prefix + ".options", "Mỗi câu hỏi phải có đúng 4 lựa chọn");
+            }
+            int correctCount = 0;
+            for (int j = 0; j < opts.size(); j++) {
+                QuestionOption opt = opts.get(j);
+                String optContent = opt.getContent() == null ? "" : opt.getContent().trim();
+                if (optContent.isEmpty()) {
+                    errors.put(prefix + ".options[" + j + "].content", "Nội dung lựa chọn không được để trống");
+                } else if (optContent.length() > 500) {
+                    errors.put(prefix + ".options[" + j + "].content", "Nội dung lựa chọn tối đa 500 ký tự");
+                }
+                if (opt.isCorrect()) {
+                    correctCount++;
+                }
+            }
+            if (opts.size() == 4 && correctCount != 1) {
+                errors.put(prefix + ".correctOption", "Mỗi câu hỏi phải có đúng 1 đáp án đúng");
+            }
+        }
     }
 
     static void validatePublishConfig(Quiz quiz, long questionCount, Instant serverNow, Map<String, String> errors) {

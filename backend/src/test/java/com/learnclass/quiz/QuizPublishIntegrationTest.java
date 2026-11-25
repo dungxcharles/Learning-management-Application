@@ -252,4 +252,98 @@ class QuizPublishIntegrationTest {
             assertEquals(HttpStatus.OK, res.getStatusCode());
         }
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void publish_invalidQuestionsInDb_TC_QZ_02_02_returns400IndexedFieldErrorsAndKeepsDraft() {
+        // 1. Question with only 3 options
+        Quiz threeOpts = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Three Opts", null, Instant.now().plusSeconds(3600), 30, false, false));
+        Question q3 = questionRepository.saveAndFlush(new Question(threeOpts.getId(), "Q3?", 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(q3.getId(), "A", true),
+                new QuestionOption(q3.getId(), "B", false),
+                new QuestionOption(q3.getId(), "C", false)
+        ));
+        ResponseEntity<Map> res3 = rest.exchange(
+                base() + "/quizzes/" + threeOpts.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, res3.getStatusCode());
+        assertTrue(((Map<String, String>) res3.getBody().get("fieldErrors")).containsKey("questions[0].options"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(threeOpts.getId()).orElseThrow().getStatus());
+
+        // 2. Question with 4 options but one blank option
+        Quiz blankOpt = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Blank Opt", null, Instant.now().plusSeconds(3600), 30, false, false));
+        Question qBlank = questionRepository.saveAndFlush(new Question(blankOpt.getId(), "QBlank?", 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(qBlank.getId(), "A", true),
+                new QuestionOption(qBlank.getId(), "B", false),
+                new QuestionOption(qBlank.getId(), "   ", false),
+                new QuestionOption(qBlank.getId(), "D", false)
+        ));
+        ResponseEntity<Map> resBlank = rest.exchange(
+                base() + "/quizzes/" + blankOpt.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resBlank.getStatusCode());
+        assertTrue(((Map<String, String>) resBlank.getBody().get("fieldErrors"))
+                .containsKey("questions[0].options[2].content"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(blankOpt.getId()).orElseThrow().getStatus());
+
+        // 3. Question with 0 correct answers
+        Quiz zeroCorrect = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Zero Correct", null, Instant.now().plusSeconds(3600), 30, false, false));
+        Question q0 = questionRepository.saveAndFlush(new Question(zeroCorrect.getId(), "Q0?", 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(q0.getId(), "A", false),
+                new QuestionOption(q0.getId(), "B", false),
+                new QuestionOption(q0.getId(), "C", false),
+                new QuestionOption(q0.getId(), "D", false)
+        ));
+        ResponseEntity<Map> res0 = rest.exchange(
+                base() + "/quizzes/" + zeroCorrect.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, res0.getStatusCode());
+        assertTrue(((Map<String, String>) res0.getBody().get("fieldErrors")).containsKey("questions[0].correctOption"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(zeroCorrect.getId()).orElseThrow().getStatus());
+
+        // 4. Question with 2 correct answers
+        Quiz twoCorrect = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Two Correct", null, Instant.now().plusSeconds(3600), 30, false, false));
+        Question q2 = questionRepository.saveAndFlush(new Question(twoCorrect.getId(), "Q2?", 0));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(q2.getId(), "A", true),
+                new QuestionOption(q2.getId(), "B", true),
+                new QuestionOption(q2.getId(), "C", false),
+                new QuestionOption(q2.getId(), "D", false)
+        ));
+        ResponseEntity<Map> res2 = rest.exchange(
+                base() + "/quizzes/" + twoCorrect.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, res2.getStatusCode());
+        assertTrue(((Map<String, String>) res2.getBody().get("fieldErrors")).containsKey("questions[0].correctOption"));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(twoCorrect.getId()).orElseThrow().getStatus());
+
+        // 5. Combined config + per-question errors in a single response (Q0 valid, Q1 broken + missing deadline)
+        Quiz combined = quizRepository.saveAndFlush(
+                new Quiz(clazz.getId(), "Combined Errors", null, null, 30, false, false));
+        seedValidQuestion(combined.getId()); // orderIndex 0 (valid)
+        Question qBad = questionRepository.saveAndFlush(new Question(combined.getId(), "Broken Q1?", 1));
+        questionOptionRepository.saveAllAndFlush(java.util.List.of(
+                new QuestionOption(qBad.getId(), "A", false),
+                new QuestionOption(qBad.getId(), "  ", false),
+                new QuestionOption(qBad.getId(), "C", false),
+                new QuestionOption(qBad.getId(), "D", false)
+        ));
+        ResponseEntity<Map> resCombined = rest.exchange(
+                base() + "/quizzes/" + combined.getId() + "/publish",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(ownerToken)), Map.class);
+        assertEquals(HttpStatus.BAD_REQUEST, resCombined.getStatusCode());
+        Map<String, String> combinedFe = (Map<String, String>) resCombined.getBody().get("fieldErrors");
+        assertTrue(combinedFe.containsKey("deadline"));
+        assertTrue(combinedFe.containsKey("questions[1].options[1].content"));
+        assertTrue(combinedFe.containsKey("questions[1].correctOption"));
+        assertFalse(combinedFe.keySet().stream().anyMatch(k -> k.startsWith("questions[0]")));
+        assertEquals(QuizStatus.DRAFT, quizRepository.findById(combined.getId()).orElseThrow().getStatus());
+    }
 }
