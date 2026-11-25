@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-11-26 01:31 (UTC+07:00)
+- **Cập nhật:** 2026-11-26 01:59 (UTC+07:00)
 - **Nhánh làm việc:** `feature/quiz` (tách từ `main` `2bf1312`)
-- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**, **`QZ-03` PASS**, **`QZ-04` PASS** (commit `9049c2a`, Supervisor APPROVED + browser `TC-QZ-04-01`/`TC-QZ-04-02` PASS). `QZ-05.01..QZ-05.04` PASS (`2fe7190`..`c96cc46`), **`QZ-05.05` PASS** (154/154 backend PASS, chưa commit, chờ duyệt để đóng case `QZ-05` và sang `QZ-06`).
+- **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: **`QZ-01` PASS**, **`QZ-02` PASS**, **`QZ-03` PASS**, **`QZ-04` PASS** (`9049c2a`). **`QZ-05` (`QZ-05.01`..`QZ-05.05`) — presentation scope PASS** (Supervisor APPROVED + browser `TC-QZ-05-01` presentation scope PASS; nghiệm thu đầy đủ case chờ xác minh chấm điểm theo `optionId` ở `QZ-08`/`QZ-09`). Sẵn sàng sang **`QZ-06.01`**.
 
 ## Ngữ cảnh cần đọc
 
@@ -56,11 +56,12 @@
 - **`QZ-05.02` — PASS (commit `68f903c`):** Giữ `buildPresentationOrder` thuần hàm (nhận `Random`), bổ sung kiểm toàn vẹn/song ánh (≥1 câu, không trùng `questionId`, mỗi câu đủ 4 `optionId` khác nhau thuộc đúng câu hỏi) và xác minh cả JSONB lưu DB lẫn HTTP payload (`mvn -f backend/pom.xml clean test` **150/150 PASS**, 4/4 `QuizShufflePresentationTest`). Evidence: [evidence/sprint-2.md — QZ-05.02](evidence/sprint-2.md#qz-0502--tạo-và-kiểm-toàn-vẹn-danh-sách-id-câu-hỏi--id-lựa-chọn-khi-tạo-attempt).
 - **`QZ-05.03` — PASS (commit `4856adb`):** Thêm `updatable = false` trên cột `presentation_order` của `QuizAttempt`, xác minh bất biến DB JSONB và payload qua 5 lần tiếp tục/F5 liên tiếp và 2 tab gọi đồng thời (`mvn -f backend/pom.xml clean test` **152/152 PASS**, 6/6 `QuizShufflePresentationTest`). Evidence: [evidence/sprint-2.md — QZ-05.03](evidence/sprint-2.md#qz-0503--lưu-bất-biến-presentation_order-cùng-lần-tạo-lượt-và-không-sinh-lại-khi-tiếp-tục).
 - **`QZ-05.04` — PASS (commit `c96cc46`):** Siết kiểm `q.getId().equals(opt.getQuestionId())` khi dựng `QuizAttemptResponse` từ `presentation_order` đã lưu (xác minh bằng test `presentation_order` đảo ngược chỉ trả `{id, content}`); cập nhật `QuizTakeView.jsx` hiển thị nhãn vị trí `A.`/`B.`/`C.`/`D.` theo chỉ số hiển thị trong khi vẫn gắn `value={opt.id}` và `answers[currentQ.id] = opt.id` bằng `optionId` thực tế (`mvn -f backend/pom.xml clean test` **153/153 PASS**, `npm --prefix frontend run build` **PASS**). Evidence: [evidence/sprint-2.md — QZ-05.04](evidence/sprint-2.md#qz-0504--dựng-payload-làm-bài-từ-presentation_order-đã-lưu--nhãn-vị-trí-abcd-gắn-optionid-thực-tế).
-- **`QZ-05.05` — PASS (2026-11-26 01:31 UTC+07:00, nhánh `feature/quiz`, chưa commit):** Đối chiếu payload sau nhiều lần tải lại và khi trộn tắt `(false, false)` lẫn trộn bật `(true, true)`, kiểm JSON thô không lộ khóa đáp án (`isCorrect`/`is_correct`/`correctIndex`/`correctOption`) trên toàn bộ endpoint Student (`POST /quizzes/{id}/attempts`, `GET /classes/{id}/quizzes`, `GET /quizzes/{id}`); cập nhật `docs/ui-index.md` (`mvn -f backend/pom.xml clean test` **154/154 PASS**, 8/8 `QuizShufflePresentationTest`). Evidence: [evidence/sprint-2.md — QZ-05.05](evidence/sprint-2.md#qz-0505--đối-chiếu-payload-sau-tải-lại--khi-trộn-tắt-xác-minh-không-lộ-khóa-đáp-án-tc-qz-05-01).
+- **`QZ-05.05` & bàn giao `QZ-05` (presentation scope PASS, chờ chấm điểm theo `optionId` ở `QZ-08`/`QZ-09`):** Đối chiếu payload sau nhiều lần tải lại và khi trộn tắt `(false, false)` lẫn trộn bật `(true, true)`, kiểm JSON thô không lộ khóa đáp án (`isCorrect`/`is_correct`/`correctIndex`/`correctOption`) trên toàn bộ endpoint Student; cập nhật `docs/ui-index.md`. Kiểm chứng: `mvn -f backend/pom.xml clean test` **154/154 PASS** (8/8 `QuizShufflePresentationTest`), `npm --prefix frontend run build` **PASS**, Supervisor APPROVED + browser `TC-QZ-05-01` (presentation scope) **PASS**; giữ trạng thái đóng đầy đủ case `QZ-05` chờ xác minh chấm điểm theo `optionId` ở **`QZ-08`/`QZ-09`**. Evidence: [evidence/sprint-2.md — QZ-05](evidence/sprint-2.md#qz-05--nghiệm-thu-trình-duyệt-tc-qz-05-01-phạm-vi-hiển-thị--bàn-giao-qz-0501qz-0505).
 - **Deferred issues ghi nhận cho bước sau:**
   - `QuizService.updateMetadata` hiện yêu cầu `deadline > now` trên Quiz `PUBLISHED` chưa khóa (0 attempt); cần rà lại theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn) ở **`QZ-11` (Sprint 3)**.
   - Khi **`QZ-06`/`QZ-07`** chỉnh `frontend/src/components/class/QuizTakeView.jsx`, tách `const timerReady = secondsRemaining !== null` để giữ `useEffect` dependency array sạch lint.
+  - **`QZ-05` full case acceptance:** Xác minh nốt vế chấm điểm theo `optionId` thực tế của `TC-QZ-05-01` khi triển khai **`QZ-08`/`QZ-09`** để đóng hoàn toàn case `QZ-05`.
 
 ## Next action
 
-Chờ người phụ trách review và duyệt **`QZ-05.05`** (chốt đóng case **`QZ-05`**) trước khi tiếp tục **`QZ-06`** (Autosave và khôi phục lượt làm).
+Chờ lệnh triển khai **`QZ-06.01`** (Autosave và khôi phục lượt làm — [qz-06-autosave-recovery.md](plans/sprint-2/qz-06-autosave-recovery.md)).

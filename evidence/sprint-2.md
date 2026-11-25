@@ -622,3 +622,14 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Phần chấm điểm theo `optionId` cuối kịch bản `TC-QZ-05-01` ("nộp các optionId đúng ... điểm dựa trên optionId") thuộc phạm vi **`QZ-09`** (chấm điểm dùng chung) và **`QZ-08`** (nộp thủ công), sẽ được kiểm chứng nối tiếp sau khi triển khai hai case đó.
   - Chờ người phụ trách review và duyệt **`QZ-05.05`** (và chốt đóng case **`QZ-05`**) trước khi chuyển sang **`QZ-06`**.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizShufflePresentationTest.txt`.
+
+
+---
+
+## QZ-05 — Nghiệm thu trình duyệt `TC-QZ-05-01` (phạm vi hiển thị) & bàn giao (`QZ-05.01`..`QZ-05.05`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 01:59 (UTC+07:00), nhánh `feature/quiz`, Supervisor đã review & duyệt độc lập `QZ-05.05`, người phụ trách xác nhận browser acceptance **`TC-QZ-05-01` (phạm vi hiển thị / presentation scope)** **PASS**.
+- **Trạng thái `QZ-05` (`QZ-05.01`..`QZ-05.05`):**
+  - **Phạm vi hiển thị (presentation scope):** **PASS · Đạt** (`mvn -f backend/pom.xml clean test` **154/154 PASS**, `npm --prefix frontend run build` **PASS**, browser `TC-QZ-05-01` presentation scope **PASS**).
+  - **Nghiệm thu đầy đủ cả case `QZ-05`:** **Chờ xác minh nốt phần chấm điểm theo `optionId`** khi triển khai **`QZ-08` / `QZ-09`** (cần chạy nốt vế "nộp các `optionId` đúng ... điểm dựa trên `optionId` dù nhãn hiển thị đổi" của `TC-QZ-05-01` trước khi đóng hoàn toàn case `QZ-05`).
+- **Next action:** Triển khai **`QZ-06.01`** (Autosave và khôi phục lượt làm).
