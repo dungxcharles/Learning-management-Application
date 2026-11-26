@@ -77,12 +77,15 @@ export function isLostResponseError(err) {
 }
 
 /**
- * QZ-08.06: Reconcile authoritative Attempt/Quiz status from the server after a lost submit response
- * (Spec §11 case 7, TC-QZ-08-02, TC-QZ-08-03).
- *  - SUBMITTED: cancels autosave queue, clears localStorage draft -> caller opens results.
- *  - EXPIRED (or serverTime >= effectiveEndTime): cancels autosave queue -> caller shows collecting state.
- *  - IN_PROGRESS (time remaining): preserves autosave queue & draft -> caller resumes same attempt & allows retry.
- *  - UNREACHABLE: server still unreachable -> caller retries reconciliation on reconnect.
+ * QZ-08.06 & QZ-07.05: Reconcile authoritative Attempt/Quiz status from the server after a lost submit response
+ * or while polling in the waiting-for-collection state (Spec §11 case 7, TC-QZ-08-02, TC-QZ-08-03, TC-QZ-07-01).
+ *  - SUBMITTED: terminal — cancels autosave queue, clears localStorage draft -> caller opens results.
+ *  - studentStatus === 'EXPIRED': terminal — cancels autosave queue -> caller shows expired/collecting state.
+ *  - IN_PROGRESS with remainingSeconds <= 0: non-terminal (5s grace window or awaiting collection/extension) —
+ *    preserves autosave queue so queued saves finish draining and resume stays usable.
+ *  - IN_PROGRESS with remainingSeconds > 0: preserves autosave queue & draft -> caller resumes same attempt.
+ *  - ERROR (deterministic 403/404): terminal — cancels autosave queue -> caller stops retrying.
+ *  - UNREACHABLE (transient connectivity/5xx): preserves autosave queue & draft -> caller retries on reconnect.
  */
 export async function reconcileAttemptStatusAfterSubmit({
   quizId,

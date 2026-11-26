@@ -1210,3 +1210,34 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.08s).
   - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **188/188 PASS**).
 - **Điều kiện để tiếp tục:** Sẵn sàng cho nghiệm thu trình duyệt `TC-QZ-07-01` (chưa đóng `QZ-07`/`QZ-08`/`QZ-09` và chưa bắt đầu `QZ-10`).
+
+---
+
+## QZ-07, QZ-08 & QZ-09 — Nghiệm thu trình duyệt `TC-QZ-07-01` & Đóng hoàn toàn 3 case
+
+- **Thời điểm:** 2026-11-26 16:32 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** Đóng hoàn toàn **`QZ-07`** (`QZ-07.01`..`QZ-07.05`), **`QZ-08`** (`QZ-08.01`..`QZ-08.06`) và **`QZ-09`** (`QZ-09.01`..`QZ-09.04`) sau khi người phụ trách xác nhận nghiệm thu trình duyệt **`TC-QZ-07-01` PASS**.
+- **Đối chiếu đủ toàn bộ tiêu chí nghiệm thu bắt buộc:**
+  - **`QZ-07` (`AC-QZ-07`, `TC-QZ-07-01`, `TC-QZ-07-02`):** Browser `TC-QZ-07-01` **PASS** (UI khóa đúng `00:00`, tự đóng `ConfirmModal`, đóng trình duyệt vẫn tự thu) + backend `QuizInFlightTrackingTest`, `QuizAutoSubmitEligibilityTest`, `QuizAutoSubmitIntegrationTest` **PASS** (`+5s` hợp lệ, sau `+5s` trả `409`, hoãn tự thu khi còn autosave đúng hạn đang xử lý, job + read API chỉ chốt đúng 1 lần với `Submit Time = Effective End Time`) → **`QZ-07` FULL PASS & CLOSED**.
+  - **`QZ-08` (`AC-QZ-08`, `TC-QZ-08-01`..`TC-QZ-08-03`):** Manual-submit browser acceptance **PASS** + `QuizManualSubmitIntegrationTest` (9/9 PASS) + `QuizAutoSubmitIntegrationTest.lateFirstManualSubmit_rejected409WithoutMutatingAnswers_thenAutoSubmittedFromAutosaved_TC_QZ_08_02` **PASS** → **`QZ-08` FULL PASS & CLOSED**.
+  - **`QZ-09` (`AC-QZ-09`, `TC-QZ-09-01`):** `QuizScoringServiceTest` (7/7 PASS) + `QuizAutoSubmitIntegrationTest.twoFlowScoringEquivalence_manualSubmitAndAutoSubmitProduceIdenticalScore_TC_QZ_09_01` **PASS** (nộp thủ công & tự thu cùng trả `6.67` cho bộ 2 đúng + 1 trống trên đề 3 câu trộn) → **`QZ-09` FULL PASS & CLOSED**.
+- **Dọn tài liệu kèm theo:** Cập nhật JSDoc của `reconcileAttemptStatusAfterSubmit` trong `frontend/src/components/class/quizSubmitSnapshot.js` cho khớp với hành vi chỉ hủy `autosaveQueue` ở kết thúc thật sự.
+- **Giữ lại các deferred findings cho các case tiếp theo:** `QZ-10` (mở chi tiết `byQuiz` trước `lockById`, lazy-read auto-submit cho đường đọc phía Teacher, kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật), `LP-01` (Teacher-side lazy-read auto-submit), `QZ-11` (`QuizService.updateMetadata` cho phép sửa Quiz 0 attempt sau hạn).
+
+---
+
+## QZ-10.01 — Xác định phạm vi chủ lượt và chủ lớp trước khi truy vấn kết quả Quiz
+
+- **Thời điểm:** 2026-11-26 16:35 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.01` (`plans/sprint-2/qz-10-quiz-results.md`, `Spec.md` QZ-10, AC-QZ-10, AU-04, `TC-QZ-10-01`)
+- **Phạm vi file xử lý:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizResultService.java` (mới):
+    - `resolveAttemptResultAccess(attemptId, user)`: kiểm tra tồn tại `QuizAttempt`/`Quiz`/`Clazz` (`404 NOT_FOUND`); Teacher phải là chủ sở hữu lớp (`clazz.teacherId == user.id`), Student phải là chủ Attempt (`attempt.studentId == user.id`) và là thành viên lớp (`403 FORBIDDEN` cho mọi học sinh/giáo viên khác).
+    - `resolveTeacherQuizAccess(quizId, user)`: chỉ cho phép Teacher chủ lớp (`403 FORBIDDEN` cho Student hoặc Teacher lớp khác, `404 NOT_FOUND` nếu Quiz không tồn tại).
+    - `resolveLatestAttemptState(attempt, serverNow)`: kích hoạt lazy-read auto-submit qua `QuizAutoSubmitService` dùng chung cho cả đường đọc Student và Teacher (theo ghi nhận từ `QZ-07.04`).
+  - `backend/src/test/java/com/learnclass/quiz/QuizResultAccessTest.java` (mới, 2/2 PASS): xác minh chủ Attempt (Student), chủ lớp (Teacher), học sinh khác cùng lớp (`403`), học sinh ngoài lớp (`403`), giáo viên lớp khác (`403`), và ID không tồn tại (`404`) trên cả hai điểm kiểm quyền.
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **190/190 PASS** (2/2 `QuizResultAccessTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.01`** trước khi triển khai **`QZ-10.02`** (tạo payload tổng quan cho Attempt đã `SUBMITTED` trên `GET /api/v1/attempts/{attemptId}`: Student thấy điểm, số câu đúng/tổng số câu, thời gian làm bài và cờ mở chi tiết).
