@@ -868,3 +868,29 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **Phân tách rõ phạm vi `TC-QZ-09-01`:** `QZ-09` đã xác minh xong điểm chấm dùng chung ở tầng service (`scoreAnswers` & `scorePersistedAttempt` trả cùng `2/3` và `6.67`). Vế kiểm thử đầu-cuối qua hai luồng thật ("một nộp thủ công và một tự thu") trong `TC-QZ-09-01` phụ thuộc vào **`QZ-08`** (nộp thủ công) và **`QZ-07`** (tự thu) — sẽ được nghiệm thu đầy đủ sau khi hai case đó hoàn tất.
   - Chờ người phụ trách review và duyệt **`QZ-09.04`** (bàn giao `QZ-09` scoring-service scope) trước khi tiếp tục **`QZ-08.01`** (Nộp thủ công theo đáp án trên màn hình).
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
+
+
+---
+
+## QZ-08.01 — Chốt payload ảnh chụp toàn lượt nộp thủ công và biểu diễn câu bỏ trống
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 10:23 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-08` / `QZ-08.01` (Chốt hợp đồng `SubmitAttemptRequest(List<AnswerItem> answers)` & `SubmitAttemptResponse(attemptId, quizId, status, submitTime, correctCount, totalQuestions, score)` cho `POST /api/v1/attempts/{attemptId}/submit`; triển khai hàm thuần `QuizAttemptService.normalizeSubmitSnapshot(SubmitAttemptRequest)` hiểu payload là ảnh chụp toàn lượt tại lúc xác nhận: `answers` bắt buộc khác null (`[]` khi bỏ trống toàn bộ), câu bỏ trống biểu diễn thống nhất bằng bỏ qua hoặc `optionId = null`, từ chối phần tử/`questionId` rỗng hoặc trùng `questionId` bằng `400 VALIDATION_ERROR` kèm `fieldErrors` theo chỉ số; cập nhật `docs/api.md`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/SubmitAttemptRequest.java` (`answers: [{ questionId, optionId }]`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/SubmitAttemptResponse.java` (`attemptId`, `quizId`, `status`, `submitTime`, `correctCount`, `totalQuestions`, `score`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (`normalizeSubmitSnapshot(SubmitAttemptRequest)`)
+  - `docs/api.md` (bổ sung đặc tả payload ảnh chụp và biểu diễn câu bỏ trống cho `POST /attempts/{id}/submit`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitTest.java`:
+    - `normalizeSubmitSnapshot_handlesSelectedExplicitNullBlankAndOmittedBlank_QZ0801`: kiểm chuẩn hóa câu có đáp án, câu `optionId = null`, câu bỏ qua, và mảng rỗng `[]` (bỏ trống toàn bộ).
+    - `normalizeSubmitSnapshot_rejectsMissingAnswersNullQuestionIdAndDuplicates_QZ0801`: kiểm từ chối `body == null`, `answers == null`, phần tử/`questionId` null, trùng `questionId` bằng `400 VALIDATION_ERROR` kèm `fieldErrors`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-08`, `AC-QZ-08`, `§5.2`, `plans/sprint-2/qz-08-manual-submit.md` (`QZ-08.01`), `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Payload nộp được chuẩn hóa nhất quán thành ảnh chụp toàn lượt (câu bỏ trống qua `optionId = null` hay bỏ qua đều cho kết quả như nhau), payload lỗi trả `400 VALIDATION_ERROR`; không hồi quy 169 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **171/171 PASS** (2/2 `QuizManualSubmitTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-08.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-08.02` (xác minh chủ Attempt, thời điểm nhận ≤ `Effective End Time + 5s` và quan hệ `questionId`/`optionId` thuộc đề), `QZ-08.03` (giao dịch thay bộ đáp án, chấm qua `QuizScoringService` và chuyển `SUBMITTED`), `QZ-08.04` (idempotent nộp lặp & chặn autosave sau chốt), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitTest.txt`.

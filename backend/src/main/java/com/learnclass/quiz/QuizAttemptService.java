@@ -12,6 +12,7 @@ import com.learnclass.quiz.dto.AttemptQuestionResponse;
 import com.learnclass.quiz.dto.QuizAttemptResponse;
 import com.learnclass.quiz.dto.SaveAnswerRequest;
 import com.learnclass.quiz.dto.SaveAnswerResponse;
+import com.learnclass.quiz.dto.SubmitAttemptRequest;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
@@ -133,6 +134,44 @@ public class QuizAttemptService {
         quizAnswerRepository.saveAndFlush(answer);
 
         return new SaveAnswerResponse(attempt.getId(), questionId, body.optionId(), serverNow);
+    }
+
+    /**
+     * QZ-08.01: Chuẩn hóa payload ảnh chụp toàn lượt nộp thủ công (`SubmitAttemptRequest`).
+     *  - `body` và `body.answers()` bắt buộc khác null (gửi `[]` nếu bỏ trống toàn bộ).
+     *  - Không cho phép phần tử null, `questionId` null hoặc trùng `questionId`.
+     *  - Câu có `optionId == null` hoặc không xuất hiện trong `answers` đều được biểu diễn thống nhất
+     *    là câu bỏ trống (không có mặt trong map trả về).
+     */
+    static Map<Long, Long> normalizeSubmitSnapshot(SubmitAttemptRequest body) {
+        if (body == null || body.answers() == null) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Thiếu danh sách đáp án nộp bài",
+                    Map.of("answers", "answers không được để trống (gửi mảng rỗng [] nếu bỏ trống toàn bộ)"));
+        }
+        Map<String, String> fieldErrors = new LinkedHashMap<>();
+        Set<Long> seenQuestionIds = new LinkedHashSet<>();
+        Map<Long, Long> selectedByQuestion = new LinkedHashMap<>();
+
+        List<SubmitAttemptRequest.AnswerItem> items = body.answers();
+        for (int i = 0; i < items.size(); i++) {
+            SubmitAttemptRequest.AnswerItem item = items.get(i);
+            if (item == null || item.questionId() == null) {
+                fieldErrors.put("answers[" + i + "].questionId", "questionId không được để trống");
+                continue;
+            }
+            if (!seenQuestionIds.add(item.questionId())) {
+                fieldErrors.put("answers[" + i + "].questionId", "Trùng questionId trong payload nộp bài");
+                continue;
+            }
+            if (item.optionId() != null) {
+                selectedByQuestion.put(item.questionId(), item.optionId());
+            }
+        }
+
+        if (!fieldErrors.isEmpty()) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Payload nộp bài không hợp lệ", fieldErrors);
+        }
+        return Collections.unmodifiableMap(selectedByQuestion);
     }
 
     void validateAnswerBelongsToAttempt(Long quizId, Long questionId, Long optionId) {
