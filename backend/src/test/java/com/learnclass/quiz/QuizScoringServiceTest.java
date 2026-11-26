@@ -53,6 +53,12 @@ class QuizScoringServiceTest {
     QuestionOptionRepository questionOptionRepository;
 
     @Autowired
+    QuizAttemptRepository quizAttemptRepository;
+
+    @Autowired
+    QuizAnswerRepository quizAnswerRepository;
+
+    @Autowired
     JdbcTemplate jdbc;
 
     private Clazz clazz;
@@ -295,5 +301,65 @@ class QuizScoringServiceTest {
 
         assertEquals(new QuizScoringService.ScoreResult(2, 3, new BigDecimal("6.67")), fromMap);
         assertEquals(fromMap, fromList);
+    }
+
+    @Test
+    void sharedScoringEntryPoint_producesIdenticalResultForManualMapAndPersistedAttemptAnswers_QZ0904() {
+        authService.register(new RegisterRequest("qz09_student", "secret123", "secret123", "Student QZ09", Role.STUDENT.name()));
+        User student = userRepository.findByUsername("qz09_student").orElseThrow();
+
+        Instant deadline = Instant.now().plusSeconds(3600);
+        Quiz quiz = new Quiz(clazz.getId(), "Shared Scoring Quiz", "Desc", deadline, 30, true, true);
+        quiz.setStatus(QuizStatus.PUBLISHED);
+        quiz = quizRepository.saveAndFlush(quiz);
+
+        Question q1 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q1", 0));
+        List<QuestionOption> q1Opts = questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q1.getId(), "A", false),
+                new QuestionOption(q1.getId(), "B", true),
+                new QuestionOption(q1.getId(), "C", false),
+                new QuestionOption(q1.getId(), "D", false)
+        ));
+
+        Question q2 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q2", 1));
+        List<QuestionOption> q2Opts = questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q2.getId(), "A", false),
+                new QuestionOption(q2.getId(), "B", false),
+                new QuestionOption(q2.getId(), "C", true),
+                new QuestionOption(q2.getId(), "D", false)
+        ));
+
+        Question q3 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q3", 2));
+        questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q3.getId(), "A", true),
+                new QuestionOption(q3.getId(), "B", false),
+                new QuestionOption(q3.getId(), "C", false),
+                new QuestionOption(q3.getId(), "D", false)
+        ));
+
+        // Create an attempt with 0 saved answers -> scores 0.00 (not null, Spec §11 case 13)
+        QuizAttempt attempt = quizAttemptRepository.saveAndFlush(
+                new QuizAttempt(quiz.getId(), student.getId(), Instant.now(), deadline, "[]"));
+        assertEquals(
+                new QuizScoringService.ScoreResult(0, 3, new BigDecimal("0.00")),
+                quizScoringService.scorePersistedAttempt(quiz.getId(), attempt.getId()));
+
+        // Persist 2 correct answers + 1 blank (AC-QZ-09 / TC-QZ-09-01)
+        quizAnswerRepository.saveAllAndFlush(List.of(
+                new QuizAnswer(attempt.getId(), q1.getId(), q1Opts.get(1).getId(), Instant.now()),
+                new QuizAnswer(attempt.getId(), q2.getId(), q2Opts.get(2).getId(), Instant.now())
+        ));
+
+        Map<Long, Long> manualSubmittedMap = Map.of(
+                q1.getId(), q1Opts.get(1).getId(),
+                q2.getId(), q2Opts.get(2).getId()
+        );
+
+        QuizScoringService.ScoreResult manualPathResult = quizScoringService.scoreAnswers(quiz.getId(), manualSubmittedMap);
+        QuizScoringService.ScoreResult persistedPathResult = quizScoringService.scorePersistedAttempt(quiz.getId(), attempt.getId());
+
+        assertEquals(new QuizScoringService.ScoreResult(2, 3, new BigDecimal("6.67")), manualPathResult);
+        assertEquals(manualPathResult, persistedPathResult,
+                "Manual submit and auto-submit scoring entry points must produce identical ScoreResult for the same answer set");
     }
 }

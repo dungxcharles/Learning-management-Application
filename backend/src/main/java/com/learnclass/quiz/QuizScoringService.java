@@ -62,11 +62,43 @@ public class QuizScoringService {
 
     private final QuestionRepository questionRepository;
     private final QuestionOptionRepository questionOptionRepository;
+    private final QuizAnswerRepository quizAnswerRepository;
 
     public QuizScoringService(QuestionRepository questionRepository,
-                              QuestionOptionRepository questionOptionRepository) {
+                              QuestionOptionRepository questionOptionRepository,
+                              QuizAnswerRepository quizAnswerRepository) {
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
+        this.quizAnswerRepository = quizAnswerRepository;
+    }
+
+    /**
+     * QZ-09.04: Điểm chấm dùng chung duy nhất từ `quizId` và bộ đáp án (`questionId -> optionId`) —
+     * dùng trực tiếp cho luồng nộp thủ công (`QZ-08`) và được `scorePersistedAttempt` (`QZ-07`) tái sử dụng.
+     */
+    @Transactional(readOnly = true)
+    public ScoreResult scoreAnswers(Long quizId, Map<Long, Long> selectedOptionIdByQuestionId) {
+        AnswerKey answerKey = loadAnswerKey(quizId);
+        return evaluate(answerKey, selectedOptionIdByQuestionId);
+    }
+
+    /**
+     * QZ-09.04: Chấm một Attempt từ các bản ghi `quiz_answer` đã autosave trên DB (`QZ-07` tự thu)
+     * bằng cách quy về cùng một điểm chấm `scoreAnswers(quizId, ...)`.
+     */
+    @Transactional(readOnly = true)
+    public ScoreResult scorePersistedAttempt(Long quizId, Long attemptId) {
+        if (attemptId == null) {
+            throw new IllegalArgumentException("attemptId không được rỗng");
+        }
+        List<QuizAnswer> savedAnswers = quizAnswerRepository.findByAttemptId(attemptId);
+        Map<Long, Long> byQuestion = new LinkedHashMap<>(savedAnswers.size());
+        for (QuizAnswer answer : savedAnswers) {
+            if (answer.getQuestionId() != null && answer.getSelectedOptionId() != null) {
+                byQuestion.put(answer.getQuestionId(), answer.getSelectedOptionId());
+            }
+        }
+        return scoreAnswers(quizId, byQuestion);
     }
 
     /**

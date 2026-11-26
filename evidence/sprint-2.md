@@ -845,3 +845,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-09.04` (đặt phép tính ở một điểm dùng lại duy nhất `scoreAttempt` cho hai luồng chốt nộp thủ công `QZ-08` và tự thu `QZ-07`, xác minh hai luồng trả cùng kết quả với cùng bộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
+
+
+---
+
+## QZ-09.04 — Đặt phép tính ở một điểm dùng lại duy nhất cho hai luồng chốt (`scoreAnswers` & `scorePersistedAttempt`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 10:09 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-09` / `QZ-09.04` (Tiêm `QuizAnswerRepository` vào `QuizScoringService`, mở điểm chấm dùng chung duy nhất `scoreAnswers(quizId, Map<Long, Long>)` cho luồng nộp thủ công `QZ-08` và `scorePersistedAttempt(quizId, attemptId)` cho luồng tự thu `QZ-07` — cả hai quy về đúng một đường `loadAnswerKey` → `countCorrectAnswers` → `calculateScore`; xác minh hai đường trả cùng `ScoreResult(2, 3, 6.67)` với cùng bộ đáp án 2 đúng + 1 trống và `0.00` khi 0 câu trả lời).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizScoringService.java` (tiêm `QuizAnswerRepository`, bổ sung `scoreAnswers(quizId, Map)` và `scorePersistedAttempt(quizId, attemptId)` dùng lại trực tiếp `scoreAnswers`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizScoringServiceTest.java`:
+    - `sharedScoringEntryPoint_producesIdenticalResultForManualMapAndPersistedAttemptAnswers_QZ0904`: tạo đề 3 câu bật trộn, kiểm tra Attempt 0 đáp án trả `ScoreResult(0, 3, 0.00)`, sau đó lưu 2 đáp án đúng + 1 trống và xác minh `scoreAnswers(quizId, manualMap)` và `scorePersistedAttempt(quizId, attemptId)` trả cùng `ScoreResult(2, 3, 6.67)`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-09`, `AC-QZ-09`, `§5.1`, `§11` case 13, `plans/sprint-2/qz-09-score-quiz.md` (`QZ-09.04`), `docs/tests/sprint-2/qz-09.md` (`TC-QZ-09-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Hai điểm vào cho luồng nộp thủ công và luồng tự thu dùng chung một phép tính duy nhất, trả kết quả giống hệt nhau (`2/3 -> 6.67`, `0/3 -> 0.00`); không hồi quy 168 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **169/169 PASS** (7/7 `QuizScoringServiceTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-09.04`: **PASS · Đạt** (phạm vi hàm chấm dùng chung `QZ-09.01`..`QZ-09.04` đã hoàn tất, chờ duyệt bàn giao để sang **`QZ-08`**).
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - **Phân tách rõ phạm vi `TC-QZ-09-01`:** `QZ-09` đã xác minh xong điểm chấm dùng chung ở tầng service (`scoreAnswers` & `scorePersistedAttempt` trả cùng `2/3` và `6.67`). Vế kiểm thử đầu-cuối qua hai luồng thật ("một nộp thủ công và một tự thu") trong `TC-QZ-09-01` phụ thuộc vào **`QZ-08`** (nộp thủ công) và **`QZ-07`** (tự thu) — sẽ được nghiệm thu đầy đủ sau khi hai case đó hoàn tất.
+  - Chờ người phụ trách review và duyệt **`QZ-09.04`** (bàn giao `QZ-09` scoring-service scope) trước khi tiếp tục **`QZ-08.01`** (Nộp thủ công theo đáp án trên màn hình).
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
