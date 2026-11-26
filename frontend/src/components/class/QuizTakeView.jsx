@@ -693,7 +693,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
       {/* Numbered Question Navigation Grid */}
       {totalQuestions > 0 && (
-        <div
+        <nav
           className="content-card"
           aria-label="Question navigation"
           style={{ marginTop: 'var(--space-6)' }}
@@ -825,7 +825,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
               )
             })}
           </div>
-        </div>
+        </nav>
       )}
 
       {/* Confirmation Modal */}

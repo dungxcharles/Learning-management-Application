@@ -1426,3 +1426,20 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.03s)
 - **Điều kiện tiếp tục:** Chờ review độc lập và phê duyệt của người phụ trách trước khi commit.
+
+
+## Post-Baseline Quiz UX Acceptance — Nghiệm thu & Hoàn tất điều chỉnh UX hậu baseline
+
+*(Ghi nhận tách riêng khỏi baseline Sprint 2 Quiz `QZ-01`..`QZ-10` đã chốt FINAL SIGN-OFF PASS.)*
+
+- **Thời điểm:** 2026-11-26 20:45 (UTC+07:00)
+- **Nhánh:** `feature/quiz` (không dùng lệnh `git`; người phụ trách tự commit)
+- **Quyết định:** Nghiệm thu trình duyệt thủ công và review độc lập cho cả **Request 1 (Teacher Quiz Editor)** và **Request 2 (Student Question Navigation)** đều **APPROVED & PASS**.
+- **Hoàn thiện trước khi commit:**
+  - Đổi thẻ bọc lưới điều hướng câu hỏi trong `frontend/src/components/class/QuizTakeView.jsx` sang phần tử ngữ nghĩa `<nav className="content-card" aria-label="Question navigation">`.
+  - Bổ sung dòng chỉ mục cho `components/class/quizSubmitSnapshot.js` trong `docs/ui-index.md`.
+- **Phép kiểm & kết quả sau hoàn thiện:**
+  - `npm --prefix frontend run test:quiz`: **43/43 PASS** (0 fail)
+  - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.15s)
+- **Điều kiện tiếp tục:** Sẵn sàng để người phụ trách tự commit. Dừng tại đây, không bắt đầu task mới.
