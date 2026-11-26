@@ -690,3 +690,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-06.03` (xếp tuần tự yêu cầu theo câu trong cùng tab trên frontend), `QZ-06.04` (trạng thái đang lưu / đã lưu / mất kết nối chỉ báo đã lưu sau khi server xác nhận), `QZ-06.05` (lưu bản tạm `localStorage` theo đúng Attempt & khôi phục đáp án từ server khi quay lại): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`.
+
+
+---
+
+## QZ-06.03 — Xếp tuần tự yêu cầu autosave theo từng câu trong cùng tab (Frontend)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 07:30 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-06` / `QZ-06.03` (Nối `quizService.saveAnswer(attemptId, questionId, optionId)` với API thật `PUT /api/v1/attempts/{attemptId}/answers/{questionId}`; xây dựng hàng đợi thuần hàm `createPerQuestionAutosaveQueue` bảo đảm tối đa 1 request in-flight cho mỗi `questionId` trong cùng tab, gộp các thay đổi liên tiếp A → B → C về lựa chọn mới nhất, bỏ qua lỗi/gửi lại của lựa chọn cũ A nếu B đã được chọn nên A không bao giờ ghi đè B theo `TC-QZ-06-02`, đồng thời cho phép các câu khác nhau lưu độc lập; gắn hàng đợi vào `QuizTakeView.jsx` và tách `const timerReady = secondsRemaining !== null` đóng ghi chú lint từ `QZ-04.05`).
+- **Đầu ra / file liên quan:**
+  - `frontend/src/services/quizService.js` (nối thật `saveAnswer(attemptId, questionId, optionId)` → `PUT /attempts/${attemptId}/answers/${questionId}`)
+  - `frontend/src/components/class/quizAutosaveQueue.js` (`createPerQuestionAutosaveQueue`: hàng đợi tuần tự theo `questionId`, coalescing lựa chọn mới nhất, drop lỗi/retry của lựa chọn đã bị thay thế, hỗ trợ `cancel()`)
+  - `frontend/src/components/class/QuizTakeView.jsx` (gắn `createPerQuestionAutosaveQueue` theo `attempt.id`, gọi `enqueue(questionId, optionId)` trong `handleSelectOption`, dọn `queue.cancel()` khi unmount/đổi attempt, tách `const timerReady = secondsRemaining !== null`)
+  - `frontend/test/quizAutosaveQueue.test.js` (5 unit tests Node: tuần tự A → B trên cùng câu, lỗi của A cũ không đè B mới theo `TC-QZ-06-02`, gộp nhanh A → B → C, hai câu khác nhau lưu độc lập, `cancel()` chặn gửi tiếp)
+  - `frontend/package.json` (thêm script `test:quiz`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-06`, `AC-QZ-06`, `§11` case 6, `plans/sprint-2/qz-06-autosave-recovery.md` (`QZ-06.03`), `docs/tests/sprint-2/qz-06.md` (`TC-QZ-06-02`).
+  - Lệnh: `npm --prefix frontend run test:quiz && npm --prefix frontend run test:documents && npm --prefix frontend run build`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Yêu cầu cùng câu trong 1 tab chạy tuần tự (max concurrency = 1), lựa chọn cũ lỗi không ghi đè lựa chọn mới; 5/5 `test:quiz`, 4/4 `test:documents` và `vite build` đều xanh.
+  - Thực tế: `test:quiz` **5/5 PASS**, `test:documents` **4/4 PASS**, `npm --prefix frontend run build` **PASS** (1.11s).
+  - Trạng thái step `QZ-06.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-06.04` (hiển thị đầy đủ trạng thái đang lưu / đã lưu / mất kết nối, chỉ báo đã lưu sau khi server xác nhận và xử lý lỗi mạng/409), `QZ-06.05` (lưu bản tạm `localStorage` theo đúng Attempt & trả/khôi phục đáp án đã lưu từ server khi quay lại): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `frontend/test/quizAutosaveQueue.test.js` (5/5 PASS), `frontend/dist/`.

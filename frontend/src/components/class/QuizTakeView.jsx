@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
+import { createPerQuestionAutosaveQueue } from './quizAutosaveQueue.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -31,6 +32,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
   const effectiveEndMsRef = useRef(null)
   const serverOffsetMsRef = useRef(0)
+  const autosaveQueueRef = useRef(null)
 
   const mapStartError = (err) => {
     if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
@@ -80,8 +82,9 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   }, [quizId])
 
   // Server-offset countdown timer; locks UI into waiting-for-collection state at 0 (auto-submit wired in QZ-07)
+  const timerReady = secondsRemaining !== null
   useEffect(() => {
-    if (secondsRemaining === null || isTimesUp || submitting) return
+    if (!timerReady || isTimesUp || submitting) return
 
     if (secondsRemaining <= 0) {
       setIsTimesUp(true)
@@ -100,13 +103,45 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [secondsRemaining === null, isTimesUp, submitting])
+  }, [timerReady, isTimesUp, submitting])
 
-  // Answer selection (autosave API PUT /attempts/{id}/answers will be wired in QZ-06)
+  // QZ-06.03: Per-question serialized autosave queue bound to the active attempt
+  useEffect(() => {
+    if (!attempt?.id) return undefined
+    const attemptId = attempt.id
+    const queue = createPerQuestionAutosaveQueue(
+      (questionId, optionId) => quizService.saveAnswer(attemptId, questionId, optionId),
+      {
+        onStateChange: ({ inFlightCount, pendingCount }) => {
+          if (inFlightCount > 0 || pendingCount > 0) {
+            setSaveStatus('saving')
+          }
+        },
+        onSaved: () => {
+          const { inFlightCount, pendingCount } = queue.getSummary()
+          if (inFlightCount <= 1 && pendingCount === 0) {
+            setSaveStatus('saved')
+          }
+        },
+        onError: () => {
+          setSaveStatus('idle')
+        },
+      }
+    )
+    autosaveQueueRef.current = queue
+    return () => {
+      queue.cancel()
+      if (autosaveQueueRef.current === queue) {
+        autosaveQueueRef.current = null
+      }
+    }
+  }, [attempt?.id])
+
+  // Answer selection — enqueues serialized per-question autosave (QZ-06.03)
   const handleSelectOption = (questionId, optionId) => {
     if (isTimesUp || submitting) return
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
-    setSaveStatus('idle')
+    autosaveQueueRef.current?.enqueue(questionId, optionId)
   }
 
   const handleSubmitClick = () => {

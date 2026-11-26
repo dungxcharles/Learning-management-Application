@@ -166,21 +166,9 @@ export const quizService = {
     return attempt || null
   },
 
-  async saveAnswer(quizId, questionId, optionIndex) {
-    await delay(100)
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const attempt = db.quizAttempts.find(
-      (a) => a.quizId === quizId && a.username === currentUser?.username
-    )
-    if (!attempt || attempt.status !== 'IN_PROGRESS') {
-      const err = new Error('No active quiz attempt.')
-      err.status = 400
-      throw err
-    }
-
-    attempt.answers[questionId] = optionIndex
-    return { success: true, savedAt: new Date().toISOString() }
+  async saveAnswer(attemptId, questionId, optionId) {
+    const response = await api.put(`/attempts/${attemptId}/answers/${questionId}`, { optionId })
+    return response.data
   },
 
   async submitAttempt(quizId, finalAnswers) {
