@@ -1093,3 +1093,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run test:documents`: **4/4 PASS**.
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 998ms).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.01`** trước khi triển khai **`QZ-07.02`** (ghi nhận thời điểm nhận và theo dõi yêu cầu lưu/nộp đúng hạn ở backend trong cửa sổ `Effective End Time + 5 giây`).
+
+---
+
+## QZ-07.02 — Ghi nhận thời điểm nhận và theo dõi yêu cầu lưu/nộp đến đúng hạn
+
+- **Thời điểm:** 2026-11-26 13:12 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.02` (`plans/sprint-2/qz-07-auto-submit.md`, `Spec.md` QZ-07, AC-QZ-07, §5.2, QZ-10, `TC-QZ-07-01`, `TC-QZ-07-02`)
+- **Ghi nhận 3 non-blocking findings từ `QZ-07.01` (theo dõi cho `QZ-07.05` / browser acceptance):**
+  1. `formatCountdown` (`frontend/src/components/class/quizTimer.js`) chỉ kiểm `null`/`undefined`, chưa chặn `!Number.isFinite(secs)` (`NaN`/`Infinity`) — hiện không chạm tới vì caller dùng `computeRemainingSeconds`, sẽ cân nhắc thêm guard nếu tái sử dụng ở `QZ-07.05`.
+  2. `serverOffsetMsRef` (`QuizTakeView.jsx`) neo theo `Date.now()` thay vì monotonic clock (`performance.now()`), nên nhảy giờ OS giữa lượt có thể lệch hiển thị client cho tới lần đồng bộ server kế tiếp (backend vẫn authoritative theo UTC `Instant.now()` per NFR-07).
+  3. Hành vi khóa UI tại `00:00` (`setInterval(500)` + `setTimeout(msUntilExpiry)` + tự đóng `ConfirmModal`) hiện được xác minh qua đọc code và sẽ nghiệm thu trực tiếp trên trình duyệt ở `QZ-07.05` (`TC-QZ-07-01`); cân nhắc thêm `visibilitychange` listener ở `QZ-07.05`.
+- **Phạm vi file xử lý (`QZ-07.02`):**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptInFlightTracker.java` (mới):
+    - Chuẩn hóa hằng số `GRACE_WINDOW = Duration.ofSeconds(5)` và hàm tĩnh `isWithinGraceWindow(receivedAt, effectiveEndTime)` (`receivedAt <= effectiveEndTime + 5s`).
+    - Theo dõi đa luồng theo `attemptId` và `quizId` (qua `ConcurrentHashMap.compute` / `computeIfPresent`, mỗi request mang danh tính riêng, `Handle.close()` idempotent).
+    - `hasInFlightTimelyRequestForAttempt(attemptId, effectiveEndTime)` và `hasInFlightTimelyRequestForQuiz(quizId, quizDeadline)` chỉ tính các request có `receivedAt` nằm trong ân hạn 5s, ngăn request đến trễ sau ân hạn làm đói/chặn tự thu.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java`: ghi nhận `receivedAt = Instant.now().truncatedTo(ChronoUnit.MICROS)` ngay đầu `PUT /attempts/{id}/answers/{qId}` và `POST /attempts/{id}/submit`, mở `try (Handle handle = inFlightTracker.track(attemptId, receivedAt))` **bên ngoài ranh giới `@Transactional`** để handle sống từ trước khi chờ khóa DB cho đến **sau khi giao dịch commit/rollback**.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java`: dùng chung `QuizAttemptInFlightTracker.GRACE_WINDOW` & `isWithinGraceWindow`, bổ sung overload nhận `(receivedAt, inFlightHandle)` và gọi `inFlightHandle.bindQuizId(attempt.getQuizId())` ngay khi khóa `QuizAttempt`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizInFlightTrackingTest.java` (mới): 2 test kiểm biên `+5s` / `+5s + 1µs`, độc lập 2 request trùng timestamp, bỏ qua request trễ, và integration test giữ khóa `PESSIMISTIC_WRITE` chứng minh HTTP autosave hiện diện trong `inFlightTracker` trước khi nhận khóa DB và dọn sạch sau commit/error (`400` & `200`).
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **182/182 PASS** (2/2 `QuizInFlightTrackingTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.02`** trước khi triển khai **`QZ-07.03`** (tách điều kiện tự thu thành logic chung cho `@Scheduled` job và API đọc: chỉ tự thu sau `Effective End Time + 5s` và khi không còn request đúng hạn đang xử lý).

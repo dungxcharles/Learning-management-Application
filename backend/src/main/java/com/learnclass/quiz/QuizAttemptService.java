@@ -50,7 +50,7 @@ import java.util.stream.Collectors;
 @Service
 public class QuizAttemptService {
 
-    static final Duration AUTOSAVE_GRACE_WINDOW = Duration.ofSeconds(5);
+    static final Duration AUTOSAVE_GRACE_WINDOW = QuizAttemptInFlightTracker.GRACE_WINDOW;
 
     record LockedStartContext(Quiz quiz, ClassMember member) {}
 
@@ -104,16 +104,39 @@ public class QuizAttemptService {
      */
     @Transactional
     public SaveAnswerResponse saveAnswer(Long attemptId, Long questionId, SaveAnswerRequest body) {
-        return saveAnswerAt(attemptId, questionId, body, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+        return saveAnswerAt(attemptId, questionId, body, CurrentUser.get(),
+                Instant.now().truncatedTo(ChronoUnit.MICROS), QuizAttemptInFlightTracker.Handle.NOOP);
+    }
+
+    @Transactional
+    public SaveAnswerResponse saveAnswer(Long attemptId,
+                                         Long questionId,
+                                         SaveAnswerRequest body,
+                                         Instant receivedAt,
+                                         QuizAttemptInFlightTracker.Handle inFlightHandle) {
+        return saveAnswerAt(attemptId, questionId, body, CurrentUser.get(), receivedAt, inFlightHandle);
     }
 
     @Transactional
     SaveAnswerResponse saveAnswerAt(Long attemptId, Long questionId, SaveAnswerRequest body, User user, Instant serverNow) {
+        return saveAnswerAt(attemptId, questionId, body, user, serverNow, QuizAttemptInFlightTracker.Handle.NOOP);
+    }
+
+    @Transactional
+    SaveAnswerResponse saveAnswerAt(Long attemptId,
+                                    Long questionId,
+                                    SaveAnswerRequest body,
+                                    User user,
+                                    Instant serverNow,
+                                    QuizAttemptInFlightTracker.Handle inFlightHandle) {
         if (user.getRole() != Role.STUDENT) {
             throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được lưu đáp án Quiz");
         }
         QuizAttempt attempt = quizAttemptRepository.lockById(attemptId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
+        if (inFlightHandle != null) {
+            inFlightHandle.bindQuizId(attempt.getQuizId());
+        }
         if (!attempt.getStudentId().equals(user.getId())) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền thao tác lượt làm bài này");
         }
@@ -121,8 +144,7 @@ public class QuizAttemptService {
             throw new BusinessException(409, "ATTEMPT_ALREADY_SUBMITTED",
                     "Lượt làm bài đã được nộp, không thể thay đổi đáp án");
         }
-        Instant graceEnd = attempt.getEffectiveEndTime().plus(AUTOSAVE_GRACE_WINDOW);
-        if (serverNow.isAfter(graceEnd)) {
+        if (!QuizAttemptInFlightTracker.isWithinGraceWindow(serverNow, attempt.getEffectiveEndTime())) {
             throw new BusinessException(409, "ATTEMPT_TIME_EXPIRED",
                     "Đã hết thời gian lưu đáp án cho lượt làm bài này");
         }
@@ -196,16 +218,37 @@ public class QuizAttemptService {
      */
     @Transactional
     public SubmitAttemptResponse submitAttempt(Long attemptId, SubmitAttemptRequest body) {
-        return submitAttemptAt(attemptId, body, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+        return submitAttemptAt(attemptId, body, CurrentUser.get(),
+                Instant.now().truncatedTo(ChronoUnit.MICROS), QuizAttemptInFlightTracker.Handle.NOOP);
+    }
+
+    @Transactional
+    public SubmitAttemptResponse submitAttempt(Long attemptId,
+                                               SubmitAttemptRequest body,
+                                               Instant receivedAt,
+                                               QuizAttemptInFlightTracker.Handle inFlightHandle) {
+        return submitAttemptAt(attemptId, body, CurrentUser.get(), receivedAt, inFlightHandle);
     }
 
     @Transactional
     SubmitAttemptResponse submitAttemptAt(Long attemptId, SubmitAttemptRequest body, User user, Instant serverNow) {
+        return submitAttemptAt(attemptId, body, user, serverNow, QuizAttemptInFlightTracker.Handle.NOOP);
+    }
+
+    @Transactional
+    SubmitAttemptResponse submitAttemptAt(Long attemptId,
+                                          SubmitAttemptRequest body,
+                                          User user,
+                                          Instant serverNow,
+                                          QuizAttemptInFlightTracker.Handle inFlightHandle) {
         if (user.getRole() != Role.STUDENT) {
             throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được nộp bài Quiz");
         }
         QuizAttempt attempt = quizAttemptRepository.lockById(attemptId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
+        if (inFlightHandle != null) {
+            inFlightHandle.bindQuizId(attempt.getQuizId());
+        }
         if (!attempt.getStudentId().equals(user.getId())) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền nộp lượt làm bài này");
         }
@@ -222,8 +265,7 @@ public class QuizAttemptService {
                     attempt.getScore() != null ? attempt.getScore() : persistedResult.score()
             );
         }
-        Instant graceEnd = attempt.getEffectiveEndTime().plus(AUTOSAVE_GRACE_WINDOW);
-        if (serverNow.isAfter(graceEnd)) {
+        if (!QuizAttemptInFlightTracker.isWithinGraceWindow(serverNow, attempt.getEffectiveEndTime())) {
             throw new BusinessException(409, "ATTEMPT_TIME_EXPIRED",
                     "Đã hết thời gian nộp bài thủ công cho lượt làm bài này");
         }
