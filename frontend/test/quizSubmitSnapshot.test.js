@@ -4,6 +4,8 @@ import {
   buildSubmitSnapshot,
   countUnansweredQuestions,
   executeManualSubmit,
+  isLostResponseError,
+  reconcileAttemptStatusAfterSubmit,
 } from '../src/components/class/quizSubmitSnapshot.js'
 import { createPerQuestionAutosaveQueue } from '../src/components/class/quizAutosaveQueue.js'
 import {
@@ -174,4 +176,189 @@ test('QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing loc
   assert.equal(outcome.expired, true)
   assert.equal(queue.isCancelled(), true)
   assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+})
+
+test('QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic', () => {
+  assert.equal(isLostResponseError(new Error('Network Error')), true)
+  assert.equal(isLostResponseError({ code: 'ERR_NETWORK' }), true)
+  assert.equal(isLostResponseError({ code: 'ECONNABORTED' }), true)
+  assert.equal(isLostResponseError({ status: 504 }), true)
+  assert.equal(isLostResponseError({ status: 400, code: 'INVALID_ANSWER' }), false)
+  assert.equal(isLostResponseError({ status: 409, code: 'ATTEMPT_TIME_EXPIRED' }), false)
+  assert.equal(isLostResponseError({ status: 403 }), false)
+})
+
+test('QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02)', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  const reconciled = await reconcileAttemptStatusAfterSubmit({
+    quizId: 10,
+    fetchQuizStatusFn: async () => ({
+      id: 10,
+      studentStatus: 'SUBMITTED',
+      attemptId: 55,
+      score: 10.0,
+    }),
+    autosaveQueue: queue,
+    draftScope: scope,
+    clearDraftFn: (s) => clearAttemptDraft(s, storage),
+  })
+
+  assert.equal(reconciled.state, 'SUBMITTED')
+  assert.equal(queue.isCancelled(), true)
+  assert.deepEqual(readAttemptDraft(scope, storage), {})
+})
+
+test('QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03)', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  const reconciled = await reconcileAttemptStatusAfterSubmit({
+    quizId: 10,
+    fetchQuizStatusFn: async () => ({
+      id: 10,
+      studentStatus: 'IN_PROGRESS',
+      attemptId: 55,
+      serverTime: '2026-11-26T10:00:00Z',
+      effectiveEndTime: '2026-11-26T10:02:30Z',
+    }),
+    autosaveQueue: queue,
+    draftScope: scope,
+    clearDraftFn: (s) => clearAttemptDraft(s, storage),
+  })
+
+  assert.equal(reconciled.state, 'IN_PROGRESS')
+  assert.equal(reconciled.remainingSeconds, 150)
+  assert.equal(queue.isCancelled(), false)
+  assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+})
+
+test('QZ-08.06: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state when serverTime >= effectiveEndTime (TC-QZ-08-03)', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  const reconciled = await reconcileAttemptStatusAfterSubmit({
+    quizId: 10,
+    fetchQuizStatusFn: async () => ({
+      id: 10,
+      studentStatus: 'IN_PROGRESS',
+      attemptId: 55,
+      serverTime: '2026-11-26T10:05:00Z',
+      effectiveEndTime: '2026-11-26T10:05:00Z',
+    }),
+    autosaveQueue: queue,
+    draftScope: scope,
+    clearDraftFn: (s) => clearAttemptDraft(s, storage),
+  })
+
+  assert.equal(reconciled.state, 'EXPIRED')
+  assert.equal(reconciled.remainingSeconds, 0)
+  assert.equal(queue.isCancelled(), true)
+  assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+})
+
+test('QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  const reconciled = await reconcileAttemptStatusAfterSubmit({
+    quizId: 10,
+    fetchQuizStatusFn: async () => {
+      throw new Error('Network Error')
+    },
+    autosaveQueue: queue,
+    draftScope: scope,
+    clearDraftFn: (s) => clearAttemptDraft(s, storage),
+  })
+
+  assert.equal(reconciled.state, 'UNREACHABLE')
+  assert.equal(queue.isCancelled(), false)
+  assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+})
+
+test('QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE', async () => {
+  for (const status of [403, 404]) {
+    const storage = createMemoryStorage()
+    const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+    writePendingAnswer(scope, 101, 1002, storage)
+    const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+    const reconciled = await reconcileAttemptStatusAfterSubmit({
+      quizId: 10,
+      fetchQuizStatusFn: async () => {
+        const err = new Error(`HTTP ${status}`)
+        err.status = status
+        throw err
+      },
+      autosaveQueue: queue,
+      draftScope: scope,
+      clearDraftFn: (s) => clearAttemptDraft(s, storage),
+    })
+
+    assert.equal(reconciled.state, 'ERROR')
+    assert.equal(reconciled.status, status)
+    assert.equal(queue.isCancelled(), true)
+    assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+  }
+})
+
+test('QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  let locked = true
+  let resolveStatus
+  const statusPromise = new Promise((resolve) => {
+    resolveStatus = resolve
+  })
+
+  const flowPromise = (async () => {
+    const outcome = await executeManualSubmit({
+      attemptId: 55,
+      questions: [{ id: 101 }],
+      answers: { 101: 1002 },
+      submitFn: async () => {
+        throw new Error('Network Error')
+      },
+      autosaveQueue: queue,
+      draftScope: scope,
+      clearDraftFn: (s) => clearAttemptDraft(s, storage),
+    })
+    assert.equal(outcome.ok, false)
+    assert.equal(isLostResponseError(outcome.error), true)
+    // Must stay locked while immediate reconciliation is in-flight
+    const reconciled = await reconcileAttemptStatusAfterSubmit({
+      quizId: 10,
+      fetchQuizStatusFn: () => statusPromise,
+      autosaveQueue: queue,
+      draftScope: scope,
+      clearDraftFn: (s) => clearAttemptDraft(s, storage),
+    })
+    if (reconciled.state !== 'SUBMITTED') {
+      locked = false
+    }
+    return reconciled
+  })()
+
+  // Yield microtasks so executeManualSubmit finishes and reconciliation is awaiting statusPromise
+  await new Promise((r) => setTimeout(r, 10))
+  assert.equal(locked, true, 'UI must remain locked while immediate reconciliation is still pending')
+
+  resolveStatus({ id: 10, studentStatus: 'SUBMITTED', attemptId: 55, score: 10.0 })
+  const finalResult = await flowPromise
+  assert.equal(finalResult.state, 'SUBMITTED')
+  assert.equal(locked, true, 'UI remains locked on SUBMITTED while transitioning to results')
+  assert.equal(queue.isCancelled(), true)
+  assert.deepEqual(readAttemptDraft(scope, storage), {})
 })

@@ -62,3 +62,74 @@ export async function executeManualSubmit({
     return { ok: false, expired: false, error: err }
   }
 }
+
+/**
+ * QZ-08.06: Determine whether a submit error may represent a lost response
+ * (network drop, timeout, or 5xx gateway error where the server may have already committed SUBMITTED).
+ */
+export function isLostResponseError(err) {
+  if (!err) return false
+  if (err.code === 'ERR_NETWORK' || err.code === 'ECONNABORTED') return true
+  const status = err.status ?? err.response?.status
+  if (status == null) return true
+  return status >= 500
+}
+
+/**
+ * QZ-08.06: Reconcile authoritative Attempt/Quiz status from the server after a lost submit response
+ * (Spec §11 case 7, TC-QZ-08-02, TC-QZ-08-03).
+ *  - SUBMITTED: cancels autosave queue, clears localStorage draft -> caller opens results.
+ *  - EXPIRED (or serverTime >= effectiveEndTime): cancels autosave queue -> caller shows collecting state.
+ *  - IN_PROGRESS (time remaining): preserves autosave queue & draft -> caller resumes same attempt & allows retry.
+ *  - UNREACHABLE: server still unreachable -> caller retries reconciliation on reconnect.
+ */
+export async function reconcileAttemptStatusAfterSubmit({
+  quizId,
+  fetchQuizStatusFn,
+  autosaveQueue = null,
+  draftScope = null,
+  clearDraftFn = clearAttemptDraft,
+  nowMs = Date.now(),
+}) {
+  try {
+    const statusData = await fetchQuizStatusFn(quizId)
+    if (statusData?.studentStatus === 'SUBMITTED') {
+      autosaveQueue?.cancel?.()
+      if (draftScope) {
+        clearDraftFn(draftScope)
+      }
+      return { state: 'SUBMITTED', statusData }
+    }
+
+    const serverNowMs = statusData?.serverTime ? new Date(statusData.serverTime).getTime() : nowMs
+    const effectiveEndMs = statusData?.effectiveEndTime ? new Date(statusData.effectiveEndTime).getTime() : null
+    const remainingSeconds =
+      effectiveEndMs != null ? Math.max(0, Math.floor((effectiveEndMs - serverNowMs) / 1000)) : null
+
+    if (statusData?.studentStatus === 'EXPIRED' || (remainingSeconds !== null && remainingSeconds <= 0)) {
+      autosaveQueue?.cancel?.()
+      return {
+        state: 'EXPIRED',
+        statusData,
+        remainingSeconds: 0,
+        serverNowMs,
+        effectiveEndMs,
+      }
+    }
+
+    return {
+      state: 'IN_PROGRESS',
+      statusData,
+      remainingSeconds,
+      serverNowMs,
+      effectiveEndMs,
+    }
+  } catch (err) {
+    const status = err?.status ?? err?.response?.status
+    if (status === 403 || status === 404) {
+      autosaveQueue?.cancel?.()
+      return { state: 'ERROR', status, error: err }
+    }
+    return { state: 'UNREACHABLE', error: err }
+  }
+}

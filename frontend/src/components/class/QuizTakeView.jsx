@@ -8,7 +8,12 @@ import {
   reconcileRecoveredAnswers,
   writePendingAnswer,
 } from './quizDraftStorage.js'
-import { countUnansweredQuestions, executeManualSubmit } from './quizSubmitSnapshot.js'
+import {
+  countUnansweredQuestions,
+  executeManualSubmit,
+  isLostResponseError,
+  reconcileAttemptStatusAfterSubmit,
+} from './quizSubmitSnapshot.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -48,6 +53,104 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const draftScopeRef = useRef(null)
   const submittingRef = useRef(false)
   const submittedRef = useRef(false)
+  const mountedRef = useRef(true)
+  const pendingSubmitReconcileRef = useRef(false)
+  const reconcilingRef = useRef(false)
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+    }
+  }, [])
+
+  const recomputeRemainingTime = () => {
+    if (effectiveEndMsRef.current == null) return null
+    const nowSynced = Date.now() + serverOffsetMsRef.current
+    const next = Math.max(0, Math.floor((effectiveEndMsRef.current - nowSynced) / 1000))
+    setSecondsRemaining(next)
+    if (next <= 0) {
+      setIsTimesUp(true)
+    }
+    return next
+  }
+
+  const syncAutosaveStatusFromQueue = () => {
+    if (!mountedRef.current) return
+    if (autosaveQueueRef.current && !autosaveQueueRef.current.isCancelled()) {
+      setSaveStatus(
+        deriveAutosaveStatus({
+          ...autosaveQueueRef.current.getSummary(),
+          isOnline: isOnlineRef.current,
+        })
+      )
+    }
+  }
+
+  const reconcileAfterLostSubmit = async () => {
+    if (reconcilingRef.current || submittedRef.current || !mountedRef.current) return null
+    reconcilingRef.current = true
+    try {
+      const outcome = await reconcileAttemptStatusAfterSubmit({
+        quizId,
+        fetchQuizStatusFn: (id) => quizService.getQuizById(id),
+        autosaveQueue: autosaveQueueRef.current,
+        draftScope: draftScopeRef.current,
+      })
+      if (!mountedRef.current) return null
+
+      if (outcome.state === 'SUBMITTED') {
+        pendingSubmitReconcileRef.current = false
+        submittedRef.current = true
+        showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
+        onFinished?.(quizId)
+        return outcome
+      }
+
+      if (outcome.effectiveEndMs != null) {
+        effectiveEndMsRef.current = outcome.effectiveEndMs
+      }
+      if (outcome.serverNowMs != null) {
+        serverOffsetMsRef.current = outcome.serverNowMs - Date.now()
+      }
+
+      if (outcome.state === 'EXPIRED') {
+        pendingSubmitReconcileRef.current = false
+        setSecondsRemaining(0)
+        setIsTimesUp(true)
+        setSaveStatus('idle')
+        showToast({ type: 'error', message: STRINGS.quizzes.errors.timeExpired })
+        return outcome
+      }
+
+      if (outcome.state === 'IN_PROGRESS') {
+        pendingSubmitReconcileRef.current = false
+        if (outcome.remainingSeconds != null) {
+          setSecondsRemaining(outcome.remainingSeconds)
+        } else {
+          recomputeRemainingTime()
+        }
+        return outcome
+      }
+
+      if (outcome.state === 'ERROR') {
+        pendingSubmitReconcileRef.current = false
+        recomputeRemainingTime()
+        showToast({
+          type: 'error',
+          message: outcome.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.submitFailed,
+        })
+        return outcome
+      }
+
+      // Still unreachable: keep flag set so reconnect automatically reconciles
+      pendingSubmitReconcileRef.current = true
+      recomputeRemainingTime()
+      return outcome
+    } finally {
+      reconcilingRef.current = false
+    }
+  }
 
   const mapStartError = (err) => {
     if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
@@ -165,9 +268,14 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
           clearPendingAnswer(scope, questionId, optionId)
         },
         onError: (_questionId, _optionId, err) => {
-          if (submittedRef.current) return
+          if (!mountedRef.current || submittedRef.current) return
+          if (
+            submittingRef.current &&
+            (err?.code === 'ATTEMPT_ALREADY_SUBMITTED' || err?.code === 'ATTEMPT_TIME_EXPIRED')
+          ) {
+            return
+          }
           if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
-            if (submittingRef.current) return
             clearAttemptDraft(scope)
             queue.cancel()
             showToast({ type: 'error', message: STRINGS.quizzes.errors.alreadySubmitted })
@@ -201,8 +309,15 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         syncStatus(queue.getSummary())
       }
     }
-    const handleOnline = () => {
+    const handleOnline = async () => {
       isOnlineRef.current = true
+      if (!mountedRef.current || submittedRef.current) return
+      if (pendingSubmitReconcileRef.current && !submittingRef.current) {
+        const reconciled = await reconcileAfterLostSubmit()
+        if (!mountedRef.current || !reconciled || reconciled.state !== 'IN_PROGRESS') {
+          return
+        }
+      }
       if (!queue.isCancelled()) {
         queue.retryFailed()
         syncStatus(queue.getSummary())
@@ -234,6 +349,11 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     setShowSubmitModal(true)
   }
 
+  const handleBack = () => {
+    if (submitting || submittingRef.current) return
+    onCancel?.()
+  }
+
   const handleConfirmSubmit = async () => {
     if (isTimesUp || submitting || submittingRef.current || !attempt?.id) return
     setShowSubmitModal(false)
@@ -247,27 +367,48 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       autosaveQueue: autosaveQueueRef.current,
       draftScope: draftScopeRef.current,
     })
+    if (!mountedRef.current) return
     if (outcome.ok) {
+      pendingSubmitReconcileRef.current = false
       submittedRef.current = true
       showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
       onFinished?.(quizId)
       return
     }
-    submittingRef.current = false
-    setSubmitting(false)
     if (outcome.expired) {
+      submittingRef.current = false
+      setSubmitting(false)
+      pendingSubmitReconcileRef.current = false
+      setSecondsRemaining(0)
       setIsTimesUp(true)
       setSaveStatus('idle')
       showToast({ type: 'error', message: STRINGS.quizzes.errors.timeExpired })
       return
     }
-    if (autosaveQueueRef.current && !autosaveQueueRef.current.isCancelled()) {
-      setSaveStatus(
-        deriveAutosaveStatus({
-          ...autosaveQueueRef.current.getSummary(),
-          isOnline: isOnlineRef.current,
-        })
-      )
+    if (isLostResponseError(outcome.error)) {
+      // Keep UI locked (submitting = true) until immediate server status reconciliation completes
+      const reconciled = await reconcileAfterLostSubmit()
+      if (!mountedRef.current) return
+      if (reconciled?.state === 'SUBMITTED') {
+        return
+      }
+      submittingRef.current = false
+      setSubmitting(false)
+      if (reconciled && (reconciled.state === 'EXPIRED' || reconciled.state === 'ERROR')) {
+        return
+      }
+      syncAutosaveStatusFromQueue()
+      showToast({ type: 'error', message: mapSubmitError(outcome.error) })
+      return
+    }
+    submittingRef.current = false
+    setSubmitting(false)
+    const nextRemaining = recomputeRemainingTime()
+    if (nextRemaining !== null && nextRemaining <= 0) {
+      autosaveQueueRef.current?.cancel()
+      setSaveStatus('idle')
+    } else {
+      syncAutosaveStatusFromQueue()
     }
     showToast({ type: 'error', message: mapSubmitError(outcome.error) })
   }
@@ -300,7 +441,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       {/* Header with Clock Pill */}
       <PageHeader
         title={`Quiz: ${attempt.quizTitle}`}
-        onBack={onCancel}
+        onBack={handleBack}
         subtitle={
           <span style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'inline-block', minHeight: '18px' }}>
             {saveStatus === 'saving' && (

@@ -598,4 +598,79 @@ class QuizManualSubmitIntegrationTest {
             pool.shutdownNow();
         }
     }
+
+    @Test
+    void submitAttempt_concurrentSubmitVsSubmit_bothReturnIdenticalWinningResult_QZ0806() throws Exception {
+        Long wrongQ1A = quizAQ1Options.get(0).getId();
+        Long correctQ1B = quizAQ1Options.get(1).getId();
+        Long correctQ2B = quizAQ2Options.get(1).getId();
+
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            // Thread 1 submits all-correct snapshot (2/2 = 10.00)
+            Future<ResponseEntity<Map>> submitA = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/attempts/" + attemptId + "/submit",
+                        HttpMethod.POST,
+                        new HttpEntity<>(Map.of("answers", List.of(
+                                Map.of("questionId", quizAQ1.getId(), "optionId", correctQ1B),
+                                Map.of("questionId", quizAQ2.getId(), "optionId", correctQ2B)
+                        )), authHeaders(student1Token)),
+                        Map.class);
+            });
+
+            // Thread 2 submits all-wrong/blank snapshot (0/2 = 0.00) concurrently
+            Future<ResponseEntity<Map>> submitB = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/attempts/" + attemptId + "/submit",
+                        HttpMethod.POST,
+                        new HttpEntity<>(Map.of("answers", List.of(
+                                Map.of("questionId", quizAQ1.getId(), "optionId", wrongQ1A)
+                        )), authHeaders(student1Token)),
+                        Map.class);
+            });
+
+            ResponseEntity<Map> resA = submitA.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> resB = submitB.get(10, TimeUnit.SECONDS);
+
+            // Both concurrent submits must succeed with 200 OK and identical committed result (serialized by PESSIMISTIC_WRITE)
+            assertEquals(HttpStatus.OK, resA.getStatusCode());
+            assertEquals(HttpStatus.OK, resB.getStatusCode());
+            assertEquals("SUBMITTED", resA.getBody().get("status"));
+            assertEquals("SUBMITTED", resB.getBody().get("status"));
+
+            BigDecimal scoreA = new BigDecimal(resA.getBody().get("score").toString());
+            BigDecimal scoreB = new BigDecimal(resB.getBody().get("score").toString());
+            assertEquals(0, scoreA.compareTo(scoreB), "Both concurrent submit responses must return identical score");
+            assertEquals(resA.getBody().get("correctCount"), resB.getBody().get("correctCount"));
+            assertEquals(resA.getBody().get("totalQuestions"), resB.getBody().get("totalQuestions"));
+            assertEquals(resA.getBody().get("submitTime"), resB.getBody().get("submitTime"));
+
+            // Persisted DB state must match whichever payload won the lock without partial/mixed answers
+            QuizAttempt persisted = quizAttemptRepository.findById(attemptId).orElseThrow();
+            assertEquals(QuizAttemptStatus.SUBMITTED, persisted.getStatus());
+            assertEquals(0, scoreA.compareTo(persisted.getScore()));
+            assertEquals(Instant.parse((String) resA.getBody().get("submitTime")), persisted.getSubmitTime());
+
+            if (scoreA.compareTo(new BigDecimal("10.00")) == 0) {
+                assertEquals(2, quizAnswerRepository.findByAttemptId(attemptId).size());
+                assertEquals(correctQ1B, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                        .orElseThrow().getSelectedOptionId());
+                assertEquals(correctQ2B, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ2.getId())
+                        .orElseThrow().getSelectedOptionId());
+            } else {
+                assertEquals(0, scoreA.compareTo(new BigDecimal("0.00")),
+                        "Winning score must be either 10.00 (submitA) or 0.00 (submitB)");
+                assertEquals(1, quizAnswerRepository.findByAttemptId(attemptId).size());
+                assertEquals(wrongQ1A, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                        .orElseThrow().getSelectedOptionId());
+                assertTrue(quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ2.getId()).isEmpty());
+            }
+        } finally {
+            pool.shutdownNow();
+        }
+    }
 }

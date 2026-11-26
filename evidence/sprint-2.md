@@ -997,3 +997,59 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **`QZ-08.06`:** Xử lý phản hồi bị mất sau khi nộp bằng cách đọc trạng thái Attempt từ Server (`TC-QZ-08-02`, `TC-QZ-08-03`) **và bổ sung integration test cạnh tranh concurrent submit-vs-submit ở backend**.
   - Nghiệm thu trình duyệt `TC-QZ-08-01`..`TC-QZ-08-03` thực hiện sau khi hoàn tất `QZ-08.06`.
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-08.05`** trước khi triển khai **`QZ-08.06`**.
+
+---
+
+## QZ-08.06 — Xử lý phản hồi bị mất sau khi nộp, sửa các điểm review và kiểm concurrent submit-vs-submit
+
+- **Thời điểm:** 2026-11-26 11:23 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-08.06` (`plans/sprint-2/qz-08-manual-submit.md`, `Spec.md` QZ-08, §11.7, `TC-QZ-08-02`, `TC-QZ-08-03`)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizSubmitSnapshot.js`:
+    - `isLostResponseError(err)` phân loại lỗi mất phản hồi (`ERR_NETWORK`, `ECONNABORTED`, không có HTTP status, hoặc `5xx`) tách biệt với lỗi 4xx xác định.
+    - `reconcileAttemptStatusAfterSubmit(...)` đọc trạng thái Authoritative từ `GET /api/v1/quizzes/{quizId}`:
+      - `SUBMITTED`: hủy `autosaveQueue`, xóa bản tạm `localStorage` để mở kết quả mà không tạo Attempt mới (`TC-QZ-08-02`).
+      - `IN_PROGRESS` còn giờ: giữ nguyên `autosaveQueue` & `localStorage` draft, trả về `remainingSeconds`/`serverNowMs`/`effectiveEndMs` để tiếp tục đúng lượt và nộp lại (`TC-QZ-08-03`).
+      - `EXPIRED` hoặc `serverTime >= effectiveEndTime`: hủy `autosaveQueue`, chuyển sang trạng thái chờ thu bài (`TC-QZ-08-03`).
+      - `UNREACHABLE`: giữ nguyên queue & draft để tự đối chiếu lại ngay khi `window` phát sự kiện `online`.
+  - `frontend/src/components/class/QuizTakeView.jsx`:
+    - Bổ sung `mountedRef` bảo vệ toàn bộ callback bất đồng bộ (submit, reconciliation, `handleOnline`, autosave `onError`) khi unmount.
+    - Chặn điều hướng quay lại khi đang nộp bài qua `handleBack` mà không làm đổi bố cục `PageHeader`.
+    - Tính lại `secondsRemaining` ngay lập tức (`recomputeRemainingTime`) sau khi nộp thất bại (hoặc từ `serverTime`/`effectiveEndTime` mới nhất khi đối chiếu thành công), chuyển `isTimesUp = true` ngay nếu đã chạm `0`.
+    - Bỏ qua cả `ATTEMPT_ALREADY_SUBMITTED` và `ATTEMPT_TIME_EXPIRED` trong autosave `onError` khi `submittingRef.current === true` để không can thiệp vào lệnh nộp thủ công đang chạy.
+    - Tự động đối chiếu trạng thái Attempt khi mất phản hồi submit và khi kết nối lại (`handleOnline` đối chiếu trạng thái trước khi `retryFailed()`).
+    - Giữ nguyên hoàn toàn thiết kế UI hiện có.
+  - `frontend/test/quizSubmitSnapshot.test.js`: bổ sung 5 unit test cho `QZ-08.06` (`isLostResponseError` + 4 nhánh `SUBMITTED`/`IN_PROGRESS`/`EXPIRED`/`UNREACHABLE`).
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitIntegrationTest.java`: bổ sung integration test cạnh tranh **concurrent submit-vs-submit** (`submitAttempt_concurrentSubmitVsSubmit_bothReturnIdenticalWinningResult_QZ0806` với `CyclicBarrier(2)`, 2 payload khác nhau `10.00` vs `0.00`, xác minh cả hai trả `200 OK` cùng `score`/`correctCount`/`totalQuestions`/`submitTime` và DB nhất quán hoàn toàn với bản thắng khóa `PESSIMISTIC_WRITE`).
+  - `docs/ui-index.md`: cập nhật `QuizTakeView.jsx` → `QZ-08.05..06`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **23/23 PASS** (9 `quizAutosaveQueue` + 4 `quizDraftStorage` + 10 `quizSubmitSnapshot`).
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.21s).
+  - `mvn -f backend/pom.xml clean test`: **180/180 PASS** (9/9 `QuizManualSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Phần còn lại / Trạng thái đóng case:**
+  - **Giữ mở case `QZ-08` và vế chấm điểm bị trì hoãn của case `QZ-05` (`TC-QZ-05-01` scoring-by-`optionId`)** chờ người phụ trách thực hiện nghiệm thu trình duyệt thủ công (`TC-QZ-08-01`, `TC-QZ-08-02`, `TC-QZ-08-03`, `TC-QZ-05-01`).
+  - Lưu ý: vế tự thu khi request nộp đầu đến sau ân hạn (`TC-QZ-08-02` nửa đầu) và hiển thị kết quả thật trên `QuizResultView` sẽ hoàn tất đầy đủ cùng `QZ-07` và `QZ-10`.
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review **`QZ-08.06`** và thực hiện nghiệm thu trình duyệt thủ công (hoặc duyệt chuyển tiếp sang **`QZ-07.01`**).
+
+---
+
+## QZ-08.06 (bổ sung) — Khóa UI trong lúc đối chiếu mất phản hồi & phân tách lỗi 403/404
+
+- **Thời điểm:** 2026-11-26 11:29 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-08.06` (xử lý 2 non-blocking findings trước nghiệm thu trình duyệt; chưa bắt đầu `QZ-07`/`QZ-10`)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizSubmitSnapshot.js`: trong `reconcileAttemptStatusAfterSubmit`, phân tách lỗi xác định HTTP `403`/`404` trả `{ state: 'ERROR', status, error }` và hủy `autosaveQueue` (thay vì gom vào `UNREACHABLE`).
+  - `frontend/src/components/class/QuizTakeView.jsx`: giữ `submitting` / `submittingRef` khóa UI cho đến khi lời gọi đối chiếu trạng thái ngay sau lỗi mất phản hồi (`reconcileAfterLostSubmit`) hoàn tất (và giữ khóa khi kết quả là `SUBMITTED` trong lúc chuyển màn hình); xử lý nhánh `ERROR` tắt `pendingSubmitReconcileRef` và hiển thị toast lỗi tương ứng mà không lặp vô hạn khi `online`. Giữ nguyên thiết kế UI hiện có.
+  - `frontend/test/quizSubmitSnapshot.test.js`: bổ sung 2 regression test kiểm phân tách `403`/`404` so với `UNREACHABLE` và kiểm giữ khóa UI suốt thời gian đối chiếu ngay sau mất phản hồi.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **25/25 PASS**.
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.37s).
+  - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **180/180 PASS**).
+- **Theo dõi cho bước sau:**
+  - Ghi nhận theo dõi vấn đề **premature countdown expiry** (đồng hồ đếm ngược làm tròn xuống `Math.floor` chạm `0` sớm hơn mốc `Effective End Time` / cần đồng bộ với luồng tự thu) cho **`QZ-07`**.
+  - Giữ mở nghiệm thu đầy đủ case **`QZ-08`** và vế chấm điểm **`QZ-05`** cho đến khi hoàn tất kiểm tra thủ công trên trình duyệt.
+- **Điều kiện để tiếp tục:** Chờ người phụ trách thực hiện nghiệm thu trình duyệt thủ công cho **`QZ-08`** / **`QZ-05`** và xác nhận bước tiếp theo.
