@@ -10,8 +10,10 @@ import com.learnclass.common.CurrentUser;
 import com.learnclass.quiz.dto.AttemptResultResponse;
 import com.learnclass.quiz.dto.ResultOptionResponse;
 import com.learnclass.quiz.dto.ResultQuestionResponse;
+import com.learnclass.quiz.dto.TeacherQuizAttemptResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
+import com.learnclass.user.UserRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -19,8 +21,10 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -58,6 +62,7 @@ public class QuizResultService {
     private final QuizAttemptInFlightTracker inFlightTracker;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
+    private final UserRepository userRepository;
     private final ObjectMapper objectMapper;
 
     public QuizResultService(QuizRepository quizRepository,
@@ -70,6 +75,7 @@ public class QuizResultService {
                              QuizAttemptInFlightTracker inFlightTracker,
                              ClassRepository classRepository,
                              ClassMemberRepository classMemberRepository,
+                             UserRepository userRepository,
                              ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
@@ -81,6 +87,7 @@ public class QuizResultService {
         this.inFlightTracker = inFlightTracker;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
+        this.userRepository = userRepository;
         this.objectMapper = objectMapper;
     }
 
@@ -106,7 +113,7 @@ public class QuizResultService {
         Instant deadline = access.quiz().getDeadline();
         Instant unlockTime = deadline != null ? deadline.plus(QuizAttemptInFlightTracker.GRACE_WINDOW) : null;
 
-        boolean detailsUnlocked = !access.teacherOwner() && canStudentViewDetails(access.quiz(), serverNow);
+        boolean detailsUnlocked = access.teacherOwner() || canStudentViewDetails(access.quiz(), serverNow);
         List<ResultQuestionResponse> questions = detailsUnlocked ? buildQuestionBreakdown(attempt) : null;
 
         return new AttemptResultResponse(
@@ -126,6 +133,54 @@ public class QuizResultService {
                 detailsUnlocked,
                 questions
         );
+    }
+
+    /**
+     * QZ-10.04: Teacher chủ lớp xem danh sách toàn bộ Attempt của Quiz (`GET /api/v1/quizzes/{quizId}/attempts`).
+     * Kích hoạt lazy-read auto-submit cho các Attempt quá hạn + qua ân hạn để Teacher thấy ngay trạng thái mới nhất.
+     */
+    public List<TeacherQuizAttemptResponse> getQuizAttemptsForTeacher(Long quizId) {
+        return getQuizAttemptsForTeacherAt(quizId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+    }
+
+    List<TeacherQuizAttemptResponse> getQuizAttemptsForTeacherAt(Long quizId, User user, Instant serverNow) {
+        QuizAttemptsAccess access = resolveTeacherQuizAccess(quizId, user);
+        List<QuizAttempt> rawAttempts =
+                quizAttemptRepository.findByQuizIdOrderByStartTimeDescIdDesc(access.quiz().getId());
+        if (rawAttempts.isEmpty()) {
+            return List.of();
+        }
+
+        List<QuizAttempt> resolved = new ArrayList<>(rawAttempts.size());
+        Set<Long> studentIds = new LinkedHashSet<>(rawAttempts.size());
+        for (QuizAttempt attempt : rawAttempts) {
+            QuizAttempt latest = resolveLatestAttemptState(attempt, serverNow);
+            resolved.add(latest);
+            studentIds.add(latest.getStudentId());
+        }
+
+        Map<Long, User> usersById = new LinkedHashMap<>();
+        for (User u : userRepository.findAllById(studentIds)) {
+            usersById.put(u.getId(), u);
+        }
+
+        List<TeacherQuizAttemptResponse> rows = new ArrayList<>(resolved.size());
+        for (QuizAttempt a : resolved) {
+            User student = usersById.get(a.getStudentId());
+            rows.add(new TeacherQuizAttemptResponse(
+                    a.getId(),
+                    a.getQuizId(),
+                    a.getStudentId(),
+                    student != null ? student.getUsername() : "",
+                    student != null ? student.getDisplayName() : "",
+                    a.getStatus(),
+                    a.getStartTime(),
+                    a.getEffectiveEndTime(),
+                    a.getSubmitTime(),
+                    a.getScore()
+            ));
+        }
+        return rows;
     }
 
     /**

@@ -6,6 +6,7 @@ import com.learnclass.quiz.dto.SaveAnswerRequest;
 import com.learnclass.quiz.dto.SaveAnswerResponse;
 import com.learnclass.quiz.dto.SubmitAttemptRequest;
 import com.learnclass.quiz.dto.SubmitAttemptResponse;
+import com.learnclass.quiz.dto.TeacherQuizAttemptResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -15,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.List;
 
 /**
  * QuizAttempt REST controller — /api/v1/quizzes/{quizId}/attempts & /api/v1/attempts/{attemptId}/... (docs/api.md, Spec §7.4 QZ-04..QZ-10).
@@ -65,5 +67,11 @@ public class QuizAttemptController {
     @GetMapping("/attempts/{attemptId}")
     public AttemptResultResponse getAttemptResult(@PathVariable Long attemptId) {
         return quizResultService.getAttemptResult(attemptId);
+    }
+
+    /** QZ-10.04: Teacher chủ lớp xem danh sách toàn bộ lượt làm bài của Quiz. */
+    @GetMapping("/quizzes/{quizId}/attempts")
+    public List<TeacherQuizAttemptResponse> getQuizAttemptsForTeacher(@PathVariable Long quizId) {
+        return quizResultService.getQuizAttemptsForTeacher(quizId);
     }
 }

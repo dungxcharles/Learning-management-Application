@@ -370,4 +370,102 @@ class QuizResultIntegrationTest {
         assertTrue(unlockedHttp.getBody().contains("\"questions\":["));
         assertTrue(unlockedHttp.getBody().contains("\"isCorrect\":true"));
     }
+
+    @Test
+    void getAttemptResultAndList_teacherImmediateDetail_shuffledOrder_andLazyAutoSubmit_QZ1004() {
+        User student1 = userRepository.findByUsername("qz1002_s1").orElseThrow();
+
+        // Student 1 starts and submits 2/3 correct
+        ResponseEntity<Map> s1Start = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(null, authHeaders(student1Token)), Map.class);
+        Long s1AttemptId = ((Number) s1Start.getBody().get("id")).longValue();
+
+        // Store an explicit reversed presentation_order ([Q3, Q2, Q1] with reversed option IDs on Q3) to verify shuffled breakdown ordering
+        List<Long> q3OptIds = questionOptionRepository.findByQuestionIdInOrderByIdAsc(List.of(q3.getId()))
+                .stream().map(QuestionOption::getId).toList();
+        List<Long> q3ReversedOptIds = List.of(q3OptIds.get(3), q3OptIds.get(2), q3OptIds.get(1), q3OptIds.get(0));
+        List<Long> q2OptIds = questionOptionRepository.findByQuestionIdInOrderByIdAsc(List.of(q2.getId()))
+                .stream().map(QuestionOption::getId).toList();
+        List<Long> q1OptIds = questionOptionRepository.findByQuestionIdInOrderByIdAsc(List.of(q1.getId()))
+                .stream().map(QuestionOption::getId).toList();
+        String reversedPresentationJson = String.format(
+                "[{\"questionId\":%d,\"optionIds\":%s},{\"questionId\":%d,\"optionIds\":%s},{\"questionId\":%d,\"optionIds\":%s}]",
+                q3.getId(), q3ReversedOptIds, q2.getId(), q2OptIds, q1.getId(), q1OptIds);
+        jdbc.update("UPDATE quiz_attempt SET presentation_order = CAST(? AS jsonb) WHERE id = ?",
+                reversedPresentationJson, s1AttemptId);
+
+        rest.exchange(
+                base() + "/attempts/" + s1AttemptId + "/submit",
+                HttpMethod.POST,
+                new HttpEntity<>(Map.of("answers", List.of(
+                        Map.of("questionId", q1.getId(), "optionId", q1Correct),
+                        Map.of("questionId", q2.getId(), "optionId", q2Correct)
+                )), authHeaders(student1Token)),
+                Map.class);
+
+        // 1. Before Deadline + 5s: Teacher sees full detail IMMEDIATELY in the attempt's saved presentation_order (TC-QZ-10-01)
+        ResponseEntity<Map> teacherDetail = rest.exchange(
+                base() + "/attempts/" + s1AttemptId,
+                HttpMethod.GET, new HttpEntity<>(authHeaders(ownerTeacherToken)), Map.class);
+        assertEquals(HttpStatus.OK, teacherDetail.getStatusCode());
+        assertEquals(Boolean.TRUE, teacherDetail.getBody().get("detailsUnlocked"));
+        List<Map<String, Object>> teacherQuestions = (List<Map<String, Object>>) teacherDetail.getBody().get("questions");
+        assertNotNull(teacherQuestions);
+        assertEquals(List.of(q3.getId(), q2.getId(), q1.getId()),
+                teacherQuestions.stream().map(q -> ((Number) q.get("id")).longValue()).toList());
+        List<Map<String, Object>> teacherQ3Opts = (List<Map<String, Object>>) teacherQuestions.get(0).get("options");
+        assertEquals(q3ReversedOptIds,
+                teacherQ3Opts.stream().map(o -> ((Number) o.get("id")).longValue()).toList());
+
+        // Unlocked Student past Deadline + 5s sees the EXACT SAME saved presentation_order
+        AttemptResultResponse unlockedStudent = quizResultService.getAttemptResultAt(
+                s1AttemptId, student1, quiz.getDeadline().plusSeconds(10));
+        assertTrue(unlockedStudent.detailsUnlocked());
+        assertEquals(List.of(q3.getId(), q2.getId(), q1.getId()),
+                unlockedStudent.questions().stream().map(ResultQuestionResponse::id).toList());
+        assertEquals(q3ReversedOptIds,
+                unlockedStudent.questions().get(0).options().stream().map(o -> o.id()).toList());
+
+        // 2. Student 2 expires past grace with 1/3 autosaved -> GET /quizzes/{id}/attempts triggers lazy auto-submit
+        ResponseEntity<Map> s2Start = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(null, authHeaders(student2Token)), Map.class);
+        Long s2AttemptId = ((Number) s2Start.getBody().get("id")).longValue();
+        rest.exchange(
+                base() + "/attempts/" + s2AttemptId + "/answers/" + q1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", q1Correct), authHeaders(student2Token)), Map.class);
+        Instant pastEnd = Instant.now().minusSeconds(12).truncatedTo(ChronoUnit.MICROS);
+        jdbc.update("UPDATE quiz_attempt SET start_time = ?, effective_end_time = ? WHERE id = ?",
+                Timestamp.from(pastEnd.minusSeconds(600)), Timestamp.from(pastEnd), s2AttemptId);
+
+        // Access control on GET /quizzes/{id}/attempts: 401 / 403 / 404
+        assertEquals(HttpStatus.UNAUTHORIZED,
+                rest.getForEntity(base() + "/quizzes/" + quiz.getId() + "/attempts", String.class).getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN,
+                rest.exchange(base() + "/quizzes/" + quiz.getId() + "/attempts",
+                        HttpMethod.GET, new HttpEntity<>(authHeaders(student1Token)), String.class).getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN,
+                rest.exchange(base() + "/quizzes/" + quiz.getId() + "/attempts",
+                        HttpMethod.GET, new HttpEntity<>(authHeaders(otherTeacherToken)), String.class).getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND,
+                rest.exchange(base() + "/quizzes/999999/attempts",
+                        HttpMethod.GET, new HttpEntity<>(authHeaders(ownerTeacherToken)), Map.class).getStatusCode());
+
+        // Owner Teacher gets all attempts with username, displayName, and Student 2 newly auto-submitted (3.33)
+        ResponseEntity<List> listRes = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.GET, new HttpEntity<>(authHeaders(ownerTeacherToken)), List.class);
+        assertEquals(HttpStatus.OK, listRes.getStatusCode());
+        List<Map<String, Object>> rows = listRes.getBody();
+        assertEquals(2, rows.size());
+
+        Map<String, Object> s2Row = rows.stream()
+                .filter(r -> "qz1002_s2".equals(r.get("username")))
+                .findFirst().orElseThrow();
+        assertEquals("Student 2", s2Row.get("displayName"));
+        assertEquals("SUBMITTED", s2Row.get("status"));
+        assertEquals(0, new BigDecimal("3.33").compareTo(new BigDecimal(s2Row.get("score").toString())));
+        assertEquals(pastEnd, Instant.parse((String) s2Row.get("submitTime")));
+    }
 }

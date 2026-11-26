@@ -1281,3 +1281,25 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **193/193 PASS** (3/3 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.03`** trước khi triển khai **`QZ-10.04`** (mở chi tiết ngay cho Teacher chủ lớp khi Attempt đã `SUBMITTED` trên `GET /api/v1/attempts/{attemptId}` và bổ sung `GET /api/v1/quizzes/{quizId}/attempts` kèm lazy-read auto-submit cho danh sách lượt làm bài của Teacher).
+
+---
+
+## QZ-10.04 — Ánh xạ kết quả Teacher cho lượt đã `SUBMITTED` (`GET /attempts/{id}` & `GET /quizzes/{id}/attempts`)
+
+- **Thời điểm:** 2026-11-26 17:02 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.04` (`plans/sprint-2/qz-10-quiz-results.md`, `Spec.md` QZ-10, AC-QZ-10, `TC-QZ-10-01`)
+- **Phạm vi file xử lý:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/TeacherQuizAttemptResponse.java` (mới): DTO từng dòng lượt làm bài của Teacher (`id`, `quizId`, `studentId`, `username`, `displayName`, `status`, `startTime`, `effectiveEndTime`, `submitTime`, `score`).
+  - `backend/src/main/java/com/learnclass/quiz/QuizResultService.java`:
+    - Mở ngay `detailsUnlocked = access.teacherOwner() || canStudentViewDetails(access.quiz(), serverNow)` trên `GET /api/v1/attempts/{attemptId}` để Teacher chủ lớp xem toàn bộ chi tiết ngay khi Attempt `SUBMITTED` (kể cả trước `Deadline + 5s`).
+    - Bổ sung `getQuizAttemptsForTeacher(quizId)` / `getQuizAttemptsForTeacherAt(quizId, user, serverNow)` kiểm quyền `resolveTeacherQuizAccess`, kích hoạt lazy-read auto-submit `resolveLatestAttemptState` cho các Attempt mở quá hạn + qua ân hạn, và tải batch `User` trong 1 truy vấn không N+1.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java`: nối `GET /api/v1/quizzes/{quizId}/attempts`.
+  - `docs/api.md`: cập nhật đặc tả Teacher detail unlock trên `GET /attempts/{id}` và bổ sung đặc tả `GET /quizzes/{id}/attempts`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizResultIntegrationTest.java` (4/4 PASS): bổ sung `getAttemptResultAndList_teacherImmediateDetail_shuffledOrder_andLazyAutoSubmit_QZ1004` xác minh:
+    - Teacher chủ lớp xem ngay `detailsUnlocked = true` + đủ câu hỏi/đáp án trước `Deadline + 5s` (`TC-QZ-10-01`).
+    - Cả Teacher và Student (sau khi mở khóa) đều nhận đúng thứ tự câu hỏi và lựa chọn theo `presentation_order` đã trộn (`[Q3, Q2, Q1]` với 4 lựa chọn Q3 đảo ngược — đóng finding từ `QZ-10.03`).
+    - `GET /quizzes/{id}/attempts` kiểm soát quyền `401`/`403`/`404`, kích hoạt lazy-read auto-submit cho Attempt quá hạn của Student 2 (`3.33`, `submitTime == effectiveEndTime`), và trả đủ `username`/`displayName`.
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **194/194 PASS** (4/4 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.04`** trước khi triển khai **`QZ-10.05`** (nối thật `quizService.getQuizResults` & `getTeacherAttempts` và `QuizResultView.jsx` với `GET /attempts/{id}` & `GET /quizzes/{id}/attempts`, dùng hoàn toàn `detailsUnlocked` từ server thay vì suy luận từ đồng hồ máy người dùng, và kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật).
