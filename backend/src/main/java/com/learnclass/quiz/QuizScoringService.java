@@ -98,4 +98,42 @@ public class QuizScoringService {
 
         return new AnswerKey(quizId, correctByQuestion);
     }
+
+    /**
+     * QZ-09.02: So sánh `optionId` thực tế được chọn với khóa đáp án chuẩn cho từng câu hỏi của đề.
+     * Thứ tự hiển thị (kể cả khi bật trộn câu/trộn lựa chọn) và nhãn A/B/C/D không ảnh hưởng kết quả;
+     * câu bỏ trống (`null`/thiếu), đáp án sai hoặc `questionId` ngoài đề đều không được tính điểm.
+     */
+    public static int countCorrectAnswers(AnswerKey answerKey, Map<Long, Long> selectedOptionIdByQuestionId) {
+        if (answerKey == null) {
+            throw new IllegalArgumentException("answerKey không được rỗng");
+        }
+        if (selectedOptionIdByQuestionId == null || selectedOptionIdByQuestionId.isEmpty()) {
+            return 0;
+        }
+        int correctCount = 0;
+        for (Map.Entry<Long, Long> entry : answerKey.correctOptionIdByQuestionId().entrySet()) {
+            Long selectedOptionId = selectedOptionIdByQuestionId.get(entry.getKey());
+            if (selectedOptionId != null && entry.getValue().equals(selectedOptionId)) {
+                correctCount++;
+            }
+        }
+        return correctCount;
+    }
+
+    /**
+     * QZ-09.02: Overload nhận trực tiếp danh sách `QuizAnswer` đã lưu trong DB.
+     */
+    public static int countCorrectAnswers(AnswerKey answerKey, List<QuizAnswer> savedAnswers) {
+        if (savedAnswers == null || savedAnswers.isEmpty()) {
+            return 0;
+        }
+        Map<Long, Long> byQuestion = new LinkedHashMap<>(savedAnswers.size());
+        for (QuizAnswer answer : savedAnswers) {
+            if (answer != null && answer.getQuestionId() != null && answer.getSelectedOptionId() != null) {
+                byQuestion.put(answer.getQuestionId(), answer.getSelectedOptionId());
+            }
+        }
+        return countCorrectAnswers(answerKey, byQuestion);
+    }
 }

@@ -782,7 +782,7 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 
 ## QZ-09.01 — Xác định tập câu hỏi và khóa đáp án chuẩn ở backend
 
-- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 08:06 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 08:06 (UTC+07:00), nhánh `feature/quiz` (commit `fc2cfb2`), module QZ (M4).
 - **Case / step đã làm:** `QZ-09` / `QZ-09.01` (Tạo `QuizScoringService` cùng bản ghi bất biến `AnswerKey(quizId, correctOptionIdByQuestionId)`; triển khai `loadAnswerKey(quizId)` tải tập câu hỏi đã chốt của đề và toàn bộ lựa chọn bằng 2 truy vấn batch không N+1, cùng hàm thuần `buildAnswerKey` kiểm tra chặt đề phải có ≥1 câu, không trùng `questionId` và mỗi câu có đúng 1 lựa chọn `isCorrect = true` — mọi câu có trọng số bằng nhau và `totalQuestions()` lấy trực tiếp từ đề đã chốt).
 - **Đầu ra / file liên quan:**
   - `backend/src/main/java/com/learnclass/quiz/QuizScoringService.java` (`AnswerKey`, `loadAnswerKey(quizId)`, `buildAnswerKey(quizId, questions, options)`)
@@ -798,4 +798,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Trạng thái step `QZ-09.01`: **PASS · Đạt**.
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-09.02` (so sánh `optionId` thực tế cho từng câu — thứ tự trộn không làm sai điểm), `QZ-09.03` (tính số đúng, tổng số câu và điểm thang 10 làm tròn `HALF_UP` 2 chữ số), `QZ-09.04` (điểm dùng lại thống nhất cho cả nộp thủ công `QZ-08` và tự thu `QZ-07`): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
+
+
+---
+
+## QZ-09.02 — So sánh `optionId` thực tế cho từng câu (không phụ thuộc thứ tự trộn / nhãn A/B/C/D)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 09:16 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-09` / `QZ-09.02` (Bổ sung `QuizScoringService.countCorrectAnswers(AnswerKey, Map<Long, Long>)` và overload nhận `List<QuizAnswer>`: duyệt trực tiếp tập câu hỏi chuẩn của đề trong `AnswerKey` và đối chiếu đúng `optionId` thực tế; thứ tự trộn câu/lựa chọn và nhãn hiển thị A/B/C/D hoàn toàn không ảnh hưởng kết quả; câu bỏ trống (`null`/thiếu), đáp án sai, `optionId` của câu khác và `questionId` ngoài đề đều tính 0 điểm).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizScoringService.java` (`countCorrectAnswers(AnswerKey, Map<Long, Long>)` và `countCorrectAnswers(AnswerKey, List<QuizAnswer>)`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizScoringServiceTest.java`:
+    - `countCorrectAnswers_comparesActualOptionIdRegardlessOfShuffledPresentationOrder_QZ0902`: sinh thứ tự trộn cả câu lẫn lựa chọn (`new Random(42L)`) cho đề 3 câu, kiểm chọn 2 `optionId` đúng + 1 câu bỏ trống trả `2` và chọn đủ 3 `optionId` đúng qua danh sách `QuizAnswer` trả `3` bất kể thứ tự trộn.
+    - `countCorrectAnswers_treatsBlankWrongAndForeignAnswersAsIncorrect_QZ0902`: kiểm `null`/rỗng trả `0`, câu bỏ trống (`null`) trả `0`, gửi `correctOptionId` của câu 1 cho câu 2 trả `0`, `questionId` ngoài đề bị bỏ qua.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-05`, `QZ-09`, `AC-QZ-05`, `AC-QZ-09`, `plans/sprint-2/qz-09-score-quiz.md` (`QZ-09.02`), `docs/tests/sprint-2/qz-09.md` (`TC-QZ-09-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Chấm strictly theo `optionId` thực tế bất kể thứ tự trộn; câu bỏ trống/sai/ngoại lai đều tính 0; không hồi quy 164 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **166/166 PASS** (4/4 `QuizScoringServiceTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-09.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-09.03` (tính số đúng, tổng số câu và điểm thang 10 làm tròn `HALF_UP` 2 chữ số theo `QZ-09`), `QZ-09.04` (đặt phép tính ở một điểm dùng lại thống nhất cho cả nộp thủ công `QZ-08` và tự thu `QZ-07`): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.

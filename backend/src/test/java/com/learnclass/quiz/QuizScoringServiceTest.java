@@ -15,7 +15,11 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.time.Instant;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -154,5 +158,86 @@ class QuizScoringServiceTest {
         zeroCorrect.get(1).setCorrect(true);
         assertThrows(IllegalStateException.class,
                 () -> QuizScoringService.buildAnswerKey(quiz.getId(), List.of(q), zeroCorrect));
+    }
+
+    @Test
+    void countCorrectAnswers_comparesActualOptionIdRegardlessOfShuffledPresentationOrder_QZ0902() {
+        Instant deadline = Instant.now().plusSeconds(3600);
+        Quiz quiz = new Quiz(clazz.getId(), "Shuffled Scoring Quiz", "Desc", deadline, 30, true, true);
+        quiz.setStatus(QuizStatus.PUBLISHED);
+        quiz = quizRepository.saveAndFlush(quiz);
+
+        Question q1 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q1", 0));
+        List<QuestionOption> q1Opts = questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q1.getId(), "Q1 Opt A", true),
+                new QuestionOption(q1.getId(), "Q1 Opt B", false),
+                new QuestionOption(q1.getId(), "Q1 Opt C", false),
+                new QuestionOption(q1.getId(), "Q1 Opt D", false)
+        ));
+
+        Question q2 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q2", 1));
+        List<QuestionOption> q2Opts = questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q2.getId(), "Q2 Opt A", false),
+                new QuestionOption(q2.getId(), "Q2 Opt B", true),
+                new QuestionOption(q2.getId(), "Q2 Opt C", false),
+                new QuestionOption(q2.getId(), "Q2 Opt D", false)
+        ));
+
+        Question q3 = questionRepository.saveAndFlush(new Question(quiz.getId(), "Q3", 2));
+        List<QuestionOption> q3Opts = questionOptionRepository.saveAllAndFlush(List.of(
+                new QuestionOption(q3.getId(), "Q3 Opt A", false),
+                new QuestionOption(q3.getId(), "Q3 Opt B", false),
+                new QuestionOption(q3.getId(), "Q3 Opt C", true),
+                new QuestionOption(q3.getId(), "Q3 Opt D", false)
+        ));
+
+        // Build a shuffled presentation order where display indices (A/B/C/D) differ from DB indices
+        List<Question> orderedQuestions = List.of(q1, q2, q3);
+        Map<Long, List<QuestionOption>> optionsByQ = new LinkedHashMap<>();
+        optionsByQ.put(q1.getId(), q1Opts);
+        optionsByQ.put(q2.getId(), q2Opts);
+        optionsByQ.put(q3.getId(), q3Opts);
+        List<QuizAttemptService.PresentationEntry> shuffled = QuizAttemptService.buildPresentationOrder(
+                orderedQuestions, optionsByQ, true, true, new Random(42L));
+        assertEquals(3, shuffled.size());
+
+        QuizScoringService.AnswerKey key = quizScoringService.loadAnswerKey(quiz.getId());
+
+        // Select actual correct optionIds for 2 questions (independent of shuffled positions) and leave 1 blank
+        Map<Long, Long> twoCorrectOneBlank = Map.of(
+                q1.getId(), q1Opts.get(0).getId(),
+                q2.getId(), q2Opts.get(1).getId()
+        );
+        assertEquals(2, QuizScoringService.countCorrectAnswers(key, twoCorrectOneBlank));
+
+        // Select all 3 actual correct optionIds via QuizAnswer list (simulating DB autosave rows)
+        List<QuizAnswer> allThreeCorrectRows = List.of(
+                new QuizAnswer(100L, q3.getId(), q3Opts.get(2).getId(), Instant.now()),
+                new QuizAnswer(100L, q1.getId(), q1Opts.get(0).getId(), Instant.now()),
+                new QuizAnswer(100L, q2.getId(), q2Opts.get(1).getId(), Instant.now())
+        );
+        assertEquals(3, QuizScoringService.countCorrectAnswers(key, allThreeCorrectRows));
+    }
+
+    @Test
+    void countCorrectAnswers_treatsBlankWrongAndForeignAnswersAsIncorrect_QZ0902() {
+        QuizScoringService.AnswerKey key = new QuizScoringService.AnswerKey(1L, Map.of(
+                10L, 101L,
+                20L, 202L,
+                30L, 303L
+        ));
+
+        // Null / empty maps -> 0
+        assertEquals(0, QuizScoringService.countCorrectAnswers(key, (Map<Long, Long>) null));
+        assertEquals(0, QuizScoringService.countCorrectAnswers(key, Map.of()));
+        assertEquals(0, QuizScoringService.countCorrectAnswers(key, (List<QuizAnswer>) null));
+
+        // Blank (null value), wrong optionId, cross-question optionId, and unknown questionId
+        Map<Long, Long> mixed = new HashMap<>();
+        mixed.put(10L, null);     // blank -> 0
+        mixed.put(20L, 101L);     // Q1's correct optionId sent for Q2 -> 0
+        mixed.put(30L, 303L);     // valid correct optionId -> 1
+        mixed.put(999L, 9999L);   // unknown questionId -> ignored
+        assertEquals(1, QuizScoringService.countCorrectAnswers(key, mixed));
     }
 }
