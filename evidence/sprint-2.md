@@ -1161,3 +1161,52 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **188/188 PASS** (4/4 `QuizAutoSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.04`** trước khi triển khai **`QZ-07.05`** (nối màn hình chờ thu bài & polling trạng thái Server sau khi hết giờ trên `QuizTakeView.jsx`, đồng thời kiểm lại các ghi nhận `QZ-07.05`: giữ khóa `submitting`, phân tách `403`/`404`, `visibilitychange` + guard `!Number.isFinite` cho `formatCountdown`).
+
+---
+
+## QZ-07.05 — Nối màn hình chờ thu bài & polling trạng thái Server sau khi hết giờ
+
+- **Thời điểm:** 2026-11-26 15:48 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.05` (`plans/sprint-2/qz-07-auto-submit.md`, `Spec.md` QZ-07, AC-QZ-07, §11.8, `TC-QZ-07-01`, `TC-QZ-07-02`)
+- **Ghi nhận 3 findings từ `QZ-07.04` & theo dõi cho bước sau:**
+  1. *(Đã xử lý ngay ở `QZ-07.05`)* **Cô lập ngoại lệ từng ứng viên trong `autoSubmitAllEligible` (`QuizAutoSubmitService.java`):** Bọc từng lệnh `tryAutoSubmitAttempt(candidate.getId(), serverNow)` bằng `try/catch (RuntimeException ex)` + `log.error(...)` để lỗi ở 1 Attempt không làm gián đoạn phần còn lại của chu kỳ quét 60s.
+  2. **Sử dụng 2 kết nối HikariCP lồng nhau tạm thời trong `startOrResumeAt` (`QuizAttemptService.java`):** An toàn không deadlock và cần thiết để tự thu commit trước khi `409 ATTEMPT_ALREADY_SUBMITTED` rollback outer tx; ghi nhận lưu ý nếu sau này giảm kích thước pool dưới 10.
+  3. **Kiểm thử `TC-QZ-07-02` (`QuizAutoSubmitIntegrationTest.java`):** Dùng clock-injection có kiểm soát (`inFlightTracker.track` + `saveAnswerAt`) rồi đua HTTP `GET /quizzes/{id}` vs `autoSubmitAllEligible` qua `CyclicBarrier(2)` (đường HTTP controller tracking đã kiểm riêng trong `QuizInFlightTrackingTest`).
+  4. **Theo dõi cho `QZ-10` và `LP-01`:** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện cả ở các đường đọc phía Teacher (hiện `QuizService` mới kích hoạt lazy-read auto-submit ở đường đọc phía Student).
+- **Phạm vi file xử lý (`QZ-07.05`):**
+  - `frontend/src/components/class/quizTimer.js`:
+    - Bổ sung guard `!Number.isFinite(secs)` cho `formatCountdown(secs)` (trả `'--:--'` với `NaN`/`±Infinity`).
+    - Thêm `createAutoSubmitPoller({ pollFn, intervalMs, onSubmitted, onResumed, onDeterministicError })`: polling theo chu kỳ 2s khi ở trạng thái `EXPIRED` (còn trong ân hạn 5s / autosave đang bay) hoặc `UNREACHABLE` (rớt mạng tạm thời), dừng ngay khi server trả `SUBMITTED`, `IN_PROGRESS` (gia hạn / lệch giờ) hoặc lỗi xác định `ERROR` (`403`/`404`), và hủy hoàn toàn khi `stop()` lúc unmount.
+  - `frontend/src/components/class/QuizTakeView.jsx`:
+    - Thêm `visibilitychange` listener vào countdown `useEffect` để khi quay lại từ tab nền lập tức gọi `tick()`.
+    - Nối `createAutoSubmitPoller` khi `isTimesUp === true` (không chồng lấn với `submitting`), gọi `reconcileAttemptStatusAfterSubmit` đọc `GET /quizzes/{id}` + kích hoạt `poller.triggerNow()` khi `window` phát sự kiện `online`; khi server chốt `SUBMITTED` thì hủy `autosaveQueue`, xóa draft và chuyển sang kết quả (`onFinished(quizId)`). Bảo toàn hoàn toàn thiết kế UI hiện có.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAutoSubmitService.java`: bọc `try/catch (RuntimeException)` + `log.error` cho từng ứng viên trong `autoSubmitAllEligible`.
+  - `frontend/test/quizTimer.test.js`: bổ sung 3 test cho `formatCountdown(NaN/±Infinity)`, `createAutoSubmitPoller` qua chuỗi `EXPIRED -> UNREACHABLE -> SUBMITTED`, và dừng ngay khi gặp `ERROR` (`403`) hoặc `stop()` lúc unmount.
+  - `docs/ui-index.md`: cập nhật `QuizTakeView.jsx` → `QZ-07.05`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **31/31 PASS** (9 `quizAutosaveQueue` + 4 `quizDraftStorage` + 12 `quizSubmitSnapshot` + 6 `quizTimer`).
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.02s).
+  - `mvn -f backend/pom.xml clean test`: **188/188 PASS** (0 failures, 0 errors — `BUILD SUCCESS`).
+- **Phần còn lại / Trạng thái đóng case:**
+  - Hoàn tất toàn bộ 5 step `QZ-07.01`..`QZ-07.05`. Giữ mở nghiệm thu đầy đủ **`QZ-07`** (browser `TC-QZ-07-01`: khóa UI tại `00:00`, tự đóng `ConfirmModal`, đóng trình duyệt rồi tự thu), cùng với việc chốt hoàn toàn **`QZ-08`** và **`QZ-09`** sau khi người phụ trách review và xác nhận nghiệm thu trình duyệt.
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review **`QZ-07.05`** và thực hiện nghiệm thu trình duyệt `TC-QZ-07-01` (hoặc duyệt chuyển sang **`QZ-10.01`**).
+
+---
+
+## QZ-07.05 (bổ sung) — Không hủy sớm `autosaveQueue` khi polling chờ thu bài trong cửa sổ ân hạn
+
+- **Thời điểm:** 2026-11-26 16:10 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.05` (sửa lỗi trước nghiệm thu trình duyệt; chưa đóng `QZ-07` và chưa bắt đầu task mới)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizSubmitSnapshot.js`: tách nhánh `studentStatus === 'EXPIRED'` (kết thúc thật sự → hủy `autosaveQueue`) khỏi nhánh `studentStatus === 'IN_PROGRESS'` với `remainingSeconds <= 0` (vẫn đang trong ân hạn 5s hoặc chờ thu/gia hạn → **không** hủy `autosaveQueue`, giữ hàng đợi tiếp tục xả các autosave đang chờ và vẫn dùng lại được nếu lượt tiếp tục `IN_PROGRESS`). Hàng đợi chỉ bị hủy khi gặp kết thúc thật sự (`SUBMITTED`, `studentStatus === 'EXPIRED'`, lỗi xác định `403`/`404`, backend trả `409 ATTEMPT_TIME_EXPIRED`, hoặc unmount).
+  - `frontend/src/components/class/QuizTakeView.jsx`: bỏ lời gọi `autosaveQueueRef.current?.cancel()` sớm khi `recomputeRemainingTime() <= 0` sau lỗi nộp xác định. Giữ nguyên hoàn toàn thiết kế UI.
+  - `frontend/test/quizSubmitSnapshot.test.js` & `frontend/test/quizTimer.test.js`: bổ sung 3 regression test xác minh (1) autosave đang chờ (`A -> B`) xả trọn vẹn trong cửa sổ ân hạn khi polling chờ thu bài và chỉ hủy khi nhận `SUBMITTED`, (2) hàng đợi autosave vẫn hoạt động bình thường nếu lượt tiếp tục `IN_PROGRESS` sau khi hết giờ, và (3) `studentStatus: 'EXPIRED'` (terminal) hủy hàng đợi đúng cách.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **34/34 PASS**.
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.08s).
+  - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **188/188 PASS**).
+- **Điều kiện để tiếp tục:** Sẵn sàng cho nghiệm thu trình duyệt `TC-QZ-07-01` (chưa đóng `QZ-07`/`QZ-08`/`QZ-09` và chưa bắt đầu `QZ-10`).

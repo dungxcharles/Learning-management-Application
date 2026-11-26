@@ -14,7 +14,7 @@ import {
   isLostResponseError,
   reconcileAttemptStatusAfterSubmit,
 } from './quizSubmitSnapshot.js'
-import { computeRemainingSeconds, formatCountdown } from './quizTimer.js'
+import { computeRemainingSeconds, createAutoSubmitPoller, formatCountdown } from './quizTimer.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -246,12 +246,77 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
     const intervalId = setInterval(tick, 500)
     const expiryTimeoutId = setTimeout(tick, msUntilExpiry)
+    const handleVisibilityChange = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
+        tick()
+      }
+    }
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', handleVisibilityChange)
+    }
 
     return () => {
       clearInterval(intervalId)
       clearTimeout(expiryTimeoutId)
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', handleVisibilityChange)
+      }
     }
   }, [timerReady, isTimesUp, submitting])
+
+  // QZ-07.05: Poll server status while in waiting-for-collection state (isTimesUp) until server finalizes SUBMITTED
+  useEffect(() => {
+    if (!isTimesUp || !attempt?.id || submitting || submittedRef.current) return undefined
+
+    const poller = createAutoSubmitPoller({
+      intervalMs: 2000,
+      pollFn: () =>
+        reconcileAttemptStatusAfterSubmit({
+          quizId,
+          fetchQuizStatusFn: (id) => quizService.getQuizById(id),
+          autosaveQueue: autosaveQueueRef.current,
+          draftScope: draftScopeRef.current,
+        }),
+      onSubmitted: () => {
+        if (!mountedRef.current || submittedRef.current) return
+        submittedRef.current = true
+        pendingSubmitReconcileRef.current = false
+        showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
+        onFinished?.(quizId)
+      },
+      onResumed: (outcome) => {
+        if (!mountedRef.current || submittedRef.current) return
+        if (outcome.effectiveEndMs != null) {
+          effectiveEndMsRef.current = outcome.effectiveEndMs
+        }
+        if (outcome.serverNowMs != null) {
+          serverOffsetMsRef.current = outcome.serverNowMs - Date.now()
+        }
+        if (outcome.remainingSeconds != null) {
+          setSecondsRemaining(outcome.remainingSeconds)
+        }
+        setIsTimesUp(false)
+      },
+      onDeterministicError: (outcome) => {
+        if (!mountedRef.current || submittedRef.current) return
+        showToast({
+          type: 'error',
+          message: outcome.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.submitFailed,
+        })
+      },
+    })
+
+    const handleOnlineDuringWait = () => {
+      poller.triggerNow()
+    }
+    window.addEventListener('online', handleOnlineDuringWait)
+    poller.start()
+
+    return () => {
+      window.removeEventListener('online', handleOnlineDuringWait)
+      poller.stop()
+    }
+  }, [isTimesUp, attempt?.id, submitting, quizId])
 
   useEffect(() => {
     if (isTimesUp) {
@@ -413,13 +478,8 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     }
     submittingRef.current = false
     setSubmitting(false)
-    const nextRemaining = recomputeRemainingTime()
-    if (nextRemaining !== null && nextRemaining <= 0) {
-      autosaveQueueRef.current?.cancel()
-      setSaveStatus('idle')
-    } else {
-      syncAutosaveStatusFromQueue()
-    }
+    recomputeRemainingTime()
+    syncAutosaveStatusFromQueue()
     showToast({ type: 'error', message: mapSubmitError(outcome.error) })
   }
 

@@ -106,8 +106,20 @@ export async function reconcileAttemptStatusAfterSubmit({
     const effectiveEndMs = statusData?.effectiveEndTime ? new Date(statusData.effectiveEndTime).getTime() : null
     const remainingSeconds = computeRemainingSeconds(effectiveEndMs, serverNowMs)
 
-    if (statusData?.studentStatus === 'EXPIRED' || (remainingSeconds !== null && remainingSeconds <= 0)) {
+    if (statusData?.studentStatus === 'EXPIRED') {
       autosaveQueue?.cancel?.()
+      return {
+        state: 'EXPIRED',
+        statusData,
+        remainingSeconds: 0,
+        serverNowMs,
+        effectiveEndMs,
+      }
+    }
+
+    if (remainingSeconds !== null && remainingSeconds <= 0) {
+      // Attempt is still IN_PROGRESS on the server (within 5s grace window or awaiting collection/extension):
+      // keep autosaveQueue alive so queued saves can finish draining and resume remains usable.
       return {
         state: 'EXPIRED',
         statusData,

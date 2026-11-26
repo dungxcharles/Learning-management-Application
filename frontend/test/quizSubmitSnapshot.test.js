@@ -238,7 +238,7 @@ test('QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remai
   assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
 })
 
-test('QZ-08.06: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state when serverTime >= effectiveEndTime (TC-QZ-08-03)', async () => {
+test('QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03)', async () => {
   const storage = createMemoryStorage()
   const scope = { studentId: 1, quizId: 10, attemptId: 55 }
   writePendingAnswer(scope, 101, 1002, storage)
@@ -260,8 +260,33 @@ test('QZ-08.06: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting stat
 
   assert.equal(reconciled.state, 'EXPIRED')
   assert.equal(reconciled.remainingSeconds, 0)
-  assert.equal(queue.isCancelled(), true)
+  // Queue must stay alive during the 5s grace window while attempt is still IN_PROGRESS
+  assert.equal(queue.isCancelled(), false)
   assert.deepEqual(readAttemptDraft(scope, storage), { '101': 1002 })
+})
+
+test('QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue', async () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 1, quizId: 10, attemptId: 55 }
+  writePendingAnswer(scope, 101, 1002, storage)
+  const queue = createPerQuestionAutosaveQueue(async () => ({ ok: true }))
+
+  const reconciled = await reconcileAttemptStatusAfterSubmit({
+    quizId: 10,
+    fetchQuizStatusFn: async () => ({
+      id: 10,
+      studentStatus: 'EXPIRED',
+      attemptId: null,
+      serverTime: '2026-11-26T10:06:00Z',
+      effectiveEndTime: null,
+    }),
+    autosaveQueue: queue,
+    draftScope: scope,
+    clearDraftFn: (s) => clearAttemptDraft(s, storage),
+  })
+
+  assert.equal(reconciled.state, 'EXPIRED')
+  assert.equal(queue.isCancelled(), true)
 })
 
 test('QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline', async () => {

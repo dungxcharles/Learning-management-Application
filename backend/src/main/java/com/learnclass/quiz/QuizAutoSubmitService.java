@@ -1,5 +1,7 @@
 package com.learnclass.quiz;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
@@ -29,6 +31,8 @@ import java.util.List;
  */
 @Service
 public class QuizAutoSubmitService {
+
+    private static final Logger log = LoggerFactory.getLogger(QuizAutoSubmitService.class);
 
     public enum EligibilityStatus {
         ELIGIBLE,
@@ -127,15 +131,21 @@ public class QuizAutoSubmitService {
     }
 
     /**
-     * Quét và tự thu toàn bộ Attempt đủ điều kiện tại mốc `serverNow`; mỗi Attempt chạy giao dịch riêng.
+     * Quét và tự thu toàn bộ Attempt đủ điều kiện tại mốc `serverNow`; mỗi Attempt chạy giao dịch riêng
+     * và được cô lập ngoại lệ để lỗi ở 1 Attempt không làm ngắt phần còn lại của chu kỳ quét.
      */
     public int autoSubmitAllEligible(Instant serverNow) {
         List<QuizAttempt> candidates = findEligibleAttemptsForJob(serverNow);
         int submittedCount = 0;
         for (QuizAttempt candidate : candidates) {
-            AutoSubmitOutcome outcome = tryAutoSubmitAttempt(candidate.getId(), serverNow);
-            if (outcome != null && outcome.newlyAutoSubmitted()) {
-                submittedCount++;
+            try {
+                AutoSubmitOutcome outcome = tryAutoSubmitAttempt(candidate.getId(), serverNow);
+                if (outcome != null && outcome.newlyAutoSubmitted()) {
+                    submittedCount++;
+                }
+            } catch (RuntimeException ex) {
+                log.error("Không thể tự thu quiz_attempt id={} (quizId={}): {}",
+                        candidate.getId(), candidate.getQuizId(), ex.getMessage(), ex);
             }
         }
         return submittedCount;
