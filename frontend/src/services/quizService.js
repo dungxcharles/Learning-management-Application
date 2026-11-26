@@ -153,6 +153,7 @@ export const quizService = {
           text: o.content ?? '',
         })),
       })),
+      savedAnswers: data.savedAnswers && typeof data.savedAnswers === 'object' ? data.savedAnswers : {},
     }
   },
 

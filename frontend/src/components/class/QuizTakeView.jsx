@@ -1,6 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
 import { createPerQuestionAutosaveQueue, deriveAutosaveStatus } from './quizAutosaveQueue.js'
+import {
+  clearAttemptDraft,
+  clearPendingAnswer,
+  readAttemptDraft,
+  reconcileRecoveredAnswers,
+  writePendingAnswer,
+} from './quizDraftStorage.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -36,6 +43,8 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const serverOffsetMsRef = useRef(0)
   const autosaveQueueRef = useRef(null)
   const isOnlineRef = useRef(typeof navigator === 'undefined' ? true : navigator.onLine !== false)
+  const pendingRecoverySyncRef = useRef([])
+  const draftScopeRef = useRef(null)
 
   const mapStartError = (err) => {
     if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
@@ -53,8 +62,22 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         setLoading(true)
         const data = await quizService.startAttempt(quizId)
         if (!mounted) return
+        const scope = { studentId: data.studentId, quizId: data.quizId, attemptId: data.id }
+        draftScopeRef.current = scope
+
+        const pendingDraft = readAttemptDraft(scope)
+        const { mergedAnswers, toSync } = reconcileRecoveredAnswers({
+          serverAnswers: data.savedAnswers,
+          pendingDraft,
+          validQuestions: data.questions,
+        })
+        if (toSync.length === 0 && Object.keys(pendingDraft).length > 0) {
+          clearAttemptDraft(scope)
+        }
+        pendingRecoverySyncRef.current = toSync
+
         setAttempt(data)
-        setAnswers({})
+        setAnswers(mergedAnswers)
 
         const serverNowMs = data.serverTime ? new Date(data.serverTime).getTime() : Date.now()
         const effectiveEndMs = new Date(data.effectiveEndTime).getTime()
@@ -108,10 +131,13 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     return () => clearInterval(timer)
   }, [timerReady, isTimesUp, submitting])
 
-  // QZ-06.03 & QZ-06.04: Per-question serialized autosave queue + server-confirmed status & connectivity tracking
+  // QZ-06.03..QZ-06.05: Per-question serialized autosave queue + server-confirmed status & scoped draft recovery
   useEffect(() => {
     if (!attempt?.id) return undefined
     const attemptId = attempt.id
+    const scope = { studentId: attempt.studentId, quizId: attempt.quizId, attemptId: attempt.id }
+    draftScopeRef.current = scope
+
     const syncStatus = (summary) => {
       if (queue.isCancelled()) return
       setSaveStatus(deriveAutosaveStatus({ ...summary, isOnline: isOnlineRef.current }))
@@ -120,8 +146,12 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       (questionId, optionId) => quizService.saveAnswer(attemptId, questionId, optionId),
       {
         onStateChange: syncStatus,
+        onSaved: (questionId, optionId) => {
+          clearPendingAnswer(scope, questionId, optionId)
+        },
         onError: (_questionId, _optionId, err) => {
           if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
+            clearAttemptDraft(scope)
             queue.cancel()
             showToast({ type: 'error', message: STRINGS.quizzes.errors.alreadySubmitted })
             onFinished?.(quizId)
@@ -138,6 +168,15 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       }
     )
     autosaveQueueRef.current = queue
+
+    // Re-sync any unsaved local backup choices for this exact attempt (QZ-06.05)
+    if (!isTimesUp && pendingRecoverySyncRef.current.length > 0) {
+      const toSync = pendingRecoverySyncRef.current
+      pendingRecoverySyncRef.current = []
+      for (const item of toSync) {
+        queue.enqueue(item.questionId, item.optionId)
+      }
+    }
 
     const handleOffline = () => {
       isOnlineRef.current = false
@@ -165,10 +204,11 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     }
   }, [attempt?.id, quizId])
 
-  // Answer selection — enqueues serialized per-question autosave (QZ-06.03)
+  // Answer selection — stores attempt-scoped local backup & enqueues serialized per-question autosave (QZ-06.03, QZ-06.05)
   const handleSelectOption = (questionId, optionId) => {
     if (isTimesUp || submitting) return
     setAnswers((prev) => ({ ...prev, [questionId]: optionId }))
+    writePendingAnswer(draftScopeRef.current, questionId, optionId)
     autosaveQueueRef.current?.enqueue(questionId, optionId)
   }
 
@@ -183,6 +223,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     setSubmitting(true)
     try {
       await quizService.submitAttempt(quizId, answers)
+      clearAttemptDraft(draftScopeRef.current)
       showToast({ type: 'success', message: 'Quiz submitted successfully.' })
       onFinished?.(quizId)
     } catch (err) {

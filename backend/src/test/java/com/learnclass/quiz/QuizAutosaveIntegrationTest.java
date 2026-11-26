@@ -442,4 +442,76 @@ class QuizAutosaveIntegrationTest {
             pool.shutdownNow();
         }
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void resumeAttempt_restoresSavedAnswersFromServerScopedPerStudentAndQuiz_TC_QZ_06_01() {
+        Long s1Q1Initial = quizAQ1Options.get(0).getId();
+        Long s1Q1Updated = quizAQ1Options.get(1).getId();
+        Long s1Q2Saved = quizAQ2Options.get(2).getId();
+        Long s2Q1Saved = quizAQ1Options.get(3).getId();
+        Long s1QuizBQ1Saved = quizBQ1Options.get(1).getId();
+
+        // Student 1 saves Q1 -> updates Q1 -> saves Q2 on Quiz A
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", s1Q1Initial), authHeaders(student1Token)), Map.class).getStatusCode());
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", s1Q1Updated), authHeaders(student1Token)), Map.class).getStatusCode());
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ2.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", s1Q2Saved), authHeaders(student1Token)), Map.class).getStatusCode());
+
+        // Student 2 starts Quiz A and saves a different option for Q1
+        ResponseEntity<Map> s2Start = rest.exchange(
+                base() + "/quizzes/" + quizA.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student2Token)), Map.class);
+        assertEquals(HttpStatus.OK, s2Start.getStatusCode());
+        Long s2AttemptId = ((Number) s2Start.getBody().get("id")).longValue();
+        assertTrue(((Map<?, ?>) s2Start.getBody().get("savedAnswers")).isEmpty(),
+                "New attempt for student 2 must start with empty savedAnswers");
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + s2AttemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", s2Q1Saved), authHeaders(student2Token)), Map.class).getStatusCode());
+
+        // Student 1 starts Quiz B and saves an option for Quiz B Q1
+        ResponseEntity<Map> s1QuizBStart = rest.exchange(
+                base() + "/quizzes/" + quizB.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, s1QuizBStart.getStatusCode());
+        Long s1QuizBAttemptId = ((Number) s1QuizBStart.getBody().get("id")).longValue();
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + s1QuizBAttemptId + "/answers/" + quizBQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", s1QuizBQ1Saved), authHeaders(student1Token)), Map.class).getStatusCode());
+
+        // Student 1 reloads/resumes Quiz A -> recovers exact server-saved answers for Student 1 + Quiz A only
+        ResponseEntity<Map> s1ResumeA = rest.exchange(
+                base() + "/quizzes/" + quizA.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, s1ResumeA.getStatusCode());
+        assertEquals(attemptId, ((Number) s1ResumeA.getBody().get("id")).longValue());
+        Map<String, Object> s1SavedA = (Map<String, Object>) s1ResumeA.getBody().get("savedAnswers");
+        assertEquals(2, s1SavedA.size());
+        assertEquals(s1Q1Updated, ((Number) s1SavedA.get(String.valueOf(quizAQ1.getId()))).longValue());
+        assertEquals(s1Q2Saved, ((Number) s1SavedA.get(String.valueOf(quizAQ2.getId()))).longValue());
+
+        // Student 2 resumes Quiz A -> isolated from Student 1
+        ResponseEntity<Map> s2ResumeA = rest.exchange(
+                base() + "/quizzes/" + quizA.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student2Token)), Map.class);
+        assertEquals(HttpStatus.OK, s2ResumeA.getStatusCode());
+        Map<String, Object> s2SavedA = (Map<String, Object>) s2ResumeA.getBody().get("savedAnswers");
+        assertEquals(1, s2SavedA.size());
+        assertEquals(s2Q1Saved, ((Number) s2SavedA.get(String.valueOf(quizAQ1.getId()))).longValue());
+
+        // Student 1 resumes Quiz B -> isolated from Quiz A
+        ResponseEntity<Map> s1ResumeB = rest.exchange(
+                base() + "/quizzes/" + quizB.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, s1ResumeB.getStatusCode());
+        Map<String, Object> s1SavedB = (Map<String, Object>) s1ResumeB.getBody().get("savedAnswers");
+        assertEquals(1, s1SavedB.size());
+        assertEquals(s1QuizBQ1Saved, ((Number) s1SavedB.get(String.valueOf(quizBQ1.getId()))).longValue());
+    }
 }

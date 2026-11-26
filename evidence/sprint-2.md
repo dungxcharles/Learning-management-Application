@@ -737,3 +737,33 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-06.05` (bổ sung `savedAnswers` vào phản hồi `POST /quizzes/{id}/attempts`, lưu bản tạm `localStorage` gắn đúng `studentId + quizId + attemptId`, khôi phục từ server khi quay lại và đồng bộ lại đáp án chưa kịp lưu): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `frontend/test/quizAutosaveQueue.test.js` (9/9 PASS), `frontend/dist/`.
+
+
+---
+
+## QZ-06.05 — Lưu bản tạm `localStorage` theo đúng Attempt và khôi phục đáp án từ server khi quay lại (`TC-QZ-06-01`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 07:50 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-06` / `QZ-06.05` (Bổ sung `savedAnswers` (`Map<Long, Long>`: `questionId -> selectedOptionId`) vào `QuizAttemptResponse` của `POST /api/v1/quizzes/{id}/attempts` đọc từ `quiz_answer` theo đúng `attemptId`; xây dựng `quizDraftStorage.js` lưu bản tạm `localStorage` cách ly tuyệt đối theo khóa `learnclass:quiz-draft:s{studentId}:q{quizId}:a{attemptId}` và `reconcileRecoveredAnswers` lấy đáp án trên server làm gốc, chỉ đồng bộ lại các lựa chọn chưa kịp lưu hợp lệ của đúng Attempt đó; nối vào `quizService.js` và `QuizTakeView.jsx` giữ nguyên thiết kế giao diện; cập nhật `docs/api.md` và `docs/ui-index.md`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/QuizAttemptResponse.java` (bổ sung trường `Map<Long, Long> savedAnswers`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (đọc `quizAnswerRepository.findByAttemptId(attempt.getId())` điền `savedAnswers` trong `buildAttemptResponse`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAutosaveIntegrationTest.java`:
+    - `resumeAttempt_restoresSavedAnswersFromServerScopedPerStudentAndQuiz_TC_QZ_06_01`: kiểm tra Student 1 & Student 2 trên Quiz A & Quiz B cùng tồn tại; khi resume mỗi học sinh và mỗi Quiz chỉ khôi phục đúng `savedAnswers` của chính Attempt đó, không lẫn giữa học sinh hay Quiz.
+  - `frontend/src/components/class/quizDraftStorage.js` (`buildAttemptDraftKey`, `readAttemptDraft`, `writePendingAnswer`, `clearPendingAnswer`, `clearAttemptDraft`, `reconcileRecoveredAnswers`)
+  - `frontend/src/services/quizService.js` (truyền `savedAnswers` từ `POST /quizzes/{id}/attempts`)
+  - `frontend/src/components/class/QuizTakeView.jsx` (khôi phục `mergedAnswers` khi mở/tải lại lượt, lưu bản tạm theo `studentId + quizId + attemptId` khi chọn, xóa bản tạm câu đã được server xác nhận trong `onSaved`, xóa toàn bộ bản tạm khi nộp/`ATTEMPT_ALREADY_SUBMITTED`, tự xếp lại hàng đợi đồng bộ các đáp án chưa kịp gửi)
+  - `frontend/test/quizDraftStorage.test.js` (4 unit tests: cách ly khóa theo `studentId`/`quizId`/`attemptId`, `clearPendingAnswer` không xóa nhầm lựa chọn mới hơn, `reconcileRecoveredAnswers` lấy server làm gốc & lọc dữ liệu ngoại lai, chịu lỗi JSON hỏng)
+  - `frontend/package.json` (gộp `test/quizDraftStorage.test.js` vào `test:quiz`)
+  - `docs/api.md`, `docs/ui-index.md` (cập nhật `savedAnswers` và bảng tra `QuizTakeView.jsx`)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-06`, `AC-QZ-06`, `§9.3`, `§11` case 6–7, `plans/sprint-2/qz-06-autosave-recovery.md` (`QZ-06.05`), `docs/tests/sprint-2/qz-06.md` (`TC-QZ-06-01`, `TC-QZ-06-02`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+  - Lệnh: `npm --prefix frontend run test:quiz && npm --prefix frontend run test:documents && npm --prefix frontend run build`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Resume Attempt khôi phục đúng `savedAnswers` từ server cách ly theo học sinh/Quiz/Attempt; bản tạm `localStorage` cách ly theo `s{studentId}:q{quizId}:a{attemptId}` và tự đồng bộ lại khi quay lại; toàn bộ test backend, frontend và build đều xanh.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **162/162 PASS** (8/8 `QuizAutosaveIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`); `test:quiz` **13/13 PASS**, `test:documents` **4/4 PASS**, `npm --prefix frontend run build` **PASS** (1.06s).
+  - Trạng thái step `QZ-06.05`: **PASS · Đạt** (chờ duyệt & browser acceptance `TC-QZ-06-01`, `TC-QZ-06-02` để đóng case **`QZ-06`** và sang **`QZ-09`**).
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - Chờ người phụ trách review, duyệt **`QZ-06.05`** và nghiệm thu trình duyệt **`TC-QZ-06-01`**, **`TC-QZ-06-02`** để đóng case **`QZ-06`** trước khi sang **`QZ-09`** (Tính điểm Quiz dùng chung).
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`, `frontend/test/quizDraftStorage.test.js` (4/4 PASS), `frontend/test/quizAutosaveQueue.test.js` (9/9 PASS).

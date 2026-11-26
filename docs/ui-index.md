@@ -65,7 +65,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Danh sách/bảng tài liệu | `components/DocumentList.jsx` | `default` (DocumentList) | `documentService`, `useToast` | DOC-02.03, DOC-03.04 |
 | Menu thao tác tài liệu | `components/DocumentRowMenu.jsx` | `default` (DocumentRowMenu) | callback từ `DocumentList` | DOC-03.04, DOC-04.04, DOC-05.03 |
 | Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService` | FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05 |
-| Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService` | FE-VIS-04.02, QZ-04.05, QZ-05.04 |
+| Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService`, `quizAutosaveQueue`, `quizDraftStorage` | FE-VIS-04.02, QZ-04.05, QZ-05.04, QZ-06.03..05 |
 | Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService` | FE-VIS-04.03 |
 | Tab Danh sách và nộp bài Assignment | `components/class/AssignmentsTab.jsx` | `default` (AssignmentsTab) | `assignmentService` | FE-VIS-03.01 |
 | Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-VIS-03.04 |

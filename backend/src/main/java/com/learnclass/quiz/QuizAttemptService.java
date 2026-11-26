@@ -353,6 +353,13 @@ public class QuizAttemptService {
             renderedQuestions.add(new AttemptQuestionResponse(q.getId(), q.getContent(), renderedOpts));
         }
 
+        Map<Long, Long> savedAnswers = new LinkedHashMap<>();
+        for (QuizAnswer ans : quizAnswerRepository.findByAttemptId(attempt.getId())) {
+            if (ans.getSelectedOptionId() != null) {
+                savedAnswers.put(ans.getQuestionId(), ans.getSelectedOptionId());
+            }
+        }
+
         return new QuizAttemptResponse(
                 attempt.getId(),
                 attempt.getQuizId(),
@@ -364,7 +371,8 @@ public class QuizAttemptService {
                 attempt.getSubmitTime(),
                 serverNow,
                 attempt.getScore(),
-                renderedQuestions
+                renderedQuestions,
+                savedAnswers
         );
     }
 }
