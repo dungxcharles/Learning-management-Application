@@ -1137,3 +1137,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **184/184 PASS** (2/2 `QuizAutoSubmitEligibilityTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.03`** trước khi triển khai **`QZ-07.04`** (khóa Attempt đang mở bằng `PESSIMISTIC_WRITE`, chấm bộ đáp án đã autosave qua `QuizScoringService.scorePersistedAttempt`, ghi `Submit Time = Effective End Time`, nối `@Scheduled` job + API đọc + nhánh tự thu khi request nộp thủ công đầu tiên đến sau ân hạn theo `TC-QZ-08-02`, kèm integration test `TC-QZ-07-02` và `TC-QZ-09-01`).
+
+---
+
+## QZ-07.04 — Khóa Attempt đang mở, chấm bộ đáp án autosave, chốt đúng một lần (`Submit Time = Effective End Time`)
+
+- **Thời điểm:** 2026-11-26 15:36 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.04` (`plans/sprint-2/qz-07-auto-submit.md`, `Spec.md` QZ-07, AC-QZ-07, AC-QZ-08, AC-QZ-09, §5.2, §11.8, `TC-QZ-07-02`, `TC-QZ-08-02`, `TC-QZ-09-01`)
+- **Phạm vi file xử lý:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAutoSubmitService.java`:
+    - Bổ sung guard phòng thủ `attempt.getEffectiveEndTime() == null` trong `evaluateEligibility(...)` (xử lý finding từ `QZ-07.03`).
+    - Tiêm `QuizScoringService` và `PlatformTransactionManager` (`TransactionTemplate` với `PROPAGATION_REQUIRES_NEW` để an toàn khi gọi từ API `readOnly = true` hoặc trước khi outer tx rollback trên `409`).
+    - Triển khai `tryAutoSubmitAttempt(attemptId, serverNow)`: khóa `quiz_attempt` bằng `PESSIMISTIC_WRITE` (`lockById`), **kiểm lại `evaluateEligibility(locked, serverNow)` dưới khóa**, chấm bộ đáp án đã autosave qua `quizScoringService.scorePersistedAttempt(quizId, attemptId)`, chuyển `SUBMITTED` với `submitTime = effectiveEndTime` và `score = scoreResult.score()`.
+    - Triển khai `autoSubmitAllEligible(serverNow)` và `@Scheduled(fixedDelayString = "${learnclass.quiz.auto-submit-interval-ms:60000}") runScheduledAutoSubmit()` (Spec §11.8).
+  - `backend/src/main/java/com/learnclass/quiz/QuizService.java`: nối lazy-read auto-submit vào `listByClass` (`GET /classes/{id}/quizzes`) và `getDetail` (`GET /quizzes/{id}`) phía Student khi Attempt đủ điều kiện tự thu.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java`: nối lazy-read auto-submit vào `startOrResumeAt` (`POST /quizzes/{id}/attempts`) để Attempt hết hạn qua ân hạn được tự chốt (commit trong `REQUIRES_NEW`) trước khi trả `409 ATTEMPT_ALREADY_SUBMITTED`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizAutoSubmitIntegrationTest.java` (mới, 4/4 PASS):
+    - `evaluateEligibility_nullEffectiveEndTimeReturnsWithinGraceNotEligible_QZ0704`: xác minh guard `effectiveEndTime == null`.
+    - `autoSubmit_defersDuringInFlightTimelyAutosavePastGrace_thenFinalizesOnceForJobAndRead_TC_QZ_07_02`: autosave đúng hạn (`receivedAt = effectiveEnd + 5s`) còn đang bay sau `+5s` → cả job và `GET /quizzes/{id}` đều hoãn tự thu; sau khi autosave commit, đua song song job vs `GET /quizzes/{id}` qua `CyclicBarrier(2)` → chốt đúng 1 lần, `submitTime == effectiveEndTime`, `score == 6.67` theo đáp án mới lưu, `POST /attempts` tiếp theo trả `409 ATTEMPT_ALREADY_SUBMITTED`.
+    - `lateFirstManualSubmit_rejected409WithoutMutatingAnswers_thenAutoSubmittedFromAutosaved_TC_QZ_08_02`: nộp thủ công đầu tiên đến sau ân hạn bị từ chối `409 ATTEMPT_TIME_EXPIRED` không đổi DB, sau đó `GET /quizzes/{id}` tự thu và chấm `3.33` theo đáp án autosave trên Server với `submitTime == effectiveEndTime`.
+    - `twoFlowScoringEquivalence_manualSubmitAndAutoSubmitProduceIdenticalScore_TC_QZ_09_01`: hai Student làm cùng đề 3 câu bật trộn với cùng bộ đáp án (2 đúng + 1 trống), một nộp thủ công (`QZ-08`) và một tự thu (`QZ-07`), xác minh hai luồng trả cùng `score = 6.67`.
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **188/188 PASS** (4/4 `QuizAutoSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.04`** trước khi triển khai **`QZ-07.05`** (nối màn hình chờ thu bài & polling trạng thái Server sau khi hết giờ trên `QuizTakeView.jsx`, đồng thời kiểm lại các ghi nhận `QZ-07.05`: giữ khóa `submitting`, phân tách `403`/`404`, `visibilitychange` + guard `!Number.isFinite` cho `formatCountdown`).

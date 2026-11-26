@@ -66,6 +66,7 @@ public class QuizAttemptService {
     private final QuizAttemptRepository quizAttemptRepository;
     private final QuizAnswerRepository quizAnswerRepository;
     private final QuizScoringService quizScoringService;
+    private final QuizAutoSubmitService quizAutoSubmitService;
     private final ClassMemberRepository classMemberRepository;
     private final ObjectMapper objectMapper;
 
@@ -75,6 +76,7 @@ public class QuizAttemptService {
                               QuizAttemptRepository quizAttemptRepository,
                               QuizAnswerRepository quizAnswerRepository,
                               QuizScoringService quizScoringService,
+                              QuizAutoSubmitService quizAutoSubmitService,
                               ClassMemberRepository classMemberRepository,
                               ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
@@ -83,6 +85,7 @@ public class QuizAttemptService {
         this.quizAttemptRepository = quizAttemptRepository;
         this.quizAnswerRepository = quizAnswerRepository;
         this.quizScoringService = quizScoringService;
+        this.quizAutoSubmitService = quizAutoSubmitService;
         this.classMemberRepository = classMemberRepository;
         this.objectMapper = objectMapper;
     }
@@ -381,6 +384,14 @@ public class QuizAttemptService {
         Optional<QuizAttempt> existingOpt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId());
         if (existingOpt.isPresent()) {
             QuizAttempt existing = existingOpt.get();
+            if (existing.getStatus() == QuizAttemptStatus.IN_PROGRESS
+                    && quizAutoSubmitService.isEligibleForReadTriggeredAutoSubmit(existing, serverNow)) {
+                QuizAutoSubmitService.AutoSubmitOutcome outcome =
+                        quizAutoSubmitService.tryAutoSubmitAttempt(existing.getId(), serverNow);
+                if (outcome != null && outcome.attempt() != null) {
+                    existing = outcome.attempt();
+                }
+            }
             if (existing.getStatus() == QuizAttemptStatus.SUBMITTED) {
                 throw new BusinessException(409, "ATTEMPT_ALREADY_SUBMITTED",
                         "Bạn đã nộp bài Quiz này, không thể làm lại");

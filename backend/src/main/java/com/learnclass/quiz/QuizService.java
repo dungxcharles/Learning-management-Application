@@ -42,6 +42,7 @@ public class QuizService {
     private final QuestionRepository questionRepository;
     private final QuestionOptionRepository questionOptionRepository;
     private final QuizAttemptRepository quizAttemptRepository;
+    private final QuizAutoSubmitService quizAutoSubmitService;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
 
@@ -49,12 +50,14 @@ public class QuizService {
                        QuestionRepository questionRepository,
                        QuestionOptionRepository questionOptionRepository,
                        QuizAttemptRepository quizAttemptRepository,
+                       QuizAutoSubmitService quizAutoSubmitService,
                        ClassRepository classRepository,
                        ClassMemberRepository classMemberRepository) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
         this.quizAttemptRepository = quizAttemptRepository;
+        this.quizAutoSubmitService = quizAutoSubmitService;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
     }
@@ -99,7 +102,15 @@ public class QuizService {
         }
         Map<Long, QuizAttempt> attemptsByQuizId = new LinkedHashMap<>();
         for (QuizAttempt attempt : quizAttemptRepository.findByQuizIdInAndStudentId(quizIds, user.getId())) {
-            attemptsByQuizId.put(attempt.getQuizId(), attempt);
+            QuizAttempt resolved = attempt;
+            if (quizAutoSubmitService.isEligibleForReadTriggeredAutoSubmit(attempt, serverNow)) {
+                QuizAutoSubmitService.AutoSubmitOutcome outcome =
+                        quizAutoSubmitService.tryAutoSubmitAttempt(attempt.getId(), serverNow);
+                if (outcome != null && outcome.attempt() != null) {
+                    resolved = outcome.attempt();
+                }
+            }
+            attemptsByQuizId.put(resolved.getQuizId(), resolved);
         }
         return quizzes.stream()
                 .map(q -> QuizResponse.forStudent(
@@ -129,6 +140,13 @@ public class QuizService {
             }
             long questionCount = questionRepository.countByQuizId(quiz.getId());
             QuizAttempt attempt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId()).orElse(null);
+            if (attempt != null && quizAutoSubmitService.isEligibleForReadTriggeredAutoSubmit(attempt, serverNow)) {
+                QuizAutoSubmitService.AutoSubmitOutcome outcome =
+                        quizAutoSubmitService.tryAutoSubmitAttempt(attempt.getId(), serverNow);
+                if (outcome != null && outcome.attempt() != null) {
+                    attempt = outcome.attempt();
+                }
+            }
             return QuizResponse.forStudent(quiz, questionCount, attempt, serverNow);
         }
         throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền truy cập Quiz này");
