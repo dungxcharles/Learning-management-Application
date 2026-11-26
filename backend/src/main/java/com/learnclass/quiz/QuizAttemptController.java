@@ -1,10 +1,12 @@
 package com.learnclass.quiz;
 
+import com.learnclass.quiz.dto.AttemptResultResponse;
 import com.learnclass.quiz.dto.QuizAttemptResponse;
 import com.learnclass.quiz.dto.SaveAnswerRequest;
 import com.learnclass.quiz.dto.SaveAnswerResponse;
 import com.learnclass.quiz.dto.SubmitAttemptRequest;
 import com.learnclass.quiz.dto.SubmitAttemptResponse;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -22,11 +24,14 @@ public class QuizAttemptController {
 
     private final QuizAttemptService quizAttemptService;
     private final QuizAttemptInFlightTracker inFlightTracker;
+    private final QuizResultService quizResultService;
 
     public QuizAttemptController(QuizAttemptService quizAttemptService,
-                                 QuizAttemptInFlightTracker inFlightTracker) {
+                                 QuizAttemptInFlightTracker inFlightTracker,
+                                 QuizResultService quizResultService) {
         this.quizAttemptService = quizAttemptService;
         this.inFlightTracker = inFlightTracker;
+        this.quizResultService = quizResultService;
     }
 
     /** QZ-04: Student bắt đầu hoặc tiếp tục lượt làm Quiz. */
@@ -54,5 +59,11 @@ public class QuizAttemptController {
         try (QuizAttemptInFlightTracker.Handle handle = inFlightTracker.track(attemptId, receivedAt)) {
             return quizAttemptService.submitAttempt(attemptId, body, receivedAt, handle);
         }
+    }
+
+    /** QZ-10: Xem kết quả lượt làm Quiz (điểm số & tổng quan ngay khi SUBMITTED; chi tiết theo quyền & mốc Deadline + 5s). */
+    @GetMapping("/attempts/{attemptId}")
+    public AttemptResultResponse getAttemptResult(@PathVariable Long attemptId) {
+        return quizResultService.getAttemptResult(attemptId);
     }
 }

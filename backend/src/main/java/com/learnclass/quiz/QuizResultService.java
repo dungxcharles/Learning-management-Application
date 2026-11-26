@@ -4,11 +4,15 @@ import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
+import com.learnclass.common.CurrentUser;
+import com.learnclass.quiz.dto.AttemptResultResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 /**
  * QZ-10: Service công bố điểm và chi tiết kết quả Quiz (Spec §7.4 QZ-10, AC-QZ-10, §9.3, TC-QZ-10-01).
@@ -17,6 +21,10 @@ import java.time.Instant;
  *  - Xác định nghiêm ngặt phạm vi chủ lượt (Student chỉ xem Attempt của chính mình trong lớp mình thuộc)
  *    và chủ lớp (Teacher chỉ xem Attempt/danh sách Attempt của lớp mình sở hữu) TRƯỚC khi truy vấn chi tiết.
  *  - Không trả dữ liệu của học sinh hoặc lớp khác (`403 FORBIDDEN` / `404 NOT_FOUND`).
+ *
+ * QZ-10.02:
+ *  - Trả payload tổng quan cho Attempt đã `SUBMITTED` (điểm, số câu đúng/tổng số câu, thời gian, `unlockTime`, `serverTime`),
+ *    đồng thời kích hoạt lazy-read auto-submit cho cả Student lẫn Teacher nếu Attempt quá hạn + qua ân hạn.
  */
 @Service
 public class QuizResultService {
@@ -28,19 +36,62 @@ public class QuizResultService {
     private final QuizRepository quizRepository;
     private final QuizAttemptRepository quizAttemptRepository;
     private final QuizAutoSubmitService quizAutoSubmitService;
+    private final QuizScoringService quizScoringService;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
 
     public QuizResultService(QuizRepository quizRepository,
                              QuizAttemptRepository quizAttemptRepository,
                              QuizAutoSubmitService quizAutoSubmitService,
+                             QuizScoringService quizScoringService,
                              ClassRepository classRepository,
                              ClassMemberRepository classMemberRepository) {
         this.quizRepository = quizRepository;
         this.quizAttemptRepository = quizAttemptRepository;
         this.quizAutoSubmitService = quizAutoSubmitService;
+        this.quizScoringService = quizScoringService;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
+    }
+
+    /**
+     * QZ-10.02: Đọc kết quả tổng quan của một Attempt (`GET /api/v1/attempts/{attemptId}`).
+     */
+    public AttemptResultResponse getAttemptResult(Long attemptId) {
+        return getAttemptResultAt(attemptId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+    }
+
+    AttemptResultResponse getAttemptResultAt(Long attemptId, User user, Instant serverNow) {
+        AttemptResultAccess access = resolveAttemptResultAccess(attemptId, user);
+        QuizAttempt attempt = resolveLatestAttemptState(access.attempt(), serverNow);
+
+        if (attempt.getStatus() != QuizAttemptStatus.SUBMITTED) {
+            throw new BusinessException(409, "ATTEMPT_NOT_SUBMITTED",
+                    "Lượt làm bài chưa được nộp, chưa có kết quả");
+        }
+
+        QuizScoringService.ScoreResult scoreResult =
+                quizScoringService.scorePersistedAttempt(attempt.getQuizId(), attempt.getId());
+        BigDecimal finalScore = attempt.getScore() != null ? attempt.getScore() : scoreResult.score();
+        Instant deadline = access.quiz().getDeadline();
+        Instant unlockTime = deadline != null ? deadline.plus(QuizAttemptInFlightTracker.GRACE_WINDOW) : null;
+
+        return new AttemptResultResponse(
+                attempt.getId(),
+                attempt.getQuizId(),
+                access.quiz().getTitle(),
+                attempt.getStudentId(),
+                attempt.getStatus(),
+                attempt.getStartTime(),
+                attempt.getSubmitTime(),
+                deadline,
+                unlockTime,
+                serverNow,
+                finalScore,
+                scoreResult.correctCount(),
+                scoreResult.totalQuestions(),
+                false
+        );
     }
 
     /**

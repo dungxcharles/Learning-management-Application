@@ -1241,3 +1241,22 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **190/190 PASS** (2/2 `QuizResultAccessTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.01`** trước khi triển khai **`QZ-10.02`** (tạo payload tổng quan cho Attempt đã `SUBMITTED` trên `GET /api/v1/attempts/{attemptId}`: Student thấy điểm, số câu đúng/tổng số câu, thời gian làm bài và cờ mở chi tiết).
+
+---
+
+## QZ-10.02 — Tạo payload tổng quan cho Attempt đã chốt (`GET /api/v1/attempts/{attemptId}`)
+
+- **Thời điểm:** 2026-11-26 16:45 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.02` (`plans/sprint-2/qz-10-quiz-results.md`, `Spec.md` QZ-10, AC-QZ-10, §9.3, `TC-QZ-10-01`)
+- **Phạm vi file xử lý:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/AttemptResultResponse.java` (mới): payload tổng quan `{ attemptId, quizId, quizTitle, studentId, status, startTime, submitTime, deadline, unlockTime, serverTime, score, correctCount, totalQuestions, detailsUnlocked }` (không chứa câu hỏi/lựa chọn/đáp án đúng khi chưa mở chi tiết).
+  - `backend/src/main/java/com/learnclass/quiz/QuizResultService.java`: bổ sung `getAttemptResult(attemptId)` / `getAttemptResultAt(attemptId, user, serverNow)` kiểm quyền `resolveAttemptResultAccess`, kích hoạt lazy-read auto-submit `resolveLatestAttemptState` cho cả Student và Teacher, từ chối Attempt `IN_PROGRESS` bằng `409 ATTEMPT_NOT_SUBMITTED`, và trả `AttemptResultResponse` kèm `unlockTime = deadline + 5s` và `serverTime`.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java`: nối `GET /api/v1/attempts/{attemptId}`.
+  - `docs/api.md`: bổ sung đặc tả `GET /attempts/{id}`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizResultIntegrationTest.java` (mới, 2/2 PASS):
+    - `getAttemptResult_accessControl_401_403WithoutLeakage_404_QZ1002`: kiểm `401` chưa đăng nhập, `403` học sinh khác cùng lớp và giáo viên lớp khác không lộ dữ liệu, `404` không tồn tại.
+    - `getAttemptResult_summaryPayload_inProgress409_andLazyReadAutoSubmitForTeacherAndStudent_QZ1002`: kiểm `409 ATTEMPT_NOT_SUBMITTED` khi `IN_PROGRESS`, kiểm tổng quan `2/3 = 6.67` không lộ `questions`/`isCorrect`, và kiểm cả đường đọc Teacher lẫn Student đều tự thu ngay các Attempt hết hạn qua ân hạn (`3.33` và `0.00` với `submitTime == effectiveEndTime`).
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **192/192 PASS** (2/2 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.02`** trước khi triển khai **`QZ-10.03`** (dùng đồng hồ server `serverNow > deadline + 5s` và trạng thái request đúng hạn của Quiz — xử lý cả khoảng trống `byQuiz` trước `lockById` — để mở chi tiết câu hỏi/lựa chọn/đáp án đúng cho Student sau mốc và ẩn hoàn toàn trước mốc).
