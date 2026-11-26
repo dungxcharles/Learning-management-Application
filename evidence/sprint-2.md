@@ -945,3 +945,29 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-08.04` (đặt kiểm `attempt.getStatus() == SUBMITTED` TRƯỚC kiểm `serverNow.isAfter(graceEnd)` để nộp lặp kể cả sau ân hạn vẫn trả kết quả đã chốt idempotent không đổi điểm/đáp án, và xác minh autosave đến muộn sau chốt bị chặn `409 ATTEMPT_ALREADY_SUBMITTED`), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.
+
+
+---
+
+## QZ-08.04 — Xử lý nộp lặp idempotent, chặn autosave sau chốt và kiểm rollback / cạnh tranh
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 11:01 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-08` / `QZ-08.04` (Đặt nhánh kiểm `attempt.getStatus() == QuizAttemptStatus.SUBMITTED` ngay sau kiểm quyền chủ Attempt và TRƯỚC kiểm cửa sổ ân hạn `graceEnd` trong `QuizAttemptService.submitAttemptAt`, trả nguyên kết quả đã chốt qua `quizScoringService.scorePersistedAttempt` mà không đổi đáp án, điểm hay `submitTime` — kể cả khi yêu cầu nộp lặp đến sau ân hạn hoặc gửi payload khác; giữ nguyên kiến trúc chấm hiện có; bổ sung đầy đủ 4 integration tests: nộp lặp trong & ngoài ân hạn + autosave đến muộn, xóa đáp án autosave bằng `optionId: null` tường minh, rollback giao dịch sau khi `replaceAttemptAnswers` đã flush, và cạnh tranh đồng thời giữa autosave với nộp thủ công; cập nhật `docs/api.md`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (thêm nhánh trả kết quả idempotent cho `attempt.getStatus() == SUBMITTED` trước `serverNow.isAfter(graceEnd)` trong `submitAttemptAt`)
+  - `docs/api.md` (cập nhật đặc tả nộp lặp idempotent kể cả sau ân hạn trên `POST /attempts/{id}/submit`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitIntegrationTest.java` (+4 tests, tổng 8/8):
+    - `submitAttempt_idempotentRepeatWithinAndAfterGrace_andLateAutosaveRejected_TC_QZ_08_01`: nộp lần đầu `1/2 = 5.00`, nộp lặp trong ân hạn với payload khác và nộp lặp sau ân hạn (`+60s`) với payload rỗng đều trả đúng `submitTime` & `5.00` ban đầu; autosave đến muộn trả `409 ATTEMPT_ALREADY_SUBMITTED` không đổi DB.
+    - `submitAttempt_clearsAutosavedAnswerUsingExplicitNullOptionId_QZ0804`: xóa câu Q1 đã autosave bằng `{ questionId: q1, optionId: null }` và nộp Q2 đúng → Q1 bị xóa khỏi `quiz_answer`, điểm `5.00`.
+    - `submitAttempt_rollsBackFlushedAnswerReplacementWhenScoringFails_QZ0804`: làm hỏng khóa đáp án Q1 để `replaceAttemptAnswers` flush xong rồi `scoreAnswers` ném `IllegalStateException` → xác minh `@Transactional` rollback hoàn toàn, khôi phục nguyên đáp án autosave cũ & `IN_PROGRESS`.
+    - `submitAttempt_concurrentWithAutosave_preservesImmutableSubmittedAnswers_QZ0804`: 2 luồng qua `CyclicBarrier(2)` chạy song song `POST /submit` (Q1=B, Q2=B → `10.00`) và `PUT /answers/{q1}` (Q1=A sai) → bất kể thứ tự luồng, sau chốt DB luôn bất biến `SUBMITTED`, `10.00`, Q1=B & Q2=B.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-08`, `AC-QZ-08`, `§5.2`, `§11` case 6, `plans/sprint-2/qz-08-manual-submit.md` (`QZ-08.04`), `docs/tests/sprint-2/qz-08.md` (`TC-QZ-08-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Nộp lặp trong & sau ân hạn đều idempotent giữ nguyên điểm/đáp án/`submitTime`; autosave sau chốt bị từ chối `409`; xóa đáp án bằng `optionId: null`, rollback sau flush và cạnh tranh autosave vs submit đều đạt; không hồi quy 175 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **179/179 PASS** (2/2 `QuizManualSubmitTest` + 8/8 `QuizManualSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-08.04`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-08.05` (nối hộp thoại xác nhận, đếm câu trống và gửi ngay bộ đáp án đang hiện trên `QuizTakeView.jsx` + `quizService.submitAttempt`), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.

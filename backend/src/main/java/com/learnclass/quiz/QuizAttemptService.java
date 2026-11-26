@@ -183,15 +183,16 @@ public class QuizAttemptService {
     }
 
     /**
-     * QZ-08.02 & QZ-08.03: Nộp bài thủ công (`POST /api/v1/attempts/{attemptId}/submit`):
+     * QZ-08.02..QZ-08.04: Nộp bài thủ công (`POST /api/v1/attempts/{attemptId}/submit`):
      *  - Khóa dòng `quiz_attempt` bằng `PESSIMISTIC_WRITE`.
      *  - Kiểm vai trò `STUDENT` & chủ sở hữu Attempt (`403`/`404`).
+     *  - Nếu Attempt đã `SUBMITTED` (kiểm TRƯỚC cửa sổ ân hạn để nộp lặp sau ân hạn vẫn idempotent):
+     *    trả nguyên kết quả đã chốt mà không thay đổi đáp án, điểm hay `submitTime` (`Spec.md` QZ-08, AC-QZ-08).
      *  - Kiểm cửa sổ nhận yêu cầu `serverNow <= effectiveEndTime + 5s` (`409 ATTEMPT_TIME_EXPIRED`).
      *  - Chuẩn hóa payload (`400 VALIDATION_ERROR`) và kiểm mọi `questionId` (kể cả khi `optionId == null`)
      *    thuộc đề của Attempt, mọi `optionId` thuộc đúng `questionId` đó (`400 INVALID_ANSWER`).
      *  - Trong cùng giao dịch: thay thế bộ `quiz_answer` bằng snapshot trên màn hình, chấm điểm qua
      *    `QuizScoringService.scoreAnswers(...)`, chuyển `status = SUBMITTED`, ghi `submitTime = serverNow` và `score`.
-     *  (Xử lý nộp lặp idempotent cho Attempt đã `SUBMITTED` sẽ hoàn thiện ở QZ-08.04.)
      */
     @Transactional
     public SubmitAttemptResponse submitAttempt(Long attemptId, SubmitAttemptRequest body) {
@@ -207,6 +208,19 @@ public class QuizAttemptService {
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
         if (!attempt.getStudentId().equals(user.getId())) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền nộp lượt làm bài này");
+        }
+        if (attempt.getStatus() == QuizAttemptStatus.SUBMITTED) {
+            QuizScoringService.ScoreResult persistedResult =
+                    quizScoringService.scorePersistedAttempt(attempt.getQuizId(), attempt.getId());
+            return new SubmitAttemptResponse(
+                    attempt.getId(),
+                    attempt.getQuizId(),
+                    attempt.getStatus(),
+                    attempt.getSubmitTime(),
+                    persistedResult.correctCount(),
+                    persistedResult.totalQuestions(),
+                    attempt.getScore() != null ? attempt.getScore() : persistedResult.score()
+            );
         }
         Instant graceEnd = attempt.getEffectiveEndTime().plus(AUTOSAVE_GRACE_WINDOW);
         if (serverNow.isAfter(graceEnd)) {
