@@ -714,3 +714,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-06.04` (hiển thị đầy đủ trạng thái đang lưu / đã lưu / mất kết nối, chỉ báo đã lưu sau khi server xác nhận và xử lý lỗi mạng/409), `QZ-06.05` (lưu bản tạm `localStorage` theo đúng Attempt & trả/khôi phục đáp án đã lưu từ server khi quay lại): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `frontend/test/quizAutosaveQueue.test.js` (5/5 PASS), `frontend/dist/`.
+
+
+---
+
+## QZ-06.04 — Gắn trạng thái đang lưu, đã lưu và mất kết nối (Frontend, chỉ báo đã lưu khi server xác nhận)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 07:40 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-06` / `QZ-06.04` (Xử lý triệt để ghi chú từ `QZ-06.03` về theo dõi lỗi liên câu: bổ sung `failedCount`, `hasSavedAny`, `retryFailed()` và hàm thuần `deriveAutosaveStatus` trong `quizAutosaveQueue.js` để tuyệt đối không hiển thị *All changes saved* khi đang mất kết nối, khi còn bất kỳ câu nào đang lưu/chờ gửi, hoặc khi một câu khác còn lỗi chưa được server xác nhận; nối sự kiện `online`/`offline` của trình duyệt + tự gọi `retryFailed()` khi có mạng trở lại, xử lý `409 ATTEMPT_ALREADY_SUBMITTED` / `ATTEMPT_TIME_EXPIRED`, và hiển thị `STRINGS.quizzes.offlineIndicator` ngay trong khe `subtitle` sẵn có của `PageHeader` trong `QuizTakeView.jsx` giữ nguyên thiết kế giao diện).
+- **Đầu ra / file liên quan:**
+  - `frontend/src/components/class/quizAutosaveQueue.js` (thêm `deriveAutosaveStatus`, theo dõi `failed`/`failedOptionId`/`failedCount`/`hasSavedAny`, thêm `retryFailed()`, thêm `isCancelled()` và chặn `if (!cancelled)` trong khối `finally` của `drain()` để không bắn `onStateChange` sau khi `cancel()`)
+  - `frontend/src/components/class/QuizTakeView.jsx` (nối `deriveAutosaveStatus`, lắng nghe `window` `online`/`offline` + `retryFailed()`, chặn `syncStatus`/`handleOnline`/`handleOffline` khi `queue.isCancelled()`, xử lý `409 ATTEMPT_ALREADY_SUBMITTED` & `ATTEMPT_TIME_EXPIRED`, hiển thị `offlineIndicator` trong khe `subtitle` sẵn có)
+  - `frontend/src/constants/strings.js` (thêm `quizzes.offlineIndicator: 'Connection lost. Waiting to save...'`)
+  - `frontend/test/quizAutosaveQueue.test.js` (+4 tests, tổng 9/9: kiểm câu 1 lỗi + câu 2 lưu thành công vẫn giữ trạng thái `offline` không báo `saved` cho đến khi `retryFailed()` cứu câu 1 thành công; kiểm thứ tự ưu tiên của `deriveAutosaveStatus`; hồi quy `cancel()` trong `onError` `ATTEMPT_TIME_EXPIRED` không để `finally` ghi đè `saveStatus` sang `offline`; hồi quy request đang bay hoàn tất sau `cancel()`/unmount không bắn callback)
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-06`, `AC-QZ-06`, `§9.3`, `plans/sprint-2/qz-06-autosave-recovery.md` (`QZ-06.04`), `docs/tests/sprint-2/qz-06.md` (`TC-QZ-06-01`).
+  - Lệnh: `npm --prefix frontend run test:quiz && npm --prefix frontend run test:documents && npm --prefix frontend run build`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Chỉ báo *All changes saved* chỉ hiện sau khi server xác nhận và không có câu nào đang lưu/lỗi/mất mạng; khi mất mạng hoặc có lỗi câu khác thì hiện *Connection lost. Waiting to save...*; tự thử lại câu lỗi khi có mạng lại; sau `cancel()` (do `ATTEMPT_TIME_EXPIRED`/`SUBMITTED`/unmount) không còn bắn callback ghi đè trạng thái; build & unit tests xanh.
+  - Thực tế: `test:quiz` **9/9 PASS**, `test:documents` **4/4 PASS**, `npm --prefix frontend run build` **PASS** (1.16s).
+  - Trạng thái step `QZ-06.04`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-06.05` (bổ sung `savedAnswers` vào phản hồi `POST /quizzes/{id}/attempts`, lưu bản tạm `localStorage` gắn đúng `studentId + quizId + attemptId`, khôi phục từ server khi quay lại và đồng bộ lại đáp án chưa kịp lưu): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `frontend/test/quizAutosaveQueue.test.js` (9/9 PASS), `frontend/dist/`.

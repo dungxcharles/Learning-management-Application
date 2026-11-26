@@ -470,6 +470,7 @@ export const STRINGS = {
     viewResultsBtn: 'View Results',
     savingIndicator: 'Saving...',
     savedIndicator: 'All changes saved',
+    offlineIndicator: 'Connection lost. Waiting to save...',
     unansweredWarning: 'You have {count} unanswered questions. Blank answers score 0. Are you sure you want to submit?',
     timesUpMessage: 'Time\'s up. Your quiz is being collected...',
     timeLeftLabel: 'Time remaining:',

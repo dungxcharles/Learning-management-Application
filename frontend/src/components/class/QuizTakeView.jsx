@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
-import { createPerQuestionAutosaveQueue } from './quizAutosaveQueue.js'
+import { createPerQuestionAutosaveQueue, deriveAutosaveStatus } from './quizAutosaveQueue.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -23,8 +23,10 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   // Current question index (0 to N - 1)
   const [currentQIndex, setCurrentQIndex] = useState(0)
 
-  // Autosave status: 'idle' | 'saving' | 'saved' (backend autosave wired in QZ-06)
-  const [saveStatus, setSaveStatus] = useState('idle')
+  // Autosave status: 'idle' | 'saving' | 'saved' | 'offline' (QZ-06.04)
+  const [saveStatus, setSaveStatus] = useState(() =>
+    typeof navigator !== 'undefined' && navigator.onLine === false ? 'offline' : 'idle'
+  )
   const [secondsRemaining, setSecondsRemaining] = useState(null)
   const [isTimesUp, setIsTimesUp] = useState(false)
   const [showSubmitModal, setShowSubmitModal] = useState(false)
@@ -33,6 +35,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const effectiveEndMsRef = useRef(null)
   const serverOffsetMsRef = useRef(0)
   const autosaveQueueRef = useRef(null)
+  const isOnlineRef = useRef(typeof navigator === 'undefined' ? true : navigator.onLine !== false)
 
   const mapStartError = (err) => {
     if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
@@ -105,37 +108,62 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     return () => clearInterval(timer)
   }, [timerReady, isTimesUp, submitting])
 
-  // QZ-06.03: Per-question serialized autosave queue bound to the active attempt
+  // QZ-06.03 & QZ-06.04: Per-question serialized autosave queue + server-confirmed status & connectivity tracking
   useEffect(() => {
     if (!attempt?.id) return undefined
     const attemptId = attempt.id
+    const syncStatus = (summary) => {
+      if (queue.isCancelled()) return
+      setSaveStatus(deriveAutosaveStatus({ ...summary, isOnline: isOnlineRef.current }))
+    }
     const queue = createPerQuestionAutosaveQueue(
       (questionId, optionId) => quizService.saveAnswer(attemptId, questionId, optionId),
       {
-        onStateChange: ({ inFlightCount, pendingCount }) => {
-          if (inFlightCount > 0 || pendingCount > 0) {
-            setSaveStatus('saving')
+        onStateChange: syncStatus,
+        onError: (_questionId, _optionId, err) => {
+          if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
+            queue.cancel()
+            showToast({ type: 'error', message: STRINGS.quizzes.errors.alreadySubmitted })
+            onFinished?.(quizId)
+            return
           }
-        },
-        onSaved: () => {
-          const { inFlightCount, pendingCount } = queue.getSummary()
-          if (inFlightCount <= 1 && pendingCount === 0) {
-            setSaveStatus('saved')
+          if (err?.code === 'ATTEMPT_TIME_EXPIRED') {
+            queue.cancel()
+            setIsTimesUp(true)
+            setSaveStatus('idle')
+            return
           }
-        },
-        onError: () => {
-          setSaveStatus('idle')
+          syncStatus(queue.getSummary())
         },
       }
     )
     autosaveQueueRef.current = queue
+
+    const handleOffline = () => {
+      isOnlineRef.current = false
+      if (!queue.isCancelled()) {
+        syncStatus(queue.getSummary())
+      }
+    }
+    const handleOnline = () => {
+      isOnlineRef.current = true
+      if (!queue.isCancelled()) {
+        queue.retryFailed()
+        syncStatus(queue.getSummary())
+      }
+    }
+    window.addEventListener('offline', handleOffline)
+    window.addEventListener('online', handleOnline)
+
     return () => {
+      window.removeEventListener('offline', handleOffline)
+      window.removeEventListener('online', handleOnline)
       queue.cancel()
       if (autosaveQueueRef.current === queue) {
         autosaveQueueRef.current = null
       }
     }
-  }, [attempt?.id])
+  }, [attempt?.id, quizId])
 
   // Answer selection — enqueues serialized per-question autosave (QZ-06.03)
   const handleSelectOption = (questionId, optionId) => {
@@ -202,6 +230,11 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
             {saveStatus === 'saved' && (
               <span style={{ color: 'var(--color-success)', fontWeight: 600 }}>
                 {STRINGS.quizzes.savedIndicator}
+              </span>
+            )}
+            {saveStatus === 'offline' && (
+              <span style={{ color: 'var(--color-warning)', fontWeight: 600 }}>
+                {STRINGS.quizzes.offlineIndicator}
               </span>
             )}
           </span>
