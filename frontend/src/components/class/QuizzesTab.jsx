@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
+import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
@@ -50,6 +51,25 @@ export default function QuizzesTab({ classId, isTeacher }) {
   // Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
+  const mountedRef = useRef(true)
+  const editLoadGuardRef = useRef(null)
+  if (!editLoadGuardRef.current) {
+    editLoadGuardRef.current = createRequestGuard()
+  }
+
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      editLoadGuardRef.current.invalidate()
+    }
+  }, [])
+
+  const closeEditor = () => {
+    editLoadGuardRef.current.invalidate()
+    setQuestionsLoading(false)
+    setActiveView('list')
+  }
 
   const loadQuizzes = async () => {
     try {
@@ -67,10 +87,12 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   useEffect(() => {
+    editLoadGuardRef.current.invalidate()
     loadQuizzes()
   }, [classId])
 
   const openCreateEditor = () => {
+    editLoadGuardRef.current.invalidate()
     setEditingQuiz(null)
     setTitle('')
     setDescription('')
@@ -86,6 +108,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const openEditEditor = async (quiz) => {
+    const reqId = editLoadGuardRef.current.next()
     setEditingQuiz(quiz)
     setTitle(quiz.title)
     setDescription(quiz.description || '')
@@ -100,14 +123,18 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setQuestionsLoading(true)
     try {
       const loaded = await quizService.getQuestions(quiz.id)
+      if (!mountedRef.current || !editLoadGuardRef.current.isCurrent(reqId)) return
       setQuestions(loaded)
     } catch (err) {
+      if (!mountedRef.current || !editLoadGuardRef.current.isCurrent(reqId)) return
       showToast({
         type: 'error',
         message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.questionsLoadFailed,
       })
     } finally {
-      setQuestionsLoading(false)
+      if (mountedRef.current && editLoadGuardRef.current.isCurrent(reqId)) {
+        setQuestionsLoading(false)
+      }
     }
   }
 
@@ -320,19 +347,27 @@ export default function QuizzesTab({ classId, isTeacher }) {
         showToast({ type: 'success', message: STRINGS.quizzes.publishSuccess })
       }
 
-      setActiveView('list')
+      closeEditor()
       loadQuizzes()
     } catch (err) {
       if (err?.code === 'QUIZ_ALREADY_PUBLISHED') {
         showToast({ type: 'info', message: STRINGS.quizzes.errors.alreadyPublished })
-        setActiveView('list')
+        closeEditor()
         loadQuizzes()
       } else if (err?.status === 409 && editingQuiz) {
         setEditingQuiz((prev) => (prev ? { ...prev, isLocked: true } : prev))
         setEditorError(STRINGS.quizzes.errors.lockedEditing)
         showToast({ type: 'error', message: STRINGS.quizzes.errors.lockedEditing })
         loadQuizzes()
-        quizService.getQuestions(editingQuiz.id).then(setQuestions).catch(() => {})
+        const reqId = editLoadGuardRef.current.next()
+        quizService
+          .getQuestions(editingQuiz.id)
+          .then((loaded) => {
+            if (mountedRef.current && editLoadGuardRef.current.isCurrent(reqId)) {
+              setQuestions(loaded)
+            }
+          })
+          .catch(() => {})
       } else {
         setEditorError(mapSaveError(err))
       }
@@ -398,7 +433,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       <div>
         <PageHeader
           title={editingQuiz ? 'Edit Quiz' : 'New Quiz'}
-          onBack={() => setActiveView('list')}
+          onBack={closeEditor}
         />
 
         {isLocked && (
@@ -607,7 +642,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={() => setActiveView('list')}
+            onClick={closeEditor}
             disabled={editorSubmitting}
           >
             Cancel
@@ -697,7 +732,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       <span>•</span>
                       <span>
                         {quiz.deadline
-                          ? `Deadline: ${new Date(quiz.deadline).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`
+                          ? `Deadline: ${formatDateTimeGmt7(quiz.deadline)}`
                           : STRINGS.quizzes.noDeadline}
                       </span>
                       {isTeacher && (

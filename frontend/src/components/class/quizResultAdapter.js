@@ -56,17 +56,64 @@ export function adaptTeacherAttemptRow(att) {
   }
 }
 
+const GMT7_OFFSET_MS = 7 * 60 * 60 * 1000
+
 /**
- * NFR-08 / §11 case 12-13: IN_PROGRESS attempts must display '—' (never 0),
- * while SUBMITTED attempts with real score 0 display '0.00'.
+ * Spec §5.1: Compact score display (8.00 → "8", 7.50 → "7.5", 6.67 → "6.67", 0.00 → "0", null → "—").
+ */
+export function formatCompactScore(score) {
+  if (score === null || score === undefined || score === '') return '—'
+  const num = Number(score)
+  if (!Number.isFinite(num)) return '—'
+  const rounded = Number(num.toFixed(2))
+  return Object.is(rounded, -0) ? '0' : String(rounded)
+}
+
+/**
+ * Spec §5.2: Format UTC ISO-8601 timestamp in Vietnam timezone (GMT+7) as DD/MM/YYYY HH:mm.
+ */
+export function formatDateTimeGmt7(iso) {
+  if (!iso) return '—'
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return '—'
+  const gmt7 = new Date(date.getTime() + GMT7_OFFSET_MS)
+  const pad = (n) => String(n).padStart(2, '0')
+  const day = pad(gmt7.getUTCDate())
+  const month = pad(gmt7.getUTCMonth() + 1)
+  const year = gmt7.getUTCFullYear()
+  const hours = pad(gmt7.getUTCHours())
+  const minutes = pad(gmt7.getUTCMinutes())
+  return `${day}/${month}/${year} ${hours}:${minutes}`
+}
+
+/**
+ * Minimal latest-request guard to ignore stale async responses when switching items or closing views.
+ */
+export function createRequestGuard() {
+  let latestId = 0
+  return {
+    next() {
+      latestId += 1
+      return latestId
+    },
+    isCurrent(id) {
+      return id === latestId
+    },
+    invalidate() {
+      latestId += 1
+    },
+  }
+}
+
+/**
+ * NFR-08 / §11 case 12-13 / §5.1: IN_PROGRESS attempts must display '—' (never 0),
+ * while SUBMITTED attempts display compact score (e.g. 0.00 → '0', 7.50 → '7.5', 6.67 → '6.67').
  */
 export function formatAttemptScoreCell(attempt) {
-  if (!attempt || attempt.status !== 'SUBMITTED' || attempt.score === null || attempt.score === undefined) {
+  if (!attempt || attempt.status !== 'SUBMITTED') {
     return '—'
   }
-  const num = Number(attempt.score)
-  if (!Number.isFinite(num)) return '—'
-  return num.toFixed(2)
+  return formatCompactScore(attempt.score)
 }
 
 /**

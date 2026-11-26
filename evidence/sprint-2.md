@@ -1366,3 +1366,39 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **`LP-01` (Sprint 3):** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện ở đường đọc tiến độ phía Teacher.
   - **`QZ-11` (Sprint 3):** Rà lại `QuizService.updateMetadata` theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách điều phối phần việc tiếp theo của Sprint 2 (`AS-01`..`AS-06` / `CL-06`) hoặc merge nhánh `feature/quiz`.
+
+
+## Quiz Audit Cleanup — Dọn dẹp hậu kiểm module Quiz
+
+- **Thời điểm:** 2026-11-26 19:55 (UTC+07:00)
+- **Nhánh:** `feature/quiz` (chưa commit; chờ review độc lập và phê duyệt)
+- **Phạm vi thực hiện:**
+  1. **Định dạng điểm gọn theo `Spec.md` §5.1:** Bổ sung `formatCompactScore(score)` trong `frontend/src/components/class/quizResultAdapter.js` (`8.00 → "8"`, `7.50 → "7.5"`, `6.67 → "6.67"`, `0.00 → "0"`, `-0 → "0"`, `null/NaN → "—"`), cập nhật `formatAttemptScoreCell` và áp dụng cho banner điểm Student, banner chi tiết Teacher và bảng Attempt Teacher trong `frontend/src/components/class/QuizResultView.jsx`.
+  2. **Định dạng thời gian GMT+7 `DD/MM/YYYY HH:mm` theo `Spec.md` §5.2:** Bổ sung `formatDateTimeGmt7(iso)` (tính từ UTC + 7h bằng getter UTC để không lệ thuộc múi giờ trình duyệt/máy chủ) và áp dụng cho hạn nộp trong `frontend/src/components/class/QuizzesTab.jsx` và toàn bộ mốc `Submitted at` (Student, Teacher detail, Teacher table) trong `frontend/src/components/class/QuizResultView.jsx`.
+  3. **Khắc phục stale-response race trong `QuizzesTab.jsx` `openEditEditor`:** Bổ sung `createRequestGuard()` + `mountedRef` + `closeEditor()` trong `QuizzesTab.jsx`, vô hiệu hóa request `getQuestions` cũ khi chuyển sang Quiz khác, mở Create Editor, đóng/quay lại từ editor, đổi `classId`, unmount, hoặc khi làm mới sau `409 QUIZ_LOCKED`.
+  4. **Dọn dẹp Backend nhỏ (`backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java`):** Xóa hằng không dùng `AUTOSAVE_GRACE_WINDOW` và đổi `validateSubmitSnapshotBelongsToQuiz` từ `int` sang `void`.
+  5. **Đồng bộ tài liệu:** Cập nhật `docs/api.md` mô tả chính xác hành vi nộp trễ (`POST /attempts/{id}/submit` trả `409 ATTEMPT_TIME_EXPIRED` không ghi DB; tự thu `QZ-07` qua `@Scheduled` hoặc lazy-read APIs với `submitTime = effectiveEndTime`) và cập nhật `docs/ui-index.md` cho `QuizzesTab.jsx`, `QuizResultView.jsx`, `quizResultAdapter.js`, `STRINGS.quizzes`.
+  6. **Regression tests:** Mở rộng `frontend/test/quizResultAdapter.test.js` kiểm `formatCompactScore`, `formatAttemptScoreCell`, `formatDateTimeGmt7` (gồm đổi ngày & đổi năm GMT+7) và `createRequestGuard`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **41/41 PASS** (0 fail)
+  - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.07s)
+  - `mvn -f backend/pom.xml clean test`: **194/194 PASS** (`Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`, 59.96s)
+- **Phần còn thiếu / Điều kiện tiếp tục:** Không có thay đổi API contract, DB schema, hay thiết kế UI prototype. Giữ nguyên các deferred issues đã ghi nhận (`LP-01`, `QZ-11`). Chờ người phụ trách review độc lập và phê duyệt.
+
+
+## Final Sign-Off — Sprint 2 Quiz Track (QZ-01..QZ-10 & Audit Cleanup)
+
+- **Thời điểm:** 2026-11-26 20:20 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Quyết định:** Người phụ trách xác nhận **APPROVED** cho đợt dọn dẹp hậu kiểm module Quiz và kết quả kiểm toán độc lập → **FINAL SIGN-OFF PASS** cho toàn bộ luồng Quiz Sprint 2 (**`QZ-01`..`QZ-10`**, 10/10 case FULL PASS & CLOSED).
+- **Kết quả kiểm chứng chốt:**
+  - Backend: `mvn -f backend/pom.xml clean test` — **194/194 PASS** (`Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`)
+  - Frontend unit tests: `npm --prefix frontend run test:quiz` — **41/41 PASS**; `npm --prefix frontend run test:documents` — **4/4 PASS**
+  - Frontend production build: `npm --prefix frontend run build` — **PASS** (`vite build`, 176 modules)
+  - Nghiệm thu trình duyệt & kiểm toán độc lập: **PASS** (đầy đủ `TC-QZ-01-01`..`TC-QZ-10-01`, chuyển kết quả thật sau nộp thủ công & tự thu, định dạng điểm gọn §5.1, GMT+7 §5.2 và guard stale-response).
+- **Deferred findings giữ nguyên cho các case tương ứng:**
+  - **`CL-06` (Sprint 2):** Lọc hiển thị danh sách bài theo điều kiện `joined_at <= deadline` trên toàn bộ lớp (cổng bắt đầu làm bài `POST /quizzes/{id}/attempts` đã chặn `403 QUIZ_NOT_ELIGIBLE`).
+  - **`LP-01` (Sprint 3):** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện trong luồng đọc thống kê tiến độ phía Teacher.
+  - **`QZ-11` (Sprint 3):** Rà lại điều kiện `deadline > now` của `QuizService.updateMetadata` trên Quiz `PUBLISHED` 0 attempt theo `Spec.md` `QZ-11` trường hợp 1 và bổ sung quy tắc sửa/gia hạn Quiz đã khóa.
+- **Trạng thái tiếp theo:** Sprint 2 **chưa đóng toàn cục** (còn `AS-01`..`AS-06`, `CL-06`). Không merge, không bắt đầu task mới và không chỉnh sửa phần việc của thành viên khác khi chưa có chỉ đạo tường minh từ người phụ trách.

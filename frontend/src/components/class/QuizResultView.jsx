@@ -1,6 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
-import { formatAttemptScoreCell, getOptionReviewNote } from './quizResultAdapter.js'
+import {
+  formatAttemptScoreCell,
+  formatCompactScore,
+  formatDateTimeGmt7,
+  getOptionReviewNote,
+} from './quizResultAdapter.js'
 import Loading from '../Loading.jsx'
 import PageHeader from '../PageHeader.jsx'
 import AssetImage from '../AssetImage.jsx'
@@ -262,7 +267,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                 marginBottom: 'var(--space-6)',
               }}
             >
-              {typeof score === 'number' ? score.toFixed(2) : '—'}
+              {formatCompactScore(score)}
               <span style={{ fontSize: '24px', fontWeight: 600, color: 'var(--color-text-muted)' }}>
                 {' '}/ 10
               </span>
@@ -304,9 +309,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                   Submitted at
                 </div>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}>
-                  {studentResult.submittedAt
-                    ? new Date(studentResult.submittedAt).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-                    : '—'}
+                  {formatDateTimeGmt7(studentResult.submittedAt)}
                 </div>
               </div>
             </div>
@@ -368,7 +371,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                       Score
                     </div>
                     <div style={{ fontSize: '20px', fontWeight: 800, color: toneStyle.color }}>
-                      {typeof selectedTeacherDetail.score === 'number' ? selectedTeacherDetail.score.toFixed(2) : '—'} / 10
+                      {formatCompactScore(selectedTeacherDetail.score)} / 10
                     </div>
                   </div>
                   <div>
@@ -392,9 +395,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                       Submitted at
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}>
-                      {selectedTeacherDetail.submittedAt
-                        ? new Date(selectedTeacherDetail.submittedAt).toLocaleString('en-US')
-                        : '—'}
+                      {formatDateTimeGmt7(selectedTeacherDetail.submittedAt)}
                     </div>
                   </div>
                 </div>
@@ -453,7 +454,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                         {formatTimeTaken(att.startedAt, att.submittedAt)}
                       </td>
                       <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                        {att.submittedAt ? new Date(att.submittedAt).toLocaleString('en-US') : '—'}
+                        {formatDateTimeGmt7(att.submittedAt)}
                       </td>
                     </tr>
                   )

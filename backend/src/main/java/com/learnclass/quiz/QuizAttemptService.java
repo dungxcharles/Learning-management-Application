@@ -50,8 +50,6 @@ import java.util.stream.Collectors;
 @Service
 public class QuizAttemptService {
 
-    static final Duration AUTOSAVE_GRACE_WINDOW = QuizAttemptInFlightTracker.GRACE_WINDOW;
-
     record LockedStartContext(Quiz quiz, ClassMember member) {}
 
     record PresentationEntry(Long questionId, List<Long> optionIds) {}
@@ -327,7 +325,7 @@ public class QuizAttemptService {
         quizAnswerRepository.flush();
     }
 
-    int validateSubmitSnapshotBelongsToQuiz(Long quizId, SubmitSnapshot snapshot) {
+    void validateSubmitSnapshotBelongsToQuiz(Long quizId, SubmitSnapshot snapshot) {
         List<Question> quizQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quizId);
         Set<Long> validQuestionIds = quizQuestions.stream()
                 .map(Question::getId)
@@ -354,8 +352,6 @@ public class QuizAttemptService {
                 }
             }
         }
-
-        return quizQuestions.size();
     }
 
     void validateAnswerBelongsToAttempt(Long quizId, Long questionId, Long optionId) {

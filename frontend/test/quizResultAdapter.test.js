@@ -3,7 +3,10 @@ import assert from 'node:assert/strict'
 import {
   adaptAttemptResult,
   adaptTeacherAttemptRow,
+  createRequestGuard,
   formatAttemptScoreCell,
+  formatCompactScore,
+  formatDateTimeGmt7,
   getOptionReviewNote,
 } from '../src/components/class/quizResultAdapter.js'
 
@@ -81,7 +84,20 @@ test('QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server pr
   )
 })
 
-test('QZ-10.05: formatAttemptScoreCell displays em-dash for IN_PROGRESS and 0.00 for real zero score (NFR-08)', () => {
+test('Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid', () => {
+  assert.equal(formatCompactScore(8.0), '8')
+  assert.equal(formatCompactScore(7.5), '7.5')
+  assert.equal(formatCompactScore(6.67), '6.67')
+  assert.equal(formatCompactScore(0.0), '0')
+  assert.equal(formatCompactScore(-0.001), '0')
+  assert.equal(formatCompactScore(10.0), '10')
+  assert.equal(formatCompactScore('7.50'), '7.5')
+  assert.equal(formatCompactScore(null), '—')
+  assert.equal(formatCompactScore(undefined), '—')
+  assert.equal(formatCompactScore(Number.NaN), '—')
+})
+
+test('QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08)', () => {
   const inProgressRow = adaptTeacherAttemptRow({
     id: 1,
     quizId: 5,
@@ -96,8 +112,37 @@ test('QZ-10.05: formatAttemptScoreCell displays em-dash for IN_PROGRESS and 0.00
   })
   assert.equal(formatAttemptScoreCell(inProgressRow), '—')
   assert.equal(formatAttemptScoreCell({ status: 'IN_PROGRESS', score: 0 }), '—')
-  assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: 0 }), '0.00')
+  assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: 0 }), '0')
+  assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: 8.0 }), '8')
+  assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: 7.5 }), '7.5')
   assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: 6.67 }), '6.67')
+  assert.equal(formatAttemptScoreCell({ status: 'SUBMITTED', score: null }), '—')
+})
+
+test('Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm', () => {
+  assert.equal(formatDateTimeGmt7('2026-11-15T16:59:59Z'), '15/11/2026 23:59')
+  // Cross-day rollover in GMT+7 (18:30 UTC -> 01:30 next day GMT+7)
+  assert.equal(formatDateTimeGmt7('2026-11-26T18:30:00Z'), '27/11/2026 01:30')
+  // Cross-year rollover in GMT+7 (Dec 31 17:05 UTC -> Jan 1 00:05 GMT+7)
+  assert.equal(formatDateTimeGmt7('2026-12-31T17:05:00Z'), '01/01/2027 00:05')
+  assert.equal(formatDateTimeGmt7(null), '—')
+  assert.equal(formatDateTimeGmt7(''), '—')
+  assert.equal(formatDateTimeGmt7('invalid-date'), '—')
+})
+
+test('Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor', () => {
+  const guard = createRequestGuard()
+  const quizAReq = guard.next()
+  assert.equal(guard.isCurrent(quizAReq), true)
+
+  // Switching to Quiz B invalidates Quiz A's in-flight request
+  const quizBReq = guard.next()
+  assert.equal(guard.isCurrent(quizAReq), false)
+  assert.equal(guard.isCurrent(quizBReq), true)
+
+  // Closing editor or switching to Create Editor invalidates Quiz B as well
+  guard.invalidate()
+  assert.equal(guard.isCurrent(quizBReq), false)
 })
 
 test('QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view', () => {
