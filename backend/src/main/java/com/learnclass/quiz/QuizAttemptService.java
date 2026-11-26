@@ -65,6 +65,7 @@ public class QuizAttemptService {
     private final QuestionOptionRepository questionOptionRepository;
     private final QuizAttemptRepository quizAttemptRepository;
     private final QuizAnswerRepository quizAnswerRepository;
+    private final QuizScoringService quizScoringService;
     private final ClassMemberRepository classMemberRepository;
     private final ObjectMapper objectMapper;
 
@@ -73,6 +74,7 @@ public class QuizAttemptService {
                               QuestionOptionRepository questionOptionRepository,
                               QuizAttemptRepository quizAttemptRepository,
                               QuizAnswerRepository quizAnswerRepository,
+                              QuizScoringService quizScoringService,
                               ClassMemberRepository classMemberRepository,
                               ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
@@ -80,6 +82,7 @@ public class QuizAttemptService {
         this.questionOptionRepository = questionOptionRepository;
         this.quizAttemptRepository = quizAttemptRepository;
         this.quizAnswerRepository = quizAnswerRepository;
+        this.quizScoringService = quizScoringService;
         this.classMemberRepository = classMemberRepository;
         this.objectMapper = objectMapper;
     }
@@ -180,14 +183,15 @@ public class QuizAttemptService {
     }
 
     /**
-     * QZ-08.02: Cổng xác minh cho `POST /api/v1/attempts/{attemptId}/submit`:
+     * QZ-08.02 & QZ-08.03: Nộp bài thủ công (`POST /api/v1/attempts/{attemptId}/submit`):
      *  - Khóa dòng `quiz_attempt` bằng `PESSIMISTIC_WRITE`.
      *  - Kiểm vai trò `STUDENT` & chủ sở hữu Attempt (`403`/`404`).
      *  - Kiểm cửa sổ nhận yêu cầu `serverNow <= effectiveEndTime + 5s` (`409 ATTEMPT_TIME_EXPIRED`).
      *  - Chuẩn hóa payload (`400 VALIDATION_ERROR`) và kiểm mọi `questionId` (kể cả khi `optionId == null`)
      *    thuộc đề của Attempt, mọi `optionId` thuộc đúng `questionId` đó (`400 INVALID_ANSWER`).
-     *  - Mọi nhánh lỗi đều không thay đổi `quiz_answer` hay `quiz_attempt`.
-     *  (Thay bộ đáp án + chấm điểm + chuyển `SUBMITTED` và xử lý nộp lặp sẽ hoàn thiện ở QZ-08.03/04.)
+     *  - Trong cùng giao dịch: thay thế bộ `quiz_answer` bằng snapshot trên màn hình, chấm điểm qua
+     *    `QuizScoringService.scoreAnswers(...)`, chuyển `status = SUBMITTED`, ghi `submitTime = serverNow` và `score`.
+     *  (Xử lý nộp lặp idempotent cho Attempt đã `SUBMITTED` sẽ hoàn thiện ở QZ-08.04.)
      */
     @Transactional
     public SubmitAttemptResponse submitAttempt(Long attemptId, SubmitAttemptRequest body) {
@@ -211,17 +215,57 @@ public class QuizAttemptService {
         }
 
         SubmitSnapshot snapshot = normalizeSubmitSnapshot(body);
-        int totalQuestions = validateSubmitSnapshotBelongsToQuiz(attempt.getQuizId(), snapshot);
+        validateSubmitSnapshotBelongsToQuiz(attempt.getQuizId(), snapshot);
+
+        replaceAttemptAnswers(attempt.getId(), snapshot.selectedByQuestion(), serverNow);
+        QuizScoringService.ScoreResult scoreResult =
+                quizScoringService.scoreAnswers(attempt.getQuizId(), snapshot.selectedByQuestion());
+
+        attempt.setStatus(QuizAttemptStatus.SUBMITTED);
+        attempt.setSubmitTime(serverNow);
+        attempt.setScore(scoreResult.score());
+        quizAttemptRepository.saveAndFlush(attempt);
 
         return new SubmitAttemptResponse(
                 attempt.getId(),
                 attempt.getQuizId(),
                 attempt.getStatus(),
-                serverNow,
-                0,
-                totalQuestions,
-                attempt.getScore()
+                attempt.getSubmitTime(),
+                scoreResult.correctCount(),
+                scoreResult.totalQuestions(),
+                scoreResult.score()
         );
+    }
+
+    private void replaceAttemptAnswers(Long attemptId, Map<Long, Long> selectedByQuestion, Instant serverNow) {
+        List<QuizAnswer> existingAnswers = quizAnswerRepository.findByAttemptId(attemptId);
+        Map<Long, QuizAnswer> existingByQuestion = new LinkedHashMap<>(existingAnswers.size());
+        List<QuizAnswer> toDelete = new ArrayList<>();
+        for (QuizAnswer ans : existingAnswers) {
+            existingByQuestion.put(ans.getQuestionId(), ans);
+            if (!selectedByQuestion.containsKey(ans.getQuestionId())) {
+                toDelete.add(ans);
+            }
+        }
+        if (!toDelete.isEmpty()) {
+            quizAnswerRepository.deleteAll(toDelete);
+        }
+
+        List<QuizAnswer> toSave = new ArrayList<>(selectedByQuestion.size());
+        for (Map.Entry<Long, Long> entry : selectedByQuestion.entrySet()) {
+            QuizAnswer ans = existingByQuestion.get(entry.getKey());
+            if (ans == null) {
+                ans = new QuizAnswer(attemptId, entry.getKey(), entry.getValue(), serverNow);
+            } else {
+                ans.setSelectedOptionId(entry.getValue());
+                ans.setUpdatedAt(serverNow);
+            }
+            toSave.add(ans);
+        }
+        if (!toSave.isEmpty()) {
+            quizAnswerRepository.saveAll(toSave);
+        }
+        quizAnswerRepository.flush();
     }
 
     int validateSubmitSnapshotBelongsToQuiz(Long quizId, SubmitSnapshot snapshot) {

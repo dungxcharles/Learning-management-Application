@@ -30,6 +30,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
@@ -234,30 +235,41 @@ class QuizManualSubmitIntegrationTest {
                 new AnswerItem(quizAQ1.getId(), quizAQ1Options.get(1).getId())
         ));
 
-        // Exact grace boundary (effectiveEnd + 5s) -> allowed
-        SubmitAttemptResponse exactGrace = quizAttemptService.submitAttemptAt(
-                attemptId, validReq, student1, effectiveEnd.plusSeconds(5));
-        assertEquals(attemptId, exactGrace.attemptId());
-        assertEquals(2, exactGrace.totalQuestions());
-
-        // Strictly after grace (effectiveEnd + 5s + 1µs) -> 409 ATTEMPT_TIME_EXPIRED, DB unchanged
+        // 1. Strictly after grace (effectiveEnd + 5s + 1µs) -> 409 ATTEMPT_TIME_EXPIRED, DB unchanged
         BusinessException expiredEx = assertThrows(BusinessException.class, () -> quizAttemptService.submitAttemptAt(
                 attemptId, validReq, student1, effectiveEnd.plusSeconds(5).plusNanos(1_000)));
         assertEquals(409, expiredEx.status());
         assertEquals("ATTEMPT_TIME_EXPIRED", expiredEx.errorCode());
         assertDbUnchanged();
 
-        // HTTP check when effectiveEndTime is in the past -> 409 ATTEMPT_TIME_EXPIRED, DB unchanged
-        attempt.setEffectiveEndTime(Instant.now().minusSeconds(10));
-        quizAttemptRepository.saveAndFlush(attempt);
+        // 2. Exact grace boundary (effectiveEnd + 5s, Spec §5.2 & TC-QZ-08-01) -> allowed, commits SUBMITTED with submitTime == effectiveEnd + 5s
+        Instant exactGraceTime = effectiveEnd.plusSeconds(5);
+        SubmitAttemptResponse exactGrace = quizAttemptService.submitAttemptAt(
+                attemptId, validReq, student1, exactGraceTime);
+        assertEquals(attemptId, exactGrace.attemptId());
+        assertEquals(QuizAttemptStatus.SUBMITTED, exactGrace.status());
+        assertEquals(exactGraceTime, exactGrace.submitTime());
+        assertEquals(1, exactGrace.correctCount());
+        assertEquals(2, exactGrace.totalQuestions());
+        assertEquals(new BigDecimal("5.00"), exactGrace.score());
+
+        // 3. HTTP check on a separate IN_PROGRESS attempt with expired effectiveEndTime -> 409 ATTEMPT_TIME_EXPIRED, DB unchanged
+        ResponseEntity<Map> s2Start = rest.exchange(
+                base() + "/quizzes/" + quizA.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student2Token)), Map.class);
+        Long s2AttemptId = ((Number) s2Start.getBody().get("id")).longValue();
+        QuizAttempt s2Attempt = quizAttemptRepository.findById(s2AttemptId).orElseThrow();
+        s2Attempt.setEffectiveEndTime(Instant.now().minusSeconds(10));
+        quizAttemptRepository.saveAndFlush(s2Attempt);
+
         ResponseEntity<Map> httpExpired = rest.exchange(
-                base() + "/attempts/" + attemptId + "/submit",
+                base() + "/attempts/" + s2AttemptId + "/submit",
                 HttpMethod.POST,
-                new HttpEntity<>(Map.of("answers", List.of()), authHeaders(student1Token)),
+                new HttpEntity<>(Map.of("answers", List.of()), authHeaders(student2Token)),
                 Map.class);
         assertEquals(HttpStatus.CONFLICT, httpExpired.getStatusCode());
         assertEquals("ATTEMPT_TIME_EXPIRED", httpExpired.getBody().get("errorCode"));
-        assertDbUnchanged();
+        assertEquals(QuizAttemptStatus.IN_PROGRESS, quizAttemptRepository.findById(s2AttemptId).orElseThrow().getStatus());
     }
 
     @Test
@@ -332,5 +344,82 @@ class QuizManualSubmitIntegrationTest {
         assertEquals(HttpStatus.OK, okRes.getStatusCode());
         assertEquals(attemptId, ((Number) okRes.getBody().get("attemptId")).longValue());
         assertEquals(2, ((Number) okRes.getBody().get("totalQuestions")).intValue());
+    }
+
+    @Test
+    void submitAttempt_overridesAutosavedWithScreenSnapshot_scoresAndTransitionsToSubmitted_QZ0803() {
+        // Seed a 3-question shuffled quiz (also verifies TC-QZ-05-01 scoring by optionId & AC-QZ-08 / AC-QZ-09 2/3 -> 6.67)
+        Quiz shuffledQuiz = new Quiz(quizA.getClassId(), "Shuffled 3Q Quiz", "Desc",
+                Instant.now().plusSeconds(3600), 30, true, true);
+        shuffledQuiz.setStatus(QuizStatus.PUBLISHED);
+        shuffledQuiz = quizRepository.saveAndFlush(shuffledQuiz);
+
+        Question q1 = questionRepository.saveAndFlush(new Question(shuffledQuiz.getId(), "SQ1", 0));
+        List<QuestionOption> q1Opts = seedFourOptions(q1.getId(), "SQ1"); // index 1 is correct
+        Question q2 = questionRepository.saveAndFlush(new Question(shuffledQuiz.getId(), "SQ2", 1));
+        List<QuestionOption> q2Opts = seedFourOptions(q2.getId(), "SQ2"); // index 1 is correct
+        Question q3 = questionRepository.saveAndFlush(new Question(shuffledQuiz.getId(), "SQ3", 2));
+        List<QuestionOption> q3Opts = seedFourOptions(q3.getId(), "SQ3"); // index 1 is correct
+
+        ResponseEntity<Map> startRes = rest.exchange(
+                base() + "/quizzes/" + shuffledQuiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, startRes.getStatusCode());
+        Long shuffledAttemptId = ((Number) startRes.getBody().get("id")).longValue();
+
+        // Server autosaved WRONG option A for Q1 and Q3 before screen changed
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + shuffledAttemptId + "/answers/" + q1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", q1Opts.get(0).getId()), authHeaders(student1Token)), Map.class).getStatusCode());
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + shuffledAttemptId + "/answers/" + q3.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", q3Opts.get(0).getId()), authHeaders(student1Token)), Map.class).getStatusCode());
+
+        // On-screen snapshot at submit: Q1 = B (correct, overrides autosaved A), Q2 = B (correct, never autosaved), Q3 = omitted (clears autosaved A -> blank)
+        Instant beforeSubmit = Instant.now().minusSeconds(1);
+        ResponseEntity<Map> submitRes = rest.exchange(
+                base() + "/attempts/" + shuffledAttemptId + "/submit",
+                HttpMethod.POST,
+                new HttpEntity<>(Map.of("answers", List.of(
+                        Map.of("questionId", q1.getId(), "optionId", q1Opts.get(1).getId()),
+                        Map.of("questionId", q2.getId(), "optionId", q2Opts.get(1).getId())
+                )), authHeaders(student1Token)),
+                Map.class);
+        Instant afterSubmit = Instant.now().plusSeconds(1);
+
+        assertEquals(HttpStatus.OK, submitRes.getStatusCode());
+        assertEquals("SUBMITTED", submitRes.getBody().get("status"));
+        assertEquals(2, ((Number) submitRes.getBody().get("correctCount")).intValue());
+        assertEquals(3, ((Number) submitRes.getBody().get("totalQuestions")).intValue());
+        assertEquals(0, new BigDecimal("6.67").compareTo(new BigDecimal(submitRes.getBody().get("score").toString())));
+
+        Instant submitTime = Instant.parse((String) submitRes.getBody().get("submitTime"));
+        assertFalse(submitTime.isBefore(beforeSubmit) || submitTime.isAfter(afterSubmit));
+
+        // Verify persisted attempt & replaced answers in DB
+        QuizAttempt persistedAttempt = quizAttemptRepository.findById(shuffledAttemptId).orElseThrow();
+        assertEquals(QuizAttemptStatus.SUBMITTED, persistedAttempt.getStatus());
+        assertEquals(submitTime, persistedAttempt.getSubmitTime());
+        assertEquals(new BigDecimal("6.67"), persistedAttempt.getScore());
+
+        List<QuizAnswer> persistedAnswers = quizAnswerRepository.findByAttemptId(shuffledAttemptId);
+        assertEquals(2, persistedAnswers.size(), "Omitted Q3 must be cleared and only Q1 & Q2 persisted");
+        assertEquals(q1Opts.get(1).getId(), quizAnswerRepository.findByAttemptIdAndQuestionId(shuffledAttemptId, q1.getId())
+                .orElseThrow().getSelectedOptionId());
+        assertEquals(q2Opts.get(1).getId(), quizAnswerRepository.findByAttemptIdAndQuestionId(shuffledAttemptId, q2.getId())
+                .orElseThrow().getSelectedOptionId());
+        assertTrue(quizAnswerRepository.findByAttemptIdAndQuestionId(shuffledAttemptId, q3.getId()).isEmpty());
+
+        // All-blank snapshot [] clears previously autosaved answer and records real score 0.00 (Spec §11 case 13)
+        ResponseEntity<Map> blankSubmit = rest.exchange(
+                base() + "/attempts/" + attemptId + "/submit",
+                HttpMethod.POST,
+                new HttpEntity<>(Map.of("answers", List.of()), authHeaders(student1Token)),
+                Map.class);
+        assertEquals(HttpStatus.OK, blankSubmit.getStatusCode());
+        assertEquals(0, ((Number) blankSubmit.getBody().get("correctCount")).intValue());
+        assertEquals(0, new BigDecimal("0.00").compareTo(new BigDecimal(blankSubmit.getBody().get("score").toString())));
+        assertTrue(quizAnswerRepository.findByAttemptId(attemptId).isEmpty());
+        assertEquals(new BigDecimal("0.00"), quizAttemptRepository.findById(attemptId).orElseThrow().getScore());
     }
 }

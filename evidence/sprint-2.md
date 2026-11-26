@@ -921,3 +921,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-08.03` (giao dịch thay thế bộ `quiz_answer` bằng snapshot trên màn hình, chấm qua `QuizScoringService.scoreAnswers` và chuyển `SUBMITTED` với `submitTime = serverNow`), `QZ-08.04` (xử lý idempotent khi nộp lặp và chặn autosave đến sau khi đã chốt), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.
+
+
+---
+
+## QZ-08.03 — Chốt giao dịch thay bộ đáp án, chấm điểm và chuyển `SUBMITTED` (`Submit Time` server UTC)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 10:49 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-08` / `QZ-08.03` (Tiêm `QuizScoringService` vào `QuizAttemptService`; trong cùng giao dịch khóa `PESSIMISTIC_WRITE` trên `quiz_attempt` của `submitAttemptAt`: thay thế nguyên tử tập bản ghi `quiz_answer` bằng `snapshot.selectedByQuestion()` qua `replaceAttemptAnswers` — cập nhật câu có lựa chọn mới, xóa câu bỏ trống/bỏ qua, chèn câu chưa autosave; chấm điểm qua `quizScoringService.scoreAnswers(attempt.getQuizId(), snapshot.selectedByQuestion())`; chuyển `attempt.status = SUBMITTED`, ghi `submitTime = serverNow` (server UTC) và `score = scoreResult.score()`, trả `SubmitAttemptResponse`; cập nhật `docs/api.md`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (tiêm `QuizScoringService`, triển khai `replaceAttemptAnswers` + chấm qua `quizScoringService.scoreAnswers` + chuyển `SUBMITTED` & lưu `submitTime`/`score` trong `submitAttemptAt`)
+  - `docs/api.md` (cập nhật đặc tả thay bộ đáp án nguyên tử, chấm điểm và chuyển `SUBMITTED` trên `POST /attempts/{id}/submit`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitIntegrationTest.java`:
+    - Cập nhật `submitAttempt_graceWindowBoundary_exact5sAllowed_after5sRejected409WithoutMutatingDb_QZ0802`: xác minh cả nhánh từ chối `+5s + 1µs` không đổi DB lẫn nhánh đúng mốc `+5s` chốt `SUBMITTED` với `submitTime == effectiveEnd + 5s` và điểm `5.00`.
+    - Thêm `submitAttempt_overridesAutosavedWithScreenSnapshot_scoresAndTransitionsToSubmitted_QZ0803`: đề 3 câu bật trộn cả 2 cờ (`TC-QZ-05-01` scoring-by-`optionId` & `AC-QZ-08`/`AC-QZ-09`); server đã autosave A sai cho Q1 và Q3, màn hình nộp Q1=B đúng (đè A), Q2=B đúng (chưa autosave), Q3 bỏ trống (xóa A đã autosave) → `status = SUBMITTED`, `correctCount = 2`, `totalQuestions = 3`, `score = 6.67`, `submitTime` theo giờ server UTC, DB `quiz_answer` chỉ còn 2 dòng Q1=B & Q2=B; đồng thời kiểm nộp rỗng `[]` xóa sạch đáp án đã autosave và ghi `score = 0.00` (`Spec.md` §11 case 13).
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-08`, `AC-QZ-08`, `QZ-09`, `AC-QZ-09`, `QZ-05`, `§5.2`, `§11` case 13, `plans/sprint-2/qz-08-manual-submit.md` (`QZ-08.03`), `docs/tests/sprint-2/qz-08.md` (`TC-QZ-08-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Snapshot trên màn hình ghi đè đáp án autosave cũ, câu bỏ trống bị xóa khỏi `quiz_answer` và tính 0 điểm, chấm điểm qua `QuizScoringService` (`2/3 -> 6.67`, `0/2 -> 0.00`), `status = SUBMITTED` và `submitTime = serverNow`; không hồi quy 174 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **175/175 PASS** (2/2 `QuizManualSubmitTest` + 4/4 `QuizManualSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-08.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-08.04` (đặt kiểm `attempt.getStatus() == SUBMITTED` TRƯỚC kiểm `serverNow.isAfter(graceEnd)` để nộp lặp kể cả sau ân hạn vẫn trả kết quả đã chốt idempotent không đổi điểm/đáp án, và xác minh autosave đến muộn sau chốt bị chặn `409 ATTEMPT_ALREADY_SUBMITTED`), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.
