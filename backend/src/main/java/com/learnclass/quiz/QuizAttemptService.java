@@ -13,6 +13,7 @@ import com.learnclass.quiz.dto.QuizAttemptResponse;
 import com.learnclass.quiz.dto.SaveAnswerRequest;
 import com.learnclass.quiz.dto.SaveAnswerResponse;
 import com.learnclass.quiz.dto.SubmitAttemptRequest;
+import com.learnclass.quiz.dto.SubmitAttemptResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
@@ -54,6 +55,8 @@ public class QuizAttemptService {
     record LockedStartContext(Quiz quiz, ClassMember member) {}
 
     record PresentationEntry(Long questionId, List<Long> optionIds) {}
+
+    record SubmitSnapshot(Set<Long> seenQuestionIds, Map<Long, Long> selectedByQuestion) {}
 
     private static final TypeReference<List<PresentationEntry>> PRESENTATION_LIST_TYPE = new TypeReference<>() {};
 
@@ -137,13 +140,13 @@ public class QuizAttemptService {
     }
 
     /**
-     * QZ-08.01: Chuẩn hóa payload ảnh chụp toàn lượt nộp thủ công (`SubmitAttemptRequest`).
+     * QZ-08.01 & QZ-08.02: Chuẩn hóa payload ảnh chụp toàn lượt nộp thủ công (`SubmitAttemptRequest`).
      *  - `body` và `body.answers()` bắt buộc khác null (gửi `[]` nếu bỏ trống toàn bộ).
      *  - Không cho phép phần tử null, `questionId` null hoặc trùng `questionId`.
-     *  - Câu có `optionId == null` hoặc không xuất hiện trong `answers` đều được biểu diễn thống nhất
-     *    là câu bỏ trống (không có mặt trong map trả về).
+     *  - Giữ cả `seenQuestionIds` (gồm cả câu có `optionId == null`) để QZ-08.02 kiểm mọi `questionId`
+     *    đều thuộc đề của Attempt; câu có `optionId == null` hoặc bỏ qua đều không nằm trong `selectedByQuestion`.
      */
-    static Map<Long, Long> normalizeSubmitSnapshot(SubmitAttemptRequest body) {
+    static SubmitSnapshot normalizeSubmitSnapshot(SubmitAttemptRequest body) {
         if (body == null || body.answers() == null) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Thiếu danh sách đáp án nộp bài",
                     Map.of("answers", "answers không được để trống (gửi mảng rỗng [] nếu bỏ trống toàn bộ)"));
@@ -171,7 +174,85 @@ public class QuizAttemptService {
         if (!fieldErrors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Payload nộp bài không hợp lệ", fieldErrors);
         }
-        return Collections.unmodifiableMap(selectedByQuestion);
+        return new SubmitSnapshot(
+                Collections.unmodifiableSet(seenQuestionIds),
+                Collections.unmodifiableMap(selectedByQuestion));
+    }
+
+    /**
+     * QZ-08.02: Cổng xác minh cho `POST /api/v1/attempts/{attemptId}/submit`:
+     *  - Khóa dòng `quiz_attempt` bằng `PESSIMISTIC_WRITE`.
+     *  - Kiểm vai trò `STUDENT` & chủ sở hữu Attempt (`403`/`404`).
+     *  - Kiểm cửa sổ nhận yêu cầu `serverNow <= effectiveEndTime + 5s` (`409 ATTEMPT_TIME_EXPIRED`).
+     *  - Chuẩn hóa payload (`400 VALIDATION_ERROR`) và kiểm mọi `questionId` (kể cả khi `optionId == null`)
+     *    thuộc đề của Attempt, mọi `optionId` thuộc đúng `questionId` đó (`400 INVALID_ANSWER`).
+     *  - Mọi nhánh lỗi đều không thay đổi `quiz_answer` hay `quiz_attempt`.
+     *  (Thay bộ đáp án + chấm điểm + chuyển `SUBMITTED` và xử lý nộp lặp sẽ hoàn thiện ở QZ-08.03/04.)
+     */
+    @Transactional
+    public SubmitAttemptResponse submitAttempt(Long attemptId, SubmitAttemptRequest body) {
+        return submitAttemptAt(attemptId, body, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+    }
+
+    @Transactional
+    SubmitAttemptResponse submitAttemptAt(Long attemptId, SubmitAttemptRequest body, User user, Instant serverNow) {
+        if (user.getRole() != Role.STUDENT) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được nộp bài Quiz");
+        }
+        QuizAttempt attempt = quizAttemptRepository.lockById(attemptId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
+        if (!attempt.getStudentId().equals(user.getId())) {
+            throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền nộp lượt làm bài này");
+        }
+        Instant graceEnd = attempt.getEffectiveEndTime().plus(AUTOSAVE_GRACE_WINDOW);
+        if (serverNow.isAfter(graceEnd)) {
+            throw new BusinessException(409, "ATTEMPT_TIME_EXPIRED",
+                    "Đã hết thời gian nộp bài thủ công cho lượt làm bài này");
+        }
+
+        SubmitSnapshot snapshot = normalizeSubmitSnapshot(body);
+        int totalQuestions = validateSubmitSnapshotBelongsToQuiz(attempt.getQuizId(), snapshot);
+
+        return new SubmitAttemptResponse(
+                attempt.getId(),
+                attempt.getQuizId(),
+                attempt.getStatus(),
+                serverNow,
+                0,
+                totalQuestions,
+                attempt.getScore()
+        );
+    }
+
+    int validateSubmitSnapshotBelongsToQuiz(Long quizId, SubmitSnapshot snapshot) {
+        List<Question> quizQuestions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quizId);
+        Set<Long> validQuestionIds = quizQuestions.stream()
+                .map(Question::getId)
+                .collect(Collectors.toSet());
+
+        for (Long qId : snapshot.seenQuestionIds()) {
+            if (!validQuestionIds.contains(qId)) {
+                throw new BusinessException(400, "INVALID_ANSWER",
+                        "Câu hỏi không thuộc đề của lượt làm bài này");
+            }
+        }
+
+        if (!snapshot.selectedByQuestion().isEmpty()) {
+            Map<Long, List<QuestionOption>> optionsByQuestion = loadOptionsByQuestion(quizQuestions);
+            for (Map.Entry<Long, Long> entry : snapshot.selectedByQuestion().entrySet()) {
+                Long qId = entry.getKey();
+                Long optId = entry.getValue();
+                boolean belongs = optionsByQuestion.getOrDefault(qId, List.of())
+                        .stream()
+                        .anyMatch(o -> optId.equals(o.getId()));
+                if (!belongs) {
+                    throw new BusinessException(400, "INVALID_ANSWER",
+                            "Lựa chọn không thuộc câu hỏi này");
+                }
+            }
+        }
+
+        return quizQuestions.size();
     }
 
     void validateAnswerBelongsToAttempt(Long quizId, Long questionId, Long optionId) {

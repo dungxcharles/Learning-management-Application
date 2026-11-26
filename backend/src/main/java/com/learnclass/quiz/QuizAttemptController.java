@@ -3,6 +3,8 @@ package com.learnclass.quiz;
 import com.learnclass.quiz.dto.QuizAttemptResponse;
 import com.learnclass.quiz.dto.SaveAnswerRequest;
 import com.learnclass.quiz.dto.SaveAnswerResponse;
+import com.learnclass.quiz.dto.SubmitAttemptRequest;
+import com.learnclass.quiz.dto.SubmitAttemptResponse;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -33,5 +35,12 @@ public class QuizAttemptController {
                                          @PathVariable Long questionId,
                                          @RequestBody(required = false) SaveAnswerRequest body) {
         return quizAttemptService.saveAnswer(attemptId, questionId, body);
+    }
+
+    /** QZ-08: Student nộp thủ công toàn bộ bộ đáp án đang hiện trên màn hình. */
+    @PostMapping("/attempts/{attemptId}/submit")
+    public SubmitAttemptResponse submitAttempt(@PathVariable Long attemptId,
+                                               @RequestBody(required = false) SubmitAttemptRequest body) {
+        return quizAttemptService.submitAttempt(attemptId, body);
     }
 }

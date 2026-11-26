@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -25,14 +26,18 @@ class QuizManualSubmitTest {
                 new AnswerItem(20L, null)
         ));
 
-        Map<Long, Long> snapshot = QuizAttemptService.normalizeSubmitSnapshot(req);
-        assertEquals(Map.of(10L, 101L), snapshot);
-        assertFalse(snapshot.containsKey(20L), "Explicit optionId=null must normalize as blank");
-        assertFalse(snapshot.containsKey(30L), "Omitted questionId represents blank");
+        QuizAttemptService.SubmitSnapshot snapshot = QuizAttemptService.normalizeSubmitSnapshot(req);
+        assertEquals(Set.of(10L, 20L), snapshot.seenQuestionIds(),
+                "seenQuestionIds must preserve questionIds with optionId=null for quiz-belonging validation");
+        assertEquals(Map.of(10L, 101L), snapshot.selectedByQuestion());
+        assertFalse(snapshot.selectedByQuestion().containsKey(20L), "Explicit optionId=null must normalize as blank");
+        assertFalse(snapshot.selectedByQuestion().containsKey(30L), "Omitted questionId represents blank");
 
         // All-blank snapshot via empty array []
-        Map<Long, Long> allBlank = QuizAttemptService.normalizeSubmitSnapshot(new SubmitAttemptRequest(List.of()));
-        assertTrue(allBlank.isEmpty());
+        QuizAttemptService.SubmitSnapshot allBlank = QuizAttemptService.normalizeSubmitSnapshot(
+                new SubmitAttemptRequest(List.of()));
+        assertTrue(allBlank.seenQuestionIds().isEmpty());
+        assertTrue(allBlank.selectedByQuestion().isEmpty());
     }
 
     @Test

@@ -894,3 +894,30 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-08.02` (xác minh chủ Attempt, thời điểm nhận ≤ `Effective End Time + 5s` và quan hệ `questionId`/`optionId` thuộc đề), `QZ-08.03` (giao dịch thay bộ đáp án, chấm qua `QuizScoringService` và chuyển `SUBMITTED`), `QZ-08.04` (idempotent nộp lặp & chặn autosave sau chốt), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitTest.txt`.
+
+
+---
+
+## QZ-08.02 — Xác minh chủ Attempt, cửa sổ nhận 5 giây và quan hệ câu hỏi–lựa chọn trên `POST /api/v1/attempts/{attemptId}/submit`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 10:41 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-08` / `QZ-08.02` (Nối `POST /api/v1/attempts/{attemptId}/submit` trong `QuizAttemptController` và `QuizAttemptService.submitAttempt`/`submitAttemptAt` dưới khóa `PESSIMISTIC_WRITE` trên `quiz_attempt`; giữ cả `seenQuestionIds` trong `SubmitSnapshot` để kiểm mọi `questionId` kể cả khi `optionId == null` đều thuộc đề của Attempt (`400 INVALID_ANSWER`), kiểm mọi `optionId` khác null thuộc đúng `questionId` đó (`400 INVALID_ANSWER`), kiểm quyền chủ Attempt (`401`/`403`/`404`) và cửa sổ nhận `serverNow <= effectiveEndTime + 5s` (`409 ATTEMPT_TIME_EXPIRED`); bảo đảm mọi nhánh lỗi giữ nguyên `quiz_answer` và `quiz_attempt`; đồng thời sửa anchor link `QZ-09` trong `CURRENT.md`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (thêm `SubmitSnapshot(seenQuestionIds, selectedByQuestion)`, `submitAttempt`, `submitAttemptAt`, `validateSubmitSnapshotBelongsToQuiz`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java` (thêm `POST /attempts/{attemptId}/submit`)
+  - `docs/api.md` (cập nhật đặc tả xác minh `POST /attempts/{id}/submit`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitTest.java` (cập nhật kiểm `seenQuestionIds` giữ cả câu có `optionId = null`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizManualSubmitIntegrationTest.java`:
+    - `submitAttempt_accessControlAndMissingAttempt_401_403_404_QZ0802`: kiểm `401`/`403`/`404` không đổi DB.
+    - `submitAttempt_graceWindowBoundary_exact5sAllowed_after5sRejected409WithoutMutatingDb_QZ0802`: kiểm đúng mốc `+5s` hợp lệ, `+5s + 1µs` và quá hạn HTTP trả `409 ATTEMPT_TIME_EXPIRED` và giữ nguyên `quiz_answer`/`quiz_attempt`.
+    - `submitAttempt_rejectsForeignQuestionEvenWithNullOption_andInvalidOptionsWithoutMutatingDb_QZ0802`: kiểm thiếu `answers` (`400 VALIDATION_ERROR`), `questionId` không tồn tại hoặc thuộc đề khác ngay cả khi `optionId = null` (`400 INVALID_ANSWER`), `optionId` thuộc câu khác/đề khác/không tồn tại (`400 INVALID_ANSWER`) đều giữ nguyên DB; snapshot hợp lệ trả `200 OK`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-08`, `AC-QZ-08`, `§5.2`, `plans/sprint-2/qz-08-manual-submit.md` (`QZ-08.02`), `docs/api.md`.
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Mọi request sai quyền, quá ân hạn `+5s`, thiếu `answers`, hoặc chứa `questionId`/`optionId` ngoài đề (kể cả khi `optionId = null`) đều bị từ chối đúng mã và không thay đổi `quiz_answer`/`quiz_attempt`; không hồi quy 171 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **174/174 PASS** (2/2 `QuizManualSubmitTest` + 3/3 `QuizManualSubmitIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-08.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-08.03` (giao dịch thay thế bộ `quiz_answer` bằng snapshot trên màn hình, chấm qua `QuizScoringService.scoreAnswers` và chuyển `SUBMITTED` với `submitTime = serverNow`), `QZ-08.04` (xử lý idempotent khi nộp lặp và chặn autosave đến sau khi đã chốt), `QZ-08.05` (nối UI xác nhận + đếm câu trống + gửi toàn bộ đáp án trên màn hình), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.
