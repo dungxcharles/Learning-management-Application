@@ -48,6 +48,8 @@ import java.util.stream.Collectors;
 @Service
 public class QuizAttemptService {
 
+    static final Duration AUTOSAVE_GRACE_WINDOW = Duration.ofSeconds(5);
+
     record LockedStartContext(Quiz quiz, ClassMember member) {}
 
     record PresentationEntry(Long questionId, List<Long> optionIds) {}
@@ -58,6 +60,7 @@ public class QuizAttemptService {
     private final QuestionRepository questionRepository;
     private final QuestionOptionRepository questionOptionRepository;
     private final QuizAttemptRepository quizAttemptRepository;
+    private final QuizAnswerRepository quizAnswerRepository;
     private final ClassMemberRepository classMemberRepository;
     private final ObjectMapper objectMapper;
 
@@ -65,12 +68,14 @@ public class QuizAttemptService {
                               QuestionRepository questionRepository,
                               QuestionOptionRepository questionOptionRepository,
                               QuizAttemptRepository quizAttemptRepository,
+                              QuizAnswerRepository quizAnswerRepository,
                               ClassMemberRepository classMemberRepository,
                               ObjectMapper objectMapper) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
         this.quizAttemptRepository = quizAttemptRepository;
+        this.quizAnswerRepository = quizAnswerRepository;
         this.classMemberRepository = classMemberRepository;
         this.objectMapper = objectMapper;
     }
@@ -81,21 +86,38 @@ public class QuizAttemptService {
     }
 
     /**
-     * QZ-06.01: Chốt payload lưu theo câu (`PUT /api/v1/attempts/{attemptId}/answers/{questionId}`),
-     * kiểm quyền sở hữu Attempt của Student và xác minh `questionId` thuộc đề của Attempt,
-     * `optionId` thuộc đúng `questionId` đó (không nhận lựa chọn của câu khác hoặc đề khác).
-     * Ghi `QuizAnswer` + cửa sổ 5 giây ân hạn sẽ được bổ sung ở QZ-06.02.
+     * QZ-06.01 & QZ-06.02: Autosave đáp án theo câu (`PUT /api/v1/attempts/{attemptId}/answers/{questionId}`):
+     *  - Khóa `quiz_attempt` bằng `PESSIMISTIC_WRITE` (tuần tự hóa giữa nhiều tab, nộp thủ công QZ-08 và tự thu QZ-07).
+     *  - Kiểm quyền chủ Attempt (`STUDENT`, `403`/`404`).
+     *  - Chặn ghi đè khi Attempt đã `SUBMITTED` (`409 ATTEMPT_ALREADY_SUBMITTED`).
+     *  - Áp dụng cửa sổ ân hạn `Effective End Time + 5 giây` (`Spec.md` §5.2, §11 case 6):
+     *    cho phép `serverNow <= effectiveEndTime + 5s`, từ chối sau mốc này (`409 ATTEMPT_TIME_EXPIRED`).
+     *  - Kiểm `questionId` thuộc đề của Attempt và `optionId` thuộc đúng `questionId` (`400 VALIDATION_ERROR` / `INVALID_ANSWER`).
+     *  - Upsert bản ghi `quiz_answer` theo `UNIQUE(attempt_id, question_id)`.
      */
-    @Transactional(readOnly = true)
+    @Transactional
     public SaveAnswerResponse saveAnswer(Long attemptId, Long questionId, SaveAnswerRequest body) {
-        User user = CurrentUser.get();
+        return saveAnswerAt(attemptId, questionId, body, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+    }
+
+    @Transactional
+    SaveAnswerResponse saveAnswerAt(Long attemptId, Long questionId, SaveAnswerRequest body, User user, Instant serverNow) {
         if (user.getRole() != Role.STUDENT) {
             throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được lưu đáp án Quiz");
         }
-        QuizAttempt attempt = quizAttemptRepository.findById(attemptId)
+        QuizAttempt attempt = quizAttemptRepository.lockById(attemptId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
         if (!attempt.getStudentId().equals(user.getId())) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền thao tác lượt làm bài này");
+        }
+        if (attempt.getStatus() == QuizAttemptStatus.SUBMITTED) {
+            throw new BusinessException(409, "ATTEMPT_ALREADY_SUBMITTED",
+                    "Lượt làm bài đã được nộp, không thể thay đổi đáp án");
+        }
+        Instant graceEnd = attempt.getEffectiveEndTime().plus(AUTOSAVE_GRACE_WINDOW);
+        if (serverNow.isAfter(graceEnd)) {
+            throw new BusinessException(409, "ATTEMPT_TIME_EXPIRED",
+                    "Đã hết thời gian lưu đáp án cho lượt làm bài này");
         }
         if (body == null || body.optionId() == null) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Vui lòng chọn đáp án hợp lệ",
@@ -103,7 +125,13 @@ public class QuizAttemptService {
         }
 
         validateAnswerBelongsToAttempt(attempt.getQuizId(), questionId, body.optionId());
-        Instant serverNow = Instant.now().truncatedTo(ChronoUnit.MICROS);
+
+        QuizAnswer answer = quizAnswerRepository.findByAttemptIdAndQuestionId(attempt.getId(), questionId)
+                .orElseGet(() -> new QuizAnswer(attempt.getId(), questionId, body.optionId(), serverNow));
+        answer.setSelectedOptionId(body.optionId());
+        answer.setUpdatedAt(serverNow);
+        quizAnswerRepository.saveAndFlush(answer);
+
         return new SaveAnswerResponse(attempt.getId(), questionId, body.optionId(), serverNow);
     }
 

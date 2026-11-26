@@ -4,6 +4,9 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.Clazz;
+import com.learnclass.common.BusinessException;
+import com.learnclass.quiz.dto.SaveAnswerRequest;
+import com.learnclass.quiz.dto.SaveAnswerResponse;
 import com.learnclass.user.AuthService;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
@@ -30,6 +33,12 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -73,6 +82,9 @@ class QuizAutosaveIntegrationTest {
 
     @Autowired
     QuizAnswerRepository quizAnswerRepository;
+
+    @Autowired
+    QuizAttemptService quizAttemptService;
 
     @Autowired
     JdbcTemplate jdbc;
@@ -267,5 +279,167 @@ class QuizAutosaveIntegrationTest {
 
         assertThrows(DataIntegrityViolationException.class, () -> quizAnswerRepository.saveAndFlush(
                 new QuizAnswer(attemptId, quizAQ1.getId(), quizAQ1Options.get(1).getId(), now)));
+    }
+
+    @Test
+    void saveAnswer_insertsAndUpdatesQuizAnswerUpsert_QZ0602() {
+        Long optA = quizAQ1Options.get(0).getId();
+        Long optB = quizAQ1Options.get(1).getId();
+        Long q2OptC = quizAQ2Options.get(2).getId();
+
+        // 1. Insert first answer for Q1
+        ResponseEntity<Map> res1 = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optA), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, res1.getStatusCode());
+        QuizAnswer saved1 = quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId()).orElseThrow();
+        assertEquals(optA, saved1.getSelectedOptionId());
+        assertEquals(1, quizAnswerRepository.findByAttemptId(attemptId).size());
+
+        // 2. Update Q1 to optB -> upserts same row (no duplicate)
+        ResponseEntity<Map> res2 = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optB), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, res2.getStatusCode());
+        QuizAnswer saved2 = quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId()).orElseThrow();
+        assertEquals(saved1.getId(), saved2.getId());
+        assertEquals(optB, saved2.getSelectedOptionId());
+        assertFalse(saved2.getUpdatedAt().isBefore(saved1.getUpdatedAt()));
+        assertEquals(1, quizAnswerRepository.findByAttemptId(attemptId).size());
+
+        // 3. Save Q2 -> creates second row
+        ResponseEntity<Map> res3 = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ2.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", q2OptC), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.OK, res3.getStatusCode());
+        assertEquals(2, quizAnswerRepository.findByAttemptId(attemptId).size());
+        assertEquals(q2OptC, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ2.getId())
+                .orElseThrow().getSelectedOptionId());
+    }
+
+    @Test
+    void saveAnswer_graceWindowBoundary_exact5sAllowed_after5sRejected409_QZ0602() {
+        User student1 = userRepository.findByUsername("qz06_student1").orElseThrow();
+        QuizAttempt attempt = quizAttemptRepository.findById(attemptId).orElseThrow();
+        Instant effectiveEnd = attempt.getEffectiveEndTime();
+
+        Long optA = quizAQ1Options.get(0).getId();
+        Long optB = quizAQ1Options.get(1).getId();
+        Long optC = quizAQ1Options.get(2).getId();
+        Long optD = quizAQ1Options.get(3).getId();
+
+        // At effectiveEndTime -> allowed
+        SaveAnswerResponse atEnd = quizAttemptService.saveAnswerAt(
+                attemptId, quizAQ1.getId(), new SaveAnswerRequest(optA), student1, effectiveEnd);
+        assertEquals(optA, atEnd.optionId());
+
+        // Inside 5s grace (effectiveEnd + 3s) -> allowed
+        SaveAnswerResponse inGrace = quizAttemptService.saveAnswerAt(
+                attemptId, quizAQ1.getId(), new SaveAnswerRequest(optB), student1, effectiveEnd.plusSeconds(3));
+        assertEquals(optB, inGrace.optionId());
+
+        // Exact grace boundary (effectiveEnd + 5s, Spec §5.2 & AC-QZ-07) -> allowed
+        SaveAnswerResponse exactGrace = quizAttemptService.saveAnswerAt(
+                attemptId, quizAQ1.getId(), new SaveAnswerRequest(optC), student1, effectiveEnd.plusSeconds(5));
+        assertEquals(optC, exactGrace.optionId());
+        assertEquals(optC, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                .orElseThrow().getSelectedOptionId());
+
+        // Strictly after grace (effectiveEnd + 5s + 1µs) -> 409 ATTEMPT_TIME_EXPIRED, does NOT overwrite optC
+        BusinessException expiredEx = assertThrows(BusinessException.class, () -> quizAttemptService.saveAnswerAt(
+                attemptId, quizAQ1.getId(), new SaveAnswerRequest(optD), student1,
+                effectiveEnd.plusSeconds(5).plusNanos(1_000)));
+        assertEquals(409, expiredEx.status());
+        assertEquals("ATTEMPT_TIME_EXPIRED", expiredEx.errorCode());
+        assertEquals(optC, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                .orElseThrow().getSelectedOptionId());
+
+        // HTTP check with expired effectiveEndTime in DB -> 409 ATTEMPT_TIME_EXPIRED
+        attempt.setEffectiveEndTime(Instant.now().minusSeconds(10));
+        quizAttemptRepository.saveAndFlush(attempt);
+        ResponseEntity<Map> httpExpired = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optD), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, httpExpired.getStatusCode());
+        assertEquals("ATTEMPT_TIME_EXPIRED", httpExpired.getBody().get("errorCode"));
+        assertEquals(optC, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                .orElseThrow().getSelectedOptionId());
+    }
+
+    @Test
+    void saveAnswer_whenAttemptSubmitted_rejected409AndNeverOverwrites_QZ0602() {
+        Long optA = quizAQ1Options.get(0).getId();
+        Long optB = quizAQ1Options.get(1).getId();
+
+        // Save optA while IN_PROGRESS
+        assertEquals(HttpStatus.OK, rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optA), authHeaders(student1Token)), Map.class).getStatusCode());
+
+        // Mark attempt SUBMITTED even though effectiveEndTime is still in the future
+        QuizAttempt attempt = quizAttemptRepository.findById(attemptId).orElseThrow();
+        attempt.setStatus(QuizAttemptStatus.SUBMITTED);
+        attempt.setSubmitTime(Instant.now());
+        quizAttemptRepository.saveAndFlush(attempt);
+
+        // Attempt to overwrite Q1 -> 409 ATTEMPT_ALREADY_SUBMITTED, optA preserved
+        ResponseEntity<Map> overwriteRes = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optB), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, overwriteRes.getStatusCode());
+        assertEquals("ATTEMPT_ALREADY_SUBMITTED", overwriteRes.getBody().get("errorCode"));
+        assertEquals(optA, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                .orElseThrow().getSelectedOptionId());
+
+        // Attempt to insert new answer for Q2 -> 409 ATTEMPT_ALREADY_SUBMITTED, no row created
+        ResponseEntity<Map> insertRes = rest.exchange(
+                base() + "/attempts/" + attemptId + "/answers/" + quizAQ2.getId(),
+                HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", quizAQ2Options.get(0).getId()), authHeaders(student1Token)), Map.class);
+        assertEquals(HttpStatus.CONFLICT, insertRes.getStatusCode());
+        assertEquals("ATTEMPT_ALREADY_SUBMITTED", insertRes.getBody().get("errorCode"));
+        assertTrue(quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ2.getId()).isEmpty());
+    }
+
+    @Test
+    void saveAnswer_concurrentTwoTabsOnSameQuestion_serializedLastWriteWins_TC_QZ_06_02() throws Exception {
+        Long optA = quizAQ1Options.get(0).getId();
+        Long optB = quizAQ1Options.get(1).getId();
+        Long optC = quizAQ1Options.get(2).getId();
+
+        CyclicBarrier barrier = new CyclicBarrier(2);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> tab1 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                        HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optA), authHeaders(student1Token)), Map.class);
+            });
+            Future<ResponseEntity<Map>> tab2 = pool.submit(() -> {
+                barrier.await(5, TimeUnit.SECONDS);
+                return rest.exchange(
+                        base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                        HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optB), authHeaders(student1Token)), Map.class);
+            });
+
+            ResponseEntity<Map> res1 = tab1.get(10, TimeUnit.SECONDS);
+            ResponseEntity<Map> res2 = tab2.get(10, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.OK, res1.getStatusCode());
+            assertEquals(HttpStatus.OK, res2.getStatusCode());
+
+            List<QuizAnswer> answers = quizAnswerRepository.findByAttemptId(attemptId);
+            assertEquals(1, answers.size(), "Concurrent upserts must produce exactly 1 QuizAnswer row");
+            assertTrue(Set.of(optA, optB).contains(answers.get(0).getSelectedOptionId()));
+
+            // Subsequent write from either tab cleanly becomes the latest persisted value
+            ResponseEntity<Map> res3 = rest.exchange(
+                    base() + "/attempts/" + attemptId + "/answers/" + quizAQ1.getId(),
+                    HttpMethod.PUT, new HttpEntity<>(Map.of("optionId", optC), authHeaders(student1Token)), Map.class);
+            assertEquals(HttpStatus.OK, res3.getStatusCode());
+            assertEquals(optC, quizAnswerRepository.findByAttemptIdAndQuestionId(attemptId, quizAQ1.getId())
+                    .orElseThrow().getSelectedOptionId());
+        } finally {
+            pool.shutdownNow();
+        }
     }
 }

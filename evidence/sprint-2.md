@@ -664,3 +664,29 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-06.02` (upsert `QuizAnswer` dưới khóa `PESSIMISTIC_WRITE` trong cửa sổ `Effective End Time + 5 giây` và không ghi đè sau khi Attempt `SUBMITTED`), `QZ-06.03` (tuần tự hóa theo câu trong cùng tab), `QZ-06.04` (trạng thái đang lưu/đã lưu/mất kết nối trên UI), `QZ-06.05` (bản tạm theo đúng Attempt & khôi phục từ server): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`.
+
+
+---
+
+## QZ-06.02 — Ghi/cập nhật `QuizAnswer` trong cửa sổ `Effective End Time + 5 giây` và chặn ghi đè khi `SUBMITTED`
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 07:24 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-06` / `QZ-06.02` (Chuyển `QuizAttemptService.saveAnswer` sang `@Transactional` khóa dòng `quiz_attempt` bằng `PESSIMISTIC_WRITE` (`lockById`), tách `saveAnswerAt(..., serverNow)` để kiểm biên xác định; chặn ghi đè khi Attempt `SUBMITTED` (`409 ATTEMPT_ALREADY_SUBMITTED`), áp dụng cửa sổ ân hạn `Effective End Time + 5 giây` (`Spec.md` §5.2, §11 case 6 — cho phép `serverNow <= effectiveEndTime + 5s`, từ chối sau mốc này bằng `409 ATTEMPT_TIME_EXPIRED`), và upsert bản ghi `quiz_answer` theo `UNIQUE(attempt_id, question_id)`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (tiêm `QuizAnswerRepository`, thêm `AUTOSAVE_GRACE_WINDOW = Duration.ofSeconds(5)`, triển khai `saveAnswer`/`saveAnswerAt` dưới khóa `PESSIMISTIC_WRITE` + kiểm `SUBMITTED` + kiểm 5 giây ân hạn + upsert `QuizAnswer`)
+  - `docs/api.md` (cập nhật đặc tả `PUT /attempts/{id}/answers/{questionId}` gồm khóa `PESSIMISTIC_WRITE`, 5 giây ân hạn, `409 ATTEMPT_ALREADY_SUBMITTED`/`ATTEMPT_TIME_EXPIRED`, upsert `quiz_answer`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAutosaveIntegrationTest.java`:
+    - `saveAnswer_insertsAndUpdatesQuizAnswerUpsert_QZ0602`: kiểm tạo mới, cập nhật cùng bản ghi không sinh trùng (upsert), và lưu câu thứ hai.
+    - `saveAnswer_graceWindowBoundary_exact5sAllowed_after5sRejected409_QZ0602`: kiểm biên tại `effectiveEndTime`, `effectiveEndTime + 3s`, đúng mốc `effectiveEndTime + 5s` (đều thành công) và `effectiveEndTime + 5s + 1µs` + HTTP quá hạn (trả `409 ATTEMPT_TIME_EXPIRED`, không ghi đè đáp án cũ).
+    - `saveAnswer_whenAttemptSubmitted_rejected409AndNeverOverwrites_QZ0602`: kiểm sau khi Attempt `SUBMITTED` (kể cả còn trong giờ) cả ghi đè câu cũ lẫn chèn câu mới đều trả `409 ATTEMPT_ALREADY_SUBMITTED` và không thay đổi DB.
+    - `saveAnswer_concurrentTwoTabsOnSameQuestion_serializedLastWriteWins_TC_QZ_06_02`: 2 luồng qua `CyclicBarrier(2)` gọi song song `PUT /attempts/{id}/answers/{q1}` được tuần tự hóa an toàn không lỗi trùng khóa (`1` dòng `quiz_answer`), và lượt ghi kế tiếp cập nhật đúng giá trị mới nhất.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-06`, `AC-QZ-06`, `AC-QZ-07`, `§5.2`, `§11` case 6, `plans/sprint-2/qz-06-autosave-recovery.md` (`QZ-06.02`), `docs/tests/sprint-2/qz-06.md` (`TC-QZ-06-02`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Upsert `quiz_answer` hoạt động trong cửa sổ đến hết `Effective End Time + 5s`; sau 5s hoặc sau khi `SUBMITTED` bị từ chối `409` và không ghi đè; 2 tab đồng thời trên cùng câu được tuần tự hóa an toàn; không hồi quy 157 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **161/161 PASS** (7/7 trong `QuizAutosaveIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-06.02`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-06.03` (xếp tuần tự yêu cầu theo câu trong cùng tab trên frontend), `QZ-06.04` (trạng thái đang lưu / đã lưu / mất kết nối chỉ báo đã lưu sau khi server xác nhận), `QZ-06.05` (lưu bản tạm `localStorage` theo đúng Attempt & khôi phục đáp án từ server khi quay lại): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`.
