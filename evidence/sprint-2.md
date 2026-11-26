@@ -1116,3 +1116,24 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **182/182 PASS** (2/2 `QuizInFlightTrackingTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.02`** trước khi triển khai **`QZ-07.03`** (tách điều kiện tự thu thành logic chung cho `@Scheduled` job và API đọc: chỉ tự thu sau `Effective End Time + 5s` và khi không còn request đúng hạn đang xử lý).
+
+---
+
+## QZ-07.03 — Tách điều kiện tự thu thành logic chung cho job và API đọc
+
+- **Thời điểm:** 2026-11-26 15:25 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.03` (`plans/sprint-2/qz-07-auto-submit.md`, `Spec.md` QZ-07, AC-QZ-07, §5.2, §11.8, `TC-QZ-07-02`)
+- **Ghi nhận 2 findings từ `QZ-07.02` (theo dõi cho `QZ-07.04` & `QZ-10`):**
+  1. **Khoảng trống hiển thị `byQuiz` trước khi `lockById` trả về (`QuizAttemptService.java`):** `byAttempt` được đăng ký ngay tại controller (nên `QZ-07` theo từng Attempt không bị ảnh hưởng), nhưng `bindQuizId` chỉ chạy sau khi `lockById` trả về; ghi nhận cho **`QZ-10`** (mở chi tiết sau `Deadline + 5s`) kiểm thêm `hasInFlightTimelyRequestForAttempt` trên các Attempt mở của Quiz hoặc giải `quizId` trước khi khóa.
+  2. **Độ phủ test cho trường hợp request nhận trong `<= Effective End Time + 5s` nhưng nhận khóa DB sau `+5s` (`QuizInFlightTrackingTest.java`):** Ghi nhận bổ sung integration test trực tiếp ở **`QZ-07.04`** (`TC-QZ-07-02`: autosave đúng hạn còn đang bay sau `+5s` trong lúc cả job và API đọc kiểm tra, sau khi commit mới tự thu và chấm đáp án vừa lưu).
+- **Phạm vi file xử lý (`QZ-07.03`):**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptRepository.java`: bổ sung truy vấn `findExpiredOpenAttempts(QuizAttemptStatus status, Instant graceCutoff)` lọc `a.status = :status AND a.effectiveEndTime < :graceCutoff` (so sánh `<` chặt để không bao giờ chọn Attempt tại đúng mốc `serverNow == effectiveEndTime + 5s`).
+  - `backend/src/main/java/com/learnclass/quiz/QuizAutoSubmitService.java` (mới):
+    - Tập trung logic kiểm điều kiện tự thu vào một điểm duy nhất `evaluateEligibility(QuizAttempt, Instant)` trả `EligibilityStatus` (`ELIGIBLE`, `ALREADY_SUBMITTED`, `STILL_WITHIN_GRACE_WINDOW`, `TIMELY_REQUEST_IN_FLIGHT`).
+    - Dùng chung cho cả hai đường: `findEligibleAttemptsForJob(Instant)` (`@Scheduled` job) và `isEligibleForReadTriggeredAutoSubmit(QuizAttempt, Instant)` (API đọc).
+    - Không tự thu trong ân hạn `<= Effective End Time + 5s`, không tự thu khi còn request đến đúng hạn đang xử lý, và không bị chặn bởi request đến trễ sau `+5s`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizAutoSubmitEligibilityTest.java` (mới): 2 test kiểm đầy đủ các trạng thái (`SUBMITTED`, trong hạn, đúng biên `+5s`, qua `+5s` nhưng có request đúng hạn đang xử lý, request trễ sau `+5s`, và đồng nhất giữa `findEligibleAttemptsForJob` với `isEligibleForReadTriggeredAutoSubmit` trên DB thật `learnclass_test`).
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **184/184 PASS** (2/2 `QuizAutoSubmitEligibilityTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.03`** trước khi triển khai **`QZ-07.04`** (khóa Attempt đang mở bằng `PESSIMISTIC_WRITE`, chấm bộ đáp án đã autosave qua `QuizScoringService.scorePersistedAttempt`, ghi `Submit Time = Effective End Time`, nối `@Scheduled` job + API đọc + nhánh tự thu khi request nộp thủ công đầu tiên đến sau ân hạn theo `TC-QZ-08-02`, kèm integration test `TC-QZ-07-02` và `TC-QZ-09-01`).

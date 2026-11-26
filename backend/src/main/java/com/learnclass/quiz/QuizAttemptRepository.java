@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,6 +24,10 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
     List<QuizAttempt> findByQuizIdInAndStudentId(List<Long> quizIds, Long studentId);
 
     List<QuizAttempt> findByQuizIdOrderByStartTimeDescIdDesc(Long quizId);
+
+    @Query("SELECT a FROM QuizAttempt a WHERE a.status = :status AND a.effectiveEndTime < :graceCutoff ORDER BY a.effectiveEndTime ASC, a.id ASC")
+    List<QuizAttempt> findExpiredOpenAttempts(@Param("status") QuizAttemptStatus status,
+                                              @Param("graceCutoff") Instant graceCutoff);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT a FROM QuizAttempt a WHERE a.id = :id")
