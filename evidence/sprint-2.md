@@ -633,3 +633,34 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **Phạm vi hiển thị (presentation scope):** **PASS · Đạt** (`mvn -f backend/pom.xml clean test` **154/154 PASS**, `npm --prefix frontend run build` **PASS**, browser `TC-QZ-05-01` presentation scope **PASS**).
   - **Nghiệm thu đầy đủ cả case `QZ-05`:** **Chờ xác minh nốt phần chấm điểm theo `optionId`** khi triển khai **`QZ-08` / `QZ-09`** (cần chạy nốt vế "nộp các `optionId` đúng ... điểm dựa trên `optionId` dù nhãn hiển thị đổi" của `TC-QZ-05-01` trước khi đóng hoàn toàn case `QZ-05`).
 - **Next action:** Triển khai **`QZ-06.01`** (Autosave và khôi phục lượt làm).
+
+
+---
+
+## QZ-06.01 — Chốt payload lưu theo câu (`PUT /api/v1/attempts/{id}/answers/{questionId}`) và kiểm `optionId` thuộc đề của Attempt
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 07:17 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-06` / `QZ-06.01` (Ánh xạ `QuizAnswer` + `QuizAnswerRepository` khớp bảng `quiz_answer` với ràng buộc `UNIQUE(attempt_id, question_id)`; chốt hợp đồng `PUT /api/v1/attempts/{attemptId}/answers/{questionId}` với `SaveAnswerRequest(optionId)` / `SaveAnswerResponse(attemptId, questionId, optionId, savedAt)`; kiểm quyền sở hữu Attempt của Student (`401`/`403`/`404`) và xác minh `questionId` thuộc đề của Attempt, `optionId` thuộc đúng `questionId` đó — từ chối lựa chọn của câu khác hoặc đề khác bằng `400 INVALID_ANSWER`, thiếu `optionId` bằng `400 VALIDATION_ERROR`).
+- **Ghi nhận sự cố chặn phiên trước & khắc phục:** Ở lượt chạy lúc 07:06 sau khởi động lại hệ thống, 144/157 integration test bị chặn do PostgreSQL `learnclass_test` trả `FATAL: password authentication failed for user "learnclass"` (13/157 unit test PASS). Sau khi khởi động lại container `learnclass-postgres`, đã chạy lại toàn bộ bộ test và xác nhận kết nối `learnclass_test` (`ddl-auto: validate`) thành công.
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizAnswer.java` (entity 1:1 bảng `quiz_answer`, `UNIQUE(attempt_id, question_id)`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAnswerRepository.java` (`findByAttemptIdAndQuestionId`, `findByAttemptId`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/SaveAnswerRequest.java` (`optionId`)
+  - `backend/src/main/java/com/learnclass/quiz/dto/SaveAnswerResponse.java` (`attemptId`, `questionId`, `optionId`, `savedAt`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptService.java` (`saveAnswer` + `validateAnswerBelongsToAttempt`)
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java` (`PUT /attempts/{attemptId}/answers/{questionId}`)
+  - `docs/api.md` (cập nhật đặc tả `PUT /attempts/{id}/answers/{questionId}`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizAutosaveIntegrationTest.java`:
+    - `saveAnswer_accessControlAndMissingAttempt_401_403_404_QZ0601`: kiểm `401` chưa đăng nhập, `403` Teacher, `403` Student khác không sở hữu Attempt, `404` thiếu Attempt.
+    - `saveAnswer_validatesPayloadAndOptionBelongsToAttemptQuestion_QZ0601`: kiểm thiếu `optionId` (`400 VALIDATION_ERROR`), `questionId` không tồn tại / thuộc đề khác, `optionId` thuộc câu khác cùng đề / thuộc đề khác / không tồn tại (`400 INVALID_ANSWER`), và cặp `(questionId, optionId)` hợp lệ trả `200 OK` kèm `savedAt`.
+    - `quizAnswerEntity_enforcesUniqueAttemptAndQuestion_QZ0601`: xác minh ánh xạ `QuizAnswer` khớp schema và `UNIQUE(attempt_id, question_id)` chặn chèn trùng.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-06`, `AC-QZ-06`, `§8.1`, `schema.sql`, `docs/api.md`, `plans/sprint-2/qz-06-autosave-recovery.md` (`QZ-06.01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test` (`ddl-auto: validate`).
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Hibernate `ddl-auto: validate` khớp bảng `quiz_answer`; chỉ Student chủ Attempt gọi được endpoint; câu hỏi không nhận lựa chọn của câu khác hoặc đề khác; không hồi quy 154 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **157/157 PASS** (3/3 trong `QuizAutosaveIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-06.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-06.02` (upsert `QuizAnswer` dưới khóa `PESSIMISTIC_WRITE` trong cửa sổ `Effective End Time + 5 giây` và không ghi đè sau khi Attempt `SUBMITTED`), `QZ-06.03` (tuần tự hóa theo câu trong cùng tab), `QZ-06.04` (trạng thái đang lưu/đã lưu/mất kết nối trên UI), `QZ-06.05` (bản tạm theo đúng Attempt & khôi phục từ server): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`.

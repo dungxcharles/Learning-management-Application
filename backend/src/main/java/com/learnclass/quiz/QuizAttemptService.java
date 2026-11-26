@@ -10,6 +10,8 @@ import com.learnclass.common.CurrentUser;
 import com.learnclass.quiz.dto.AttemptOptionResponse;
 import com.learnclass.quiz.dto.AttemptQuestionResponse;
 import com.learnclass.quiz.dto.QuizAttemptResponse;
+import com.learnclass.quiz.dto.SaveAnswerRequest;
+import com.learnclass.quiz.dto.SaveAnswerResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
@@ -76,6 +78,51 @@ public class QuizAttemptService {
     @Transactional
     public QuizAttemptResponse startOrResume(Long quizId) {
         return startOrResumeAt(quizId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
+    }
+
+    /**
+     * QZ-06.01: Chốt payload lưu theo câu (`PUT /api/v1/attempts/{attemptId}/answers/{questionId}`),
+     * kiểm quyền sở hữu Attempt của Student và xác minh `questionId` thuộc đề của Attempt,
+     * `optionId` thuộc đúng `questionId` đó (không nhận lựa chọn của câu khác hoặc đề khác).
+     * Ghi `QuizAnswer` + cửa sổ 5 giây ân hạn sẽ được bổ sung ở QZ-06.02.
+     */
+    @Transactional(readOnly = true)
+    public SaveAnswerResponse saveAnswer(Long attemptId, Long questionId, SaveAnswerRequest body) {
+        User user = CurrentUser.get();
+        if (user.getRole() != Role.STUDENT) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Student mới được lưu đáp án Quiz");
+        }
+        QuizAttempt attempt = quizAttemptRepository.findById(attemptId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lượt làm bài"));
+        if (!attempt.getStudentId().equals(user.getId())) {
+            throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền thao tác lượt làm bài này");
+        }
+        if (body == null || body.optionId() == null) {
+            throw new BusinessException(400, "VALIDATION_ERROR", "Vui lòng chọn đáp án hợp lệ",
+                    Map.of("optionId", "optionId không được để trống"));
+        }
+
+        validateAnswerBelongsToAttempt(attempt.getQuizId(), questionId, body.optionId());
+        Instant serverNow = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        return new SaveAnswerResponse(attempt.getId(), questionId, body.optionId(), serverNow);
+    }
+
+    void validateAnswerBelongsToAttempt(Long quizId, Long questionId, Long optionId) {
+        Question question = questionRepository.findById(questionId)
+                .orElseThrow(() -> new BusinessException(400, "INVALID_ANSWER",
+                        "Câu hỏi không thuộc đề của lượt làm bài này"));
+        if (!quizId.equals(question.getQuizId())) {
+            throw new BusinessException(400, "INVALID_ANSWER",
+                    "Câu hỏi không thuộc đề của lượt làm bài này");
+        }
+
+        QuestionOption option = questionOptionRepository.findById(optionId)
+                .orElseThrow(() -> new BusinessException(400, "INVALID_ANSWER",
+                        "Lựa chọn không thuộc câu hỏi này"));
+        if (!question.getId().equals(option.getQuestionId())) {
+            throw new BusinessException(400, "INVALID_ANSWER",
+                    "Lựa chọn không thuộc câu hỏi này");
+        }
     }
 
     @Transactional
