@@ -17,6 +17,24 @@ export function countUnansweredQuestions(questions = [], answers = {}) {
 }
 
 /**
+ * Build numbered question navigation items in the attempt's saved presentation order.
+ * Never reads or exposes correctness fields.
+ */
+export function buildQuestionNavItems(questions = [], answers = {}, currentIndex = 0) {
+  return (questions || []).map((q, index) => {
+    const selected = answers?.[q.id]
+    const isAnswered = selected !== undefined && selected !== null
+    return {
+      index,
+      number: index + 1,
+      questionId: q.id,
+      isCurrent: index === currentIndex,
+      isAnswered,
+    }
+  })
+}
+
+/**
  * QZ-08.05: Build the full on-screen snapshot payload for POST /api/v1/attempts/{attemptId}/submit.
  * Includes every question in the attempt with its current on-screen optionId (even if autosave
  * has not yet confirmed it or failed) and explicit optionId: null for blank questions.

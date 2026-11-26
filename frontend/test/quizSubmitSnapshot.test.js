@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  buildQuestionNavItems,
   buildSubmitSnapshot,
   countUnansweredQuestions,
   executeManualSubmit,
@@ -30,6 +31,51 @@ test('QZ-08.05: countUnansweredQuestions counts missing/null answers accurately 
   assert.equal(countUnansweredQuestions(questions, {}), 3)
   assert.equal(countUnansweredQuestions(questions, { 101: 1001, 102: null, 999: 9999 }), 2)
   assert.equal(countUnansweredQuestions(questions, { 101: 1001, 102: 2002, 103: 3003 }), 0)
+})
+
+test('Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness', () => {
+  const shuffledQuestions = [
+    { id: 303, text: 'Third in DB, first in attempt', isCorrect: true },
+    { id: 101, text: 'First in DB, second in attempt', isCorrect: false },
+    { id: 202, text: 'Second in DB, third in attempt' },
+  ]
+  const answers = { 303: 9001, 101: null }
+  const items = buildQuestionNavItems(shuffledQuestions, answers, 1)
+
+  assert.deepEqual(items, [
+    { index: 0, number: 1, questionId: 303, isCurrent: false, isAnswered: true },
+    { index: 1, number: 2, questionId: 101, isCurrent: true, isAnswered: false },
+    { index: 2, number: 3, questionId: 202, isCurrent: false, isAnswered: false },
+  ])
+  assert.equal(
+    items.filter((i) => !i.isAnswered).length,
+    countUnansweredQuestions(shuffledQuestions, answers)
+  )
+  for (const item of items) {
+    assert.equal('isCorrect' in item, false)
+    assert.equal('correct' in item, false)
+  }
+})
+
+test('Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers', () => {
+  const storage = createMemoryStorage()
+  const scope = { studentId: 7, quizId: 12, attemptId: 99 }
+  const shuffledQuestions = [
+    { id: 502, options: [{ id: 5021 }, { id: 5022 }] },
+    { id: 501, options: [{ id: 5011 }, { id: 5012 }] },
+  ]
+  writePendingAnswer(scope, 501, 5012, storage)
+  const recovered = reconcileRecoveredAnswers({
+    validQuestions: shuffledQuestions,
+    serverAnswers: { 502: 5021 },
+    pendingDraft: readAttemptDraft(scope, storage),
+  })
+
+  const items = buildQuestionNavItems(shuffledQuestions, recovered.mergedAnswers, 0)
+  assert.deepEqual(items, [
+    { index: 0, number: 1, questionId: 502, isCurrent: true, isAnswered: true },
+    { index: 1, number: 2, questionId: 501, isCurrent: false, isAnswered: true },
+  ])
 })
 
 test('QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks', () => {

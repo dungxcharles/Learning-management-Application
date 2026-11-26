@@ -1402,3 +1402,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - **`LP-01` (Sprint 3):** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện trong luồng đọc thống kê tiến độ phía Teacher.
   - **`QZ-11` (Sprint 3):** Rà lại điều kiện `deadline > now` của `QuizService.updateMetadata` trên Quiz `PUBLISHED` 0 attempt theo `Spec.md` `QZ-11` trường hợp 1 và bổ sung quy tắc sửa/gia hạn Quiz đã khóa.
 - **Trạng thái tiếp theo:** Sprint 2 **chưa đóng toàn cục** (còn `AS-01`..`AS-06`, `CL-06`). Không merge, không bắt đầu task mới và không chỉnh sửa phần việc của thành viên khác khi chưa có chỉ đạo tường minh từ người phụ trách.
+
+
+## Post-Baseline Quiz UX Enhancements — Điều chỉnh UX hậu baseline cho module Quiz
+
+*(Ghi nhận tách riêng khỏi baseline Sprint 2 Quiz `QZ-01`..`QZ-10` đã chốt FINAL SIGN-OFF PASS ở mục trên.)*
+
+- **Thời điểm:** 2026-11-26 20:35 (UTC+07:00)
+- **Nhánh:** `feature/quiz` (chưa commit; chờ review độc lập và phê duyệt)
+- **Phạm vi thực hiện (thuần Frontend, không đổi Backend/API/DB schema, không thêm dependency):**
+  1. **Request 1 — Teacher Quiz Editor (`frontend/src/components/class/QuizzesTab.jsx`):**
+     - Dời nút `+ Add Question` duy nhất xuống dưới danh sách câu hỏi (bên trong nhánh `!questionsLoading`, bảo vệ bởi `!isLocked`).
+     - Khi chưa có câu hỏi (`questions.length === 0`), nút nằm ngay dưới tiêu đề `Questions (0)`. Khi có câu hỏi, nút nằm ngay dưới thẻ câu hỏi cuối cùng. Không nhân đôi nút, giữ nguyên style `btn btn-secondary` và hành vi `addQuestion`.
+  2. **Request 2 — Student Question Navigation (`frontend/src/components/class/quizSubmitSnapshot.js`, `frontend/src/components/class/QuizTakeView.jsx`):**
+     - Bổ sung hàm thuần `buildQuestionNavItems(questions, answers, currentIndex)` trong `quizSubmitSnapshot.js` sinh danh sách điều hướng đánh số theo đúng thứ tự `presentation_order` đã lưu (gồm cả đề trộn), đồng bộ logic câu đã trả lời với `countUnansweredQuestions` và không đọc/lộ bất kỳ thông tin đúng/sai nào.
+     - Thêm thẻ `Question Navigation` ngay phía dưới thẻ câu hỏi đơn trong `QuizTakeView.jsx` gồm tổng số câu đã trả lời (`X / N answered`), chú thích chữ + màu dùng token có sẵn trong `tokens.css` (`Current`, `Answered`, `Unanswered` — không dùng màu xanh/đỏ gợi ý đúng/sai, không dùng icon), và lưới nút đánh số `1..N` (`aria-current="step"`, `aria-label` trạng thái, khóa `disabled={isTimesUp || submitting}`).
+     - Giữ nguyên nút `Previous`, `Next`, `Submit quiz`, autosave, khôi phục bản nháp `localStorage`, đồng hồ server và khóa hết giờ.
+  3. **Cập nhật tài liệu UI & kiểm thử:**
+     - Cập nhật `docs/ui-spec.md` (§6.7), `docs/tests/ui/fe-vis-04.md` (`TC-FE-VIS-04-01`), và `docs/ui-index.md`.
+     - Bổ sung 2 regression tests trong `frontend/test/quizSubmitSnapshot.test.js` kiểm tra thứ tự trộn, trạng thái `Current`/`Answered`/`Unanswered`, không lộ đúng/sai, và đồng bộ với khôi phục draft + server `savedAnswers`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **43/43 PASS** (0 fail)
+  - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.03s)
+- **Điều kiện tiếp tục:** Chờ review độc lập và phê duyệt của người phụ trách trước khi commit.

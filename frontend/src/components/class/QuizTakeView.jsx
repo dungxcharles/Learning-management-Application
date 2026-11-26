@@ -9,6 +9,7 @@ import {
   writePendingAnswer,
 } from './quizDraftStorage.js'
 import {
+  buildQuestionNavItems,
   countUnansweredQuestions,
   executeManualSubmit,
   isLostResponseError,
@@ -497,6 +498,8 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const totalQuestions = questions.length
   const currentQ = questions[currentQIndex] || questions[0]
   const unansweredCount = countUnansweredQuestions(questions, answers)
+  const answeredCount = totalQuestions - unansweredCount
+  const navItems = buildQuestionNavItems(questions, answers, currentQIndex)
   const isLastQuestion = currentQIndex === totalQuestions - 1
 
   return (
@@ -684,6 +687,143 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
                 Next
               </button>
             )}
+          </div>
+        </div>
+      )}
+
+      {/* Numbered Question Navigation Grid */}
+      {totalQuestions > 0 && (
+        <div
+          className="content-card"
+          aria-label="Question navigation"
+          style={{ marginTop: 'var(--space-6)' }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 'var(--space-3)',
+              marginBottom: 'var(--space-4)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 'var(--space-3)' }}>
+              <span style={{ fontSize: '14px', fontWeight: 700, color: 'var(--color-text)' }}>
+                Question Navigation
+              </span>
+              <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
+                {answeredCount} / {totalQuestions} answered
+              </span>
+            </div>
+
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                gap: 'var(--space-4)',
+                fontSize: '12px',
+                color: 'var(--color-text-muted)',
+              }}
+            >
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '4px',
+                    backgroundColor: 'var(--color-accent)',
+                    border: '1px solid var(--color-accent)',
+                    display: 'inline-block',
+                  }}
+                />
+                Current
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '4px',
+                    backgroundColor: 'var(--color-accent-tint)',
+                    border: '1px solid var(--color-accent)',
+                    display: 'inline-block',
+                  }}
+                />
+                Answered
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    width: '12px',
+                    height: '12px',
+                    borderRadius: '4px',
+                    backgroundColor: 'var(--color-bg)',
+                    border: '1px solid var(--color-border)',
+                    display: 'inline-block',
+                  }}
+                />
+                Unanswered
+              </span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fill, minmax(40px, 1fr))',
+              gap: 'var(--space-2)',
+            }}
+          >
+            {navItems.map((item) => {
+              const isDisabled = isTimesUp || submitting
+              let bg = 'var(--color-bg)'
+              let borderColor = 'var(--color-border)'
+              let textColor = 'var(--color-text-muted)'
+              let weight = 600
+
+              if (item.isCurrent) {
+                bg = 'var(--color-accent)'
+                borderColor = 'var(--color-accent)'
+                textColor = 'var(--color-text-inverse)'
+                weight = 700
+              } else if (item.isAnswered) {
+                bg = 'var(--color-accent-tint)'
+                borderColor = 'var(--color-accent)'
+                textColor = 'var(--color-accent-hover)'
+                weight = 700
+              }
+
+              return (
+                <button
+                  key={item.questionId}
+                  type="button"
+                  onClick={() => setCurrentQIndex(item.index)}
+                  disabled={isDisabled}
+                  aria-current={item.isCurrent ? 'step' : undefined}
+                  aria-label={`Question ${item.number}${item.isCurrent ? ', current' : ''}, ${item.isAnswered ? 'answered' : 'unanswered'}`}
+                  style={{
+                    height: '38px',
+                    borderRadius: 'var(--radius-sm)',
+                    border: `1px solid ${borderColor}`,
+                    backgroundColor: bg,
+                    color: textColor,
+                    fontSize: '13px',
+                    fontWeight: weight,
+                    fontFamily: 'var(--font-sans)',
+                    cursor: isDisabled ? 'not-allowed' : 'pointer',
+                    opacity: isDisabled ? 0.6 : 1,
+                    transition: 'all var(--dur-fast) var(--ease-out)',
+                  }}
+                >
+                  {item.number}
+                </button>
+              )
+            })}
           </div>
         </div>
       )}

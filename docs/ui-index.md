@@ -64,8 +64,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tab Tài liệu lớp học | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | FE-VIS-02.03 |
 | Danh sách/bảng tài liệu | `components/DocumentList.jsx` | `default` (DocumentList) | `documentService`, `useToast` | DOC-02.03, DOC-03.04 |
 | Menu thao tác tài liệu | `components/DocumentRowMenu.jsx` | `default` (DocumentRowMenu) | callback từ `DocumentList` | DOC-03.04, DOC-04.04, DOC-05.03 |
-| Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService`, `quizResultAdapter` | FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-10.05, Quiz cleanup |
-| Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService`, `quizAutosaveQueue`, `quizDraftStorage`, `quizSubmitSnapshot`, `quizTimer` | FE-VIS-04.02, QZ-04.05, QZ-05.04, QZ-06.03..05, QZ-08.05..06, QZ-07.01, QZ-07.05, QZ-10.05 |
+| Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService`, `quizResultAdapter` | FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-10.05, Quiz cleanup, Quiz UX |
+| Giao diện làm Quiz có đồng hồ/autosave và lưới điều hướng câu | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService`, `quizAutosaveQueue`, `quizDraftStorage`, `quizSubmitSnapshot`, `quizTimer` | FE-VIS-04.02, QZ-04.05, QZ-05.04, QZ-06.03..05, QZ-08.05..06, QZ-07.01, QZ-07.05, QZ-10.05, Quiz UX |
 | Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService`, `quizResultAdapter` | FE-VIS-04.03, QZ-10.05, Quiz cleanup |
 | Bộ chuyển đổi kết quả, định dạng điểm gọn & GMT+7 cho Quiz | `components/class/quizResultAdapter.js` | `adaptAttemptResult`, `adaptTeacherAttemptRow`, `formatCompactScore`, `formatDateTimeGmt7`, `createRequestGuard`, `formatAttemptScoreCell`, `getOptionReviewNote` | — | QZ-10.05, Quiz cleanup |
 | Tab Danh sách và nộp bài Assignment | `components/class/AssignmentsTab.jsx` | `default` (AssignmentsTab) | `assignmentService` | FE-VIS-03.01 |

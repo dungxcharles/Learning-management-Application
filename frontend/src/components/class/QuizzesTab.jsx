@@ -558,17 +558,6 @@ export default function QuizzesTab({ classId, isTeacher }) {
             <h3 style={{ fontSize: '18px', fontWeight: 700, margin: 0 }}>
               Questions ({questions.length})
             </h3>
-            {!isLocked && (
-              <button
-                type="button"
-                className="btn btn-secondary"
-                onClick={addQuestion}
-                disabled={editorSubmitting}
-                style={{ fontSize: '13px', padding: '6px 14px' }}
-              >
-                + Add Question
-              </button>
-            )}
           </div>
 
           {questionsLoading ? (
@@ -576,63 +565,79 @@ export default function QuizzesTab({ classId, isTeacher }) {
               <Loading label={STRINGS.common.loading} />
             </div>
           ) : (
-            questions.map((q, qIdx) => (
-              <div key={q.id} className="content-card">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
-                  <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--color-text-muted)' }}>
-                    Question {qIdx + 1}
-                  </span>
-                  {!isLocked && (editingQuiz?.status !== 'PUBLISHED' || questions.length > 1) && (
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      onClick={() => removeQuestion(qIdx)}
-                      disabled={editorSubmitting}
-                      style={{ fontSize: '12px', padding: '4px 8px', color: 'var(--color-danger)' }}
-                    >
-                      Remove
-                    </button>
-                  )}
-                </div>
+            <>
+              {questions.map((q, qIdx) => (
+                <div key={q.id} className="content-card">
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 'var(--space-3)' }}>
+                    <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--color-text-muted)' }}>
+                      Question {qIdx + 1}
+                    </span>
+                    {!isLocked && (editingQuiz?.status !== 'PUBLISHED' || questions.length > 1) && (
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        onClick={() => removeQuestion(qIdx)}
+                        disabled={editorSubmitting}
+                        style={{ fontSize: '12px', padding: '4px 8px', color: 'var(--color-danger)' }}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
 
-                <div className="form-group" style={{ marginBottom: 'var(--space-4)' }}>
-                  <input
-                    type="text"
-                    className="form-input"
-                    placeholder="Enter question text..."
-                    value={q.text}
-                    onChange={(e) => updateQuestionText(qIdx, e.target.value)}
-                    disabled={isLocked || editorSubmitting}
-                  />
-                </div>
+                  <div className="form-group" style={{ marginBottom: 'var(--space-4)' }}>
+                    <input
+                      type="text"
+                      className="form-input"
+                      placeholder="Enter question text..."
+                      value={q.text}
+                      onChange={(e) => updateQuestionText(qIdx, e.target.value)}
+                      disabled={isLocked || editorSubmitting}
+                    />
+                  </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                  {q.options.map((opt, optIdx) => (
-                    <div key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-                      <input
-                        type="radio"
-                        name={`correct-${q.id}`}
-                        checked={q.correctIndex === optIdx}
-                        disabled={isLocked || editorSubmitting}
-                        onChange={() => updateCorrectIndex(qIdx, optIdx)}
-                        style={{ accentColor: 'var(--color-accent)' }}
-                        title="Mark as correct answer"
-                      />
-                      <input
-                        type="text"
-                        className="form-input"
-                        placeholder={`Option ${optIdx + 1}`}
-                        value={opt}
-                        onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
-                        disabled={isLocked || editorSubmitting}
-                      />
-                    </div>
-                  ))}
-                </div>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                    {q.options.map((opt, optIdx) => (
+                      <div key={optIdx} style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+                        <input
+                          type="radio"
+                          name={`correct-${q.id}`}
+                          checked={q.correctIndex === optIdx}
+                          disabled={isLocked || editorSubmitting}
+                          onChange={() => updateCorrectIndex(qIdx, optIdx)}
+                          style={{ accentColor: 'var(--color-accent)' }}
+                          title="Mark as correct answer"
+                        />
+                        <input
+                          type="text"
+                          className="form-input"
+                          placeholder={`Option ${optIdx + 1}`}
+                          value={opt}
+                          onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
+                          disabled={isLocked || editorSubmitting}
+                        />
+                      </div>
+                    ))}
+                  </div>
 
-                {questionErrors[qIdx] && <FieldError message={questionErrors[qIdx]} />}
-              </div>
-            ))
+                  {questionErrors[qIdx] && <FieldError message={questionErrors[qIdx]} />}
+                </div>
+              ))}
+
+              {!isLocked && (
+                <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={addQuestion}
+                    disabled={editorSubmitting}
+                    style={{ fontSize: '13px', padding: '6px 14px' }}
+                  >
+                    + Add Question
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </div>
 
