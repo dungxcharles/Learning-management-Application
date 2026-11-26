@@ -971,3 +971,29 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-08.05` (nối hộp thoại xác nhận, đếm câu trống và gửi ngay bộ đáp án đang hiện trên `QuizTakeView.jsx` + `quizService.submitAttempt`), `QZ-08.06` (xử lý mất phản hồi sau nộp bằng cách đọc trạng thái Attempt): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizManualSubmitIntegrationTest.txt`.
+
+---
+
+## QZ-08.05 — Nối hộp thoại xác nhận, đếm câu trống và gửi ngay bộ đáp án đang hiện
+
+- **Thời điểm:** 2026-11-26 11:13 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-08.05` (`plans/sprint-2/qz-08-manual-submit.md`, `Spec.md` QZ-08, AC-QZ-08, `TC-QZ-08-01`)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizSubmitSnapshot.js` (mới):
+    - `countUnansweredQuestions(questions, answers)` đếm chính xác câu chưa chọn / `null` theo danh sách câu của Attempt.
+    - `buildSubmitSnapshot(questions, answers)` dựng snapshot toàn lượt `[{ questionId, optionId }]` lấy ngay bộ đáp án đang hiện trên màn hình (gồm cả lựa chọn chưa được autosave xác nhận) và biểu diễn tường minh câu bỏ trống bằng `optionId: null`.
+    - `executeManualSubmit(...)`: chỉ hủy `autosaveQueue` và xóa bản tạm `localStorage` khi nộp thành công; khi gặp `ATTEMPT_TIME_EXPIRED` thì hủy `autosaveQueue` nhưng không xóa bản tạm; khi lỗi mạng / lỗi tạm thời khác thì giữ nguyên `autosaveQueue` sống, giữ nguyên `answers` và `localStorage` draft để không mất đáp án chưa lưu và vẫn cho phép tiếp tục làm, thử nộp lại hoặc khôi phục khi tải lại.
+  - `frontend/src/services/quizService.js`: nối thật `submitAttempt(attemptId, answersSnapshot)` tới `POST /api/v1/attempts/{attemptId}/submit` với payload `{ answers }`.
+  - `frontend/src/components/class/QuizTakeView.jsx`: nối `countUnansweredQuestions` và `executeManualSubmit`, bảo vệ `submittingRef`/`submittedRef` tránh autosave đang chạy đồng thời trả `409 ATTEMPT_ALREADY_SUBMITTED` bắn toast lỗi trùng khi nộp thành công, tự đóng hộp thoại xác nhận nếu hết giờ; giữ nguyên thiết kế UI hiện có.
+  - `frontend/src/constants/strings.js`: bổ sung `submitModalTitle`, `submitConfirmMessage`, `submitSuccess`, `errors.submitFailed`, `errors.timeExpired` (tiếng Anh).
+  - `frontend/test/quizSubmitSnapshot.test.js` & `frontend/package.json`: bổ sung 5 unit test kiểm đếm câu trống, snapshot toàn màn hình, cleanup khi thành công, giữ nguyên draft + autosave queue + khôi phục khi nộp thất bại và xử lý `ATTEMPT_TIME_EXPIRED`.
+  - `docs/ui-index.md`: cập nhật tham chiếu `QZ-08.05` cho `QuizTakeView.jsx`, `quizService.js`, `STRINGS.quizzes`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **18/18 PASS** (9 `quizAutosaveQueue` + 4 `quizDraftStorage` + 5 `quizSubmitSnapshot`).
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.19s).
+- **Phần còn lại / Theo dõi cho bước tiếp theo:**
+  - **`QZ-08.06`:** Xử lý phản hồi bị mất sau khi nộp bằng cách đọc trạng thái Attempt từ Server (`TC-QZ-08-02`, `TC-QZ-08-03`) **và bổ sung integration test cạnh tranh concurrent submit-vs-submit ở backend**.
+  - Nghiệm thu trình duyệt `TC-QZ-08-01`..`TC-QZ-08-03` thực hiện sau khi hoàn tất `QZ-08.06`.
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-08.05`** trước khi triển khai **`QZ-08.06`**.

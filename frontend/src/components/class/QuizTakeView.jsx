@@ -8,6 +8,7 @@ import {
   reconcileRecoveredAnswers,
   writePendingAnswer,
 } from './quizDraftStorage.js'
+import { countUnansweredQuestions, executeManualSubmit } from './quizSubmitSnapshot.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -45,6 +46,8 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const isOnlineRef = useRef(typeof navigator === 'undefined' ? true : navigator.onLine !== false)
   const pendingRecoverySyncRef = useRef([])
   const draftScopeRef = useRef(null)
+  const submittingRef = useRef(false)
+  const submittedRef = useRef(false)
 
   const mapStartError = (err) => {
     if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') return STRINGS.quizzes.errors.alreadySubmitted
@@ -52,6 +55,12 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     if (err?.code === 'QUIZ_NOT_ELIGIBLE') return STRINGS.quizzes.errors.notEligible
     if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
     return STRINGS.quizzes.errors.startFailed
+  }
+
+  const mapSubmitError = (err) => {
+    if (err?.code === 'ATTEMPT_TIME_EXPIRED') return STRINGS.quizzes.errors.timeExpired
+    if (err?.status === 403) return STRINGS.quizzes.errors.forbidden
+    return STRINGS.quizzes.errors.submitFailed
   }
 
   // Start or resume attempt via real POST /api/v1/quizzes/{quizId}/attempts (QZ-04)
@@ -131,6 +140,12 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     return () => clearInterval(timer)
   }, [timerReady, isTimesUp, submitting])
 
+  useEffect(() => {
+    if (isTimesUp) {
+      setShowSubmitModal(false)
+    }
+  }, [isTimesUp])
+
   // QZ-06.03..QZ-06.05: Per-question serialized autosave queue + server-confirmed status & scoped draft recovery
   useEffect(() => {
     if (!attempt?.id) return undefined
@@ -150,7 +165,9 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
           clearPendingAnswer(scope, questionId, optionId)
         },
         onError: (_questionId, _optionId, err) => {
+          if (submittedRef.current) return
           if (err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
+            if (submittingRef.current) return
             clearAttemptDraft(scope)
             queue.cancel()
             showToast({ type: 'error', message: STRINGS.quizzes.errors.alreadySubmitted })
@@ -218,18 +235,41 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   }
 
   const handleConfirmSubmit = async () => {
-    if (isTimesUp || submitting) return
+    if (isTimesUp || submitting || submittingRef.current || !attempt?.id) return
     setShowSubmitModal(false)
+    submittingRef.current = true
     setSubmitting(true)
-    try {
-      await quizService.submitAttempt(quizId, answers)
-      clearAttemptDraft(draftScopeRef.current)
-      showToast({ type: 'success', message: 'Quiz submitted successfully.' })
+    const outcome = await executeManualSubmit({
+      attemptId: attempt.id,
+      questions: attempt.questions || [],
+      answers,
+      submitFn: (id, snapshot) => quizService.submitAttempt(id, snapshot),
+      autosaveQueue: autosaveQueueRef.current,
+      draftScope: draftScopeRef.current,
+    })
+    if (outcome.ok) {
+      submittedRef.current = true
+      showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
       onFinished?.(quizId)
-    } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Submission failed.' })
-      setSubmitting(false)
+      return
     }
+    submittingRef.current = false
+    setSubmitting(false)
+    if (outcome.expired) {
+      setIsTimesUp(true)
+      setSaveStatus('idle')
+      showToast({ type: 'error', message: STRINGS.quizzes.errors.timeExpired })
+      return
+    }
+    if (autosaveQueueRef.current && !autosaveQueueRef.current.isCancelled()) {
+      setSaveStatus(
+        deriveAutosaveStatus({
+          ...autosaveQueueRef.current.getSummary(),
+          isOnline: isOnlineRef.current,
+        })
+      )
+    }
+    showToast({ type: 'error', message: mapSubmitError(outcome.error) })
   }
 
   const formatTimer = (secs) => {
@@ -252,7 +292,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const questions = attempt.questions || []
   const totalQuestions = questions.length
   const currentQ = questions[currentQIndex] || questions[0]
-  const unansweredCount = totalQuestions - Object.keys(answers).length
+  const unansweredCount = countUnansweredQuestions(questions, answers)
   const isLastQuestion = currentQIndex === totalQuestions - 1
 
   return (
@@ -451,7 +491,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         message={
           unansweredCount > 0
             ? STRINGS.quizzes.unansweredWarning.replace('{count}', unansweredCount)
-            : 'Are you sure you want to finish and submit your quiz now?'
+            : STRINGS.quizzes.submitConfirmMessage
         }
         confirmLabel="Submit quiz"
         cancelLabel={STRINGS.common.cancel}

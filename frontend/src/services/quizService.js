@@ -172,48 +172,10 @@ export const quizService = {
     return response.data
   },
 
-  async submitAttempt(quizId, finalAnswers) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    const attempt = db.quizAttempts.find(
-      (a) => a.quizId === quizId && a.username === currentUser?.username
-    )
-
-    if (!quiz || !attempt) {
-      const err = new Error('Attempt not found')
-      err.status = 404
-      throw err
-    }
-
-    if (attempt.status === 'SUBMITTED') {
-      return attempt
-    }
-
-    if (finalAnswers) {
-      attempt.answers = { ...attempt.answers, ...finalAnswers }
-    }
-
-    // Calculate score
-    let correct = 0
-    quiz.questions.forEach((q) => {
-      const studentChoice = attempt.answers[q.id]
-      if (studentChoice !== undefined && studentChoice === q.correctIndex) {
-        correct++
-      }
-    })
-
-    const rawScore = (correct / (quiz.questions.length || 1)) * 10
-    const score = Number(rawScore.toFixed(2))
-
-    attempt.status = 'SUBMITTED'
-    attempt.submittedAt = new Date().toISOString()
-    attempt.score = score
-    attempt.correctCount = correct
-    attempt.totalQuestions = quiz.questions.length
-
-    return attempt
+  async submitAttempt(attemptId, answersSnapshot) {
+    const answers = Array.isArray(answersSnapshot) ? answersSnapshot : []
+    const response = await api.post(`/attempts/${attemptId}/submit`, { answers })
+    return response.data
   },
 
   async getQuizResults(quizId) {
