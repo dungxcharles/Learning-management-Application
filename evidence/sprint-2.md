@@ -767,3 +767,35 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - Chờ người phụ trách review, duyệt **`QZ-06.05`** và nghiệm thu trình duyệt **`TC-QZ-06-01`**, **`TC-QZ-06-02`** để đóng case **`QZ-06`** trước khi sang **`QZ-09`** (Tính điểm Quiz dùng chung).
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizAutosaveIntegrationTest.txt`, `frontend/test/quizDraftStorage.test.js` (4/4 PASS), `frontend/test/quizAutosaveQueue.test.js` (9/9 PASS).
+
+
+---
+
+## QZ-06 — Nghiệm thu trình duyệt `TC-QZ-06-01`, `TC-QZ-06-02` và đóng case (`QZ-06.01`..`QZ-06.05`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 08:04 (UTC+07:00), nhánh `feature/quiz`, người phụ trách xác nhận duyệt `QZ-06.05` và browser acceptance **`TC-QZ-06-01`**, **`TC-QZ-06-02`** **PASS**.
+- **Trạng thái case `QZ-06` (`QZ-06.01`..`QZ-06.05`):** **PASS · Đạt** (`mvn -f backend/pom.xml clean test` **162/162 PASS**, `test:quiz` **13/13 PASS**, `test:documents` **4/4 PASS**, `npm --prefix frontend run build` **PASS**, browser `TC-QZ-06-01` & `TC-QZ-06-02` **PASS**).
+- **Next action:** Triển khai **`QZ-09.01`** (Tính điểm Quiz dùng chung).
+
+
+---
+
+## QZ-09.01 — Xác định tập câu hỏi và khóa đáp án chuẩn ở backend
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 08:06 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-09` / `QZ-09.01` (Tạo `QuizScoringService` cùng bản ghi bất biến `AnswerKey(quizId, correctOptionIdByQuestionId)`; triển khai `loadAnswerKey(quizId)` tải tập câu hỏi đã chốt của đề và toàn bộ lựa chọn bằng 2 truy vấn batch không N+1, cùng hàm thuần `buildAnswerKey` kiểm tra chặt đề phải có ≥1 câu, không trùng `questionId` và mỗi câu có đúng 1 lựa chọn `isCorrect = true` — mọi câu có trọng số bằng nhau và `totalQuestions()` lấy trực tiếp từ đề đã chốt).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizScoringService.java` (`AnswerKey`, `loadAnswerKey(quizId)`, `buildAnswerKey(quizId, questions, options)`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizScoringServiceTest.java`:
+    - `loadAnswerKey_resolvesLockedQuestionSetAndCorrectOptionIdsScopedToQuiz_QZ0901`: kiểm tải khóa đáp án 3 câu từ DB đúng `totalQuestions = 3`, đúng `correctOptionId` từng câu và không lẫn câu hỏi từ Quiz khác.
+    - `buildAnswerKey_rejectsEmptyQuiz_zeroCorrect_andMultipleCorrect_QZ0901`: kiểm fail-fast `IllegalStateException` khi đề rỗng, câu có 0 đáp án đúng hoặc câu có ≥2 đáp án đúng.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-02`, `QZ-03`, `QZ-09`, `AC-QZ-09`, `§5.1`, `plans/sprint-2/qz-09-score-quiz.md` (`QZ-09.01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: `loadAnswerKey(quizId)` xác định đúng tập câu hỏi & đúng 1 `correctOptionId`/câu thuộc đề đã chốt, trọng số bằng nhau, không N+1; dữ liệu hỏng bị chặn sớm; không hồi quy 162 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **164/164 PASS** (2/2 `QuizScoringServiceTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-09.01`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-09.02` (so sánh `optionId` thực tế cho từng câu — thứ tự trộn không làm sai điểm), `QZ-09.03` (tính số đúng, tổng số câu và điểm thang 10 làm tròn `HALF_UP` 2 chữ số), `QZ-09.04` (điểm dùng lại thống nhất cho cả nộp thủ công `QZ-08` và tự thu `QZ-07`): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
