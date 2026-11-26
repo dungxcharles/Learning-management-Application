@@ -3,6 +3,8 @@ package com.learnclass.quiz;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -38,6 +40,23 @@ public class QuizScoringService {
 
         public Long correctOptionIdFor(Long questionId) {
             return correctOptionIdByQuestionId.get(questionId);
+        }
+    }
+
+    /**
+     * QZ-09.03: Kết quả chấm điểm chuẩn dùng cho cả API response và lưu `quiz_attempt.score` (`NUMERIC(4,2)`).
+     */
+    public record ScoreResult(int correctCount, int totalQuestions, BigDecimal score) {
+        public ScoreResult {
+            if (totalQuestions <= 0) {
+                throw new IllegalArgumentException("totalQuestions phải lớn hơn 0");
+            }
+            if (correctCount < 0 || correctCount > totalQuestions) {
+                throw new IllegalArgumentException("correctCount không hợp lệ: " + correctCount + "/" + totalQuestions);
+            }
+            if (score == null) {
+                throw new IllegalArgumentException("score không được rỗng");
+            }
         }
     }
 
@@ -125,6 +144,9 @@ public class QuizScoringService {
      * QZ-09.02: Overload nhận trực tiếp danh sách `QuizAnswer` đã lưu trong DB.
      */
     public static int countCorrectAnswers(AnswerKey answerKey, List<QuizAnswer> savedAnswers) {
+        if (answerKey == null) {
+            throw new IllegalArgumentException("answerKey không được rỗng");
+        }
         if (savedAnswers == null || savedAnswers.isEmpty()) {
             return 0;
         }
@@ -135,5 +157,33 @@ public class QuizScoringService {
             }
         }
         return countCorrectAnswers(answerKey, byQuestion);
+    }
+
+    /**
+     * QZ-09.03: Tính điểm thang 10 làm tròn `HALF_UP` đến 2 chữ số thập phân (`Spec.md` §5.1, QZ-09, AC-QZ-09).
+     */
+    public static ScoreResult calculateScore(int correctCount, int totalQuestions) {
+        if (totalQuestions <= 0) {
+            throw new IllegalArgumentException("totalQuestions phải lớn hơn 0");
+        }
+        if (correctCount < 0 || correctCount > totalQuestions) {
+            throw new IllegalArgumentException("correctCount không hợp lệ: " + correctCount + "/" + totalQuestions);
+        }
+        BigDecimal score = BigDecimal.valueOf(correctCount)
+                .multiply(BigDecimal.TEN)
+                .divide(BigDecimal.valueOf(totalQuestions), 2, RoundingMode.HALF_UP);
+        return new ScoreResult(correctCount, totalQuestions, score);
+    }
+
+    /** QZ-09.03: Chấm trọn vẹn từ `AnswerKey` và map đáp án (`questionId -> optionId`). */
+    public static ScoreResult evaluate(AnswerKey answerKey, Map<Long, Long> selectedOptionIdByQuestionId) {
+        int correctCount = countCorrectAnswers(answerKey, selectedOptionIdByQuestionId);
+        return calculateScore(correctCount, answerKey.totalQuestions());
+    }
+
+    /** QZ-09.03: Chấm trọn vẹn từ `AnswerKey` và danh sách `QuizAnswer` trong DB. */
+    public static ScoreResult evaluate(AnswerKey answerKey, List<QuizAnswer> savedAnswers) {
+        int correctCount = countCorrectAnswers(answerKey, savedAnswers);
+        return calculateScore(correctCount, answerKey.totalQuestions());
     }
 }

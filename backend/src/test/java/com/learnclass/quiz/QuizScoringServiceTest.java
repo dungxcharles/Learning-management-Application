@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -239,5 +240,60 @@ class QuizScoringServiceTest {
         mixed.put(30L, 303L);     // valid correct optionId -> 1
         mixed.put(999L, 9999L);   // unknown questionId -> ignored
         assertEquals(1, QuizScoringService.countCorrectAnswers(key, mixed));
+    }
+
+    @Test
+    void calculateScore_roundsHalfUpToTwoDecimalsOnTenPointScale_QZ0903() {
+        // AC-QZ-09 / TC-QZ-09-01: 2/3 -> 6.67
+        QuizScoringService.ScoreResult twoOfThree = QuizScoringService.calculateScore(2, 3);
+        assertEquals(2, twoOfThree.correctCount());
+        assertEquals(3, twoOfThree.totalQuestions());
+        assertEquals(new BigDecimal("6.67"), twoOfThree.score());
+
+        // 1/3 -> 3.33
+        assertEquals(new BigDecimal("3.33"), QuizScoringService.calculateScore(1, 3).score());
+
+        // 0/N -> 0.00 (scale 2, Spec §11 case 13)
+        assertEquals(new BigDecimal("0.00"), QuizScoringService.calculateScore(0, 3).score());
+
+        // N/N -> 10.00
+        assertEquals(new BigDecimal("10.00"), QuizScoringService.calculateScore(3, 3).score());
+
+        // Exact decimal and .xx5 HALF_UP boundaries: 1/8 = 1.25, 1/16 = 0.625 -> 0.63, 3/16 = 1.875 -> 1.88
+        assertEquals(new BigDecimal("1.25"), QuizScoringService.calculateScore(1, 8).score());
+        assertEquals(new BigDecimal("0.63"), QuizScoringService.calculateScore(1, 16).score());
+        assertEquals(new BigDecimal("1.88"), QuizScoringService.calculateScore(3, 16).score());
+
+        // Guard invalid inputs
+        assertThrows(IllegalArgumentException.class, () -> QuizScoringService.calculateScore(0, 0));
+        assertThrows(IllegalArgumentException.class, () -> QuizScoringService.calculateScore(-1, 3));
+        assertThrows(IllegalArgumentException.class, () -> QuizScoringService.calculateScore(4, 3));
+    }
+
+    @Test
+    void evaluate_returnsScoreResultAndAlignsNullAnswerKeyGuardOnListOverload_QZ0903() {
+        // Aligned null-guard on List overload (matches Map overload)
+        assertThrows(IllegalArgumentException.class,
+                () -> QuizScoringService.countCorrectAnswers(null, (List<QuizAnswer>) null));
+        assertThrows(IllegalArgumentException.class,
+                () -> QuizScoringService.countCorrectAnswers(null, List.of()));
+
+        QuizScoringService.AnswerKey key = new QuizScoringService.AnswerKey(1L, Map.of(
+                10L, 101L,
+                20L, 202L,
+                30L, 303L
+        ));
+
+        QuizScoringService.ScoreResult fromMap = QuizScoringService.evaluate(key, Map.of(
+                10L, 101L,
+                20L, 202L
+        ));
+        QuizScoringService.ScoreResult fromList = QuizScoringService.evaluate(key, List.of(
+                new QuizAnswer(50L, 10L, 101L, Instant.now()),
+                new QuizAnswer(50L, 20L, 202L, Instant.now())
+        ));
+
+        assertEquals(new QuizScoringService.ScoreResult(2, 3, new BigDecimal("6.67")), fromMap);
+        assertEquals(fromMap, fromList);
     }
 }

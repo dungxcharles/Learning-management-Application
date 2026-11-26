@@ -822,3 +822,26 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
   - `QZ-09.03` (tính số đúng, tổng số câu và điểm thang 10 làm tròn `HALF_UP` 2 chữ số theo `QZ-09`), `QZ-09.04` (đặt phép tính ở một điểm dùng lại thống nhất cho cả nộp thủ công `QZ-08` và tự thu `QZ-07`): chưa triển khai — chờ duyệt bước tiếp theo.
 - **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
+
+
+---
+
+## QZ-09.03 — Tính số đúng, tổng số câu và điểm thang 10 làm tròn `HALF_UP` 2 chữ số (`ScoreResult`)
+
+- **Ngày giờ, nhánh và người phụ trách:** 2026-11-26 09:38 (UTC+07:00), nhánh `feature/quiz` (chưa commit), module QZ (M4).
+- **Case / step đã làm:** `QZ-09` / `QZ-09.03` (Bổ sung `ScoreResult(int correctCount, int totalQuestions, BigDecimal score)`, `calculateScore(correctCount, totalQuestions)` dùng `BigDecimal.valueOf(correctCount).multiply(BigDecimal.TEN).divide(BigDecimal.valueOf(totalQuestions), 2, RoundingMode.HALF_UP)`, và hai overload `evaluate(AnswerKey, Map/List)` dùng được cho cả API response lẫn lưu `quiz_attempt.score`; đồng thời sửa thứ tự kiểm `answerKey == null` trước trong `countCorrectAnswers(AnswerKey, List<QuizAnswer>)` cho khớp với overload `Map`).
+- **Đầu ra / file liên quan:**
+  - `backend/src/main/java/com/learnclass/quiz/QuizScoringService.java` (thêm `ScoreResult`, `calculateScore`, `evaluate(AnswerKey, Map)`, `evaluate(AnswerKey, List)`; sửa null-guard đầu hàm ở `countCorrectAnswers(AnswerKey, List)`)
+  - `backend/src/test/java/com/learnclass/quiz/QuizScoringServiceTest.java`:
+    - `calculateScore_roundsHalfUpToTwoDecimalsOnTenPointScale_QZ0903`: kiểm `2/3 -> 6.67` (`AC-QZ-09`/`TC-QZ-09-01`), `1/3 -> 3.33`, `0/3 -> 0.00`, `3/3 -> 10.00`, `1/8 -> 1.25`, biên `.xx5` `HALF_UP` (`1/16 -> 0.63`, `3/16 -> 1.88`) và kiểm đầu vào sai (`totalQuestions <= 0`, `correctCount < 0`, `correctCount > totalQuestions`).
+    - `evaluate_returnsScoreResultAndAlignsNullAnswerKeyGuardOnListOverload_QZ0903`: kiểm `countCorrectAnswers(null, null)` & `(null, List.of())` ném `IllegalArgumentException`; kiểm `evaluate(key, map)` và `evaluate(key, list)` trả cùng `ScoreResult(2, 3, 6.67)`.
+- **TC/AC hoặc phép kiểm, lệnh hay thao tác đã chạy:**
+  - Đối chiếu `Spec.md` `QZ-09`, `AC-QZ-09`, `§5.1`, `§11` case 13, `plans/sprint-2/qz-09-score-quiz.md` (`QZ-09.03`), `docs/tests/sprint-2/qz-09.md` (`TC-QZ-09-01`).
+  - Lệnh: `mvn -f backend/pom.xml clean test` trên `learnclass_test`.
+- **Kết quả mong đợi / thực tế và trạng thái:**
+  - Mong đợi: Công thức `BigDecimal` làm tròn `HALF_UP` đúng mọi mốc biên kể cả `.xx5` và `0.00`; `List` overload kiểm `answerKey == null` nhất quán với `Map` overload; không hồi quy 166 test cũ.
+  - Thực tế: `mvn -f backend/pom.xml clean test` **168/168 PASS** (6/6 `QuizScoringServiceTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+  - Trạng thái step `QZ-09.03`: **PASS · Đạt**.
+- **Phần còn thiếu hoặc chưa chạy, lý do và điều kiện để tiếp tục:**
+  - `QZ-09.04` (đặt phép tính ở một điểm dùng lại duy nhất `scoreAttempt` cho hai luồng chốt nộp thủ công `QZ-08` và tự thu `QZ-07`, xác minh hai luồng trả cùng kết quả với cùng bộ đáp án): chưa triển khai — chờ duyệt bước tiếp theo.
+- **Bằng chứng hoặc đường dẫn kết quả nếu có:** `backend/target/surefire-reports/com.learnclass.quiz.QuizScoringServiceTest.txt`.
