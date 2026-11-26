@@ -1347,3 +1347,22 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.04s).
   - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **194/194 PASS**).
 - **Điều kiện để tiếp tục:** Sẵn sàng cho nghiệm thu trình duyệt **`TC-QZ-10-01`** và kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật (chưa đóng `QZ-10` và chưa bắt đầu task tiếp theo).
+
+---
+
+## QZ-10 & Sprint 2 Quiz Track (`QZ-01`..`QZ-10`) — Nghiệm thu trình duyệt `TC-QZ-10-01` & Hoàn tất luồng Quiz Sprint 2
+
+- **Thời điểm:** 2026-11-26 19:31 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** Đóng hoàn toàn **`QZ-10`** (`QZ-10.01`..`QZ-10.05`) và đánh dấu **hoàn tất toàn bộ luồng Quiz của Sprint 2 (`QZ-01`..`QZ-10` — 10/10 case FULL PASS & CLOSED)**. Không đóng toàn bộ Sprint 2 (còn `AS-01`..`AS-06` và `CL-06`).
+- **Kết quả nghiệm thu trình duyệt (người phụ trách xác nhận):**
+  - **`QZ-10.05` & `TC-QZ-10-01`:** **PASS** — Student chỉ xem được điểm & số câu đúng trước `Deadline + 5 giây` (không lộ câu hỏi/đáp án), mở chi tiết sau `Deadline + 5 giây` khi hết request đúng hạn đang xử lý; Teacher chủ lớp xem được bảng lượt (`—` cho `IN_PROGRESS`, `0.00` cho điểm 0 thật) và click xem chi tiết ngay khi Attempt `SUBMITTED` với nhãn `(Student answer - ...)`.
+  - **Chuyển màn hình thực tế `QuizTakeView` → `QuizResultView`:** **PASS** cho cả hai luồng nộp thủ công (`QZ-08`) và tự thu (`QZ-07`) bằng `attemptId` thật từ backend (không còn phụ thuộc `mockDb`).
+- **Tổng hợp chỉ số kiểm chứng luồng Quiz Sprint 2 (`QZ-01`..`QZ-10`):**
+  - Backend: `mvn -f backend/pom.xml clean test` **194/194 PASS** (0 failures, 0 errors — `BUILD SUCCESS`).
+  - Frontend: `npm --prefix frontend run test:quiz` **38/38 PASS**, `test:documents` **4/4 PASS**, `npm --prefix frontend run build` **PASS**.
+  - Nghiệm thu trình duyệt: **`QZ-01`..`QZ-10` FULL PASS & CLOSED**.
+- **Deferred findings giữ lại cho các case sau:**
+  - **`LP-01` (Sprint 3):** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện ở đường đọc tiến độ phía Teacher.
+  - **`QZ-11` (Sprint 3):** Rà lại `QuizService.updateMetadata` theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách điều phối phần việc tiếp theo của Sprint 2 (`AS-01`..`AS-06` / `CL-06`) hoặc merge nhánh `feature/quiz`.
