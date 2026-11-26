@@ -1,6 +1,7 @@
 import api from '../api/axios.js'
 import { mockDb } from '../mock/db.js'
 import { authService } from './authService.js'
+import { adaptAttemptResult, adaptTeacherAttemptRow } from '../components/class/quizResultAdapter.js'
 
 function delay(ms = 350) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -178,67 +179,28 @@ export const quizService = {
     return response.data
   },
 
-  async getQuizResults(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
+  async getAttemptResult(attemptId) {
+    const response = await api.get(`/attempts/${attemptId}`)
+    return adaptAttemptResult(response.data)
+  },
+
+  async getQuizResults(quizId, attemptId = null) {
+    let resolvedAttemptId = attemptId
+    if (resolvedAttemptId == null) {
+      const quiz = await this.getQuizById(quizId)
+      resolvedAttemptId = quiz.attemptId
     }
-
-    const attempt = db.quizAttempts.find(
-      (a) => a.quizId === quizId && a.username === currentUser?.username
-    )
-
-    if (!attempt || attempt.status !== 'SUBMITTED') {
+    if (resolvedAttemptId == null) {
       const err = new Error('No submitted attempt found.')
       err.status = 404
       throw err
     }
-
-    // QZ-10 rule: detailed questions and answers are revealed after Deadline + 5 seconds
-    const unlockTime = new Date(new Date(quiz.deadline).getTime() + 5000)
-    const isDetailedAnswersUnlocked = new Date() >= unlockTime
-
-    return {
-      quiz,
-      attempt,
-      score: attempt.score,
-      correctCount: attempt.correctCount,
-      totalQuestions: attempt.totalQuestions,
-      isDetailedAnswersUnlocked,
-      unlockTime: unlockTime.toISOString(),
-    }
+    return this.getAttemptResult(resolvedAttemptId)
   },
 
   async getTeacherAttempts(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    const db = mockDb.get()
-    const quiz = db.quizzes.find((q) => q.id === quizId)
-    if (!quiz) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
-    }
-
-    const attempts = db.quizAttempts.filter((a) => a.quizId === quizId)
-    return attempts.map((att) => {
-      const user = db.users.find((u) => u.username === att.username)
-      return {
-        ...att,
-        displayName: user?.displayName || att.username,
-      }
-    })
+    const response = await api.get(`/quizzes/${quizId}/attempts`)
+    return (response.data || []).map(adaptTeacherAttemptRow)
   },
 }
 

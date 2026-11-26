@@ -1303,3 +1303,47 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **194/194 PASS** (4/4 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.04`** trước khi triển khai **`QZ-10.05`** (nối thật `quizService.getQuizResults` & `getTeacherAttempts` và `QuizResultView.jsx` với `GET /attempts/{id}` & `GET /quizzes/{id}/attempts`, dùng hoàn toàn `detailsUnlocked` từ server thay vì suy luận từ đồng hồ máy người dùng, và kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật).
+
+---
+
+## QZ-10.05 — Nối màn hình kết quả (`QuizResultView`) với API thật và kiểm soát mở chi tiết theo Server
+
+- **Thời điểm:** 2026-11-26 17:10 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.05` (`plans/sprint-2/qz-10-quiz-results.md`, `Spec.md` QZ-10, AC-QZ-10, §9.3, NFR-08, `TC-QZ-10-01`)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizResultAdapter.js` (mới):
+    - `adaptAttemptResult(data)`: chỉ mở `isDetailedAnswersUnlocked = Boolean(data?.detailsUnlocked) && Array.isArray(data?.questions)` (hoàn toàn phụ thuộc vào Server, tuyệt đối không suy luận từ đồng hồ máy người dùng), giữ nguyên điểm `0` thật (`0.00`) và thứ tự `presentation_order` từ backend.
+    - `adaptTeacherAttemptRow(att)` và `formatAttemptScoreCell(attempt)`: hiển thị `'—'` cho lượt `IN_PROGRESS` (không bao giờ hiện `0` giả theo NFR-08 / §11.12) và `'0.00'` cho lượt `SUBMITTED` đạt 0 điểm.
+  - `frontend/src/services/quizService.js`: bỏ hoàn toàn `mockDb` khỏi `getQuizResults` & `getTeacherAttempts`; bổ sung `getAttemptResult(attemptId)` (`GET /api/v1/attempts/{attemptId}`), nối `getQuizResults(quizId, attemptId)` trực tiếp bằng `attemptId` (hoặc tra `GET /quizzes/{id}` để lấy `attemptId` thật rồi gọi `GET /attempts/{attemptId}`), và nối `getTeacherAttempts(quizId)` tới `GET /api/v1/quizzes/{quizId}/attempts`.
+  - `frontend/src/components/class/QuizTakeView.jsx` & `frontend/src/components/class/QuizzesTab.jsx`: truyền `attemptId` thật qua `onFinished(quizId, attemptId)` ngay sau nộp thủ công, tự thu và đối chiếu mất phản hồi, cũng như khi bấm "View Results" trên danh sách, để `QuizTakeView` → `QuizResultView` chuyển thẳng sang kết quả thật không qua mock.
+  - `frontend/src/components/class/QuizResultView.jsx`: nối dữ liệu thật cho cả Student và Teacher (bảo toàn thiết kế UI hiện có); Student đối chiếu đáp án theo `opt.id === q.selectedOptionId` & `opt.isCorrect` với nhãn vị trí `A.`/`B.`/`C.`/`D.`; Teacher click bất kỳ dòng `SUBMITTED` nào trong bảng để xem ngay chi tiết câu hỏi/đáp án của học sinh đó qua `GET /attempts/{id}` và quay lại danh sách bằng nút Back trên `PageHeader`.
+  - `frontend/test/quizResultAdapter.test.js` & `frontend/package.json`: bổ sung 3 unit test kiểm không mở khóa từ đồng hồ client, ánh xạ đúng `presentation_order` + điểm `0.00`, và `formatAttemptScoreCell` (`—` cho `IN_PROGRESS`, `0.00` cho `SUBMITTED` 0 điểm).
+  - `docs/ui-index.md`: cập nhật `QuizzesTab.jsx`, `QuizTakeView.jsx`, `QuizResultView.jsx`, `quizService.js` → `QZ-10.05`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **37/37 PASS** (9 `quizAutosaveQueue` + 4 `quizDraftStorage` + 12 `quizSubmitSnapshot` + 9 `quizTimer` + 3 `quizResultAdapter`).
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.23s).
+  - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **194/194 PASS**).
+- **Phần còn lại / Điều kiện để tiếp tục:** Chờ người phụ trách review **`QZ-10.05`** và thực hiện nghiệm thu trình duyệt **`TC-QZ-10-01`** + kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật để đóng hoàn toàn case **`QZ-10`** (hoàn tất toàn bộ phần Quiz của Sprint 2 `QZ-01`..`QZ-10`).
+
+---
+
+## QZ-10.05 (bổ sung) — Nhãn vai trò Teacher, chống stale response khi chuyển dòng và giữ nút Back khi lỗi tải kết quả
+
+- **Thời điểm:** 2026-11-26 17:40 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.05` (xử lý 3 findings trước nghiệm thu trình duyệt; chưa đóng `QZ-10` và chưa bắt đầu task mới)
+- **Phạm vi file xử lý:**
+  - `frontend/src/components/class/quizResultAdapter.js`: bổ sung helper thuần `getOptionReviewNote({ isUserAnswer, isCorrectAnswer, isCorrect, isTeacher })` phân tách nhãn `(Student answer - Correct/Incorrect)` khi Teacher xem chi tiết so với `(Your answer - Correct/Incorrect)` khi Student tự xem.
+  - `frontend/src/components/class/QuizResultView.jsx`:
+    - Truyền `isTeacher` vào `QuestionBreakdownList` để hiển thị đúng nhãn theo vai trò.
+    - Thêm `mountedRef` và `detailRequestIdRef` bảo vệ `handleInspectTeacherAttempt` và nút Back khỏi stale response khi Teacher chuyển nhanh giữa các dòng Attempt hoặc unmount.
+    - Khi Student tải `getQuizResults` lỗi (`!isTeacher && !studentResult`), giữ nguyên `PageHeader` kèm nút `onBack` và thẻ thông báo `'Results could not be loaded.'` thay vì trả `null` gây màn hình trắng không có nút quay lại. Bảo toàn thiết kế UI hiện có.
+  - `frontend/test/quizResultAdapter.test.js`: bổ sung regression test kiểm `getOptionReviewNote` cho cả vai trò Teacher và Student.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **38/38 PASS**.
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 1.04s).
+  - Backend không đổi mã nguồn (kết quả gần nhất `mvn -f backend/pom.xml clean test`: **194/194 PASS**).
+- **Điều kiện để tiếp tục:** Sẵn sàng cho nghiệm thu trình duyệt **`TC-QZ-10-01`** và kiểm chứng chuyển `QuizTakeView` → `QuizResultView` với kết quả thật (chưa đóng `QZ-10` và chưa bắt đầu task tiếp theo).

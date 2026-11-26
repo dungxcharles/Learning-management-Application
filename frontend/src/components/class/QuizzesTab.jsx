@@ -31,6 +31,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   // Sub-views: 'list' | 'take' | 'result' | 'editor'
   const [activeView, setActiveView] = useState('list')
   const [selectedQuizId, setSelectedQuizId] = useState(null)
+  const [selectedAttemptId, setSelectedAttemptId] = useState(null)
 
   // Quiz Editor state
   const [editingQuiz, setEditingQuiz] = useState(null)
@@ -360,8 +361,9 @@ export default function QuizzesTab({ classId, isTeacher }) {
     return (
       <QuizTakeView
         quizId={selectedQuizId}
-        onFinished={(id) => {
+        onFinished={(id, attemptId) => {
           setSelectedQuizId(id)
+          setSelectedAttemptId(attemptId ?? null)
           setActiveView('result')
         }}
         onCancel={() => {
@@ -377,8 +379,10 @@ export default function QuizzesTab({ classId, isTeacher }) {
     return (
       <QuizResultView
         quizId={selectedQuizId}
+        attemptId={selectedAttemptId}
         isTeacher={isTeacher}
         onBack={() => {
+          setSelectedAttemptId(null)
           setActiveView('list')
           loadQuizzes()
         }}
@@ -714,6 +718,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                         className="btn btn-secondary"
                         onClick={() => {
                           setSelectedQuizId(quiz.id)
+                          setSelectedAttemptId(null)
                           setActiveView('result')
                         }}
                         style={{ fontSize: '13px', padding: '6px 12px' }}
@@ -745,6 +750,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                           className="btn btn-secondary"
                           onClick={() => {
                             setSelectedQuizId(quiz.id)
+                            setSelectedAttemptId(quiz.attemptId ?? null)
                             setActiveView('result')
                           }}
                           style={{ fontSize: '13px', padding: '6px 14px' }}

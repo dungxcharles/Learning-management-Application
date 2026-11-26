@@ -105,7 +105,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         pendingSubmitReconcileRef.current = false
         submittedRef.current = true
         showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
-        onFinished?.(quizId)
+        onFinished?.(quizId, outcome.statusData?.attemptId ?? attempt?.id ?? null)
         return outcome
       }
 
@@ -277,12 +277,12 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
           autosaveQueue: autosaveQueueRef.current,
           draftScope: draftScopeRef.current,
         }),
-      onSubmitted: () => {
+      onSubmitted: (outcome) => {
         if (!mountedRef.current || submittedRef.current) return
         submittedRef.current = true
         pendingSubmitReconcileRef.current = false
         showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
-        onFinished?.(quizId)
+        onFinished?.(quizId, outcome?.statusData?.attemptId ?? attempt?.id ?? null)
       },
       onResumed: (outcome) => {
         if (!mountedRef.current || submittedRef.current) return
@@ -354,7 +354,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
             clearAttemptDraft(scope)
             queue.cancel()
             showToast({ type: 'error', message: STRINGS.quizzes.errors.alreadySubmitted })
-            onFinished?.(quizId)
+            onFinished?.(quizId, attemptId)
             return
           }
           if (err?.code === 'ATTEMPT_TIME_EXPIRED') {
@@ -447,7 +447,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       pendingSubmitReconcileRef.current = false
       submittedRef.current = true
       showToast({ type: 'success', message: STRINGS.quizzes.submitSuccess })
-      onFinished?.(quizId)
+      onFinished?.(quizId, outcome.result?.attemptId ?? attempt.id)
       return
     }
     if (outcome.expired) {
