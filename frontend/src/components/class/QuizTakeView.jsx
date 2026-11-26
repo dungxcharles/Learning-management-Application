@@ -14,6 +14,7 @@ import {
   isLostResponseError,
   reconcileAttemptStatusAfterSubmit,
 } from './quizSubmitSnapshot.js'
+import { computeRemainingSeconds, formatCountdown } from './quizTimer.js'
 import AssetImage from '../AssetImage.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -67,7 +68,8 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const recomputeRemainingTime = () => {
     if (effectiveEndMsRef.current == null) return null
     const nowSynced = Date.now() + serverOffsetMsRef.current
-    const next = Math.max(0, Math.floor((effectiveEndMsRef.current - nowSynced) / 1000))
+    const next = computeRemainingSeconds(effectiveEndMsRef.current, nowSynced)
+    if (next === null) return null
     setSecondsRemaining(next)
     if (next <= 0) {
       setIsTimesUp(true)
@@ -196,9 +198,9 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
         serverOffsetMsRef.current = serverNowMs - Date.now()
         effectiveEndMsRef.current = effectiveEndMs
 
-        const diffSecs = Math.max(0, Math.floor((effectiveEndMs - serverNowMs) / 1000))
+        const diffSecs = computeRemainingSeconds(effectiveEndMs, serverNowMs)
         setSecondsRemaining(diffSecs)
-        if (diffSecs <= 0) {
+        if (diffSecs !== null && diffSecs <= 0) {
           setIsTimesUp(true)
         }
       } catch (err) {
@@ -219,28 +221,36 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     }
   }, [quizId])
 
-  // Server-offset countdown timer; locks UI into waiting-for-collection state at 0 (auto-submit wired in QZ-07)
+  // QZ-07.01: Server-offset countdown to Effective End Time; locks UI at exact 00:00 without premature expiry
   const timerReady = secondsRemaining !== null
   useEffect(() => {
-    if (!timerReady || isTimesUp || submitting) return
+    if (!timerReady || isTimesUp || submitting) return undefined
 
-    if (secondsRemaining <= 0) {
-      setIsTimesUp(true)
-      return
-    }
-
-    const timer = setInterval(() => {
+    const tick = () => {
       if (effectiveEndMsRef.current == null) return
       const nowSynced = Date.now() + serverOffsetMsRef.current
-      const next = Math.max(0, Math.floor((effectiveEndMsRef.current - nowSynced) / 1000))
+      const next = computeRemainingSeconds(effectiveEndMsRef.current, nowSynced)
+      if (next === null) return
       setSecondsRemaining(next)
       if (next <= 0) {
-        clearInterval(timer)
         setIsTimesUp(true)
       }
-    }, 1000)
+    }
 
-    return () => clearInterval(timer)
+    tick()
+    if (effectiveEndMsRef.current == null) return undefined
+
+    const nowSynced = Date.now() + serverOffsetMsRef.current
+    const msUntilExpiry = effectiveEndMsRef.current - nowSynced
+    if (msUntilExpiry <= 0) return undefined
+
+    const intervalId = setInterval(tick, 500)
+    const expiryTimeoutId = setTimeout(tick, msUntilExpiry)
+
+    return () => {
+      clearInterval(intervalId)
+      clearTimeout(expiryTimeoutId)
+    }
   }, [timerReady, isTimesUp, submitting])
 
   useEffect(() => {
@@ -413,13 +423,6 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     showToast({ type: 'error', message: mapSubmitError(outcome.error) })
   }
 
-  const formatTimer = (secs) => {
-    if (secs === null) return '--:--'
-    const m = Math.floor(secs / 60)
-    const s = secs % 60
-    return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`
-  }
-
   if (loading) {
     return (
       <div style={{ textAlign: 'center', padding: '80px 0' }}>
@@ -478,7 +481,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
             }}
           >
             <AssetImage slot="ui-clock" width={18} height={18} alt="" />
-            <span>{formatTimer(secondsRemaining)}</span>
+            <span>{formatCountdown(secondsRemaining)}</span>
           </div>
         }
       />

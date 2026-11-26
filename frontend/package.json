@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "test:documents": "node --test test/documentFileSelection.test.js",
-    "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js",
+    "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

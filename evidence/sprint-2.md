@@ -1053,3 +1053,43 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - Ghi nhận theo dõi vấn đề **premature countdown expiry** (đồng hồ đếm ngược làm tròn xuống `Math.floor` chạm `0` sớm hơn mốc `Effective End Time` / cần đồng bộ với luồng tự thu) cho **`QZ-07`**.
   - Giữ mở nghiệm thu đầy đủ case **`QZ-08`** và vế chấm điểm **`QZ-05`** cho đến khi hoàn tất kiểm tra thủ công trên trình duyệt.
 - **Điều kiện để tiếp tục:** Chờ người phụ trách thực hiện nghiệm thu trình duyệt thủ công cho **`QZ-08`** / **`QZ-05`** và xác nhận bước tiếp theo.
+
+---
+
+## QZ-05 & QZ-08 — Nghiệm thu trình duyệt `TC-QZ-05-01` (chấm điểm theo `optionId`) & `QZ-08` (nộp thủ công)
+
+- **Thời điểm:** 2026-11-26 12:24 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** Đóng hoàn toàn case **`QZ-05`** (`QZ-05.01`..`QZ-05.05`, `TC-QZ-05-01` full PASS) và chốt phạm vi nộp thủ công **`QZ-08`** (`QZ-08.01`..`QZ-08.06`, manual-submit scope PASS).
+- **Kết quả nghiệm thu trình duyệt (người phụ trách xác nhận):**
+  - **`TC-QZ-05-01` (vế chấm điểm theo `optionId` thực tế):** **PASS** → **`QZ-05` FULL PASS & CLOSED**.
+  - **`QZ-08` (phạm vi nộp thủ công):** **PASS** (`POST /api/v1/attempts/{id}/submit` trả `200 OK`, `SUBMITTED` và đúng điểm).
+  - Các lỗi `"Quiz not found"` khi xóa quiz và khi chuyển sang `QuizResultView` đã xác minh là do `quizService.deleteQuiz` (`QZ-11`) và `quizService.getQuizResults` (`QZ-10`) vẫn còn dùng `mockDb`, không phải lỗi của `QZ-08`.
+- **Trạng thái giữ mở & ghi nhận theo dõi:**
+  - Giữ mở nghiệm thu đầy đủ case **`QZ-08`** (vế tự thu khi request nộp đầu đến sau ân hạn ở `TC-QZ-08-02`) và **`QZ-09`** (`TC-QZ-09-01` đối chiếu hai luồng nộp thủ công & tự thu) cho đến khi hoàn tất **`QZ-07`**.
+  - Theo dõi cho **`QZ-07`:** (1) giữ khóa `submitting` trong suốt quá trình đối chiếu mất phản hồi (đã áp dụng ở `QZ-08.06` bổ sung, rà lại với luồng tự thu), (2) phân tách lỗi xác định `403`/`404` khỏi lỗi mất kết nối tạm thời khi đối chiếu/đọc trạng thái, (3) khắc phục hết giờ sớm do làm tròn xuống `Math.floor` trên đồng hồ đếm ngược.
+  - Theo dõi cho **`QZ-10`:** kiểm chứng lại luồng chuyển từ `QuizTakeView` sang `QuizResultView` với dữ liệu kết quả thật đã chốt từ backend.
+
+---
+
+## QZ-07.01 — Trả `Effective End Time` để giao diện đếm ngược chính xác và khóa tại `00:00`
+
+- **Thời điểm:** 2026-11-26 12:27 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-07.01` (`plans/sprint-2/qz-07-auto-submit.md`, `Spec.md` QZ-07, AC-QZ-07, §5.2, `TC-QZ-07-01`)
+- **Phạm vi file xử lý:**
+  - Backend (xác nhận sẵn có, không sửa): `QuizAttemptResponse` (`POST /api/v1/quizzes/{id}/attempts`) và `QuizResponse` (`GET /api/v1/quizzes/{id}`, `GET /api/v1/classes/{id}/quizzes`) đã trả `effectiveEndTime` (`min(deadline, startTime + timeLimit)`) và `serverTime` (UTC).
+  - `frontend/src/components/class/quizTimer.js` (mới):
+    - `computeRemainingSeconds(effectiveEndMs, nowMs)`: dùng `Math.ceil(diffMs / 1000)` cho mọi khoảng dương (`> 0ms`) để ngăn hết giờ sớm khi còn `1ms..999ms` (vẫn hiển thị `00:01` thay vì khóa sớm ở `00:00`), và trả `0` tại đúng mốc `Effective End Time` (`diffMs <= 0`).
+    - `isCountdownExpired(effectiveEndMs, nowMs)` và `formatCountdown(secs)`.
+  - `frontend/src/components/class/QuizTakeView.jsx`:
+    - Thay toàn bộ phép tính `Math.floor` (`init`, `recomputeRemainingTime`, đồng hồ đếm ngược) bằng `computeRemainingSeconds` và `formatCountdown`.
+    - Kết hợp `setInterval(tick, 500)` với `setTimeout(tick, msUntilExpiry)` để khóa chọn đáp án, nút điều hướng/nộp và đóng hộp thoại xác nhận **đúng mốc `00:00`** (`Effective End Time`) mà không hết giờ sớm cũng không trễ tới 1 giây; đồng thời giữ nguyên request autosave đang bay trong cửa sổ ân hạn 5 giây. Giữ nguyên hoàn toàn thiết kế UI hiện có.
+  - `frontend/src/components/class/quizSubmitSnapshot.js`: chuyển `reconcileAttemptStatusAfterSubmit` sang dùng `computeRemainingSeconds` để không đánh dấu `EXPIRED` sớm khi còn `< 1s` trước `Effective End Time`.
+  - `frontend/test/quizTimer.test.js` & `frontend/package.json`: bổ sung 3 unit/regression test cho `computeRemainingSeconds`, `formatCountdown`, biên `999ms`/`1ms`/`0ms` và nhánh đối chiếu mất phản hồi còn `< 1s`.
+  - `docs/ui-index.md`: cập nhật `QuizTakeView.jsx` bổ sung `quizTimer` và `QZ-07.01`.
+- **Phép kiểm & kết quả:**
+  - `npm --prefix frontend run test:quiz`: **28/28 PASS** (9 `quizAutosaveQueue` + 4 `quizDraftStorage` + 12 `quizSubmitSnapshot` + 3 `quizTimer`).
+  - `npm --prefix frontend run test:documents`: **4/4 PASS**.
+  - `npm --prefix frontend run build`: **PASS** (`vite build`, 998ms).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-07.01`** trước khi triển khai **`QZ-07.02`** (ghi nhận thời điểm nhận và theo dõi yêu cầu lưu/nộp đúng hạn ở backend trong cửa sổ `Effective End Time + 5 giây`).

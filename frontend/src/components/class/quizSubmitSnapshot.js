@@ -1,4 +1,5 @@
 import { clearAttemptDraft } from './quizDraftStorage.js'
+import { computeRemainingSeconds } from './quizTimer.js'
 
 /**
  * QZ-08.05: Count unanswered questions strictly against the attempt's question list.
@@ -103,8 +104,7 @@ export async function reconcileAttemptStatusAfterSubmit({
 
     const serverNowMs = statusData?.serverTime ? new Date(statusData.serverTime).getTime() : nowMs
     const effectiveEndMs = statusData?.effectiveEndTime ? new Date(statusData.effectiveEndTime).getTime() : null
-    const remainingSeconds =
-      effectiveEndMs != null ? Math.max(0, Math.floor((effectiveEndMs - serverNowMs) / 1000)) : null
+    const remainingSeconds = computeRemainingSeconds(effectiveEndMs, serverNowMs)
 
     if (statusData?.studentStatus === 'EXPIRED' || (remainingSeconds !== null && remainingSeconds <= 0)) {
       autosaveQueue?.cancel?.()
