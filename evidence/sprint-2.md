@@ -1260,3 +1260,24 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Phép kiểm & kết quả:**
   - `mvn -f backend/pom.xml clean test`: **192/192 PASS** (2/2 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
 - **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.02`** trước khi triển khai **`QZ-10.03`** (dùng đồng hồ server `serverNow > deadline + 5s` và trạng thái request đúng hạn của Quiz — xử lý cả khoảng trống `byQuiz` trước `lockById` — để mở chi tiết câu hỏi/lựa chọn/đáp án đúng cho Student sau mốc và ẩn hoàn toàn trước mốc).
+
+---
+
+## QZ-10.03 — Dùng đồng hồ server và trạng thái request của Quiz để mở chi tiết câu hỏi/đáp án cho Student
+
+- **Thời điểm:** 2026-11-26 16:53 (UTC+07:00)
+- **Nhánh:** `feature/quiz`
+- **Case / Step:** `QZ-10.03` (`plans/sprint-2/qz-10-quiz-results.md`, `Spec.md` QZ-10, AC-QZ-10, §9.3, `TC-QZ-10-01`)
+- **Phạm vi file xử lý:**
+  - `backend/src/main/java/com/learnclass/quiz/dto/ResultOptionResponse.java` & `ResultQuestionResponse.java` (mới): DTO chi tiết câu hỏi/lựa chọn (`id`, `content`, `selectedOptionId`, `correctOptionId`, `correct`, `options: [{ id, content, isCorrect }]`).
+  - `backend/src/main/java/com/learnclass/quiz/dto/AttemptResultResponse.java`: bổ sung `@JsonInclude(JsonInclude.Include.NON_NULL) List<ResultQuestionResponse> questions` để loại bỏ hoàn toàn khóa `"questions"` khỏi JSON khi `detailsUnlocked == false`.
+  - `backend/src/main/java/com/learnclass/quiz/QuizAttemptRepository.java`: bổ sung `findByQuizIdAndStatus(Long quizId, QuizAttemptStatus status)`.
+  - `backend/src/main/java/com/learnclass/quiz/QuizResultService.java`:
+    - `canStudentViewDetails(quiz, serverNow)`: chỉ mở chi tiết khi `serverNow > deadline + 5s` (so sánh `isAfter` chặt — đúng mốc `deadline + 5s` vẫn khóa) **VÀ** `!hasAnyInFlightTimelyRequestForQuiz(quiz)`.
+    - `hasAnyInFlightTimelyRequestForQuiz(quiz)`: kiểm cả `inFlightTracker.hasInFlightTimelyRequestForQuiz(quizId, deadline)` **lẫn** `inFlightTracker.hasInFlightTimelyRequestForAttempt(openAttempt.id, openAttempt.effectiveEndTime)` trên toàn bộ Attempt đang `IN_PROGRESS` của Quiz (đóng triệt để khoảng trống `byQuiz` trước `lockById` ghi nhận từ `QZ-07.02`).
+    - `buildQuestionBreakdown(attempt)`: tải batch không N+1 (3 truy vấn) và dựng danh sách câu hỏi/lựa chọn theo đúng `presentation_order` đã lưu của Attempt.
+  - `docs/api.md`: cập nhật đặc tả `GET /attempts/{id}` với điều kiện mở chi tiết Student và cấu trúc `questions`.
+  - `backend/src/test/java/com/learnclass/quiz/QuizResultIntegrationTest.java` (3/3 PASS): bổ sung `getAttemptResult_studentDetailUnlockBoundaryAndPreLockInFlightGating_TC_QZ_10_01` xác minh tại đúng mốc `Deadline + 5s` vẫn khóa, sau mốc khi còn request đúng hạn ở trạng thái pre-lock (`byAttempt` chưa `bindQuizId`) lẫn sau `bindQuizId` đều khóa (`questions == null`), sau khi request kết thúc mới mở đủ 3 câu với đáp án chọn & đáp án đúng, và xác minh qua HTTP thật sau khi `deadline` lùi về quá khứ.
+- **Phép kiểm & kết quả:**
+  - `mvn -f backend/pom.xml clean test`: **193/193 PASS** (3/3 `QuizResultIntegrationTest`, 0 failures, 0 errors — `BUILD SUCCESS`).
+- **Điều kiện để tiếp tục:** Chờ người phụ trách review và duyệt **`QZ-10.03`** trước khi triển khai **`QZ-10.04`** (mở chi tiết ngay cho Teacher chủ lớp khi Attempt đã `SUBMITTED` trên `GET /api/v1/attempts/{attemptId}` và bổ sung `GET /api/v1/quizzes/{quizId}/attempts` kèm lazy-read auto-submit cho danh sách lượt làm bài của Teacher).

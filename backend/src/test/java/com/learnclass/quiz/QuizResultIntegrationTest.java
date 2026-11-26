@@ -4,6 +4,8 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.Clazz;
+import com.learnclass.quiz.dto.AttemptResultResponse;
+import com.learnclass.quiz.dto.ResultQuestionResponse;
 import com.learnclass.user.AuthService;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
@@ -77,6 +79,12 @@ class QuizResultIntegrationTest {
 
     @Autowired
     private QuizAttemptRepository quizAttemptRepository;
+
+    @Autowired
+    private QuizResultService quizResultService;
+
+    @Autowired
+    private QuizAttemptInFlightTracker inFlightTracker;
 
     private String ownerTeacherToken;
     private String otherTeacherToken;
@@ -280,5 +288,86 @@ class QuizResultIntegrationTest {
         assertEquals(3, ((Number) studentReadExpired.getBody().get("totalQuestions")).intValue());
         assertEquals(0, new BigDecimal("0.00").compareTo(new BigDecimal(studentReadExpired.getBody().get("score").toString())));
         assertEquals(pastEnd3, Instant.parse((String) studentReadExpired.getBody().get("submitTime")));
+    }
+
+    @Test
+    void getAttemptResult_studentDetailUnlockBoundaryAndPreLockInFlightGating_TC_QZ_10_01() {
+        User student1 = userRepository.findByUsername("qz1002_s1").orElseThrow();
+
+        // Student 1 submits 2/3 correct (Q1=correct, Q2=correct, Q3=blank -> 6.67)
+        ResponseEntity<Map> s1Start = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(null, authHeaders(student1Token)), Map.class);
+        Long s1AttemptId = ((Number) s1Start.getBody().get("id")).longValue();
+        rest.exchange(
+                base() + "/attempts/" + s1AttemptId + "/submit",
+                HttpMethod.POST,
+                new HttpEntity<>(Map.of("answers", List.of(
+                        Map.of("questionId", q1.getId(), "optionId", q1Correct),
+                        Map.of("questionId", q2.getId(), "optionId", q2Correct)
+                )), authHeaders(student1Token)),
+                Map.class);
+
+        // Student 2 has an IN_PROGRESS attempt on the SAME quiz
+        ResponseEntity<Map> s2Start = rest.exchange(
+                base() + "/quizzes/" + quiz.getId() + "/attempts",
+                HttpMethod.POST, new HttpEntity<>(null, authHeaders(student2Token)), Map.class);
+        Long s2AttemptId = ((Number) s2Start.getBody().get("id")).longValue();
+        QuizAttempt s2Attempt = quizAttemptRepository.findById(s2AttemptId).orElseThrow();
+
+        Instant deadline = quiz.getDeadline();
+        Instant exactUnlockBoundary = deadline.plusSeconds(5);
+        Instant afterUnlock = deadline.plusSeconds(5).plus(1, ChronoUnit.MICROS);
+
+        // 1. At exact Deadline + 5s -> details STILL locked (questions == null)
+        AttemptResultResponse atExactBoundary = quizResultService.getAttemptResultAt(s1AttemptId, student1, exactUnlockBoundary);
+        assertFalse(atExactBoundary.detailsUnlocked());
+        assertNull(atExactBoundary.questions());
+
+        // 2. After Deadline + 5s, while Student 2 has a timely request tracked ONLY in byAttempt (pre-lock, bindQuizId NOT called!)
+        //    -> details MUST stay locked (closes QZ-07.02 byQuiz pre-lock visibility gap)
+        try (QuizAttemptInFlightTracker.Handle preLockTimely =
+                     inFlightTracker.track(s2AttemptId, s2Attempt.getEffectiveEndTime().plusSeconds(4))) {
+            AttemptResultResponse duringPreLock = quizResultService.getAttemptResultAt(s1AttemptId, student1, afterUnlock);
+            assertFalse(duringPreLock.detailsUnlocked());
+            assertNull(duringPreLock.questions());
+
+            // Also locked when bound to byQuiz
+            preLockTimely.bindQuizId(quiz.getId());
+            AttemptResultResponse duringBound = quizResultService.getAttemptResultAt(s1AttemptId, student1, afterUnlock);
+            assertFalse(duringBound.detailsUnlocked());
+            assertNull(duringBound.questions());
+        }
+
+        // 3. After timely request completes & past Deadline + 5s -> Student details UNLOCKED with full breakdown
+        AttemptResultResponse unlocked = quizResultService.getAttemptResultAt(s1AttemptId, student1, afterUnlock);
+        assertTrue(unlocked.detailsUnlocked());
+        assertNotNull(unlocked.questions());
+        assertEquals(3, unlocked.questions().size());
+
+        ResultQuestionResponse rq1 = unlocked.questions().get(0);
+        assertEquals(q1.getId(), rq1.id());
+        assertEquals(q1Correct, rq1.selectedOptionId());
+        assertEquals(q1Correct, rq1.correctOptionId());
+        assertTrue(rq1.correct());
+        assertEquals(4, rq1.options().size());
+        assertEquals(1, rq1.options().stream().filter(o -> o.isCorrect()).count());
+
+        ResultQuestionResponse rq3 = unlocked.questions().get(2);
+        assertEquals(q3.getId(), rq3.id());
+        assertNull(rq3.selectedOptionId());
+        assertNotNull(rq3.correctOptionId());
+        assertFalse(rq3.correct());
+
+        // 4. Live HTTP check: move quiz.deadline to 10s in the past -> HTTP GET returns detailsUnlocked=true & questions
+        Instant pastDeadline = Instant.now().minusSeconds(10).truncatedTo(ChronoUnit.MICROS);
+        jdbc.update("UPDATE quiz SET deadline = ? WHERE id = ?", Timestamp.from(pastDeadline), quiz.getId());
+        ResponseEntity<String> unlockedHttp = rest.exchange(
+                base() + "/attempts/" + s1AttemptId,
+                HttpMethod.GET, new HttpEntity<>(authHeaders(student1Token)), String.class);
+        assertEquals(HttpStatus.OK, unlockedHttp.getStatusCode());
+        assertTrue(unlockedHttp.getBody().contains("\"detailsUnlocked\":true"));
+        assertTrue(unlockedHttp.getBody().contains("\"questions\":["));
+        assertTrue(unlockedHttp.getBody().contains("\"isCorrect\":true"));
     }
 }

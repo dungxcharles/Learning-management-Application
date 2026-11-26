@@ -25,6 +25,8 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
 
     List<QuizAttempt> findByQuizIdOrderByStartTimeDescIdDesc(Long quizId);
 
+    List<QuizAttempt> findByQuizIdAndStatus(Long quizId, QuizAttemptStatus status);
+
     @Query("SELECT a FROM QuizAttempt a WHERE a.status = :status AND a.effectiveEndTime < :graceCutoff ORDER BY a.effectiveEndTime ASC, a.id ASC")
     List<QuizAttempt> findExpiredOpenAttempts(@Param("status") QuizAttemptStatus status,
                                               @Param("graceCutoff") Instant graceCutoff);
