@@ -65,6 +65,12 @@ docker compose ps        # chờ trạng thái "healthy" (container: learnclass-
 docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
 ```
 
+Tạo database test tách biệt cho `mvn test` (chỉ cần 1 lần, không làm mất dữ liệu dev trong DB `learnclass`; `schema.sql` sẽ tự áp dụng khi chạy test):
+
+```bash
+docker exec -i learnclass-postgres psql -U learnclass -d postgres -c "CREATE DATABASE learnclass_test;"
+```
+
 ### Bước 2 — Chạy Backend (terminal 1)
 
 ```bash

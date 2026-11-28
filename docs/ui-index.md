@@ -28,7 +28,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tiêu đề trang kèm nút quay lại và hành động | `components/PageHeader.jsx` | `default` (PageHeader) | `{ title, subtitle, onBack, backTo, actions, className }` | FE-VIS-01.04 |
 | Dải tab ngang kèm gạch chân accent | `components/TabStrip.jsx` | `default` (TabStrip) | `{ tabs, activeTab, onChange, className }` | FE-VIS-01.04 |
 | Chip hiển thị tệp đính kèm | `components/FileChip.jsx` | `default` (FileChip) | `{ filename, size, onRemove, onDownload, className }` | FE-VIS-01.04 |
-| Huy hiệu trạng thái chữ kết hợp màu token | `components/StatusBadge.jsx` | `default` (StatusBadge) | `{ status, className }` | FE-VIS-01.04 |
+| Huy hiệu trạng thái chữ kết hợp màu token | `components/StatusBadge.jsx` | `default` (StatusBadge) | `{ status, className }` | FE-VIS-01.04, QZ-04.05 |
 | Theo dõi phần tử vào khung nhìn | `hooks/useInView.js` | `useInView` | `({ threshold, once, rootMargin })` | FE-SET-01.05 |
 | Kiểm tra tùy chọn giảm chuyển động | `hooks/usePrefersReducedMotion.js` | `usePrefersReducedMotion` | — | FE-SET-01.05 |
 | Đặt tiêu đề tab trình duyệt | `hooks/useDocumentTitle.js` | `useDocumentTitle` | `(title)` | FE-SET-01.05 |
@@ -64,9 +64,11 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tab Tài liệu lớp học | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | FE-VIS-02.03 |
 | Danh sách/bảng tài liệu | `components/DocumentList.jsx` | `default` (DocumentList) | `documentService`, `useToast` | DOC-02.03, DOC-03.04 |
 | Menu thao tác tài liệu | `components/DocumentRowMenu.jsx` | `default` (DocumentRowMenu) | callback từ `DocumentList` | DOC-03.04, DOC-04.04, DOC-05.03 |
-| Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService` | FE-VIS-04.01 |
-| Giao diện làm Quiz có đồng hồ/autosave | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService` | FE-VIS-04.02 |
-| Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService` | FE-VIS-04.03 |
+| Tab Danh sách và quản lý Quiz | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService`, `quizResultAdapter` | FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-10.05, Quiz cleanup, Quiz UX |
+| Giao diện làm Quiz có đồng hồ/autosave và lưới điều hướng câu | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService`, `quizAutosaveQueue`, `quizDraftStorage`, `quizSubmitSnapshot`, `quizTimer` | FE-VIS-04.02, QZ-04.05, QZ-05.04, QZ-06.03..05, QZ-08.05..06, QZ-07.01, QZ-07.05, QZ-10.05, Quiz UX |
+| Ảnh chụp nộp bài, đối chiếu mất phản hồi & mục điều hướng câu Quiz | `components/class/quizSubmitSnapshot.js` | `countUnansweredQuestions`, `buildQuestionNavItems`, `buildSubmitSnapshot`, `executeManualSubmit`, `isLostResponseError`, `reconcileAttemptStatusAfterSubmit` | `quizDraftStorage`, `quizTimer` | QZ-08.05, QZ-08.06, QZ-07.05, Quiz UX |
+| Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService`, `quizResultAdapter` | FE-VIS-04.03, QZ-10.05, Quiz cleanup |
+| Bộ chuyển đổi kết quả, định dạng điểm gọn & GMT+7 cho Quiz | `components/class/quizResultAdapter.js` | `adaptAttemptResult`, `adaptTeacherAttemptRow`, `formatCompactScore`, `formatDateTimeGmt7`, `createRequestGuard`, `formatAttemptScoreCell`, `getOptionReviewNote` | — | QZ-10.05, Quiz cleanup |
 | Tab Danh sách và nộp bài Assignment | `components/class/AssignmentsTab.jsx` | `default` (AssignmentsTab) | `assignmentService` | FE-VIS-03.01 |
 | Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-VIS-03.04 |
 | Tab Danh sách học sinh (Teacher) | `components/class/MembersTab.jsx` | `default` (MembersTab) | `classService` | FE-VIS-02.04 |
@@ -82,7 +84,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tài khoản & Phiên | `services/authService.js` | `login`, `demoLogin`, `register`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 409 | FE-SET-01.06 |
 | Lớp học | `services/classService.js` | `getClasses`, `getClassById`, `createClass`, `updateClass`, `joinClass`, `deleteClass`, `getMembers`, `removeMember`, `leaveClass` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
 | Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument`, `openDocument` | 400, 401, 403, 404, 413 | DOC-01..DOC-05 |
-| Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `updateQuiz`, `publishQuiz`, `deleteQuiz`, `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
+| Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `getQuestions`, `saveQuestions`, `updateQuiz`, `publishQuiz`, `deleteQuiz`, `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getAttemptResult`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-06.03, QZ-08.05, QZ-10.05 |
 | Bài tập | `services/assignmentService.js` | `getAssignments`, `getAssignmentById`, `createAssignment`, `updateAssignment`, `publishAssignment`, `deleteAssignment`, `getSubmissions`, `submitAssignment`, `gradeSubmission`, `downloadSubmission` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
 | Tiến độ | `services/progressService.js` | `getProgressItems`, `getItemProgress` | 401, 403, 404 | FE-SET-01.06 |
 | In-memory DB | `mock/db.js` | `mockDb.get`, `mockDb.reset` | — | FE-SET-01.06 |
@@ -99,7 +101,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Xác thực & Hồ sơ | `constants/strings.js` | `STRINGS.auth` | FE-SET-01.02 |
 | Lớp học | `constants/strings.js` | `STRINGS.classes` | FE-SET-01.02 |
 | Tài liệu | `constants/strings.js` | `STRINGS.documents` | FE-SET-01.02 |
-| Quiz | `constants/strings.js` | `STRINGS.quizzes` | FE-SET-01.02 |
+| Quiz | `constants/strings.js` | `STRINGS.quizzes` | FE-SET-01.02, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-06.04, QZ-08.05, QZ-10.05 |
 | Bài tập | `constants/strings.js` | `STRINGS.assignments` | FE-SET-01.02 |
 | Tiến độ | `constants/strings.js` | `STRINGS.progress` | FE-SET-01.02 |
 | Hệ thống | `constants/strings.js` | `STRINGS.system` | FE-SET-01.02 |

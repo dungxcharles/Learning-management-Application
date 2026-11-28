@@ -11,7 +11,7 @@ export default function StatusBadge({ status, className = '' }) {
   const lower = s.toLowerCase()
   if (['published', 'graded', 'completed'].includes(lower)) {
     variant = 'success'
-  } else if (['not started', 'not submitted', 'to complete'].includes(lower)) {
+  } else if (['not started', 'not submitted', 'to complete', 'waiting for submission'].includes(lower)) {
     variant = 'warning'
   } else if (['expired', 'missing', 'not completed'].includes(lower)) {
     variant = 'danger'
