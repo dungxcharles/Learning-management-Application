@@ -1,10 +1,12 @@
 package com.learnclass.quiz;
 
+import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.quiz.dto.CreateQuizRequest;
 import com.learnclass.quiz.dto.QuestionOptionRequest;
 import com.learnclass.quiz.dto.QuestionRequest;
@@ -73,10 +75,17 @@ public class QuizService {
         List<Quiz> quizzes;
         if (owner) {
             quizzes = quizRepository.findByClassIdOrderByCreatedAtDescIdDesc(classId);
-        } else if (isStudentMember(classId, user)) {
-            quizzes = quizRepository.findByClassIdAndStatusOrderByCreatedAtDescIdDesc(classId, QuizStatus.PUBLISHED);
         } else {
-            throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền xem danh sách Quiz của lớp này");
+            ClassMember membership = classMemberRepository.findByClassIdAndStudentId(classId, user.getId())
+                    .filter(m -> user.getRole() == Role.STUDENT)
+                    .orElseThrow(() -> new BusinessException(403, "FORBIDDEN",
+                            "Bạn không có quyền xem danh sách Quiz của lớp này"));
+            quizzes = quizRepository.findByClassIdAndStatusOrderByCreatedAtDescIdDesc(classId, QuizStatus.PUBLISHED);
+            // CL-06.02 (§5.5, U-08): ẩn Quiz đã đóng TRƯỚC thời điểm Student vào lớp.
+            Instant joinedAt = membership.getJoinedAt();
+            quizzes = quizzes.stream()
+                    .filter(q -> EligibilityPolicy.isEligible(joinedAt, q.getDeadline()))
+                    .toList();
         }
         if (quizzes.isEmpty()) {
             return List.of();
@@ -137,6 +146,14 @@ public class QuizService {
         if (isStudentMember(clazz.getId(), user)) {
             if (quiz.getStatus() != QuizStatus.PUBLISHED) {
                 throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
+            }
+            ClassMember membership = classMemberRepository.findByClassIdAndStudentId(clazz.getId(), user.getId())
+                    .orElseThrow(() -> new BusinessException(403, "FORBIDDEN",
+                            "Bạn không có quyền truy cập Quiz này"));
+            // CL-06.03 (§5.5): link trực tiếp không lách được điều kiện CL-06 — cùng
+            // errorCode/message với QZ-04 (start attempt) qua quizNotEligible().
+            if (!EligibilityPolicy.isEligible(membership.getJoinedAt(), quiz.getDeadline())) {
+                throw quizNotEligible();
             }
             long questionCount = questionRepository.countByQuizId(quiz.getId());
             QuizAttempt attempt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId()).orElse(null);
@@ -378,6 +395,17 @@ public class QuizService {
     }
 
     // ================= helpers =================
+
+    /**
+     * CL-06.03 — Quiz đã đóng trước thời điểm Student vào lớp: một nguồn duy nhất cho
+     * errorCode/message, dùng chung với QZ-04 (start attempt) để mọi route trả giống nhau.
+     */
+    static final String QUIZ_NOT_ELIGIBLE_CODE = "QUIZ_NOT_ELIGIBLE";
+    static final String QUIZ_NOT_ELIGIBLE_MESSAGE = "Bạn tham gia lớp sau hạn nộp của Quiz này";
+
+    static BusinessException quizNotEligible() {
+        return new BusinessException(403, QUIZ_NOT_ELIGIBLE_CODE, QUIZ_NOT_ELIGIBLE_MESSAGE);
+    }
 
     /** Ma trận §4.2: Tạo/Sửa/Xóa/Giao Quiz — chỉ Teacher chủ lớp. */
     private static void requireOwner(Clazz clazz) {

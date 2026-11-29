@@ -1443,3 +1443,27 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.15s)
 - **Điều kiện tiếp tục:** Sẵn sàng để người phụ trách tự commit. Dừng tại đây, không bắt đầu task mới.
+
+## CL-06 — Lọc Quiz theo thời điểm tham gia lớp (backend)
+
+- **Thời điểm:** 2026-11-29 23:33 (UTC+07:00)
+- **Nhánh:** `feature/class-management` (không chạy lệnh `git`; người giao việc tự commit)
+- **Case / step đã làm:** `CL-06` / `CL-06.01`, `CL-06.02`, `CL-06.03` (backend phía Quiz). Không làm `CL-06.04` (cần AS-02/AS-03) và `CL-06.05` (LP Sprint 3 — chỉ bàn giao giấy).
+- **Đầu ra:**
+  - `backend/src/main/java/com/learnclass/common/EligibilityPolicy.java` (mới): `isEligible(joinedAt, deadline)` — tiêu chí dùng chung duy nhất `joined_at <= deadline` (§5.5, U-08) cho danh sách, chi tiết, start attempt và LP-01..LP-03 sau này.
+  - `QuizService.listByClass` (CL-06.02): Student chỉ thấy `PUBLISHED` và ẩn Quiz có `deadline < joined_at`; Teacher giữ nguyên (thấy cả DRAFT + Quiz đã đóng).
+  - `QuizService.getDetail` (CL-06.03): Student vào muộn mở trực tiếp Quiz đã đóng → `403 QUIZ_NOT_ELIGIBLE`, message "Bạn tham gia lớp sau hạn nộp của Quiz này" — cùng nguồn `QuizService.quizNotEligible()` với QZ-04.
+  - `QuizAttemptService.lockStartContext` (QZ-04): thay điều kiện inline bằng `EligibilityPolicy` + `QuizService.quizNotEligible()` — hành vi không đổi.
+  - `docs/api.md`: bổ sung 1 câu cho `GET /classes/{id}/quizzes` và `GET /quizzes/{id}` mô tả lọc/403 theo CL-06 (response shape không đổi).
+- **Bàn giao giấy CL-06.01 → LP-01..LP-03 (Sprint 3):** thống kê tiến độ phải gọi `EligibilityPolicy.isEligible(joinedAt, currentDeadline)` với deadline HIỆN HÀNH (tự tính lại khi QZ-11/AS-09 đổi hạn hợp lệ) và loại Student vào muộn khỏi mẫu số "Cần hoàn thành".
+- **Test đã chạy:** `QuizLateJoinAccessIntegrationTest` (8 test mới, RANDOM_PORT + TestRestTemplate): late student list ẩn Quiz đã đóng + vẫn thấy Quiz còn hạn; early student vẫn thấy Quiz đã đóng; biên `joined_at == deadline` vẫn eligible; chi tiết Quiz đã đóng → 403 cùng errorCode/message với start attempt; chi tiết Quiz còn hạn → 200; Teacher list (3 Quiz gồm DRAFT) và chi tiết giữ nguyên.
+- **Kết quả:**
+  - `mvn -q -Dtest=QuizLateJoinAccessIntegrationTest test`: **8/8 PASS**.
+  - `mvn clean test` lượt 1: **202/202 PASS** (0 failures, 0 errors, `BUILD SUCCESS`).
+  - `mvn test` lượt 2 liên tiếp: **202/202 PASS** (0 failures, 0 errors, `BUILD SUCCESS`).
+- **Môi trường:** Docker Desktop tắt đầu phiên → đã bật lại (chỉ DB test); `learnclass_test` chưa tồn tại → tạo bằng đúng lệnh trong `README.md` (`CREATE DATABASE learnclass_test;`). Không start/restart backend 8080/5173.
+- **Chưa chạy:**
+  - `TC-CL-06-01` / `TC-CL-06-02`: cần Assignment (AS-02/AS-03) và thống kê LP → case `CL-06` **còn mở**.
+  - `CL-06.04` (quyền nộp Assignment + tài liệu): chờ AS-02/AS-03; DOC-03 đã đúng quyền tải tài liệu, không đổi.
+  - `CL-06.05`: LP-01..LP-03 (Sprint 3) — đã ghi bàn giao giấy ở trên.
+  - Frontend: không đụng file FE (backend lọc đủ) → không chạy `npm run test:quiz`; hiển thị 403 khi mở link trực tiếp chưa nghiệm thu trình duyệt (chờ người duyệt).
