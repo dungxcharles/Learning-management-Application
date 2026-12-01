@@ -7,6 +7,7 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.quiz.dto.AttemptOptionResponse;
 import com.learnclass.quiz.dto.AttemptQuestionResponse;
 import com.learnclass.quiz.dto.QuizAttemptResponse;
@@ -445,8 +446,8 @@ public class QuizAttemptService {
         if (quiz.getStatus() != QuizStatus.PUBLISHED) {
             throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
         }
-        if (quiz.getDeadline() != null && member.getJoinedAt().isAfter(quiz.getDeadline())) {
-            throw new BusinessException(403, "QUIZ_NOT_ELIGIBLE", "Bạn tham gia lớp sau hạn nộp của Quiz này");
+        if (!EligibilityPolicy.isEligible(member.getJoinedAt(), quiz.getDeadline())) {
+            throw QuizService.quizNotEligible();
         }
         return new LockedStartContext(quiz, member);
     }
