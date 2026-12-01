@@ -25,3 +25,9 @@
 
 - Nhánh `feature/docs`, một worker. Tách nội dung AS-07 khỏi `evidence/sprint-2.md` sang evidence Sprint 3, giữ kết quả AS-01–06 và lịch sử nghiệm thu; cập nhật liên kết và Next action trong `CURRENT.md`.
 - Kiểm tra tài liệu và `git diff --check`; không chạy test ứng dụng vì phiên này chỉ sắp xếp bàn giao. Next action của phần rà: chờ quyết định xử lý phép kiểm mục 2 đang lỗi, sau đó tiếp tục theo thứ tự đã giao.
+
+## Rà AS-01 đến AS-07 — mục 2 đã xử lý xong (2026-12-01 23:34 UTC+07:00)
+
+- Nhánh `feature/assignments` (commit `1cac2eb`), một worker. Mục 2 (`AS-05.03`, `AS-06.02`) đã **ĐẠT**: nguyên nhân đỏ là lỗi harness test (`@SpyBean` trên Spring Data JDK proxy → `callRealMethod()` ném `MockitoException: Cannot call abstract real method`), không phải bug ứng dụng; đã thay bằng query JPQL tương đương qua `EntityManager` và chờ upload commit xong trước teardown (hết FK/rác). Chi tiết: [Sprint 2](sprint-2.md#rà-assignment--mục-2-xử-lý-xong-test-xanh-2026-12-01-2334-utc0700).
+- Kiểm toàn bộ: `mvn clean test` **242/242 PASS** và `mvn test` **242/242 PASS** (hai lượt liên tiếp, `BUILD SUCCESS`, `learnclass_test` sạch 0 dòng sau mỗi lượt); FE `test:documents` **4/4**, `test:quiz` **43/43**, `build` **PASS**. Cách chạy: JDK 17 (máy mặc định Java 25) hoặc thêm `-DargLine="-Dnet.bytebuddy.experimental=true"`.
+- Mục 3–6: **Chưa chạy — chờ người giao việc gửi danh sách mục 3–6** (không được lưu trong repo). Browser acceptance "gửi lại sau lỗi tạm thời / tải phiên bản file mới": chưa chạy (cần server người dùng). Giữ nguyên kết quả nghiệm thu AS-07 của phiên trước như lịch sử.

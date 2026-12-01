@@ -29,6 +29,7 @@ import java.sql.Connection;
 import javax.sql.DataSource;
 import java.util.concurrent.atomic.AtomicReference;
 import org.springframework.web.multipart.MultipartFile;
+import jakarta.persistence.EntityManager;
 import java.time.Instant;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
@@ -55,6 +56,7 @@ class SubmissionIntegrationTest {
     @Autowired SubmissionGradeCoordinator gradeCoordinator;
     @Autowired SubmissionProcessingRegistry processing;
     @Autowired DataSource dataSource;
+    @Autowired EntityManager em;
     User teacher, student, outsider;
     Clazz clazz;
     Assignment assignment;
@@ -407,15 +409,24 @@ class SubmissionIntegrationTest {
             storing.countDown(); assertTrue(allowCommit.await(20, TimeUnit.SECONDS)); return invocation.callRealMethod();
         }).when(storage).store(any(), eq(AllowedType.AS));
         ExecutorService pool = Executors.newFixedThreadPool(3);
+        Future<ResponseEntity<Map>> upload = null;
         try {
-            Future<ResponseEntity<Map>> upload = pool.submit(() -> submit(studentToken, "first.pdf", "application/pdf", new byte[]{1, 2}));
+            upload = pool.submit(() -> submit(studentToken, "first.pdf", "application/pdf", new byte[]{1, 2}));
             assertTrue(storing.await(10, TimeUnit.SECONDS));
             doAnswer(invocation -> {
-                Object emptyBeforeCommit = invocation.callRealMethod();
+                // Spring Boot spies a Spring Data JDK proxy with delegatesTo(...), so callRealMethod()
+                // is unavailable; run the equivalent read in the request thread/transaction instead.
+                Object emptyBeforeCommit = em.createQuery(
+                                "select s from Submission s where s.assignmentId = :aid and s.studentId = :sid", Submission.class)
+                        .setParameter("aid", assignment.getId()).setParameter("sid", student.getId())
+                        .getResultList().stream().findFirst();
                 studentRead.countDown(); assertTrue(allowResponses.await(20, TimeUnit.SECONDS)); return emptyBeforeCommit;
             }).when(submissions).findByAssignmentIdAndStudentId(assignment.getId(), student.getId());
             doAnswer(invocation -> {
-                Object emptyBeforeCommit = invocation.callRealMethod();
+                Object emptyBeforeCommit = em.createQuery(
+                                "select s from Submission s where s.assignmentId = :aid", Submission.class)
+                        .setParameter("aid", assignment.getId())
+                        .getResultList();
                 teacherRead.countDown(); assertTrue(allowResponses.await(20, TimeUnit.SECONDS)); return emptyBeforeCommit;
             }).when(submissions).findByAssignmentId(assignment.getId());
             Future<ResponseEntity<Map>> studentView = pool.submit(() -> readAssignment(studentToken));
@@ -438,7 +449,13 @@ class SubmissionIntegrationTest {
                     HttpMethod.GET, new HttpEntity<>(headers), Map[].class).getBody();
             assertEquals("SUBMITTED", after[0].get("status"));
             assertEquals("first.pdf", after[0].get("filename"));
-        } finally { allowCommit.countDown(); allowResponses.countDown(); pool.shutdownNow(); }
+        } finally {
+            allowCommit.countDown(); allowResponses.countDown();
+            // Wait for the in-flight transaction to commit before teardown deletes rows,
+            // otherwise the FK submission_assignment_id_fkey can fail and leave leftovers.
+            if (upload != null) { try { upload.get(20, TimeUnit.SECONDS); } catch (Exception ignored) { } }
+            pool.shutdownNow();
+        }
     }
 
     @Test void pendingOnTimeFirstUploadShowsProcessingThenSubmitted() throws Exception {
