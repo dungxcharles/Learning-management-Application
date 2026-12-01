@@ -9,10 +9,30 @@ import FileChip from '../FileChip.jsx'
 import AttachButton from '../AttachButton.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import AssetImage from '../AssetImage.jsx'
-import AssignmentGradingView from './AssignmentGradingView.jsx'
+import AssignmentSubmissionsView from './AssignmentSubmissionsView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
+
+function gmt7Parts(iso) {
+  if (!iso) return { date: '', time: '' }
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+  }).formatToParts(new Date(iso)).map(({ type, value }) => [type, value]))
+  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` }
+}
+
+function displayGmt7(iso) {
+  const { date, time } = gmt7Parts(iso)
+  return date ? `${date.split('-').reverse().join('/')} ${time} GMT+7` : STRINGS.assignments.noDeadline
+}
+
+function studentStatusLabel(status) {
+  const badges = STRINGS.assignments.badges
+  return ({ NOT_SUBMITTED: badges.notSubmitted, PROCESSING: badges.processing,
+    MISSING: badges.missing, SUBMITTED: badges.submitted, GRADED: badges.graded })[status] || null
+}
 
 /**
  * AssignmentsTab — ui-spec §6.7, FE-VIS-03 (mockup 03, 04, 06)
@@ -37,6 +57,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [existingAttachment, setExistingAttachment] = useState('')
   const [formLoading, setFormLoading] = useState(false)
   const [formError, setFormError] = useState('')
+  const [attachmentError, setAttachmentError] = useState('')
 
   // Teacher Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -51,10 +72,10 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const loadAssignments = async () => {
     try {
       setLoading(true)
-      const data = await assignmentService.getAssignments(classId)
+      const data = await assignmentService.listAssignments(classId)
       setAssignments(data)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load assignments.' })
+      showToast({ type: 'error', message: STRINGS.assignments.loadFailed })
     } finally {
       setLoading(false)
     }
@@ -64,31 +85,52 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     loadAssignments()
   }, [classId])
 
+  // Refresh from server time rather than relying on the device clock, including
+  // while another request is completing an on-time submission.
+  useEffect(() => {
+    if (view !== 'student-detail' || !selectedAs?.id || submitLoading) return undefined
+    const id = selectedAs.id
+    let active = true
+    const timer = window.setInterval(async () => {
+      try {
+        const updated = await assignmentService.readAssignment(id)
+        if (active) setSelectedAs((current) => current?.id === id ? updated : current)
+      } catch { /* Keep the last known state; normal actions report errors. */ }
+    }, 3000)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [view, selectedAs?.id, submitLoading])
+
   // Open Teacher Editor (Mockup 03)
   const handleOpenCreate = () => {
     setEditingAs(null)
     setFormTitle('')
     setFormInstructions('')
-    const d = new Date(Date.now() + 7 * 24 * 3600 * 1000)
-    setDeadlineDate(d.toISOString().slice(0, 10))
-    setDeadlineTime('23:59')
+    setDeadlineDate('')
+    setDeadlineTime('')
     setAttachmentFile(null)
     setExistingAttachment('')
     setFormError('')
+    setAttachmentError('')
     setView('editor')
   }
 
-  const handleOpenEdit = (as) => {
-    setEditingAs(as)
-    setFormTitle(as.title)
-    setFormInstructions(as.instructions || '')
-    const d = new Date(as.deadline)
-    setDeadlineDate(d.toISOString().slice(0, 10))
-    setDeadlineTime(d.toTimeString().slice(0, 5))
-    setAttachmentFile(null)
-    setExistingAttachment(as.attachmentFilename || '')
-    setFormError('')
-    setView('editor')
+  const handleOpenEdit = async (as) => {
+    try {
+      const draft = await assignmentService.readAssignment(as.id)
+      setEditingAs(draft)
+      setFormTitle(draft.title)
+      setFormInstructions(draft.instructions || '')
+      const local = gmt7Parts(draft.deadline)
+      setDeadlineDate(local.date)
+      setDeadlineTime(local.time)
+      setAttachmentFile(null)
+      setExistingAttachment(draft.attachmentFilename || '')
+      setFormError('')
+      setAttachmentError('')
+      setView('editor')
+    } catch {
+      showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+    }
   }
 
   const handleSaveAssignment = async (e) => {
@@ -100,12 +142,17 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       return
     }
 
-    if (!deadlineDate || !deadlineTime) {
-      setFormError('Deadline date and time are required.')
+    if (attachmentError) {
+      setFormError(attachmentError)
       return
     }
 
-    const isoDeadline = new Date(`${deadlineDate}T${deadlineTime}:00`).toISOString()
+    if (Boolean(deadlineDate) !== Boolean(deadlineTime)) {
+      setFormError(STRINGS.assignments.deadlineIncomplete)
+      return
+    }
+
+    const isoDeadline = deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
 
     setFormLoading(true)
     try {
@@ -115,20 +162,63 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         deadline: isoDeadline,
       }
 
-      if (editingAs) {
-        await assignmentService.updateAssignment(editingAs.id, payload, attachmentFile)
-        showToast({ type: 'success', message: 'Assignment updated successfully.' })
-      } else {
-        await assignmentService.createAssignment(classId, payload, attachmentFile)
-        showToast({ type: 'success', message: 'Assignment created successfully.' })
-      }
+      if (editingAs) await assignmentService.saveDraft(editingAs.id, payload, attachmentFile)
+      else await assignmentService.createDraft(classId, payload, attachmentFile)
+      showToast({ type: 'success', message: STRINGS.assignments.saveDraftSuccess })
       setView('list')
       loadAssignments()
     } catch (err) {
-      setFormError(err.message || 'Failed to save assignment.')
+      const field = Object.keys(err.fieldErrors || {})[0]
+      setFormError(field === 'title' ? STRINGS.assignments.errors.titleInvalid
+        : field === 'instructions' ? (formInstructions.trim() ? STRINGS.assignments.errors.instructionsTooLong : STRINGS.assignments.errors.instructionsRequired)
+          : field === 'file' ? (err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded : STRINGS.assignments.errors.fileTypeInvalid)
+            : STRINGS.assignments.saveFailed)
     } finally {
       setFormLoading(false)
     }
+  }
+
+  const handlePublish = async () => {
+    setFormError('')
+    if (!formTitle.trim()) { setFormError(STRINGS.assignments.errors.titleRequired); return }
+    if (attachmentError) { setFormError(attachmentError); return }
+    if (Boolean(deadlineDate) !== Boolean(deadlineTime)) { setFormError(STRINGS.assignments.deadlineIncomplete); return }
+    setFormLoading(true)
+    try {
+      const deadline = deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
+      const saved = await assignmentService.saveDraft(editingAs.id, { title: formTitle.trim(), instructions: formInstructions.trim(), deadline }, attachmentFile)
+      setExistingAttachment(saved.attachmentOriginalName || '')
+      setAttachmentFile(null)
+      await assignmentService.publishDraft(editingAs.id)
+      showToast({ type: 'success', message: STRINGS.assignments.publishSuccess })
+      setView('list')
+      loadAssignments()
+    } catch (err) {
+      const field = Object.keys(err.fieldErrors || {})[0]
+      setFormError(field === 'instructions' ? STRINGS.assignments.errors.instructionsRequired
+        : field === 'deadline' ? STRINGS.assignments.errors.deadlineFuture
+          : field === 'title' ? STRINGS.assignments.errors.titleInvalid
+            : field === 'file' ? STRINGS.assignments.errors.fileTypeInvalid : STRINGS.assignments.publishFailed)
+    } finally {
+      setFormLoading(false)
+    }
+  }
+
+  const handleOpenStudent = async (as) => {
+    try {
+      setSelectedAs(await assignmentService.readAssignment(as.id))
+      setSubmissionFile(null)
+      setSubmitError('')
+      setShowReplaceConfirm(false)
+      setView('student-detail')
+    } catch {
+      showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+    }
+  }
+
+  const handleDownloadAttachment = async (as) => {
+    try { await assignmentService.downloadAssignmentAttachment(as) }
+    catch { showToast({ type: 'error', message: STRINGS.assignments.downloadFailed }) }
   }
 
   const handleDeleteConfirm = async () => {
@@ -147,50 +237,34 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }
 
   // Student submit flow
-  const handleStudentFileSelect = (e) => {
-    const file = e.target.files[0]
-    if (!file) return
-
-    // 10 MB limit (Spec §5.3, FE-D-09)
-    if (file.size > 10 * 1024 * 1024) {
-      setSubmitError('File exceeds 10 MB limit.')
-      return
-    }
-
-    const name = file.name.toLowerCase()
-    if (!name.endsWith('.pdf') && !name.endsWith('.docx')) {
-      setSubmitError(STRINGS.assignments.errors.fileTypeInvalid)
-      return
-    }
-
-    setSubmissionFile(file)
-    setSubmitError('')
-  }
-
   const handleStudentSubmit = async () => {
-    if (!submissionFile) {
+    if (submitError || !submissionFile) {
+      if (submitError) return
       setSubmitError(STRINGS.assignments.errors.fileRequired)
       return
     }
-
-    // Check if replacing existing submission
-    if (selectedAs?.studentSubmission && !showReplaceConfirm) {
+    const replacing = Boolean(selectedAs.studentSubmission)
+    if (replacing && !showReplaceConfirm) {
       setShowReplaceConfirm(true)
       return
     }
-
     setSubmitLoading(true)
     try {
-      await assignmentService.submitAssignment(selectedAs.id, submissionFile)
-      showToast({ type: 'success', message: STRINGS.assignments.submitSuccess })
+      const submitted = await assignmentService.submitAssignmentFile(selectedAs.id, submissionFile)
+      setSelectedAs((current) => ({ ...current, studentStatus: 'SUBMITTED', studentSubmission: {
+        id: submitted.id, filename: submitted.originalFileName, submittedAt: submitted.submittedAt,
+        grade: submitted.score, feedback: submitted.feedback,
+      } }))
+      showToast({ type: 'success', message: replacing ? STRINGS.assignments.replaceSuccess : STRINGS.assignments.submitSuccess })
       setShowReplaceConfirm(false)
       setSubmissionFile(null)
-      // Reload assignment detail
-      const refreshed = await assignmentService.getAssignmentById(selectedAs.id)
-      setSelectedAs(refreshed)
       loadAssignments()
     } catch (err) {
-      setSubmitError(err.message || 'Failed to submit work.')
+      setSubmitError(err.code === 'DEADLINE_EXCEEDED' ? STRINGS.assignments.errors.deadlinePassed
+        : err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded
+          : err.fieldErrors?.file ? STRINGS.assignments.errors.fileTypeInvalid
+            : replacing ? STRINGS.assignments.replaceFailed : STRINGS.assignments.submitFailed)
+      setShowReplaceConfirm(false)
     } finally {
       setSubmitLoading(false)
     }
@@ -199,7 +273,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   // 1. TEACHER GRADING VIEW (mockup 06)
   if (view === 'grading' && selectedAsId) {
     return (
-      <AssignmentGradingView
+      <AssignmentSubmissionsView
         assignmentId={selectedAsId}
         onBack={() => {
           setView('list')
@@ -212,10 +286,11 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   // 2. TEACHER CREATE / EDIT FORM (mockup 03)
   if (view === 'editor') {
+    const readOnly = editingAs?.status === 'PUBLISHED'
     return (
       <div>
         <PageHeader
-          title={editingAs ? 'Edit assignment' : 'New assignment'}
+          title={editingAs ? STRINGS.assignments.editBtn : STRINGS.assignments.newDraftTitle}
           onBack={() => setView('list')}
         />
 
@@ -223,7 +298,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
           <form className="form-horizontal" onSubmit={handleSaveAssignment}>
             <div className="form-horizontal-row">
               <label htmlFor="as-title" className="form-horizontal-label">
-                Title *
+                {STRINGS.assignments.assignmentTitleLabel} *
               </label>
               <div className="form-horizontal-control">
                 <input
@@ -232,7 +307,8 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   className="form-input"
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
-                  placeholder="e.g. Essay on Systems Architecture"
+                  placeholder={STRINGS.assignments.titlePlaceholder}
+                  disabled={readOnly || formLoading}
                   required
                 />
               </div>
@@ -240,7 +316,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
             <div className="form-horizontal-row">
               <label htmlFor="as-instructions" className="form-horizontal-label">
-                Instructions
+                {STRINGS.assignments.instructionsLabel}
               </label>
               <div className="form-horizontal-control">
                 <textarea
@@ -249,13 +325,14 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   style={{ minHeight: '100px', resize: 'vertical' }}
                   value={formInstructions}
                   onChange={(e) => setFormInstructions(e.target.value)}
-                  placeholder="Explain requirements, guidelines, deliverables..."
+                  placeholder={STRINGS.assignments.instructionsPlaceholder}
+                  disabled={readOnly || formLoading}
                 />
               </div>
             </div>
 
             <div className="form-horizontal-row">
-              <label className="form-horizontal-label">Deadline *</label>
+              <label className="form-horizontal-label">{STRINGS.assignments.deadlineOptional}</label>
               <div className="form-horizontal-control">
                 <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -266,7 +343,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineDate}
                       onChange={(e) => setDeadlineDate(e.target.value)}
-                      required
+                      disabled={readOnly || formLoading}
                     />
                   </div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -277,7 +354,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineTime}
                       onChange={(e) => setDeadlineTime(e.target.value)}
-                      required
+                      disabled={readOnly || formLoading}
                     />
                   </div>
                 </div>
@@ -286,7 +363,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
             <div className="form-horizontal-row">
               <label htmlFor="as-attachment" className="form-horizontal-label">
-                Attachment
+                {STRINGS.assignments.attachmentLabel}
               </label>
               <div className="form-horizontal-control" style={{ flex: 1, width: '100%' }}>
                 <AttachButton
@@ -294,14 +371,21 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   file={attachmentFile}
                   existingFileName={existingAttachment}
                   onSelect={(file) => setAttachmentFile(file)}
-                  onRemove={() => {
-                    setAttachmentFile(null)
-                    setExistingAttachment('')
+                  onValidationChange={(message) => {
+                    const key = Object.keys(STRINGS.documents.errors).find((k) => STRINGS.documents.errors[k] === message)
+                    const translated = message ? (STRINGS.assignments.errors[key] || STRINGS.assignments.errors.fileTypeInvalid) : ''
+                    setAttachmentError(translated)
+                    setFormError(translated)
                   }}
-                  accept=".pdf,.docx,.txt"
+                  onRemove={attachmentFile ? () => {
+                    setAttachmentFile(null)
+                    setAttachmentError('')
+                    setFormError('')
+                  } : undefined}
+                  accept=".pdf,.docx"
                   maxSizeMB={10}
-                  helper="Attach reference instructions or rubric (PDF, DOCX up to 10 MB)."
-                  disabled={formLoading}
+                  helper={STRINGS.assignments.fileHint}
+                  disabled={readOnly || formLoading}
                 />
               </div>
             </div>
@@ -315,21 +399,21 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                 onClick={() => setView('list')}
                 disabled={formLoading}
               >
-                Cancel
+                {STRINGS.common.cancel}
               </button>
-              <button
+              {!readOnly && <button
                 type="submit"
                 className="btn btn-primary"
                 disabled={formLoading}
               >
                 {formLoading ? (
-                  <Loading size={16} label="Saving..." />
-                ) : editingAs ? (
-                  'Save changes'
+                  <Loading size={16} label={STRINGS.common.saving} />
                 ) : (
-                  'Create assignment'
+                  editingAs ? STRINGS.assignments.saveChanges : STRINGS.assignments.saveDraftBtn
                 )}
-              </button>
+              </button>}
+              {editingAs && !readOnly && <button type="button" className="btn btn-primary"
+                disabled={formLoading} onClick={handlePublish}>{STRINGS.assignments.publishBtn}</button>}
             </div>
           </form>
         </div>
@@ -339,10 +423,12 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   // 3. STUDENT DETAIL & SUBMIT SCREEN (mockup 04)
   if (view === 'student-detail' && selectedAs) {
-    const isPastDeadline = new Date(selectedAs.deadline) < new Date()
-    const studentStatus = selectedAs.studentStatus || 'NOT_SUBMITTED'
-    const statusLabel = studentStatus.replace('_', ' ')
     const sub = selectedAs.studentSubmission
+    const studentStatus = submitLoading && !sub ? 'PROCESSING' : selectedAs.studentStatus
+    const statusLabel = studentStatusLabel(studentStatus)
+    const serverPastDeadline = selectedAs.serverTime && selectedAs.deadline &&
+      Date.parse(selectedAs.serverTime) > Date.parse(selectedAs.deadline)
+    const canSubmit = Boolean(studentStatus) && studentStatus !== 'PROCESSING' && !serverPastDeadline
 
     return (
       <div>
@@ -358,13 +444,13 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         <div className="content-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', color: 'var(--color-text-muted)', fontSize: '14px', marginBottom: 'var(--space-4)' }}>
             <AssetImage slot="ui-calendar" width={18} height={18} alt="" />
-            <span>Deadline: {new Date(selectedAs.deadline).toLocaleString('en-US')}</span>
+            <span>{STRINGS.assignments.deadlineDisplay}: {displayGmt7(selectedAs.deadline)}</span>
           </div>
 
           {selectedAs.instructions && (
             <div style={{ marginBottom: 'var(--space-6)' }}>
               <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
-                Instructions
+                {STRINGS.assignments.instructionsLabel}
               </h3>
               <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
                 {selectedAs.instructions}
@@ -375,11 +461,11 @@ export default function AssignmentsTab({ classId, isTeacher }) {
           {selectedAs.attachmentFilename && (
             <div style={{ marginBottom: 'var(--space-6)' }}>
               <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
-                Attachment
+                {STRINGS.assignments.attachmentLabel}
               </h3>
               <FileChip
                 filename={selectedAs.attachmentFilename}
-                onDownload={() => assignmentService.downloadAttachment(selectedAs.id)}
+                onDownload={() => handleDownloadAttachment(selectedAs)}
               />
             </div>
           )}
@@ -403,102 +489,51 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   marginBottom: '4px',
                 }}
               >
-                Score: {Number(sub.grade).toFixed(2)} / 10
+                {STRINGS.assignments.gradingScore}: {Number(sub.grade).toFixed(2)} / 10
               </div>
               {sub.feedback && (
                 <div style={{ fontSize: '14px', color: 'var(--color-text)' }}>
-                  Feedback: {sub.feedback}
+                  {STRINGS.assignments.gradingFeedback}: {sub.feedback}
                 </div>
               )}
             </div>
           )}
 
-          {/* Submit Your Work Box */}
-          <div
-            style={{
-              padding: 'var(--space-5)',
-              border: '1px solid var(--color-border)',
-              borderRadius: 'var(--radius-md)',
-              backgroundColor: 'var(--color-surface-subtle)',
-            }}
-          >
-            <h3 style={{ fontSize: '16px', fontWeight: 700, margin: '0 0 var(--space-3)' }}>
-              Submit your work
-            </h3>
-
-            {sub && (
-              <div style={{ marginBottom: 'var(--space-4)', fontSize: '13px' }}>
-                <span style={{ color: 'var(--color-text-muted)' }}>Current submission: </span>
-                <FileChip filename={sub.filename} />
-                <span style={{ color: 'var(--color-text-faint)', marginLeft: '8px' }}>
-                  Submitted on {new Date(sub.submittedAt).toLocaleString('en-US')}
-                </span>
-              </div>
-            )}
-
-            {!isPastDeadline ? (
-              <div>
-                <div style={{ marginBottom: 'var(--space-4)' }}>
-                  <AttachButton
-                    id="student-submission-file"
-                    file={submissionFile}
-                    onSelect={(file) => {
-                      setSubmitError('')
-                      if (sub) {
-                        setShowReplaceConfirm(true)
-                        setPendingFile(file)
-                      } else {
-                        setSubmissionFile(file)
-                      }
-                    }}
-                    onRemove={() => setSubmissionFile(null)}
-                    accept=".pdf,.docx"
-                    maxSizeMB={10}
-                    helper="Supported formats: PDF, DOCX. Maximum size 10 MB."
-                    disabled={submitLoading}
-                  />
-                </div>
-
-                {submitError && <FieldError message={submitError} />}
-
-                {showReplaceConfirm && (
-                  <div
-                    style={{
-                      padding: 'var(--space-3)',
-                      backgroundColor: 'var(--color-warning-bg)',
-                      border: '1px solid var(--color-warning-border)',
-                      borderRadius: 'var(--radius-sm)',
-                      color: 'var(--color-warning)',
-                      fontSize: '13px',
-                      marginBottom: 'var(--space-3)',
-                    }}
-                  >
-                    {STRINGS.assignments.replaceWarning}
-                  </div>
-                )}
-
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={handleStudentSubmit}
-                  disabled={submitLoading || !submissionFile}
-                >
-                  {submitLoading ? (
-                    <Loading size={16} label="Submitting..." />
-                  ) : showReplaceConfirm ? (
-                    'Confirm replacement'
-                  ) : (
-                    'Submit'
-                  )}
-                </button>
-              </div>
-            ) : (
-              <div style={{ fontSize: '14px', color: 'var(--color-danger)' }}>
-                The deadline for this assignment has passed. Submissions are closed.
-              </div>
-            )}
+          <div className="content-card">
+            <h3>{STRINGS.assignments.mySubmission}</h3>
+            {sub ? <>
+              <FileChip filename={sub.filename} onDownload={async () => {
+                try { await assignmentService.downloadOwnSubmission(sub) }
+                catch { showToast({ type: 'error', message: STRINGS.assignments.downloadSubmissionFailed }) }
+              }} />
+              <span>{STRINGS.assignments.submittedAt}: {displayGmt7(sub.submittedAt)}</span>
+            </> : studentStatus === 'PROCESSING' ? <span role="status">{STRINGS.assignments.submissionProcessing}</span>
+              : studentStatus === 'MISSING' ? <span>{STRINGS.assignments.badges.missing}</span>
+                : studentStatus === 'NOT_SUBMITTED' ? <span>{STRINGS.assignments.badges.notSubmitted}</span> : null}
+            <div>{STRINGS.assignments.gradeReceived}: {sub?.grade ?? '—'}</div>
+            {canSubmit && <><AttachButton
+              id="as-student-file"
+              file={submissionFile}
+              onSelect={setSubmissionFile}
+              onRemove={() => { setSubmissionFile(null); setSubmitError('') }}
+              onValidationChange={(message) => {
+                const key = Object.keys(STRINGS.documents.errors).find((k) => STRINGS.documents.errors[k] === message)
+                setSubmitError(message ? (STRINGS.assignments.errors[key] || STRINGS.assignments.errors.fileTypeInvalid) : '')
+              }}
+              accept=".pdf,.docx"
+              maxSizeMB={10}
+              helper={STRINGS.assignments.fileHint}
+              disabled={submitLoading}
+            />
+            {submitError && <FieldError message={submitError} />}
+            <button type="button" className="btn btn-primary" onClick={handleStudentSubmit}
+              disabled={submitLoading || Boolean(submitError)}>{sub ? STRINGS.assignments.replaceFileBtn : STRINGS.assignments.submitBtn}</button></>}
           </div>
         </div>
+        <ConfirmModal open={showReplaceConfirm} title={STRINGS.assignments.replaceConfirmTitle}
+          message={STRINGS.assignments.replaceWarning} confirmLabel={STRINGS.assignments.replaceFileBtn}
+          cancelLabel={STRINGS.common.cancel} loading={submitLoading}
+          onConfirm={handleStudentSubmit} onCancel={() => setShowReplaceConfirm(false)} />
       </div>
     )
   }
@@ -511,7 +546,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         actions={
           isTeacher && (
             <button type="button" className="btn btn-primary" onClick={handleOpenCreate}>
-              Create assignment
+              {STRINGS.assignments.createBtn}
             </button>
           )
         }
@@ -532,7 +567,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             const isPublished = as.status === 'PUBLISHED'
             const statusLabel = isTeacher
               ? (isPublished ? 'Published' : 'Draft')
-              : (as.studentStatus ? as.studentStatus.replace('_', ' ') : 'Not Submitted')
+              : studentStatusLabel(as.studentStatus)
 
             return (
               <div key={as.id} className="list-row-card">
@@ -543,19 +578,11 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                       <StatusBadge status={statusLabel} />
                     </div>
                     <div className="list-row-subtitle" style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '2px' }}>
-                      <span>Deadline: {new Date(as.deadline).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+                      <span>{STRINGS.assignments.deadlineLabel}: {displayGmt7(as.deadline)}</span>
                       {as.attachmentFilename && (
                         <>
                           <span>•</span>
-                          <span>Attachment: {as.attachmentFilename}</span>
-                        </>
-                      )}
-                      {isTeacher && (
-                        <>
-                          <span>•</span>
-                          <span>{as.submissionCount || 0} submitted</span>
-                          <span>•</span>
-                          <span>{as.gradedCount || 0} graded</span>
+                          <span>{STRINGS.assignments.attachmentLabel}: {as.attachmentFilename}</span>
                         </>
                       )}
                     </div>
@@ -565,45 +592,28 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                 <div className="list-row-right">
                   {isTeacher ? (
                     <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        onClick={() => {
-                          setSelectedAsId(as.id)
-                          setView('grading')
-                        }}
-                        style={{ fontSize: '13px', padding: '6px 12px' }}
-                      >
-                        Submissions
-                      </button>
+                      {isPublished && <button type="button" className="btn btn-primary"
+                        onClick={() => { setSelectedAsId(as.id); setView('grading') }}
+                        style={{ fontSize: '13px', padding: '6px 10px' }}>
+                        {STRINGS.assignments.viewSubmissionList}
+                      </button>}
                       <button
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => handleOpenEdit(as)}
                         style={{ fontSize: '13px', padding: '6px 10px' }}
                       >
-                        <AssetImage slot="ui-edit" alt="" width={14} height={14} />
-                      </button>
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        onClick={() => setDeleteTarget(as)}
-                        style={{ fontSize: '13px', padding: '6px 10px', color: 'var(--color-danger)' }}
-                      >
-                        <AssetImage slot="ui-trash" alt="" width={14} height={14} />
+                        {isPublished ? STRINGS.assignments.viewDetails : STRINGS.assignments.openDraft}
                       </button>
                     </div>
                   ) : (
                     <button
                       type="button"
                       className="btn btn-primary"
-                      onClick={() => {
-                        setSelectedAs(as)
-                        setView('student-detail')
-                      }}
+                      onClick={() => handleOpenStudent(as)}
                       style={{ fontSize: '13px', padding: '6px 14px' }}
                     >
-                      View Details
+                      {STRINGS.assignments.viewDetails}
                     </button>
                   )}
                 </div>
