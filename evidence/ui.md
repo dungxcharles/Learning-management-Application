@@ -188,3 +188,88 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - Người duyệt xác nhận (tự chạy trên UI thật, backend 8080 + Vite 5173): student join lớp bằng mã, tải tài liệu về, teacher thay file, xóa tài liệu, xóa lớp rỗng, F5 giữ phiên, menu 3 chấm dòng cuối sau fix — **toàn bộ đạt, không lỗi**.
 - `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **PASS** (theo xác nhận người duyệt). `TC-AU-03-01/02` (F5 giữ phiên / hết hạn về login): **PASS** qua acceptance này.
 - Kết luận: **SPRINT 1 HOÀN TẤT** — 19/19 case (SET, UI-01, STO-01, AU-01..06, CL-01..05, DOC-01..05) đạt cả automated lẫn browser acceptance. Việc còn lại của nhóm (con người): duyệt Spec.md FE-D-01..09 + AGENTS.md.
+# AS-01 — phiên 2026-11-30
+
+- Chưa sửa frontend: dừng tại `AS-01.02` do test integration không kết nối được PostgreSQL vì quyền socket bị từ chối.
+- Teacher tạo và mở lại nháp trên browser: **Chưa chạy — chờ người duyệt trình duyệt**, sau khi các step backend đạt và AS-01.04 được triển khai.
+
+## AS-01.04 — tạo và xem lại nháp — 2026-11-30 18:42 (UTC+07:00)
+
+- Form Teacher gọi API thật qua `assignmentService`, chỉ bắt buộc title; file đề tùy chọn PDF/DOCX, lỗi và phản hồi bằng tiếng Anh. Nháp mở lại ở chế độ xem; sửa/giao thuộc phần tiếp theo.
+- `npm run build`: **PASS**. Trình duyệt ứng dụng test riêng: **PASS** tạo/mở lại nháp chỉ có title và nháp có instructions/deadline; đã quan sát thông báo thành công và đúng dữ liệu sau khi mở lại. Chưa kiểm file đính kèm qua browser.
+- Phần giao bài của `TC-AS-01-01`: **Chưa chạy — chờ AS-02**. Không đánh dấu toàn bộ test case PASS.
+
+## AS-02 — phiên 2026-11-30, nghiệm thu đang mở
+
+- Form Teacher cho phép sửa nháp và giao; Student thấy danh sách/chi tiết theo API, deadline GMT+7 và trạng thái của mình. Nộp bài thật để lại cho AS-03.
+- `npm run build` PASS (cảnh báo bundle >500 kB). `TC-FE-AS-01-01` PASS trên browser: thiếu instructions báo lỗi, đủ thông tin giao thành Published. Student mở được bài không file, thấy title/instructions/deadline/status; phần này PASS.
+- `TC-FE-VIS-03-01` phần chip file và `TC-FE-VIS-03-02` phần hiển thị/tải file đề: **Chưa chạy — chờ người duyệt trình duyệt**; thao tác chọn file bị gián đoạn. Phần nộp/thay file thuộc AS-03/04. Giữ AS-02 mở cho đến khi kiểm đủ.
+
+## AS-02 — thử lại file đề, 2026-11-30 21:32 (UTC+07:00)
+
+- Teacher thấy file chip đúng tên trên nháp và giao bài có file thành công; Student thấy tên file và nút tải trên chi tiết bài. Đã bấm tải nhưng chưa xác minh được file thực nhận; công cụ trình duyệt bị gián đoạn, và kiểm Chrome bị dừng do không xác định chắc chắn URL.
+- Browser kiểm chứng file tải xuống: **Chưa chạy — chờ người duyệt trình duyệt**. Kết quả integration về bytes và quyền đã PASS ở phiên trước; AS-02 giữ mở.
+
+## AS-02 — chuẩn bị người duyệt kiểm file, 2026-11-30 21:38 (UTC+07:00)
+
+- Đã chuẩn bị bài `AS02 Download Verification` có PDF thử đọc được và mở trang Student của bài. Chờ người duyệt tải, mở file và xác nhận nội dung `AS-02 attachment check`. Browser test chưa PASS; AS-02 giữ mở.
+
+## AS-02 — xác nhận file đề — 2026-11-30 22:06 (UTC+07:00)
+
+- Người dùng xác nhận đã tải file bằng giao diện Student. File trong Downloads khớp SHA-256 và kích thước 597 byte với PDF thử gốc; kiểm tải file đề **PASS**. Form Teacher có file chip và giao thành công, Student xem đề: PASS trong phạm vi AS-02. Phần nộp/thay của `TC-FE-VIS-03-02` tiếp tục ở AS-03/04.
+## AS-03.05 — Chờ nghiệm thu nộp file (2026-11-30 22:28 UTC+07:00)
+
+- Nhánh `feature/docs`: `AssignmentsTab.jsx`, `assignmentService.js`, `constants/strings.js`, `docs/ui-index.md` nối chọn PDF/DOCX và nộp lần đầu qua API; hiển thị tên file, Submitted At GMT+7, điểm `—`, lỗi tiếng Anh.
+- `npm run build` PASS; browser đã thấy bài thử, thông tin deadline/instructions, Not Submitted, Attach, giới hạn 10 MB và Submit Assignment. `TC-FE-AS-03-01` và phần nộp của `TC-FE-VIS-03-02`: **Chưa chạy — chờ người duyệt trình duyệt** vì chưa quan sát nộp PDF thành công và báo lỗi PNG. Phần thay file chờ AS-04, Missing chờ AS-05. Không đánh dấu PASS khi chưa kiểm đủ.
+
+## AS-03.05 — Đã quan sát nộp PDF (2026-11-30 22:43 UTC+07:00)
+
+- Trên browser đã quan sát PDF `as02-attachment-check.pdf`, trạng thái SUBMITTED và giờ nộp 22:42 GMT+7, vẫn còn sau tải lại. Chọn PNG chưa kiểm; `TC-FE-AS-03-01` chưa PASS. Phần thay file `TC-FE-VIS-03-02` chờ AS-04. Dừng tại AS-03.05 vì `git diff --check` phát hiện dòng trống cuối hai file evidence, chờ quyết định xử lý.
+
+## AS-03.05 — Chờ chọn PNG (2026-11-30 22:48 UTC+07:00)
+
+- Browser hiển thị PDF, SUBMITTED và giờ nộp sau tải lại. PNG của TC-FE-AS-03-01: Chưa chạy — chờ người duyệt trình duyệt. Đã sửa khoảng trắng evidence, diff check PASS trước khi ghi mục này.
+
+## AS-03 — Browser nộp PDF và từ chối PNG (2026-11-30 23:08 UTC+07:00)
+
+- `TC-FE-AS-03-01` PASS: nộp PDF thấy Submitted và giờ nộp; chọn PNG thấy lỗi `Supported formats: PDF, DOCX.` và PDF đã nộp vẫn còn. `TC-FE-VIS-03-02` phần nộp đạt; phần thay file chờ AS-04.
+
+## AS-04.05 — Chờ nghiệm thu thay file (2026-11-30 23:19 UTC+07:00)
+
+- Nhánh `feature/docs`; form đã nối hộp xác nhận và API, chỉ cập nhật file/giờ sau thành công; frontend build PASS. Browser thấy `as04-original.pdf`, giờ nộp 23:19 GMT+7 và nút Replace File. `TC-FE-AS-03-02` và phần thay của `TC-FE-VIS-03-02`: **Chưa chạy — chờ người duyệt trình duyệt**; cần chọn B, xác nhận và kiểm file/giờ mới.
+
+## AS-04.05 — Browser thay thành công, chờ cảnh báo (2026-11-30 23:30 UTC+07:00)
+
+- Đã trực tiếp thấy file `as04-replacement.pdf`, Submitted At 23:29 GMT+7 và ảnh người duyệt cho thấy thông báo thành công. Chưa thấy hộp cảnh báo trước khi xác nhận; `TC-FE-AS-03-02` và phần thay của `TC-FE-VIS-03-02` chưa chốt.
+
+## AS-04 — Cảnh báo và thay file PASS (2026-11-30 23:35 UTC+07:00)
+
+- Người duyệt cung cấp ảnh cảnh báo ghi đè trước xác nhận và ảnh thành công sau xác nhận; browser hiển thị file mới và Submitted At 23:34 GMT+7. `TC-FE-AS-03-02` PASS và phần thay của `TC-FE-VIS-03-02` PASS.
+
+## AS-05 — Browser Missing, Processing và giờ client (2026-11-30 23:54 UTC+07:00)
+
+- `TC-FE-AS-03-03` PASS: bài chưa nộp sau hạn hiện Missing, điểm — và không nút nộp. Browser quan sát lượt đúng hạn chờ lưu sau deadline hiện Processing, sau lưu tự đổi Submitted cùng file và Submitted At.
+- `TC-AS-05-03`: giờ JavaScript của frontend thử riêng giả lập lùi về 2020; trang Assignment vẫn Missing, không nút nộp. Trang thử gọi service Assignment từ browser nhận `400 DEADLINE_EXCEEDED`; DB không tạo bài. Không thay đổi đồng hồ hệ điều hành; đây là kiểm thử giả lập giờ client. Frontend build PASS, UI index cập nhật.
+
+## AS-06 — Chưa bắt đầu frontend (2026-12-01 09:15 UTC+07:00)
+
+- Nhánh `feature/docs`; dừng ở AS-06.01 vì integration test lỗi giải mã phản hồi. AS-06.04 chưa thực hiện; `TC-FE-VIS-03-03` phần bảng và tải file **Chưa chạy — chờ AS-06.01 đạt và hoàn tất frontend**. Chưa có thay đổi UI trong phiên này.
+
+## AS-06 — Browser danh sách và tải file (2026-12-01 09:42 UTC+07:00)
+
+- Nhánh `feature/docs`; `AS-06.04`, `TC-FE-VIS-03-03` phần danh sách **PASS**: Teacher mở bảng trên browser, thấy Student A Submitted, `as06-current.pdf`, thời điểm `01/12/2026, 09:34 GMT+7`; Student B Not Submitted, No file và `—`. Đã đối chiếu bố cục bảng và file chip với mockup trong phạm vi xem bài.
+- Bấm tải file A sau khi thay; file thực nhận 597 byte, SHA-256 `C41273B2075A2D792500AF5CC31D0A8E564BB1C6E300619DDEDC876B59A10887` khớp file mẫu. Hàng B không có nút tải. `npm run build` PASS.
+- Toàn bộ `TC-FE-VIS-03-03` chưa PASS: nhập/lưu điểm và Feedback **Chưa chạy — chờ AS-07/08**, nằm ngoài AS-06. Browser dùng fixture riêng `learnclass_test` và server thử 18080/15173; đã dọn fixture và dừng server thử sau kiểm tra.
+
+## AS-07 — Nghiệm thu chấm lần đầu (2026-12-01 14:52 UTC+07:00)
+
+- Nhánh `feature/docs`; `AS-07.06` dùng API thật, chuỗi tiếng Anh, trạng thái server và `AssetImage`; `npm run build` **PASS** (cảnh báo chunk >500 kB). Đã đối chiếu bảng Teacher với mockup 06, giữ các cột trạng thái và Feedback theo đặc tả.
+- `TC-FE-AS-02-01` **PASS:** bài chưa đến Deadline khóa ô điểm, Feedback và nút lưu, có lý do; học sinh chưa nộp cũng bị khóa kèm lý do.
+- `TC-FE-AS-02-02` **PASS:** nhập 10.5 và 7.555 đều hiện lỗi tiếng Anh; sau tải file hiện hành, nhập 8.5 và Feedback `Clear explanation.` rồi lưu, bảng hiện `Graded`, 8.50 và đúng Feedback.
+- Browser kiểm xung đột: Teacher đã tải file A, dữ liệu thử thay thành B cùng tên; thử chấm A hiện lý do file đã đổi, tải lại danh sách và khóa chấm đến khi tải lại file. Sau khi tải B, chấm thành công. `TC-FE-VIS-03-03` phần chấm lần đầu và khóa trước hạn **PASS**.
+- `TC-FE-AS-03-04` **PASS:** đăng nhập Student, mở bài đã chấm thấy `Graded`, 8.50 và `Clear explanation.`. `TC-FE-AS-02-03` sửa điểm về 0 **Chưa chạy — chờ AS-08**. Dữ liệu thử riêng và server 18080/15174 đã dọn sau nghiệm thu.
+
+## Rà AS-01 đến AS-07 — UI chưa chạy (2026-12-01 15:42 UTC+07:00)
+
+- Nhánh `feature/docs`, một worker. Phiên rà chưa sửa frontend vì dừng ở mục 2 sau phép kiểm backend không đạt; các thay đổi UI từ các phiên trước được giữ nguyên.
+- Kiểm trên browser thao tác gửi lại sau lỗi tạm thời và tải phiên bản file mới: **Chưa chạy — dừng tại mục 2 do phép kiểm không đạt**. `npm run build` cho phiên rà: **Chưa chạy**. Chi tiết lỗi và Next action: [Sprint 2](sprint-2.md#rà-assignment--dừng-tại-mục-2-2026-12-01-1542-utc0700).
