@@ -1654,3 +1654,20 @@ Các mục dưới đây là mốc lịch sử tại thời điểm ghi; trạng
 - **Chưa chạy:** mục 3–6 của phiên rà — **chờ người giao việc gửi danh sách mục 3–6** (không được lưu ở bất kỳ file nào trong repo); browser acceptance "gửi lại sau lỗi tạm thời / tải phiên bản file mới": chưa chạy (cần server của người dùng).
 - **Kết luận:** mục 2 **ĐẠT**; `AS-01`..`AS-07` giữ trạng thái PASS automated (242/242 × 2 lượt).
 >>>>>>> feature/assignments
+
+## CL-06.04 + CL-06.05 + TC-CL-06-01/02 — hoàn tất case CL-06 (2026-12-02 11:55 UTC+07:00)
+
+- **Nhánh:** `main` (từ `main`, commit `d143b71`); một worker. Không commit/push/merge, không đụng server 8080/5173.
+- **CL-06.04 — quy logic `joined_at` phía Assignment về `EligibilityPolicy`:**
+  - `AssignmentStudentStatus.resolve`: điều kiện `joinedAt.isAfter(deadline)` → `!EligibilityPolicy.isEligible(joinedAt, deadline)`, giữ guard `deadline == null || joinedAt == null` (deadline null vẫn trả status `null` như cũ).
+  - `SubmissionService.eligibleMembers`: lọc `!member.joinedAt().isAfter(deadline)` → `EligibilityPolicy.isEligible(...)`; giữ nguyên nhánh `deadline == null → List.of()` (DRAFT chưa có hạn).
+  - `AssignmentService.studentResponse`: chỉ thêm chú thích, trạng thái đã đi qua `AssignmentStudentStatus` (một nguồn duy nhất).
+  - `SubmissionAccessPolicy`: **rà, không sửa hành vi** — không có logic `joined_at`; `joined_at > deadline` kéo theo `deadline < now` nên `receipt.requireOnTime` đã từ chối bằng `400 DEADLINE_EXCEEDED` (deadline null cũng bị từ chối). Thêm chú thích ghi rõ quyết định này.
+  - DOC-03: đối chiếu `DocumentService.download` chỉ kiểm thành viên lớp, không phụ thuộc `joined_at` → **đúng Spec, không sửa**; có test chứng minh Student vào muộn vẫn tải được.
+  - `docs/api.md`: **không đổi** — không route nào đổi hành vi (chỉ refactor về tiêu chí chung).
+- **CL-06.05 — bàn giao LP-01..LP-03 (Sprint 3):** thống kê tiến độ phải gọi `EligibilityPolicy.isEligible(joinedAt, currentDeadline)` với **Deadline hiện hành** (tự tính lại khi QZ-11/AS-09 đổi hạn hợp lệ) và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `SubmissionService.eligibleMembers` là mẫu tham chiếu cho danh sách giáo viên.
+- **Test mới `AssignmentLateJoinAccessIntegrationTest` (8/8 PASS, RANDOM_PORT + TestRestTemplate):** chi tiết/danh sách của Student vào muộn trả `studentStatus = null` (không `MISSING`); Teacher không thấy Student đó trong danh sách "Cần hoàn thành" nhưng vẫn thấy early + biên; biên `joined_at == deadline` → `MISSING` (đúng `<=`); nộp bài đã đóng → `400 DEADLINE_EXCEEDED` và 0 bản ghi; Assignment còn hạn → nộp `201` và `SUBMITTED`; tài liệu lớp vẫn tải được (bytes khớp, người ngoài `403`); DRAFT deadline null → danh sách rỗng, không lỗi.
+- **Kiểm toàn bộ:** `mvn clean test` lượt 1 **258/258 PASS** và `mvn test` lượt 2 **258/258 PASS** (0 failures, 0 errors, `BUILD SUCCESS`); sau mỗi lượt `learnclass_test` sạch 0 dòng (submission/document/assignment/users). Cách chạy: JDK 17 (`JAVA_HOME="/c/Program Files/Java/jdk-17"`) vì máy mặc định Java 25; port 5432 thuộc `com.docker.backend`.
+- **TC-CL-06-01/02:** phần integration **ĐẠT** (các test trên phủ: A bị ẩn/không tính thiếu/không nộp được với Quiz+Assignment, B còn hạn dùng được, tài liệu tải được, không nằm trong tiến độ). Phần **trình duyệt: Chưa chạy — chờ người duyệt** (cần người bấm: mở danh sách, mở link trực tiếp Quiz A, bắt đầu B, tải tài liệu, nộp Assignment còn hạn, Teacher đối chiếu tiến độ A).
+- **Môi trường thử cho người duyệt:** backend thử đã dựng ở `http://localhost:18080/api/v1` với DB `learnclass_test` (curl `GET /api/v1/assignments/1` → `401`, chứng minh app + filter chạy). Frontend thử 15173 **chưa dựng** vì `vite.config.js` proxy cố định `localhost:8080`; người duyệt dùng FE hiện có của mình hoặc đổi proxy nếu cần. Server 8080/5173 của người dùng không bị đụng.
+- **Kết luận:** `CL-06` đủ step (01..05) và TC integration; **case CL-06 còn chờ nghiệm thu trình duyệt** `TC-CL-06-01/02` để đóng hoàn toàn.

@@ -4,6 +4,7 @@ import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassService;
 import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
+import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.storage.AllowedType;
 import com.learnclass.storage.FileStorageService;
 import com.learnclass.storage.StoredFile;
@@ -52,8 +53,9 @@ class SubmissionService {
         // CL-02 validates Teacher ownership before returning current class members.
         List<MemberResponse> current = classes.getMembers(assignment.getClassId());
         if (assignment.getDeadline() == null) return List.of();
+        // CL-06.04: cùng tiêu chí §5.5 với Quiz — Student vào lớp sau hạn không nằm trong mẫu số.
         List<MemberResponse> eligible = current.stream()
-                .filter(member -> !member.joinedAt().isAfter(assignment.getDeadline())).toList();
+                .filter(member -> EligibilityPolicy.isEligible(member.joinedAt(), assignment.getDeadline())).toList();
         // Snapshot processing before querying submissions to avoid a false Missing
         // when the first upload commits between the two observations.
         Map<Long, Boolean> processingSnapshot = eligible.stream().collect(Collectors.toMap(MemberResponse::id,

@@ -27,6 +27,8 @@ class SubmissionAccessPolicy {
         if (assignment.getStatus() != AssignmentStatus.PUBLISHED) {
             throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập đã giao");
         }
+        // CL-06.04: không cần cổng joined_at riêng — joined_at > deadline kéo theo deadline < now,
+        // nên requireOnTime (deadline null hoặc đã qua) đã từ chối bằng 400 DEADLINE_EXCEEDED.
         receipt.requireOnTime(assignment.getDeadline());
         if (file != null && file.getOriginalFilename() != null && file.getOriginalFilename().length() > 255) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", Map.of("file", "Tên file tối đa 255 ký tự"));

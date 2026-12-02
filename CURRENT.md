@@ -1,6 +1,6 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-02 11:13 (UTC+07:00)
+- **Cập nhật:** 2026-12-02 11:55 (UTC+07:00)
 - **Nhánh làm việc:** `main` — đã merge `feature/assignments` (`c253e98`) và `feature/class-management` (`38bafd4`)
 - **Trạng thái:** Sprint 1 hoàn tất. Sprint 2: luồng Quiz `QZ-01`..`QZ-10` + 2 điều chỉnh UX — FINAL SIGN-OFF PASS; Assignment `AS-01`..`AS-06` — PASS; `CL-06.01..03` — PASS; toàn bộ đã merge vào `main` và được verify độc lập **250/250 backend PASS** (2026-12-02). Sprint 2 còn: `CL-06.04`, `CL-06.05`, nghiệm thu `TC-CL-06-01/02`, browser acceptance AS còn thiếu và demo chốt sprint. Sprint 3 đã hoàn thành sớm `AS-07` (chấm lần đầu) — PASS.
 
@@ -109,17 +109,17 @@
 - **Merge vào `main` + verify độc lập — PASS (2026-12-02, nhánh `main`):** Người phụ trách tự merge `feature/assignments` → `main` (`c253e98`) và `feature/class-management` (gồm merge AS) → `main` (`38bafd4`), đã push. Review độc lập trên `main` sau merge: `mvn test` **250/250 PASS** (0 failures, 0 errors, `learnclass_test` sạch sau lượt chạy; gồm 242 test AS + 8 test CL-06), FE `test:documents` 4/4, `test:quiz` 43/43, `build` PASS. Lưu ý môi trường: chạy test với JDK ≤ 23 hoặc thêm `-DargLine="-Dnet.bytebuddy.experimental=true"` (máy mặc định JDK 25); port 5432 phải thuộc container Docker `learnclass-postgres` (service Windows `postgresql-x64-18` tranh port nếu đang chạy). Mục 3–6 của phiên rà AS đã được bao phủ bởi 2 lượt full xanh + FE build; còn thiếu browser acceptance "gửi lại sau lỗi tạm thời / tải phiên bản file mới".
 
 - **Deferred findings giữ lại cho các case sau:**
-  - **`CL-06` (Sprint 2) — còn mở:** `CL-06.01..03` (Quiz: tiêu chí dùng chung `EligibilityPolicy` + lọc danh sách + chặn chi tiết 403 `QUIZ_NOT_ELIGIBLE`) **PASS 2026-11-29** — xem log bên trên. Còn `CL-06.04` (quyền nộp Assignment + tài liệu — `AS-02/AS-03` đã có trên `main`, có thể thực hiện ngay), `CL-06.05` (bàn giao LP-01..LP-03, Sprint 3 — đã ghi bàn giao giấy trong evidence) và `TC-CL-06-01/02` **chưa chạy** (giờ đã đủ điều kiện chạy).
+  - **`CL-06` (Sprint 2) — đủ step, chờ nghiệm thu trình duyệt:** `CL-06.01..05` **PASS automated 2026-12-02** — Quiz (01..03): tiêu chí dùng chung `EligibilityPolicy` + lọc danh sách + chặn chi tiết `403 QUIZ_NOT_ELIGIBLE`; Assignment (04): `AssignmentStudentStatus`/`SubmissionService.eligibleMembers` quy về cùng `EligibilityPolicy`, `SubmissionAccessPolicy` rà không đổi hành vi (đã bị `400 DEADLINE_EXCEEDED`), DOC-03 không phụ thuộc `joined_at`; LP (05): bàn giao giấy cho `LP-01..03` dùng Deadline hiện hành. Test mới `AssignmentLateJoinAccessIntegrationTest` 8/8; full suite **258/258 PASS × 2 lượt**, DB sạch. Còn **`TC-CL-06-01/02` phần trình duyệt: Chưa chạy — chờ người duyệt** (backend thử 18080 + DB `learnclass_test` đã dựng). Evidence: [Sprint 2](evidence/sprint-2.md#cl-0604--cl-0605--tc-cl-06-0102--hoàn-tất-case-cl-06-2026-12-02-1155-utc0700).
   - **`LP-01` (Sprint 3 — theo dõi bắt buộc):** Gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện ở đường đọc thống kê tiến độ phía Teacher.
   - **`QZ-11` (Sprint 3):** `QuizService.updateMetadata` hiện yêu cầu `deadline > now` trên Quiz `PUBLISHED` chưa khóa (0 attempt); cần rà lại theo `Spec.md` `QZ-11` trường hợp 1 (cho phép sửa Quiz 0 attempt kể cả sau hạn) cùng quy tắc sửa giới hạn/gia hạn khi Quiz đã khóa.
 
 ## Next action
 
-**Chốt nốt Sprint 2 — hoàn tất case `CL-06` (làm trên nhánh mới tách từ `main`), theo thứ tự:**
+**Chốt nốt Sprint 2 — `CL-06` đã xong phần automated; còn nghiệm thu trình duyệt và demo:**
 
-1. **`CL-06.04`** — Đối chiếu quyền nộp Assignment và truy cập tài liệu với `joined_at <= deadline`: đổi logic riêng trong `AssignmentService`/`SubmissionService` (`eligibleMembers`, `AssignmentStudentStatus`) sang dùng chung `EligibilityPolicy.isEligible`; tài liệu (DOC-03) đã đúng quyền, chỉ cần đối chiếu lại.
-2. **`CL-06.05`** — Bàn giao quy tắc lọc cho LP-01..LP-03 (bàn giao giấy đã ghi trong evidence; đối chiếu dùng Deadline hiện hành kể cả sau khi đổi hạn hợp lệ).
-3. **Nghiệm thu `TC-CL-06-01/02`** — chạy đủ 2 kịch bản (giờ đã có cả Quiz lẫn Assignment trên `main`).
+1. ~~**`CL-06.04`**~~ **DONE 2026-12-02** — `AssignmentStudentStatus` + `SubmissionService.eligibleMembers` dùng `EligibilityPolicy`; `SubmissionAccessPolicy` rà không đổi hành vi; tài liệu vẫn tải được (có test).
+2. ~~**`CL-06.05`**~~ **DONE 2026-12-02** — bàn giao giấy LP-01..LP-03 trong evidence (dùng Deadline hiện hành).
+3. **Nghiệm thu `TC-CL-06-01/02`** — phần integration **ĐẠT**; phần trình duyệt **Chưa chạy — chờ người duyệt** (backend thử `18080` + DB `learnclass_test` đã dựng; FE 15173 chưa dựng vì proxy cố định 8080).
 4. **Browser acceptance AS còn thiếu** — nộp bài gặp lỗi tạm thời rồi gửi lại thành công; teacher tải file sau khi student thay file.
 5. **Demo chốt Sprint 2** — quiz được chấm, assignment nộp thành công, student vào muộn bị ẩn bài đã đóng và không bị tính thiếu.
 

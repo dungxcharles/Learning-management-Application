@@ -168,6 +168,7 @@ public class AssignmentService {
         boolean onTimeProcessing = processing.hasOnTime(assignment.getId(), studentId, assignment.getDeadline());
         Submission submission = submissions.findByAssignmentIdAndStudentId(assignment.getId(), studentId).orElse(null);
         Instant now = Instant.now();
+        // CL-06.04: trạng thái theo tiêu chí chung §5.5 (EligibilityPolicy) qua AssignmentStudentStatus.
         String status = AssignmentStudentStatus.resolve(membership.getJoinedAt(), assignment.getDeadline(), now, submission,
                 onTimeProcessing);
         return AssignmentResponse.from(assignment, status, submission, now);
