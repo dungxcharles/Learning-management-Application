@@ -1443,7 +1443,6 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `npm --prefix frontend run test:documents`: **4/4 PASS** (0 fail)
   - `npm --prefix frontend run build`: **PASS** (`vite build`, 176 modules, 1.15s)
 - **Điều kiện tiếp tục:** Sẵn sàng để người phụ trách tự commit. Dừng tại đây, không bắt đầu task mới.
-<<<<<<< HEAD
 
 ## CL-06 — Lọc Quiz theo thời điểm tham gia lớp (backend)
 
@@ -1468,7 +1467,6 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
   - `CL-06.04` (quyền nộp Assignment + tài liệu): chờ AS-02/AS-03; DOC-03 đã đúng quyền tải tài liệu, không đổi.
   - `CL-06.05`: LP-01..LP-03 (Sprint 3) — đã ghi bàn giao giấy ở trên.
   - Frontend: không đụng file FE (backend lọc đủ) → không chạy `npm run test:quiz`; hiển thị 403 khi mở link trực tiếp chưa nghiệm thu trình duyệt (chờ người duyệt).
-=======
 # AS-01 — phiên 2026-11-30, dừng tại AS-01.02
 
 - **Thời điểm / nhánh:** 2026-11-30 17:28–17:31 (UTC+07:00), `feature/docs`; một worker. Ban đầu worktree sạch, đã xác nhận AU, CL, STO và UI hiện có.
@@ -1653,7 +1651,6 @@ Các mục dưới đây là mốc lịch sử tại thời điểm ghi; trạng
 - **Cách chạy trên máy này (để tái hiện):** JDK mặc định là Java 25 → dùng **JDK 17** (`JAVA_HOME="/c/Program Files/Java/jdk-17"`, pom target 17) để tránh ByteBuddy "Java 24+ not supported"; nếu buộc chạy JDK 24/25 thì thêm `-DargLine="-Dnet.bytebuddy.experimental=true"`. Port 5432 phải thuộc container `learnclass-postgres` (đã kiểm: PID 14548 = `com.docker.backend`, không phải service Windows). Trước mỗi lượt full suite kiểm `learnclass_test` sạch (psql count) — đã làm.
 - **Chưa chạy:** mục 3–6 của phiên rà — **chờ người giao việc gửi danh sách mục 3–6** (không được lưu ở bất kỳ file nào trong repo); browser acceptance "gửi lại sau lỗi tạm thời / tải phiên bản file mới": chưa chạy (cần server của người dùng).
 - **Kết luận:** mục 2 **ĐẠT**; `AS-01`..`AS-07` giữ trạng thái PASS automated (242/242 × 2 lượt).
->>>>>>> feature/assignments
 
 ## CL-06.04 + CL-06.05 + TC-CL-06-01/02 — hoàn tất case CL-06 (2026-12-02 11:55 UTC+07:00)
 
@@ -1671,3 +1668,20 @@ Các mục dưới đây là mốc lịch sử tại thời điểm ghi; trạng
 - **TC-CL-06-01/02:** phần integration **ĐẠT** (các test trên phủ: A bị ẩn/không tính thiếu/không nộp được với Quiz+Assignment, B còn hạn dùng được, tài liệu tải được, không nằm trong tiến độ). Phần **trình duyệt: Chưa chạy — chờ người duyệt** (cần người bấm: mở danh sách, mở link trực tiếp Quiz A, bắt đầu B, tải tài liệu, nộp Assignment còn hạn, Teacher đối chiếu tiến độ A).
 - **Môi trường thử cho người duyệt:** backend thử đã dựng ở `http://localhost:18080/api/v1` với DB `learnclass_test` (curl `GET /api/v1/assignments/1` → `401`, chứng minh app + filter chạy). Frontend thử 15173 **chưa dựng** vì `vite.config.js` proxy cố định `localhost:8080`; người duyệt dùng FE hiện có của mình hoặc đổi proxy nếu cần. Server 8080/5173 của người dùng không bị đụng.
 - **Kết luận:** `CL-06` đủ step (01..05) và TC integration; **case CL-06 còn chờ nghiệm thu trình duyệt** `TC-CL-06-01/02` để đóng hoàn toàn.
+
+## Sprint 2 — Tổng kết (chuyển từ CURRENT.md, 2026-12-02)
+
+- **Kết quả:** **HOÀN TẤT toàn bộ case Sprint 2** — `QZ-01`..`QZ-10` (luồng Quiz), `AS-01`..`AS-06` (Assignment), `CL-06` (lọc bài theo thời điểm tham gia lớp). `AS-07` (chấm bài, thuộc Sprint 3) đã hoàn thành sớm cùng nhánh Assignment. Nghiệm thu trình duyệt `TC-CL-06-01/02` và demo chốt sprint do người phụ trách xác nhận **PASS (2026-12-02)**.
+- **Chỉ số cuối sprint:** backend `mvn test` **258/258 PASS** (verify độc lập trên `main` sau merge; DB test sạch sau lượt chạy) · FE `test:documents` 4/4, `test:quiz` 43/43, `vite build` PASS.
+- **Các mốc chính:**
+  - Quiz track `QZ-01`..`QZ-10` + 2 điều chỉnh UX hậu baseline — FINAL SIGN-OFF PASS (2026-11-26), merge `main` (`8726bd4`).
+  - Assignment `AS-01`..`AS-06` + `AS-07` — `feature/assignments` (`1cac2eb`), fix harness test đồng thời (`c650833`), merge `main` (`c253e98`).
+  - `CL-06.01..03` (Quiz) — `feature/class-management` (`57b2023`), merge `main` (`38bafd4`); `CL-06.04/05` (Assignment + bàn giao LP) — làm trên `main` (`1e9f08e`).
+  - Tiêu chí "Student vào muộn" dùng chung một nguồn: `EligibilityPolicy.isEligible(joinedAt, deadline)` (`joined_at <= deadline`, deadline null = không giới hạn) cho cả Quiz, Assignment và (bàn giao) LP-01..03.
+- **Lưu ý môi trường chạy test (để tái hiện):** JDK ≤ 23 hoặc thêm `-DargLine="-Dnet.bytebuddy.experimental=true"` (máy mặc định JDK 25); DB test `learnclass_test` trên container `learnclass-postgres` — port 5432 thuộc Docker, PostgreSQL cục bản để 5433; kiểm DB sạch trước mỗi lượt full suite; không chạy 2 lượt test song song trên cùng DB test.
+- **Bàn giao kỹ thuật cho Sprint 3:**
+  - `LP-01`..`LP-03`: thống kê phải gọi `EligibilityPolicy.isEligible(joinedAt, currentDeadline)` với Deadline HIỆN HÀNH (tự tính lại khi QZ-11/AS-09 đổi hạn hợp lệ) và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `SubmissionService.eligibleMembers` là mẫu tham chiếu.
+  - `LP-01`: gọi `QuizAutoSubmitService` trên các Attempt mở đủ điều kiện ở đường đọc thống kê tiến độ phía Teacher.
+  - `QZ-11`: rà `QuizService.updateMetadata` — cho phép sửa Quiz 0 attempt kể cả sau hạn (Spec `QZ-11` trường hợp 1) cùng quy tắc sửa giới hạn/gia hạn khi Quiz đã khóa.
+  - Thứ tự khóa giao dịch theo CL-04.03/CL-05.02 đã có mẫu trong Quiz/Assignment — luồng mới phải tuân theo.
+- **Chi tiết từng case:** các mục tương ứng phía trên trong file này, cùng `evidence/ui.md` và `evidence/sprint-3.md` (AS-07).
