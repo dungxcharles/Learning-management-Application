@@ -1,0 +1,1 @@
+{"teacher":"as08tjiizr9j3","student":"as08sjiizr9j3","classId":18,"assignmentId":2,"submissionId":2,"deadline":"2026-12-05T07:02:05.403Z"}

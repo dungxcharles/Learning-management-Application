@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Rules for first-time grading, independent of the browser clock. */
+/** Rules for grading and updating a grade, independent of the browser clock. */
 final class SubmissionGradePolicy {
     private SubmissionGradePolicy() {}
 

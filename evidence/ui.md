@@ -273,3 +273,11 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 
 - Nhánh `feature/docs`, một worker. Phiên rà chưa sửa frontend vì dừng ở mục 2 sau phép kiểm backend không đạt; các thay đổi UI từ các phiên trước được giữ nguyên.
 - Kiểm trên browser thao tác gửi lại sau lỗi tạm thời và tải phiên bản file mới: **Chưa chạy — dừng tại mục 2 do phép kiểm không đạt**. `npm run build` cho phiên rà: **Chưa chạy**. Chi tiết lỗi và Next action: [Sprint 2](sprint-2.md#rà-assignment--dừng-tại-mục-2-2026-12-01-1542-utc0700).
+
+## AS-08 — Browser sửa điểm và hồi quy (2026-12-05 14:10 UTC+07:00)
+
+- Nhánh `feat/sprint3-as08-update-grade`. Browser dùng server thử backend 18080/frontend 15174 và ba fixture riêng trong `learnclass_test`; [nhật ký thao tác](test-logs/sprint-3-as-08/browser-acceptance.txt). Hai server và fixture đã dọn sau kiểm; không dùng server 8080/5173 của người dùng.
+- `TC-FE-AS-02-03` **PASS:** Teacher thấy bài `Graded` điểm `8.00`/Feedback cũ, tải file hiện hành để mở form, sửa thành `0`/nhận xét mới và thấy `0.00`/Feedback mới ngay trên bảng; Student mở lại và tải lại trang vẫn thấy `Graded`, `0.00`/nhận xét mới.
+- `TC-FE-AS-02-01/02` **PASS hồi quy sau sửa form:** trước Deadline score, Feedback và Save Grade bị khóa kèm lý do; qua Deadline form mở. `10.5` và `7.555` báo validation; `8.5` + Feedback được lưu thành `Graded`, `8.50` và nhận xét đúng. Bố cục bảng được rà sau chỉnh min-width: ô Feedback đọc và sửa được, bảng cuộn ngang ở khung hẹp.
+- `AC-AS-08`/`NFR-08` **PASS:** Tiến độ Assignment sau sửa về 0 hiển thị `Graded`, `0.00`, Feedback mới, Average/Highest/Lowest `0.00`; Student cùng kết quả. Fixture điểm 8 độc lập cho Tiến độ và Student cùng `8.00`/`Eight points`, chỉ số đều `8.00`. Điểm `0` được tính vào thống kê, không hiển thị `—`.
+- `npm run test:progress` **2/2 PASS**, `npm run build` **PASS** sau sửa bố cục; log ở [thư mục AS-08](test-logs/sprint-3-as-08/). Phần Quiz của tab Tiến độ tiếp tục theo `LP-01`.

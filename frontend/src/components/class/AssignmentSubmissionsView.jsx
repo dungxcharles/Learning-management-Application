@@ -71,14 +71,13 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
     if (!assignment?.serverTime || !assignment?.deadline || Date.parse(assignment.serverTime) <= Date.parse(assignment.deadline)) {
       return STRINGS.assignments.gradingLockedBeforeDeadline
     }
-    if (row.status === 'GRADED') return STRINGS.assignments.gradingSaved
     if (!openedVersions[row.id]) return STRINGS.assignments.gradingDownloadFirst
     return ''
   }
 
   async function saveGrade(row) {
     if (savingId !== null || lockReason(row)) return
-    const form = forms[row.id] || { score: '', feedback: '' }
+    const form = forms[row.id] || { score: row.score == null ? '' : String(row.score), feedback: row.feedback || '' }
     const score = form.score.trim()
     let message = ''
     if (!/^\d+(?:\.\d{1,2})?$/.test(score) || Number(score) > 10) message = STRINGS.assignments.gradingInvalid
@@ -89,12 +88,12 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
       await assignmentService.gradeCurrentSubmission(row.submissionId, openedVersions[row.id], Number(score), form.feedback || null)
       setMessages((previous) => ({ ...previous, [row.id]: '' }))
       showToast({ type: 'success', message: STRINGS.assignments.gradingSuccess })
+      setForms((previous) => { const next = { ...previous }; delete next[row.id]; return next })
       await load()
     } catch (err) {
       if (err.status === 409) {
         const conflict = err.code === 'SUBMISSION_PROCESSING' ? STRINGS.assignments.gradingConflictProcessing
-          : err.code === 'ALREADY_GRADED' ? STRINGS.assignments.gradingConflictSaved
-            : STRINGS.assignments.gradingConflictChanged
+          : STRINGS.assignments.gradingConflictChanged
         setOpenedVersions((previous) => ({ ...previous, [row.id]: null }))
         setForms((previous) => ({ ...previous, [row.id]: { score: '', feedback: '' } }))
         setMessages((previous) => ({ ...previous, [row.id]: conflict }))
@@ -112,11 +111,15 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
     {error && <p role="alert">{error}</p>}
     {!error && rows.length === 0 && <p>{STRINGS.assignments.submissionsEmpty}</p>}
     {rows.length > 0 && <div className="table-card" style={{ overflowX: 'auto' }}>
-      <table className="data-table" style={{ width: '100%' }}>
+      <table className="data-table" style={{ width: '100%', minWidth: '1080px', tableLayout: 'fixed' }}>
         <thead><tr>
-          <th>{STRINGS.assignments.submissionsStudent}</th><th>{STRINGS.assignments.submissionsStatus}</th>
-          <th>{STRINGS.assignments.submissionsFile}</th><th>{STRINGS.assignments.submittedAt}</th>
-          <th>{STRINGS.assignments.gradingScore}</th><th>{STRINGS.assignments.gradingFeedback}</th><th />
+          <th style={{ width: '180px' }}>{STRINGS.assignments.submissionsStudent}</th>
+          <th style={{ width: '110px' }}>{STRINGS.assignments.submissionsStatus}</th>
+          <th style={{ width: '200px' }}>{STRINGS.assignments.submissionsFile}</th>
+          <th style={{ width: '150px' }}>{STRINGS.assignments.submittedAt}</th>
+          <th style={{ width: '110px' }}>{STRINGS.assignments.gradingScore}</th>
+          <th style={{ width: '200px' }}>{STRINGS.assignments.gradingFeedback}</th>
+          <th style={{ width: '130px' }} />
         </tr></thead>
         <tbody>{rows.map((row) => <tr key={row.id}>
           <td><div>{row.displayName}</div><small>{row.username}</small></td>
@@ -127,17 +130,17 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
             <AssetImage slot="ui-download" width={14} height={14} alt="" />
           </button> : STRINGS.assignments.submissionsNoFile}</td>
           <td>{gmt7(row.submittedAt)}</td>
-          <td>{row.status === 'GRADED' ? Number(row.score).toFixed(2) : <input type="text" inputMode="decimal"
+          <td><input type="text" inputMode="decimal"
             className="form-input" style={{ width: '90px' }} aria-label={`${STRINGS.assignments.gradingScore} ${row.displayName}`}
-            disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.score || ''}
-            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: event.target.value, feedback: previous[row.id]?.feedback || '' } }))} />}</td>
-          <td>{row.status === 'GRADED' ? (row.feedback || '—') : <textarea className="form-input"
+            disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.score ?? (row.score == null ? '' : Number(row.score).toFixed(2))}
+            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: event.target.value, feedback: previous[row.id]?.feedback ?? row.feedback ?? '' } }))} /></td>
+          <td><textarea className="form-input" style={{ width: '100%', minHeight: '64px', boxSizing: 'border-box', resize: 'vertical' }}
             aria-label={`${STRINGS.assignments.gradingFeedback} ${row.displayName}`} maxLength={5000}
-            disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.feedback || ''}
-            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: previous[row.id]?.score || '', feedback: event.target.value } }))} />}</td>
-          <td>{row.status !== 'GRADED' && <button type="button" className="btn btn-primary"
+            disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.feedback ?? row.feedback ?? ''}
+            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: previous[row.id]?.score ?? (row.score == null ? '' : String(row.score)), feedback: event.target.value } }))} /></td>
+          <td><button type="button" className="btn btn-primary"
             disabled={Boolean(lockReason(row)) || savingId !== null} onClick={() => saveGrade(row)}>
-            {STRINGS.assignments.saveGradeBtn}</button>}
+            {STRINGS.assignments.saveGradeBtn}</button>
             {lockReason(row) && <p>{lockReason(row)}</p>}
             {messages[row.id] && <FieldError message={messages[row.id]} />}</td>
         </tr>)}</tbody>

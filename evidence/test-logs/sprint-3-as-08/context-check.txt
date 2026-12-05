@@ -1,0 +1,11 @@
+Context structure: ERROR
+  rules: AGENTS.md (4199 characters)
+  current: CURRENT.md (3994 characters)
+  roadmap: PLAN.md (1187 characters)
+  active_plan: plans\sprint-3\as-08-update-grade.md (903 characters)
+Startup selection: 9096 characters (not tokens)
+Local link targets checked: 45
+  errors: {"file": "AGENTS.md", "line": 22, "issue": "missing_local_link", "target": "Skills/Plan_skill.md"}
+  errors: {"file": "AGENTS.md", "line": 22, "issue": "missing_local_link", "target": "Skills/BE_architect.md"}
+  errors: {"file": "AGENTS.md", "line": 22, "issue": "missing_local_link", "target": "Skills/BE_Security_skill.md"}
+Selected files only; no anchor/runtime/scientific validation; characters are not token costs.

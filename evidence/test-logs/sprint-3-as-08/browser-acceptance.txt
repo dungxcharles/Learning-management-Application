@@ -1,0 +1,34 @@
+AS-08 browser acceptance — 2026-12-05 (UTC+07:00)
+Environment: isolated backend 127.0.0.1:18080, frontend 127.0.0.1:15174,
+PostgreSQL learnclass_test; no use of the user's 8080/5173 servers.
+
+Fixture 1: class 17, assignment 1, submission 1, initial grade 8 / Original feedback.
+Teacher submission table showed Graded, 8.00, Original feedback. Downloading the
+current file unlocked the form. Entering 7.125 showed the score validation alert.
+Saving 0 with Updated after review showed success, Graded, 0.00, and the new feedback.
+Teacher Progress -> Assignments showed 1 to complete, 1 completed, Graded 1 /
+Submitted 1, Average 0.00, Highest 0.00, Lowest 0.00. The roster row showed
+Graded, 0.00, Updated after review. Student Assignment details showed Graded,
+Score 0.00 / 10, Feedback Updated after review; the same values remained after
+browser reload and reopening the details.
+
+Fixture 2: class 18, assignment 2, submission 2, initially ungraded.
+Before deadline, score/feedback/Save Grade were disabled with the reason
+"Grading opens after the assignment deadline has passed." The Teacher downloaded
+the file. After deadline, the form unlocked. Scores 10.5 and 7.555 each showed
+"Enter a score from 0 to 10 with at most two decimal places." Saving 8.5 with
+First grade verified showed success, Graded, 8.50 and the new feedback.
+
+After adjusting the grading table minimum width, the Feedback input was readable
+in the 1200px browser viewport. The table remains horizontally scrollable.
+Both test servers were stopped. Only these two fixtures and their stored files
+were removed; users/classes/assignment/submission counts in learnclass_test
+returned to 0/0/0/0.
+
+NFR-08 additional check — 2026-12-05 14:10 UTC+07:00:
+Fixture 3: class 19, assignment 3, submission 3, score 8 / Eight points.
+Teacher Progress -> Assignments showed Graded, 8.00, Eight points in the roster,
+and Average/Highest/Lowest 8.00. Student Assignment details showed Graded,
+Score 8.00 / 10 and Feedback Eight points. This completes the screen comparison
+at both 8 and 0. The third fixture and stored file were removed, and both test
+servers were stopped again.

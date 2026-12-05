@@ -289,6 +289,7 @@ export default function ProgressTab({ classId }) {
                   <th>{STRINGS.progress.table.username}</th>
                   <th>{STRINGS.progress.table.status}</th>
                   <th>{STRINGS.progress.table.score}</th>
+                  {isAssignment && <th>{STRINGS.progress.table.feedback}</th>}
                   <th>{STRINGS.progress.table.submittedAt}</th>
                 </tr>
               </thead>
@@ -325,6 +326,7 @@ export default function ProgressTab({ classId }) {
                     <td style={{ fontWeight: 700, color: row.numericScore !== null && row.numericScore !== undefined ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
                       {row.numericScore !== null && row.numericScore !== undefined ? row.numericScore.toFixed(2) : '—'}
                     </td>
+                    {isAssignment && <td>{row.feedback || '—'}</td>}
                     <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
                       {row.submittedAt ? new Date(row.submittedAt).toLocaleString('en-US') : '—'}
                     </td>

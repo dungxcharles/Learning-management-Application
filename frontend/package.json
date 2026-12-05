@@ -8,6 +8,7 @@
     "build": "vite build",
     "test:documents": "node --test test/documentFileSelection.test.js",
     "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js",
+    "test:progress": "node --test test/assignmentProgress.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

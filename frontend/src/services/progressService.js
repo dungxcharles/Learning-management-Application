@@ -1,5 +1,7 @@
 import { mockDb } from '../mock/db.js'
 import { authService } from './authService.js'
+import { assignmentService } from './assignmentService.js'
+import { buildAssignmentProgress } from './assignmentProgress.js'
 
 function delay(ms = 350) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -16,12 +18,14 @@ export const progressService = {
     }
 
     const db = mockDb.get()
-    const quizzes = db.quizzes
+    const mockClass = db.classes.find((c) => c.id === classId)
+    const quizzes = mockClass ? db.quizzes
       .filter((q) => q.classId === classId && q.status === 'PUBLISHED')
-      .map((q) => ({ id: q.id, title: q.title, type: 'quiz', deadline: q.deadline }))
+      .map((q) => ({ id: q.id, title: q.title, type: 'quiz', deadline: q.deadline })) : []
 
-    const assignments = db.assignments
-      .filter((a) => a.classId === classId && a.status === 'PUBLISHED')
+    const assignmentSource = mockClass ? db.assignments : await assignmentService.listAssignments(classId)
+    const assignments = assignmentSource
+      .filter((a) => (mockClass ? a.classId === classId : true) && a.status === 'PUBLISHED')
       .map((a) => ({ id: a.id, title: a.title, type: 'assignment', deadline: a.deadline }))
 
     return {
@@ -42,6 +46,18 @@ export const progressService = {
 
     const db = mockDb.get()
     const cls = db.classes.find((c) => c.id === classId)
+    if (!cls && itemType === 'assignment') {
+      const [assignment, rows] = await Promise.all([
+        assignmentService.readAssignment(itemId),
+        assignmentService.listTeacherSubmissions(itemId),
+      ])
+      if (String(assignment.classId) !== String(classId) || assignment.status !== 'PUBLISHED') {
+        const err = new Error('Assignment not found')
+        err.status = 404
+        throw err
+      }
+      return buildAssignmentProgress({ id: assignment.id, title: assignment.title, type: 'assignment', deadline: assignment.deadline }, rows)
+    }
     if (!cls) {
       const err = new Error('Class not found')
       err.status = 404

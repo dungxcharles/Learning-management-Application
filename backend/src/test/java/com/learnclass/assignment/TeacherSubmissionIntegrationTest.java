@@ -257,8 +257,42 @@ class TeacherSubmissionIntegrationTest {
             assertEquals(feedback, own.get("feedback"));
             assertNotNull(own.get("gradedAt"));
         }
-        assertEquals(HttpStatus.CONFLICT, grade(ids[0], ownerToken, versions[0], BigDecimal.TEN, "changed").getStatusCode());
-        assertEquals(0, submissions.findById(ids[0]).orElseThrow().getScore().compareTo(BigDecimal.ZERO));
+    }
+
+    @Test void ownerUpdatesExistingGradeAndBothReadsExposeOnlyTheLatestResult() {
+        Long id = ((Number) upload(new byte[]{4, 5}, "work.pdf").getBody().get("id")).longValue();
+        String version = download(id, ownerToken, byte[].class).getHeaders().getFirst("X-Submission-File-Version");
+        assignment.updateDraft(assignment.getTitle(), assignment.getInstructions(), Instant.now().minusSeconds(10));
+        assignments.saveAndFlush(assignment);
+        jdbc.update("UPDATE class_member SET joined_at = ? WHERE class_id = ? AND student_id = ?",
+                java.sql.Timestamp.from(Instant.now().minusSeconds(30)), clazz.getId(), before.getId());
+
+        assertEquals(HttpStatus.OK, grade(id, ownerToken, version, new BigDecimal("8"), "Old feedback").getStatusCode());
+        ResponseEntity<Map> updated = grade(id, ownerToken, version, BigDecimal.ZERO, "New feedback");
+        assertEquals(HttpStatus.OK, updated.getStatusCode());
+        assertEquals(0, new BigDecimal(updated.getBody().get("score").toString()).compareTo(BigDecimal.ZERO));
+        assertEquals("New feedback", updated.getBody().get("feedback"));
+
+        Map student = (Map) readStudent(studentToken).get("ownSubmission");
+        assertEquals(0, new BigDecimal(student.get("score").toString()).compareTo(BigDecimal.ZERO));
+        assertEquals("New feedback", student.get("feedback"));
+        Map teacher = Arrays.stream(list(ownerToken).getBody())
+                .filter(row -> id.equals(((Number) row.get("submissionId")).longValue())).findFirst().orElseThrow();
+        assertEquals("GRADED", teacher.get("status"));
+        assertEquals(0, new BigDecimal(teacher.get("score").toString()).compareTo(BigDecimal.ZERO));
+        assertEquals("New feedback", teacher.get("feedback"));
+
+        for (String token : new String[]{otherToken, studentToken}) {
+            assertEquals(HttpStatus.FORBIDDEN, grade(id, token, version, BigDecimal.TEN, "Denied").getStatusCode());
+        }
+        assertEquals(HttpStatus.UNAUTHORIZED, grade(id, null, version, BigDecimal.TEN, "Denied").getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, grade(id, ownerToken, "0".repeat(64), BigDecimal.TEN, "Stale file").getStatusCode());
+        ResponseEntity<Map> invalid = grade(id, ownerToken, version, new BigDecimal("7.125"), "Invalid");
+        assertEquals(HttpStatus.BAD_REQUEST, invalid.getStatusCode());
+        assertEquals("VALIDATION_ERROR", invalid.getBody().get("errorCode"));
+        Submission unchanged = submissions.findById(id).orElseThrow();
+        assertEquals(0, unchanged.getScore().compareTo(BigDecimal.ZERO));
+        assertEquals("New feedback", unchanged.getFeedback());
     }
 
     @Test void deniedOrInvalidGradesLeaveSubmissionUnchanged() {
