@@ -1,0 +1,174 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -----------------< com.learnclass:learnclass-backend >------------------
+[INFO] Building LearnClass Backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ learnclass-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ learnclass-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 47 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] /C:/LMS-SE/learning-management-application/backend/src/test/java/com/learnclass/assignment/AssignmentLateJoinAccessIntegrationTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/LMS-SE/learning-management-application/backend/src/test/java/com/learnclass/assignment/AssignmentLateJoinAccessIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.2.5:test (default-test) @ learnclass-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.learnclass.assignment.AssignmentDraftIntegrationTest
+00:54:42.287 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.learnclass.assignment.AssignmentDraftIntegrationTest]: AssignmentDraftIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+00:54:43.017 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.assignment.AssignmentDraftIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:54:43.617+07:00  INFO 13256 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : Starting AssignmentDraftIntegrationTest using Java 21.0.13.1 with PID 13256 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-06T00:54:43.619+07:00  INFO 13256 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T00:54:45.882+07:00  INFO 13256 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T00:54:46.004+07:00  INFO 13256 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 108 ms. Found 11 JPA repository interfaces.
+2026-12-06T00:54:46.846+07:00  INFO 13256 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-06T00:54:46.866+07:00  INFO 13256 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T00:54:46.867+07:00  INFO 13256 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T00:54:46.954+07:00  INFO 13256 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-06T00:54:46.955+07:00  INFO 13256 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3310 ms
+2026-12-06T00:54:47.083+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-06T00:54:47.245+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5abf6a99
+2026-12-06T00:54:47.247+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-06T00:54:47.393+07:00  INFO 13256 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-06T00:54:47.492+07:00  INFO 13256 --- [learnclass] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-06T00:54:47.552+07:00  INFO 13256 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-06T00:54:47.942+07:00  INFO 13256 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T00:54:49.405+07:00  INFO 13256 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T00:54:49.471+07:00  INFO 13256 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T00:54:49.898+07:00  INFO 13256 --- [learnclass] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\loq\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-06T00:54:52.617+07:00  WARN 13256 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-06T00:54:52.633+07:00  INFO 13256 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T00:54:53.515+07:00  INFO 13256 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 52574 (http) with context path '/api/v1'
+2026-12-06T00:54:53.545+07:00  INFO 13256 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : Started AssignmentDraftIntegrationTest in 10.321 seconds (process running for 12.585)
+2026-12-06T00:54:54.846+07:00  INFO 13256 --- [learnclass] [o-auto-1-exec-7] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T00:54:54.846+07:00  INFO 13256 --- [learnclass] [o-auto-1-exec-7] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T00:54:54.848+07:00  INFO 13256 --- [learnclass] [o-auto-1-exec-7] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-06T00:54:55.219+07:00  INFO 13256 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file student.pdf (1 bytes) as 74f2b2d3-dd57-4f4f-943d-e2d3184aa1b0
+2026-12-06T00:54:55.293+07:00  INFO 13256 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 74f2b2d3-dd57-4f4f-943d-e2d3184aa1b0
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 13.32 s <<< FAILURE! -- in com.learnclass.assignment.AssignmentDraftIntegrationTest
+[ERROR] com.learnclass.assignment.AssignmentDraftIntegrationTest.returnedDeadlineCanBeReusedAfterSubmissionWithoutFalseShorteningConflict -- Time elapsed: 1.776 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Reusing the deadline returned by the server must not look like shortening ==> expected: <200 OK> but was: <409 CONFLICT>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.learnclass.assignment.AssignmentDraftIntegrationTest.returnedDeadlineCanBeReusedAfterSubmissionWithoutFalseShorteningConflict(AssignmentDraftIntegrationTest.java:482)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.learnclass.quiz.QuizEditIntegrationTest
+2026-12-06T00:54:55.369+07:00  INFO 13256 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizEditIntegrationTest]: QuizEditIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-06T00:54:55.436+07:00  INFO 13256 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizEditIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-06T00:54:55.474+07:00  INFO 13256 --- [learnclass] [           main] c.l.quiz.QuizEditIntegrationTest         : Starting QuizEditIntegrationTest using Java 21.0.13.1 with PID 13256 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-06T00:54:55.474+07:00  INFO 13256 --- [learnclass] [           main] c.l.quiz.QuizEditIntegrationTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-06T00:54:55.744+07:00  INFO 13256 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-06T00:54:55.776+07:00  INFO 13256 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 32 ms. Found 11 JPA repository interfaces.
+2026-12-06T00:54:55.884+07:00  INFO 13256 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-06T00:54:55.885+07:00  INFO 13256 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-06T00:54:55.885+07:00  INFO 13256 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-06T00:54:55.923+07:00  INFO 13256 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-06T00:54:55.923+07:00  INFO 13256 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 447 ms
+2026-12-06T00:54:55.958+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-06T00:54:56.001+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@50242325
+2026-12-06T00:54:56.002+07:00  INFO 13256 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-06T00:54:56.040+07:00  INFO 13256 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-06T00:54:56.044+07:00  INFO 13256 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-06T00:54:56.061+07:00  INFO 13256 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-06T00:54:56.363+07:00  INFO 13256 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-06T00:54:56.398+07:00  INFO 13256 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-06T00:54:56.820+07:00  WARN 13256 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-06T00:54:56.822+07:00  INFO 13256 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-06T00:54:56.942+07:00  INFO 13256 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 52585 (http) with context path '/api/v1'
+2026-12-06T00:54:56.946+07:00  INFO 13256 --- [learnclass] [           main] c.l.quiz.QuizEditIntegrationTest         : Started QuizEditIntegrationTest in 1.504 seconds (process running for 15.986)
+2026-12-06T00:54:57.646+07:00  INFO 13256 --- [learnclass] [o-auto-2-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-06T00:54:57.646+07:00  INFO 13256 --- [learnclass] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-06T00:54:57.647+07:00  INFO 13256 --- [learnclass] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.534 s <<< FAILURE! -- in com.learnclass.quiz.QuizEditIntegrationTest
+[ERROR] com.learnclass.quiz.QuizEditIntegrationTest.returnedDeadlineCanBeReusedAfterFirstAttemptWithoutFalseShorteningConflict -- Time elapsed: 0.948 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Reusing the deadline returned by the server must not look like shortening ==> expected: <200 OK> but was: <409 CONFLICT>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.learnclass.quiz.QuizEditIntegrationTest.returnedDeadlineCanBeReusedAfterFirstAttemptWithoutFalseShorteningConflict(QuizEditIntegrationTest.java:297)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO]
+[INFO] Results:
+[INFO]
+[ERROR] Failures:
+[ERROR]   AssignmentDraftIntegrationTest.returnedDeadlineCanBeReusedAfterSubmissionWithoutFalseShorteningConflict:482 Reusing the deadline returned by the server must not look like shortening ==> expected: <200 OK> but was: <409 CONFLICT>
+[ERROR]   QuizEditIntegrationTest.returnedDeadlineCanBeReusedAfterFirstAttemptWithoutFalseShorteningConflict:297 Reusing the deadline returned by the server must not look like shortening ==> expected: <200 OK> but was: <409 CONFLICT>
+[INFO]
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.144 s
+[INFO] Finished at: 2026-12-06T00:54:58+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project learnclass-backend: There are test failures.
+[ERROR]
+[ERROR] Please refer to C:\LMS-SE\learning-management-application\backend\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR]
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR]
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

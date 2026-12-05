@@ -463,6 +463,121 @@ class AssignmentDraftIntegrationTest {
     }
 
     @Test
+    void createdDeadlineMatchesPersistedValueAtSubMicrosecondInputPrecision() {
+        Instant preciseDeadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).plusNanos(123456789);
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(ownerToken);
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        form.add("title", "Precise draft");
+        form.add("deadline", preciseDeadline.toString());
+        var created = rest.postForEntity("http://localhost:" + port + "/api/v1/classes/" + clazz.getId() + "/assignments",
+                new HttpEntity<>(form, headers), Map.class);
+        assertEquals(HttpStatus.CREATED, created.getStatusCode());
+        long id = ((Number) created.getBody().get("id")).longValue();
+        assertEquals(Instant.parse((String) created.getBody().get("deadline")), assignments.findById(id).orElseThrow().getDeadline());
+    }
+
+    @Test
+    void gradingRejectsPendingReplacementThenStaleFileAndAcceptsReloadedCurrentFile() throws Exception {
+        Instant deadline = Instant.now().plusSeconds(8).truncatedTo(ChronoUnit.MICROS);
+        Assignment assignment = reviewPublishedAssignment(deadline);
+        var original = storage.store(new MockMultipartFile("file", "original.pdf", "application/pdf", new byte[]{1}), AllowedType.AS);
+        Submission opened = submissions.saveAndFlush(new Submission(assignment.getId(), student.getId(), original,
+                Instant.now().minusSeconds(1).truncatedTo(ChronoUnit.MICROS)));
+        HttpHeaders teacherHeaders = new HttpHeaders();
+        teacherHeaders.setBearerAuth(ownerToken);
+        String downloadUrl = "http://localhost:" + port + "/api/v1/submissions/" + opened.getId() + "/download";
+        var fileA = rest.exchange(downloadUrl, HttpMethod.GET, new HttpEntity<>(teacherHeaders), byte[].class);
+        assertEquals(HttpStatus.OK, fileA.getStatusCode());
+        assertEquals(SubmissionFileVersion.of(opened), fileA.getHeaders().getFirst("X-Submission-File-Version"));
+        CountDownLatch copying = new CountDownLatch(1), release = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            copying.countDown();
+            assertTrue(release.await(20, TimeUnit.SECONDS));
+            return invocation.callRealMethod();
+        }).when(storage).store(any(), eq(AllowedType.AS));
+        HttpHeaders uploadHeaders = new HttpHeaders();
+        uploadHeaders.setBearerAuth(studentToken);
+        uploadHeaders.setContentType(MediaType.MULTIPART_FORM_DATA);
+        HttpHeaders fileHeaders = new HttpHeaders();
+        fileHeaders.setContentType(MediaType.APPLICATION_PDF);
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        form.add("file", new HttpEntity<>(new ByteArrayResource(new byte[]{2, 3}) {
+            @Override public String getFilename() { return "replacement.pdf"; }
+        }, fileHeaders));
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        try {
+            Future<ResponseEntity<Map>> upload = pool.submit(() -> rest.exchange(
+                    "http://localhost:" + port + "/api/v1/assignments/" + assignment.getId() + "/submission",
+                    HttpMethod.POST, new HttpEntity<>(form, uploadHeaders), Map.class));
+            assertTrue(copying.await(10, TimeUnit.SECONDS));
+            while (!Instant.now().isAfter(deadline)) Thread.sleep(20);
+            var pending = reviewGrade(opened);
+            assertEquals(HttpStatus.CONFLICT, pending.getStatusCode());
+            assertEquals("SUBMISSION_PROCESSING", pending.getBody().get("errorCode"));
+            assertFalse(upload.isDone());
+            release.countDown();
+            assertEquals(HttpStatus.OK, upload.get(10, TimeUnit.SECONDS).getStatusCode());
+            var stale = reviewGrade(opened);
+            assertEquals(HttpStatus.CONFLICT, stale.getStatusCode());
+            assertEquals("SUBMISSION_CHANGED", stale.getBody().get("errorCode"));
+            Submission current = submissions.findById(opened.getId()).orElseThrow();
+            assertNull(current.getScore());
+            var fileB = rest.exchange(downloadUrl, HttpMethod.GET, new HttpEntity<>(teacherHeaders), byte[].class);
+            assertEquals(HttpStatus.OK, fileB.getStatusCode());
+            assertArrayEquals(new byte[]{2, 3}, fileB.getBody());
+            assertEquals(SubmissionFileVersion.of(current), fileB.getHeaders().getFirst("X-Submission-File-Version"));
+            assertEquals(HttpStatus.OK, reviewGrade(current).getStatusCode());
+            assertEquals(0, submissions.findById(current.getId()).orElseThrow().getScore().compareTo(BigDecimal.ZERO));
+            assertFalse(Files.exists(storage.storageDir().resolve(original.storedPath())));
+        } finally { release.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); }
+    }
+
+    @Test
+    void failedGradeUpdateRollsBackScoreFeedbackAndTimeAfterDatabaseFlush() throws Exception {
+        Instant deadline = Instant.now().minusSeconds(60).truncatedTo(ChronoUnit.MICROS);
+        Assignment assignment = reviewPublishedAssignment(deadline);
+        var file = storage.store(new MockMultipartFile("file", "review.pdf", "application/pdf", new byte[]{1, 2}), AllowedType.AS);
+        Submission submission = new Submission(assignment.getId(), student.getId(), file, deadline.minusSeconds(1));
+        Instant oldGradedAt = deadline.plusSeconds(1);
+        submission.grade(new BigDecimal("8.50"), "Before failure", oldGradedAt);
+        submission = submissions.saveAndFlush(submission);
+        doAnswer(invocation -> {
+            entityManager.flush();
+            throw new DataIntegrityViolationException("simulated failure after grade update was flushed");
+        }).when(submissions).saveAndFlush(any(Submission.class));
+        assertEquals(HttpStatus.CONFLICT, reviewGrade(submission).getStatusCode());
+        Submission after = submissions.findById(submission.getId()).orElseThrow();
+        assertEquals(new BigDecimal("8.50"), after.getScore());
+        assertEquals("Before failure", after.getFeedback());
+        assertEquals(oldGradedAt, after.getGradedAt());
+        assertEquals(SubmissionFileVersion.of(submission), SubmissionFileVersion.of(after));
+        assertArrayEquals(new byte[]{1, 2}, Files.readAllBytes(storage.storageDir().resolve(after.getStoredFilePath())));
+    }
+
+    @Test
+    void returnedDeadlineCanBeReusedAfterSubmissionWithoutFalseShorteningConflict() {
+        Assignment assignment = new Assignment(clazz.getId(), "Original title", "Original instructions",
+                Instant.now().plusSeconds(600).truncatedTo(ChronoUnit.MICROS), null, null, null);
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        Instant preciseDeadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).plusNanos(123456789);
+        var edited = update(assignment.getId(), ownerToken, "Precise deadline", "Original instructions",
+                preciseDeadline, null, null, false);
+        assertEquals(HttpStatus.OK, edited.getStatusCode());
+        Instant returnedDeadline = Instant.parse((String) edited.getBody().get("deadline"));
+        members.saveAndFlush(new ClassMember(clazz.getId(), student.getId(), Instant.now().minusSeconds(60)));
+        var file = storage.store(new MockMultipartFile("file", "student.pdf", "application/pdf", new byte[]{1}), AllowedType.AS);
+        jdbc.update("INSERT INTO submission (assignment_id, student_id, original_file_name, stored_file_path, content_type, file_size, submitted_at) VALUES (?, ?, ?, ?, ?, ?, now())",
+                assignment.getId(), student.getId(), file.originalName(), file.storedPath(), file.contentType(), file.size());
+        var titleOnly = update(assignment.getId(), ownerToken, "Title correction", "Original instructions",
+                returnedDeadline, null, null, false);
+        assertEquals(HttpStatus.OK, titleOnly.getStatusCode(), "Reusing the deadline returned by the server must not look like shortening");
+        assertEquals(returnedDeadline, assignments.findById(assignment.getId()).orElseThrow().getDeadline());
+    }
+
+    @Test
     void staleEditCannotChangeLockedFieldsAndZeroGradeLocksDeadline() {
         Instant deadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.MICROS);
         var attachment = storage.store(new MockMultipartFile("file", "question.pdf", "application/pdf", new byte[]{8}), AllowedType.AS);

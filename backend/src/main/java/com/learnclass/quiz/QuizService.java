@@ -19,6 +19,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -189,7 +190,7 @@ public class QuizService {
                 clazz.getId(),
                 body.title().trim(),
                 normalizeDescription(body.description()),
-                body.deadline(),
+                body.deadline() == null ? null : body.deadline().truncatedTo(ChronoUnit.MICROS),
                 body.timeLimit(),
                 Boolean.TRUE.equals(body.shuffleQuestions()),
                 Boolean.TRUE.equals(body.shuffleOptions())
@@ -212,6 +213,8 @@ public class QuizService {
                 : req;
         if (locked) QuizEditPolicy.requireUnchangedStructure(quiz, body);
         Instant nextDeadline = locked && body.deadline() == null ? quiz.getDeadline() : body.deadline();
+        // Compare and return the same precision PostgreSQL can persist.
+        if (nextDeadline != null) nextDeadline = nextDeadline.truncatedTo(ChronoUnit.MICROS);
         Integer nextLimit = locked && body.timeLimit() == null ? quiz.getTimeLimit() : body.timeLimit();
         Map<String, String> errors = validateDraft(body);
         if (quiz.getStatus() == QuizStatus.PUBLISHED) {

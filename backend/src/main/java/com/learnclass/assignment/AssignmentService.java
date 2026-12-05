@@ -20,6 +20,7 @@ import org.springframework.core.io.InputStreamResource;
 import java.io.IOException;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
@@ -75,7 +76,8 @@ public class AssignmentService {
                 }
             });
         }
-        Assignment assignment = new Assignment(clazz.getId(), title, instructions, deadline,
+        Instant persistedDeadline = deadline == null ? null : deadline.truncatedTo(ChronoUnit.MICROS);
+        Assignment assignment = new Assignment(clazz.getId(), title, instructions, persistedDeadline,
                 stored == null ? null : stored.originalName(), stored == null ? null : stored.storedPath(),
                 stored == null ? null : stored.size());
         return AssignmentResponse.from(assignments.saveAndFlush(assignment));
@@ -124,6 +126,8 @@ public class AssignmentService {
         String instructions = rawInstructions == null && published ? assignment.getInstructions()
                 : rawInstructions == null ? null : rawInstructions.trim();
         Instant nextDeadline = deadline == null && published ? assignment.getDeadline() : deadline;
+        // Avoid treating a round-tripped API deadline as an edit after DB rounding.
+        if (nextDeadline != null) nextDeadline = nextDeadline.truncatedTo(ChronoUnit.MICROS);
         Map<String, String> errors = new LinkedHashMap<>();
         if (title.length() < 3 || title.length() > 200) errors.put("title", "Tiêu đề phải từ 3 đến 200 ký tự");
         if (instructions != null && instructions.length() > 5000) errors.put("instructions", "Yêu cầu tối đa 5000 ký tự");

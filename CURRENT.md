@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-06 00:41 (UTC+07:00)
-- **Nhánh làm việc:** `feat/sprint3-qz11-quiz-edit-locks` (tách từ AS-10 `07d6664`; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` và toàn case `QZ-11` PASS; chưa bắt đầu LP.
+- **Cập nhật:** 2026-12-06 01:16 (UTC+07:00)
+- **Nhánh làm việc:** `review/sprint3-completed-features` (tách từ QZ-11 `3de0b9d` khi Git sạch; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` và `QZ-11` PASS; rà sâu toàn bộ phần đã làm PASS sau sửa lỗi Deadline. Chưa bắt đầu LP.
 
 ## Ngữ cảnh cần đọc
 
@@ -49,10 +49,14 @@
 
 **Môi trường cuối QZ-11:** đã dọn tab, fixture, backend 18111/Vite 15175 và token state. DB riêng `learnclass_qz11_20261206` sạch 7 bảng rồi đã xóa; `learnclass_test` vẫn **3 User/1 Quiz/0 Attempt**, PostgreSQL có sẵn PID 36812/port 5433 giữ chạy. Phiên sau cần DB test riêng trước chạy test; không dùng/xóa dữ liệu có sẵn. [Log dọn và đối chiếu](evidence/test-logs/sprint-3-qz-11/db-final-cleanup.txt).
 
+**Rà sâu AS-07/08/09/10 và QZ-11 — PASS sau sửa:** tái hiện lỗi 409 giả ở cả Assignment/Quiz khi gửi lại Deadline API có phần nano giây sau first Submission/Attempt; PostgreSQL làm tròn micro giây khiến hạn không đổi bị coi là rút ngắn. Đã chuẩn hóa Deadline tại create/update trước so sánh/lưu, cập nhật API. Hai test tái hiện FAIL trước → PASS sau; thêm tổng **7 integration** về round-trip Deadline, create/persist, rollback grade sau flush, gia hạn chờ khóa tới quá hạn và HTTP trọn luồng TC-AS-07-03 (pending → stale → tải lại/chấm đúng file). Targeted **54/54** và TC-AS-07-03 **1/1 PASS**; full bản cuối `mvn clean test` **292/292 PASS**, 0 failures/errors/skipped, kết thúc **01:15:54**. FE progress **3/3**, documents **4/4**, quiz **45/45**, build/diff check PASS; không sửa FE hay chạy lại browser. Không còn phát hiện chưa xử lý trong phạm vi đã rà/kiểm. [Kết luận, phạm vi và log trước/sau](evidence/sprint-3.md#rà-sprint-3--chốt-sau-sửa-2026-12-06-0116-utc0700).
+
+**Môi trường cuối lượt rà:** 10 bảng audit đều 0, 8 file fixture còn lại đã xác minh UUID trong log full hiện tại rồi dọn đúng từng file, còn 0. DB riêng `learnclass_s3audit_20261206` đã xóa; `learnclass_test` vẫn **3 User/1 Quiz/0 Attempt**, PostgreSQL PID36812/port5433 giữ chạy. Tạo DB test mới bằng `-T template0 -E UTF8 --locale=C` để tránh kế thừa WIN1252. [Log dọn cuối](evidence/test-logs/sprint-3-completed-review/cleanup-final.txt).
+
 **Lộ trình còn lại:** `LP-01`..`LP-04` (thống kê tiến độ) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối). Phụ thuộc QZ-11 của LP-01 đã hoàn tất.
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
 ## Next action
 
-Bắt đầu **`LP-01.01`** theo [plan Tiến độ Quiz](plans/sprint-3/lp-01-quiz-progress.md): kiểm quyền Teacher chủ lớp trên lớp và Quiz được chọn, đối chiếu Spec/TC và code thực tế trước khi sửa; tạo nhánh mới từ nhánh QZ-11 hiện tại theo quy tắc Git của người giao việc.
+Bắt đầu **`LP-01.01`** theo [plan Tiến độ Quiz](plans/sprint-3/lp-01-quiz-progress.md): kiểm quyền Teacher chủ lớp trên lớp và Quiz được chọn, đối chiếu Spec/TC và code trước khi sửa; tạo nhánh mới từ nhánh review hiện tại theo quy tắc của người giao việc.

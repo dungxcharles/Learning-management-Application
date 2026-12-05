@@ -1,0 +1,22 @@
+ users | classes | assignments | submissions | quizzes | attempts | questions | options | answers | documents
+-------+---------+-------------+-------------+---------+----------+-----------+---------+---------+-----------
+     0 |       0 |           0 |           0 |       0 |        0 |         0 |       0 |       0 |         0
+(1 row)
+
+Removed exact fixture file recorded in current full log: 0700c95e-eccc-4dcf-b683-3f8adbf6a8e1
+Removed exact fixture file recorded in current full log: 1d7c3159-54aa-40f0-8e88-2ea24b85595e
+Removed exact fixture file recorded in current full log: 3b7b5013-556d-45e9-bf0f-87b61b0eca99
+Removed exact fixture file recorded in current full log: 5dfbd250-c583-4d41-ba44-10dcc3e120d1
+Removed exact fixture file recorded in current full log: 65ec9847-2238-4df0-ab8c-3c3148765f3d
+Removed exact fixture file recorded in current full log: 7a716a50-f9e7-49ae-8ea3-9ef6bd317360
+Removed exact fixture file recorded in current full log: a08d494c-d123-4b1e-94ba-f63b89c669f0
+Removed exact fixture file recorded in current full log: dcb88454-ed18-46ed-bbd1-e8a65e14ecd5
+Physical fixture files remaining=0
+Dropped only owned audit database learnclass_s3audit_20261206.
+ preserved_users | preserved_quizzes | preserved_attempts
+-----------------+-------------------+--------------------
+               3 |                 1 |                  0
+(1 row)
+
+pg_ctl: server is running (PID: 36812)
+C:/Program Files/PostgreSQL/18/bin/postgres.exe "-D" "C:/LMS-SE/.tools/postgres-as09-data" "-p" "5433" "-h" "127.0.0.1"

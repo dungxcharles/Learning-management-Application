@@ -6,6 +6,7 @@ Base path: `/api/v1` (backend context-path). Content type `application/json`, ex
 
 - Success: `200 OK` / `201 Created`.
 - `400` validation / bad file / `DEADLINE_EXCEEDED` · `401` missing/expired/revoked JWT · `403` wrong role or not class owner/member · `404` not found · `409` business lock (CL-04/CL-05, QZ-11, AS-09/AS-10, §11 races) · `413` file > 10 MB.
+- Quiz and Assignment `deadline` inputs are normalized to PostgreSQL microsecond precision (sub-microsecond digits truncated) before comparison or persistence. Create/update responses return that normalized deadline, so reusing an unchanged API value after the first attempt/submission does not produce a false deadline conflict.
 - Unified error body:
 
 ```json

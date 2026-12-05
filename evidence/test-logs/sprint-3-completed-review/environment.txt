@@ -1,0 +1,28 @@
+Created isolated database learnclass_s3audit_20261206 on preexisting PostgreSQL port5433; preserved learnclass_test.
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Recreated only audit DB with template0, encoding UTF8, locale C after WIN1252 inherited from template1 failed Unicode filename test.
+ server_encoding
+-----------------
+ UTF8
+(1 row)
+Recreated owned UTF8 audit DB for final TC-AS-07-03 HTTP coverage check after prior full PASS/cleanup.

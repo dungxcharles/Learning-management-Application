@@ -41,6 +41,7 @@ class QuizEditIntegrationTest {
     @Autowired QuestionOptionRepository options;
     @Autowired JdbcTemplate jdbc;
     @Autowired QuizResultService results;
+    @Autowired org.springframework.transaction.support.TransactionTemplate transactions;
     @PersistenceContext EntityManager em;
     private final List<User> fixtureUsers = new ArrayList<>();
     private String ownerToken, otherToken, studentToken;
@@ -282,6 +283,59 @@ class QuizEditIntegrationTest {
         assertEquals(first, ((Number) resumed.get("id")).longValue());
         assertEquals(firstAfter.getEffectiveEndTime(), Instant.parse((String) resumed.get("effectiveEndTime")));
         assertEquals(HttpStatus.CONFLICT, request(HttpMethod.POST, "/quizzes/" + quiz.getId() + "/attempts", submittedToken, null, Map.class).getStatusCode());
+    }
+
+    @Test void createdDeadlineMatchesPersistedValueAtSubMicrosecondInputPrecision() {
+        Instant preciseDeadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).plusNanos(123456789);
+        var created = request(HttpMethod.POST, "/classes/" + clazz.getId() + "/quizzes", ownerToken,
+                new CreateQuizRequest("Precise draft", null, preciseDeadline, 30, false, false), Map.class);
+        assertEquals(HttpStatus.CREATED, created.getStatusCode());
+        long id = ((Number) created.getBody().get("id")).longValue();
+        assertEquals(Instant.parse((String) created.getBody().get("deadline")), quizzes.findById(id).orElseThrow().getDeadline());
+    }
+
+    @Test void extensionWaitingOnAttemptLockCannotReopenAfterOldDeadline() throws Exception {
+        Instant deadline = Instant.now().plusSeconds(10).truncatedTo(ChronoUnit.MICROS);
+        Quiz quiz = quiz(deadline);
+        long attemptId = start(quiz, studentToken);
+        CountDownLatch locked = new CountDownLatch(1), release = new CountDownLatch(1);
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<?> holder = pool.submit(() -> transactions.execute(status -> {
+                attempts.lockById(attemptId).orElseThrow();
+                locked.countDown();
+                try { assertTrue(release.await(20, TimeUnit.SECONDS)); }
+                catch (InterruptedException ex) { Thread.currentThread().interrupt(); throw new IllegalStateException(ex); }
+                return null;
+            }));
+            assertTrue(locked.await(10, TimeUnit.SECONDS));
+            Future<ResponseEntity<Map>> extension = pool.submit(() -> request(HttpMethod.PUT, "/quizzes/" + quiz.getId(), ownerToken,
+                    new CreateQuizRequest("Must not reopen", null, deadline.plusSeconds(600), 30, false, false), Map.class));
+            awaitQuizLockWaits(1);
+            assertFalse(extension.isDone());
+            while (!Instant.now().isAfter(deadline)) Thread.sleep(20);
+            release.countDown();
+            holder.get(10, TimeUnit.SECONDS);
+            var rejected = extension.get(10, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.CONFLICT, rejected.getStatusCode());
+            assertEquals("QUIZ_DEADLINE_CLOSED", rejected.getBody().get("errorCode"));
+            assertEquals(deadline, quizzes.findById(quiz.getId()).orElseThrow().getDeadline());
+            assertEquals(deadline, attempts.findById(attemptId).orElseThrow().getEffectiveEndTime());
+        } finally { release.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS)); }
+    }
+
+    @Test void returnedDeadlineCanBeReusedAfterFirstAttemptWithoutFalseShorteningConflict() {
+        Quiz quiz = quiz(Instant.now().plusSeconds(600).truncatedTo(ChronoUnit.MICROS));
+        Instant preciseDeadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.SECONDS).plusNanos(123456789);
+        var edited = request(HttpMethod.PUT, "/quizzes/" + quiz.getId(), ownerToken,
+                new CreateQuizRequest("Precise deadline", null, preciseDeadline, 30, false, false), Map.class);
+        assertEquals(HttpStatus.OK, edited.getStatusCode());
+        Instant returnedDeadline = Instant.parse((String) edited.getBody().get("deadline"));
+        start(quiz, studentToken);
+        var titleOnly = request(HttpMethod.PUT, "/quizzes/" + quiz.getId(), ownerToken,
+                new CreateQuizRequest("Title correction", null, returnedDeadline, 30, false, false), Map.class);
+        assertEquals(HttpStatus.OK, titleOnly.getStatusCode(), "Reusing the deadline returned by the server must not look like shortening");
+        assertEquals(returnedDeadline, quizzes.findById(quiz.getId()).orElseThrow().getDeadline());
     }
 
     @Test void failedExtensionRollsBackQuizAndAttemptTimesTogether() {
