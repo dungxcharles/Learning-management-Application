@@ -638,7 +638,7 @@ export const STRINGS = {
       status: 'Status',
       score: 'Score',
       feedback: 'Feedback',
-      submittedAt: 'Submitted At',
+      submittedAt: 'Submitted At (GMT+7)',
     },
     empty: 'No items available to track progress.',
   },

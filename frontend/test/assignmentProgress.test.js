@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { buildAssignmentProgress } from '../src/services/assignmentProgress.js'
+import { formatDateTimeGmt7 } from '../src/utils/dateTime.js'
 
 const item = { id: 3, title: 'Essay', type: 'assignment', deadline: '2026-12-05T00:00:00Z' }
 const rows = [
@@ -24,4 +25,19 @@ test('submitted without a grade counts as complete but not as a score', () => {
   const progress = buildAssignmentProgress(item, [{ ...rows[0], status: 'SUBMITTED', score: null }, rows[2]])
   assert.deepEqual([progress.completed, progress.gradedCount, progress.submittedCount], [1, 0, 1])
   assert.deepEqual([progress.average, progress.highest, progress.lowest], ['—', '—', '—'])
+})
+
+test('progress timestamps stay in GMT+7 across device timezones and year boundaries', () => {
+  const originalTimezone = process.env.TZ
+  try {
+    for (const timezone of ['UTC', 'Asia/Ho_Chi_Minh', 'America/Los_Angeles']) {
+      process.env.TZ = timezone
+      assert.equal(formatDateTimeGmt7('2026-12-05T10:00:00Z'), '05/12/2026 17:00', timezone)
+      assert.equal(formatDateTimeGmt7('2026-12-31T18:00:00Z'), '01/01/2027 01:00', timezone)
+      assert.equal(formatDateTimeGmt7(null), '—')
+    }
+  } finally {
+    if (originalTimezone === undefined) delete process.env.TZ
+    else process.env.TZ = originalTimezone
+  }
 })

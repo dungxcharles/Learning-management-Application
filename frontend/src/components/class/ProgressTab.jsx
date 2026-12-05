@@ -7,6 +7,7 @@ import TabStrip from '../TabStrip.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { formatDateTimeGmt7 } from '../../utils/dateTime.js'
 
 function getStudentInitials(name) {
   if (!name) return 'ST'
@@ -328,7 +329,7 @@ export default function ProgressTab({ classId }) {
                     </td>
                     {isAssignment && <td>{row.feedback || '—'}</td>}
                     <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                      {row.submittedAt ? new Date(row.submittedAt).toLocaleString('en-US') : '—'}
+                      {formatDateTimeGmt7(row.submittedAt)}
                     </td>
                   </tr>
                 ))}

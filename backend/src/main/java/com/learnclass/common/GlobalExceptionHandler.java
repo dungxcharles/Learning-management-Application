@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import com.learnclass.storage.FileStorageException;
 
 import java.util.LinkedHashMap;
@@ -40,6 +41,13 @@ public class GlobalExceptionHandler {
                 fieldErrors.putIfAbsent(fe.getField(), fe.getDefaultMessage()));
         return ResponseEntity.badRequest()
                 .body(ApiError.of(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", fieldErrors));
+    }
+
+    /** Invalid typed query, path or multipart parameters are client input errors. */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ApiError> handleTypeMismatch(MethodArgumentTypeMismatchException ex) {
+        return ResponseEntity.badRequest().body(ApiError.of(400, "VALIDATION_ERROR",
+                "Dữ liệu đầu vào không hợp lệ", Map.of(ex.getName(), "Định dạng không hợp lệ")));
     }
 
     /** Duplicate username race → unique constraint violation → 400/409 (AC-AU-01) */

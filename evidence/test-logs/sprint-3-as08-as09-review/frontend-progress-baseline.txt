@@ -1,0 +1,14 @@
+
+> learnclass-frontend@0.1.0 test:progress
+> node --test test/assignmentProgress.test.js
+
+✔ the current grade replaces the old result in the roster and statistics (2.8726ms)
+✔ submitted without a grade counts as complete but not as a score (0.1886ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 150.2448

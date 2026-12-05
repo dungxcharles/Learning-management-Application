@@ -33,11 +33,17 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.concurrent.*;
+import java.math.BigDecimal;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.doAnswer;
+import static org.mockito.ArgumentMatchers.eq;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.servlet.multipart.max-file-size=11MB", "spring.servlet.multipart.max-request-size=12MB"})
@@ -49,7 +55,9 @@ class AssignmentDraftIntegrationTest {
     @Autowired ClassRepository classes;
     @Autowired ClassMemberRepository members;
     @SpyBean AssignmentRepository assignments;
-    @Autowired FileStorageService storage;
+    @SpyBean FileStorageService storage;
+    @SpyBean SubmissionRepository submissions;
+    @PersistenceContext EntityManager entityManager;
     @Autowired JdbcTemplate jdbc;
 
     private User owner, other, student;
@@ -74,6 +82,7 @@ class AssignmentDraftIntegrationTest {
     @AfterEach
     void tearDown() {
         reset(assignments);
+        reset(storage, submissions);
         if (clazz != null) {
             var saved = assignments.findByClassIdOrderByCreatedAtDescIdDesc(clazz.getId());
             for (Assignment assignment : saved) {
@@ -536,5 +545,179 @@ class AssignmentDraftIntegrationTest {
                 new HttpEntity<>(form, studentHeaders), Map.class);
         assertEquals(HttpStatus.CREATED, submitted.getStatusCode());
         assertTrue(jdbc.queryForObject("SELECT COUNT(*) FROM submission WHERE assignment_id = ?", Integer.class, id) == 2);
+    }
+
+    private Assignment reviewPublishedAssignment(Instant deadline) {
+        members.saveAndFlush(new ClassMember(clazz.getId(), student.getId(), Instant.now().minusSeconds(7200)));
+        Assignment assignment = new Assignment(clazz.getId(), "Review assignment", "Original instructions",
+                deadline, null, null, null);
+        assignment.publish();
+        return assignments.saveAndFlush(assignment);
+    }
+
+    private ResponseEntity<Map> reviewGrade(Submission submission) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(ownerToken);
+        return rest.exchange("http://localhost:" + port + "/api/v1/submissions/" + submission.getId() + "/grade",
+                HttpMethod.PUT, new HttpEntity<>(new GradeRequest(SubmissionFileVersion.of(submission), BigDecimal.ZERO,
+                        "Review feedback"), headers), Map.class);
+    }
+
+    private void awaitAssignmentLockWait() throws Exception {
+        long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        while (System.nanoTime() < until) {
+            if (Boolean.TRUE.equals(jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM pg_stat_activity "
+                    + "WHERE datname = current_database() AND pid <> pg_backend_pid() "
+                    + "AND wait_event_type = 'Lock' AND query ILIKE '%assignment%')", Boolean.class))) return;
+            Thread.sleep(25);
+        }
+        fail("The competing HTTP request did not reach the assignment row lock");
+    }
+
+    @Test
+    void editWaitsForFirstSubmissionCommitThenEnforcesInstructionsLock() throws Exception {
+        Assignment assignment = reviewPublishedAssignment(Instant.now().plusSeconds(3600));
+        CountDownLatch storing = new CountDownLatch(1), proceed = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            storing.countDown();
+            assertTrue(proceed.await(15, TimeUnit.SECONDS));
+            return invocation.callRealMethod();
+        }).when(storage).store(any(), eq(AllowedType.AS));
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> upload = pool.submit(() -> {
+                HttpHeaders headers = new HttpHeaders();
+                headers.setBearerAuth(studentToken);
+                headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+                MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+                HttpHeaders fileHeaders = new HttpHeaders();
+                fileHeaders.setContentType(MediaType.APPLICATION_PDF);
+                form.add("file", new HttpEntity<>(new ByteArrayResource(new byte[]{1}) {
+                    @Override public String getFilename() { return "review.pdf"; }
+                }, fileHeaders));
+                return rest.postForEntity("http://localhost:" + port + "/api/v1/assignments/" + assignment.getId()
+                        + "/submission", new HttpEntity<>(form, headers), Map.class);
+            });
+            assertTrue(storing.await(10, TimeUnit.SECONDS));
+            Future<ResponseEntity<Map>> edit = pool.submit(() -> update(assignment.getId(), ownerToken,
+                    "Review assignment", "Changed instructions", null, null, null, false));
+            awaitAssignmentLockWait();
+            assertFalse(edit.isDone());
+            proceed.countDown();
+            assertEquals(HttpStatus.CREATED, upload.get(10, TimeUnit.SECONDS).getStatusCode());
+            ResponseEntity<Map> rejected = edit.get(10, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.CONFLICT, rejected.getStatusCode());
+            assertEquals("ASSIGNMENT_INSTRUCTIONS_LOCKED", rejected.getBody().get("errorCode"));
+            assertEquals("Original instructions", assignments.findById(assignment.getId()).orElseThrow().getInstructions());
+        } finally {
+            proceed.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test
+    void extensionWaitsForGradeCommitThenRejectsChangingDeadline() throws Exception {
+        Instant deadline = Instant.now().minusSeconds(60).truncatedTo(ChronoUnit.MICROS);
+        Assignment assignment = reviewPublishedAssignment(deadline);
+        var file = storage.store(new MockMultipartFile("file", "review.pdf", "application/pdf", new byte[]{1}), AllowedType.AS);
+        Submission submission = submissions.saveAndFlush(new Submission(assignment.getId(), student.getId(), file,
+                deadline.minusSeconds(1)));
+        CountDownLatch grading = new CountDownLatch(1), proceed = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            grading.countDown(); assertTrue(proceed.await(15, TimeUnit.SECONDS));
+            entityManager.flush();
+            return invocation.getArgument(0);
+        }).when(submissions).saveAndFlush(any(Submission.class));
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> grade = pool.submit(() -> reviewGrade(submission));
+            assertTrue(grading.await(10, TimeUnit.SECONDS));
+            Future<ResponseEntity<Map>> edit = pool.submit(() -> update(assignment.getId(), ownerToken,
+                    "Review assignment", "Original instructions", Instant.now().plusSeconds(3600), null, null, false));
+            awaitAssignmentLockWait();
+            assertFalse(edit.isDone());
+            proceed.countDown();
+            assertEquals(HttpStatus.OK, grade.get(10, TimeUnit.SECONDS).getStatusCode());
+            ResponseEntity<Map> rejected = edit.get(10, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.CONFLICT, rejected.getStatusCode());
+            assertEquals("ASSIGNMENT_DEADLINE_LOCKED", rejected.getBody().get("errorCode"));
+            assertEquals(deadline, assignments.findById(assignment.getId()).orElseThrow().getDeadline());
+            assertEquals(0, submissions.findById(submission.getId()).orElseThrow().getScore().compareTo(BigDecimal.ZERO));
+        } finally {
+            proceed.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test
+    void gradingWaitsForExtensionCommitThenRejectsGradingBeforeNewDeadline() throws Exception {
+        Instant deadline = Instant.now().minusSeconds(60).truncatedTo(ChronoUnit.MICROS);
+        Instant extended = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.MICROS);
+        Assignment assignment = reviewPublishedAssignment(deadline);
+        var file = storage.store(new MockMultipartFile("file", "review.pdf", "application/pdf", new byte[]{1}), AllowedType.AS);
+        Submission submission = submissions.saveAndFlush(new Submission(assignment.getId(), student.getId(), file,
+                deadline.minusSeconds(1)));
+        CountDownLatch editing = new CountDownLatch(1), proceed = new CountDownLatch(1);
+        doAnswer(invocation -> {
+            editing.countDown(); assertTrue(proceed.await(15, TimeUnit.SECONDS));
+            entityManager.flush();
+            return invocation.getArgument(0);
+        }).when(assignments).saveAndFlush(any(Assignment.class));
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<ResponseEntity<Map>> edit = pool.submit(() -> update(assignment.getId(), ownerToken,
+                    "Review assignment", "Original instructions", extended, null, null, false));
+            assertTrue(editing.await(10, TimeUnit.SECONDS));
+            Future<ResponseEntity<Map>> grade = pool.submit(() -> reviewGrade(submission));
+            awaitAssignmentLockWait();
+            assertFalse(grade.isDone());
+            proceed.countDown();
+            assertEquals(HttpStatus.OK, edit.get(10, TimeUnit.SECONDS).getStatusCode());
+            ResponseEntity<Map> rejected = grade.get(10, TimeUnit.SECONDS);
+            assertEquals(HttpStatus.BAD_REQUEST, rejected.getStatusCode());
+            assertEquals("GRADING_NOT_OPEN", rejected.getBody().get("errorCode"));
+            assertEquals(extended, assignments.findById(assignment.getId()).orElseThrow().getDeadline());
+            assertNull(submissions.findById(submission.getId()).orElseThrow().getScore());
+        } finally {
+            proceed.countDown(); pool.shutdownNow(); assertTrue(pool.awaitTermination(10, TimeUnit.SECONDS));
+        }
+    }
+
+    @Test
+    void failedAttachmentRemovalKeepsMetadataAndPhysicalFile() {
+        var file = storage.store(new MockMultipartFile("file", "question.pdf", "application/pdf", new byte[]{9}), AllowedType.AS);
+        Assignment assignment = new Assignment(clazz.getId(), "Review assignment", "Original instructions",
+                Instant.now().plusSeconds(3600), file.originalName(), file.storedPath(), file.size());
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        doThrow(new DataIntegrityViolationException("simulated removal failure"))
+                .when(assignments).saveAndFlush(any(Assignment.class));
+        assertEquals(HttpStatus.CONFLICT, update(assignment.getId(), ownerToken, "Review assignment",
+                "Original instructions", null, null, null, true).getStatusCode());
+        assertEquals(file.storedPath(), assignments.findById(assignment.getId()).orElseThrow().getAttachmentStoredPath());
+        assertTrue(Files.exists(storage.storageDir().resolve(file.storedPath())));
+    }
+
+    @Test
+    void malformedEditParametersReturnClientErrorsAndLeaveAssignmentUnchanged() {
+        Assignment assignment = reviewPublishedAssignment(Instant.now().plusSeconds(3600));
+        Map<String, ResponseEntity<Map>> responses = new java.util.LinkedHashMap<>();
+        for (var invalid : Map.of("removeAttachment", "not-a-boolean", "deadline", "not-a-date").entrySet()) {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(ownerToken);
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+            MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+            form.add("title", "Changed title");
+            form.add(invalid.getKey(), invalid.getValue());
+            ResponseEntity<Map> response = rest.exchange("http://localhost:" + port + "/api/v1/assignments/"
+                    + assignment.getId(), HttpMethod.PUT, new HttpEntity<>(form, headers), Map.class);
+            responses.put(invalid.getKey(), response);
+        }
+        assertAll(
+                () -> assertEquals(HttpStatus.BAD_REQUEST, responses.get("removeAttachment").getStatusCode(), "invalid removeAttachment"),
+                () -> assertEquals(HttpStatus.BAD_REQUEST, responses.get("deadline").getStatusCode(), "invalid deadline"),
+                () -> assertEquals("VALIDATION_ERROR", responses.get("removeAttachment").getBody().get("errorCode")),
+                () -> assertEquals("VALIDATION_ERROR", responses.get("deadline").getBody().get("errorCode")),
+                () -> assertTrue(((Map) responses.get("removeAttachment").getBody().get("fieldErrors")).containsKey("removeAttachment")),
+                () -> assertTrue(((Map) responses.get("deadline").getBody().get("fieldErrors")).containsKey("deadline")),
+                () -> assertEquals("Review assignment", assignments.findById(assignment.getId()).orElseThrow().getTitle()));
     }
 }

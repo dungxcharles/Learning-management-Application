@@ -1,0 +1,6 @@
+Post-fix regression cases from the full Maven run (AssignmentDraftIntegrationTest):
+gradingWaitsForExtensionCommitThenRejectsGradingBeforeNewDeadline: PASS
+malformedEditParametersReturnClientErrorsAndLeaveAssignmentUnchanged: PASS
+failedAttachmentRemovalKeepsMetadataAndPhysicalFile: PASS
+extensionWaitsForGradeCommitThenRejectsChangingDeadline: PASS
+editWaitsForFirstSubmissionCommitThenEnforcesInstructionsLock: PASS

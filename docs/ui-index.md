@@ -73,7 +73,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Danh sách bài nộp, tải file hiện hành, chấm và sửa điểm của Teacher | `components/class/AssignmentSubmissionsView.jsx` | `default` (AssignmentSubmissionsView) | `assignmentService` | AS-06.04, AS-07.06, AS-08.04, FE-AS-02.04, FE-VIS-03.03 |
 | Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-VIS-03.04 |
 | Tab Danh sách học sinh (Teacher) | `components/class/MembersTab.jsx` | `default` (MembersTab) | `classService` | FE-VIS-02.04 |
-| Tab Báo cáo tiến độ (Teacher); Assignment đọc dữ liệu hiện hành và nhận xét từ API | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `assignmentProgress` | AS-08.04, FE-VIS-04.04; Quiz còn chờ LP-01 |
+| Tab Báo cáo tiến độ (Teacher); Assignment đọc dữ liệu hiện hành/nhận xét từ API, giờ nộp GMT+7 | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `assignmentProgress`, `utils/dateTime` | AS-08.04, rà AS-08/09, FE-VIS-04.04; Quiz còn chờ LP-01 |
+| Định dạng giờ GMT+7 dùng chung cho Quiz và Tiến độ | `utils/dateTime.js` | `formatDateTimeGmt7` (Quiz adapter re-export để giữ các import hiện có) | — | Spec §5.2, rà AS-08/09 |
 | Trang 403 Forbidden (`/403`) | `pages/ForbiddenPage.jsx` | `default` (ForbiddenPage) | — | FE-SYS-01.01 |
 | Trang 404 Not Found (`/404`) | `pages/NotFoundPage.jsx` | `default` (NotFoundPage) | — | FE-SYS-01.01 |
 | Bảng mô phỏng lỗi demo (`/demo-states`) | `pages/DemoStatesPage.jsx` | `default` (DemoStatesPage) | `authService`, `mockDb` | FE-SYS-01.03 |

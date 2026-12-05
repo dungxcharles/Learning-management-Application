@@ -56,8 +56,6 @@ export function adaptTeacherAttemptRow(att) {
   }
 }
 
-const GMT7_OFFSET_MS = 7 * 60 * 60 * 1000
-
 /**
  * Spec §5.1: Compact score display (8.00 → "8", 7.50 → "7.5", 6.67 → "6.67", 0.00 → "0", null → "—").
  */
@@ -69,22 +67,7 @@ export function formatCompactScore(score) {
   return Object.is(rounded, -0) ? '0' : String(rounded)
 }
 
-/**
- * Spec §5.2: Format UTC ISO-8601 timestamp in Vietnam timezone (GMT+7) as DD/MM/YYYY HH:mm.
- */
-export function formatDateTimeGmt7(iso) {
-  if (!iso) return '—'
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return '—'
-  const gmt7 = new Date(date.getTime() + GMT7_OFFSET_MS)
-  const pad = (n) => String(n).padStart(2, '0')
-  const day = pad(gmt7.getUTCDate())
-  const month = pad(gmt7.getUTCMonth() + 1)
-  const year = gmt7.getUTCFullYear()
-  const hours = pad(gmt7.getUTCHours())
-  const minutes = pad(gmt7.getUTCMinutes())
-  return `${day}/${month}/${year} ${hours}:${minutes}`
-}
+export { formatDateTimeGmt7 } from '../../utils/dateTime.js'
 
 /**
  * Minimal latest-request guard to ignore stale async responses when switching items or closing views.

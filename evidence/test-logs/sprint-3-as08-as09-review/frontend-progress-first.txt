@@ -1,0 +1,5 @@
+Command: npm run test:progress (without sourcing the local toolchain environment)
+Result: NOT RUN - npm was not found in this PowerShell session.
+The term 'npm' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Resolution: source C:\LMS-SE\.tools\learnclass-env.ps1, then run the same command.
+See frontend-progress-baseline.txt and frontend-progress.txt for actual test results.

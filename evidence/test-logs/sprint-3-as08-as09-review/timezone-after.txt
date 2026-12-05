@@ -1,0 +1,4 @@
+Post-fix: ProgressTab uses the shared GMT+7 formatter; Quiz keeps the same formatter via re-export.
+Device timezone UTC: 05/12/2026 17:00 GMT+7 - PASS
+Device timezone Asia/Ho_Chi_Minh: 05/12/2026 17:00 GMT+7 - PASS
+Device timezone America/Los_Angeles: 05/12/2026 17:00 GMT+7 - PASS

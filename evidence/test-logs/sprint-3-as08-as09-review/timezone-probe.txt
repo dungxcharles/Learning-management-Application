@@ -1,0 +1,8 @@
+AS-08 review / Spec 5.2: Submitted At must be DD/MM/YYYY HH:mm in GMT+7
+Actual expression from ProgressTab.jsx: new Date(row.submittedAt).toLocaleString('en-US')
+Input: 2026-12-05T10:00:00Z
+Device timezone UTC: 12/5/2026, 10:00:00 AM
+Device timezone Asia/Ho_Chi_Minh: 12/5/2026, 5:00:00 PM
+Device timezone America/Los_Angeles: 12/5/2026, 2:00:00 AM
+Required display independent of device timezone: 05/12/2026 17:00 GMT+7
+Result: FAIL - display changes with device timezone and uses MM/DD/YYYY AM/PM.
