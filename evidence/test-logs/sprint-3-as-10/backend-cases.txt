@@ -1,0 +1,7 @@
+AssignmentDeleteIntegrationTest from the full backend run:
+draftAndPublishedDeletionRevokeAttachmentOnlyAfterCommit: PASS
+deletionCommitWinsAgainstFirstSubmissionWithoutOrphans: PASS
+failedDeletionKeepsAssignmentMetadataAndAttachment: PASS
+onlyOwnerCanDeleteAndMissingReturns404: PASS
+firstSubmissionCommitWinsAgainstDeletion: PASS
+ungradedAndZeroGradedSubmissionBlockDeletion: PASS

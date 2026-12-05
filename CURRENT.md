@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-05 17:37 (UTC+07:00)
-- **Nhánh làm việc:** `review/as08-as09-edge-cases` (tách từ commit AS-09 `7524e90`; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. AS-08/AS-09 đã rà sâu, sửa hai lỗi bổ sung và chạy lại gate PASS; chưa bắt đầu `AS-10`.
+- **Cập nhật:** 2026-12-05 20:15 (UTC+07:00)
+- **Nhánh làm việc:** `feat/sprint3-as10-delete-assignment` (tách từ commit rà AS-08/AS-09 `2dd8cb0`; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` PASS, gồm rà sâu AS-08/AS-09; chưa bắt đầu QZ-11/LP.
 
 ## Ngữ cảnh cần đọc
 
@@ -27,7 +27,7 @@
 
 **Đầu ra sprint** (theo `plans/sprint-3/README.md`): chấm/sửa điểm Assignment, khóa sửa và xóa Assignment, thống kê tiến độ, sửa/gia hạn Quiz đã khóa, nghiệm thu tổng thể và bàn giao cuối.
 
-**Đã hoàn thành:** `AS-07` (chấm bài lần đầu), `AS-08` (sửa điểm/nhận xét) và `AS-09` (sửa Assignment theo trạng thái) — PASS. [Evidence AS-08](evidence/sprint-3.md#as-08--sửa-điểm-và-nhận-xét-2026-12-05-1410-utc0700) · [Chốt AS-09](evidence/sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700).
+**Đã hoàn thành:** `AS-07` (chấm bài lần đầu), `AS-08` (sửa điểm/nhận xét), `AS-09` (sửa Assignment theo trạng thái) và `AS-10` (xóa Assignment chưa có bài nộp) — PASS. [Evidence AS-08](evidence/sprint-3.md#as-08--sửa-điểm-và-nhận-xét-2026-12-05-1410-utc0700) · [Chốt AS-09](evidence/sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700) · [Chốt AS-10](evidence/sprint-3.md#as-10--chốt-nghiệm-thu-2026-12-05-2012-utc0700).
 
 **Gate AS-08 khi chốt ban đầu:** Backend `mvn clean test` **259/259 PASS**; targeted integration **6/6 PASS** sau sửa fixture test; FE `test:progress` **2/2**, `test:documents` **4/4**, `test:quiz` **43/43**, build và `git diff --check` **PASS**. Browser `TC-FE-AS-02-01/02/03`, `TC-AS-08-01/02`, `AC-AS-08`/`NFR-08` **PASS** với đối chiếu Student/Tiến độ tại điểm `0` và `8`. [Log](evidence/test-logs/sprint-3-as-08/) ghi cả lần integration lỗi fixture ban đầu và lần chạy lại đạt. Ba fixture đã dọn, `learnclass_test` sạch (users/classes/assignment/submission = 0/0/0/0); server thử 18080/15174 đã dừng.
 
@@ -37,16 +37,18 @@
 
 **Gate AS-09 khi chốt `7524e90`:** `mvn clean test` **263/263 PASS**, 0 failures/errors/skipped (17:18:25); trong đó integration sửa Assignment **15/15**, hồi quy sửa điểm AS-08 **6/6**. FE `test:progress` **2/2**, `test:documents` **4/4**, `test:quiz` **43/43**, `build` và `git diff --check` **PASS**. [Lệnh, kết quả và lịch sử lỗi môi trường](evidence/sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700) · [log cuối backend](evidence/test-logs/sprint-3-as-09/backend-full-final.txt).
 
-**AS-09.05 PASS:** form Teacher phản ánh trường khóa/lý do, hỗ trợ bỏ file đề và tải lại sau 409. Browser `TC-FE-AS-01-02`, phần Deadline của `TC-FE-AS-01-03`, sửa/bỏ file ở 0 Submission và tải lại sau 409 **PASS**. Thay file qua browser bị công cụ gián đoạn trước khi chọn file; thao tác thay/rollback đã kiểm bằng integration. Phần xóa Assignment thuộc AS-10, chưa kiểm. [Chi tiết UI](evidence/ui.md#as-09--browser-sửa-assignment-theo-trạng-thái-2026-12-05-1707-utc0700). Fixture/file đã dọn, server thử 18080/15174 và DB test đã dừng; DB cuối phiên users/classes/assignment/submission = **0/0/0/0**.
+**AS-09.05 PASS:** form Teacher phản ánh trường khóa/lý do, hỗ trợ bỏ file đề và tải lại sau 409. Browser `TC-FE-AS-01-02`, phần Deadline của `TC-FE-AS-01-03`, sửa/bỏ file ở 0 Submission và tải lại sau 409 **PASS**. Thay file qua browser bị công cụ gián đoạn trước khi chọn file; thao tác thay/rollback đã kiểm bằng integration. Phần xóa Assignment đã kiểm ở AS-10 bên dưới. [Chi tiết UI](evidence/ui.md#as-09--browser-sửa-assignment-theo-trạng-thái-2026-12-05-1707-utc0700). Fixture/file đã dọn, server thử 18080/15174 và DB test đã dừng; DB cuối phiên users/classes/assignment/submission = **0/0/0/0**.
 
 **Lưu ý ngoài gate:** checker cấu trúc context báo ba link `Skills/...` trong `AGENTS.md:22` không có file đích từ trước; [log](evidence/test-logs/sprint-3-as-08/context-check.txt). Quy tắc chung này đang chờ nhóm duyệt.
 
 **Rà sâu AS-08/AS-09 — PASS sau sửa:** xác nhận và sửa hai lỗi: tham số `deadline`/`removeAttachment` sai định dạng trả 500 (nay 400 `VALIDATION_ERROR` + fieldErrors), và giờ nộp Tiến độ theo múi giờ máy (nay GMT+7 cố định). Ba test cạnh tranh HTTP nộp/sửa/chấm/gia hạn, rollback bỏ file và test tham số **PASS**. Targeted backend **28/28**, full `mvn clean test` **268/268** (0 failures/errors/skipped, 17:37:01), FE progress **3/3**, documents **4/4**, quiz **43/43**, build và diff check **PASS**. Không phát hiện thêm lỗi trong phạm vi đã rà; không chạy lại browser ở lượt này. [Chi tiết và lệnh/log trước-sau](evidence/sprint-3.md#rà-sâu-as-08-và-as-09--sửa-hai-lỗi-bổ-sung-2026-12-05-1737-utc0700). DB test sạch **0/0/0/0**, PostgreSQL thử đã dừng.
 
-**Lộ trình còn lại:** `AS-10` (xóa Assignment) → `LP-01`..`LP-04` (thống kê tiến độ) → `QZ-11` (sửa/gia hạn Quiz đã khóa) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối).
+**AS-10.01–.04 PASS:** API xóa thật chỉ cho chủ lớp khi 0 Submission, chặn cả bài chưa chấm/điểm `0`; cùng khóa với nộp bài, xóa không tạo bài/file mồ côi. File đề chỉ dọn sau commit, rollback giữ file cũ. Gate theo step **2/2 → 4/4 → 6/6 PASS**, full backend **274/274** (0 failures/errors/skipped), FE progress **3/3**, documents **4/4**, quiz **43/43**, build và diff check PASS. Test Quiz đầu lỗi vì chờ cứng 80 ms, đã sửa test bằng scheduler inject sẵn rồi chạy lại đạt. Browser xác nhận/hủy, xóa Draft/Published, chặn bài đã nộp/điểm 0 và modal cũ sau Student nộp **PASS**. [Lệnh/log và nghiệm thu](evidence/sprint-3.md#as-10--chốt-nghiệm-thu-2026-12-05-2012-utc0700) · [UI](evidence/ui.md#as-10--xác-nhận-xóa-và-tải-lại-sau-409-2026-12-05-2012-utc0700). Tab/fixture/file/server thử đã dọn, DB sạch **0/0/0/0**, PostgreSQL thử đã dừng; file trạng thái chứa token test đã xóa.
+
+**Lộ trình còn lại:** `QZ-11` (sửa/gia hạn Quiz đã khóa) → `LP-01`..`LP-04` (thống kê tiến độ) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối). Theo bảng phụ thuộc Sprint 3, `LP-01` cần QZ-11 hoàn tất nên làm QZ-11 trước.
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
 ## Next action
 
-Bắt đầu **`AS-10.01`**: đọc plan/Spec/TC xóa Assignment, kiểm Git và tạo nhánh mới từ nhánh rà soát này trước khi sửa code.
+Bắt đầu **`QZ-11.01`**: đọc plan/Spec/TC sửa, xóa và gia hạn Quiz, kiểm Git và tạo nhánh mới từ nhánh AS-10 trước khi sửa code.

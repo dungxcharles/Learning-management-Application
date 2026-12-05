@@ -75,6 +75,7 @@ test('QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE unt
   ]
   let calls = 0
   let submittedOutcome = null
+  const scheduled = []
 
   const poller = createAutoSubmitPoller({
     intervalMs: 10,
@@ -82,14 +83,29 @@ test('QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE unt
     onSubmitted: (outcome) => {
       submittedOutcome = outcome
     },
+    scheduleFn: (callback) => { scheduled.push(callback); return callback },
+    clearScheduleFn: (callback) => {
+      const index = scheduled.indexOf(callback)
+      if (index >= 0) scheduled.splice(index, 1)
+    },
   })
 
   poller.start()
-  await new Promise((r) => setTimeout(r, 80))
+  await Promise.resolve()
+  assert.equal(calls, 1)
+  for (let retry = 0; retry < 2; retry++) {
+    assert.equal(scheduled.length, 1, 'A non-terminal response must schedule exactly one retry')
+    scheduled.shift()()
+    await Promise.resolve()
+  }
 
   assert.equal(calls, 3)
   assert.equal(submittedOutcome?.state, 'SUBMITTED')
   assert.equal(poller.isStopped(), true)
+  assert.equal(scheduled.length, 0, 'SUBMITTED must not schedule another retry')
+  poller.triggerNow()
+  await Promise.resolve()
+  assert.equal(calls, 3, 'A stopped poller must ignore subsequent triggers')
 })
 
 test('QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop()', async () => {

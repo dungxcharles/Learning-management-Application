@@ -358,32 +358,7 @@ export const assignmentService = {
   },
 
   async deleteAssignment(asId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    const db = mockDb.get()
-    const subs = db.assignmentSubmissions.filter((s) => s.assignmentId === asId)
-    if (subs.length > 0) {
-      const err = new Error('Cannot delete assignment: Submissions have already been received.')
-      err.status = 409
-      err.code = 'ASSIGNMENT_HAS_SUBMISSIONS'
-      throw err
-    }
-
-    const idx = db.assignments.findIndex((a) => a.id === asId)
-    if (idx === -1) {
-      const err = new Error('Assignment not found')
-      err.status = 404
-      throw err
-    }
-
-    db.assignments.splice(idx, 1)
-    return { success: true }
+    await api.delete(`/assignments/${asId}`)
   },
 
   async getSubmissions(asId) {

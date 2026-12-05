@@ -1,0 +1,8 @@
+TeacherUsername=as10t3e1e1428
+ClassId=17
+Assignment Pending=2
+Assignment Draft remove=5
+Assignment Remove me=1
+Assignment Graded zero=3
+Assignment Stale confirm=4
+Tokens and credentials are excluded from this log; state is local to the test tools directory.

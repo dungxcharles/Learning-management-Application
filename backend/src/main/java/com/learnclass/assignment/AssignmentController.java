@@ -101,6 +101,12 @@ public class AssignmentController {
         return service.update(id, title, instructions, deadline, file, removeAttachment);
     }
 
+    @DeleteMapping("/assignments/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
     @PostMapping(value = "/classes/{classId}/assignments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<AssignmentResponse> createDraft(
             @PathVariable Long classId,

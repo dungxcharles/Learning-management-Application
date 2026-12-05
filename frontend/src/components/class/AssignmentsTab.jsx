@@ -269,15 +269,24 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }
 
   const handleDeleteConfirm = async () => {
-    if (!deleteTarget) return
+    if (!deleteTarget || deleteLoading) return
     setDeleteLoading(true)
     try {
       await assignmentService.deleteAssignment(deleteTarget.id)
-      showToast({ type: 'success', message: 'Assignment deleted successfully.' })
+      showToast({ type: 'success', message: STRINGS.assignments.deleteSuccess })
       setDeleteTarget(null)
-      loadAssignments()
+      await loadAssignments()
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot delete assignment.' })
+      const conflict = err.status === 409
+      const missing = err.status === 404
+      showToast({ type: 'error', message: conflict && err.code === 'ASSIGNMENT_HAS_SUBMISSIONS'
+        ? STRINGS.assignments.deleteHasSubmissions
+        : missing ? STRINGS.assignments.deleteNotFound
+          : err.status === 403 ? STRINGS.assignments.deleteForbidden : STRINGS.assignments.deleteFailed })
+      if (conflict || missing) {
+        setDeleteTarget(null)
+        await loadAssignments()
+      }
     } finally {
       setDeleteLoading(false)
     }
@@ -655,7 +664,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
                 <div className="list-row-right">
                   {isTeacher ? (
-                    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--space-2)' }}>
                       {isPublished && <button type="button" className="btn btn-primary"
                         onClick={() => { setSelectedAsId(as.id); setView('grading') }}
                         style={{ fontSize: '13px', padding: '6px 10px' }}>
@@ -668,6 +677,12 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                         style={{ fontSize: '13px', padding: '6px 10px' }}
                       >
                         {isPublished ? STRINGS.assignments.editBtn : STRINGS.assignments.openDraft}
+                      </button>
+                      <button type="button" className="btn btn-danger"
+                        onClick={() => setDeleteTarget(as)} disabled={deleteLoading}
+                        aria-label={`${STRINGS.assignments.deleteBtn}: ${as.title}`}
+                        style={{ fontSize: '13px', padding: '6px 10px' }}>
+                        {STRINGS.common.delete}
                       </button>
                     </div>
                   ) : (
@@ -690,14 +705,14 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       {/* Delete Confirmation */}
       <ConfirmModal
         open={Boolean(deleteTarget)}
-        title={STRINGS.assignments.deleteModalTitle}
-        message={STRINGS.assignments.deleteModalMsg}
+        title={STRINGS.assignments.deleteConfirmTitle}
+        message={STRINGS.assignments.deleteConfirmMsg.replace('{title}', deleteTarget?.title || '')}
         confirmLabel={STRINGS.common.delete}
         cancelLabel={STRINGS.common.cancel}
         danger
         loading={deleteLoading}
         onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteTarget(null)}
+        onCancel={() => { if (!deleteLoading) setDeleteTarget(null) }}
       />
     </div>
   )

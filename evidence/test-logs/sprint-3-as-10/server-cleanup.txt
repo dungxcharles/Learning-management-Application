@@ -1,0 +1,7 @@
+Stopped owned AS10 process: 41752
+Stopped owned AS10 process: 29616
+Isolated app ports 18080/15174 stopped: PASS
+waiting for server to shut down.... done
+server stopped
+pg_ctl: no server running
+Isolated PostgreSQL stopped and temporary fixture credential state removed: PASS

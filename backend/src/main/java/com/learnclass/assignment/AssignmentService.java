@@ -173,6 +173,25 @@ public class AssignmentService {
         return AssignmentResponse.from(assignments.saveAndFlush(assignment));
     }
 
+    @Transactional
+    public void delete(Long assignmentId) {
+        Assignment assignment = assignments.lockById(assignmentId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
+        Clazz clazz = classes.findById(assignment.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+        // Submit uses this same row lock. Recheck after acquiring it, even for a stale confirmation.
+        if (submissions.existsByAssignmentId(assignmentId)) {
+            throw new BusinessException(409, "ASSIGNMENT_HAS_SUBMISSIONS", "Không thể xóa bài tập đã có bài nộp");
+        }
+        String attachment = assignment.getAttachmentStoredPath();
+        assignments.delete(assignment);
+        assignments.flush();
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override public void afterCommit() { storage.delete(attachment); }
+        });
+    }
+
     @Transactional(readOnly = true)
     public AssignmentResponse getDraft(Long id) {
         Assignment assignment = assignments.findById(id)

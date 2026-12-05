@@ -1,0 +1,23 @@
+AS-10 browser acceptance — 2026-12-05 20:12 UTC+07:00
+Environment: isolated backend 127.0.0.1:18080, Vite 127.0.0.1:15174, learnclass_test 127.0.0.1:5433; storage C:\LMS-SE\.tools\as10-browser-uploads.
+Fixture class 17: assignment 1 Remove me (Published, no Submission), 2 Pending (ungraded Submission), 3 Graded zero (score 0), 4 Stale confirm (initially no Submission), 5 Draft remove (Draft, no Submission). See browser-fixture.txt. No use of user servers 8080/5173.
+
+FE-AS-01.05 / TC-AS-10-01 — PASS:
+- Opened Delete on AS10 Remove me. Modal showed Delete Assignment, the exact assignment title, irreversibility message, Cancel and Delete.
+- Cancel closed the modal; assignment remained in the list.
+- Reopened and confirmed Delete. Success toast appeared and the Published assignment disappeared from the refreshed list.
+- Confirmed Delete on AS10 Draft remove. Success toast appeared and the Draft disappeared too.
+- Readback confirmed deleted assignment 1 and 5 attachment endpoints return 404. The isolated disk files exactly match the six remaining DB file references, with zero orphan files (browser-readback.txt).
+
+TC-FE-AS-01-03 — Delete portion PASS (Deadline portion previously verified in AS-09):
+- Confirmed Delete on AS10 Graded zero. Modal closed, list refreshed with the assignment still present and English reason: This assignment cannot be deleted because a student has submitted work.
+- The same Delete flow on AS10 Pending was rejected and the item remained present.
+
+Stale confirmation — PASS:
+- Opened the Delete modal for AS10 Stale confirm before a Submission existed.
+- While the modal was open, created the Student's first Submission through the real submission API (browser-stale-submission.txt), then confirmed Delete in the same modal.
+- Modal closed; observed the loading refresh, then the list retained the assignment and showed the English submission lock reason.
+- DB readback: Pending, Graded zero, and Stale confirm each retain exactly one Submission; Graded zero retains score 0.00.
+
+Visual check: modal text/buttons and the Teacher list were readable in the browser viewport; no clipping observed. Delete is text only, no new icons or dependencies. Test tab closed.
+Cleanup: browser fixture IDs and referenced files removed; users/classes/assignment/submission returned to 0/0/0/0. Test Java/Vite processes and isolated PostgreSQL stopped. See browser-cleanup.txt and server-cleanup.txt.

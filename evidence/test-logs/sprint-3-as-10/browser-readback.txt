@@ -1,0 +1,10 @@
+ id |       title        | submissions | score
+----+--------------------+-------------+-------
+  2 | AS10 Pending       |           1 |
+  3 | AS10 Graded zero   |           1 |  0.00
+  4 | AS10 Stale confirm |           1 |
+(3 rows)
+
+Deleted assignment 1 attachment API: 404 PASS
+Deleted assignment 5 attachment API: 404 PASS
+File references=6; disk files=6; orphan files=0

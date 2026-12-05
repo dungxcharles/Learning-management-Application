@@ -600,7 +600,12 @@ export const STRINGS = {
     gradeReceived: 'Grade received',
     feedbackReceived: 'Teacher feedback',
     deleteConfirmTitle: 'Delete Assignment',
-    deleteConfirmMsg: 'Are you sure you want to delete this assignment?',
+    deleteConfirmMsg: 'Delete "{title}"? This action cannot be undone.',
+    deleteSuccess: 'Assignment deleted successfully.',
+    deleteHasSubmissions: 'This assignment cannot be deleted because a student has submitted work.',
+    deleteNotFound: 'This assignment has already been removed.',
+    deleteForbidden: 'Only the class teacher can delete this assignment.',
+    deleteFailed: 'The assignment could not be deleted. Please try again.',
     replaceConfirmTitle: 'Replace Submission File',
     errors: {
       titleRequired: 'Title is required.',
