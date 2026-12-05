@@ -73,4 +73,9 @@ public class Assignment {
         this.attachmentStoredPath = path;
         this.attachmentSize = size;
     }
+    void removeAttachment() {
+        this.attachmentOriginalName = null;
+        this.attachmentStoredPath = null;
+        this.attachmentSize = null;
+    }
 }

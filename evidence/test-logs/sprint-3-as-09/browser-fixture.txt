@@ -1,0 +1,7 @@
+AS-09 browser fixture on isolated DB 127.0.0.1:5433
+teacher=as09t165637 id=53
+student=as09s165637 id=54
+class=17
+editable=1 pending=2 graded=3
+No tokens or passwords are stored in this log.
+stale_edit_submission=created for assignment=1

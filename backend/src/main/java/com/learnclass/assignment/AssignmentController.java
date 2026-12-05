@@ -93,11 +93,12 @@ public class AssignmentController {
     }
 
     @PutMapping(value = "/assignments/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public AssignmentResponse updateDraft(@PathVariable Long id, @RequestParam(required = false) String title,
+    public AssignmentResponse update(@PathVariable Long id, @RequestParam(required = false) String title,
                                           @RequestParam(required = false) String instructions,
                                           @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Instant deadline,
-                                          @RequestParam(required = false) MultipartFile file) {
-        return service.updateDraft(id, title, instructions, deadline, file);
+                                          @RequestParam(required = false) MultipartFile file,
+                                          @RequestParam(defaultValue = "false") boolean removeAttachment) {
+        return service.update(id, title, instructions, deadline, file, removeAttachment);
     }
 
     @PostMapping(value = "/classes/{classId}/assignments", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)

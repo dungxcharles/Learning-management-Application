@@ -664,6 +664,13 @@
   min-width: 0;
 }
 
+.form-helper-text {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .form-horizontal-actions {
   display: flex;
   justify-content: flex-end;

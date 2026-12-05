@@ -281,3 +281,12 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - `TC-FE-AS-02-01/02` **PASS hồi quy sau sửa form:** trước Deadline score, Feedback và Save Grade bị khóa kèm lý do; qua Deadline form mở. `10.5` và `7.555` báo validation; `8.5` + Feedback được lưu thành `Graded`, `8.50` và nhận xét đúng. Bố cục bảng được rà sau chỉnh min-width: ô Feedback đọc và sửa được, bảng cuộn ngang ở khung hẹp.
 - `AC-AS-08`/`NFR-08` **PASS:** Tiến độ Assignment sau sửa về 0 hiển thị `Graded`, `0.00`, Feedback mới, Average/Highest/Lowest `0.00`; Student cùng kết quả. Fixture điểm 8 độc lập cho Tiến độ và Student cùng `8.00`/`Eight points`, chỉ số đều `8.00`. Điểm `0` được tính vào thống kê, không hiển thị `—`.
 - `npm run test:progress` **2/2 PASS**, `npm run build` **PASS** sau sửa bố cục; log ở [thư mục AS-08](test-logs/sprint-3-as-08/). Phần Quiz của tab Tiến độ tiếp tục theo `LP-01`.
+
+## AS-09 — Browser sửa Assignment theo trạng thái (2026-12-05 17:07 UTC+07:00)
+
+- Nhánh `feat/sprint3-as09-assignment-edit-locks`, browser ở backend 18080/frontend 15174 và DB `learnclass_test` riêng; [nhật ký thao tác](test-logs/sprint-3-as-09/browser-acceptance.txt), [fixture](test-logs/sprint-3-as-09/browser-fixture.txt).
+- `TC-FE-AS-01-02` **PASS trong phạm vi AS-09:** với bài đã nộp chưa chấm, Instructions/file đề bị khóa kèm lý do; rút ngắn Deadline bị chặn, gia hạn sang 07/12/2026 được lưu và thấy trên danh sách.
+- `TC-FE-AS-01-03` **PASS phần Deadline:** điểm `0` vẫn tính là đã chấm; Deadline bị khóa, Title vẫn sửa được. Phần xóa của case này thuộc `AS-10`, chưa kiểm.
+- Bài 0 Submission sửa Title/Instructions và bỏ file đề thành công; DB xác nhận metadata file null, file vật lý cũ đã xóa. Form cũ mở trước khi Student nộp bị 409 khi sửa Instructions; sau đó form tải lại giá trị hiện hành, khóa trường và hiện lý do. Ảnh chụp form đã được rà trực quan, không thấy chữ bị cắt.
+- Browser chọn file mới bị công cụ điều khiển gián đoạn trước khi chọn; không tính là PASS qua browser. Test tích hợp backend kiểm thay file và rollback 15/15 PASS. FE `test:progress` 2/2, `test:documents` 4/4, `test:quiz` 43/43 và `build` PASS; log trong [thư mục AS-09](test-logs/sprint-3-as-09/).
+- Chốt 17:20: backend bản cuối **263/263 PASS** sau bổ sung kiểm 409 cho Instructions rỗng; fixture và file browser đã dọn, server thử và DB test đã dừng, DB sạch **0/0/0/0**. [Kết quả cuối](sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700).

@@ -1,0 +1,1084 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -----------------< com.learnclass:learnclass-backend >------------------
+[INFO] Building LearnClass Backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- clean:3.3.2:clean (default-clean) @ learnclass-backend ---
+[INFO] Deleting C:\LMS-SE\learning-management-application\backend\target
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ learnclass-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 107 source files with javac [debug parameters release 17] to target\classes
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ learnclass-backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 44 source files with javac [debug parameters release 17] to target\test-classes
+[INFO] /C:/LMS-SE/learning-management-application/backend/src/test/java/com/learnclass/assignment/AssignmentLateJoinAccessIntegrationTest.java: Some input files use unchecked or unsafe operations.
+[INFO] /C:/LMS-SE/learning-management-application/backend/src/test/java/com/learnclass/assignment/AssignmentLateJoinAccessIntegrationTest.java: Recompile with -Xlint:unchecked for details.
+[INFO]
+[INFO] --- surefire:3.2.5:test (default-test) @ learnclass-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO]
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.learnclass.assignment.AssignmentDraftIntegrationTest
+16:46:42.112 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.learnclass.assignment.AssignmentDraftIntegrationTest]: AssignmentDraftIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+16:46:43.413 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.assignment.AssignmentDraftIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T16:46:45.504+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : Starting AssignmentDraftIntegrationTest using Java 21.0.13.1 with PID 38768 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-05T16:46:45.508+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:46:50.044+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:46:50.429+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 358 ms. Found 11 JPA repository interfaces.
+2026-12-05T16:46:54.428+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-05T16:46:54.477+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T16:46:54.478+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T16:46:54.712+07:00  INFO 38768 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-05T16:46:54.715+07:00  INFO 38768 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 9144 ms
+2026-12-05T16:46:55.190+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T16:46:55.693+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2cee5365
+2026-12-05T16:46:55.700+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T16:46:56.584+07:00  INFO 38768 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:46:57.333+07:00  INFO 38768 --- [learnclass] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-05T16:46:57.513+07:00  INFO 38768 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T16:46:58.678+07:00  INFO 38768 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:47:02.781+07:00  INFO 38768 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:47:03.030+07:00  INFO 38768 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:47:04.676+07:00  INFO 38768 --- [learnclass] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\loq\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-05T16:47:19.339+07:00  WARN 38768 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T16:47:19.386+07:00  INFO 38768 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T16:47:22.188+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 61290 (http) with context path '/api/v1'
+2026-12-05T16:47:22.221+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.AssignmentDraftIntegrationTest     : Started AssignmentDraftIntegrationTest in 38.042 seconds (process running for 47.193)
+2026-12-05T16:47:24.257+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file old.pdf (1 bytes) as e2fdd325-98fc-495d-b0b7-296c4efeecc1
+2026-12-05T16:47:24.699+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T16:47:24.699+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T16:47:24.701+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-05T16:47:25.641+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-4] c.learnclass.storage.FileStorageService  : Stored file new.pdf (2 bytes) as 096d72a3-6b15-44d7-b081-e2eb9913fc3c
+2026-12-05T16:47:25.687+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-4] c.learnclass.storage.FileStorageService  : Deleted physical file e2fdd325-98fc-495d-b0b7-296c4efeecc1
+2026-12-05T16:47:25.803+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-5] c.learnclass.storage.FileStorageService  : Deleted physical file 096d72a3-6b15-44d7-b081-e2eb9913fc3c
+2026-12-05T16:47:26.828+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file ??-b�i.pdf (3 bytes) as 5e355be3-b0d3-49c1-92c5-c28e0eb179b1
+2026-12-05T16:47:27.043+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 5e355be3-b0d3-49c1-92c5-c28e0eb179b1
+2026-12-05T16:47:29.601+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file fixture-as09
+2026-12-05T16:47:30.513+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file old.pdf (1 bytes) as 03e22c4e-21d2-4dfd-bee2-a6cd43cd4d91
+2026-12-05T16:47:30.656+07:00  INFO 38768 --- [learnclass] [-auto-1-exec-10] c.learnclass.storage.FileStorageService  : Stored file new.pdf (1 bytes) as 16393207-f943-4a6d-bddb-f2f73ae21318
+2026-12-05T16:47:30.700+07:00  INFO 38768 --- [learnclass] [-auto-1-exec-10] c.learnclass.storage.FileStorageService  : Deleted physical file 16393207-f943-4a6d-bddb-f2f73ae21318
+2026-12-05T16:47:30.707+07:00 ERROR 38768 --- [learnclass] [-auto-1-exec-10] c.l.common.GlobalExceptionHandler        : Data integrity violation
+
+org.springframework.dao.DataIntegrityViolationException: simulated database failure
+	at com.learnclass.assignment.AssignmentService.update(AssignmentService.java:173) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.14.jar:6.1.14]
+	at com.learnclass.assignment.AssignmentService$$SpringCGLIB$$0.update(<generated>) ~[classes/:na]
+	at com.learnclass.assignment.AssignmentController.update(AssignmentController.java:101) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doPut(FrameworkServlet.java:925) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:593) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at com.learnclass.config.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-05T16:47:30.803+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 03e22c4e-21d2-4dfd-bee2-a6cd43cd4d91
+2026-12-05T16:47:31.736+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-1] c.learnclass.storage.FileStorageService  : Stored file lesson.pdf (2 bytes) as 37bba99c-ecae-4d21-abc6-36cac6ef990d
+2026-12-05T16:47:31.853+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 37bba99c-ecae-4d21-abc6-36cac6ef990d
+2026-12-05T16:47:32.836+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-7] c.learnclass.storage.FileStorageService  : Stored file lesson.pdf (3 bytes) as 5b1bec79-2986-4015-b85d-28c35f8e37cc
+2026-12-05T16:47:32.880+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-8] c.learnclass.storage.FileStorageService  : Stored file lesson.docx (3 bytes) as e5ba37d8-0446-4257-b025-ec4c7e7002dd
+2026-12-05T16:47:33.622+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file e5ba37d8-0446-4257-b025-ec4c7e7002dd
+2026-12-05T16:47:33.623+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 5b1bec79-2986-4015-b85d-28c35f8e37cc
+2026-12-05T16:47:37.981+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-5] c.learnclass.storage.FileStorageService  : Stored file late-join.pdf (1 bytes) as 8d062db3-9a71-4774-a3fe-2cb4245a21be
+2026-12-05T16:47:38.010+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file fixture-as09
+2026-12-05T16:47:38.012+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 8d062db3-9a71-4774-a3fe-2cb4245a21be
+2026-12-05T16:47:38.971+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-3] c.learnclass.storage.FileStorageService  : Stored file question.pdf (3 bytes) as ef8f5b34-c7e2-4726-a010-575bb1b744f1
+2026-12-05T16:47:39.155+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-1] c.learnclass.storage.FileStorageService  : Stored file question.docx (3 bytes) as 019ca699-8d4e-4080-a8ed-4a00f814a7ae
+2026-12-05T16:47:39.250+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 019ca699-8d4e-4080-a8ed-4a00f814a7ae
+2026-12-05T16:47:39.251+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file ef8f5b34-c7e2-4726-a010-575bb1b744f1
+2026-12-05T16:47:40.317+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-8] c.learnclass.storage.FileStorageService  : Stored file lesson.pdf (1 bytes) as d4e25af3-9f36-446a-9c4c-62376a72b5ca
+2026-12-05T16:47:40.319+07:00  INFO 38768 --- [learnclass] [o-auto-1-exec-8] c.learnclass.storage.FileStorageService  : Deleted physical file d4e25af3-9f36-446a-9c4c-62376a72b5ca
+2026-12-05T16:47:40.320+07:00 ERROR 38768 --- [learnclass] [o-auto-1-exec-8] c.l.common.GlobalExceptionHandler        : Data integrity violation
+
+org.springframework.dao.DataIntegrityViolationException: simulated database failure
+	at com.learnclass.assignment.AssignmentService.createDraft(AssignmentService.java:81) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.14.jar:6.1.14]
+	at com.learnclass.assignment.AssignmentService$$SpringCGLIB$$0.createDraft(<generated>) ~[classes/:na]
+	at com.learnclass.assignment.AssignmentController.createDraft(AssignmentController.java:111) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at com.learnclass.config.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-05T16:47:41.449+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file question.pdf (1 bytes) as 1da3b4ca-e497-488c-9830-524562bcfc94
+2026-12-05T16:47:41.626+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file fixture-private
+2026-12-05T16:47:41.630+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 1da3b4ca-e497-488c-9830-524562bcfc94
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 61.56 s -- in com.learnclass.assignment.AssignmentDraftIntegrationTest
+[INFO] Running com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest
+2026-12-05T16:47:42.692+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest]: AssignmentLateJoinAccessIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:47:42.696+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T16:47:43.466+07:00  INFO 38768 --- [learnclass] [           main] .AssignmentLateJoinAccessIntegrationTest : Starting AssignmentLateJoinAccessIntegrationTest using Java 21.0.13.1 with PID 38768 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-05T16:47:43.483+07:00  INFO 38768 --- [learnclass] [           main] .AssignmentLateJoinAccessIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:47:44.912+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:47:45.009+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 96 ms. Found 11 JPA repository interfaces.
+2026-12-05T16:47:45.276+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-05T16:47:45.279+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T16:47:45.280+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T16:47:45.399+07:00  INFO 38768 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-05T16:47:45.399+07:00  INFO 38768 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1900 ms
+2026-12-05T16:47:45.538+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-05T16:47:45.637+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@58e8535e
+2026-12-05T16:47:45.637+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-05T16:47:45.743+07:00  INFO 38768 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:47:45.817+07:00  INFO 38768 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T16:47:45.948+07:00  INFO 38768 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:47:47.547+07:00  INFO 38768 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:47:47.621+07:00  INFO 38768 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:47:48.123+07:00  WARN 38768 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T16:47:48.125+07:00  INFO 38768 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T16:47:48.374+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 65470 (http) with context path '/api/v1'
+2026-12-05T16:47:48.381+07:00  INFO 38768 --- [learnclass] [           main] .AssignmentLateJoinAccessIntegrationTest : Started AssignmentLateJoinAccessIntegrationTest in 5.658 seconds (process running for 73.352)
+2026-12-05T16:47:49.894+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T16:47:49.895+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T16:47:49.896+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-05T16:47:51.367+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-2] c.learnclass.storage.FileStorageService  : Stored file work.pdf (3 bytes) as 527aa0e9-d361-4d33-bf8f-28ff78504f8d
+2026-12-05T16:47:51.426+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 527aa0e9-d361-4d33-bf8f-28ff78504f8d
+2026-12-05T16:47:54.409+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-5] c.learnclass.storage.FileStorageService  : Stored file lecture.pdf (15 bytes) as ea2793f2-763a-4f46-a3f3-c75e7aa65458
+2026-12-05T16:47:54.495+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file ea2793f2-763a-4f46-a3f3-c75e7aa65458
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.72 s -- in com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest
+[INFO] Running com.learnclass.assignment.AssignmentPublishValidationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in com.learnclass.assignment.AssignmentPublishValidationTest
+[INFO] Running com.learnclass.assignment.AssignmentStudentStatusTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.learnclass.assignment.AssignmentStudentStatusTest
+[INFO] Running com.learnclass.assignment.AssignmentTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.learnclass.assignment.AssignmentTest
+[INFO] Running com.learnclass.assignment.SubmissionAccessPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.365 s -- in com.learnclass.assignment.SubmissionAccessPolicyTest
+[INFO] Running com.learnclass.assignment.SubmissionGradePolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in com.learnclass.assignment.SubmissionGradePolicyTest
+[INFO] Running com.learnclass.assignment.SubmissionIntegrationTest
+2026-12-05T16:48:00.922+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.assignment.SubmissionIntegrationTest]: SubmissionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:48:00.934+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.assignment.SubmissionIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T16:48:01.107+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.SubmissionIntegrationTest          : Starting SubmissionIntegrationTest using Java 21.0.13.1 with PID 38768 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-05T16:48:01.107+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.SubmissionIntegrationTest          : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:48:02.127+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:48:02.354+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 226 ms. Found 11 JPA repository interfaces.
+2026-12-05T16:48:02.663+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-05T16:48:02.667+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T16:48:02.670+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T16:48:02.797+07:00  INFO 38768 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-05T16:48:02.798+07:00  INFO 38768 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1686 ms
+2026-12-05T16:48:02.846+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-05T16:48:02.934+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@4b1f7fa4
+2026-12-05T16:48:02.934+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-05T16:48:03.000+07:00  INFO 38768 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:48:03.011+07:00  INFO 38768 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T16:48:03.044+07:00  INFO 38768 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:48:03.976+07:00  INFO 38768 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:48:04.054+07:00  INFO 38768 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:48:09.932+07:00  WARN 38768 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T16:48:09.942+07:00  INFO 38768 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T16:48:12.338+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 65495 (http) with context path '/api/v1'
+2026-12-05T16:48:12.394+07:00  INFO 38768 --- [learnclass] [           main] c.l.a.SubmissionIntegrationTest          : Started SubmissionIntegrationTest in 11.431 seconds (process running for 97.366)
+2026-12-05T16:48:13.960+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T16:48:13.960+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T16:48:13.962+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-05T16:48:14.203+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-3] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as 86b1e000-61df-45b8-b5b1-24c1f5efae61
+2026-12-05T16:48:14.278+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-1] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as dd3c16a1-56ff-4f05-a7fc-692713b0bfbd
+2026-12-05T16:48:14.307+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-1] c.learnclass.storage.FileStorageService  : Deleted physical file 86b1e000-61df-45b8-b5b1-24c1f5efae61
+2026-12-05T16:48:14.371+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file dd3c16a1-56ff-4f05-a7fc-692713b0bfbd
+2026-12-05T16:48:15.589+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-2] c.learnclass.storage.FileStorageService  : Stored file a.pdf (3 bytes) as 672f6486-2d40-41d0-b72d-08b6bb3942ec
+2026-12-05T16:48:15.658+07:00 ERROR 38768 --- [learnclass] [o-auto-3-exec-4] c.l.common.GlobalExceptionHandler        : Unhandled exception
+
+java.lang.IllegalStateException: Current request is not of type [org.springframework.web.multipart.MultipartHttpServletRequest]: ServletWebRequest: uri=/api/v1/assignments/58/submission;client=127.0.0.1;user=com.learnclass.user.User@36b07714
+	at org.springframework.web.servlet.mvc.method.annotation.ServletRequestMethodArgumentResolver.resolveNativeRequest(ServletRequestMethodArgumentResolver.java:116) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletRequestMethodArgumentResolver.resolveArgument(ServletRequestMethodArgumentResolver.java:105) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:178) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at com.learnclass.config.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-05T16:48:15.867+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 672f6486-2d40-41d0-b72d-08b6bb3942ec
+2026-12-05T16:48:16.806+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-5] c.learnclass.storage.FileStorageService  : Stored file a.pdf (2 bytes) as 2d9fb1b0-04c9-4e03-a2d4-298f9443b936
+2026-12-05T16:48:16.870+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-6] c.learnclass.storage.FileStorageService  : Stored file b.pdf (3 bytes) as 67006b73-4d02-4830-8316-fb9b7665fc8d
+2026-12-05T16:48:16.880+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-6] c.learnclass.storage.FileStorageService  : Deleted physical file 2d9fb1b0-04c9-4e03-a2d4-298f9443b936
+2026-12-05T16:48:16.898+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 67006b73-4d02-4830-8316-fb9b7665fc8d
+2026-12-05T16:48:17.814+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-7] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as 2d177fac-c58b-4f88-8ca2-9f214baf5ffc
+2026-12-05T16:48:17.818+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-7] c.learnclass.storage.FileStorageService  : Deleted physical file 2d177fac-c58b-4f88-8ca2-9f214baf5ffc
+2026-12-05T16:48:17.819+07:00 ERROR 38768 --- [learnclass] [o-auto-3-exec-7] c.l.common.GlobalExceptionHandler        : Data integrity violation
+
+org.springframework.dao.DataIntegrityViolationException: simulated save failure
+	at com.learnclass.assignment.SubmissionService.submit(SubmissionService.java:100) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.14.jar:6.1.14]
+	at com.learnclass.assignment.SubmissionService$$SpringCGLIB$$0.submit(<generated>) ~[classes/:na]
+	at com.learnclass.assignment.AssignmentController.submit(AssignmentController.java:49) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at com.learnclass.config.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-05T16:48:19.162+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-8] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as 7184a724-5010-4c1a-87e7-e42bc8c12848
+2026-12-05T16:48:19.284+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 7184a724-5010-4c1a-87e7-e42bc8c12848
+2026-12-05T16:48:21.588+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-3] c.learnclass.storage.FileStorageService  : Stored file same.pdf (2 bytes) as acc378e7-2fea-40b3-9a8a-b8d5eeb407de
+2026-12-05T16:48:22.152+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-4] c.learnclass.storage.FileStorageService  : Stored file same.pdf (2 bytes) as 736ec473-42c9-42c5-b1a9-1b4a0a27cb65
+2026-12-05T16:48:22.162+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-4] c.learnclass.storage.FileStorageService  : Deleted physical file acc378e7-2fea-40b3-9a8a-b8d5eeb407de
+2026-12-05T16:48:22.522+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 736ec473-42c9-42c5-b1a9-1b4a0a27cb65
+2026-12-05T16:48:31.765+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-7] c.learnclass.storage.FileStorageService  : Stored file work.pdf (2 bytes) as eea1ef93-9dd7-44e3-bd14-33fec01803ae
+2026-12-05T16:48:31.787+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file eea1ef93-9dd7-44e3-bd14-33fec01803ae
+2026-12-05T16:48:32.680+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-3] c.learnclass.storage.FileStorageService  : Stored file a.pdf (3 bytes) as ff7711f1-2a88-4b13-8bc8-52796d34ec34
+2026-12-05T16:48:32.774+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file ff7711f1-2a88-4b13-8bc8-52796d34ec34
+2026-12-05T16:48:40.064+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-7] c.learnclass.storage.FileStorageService  : Stored file a.pdf (2 bytes) as 8b4dd185-a8ad-4d19-8b3a-18a3c1af7148
+2026-12-05T16:48:55.267+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-2] c.learnclass.storage.FileStorageService  : Stored file b.pdf (2 bytes) as 48316a43-7118-4e57-84c7-cae6d840651d
+2026-12-05T16:48:55.274+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-2] c.learnclass.storage.FileStorageService  : Deleted physical file 8b4dd185-a8ad-4d19-8b3a-18a3c1af7148
+2026-12-05T16:48:55.293+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 48316a43-7118-4e57-84c7-cae6d840651d
+2026-12-05T16:49:04.177+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-7] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as d28f0ed7-d928-4561-b649-b5b566bb0c75
+2026-12-05T16:49:04.229+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file d28f0ed7-d928-4561-b649-b5b566bb0c75
+2026-12-05T16:49:05.068+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-8] c.learnclass.storage.FileStorageService  : Stored file a.pdf (3 bytes) as 5ba434e1-dd05-43bd-afe8-409e3ef367e4
+2026-12-05T16:49:05.218+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-2] c.learnclass.storage.FileStorageService  : Stored file b.pdf (1 bytes) as 389ac924-efd8-4ce2-8fb0-68fbc7559f5d
+2026-12-05T16:49:05.223+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-2] c.learnclass.storage.FileStorageService  : Deleted physical file 389ac924-efd8-4ce2-8fb0-68fbc7559f5d
+2026-12-05T16:49:05.223+07:00 ERROR 38768 --- [learnclass] [o-auto-3-exec-2] c.l.common.GlobalExceptionHandler        : Data integrity violation
+
+org.springframework.dao.DataIntegrityViolationException: simulated replacement failure
+	at com.learnclass.assignment.SubmissionService.submit(SubmissionService.java:100) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:355) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:379) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119) ~[spring-tx-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$CglibMethodInvocation.proceed(CglibAopProxy.java:768) ~[spring-aop-6.1.14.jar:6.1.14]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:720) ~[spring-aop-6.1.14.jar:6.1.14]
+	at com.learnclass.assignment.SubmissionService$$SpringCGLIB$$0.submit(<generated>) ~[classes/:na]
+	at com.learnclass.assignment.AssignmentController.submit(AssignmentController.java:49) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:255) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:188) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.31.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:195) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:110) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:131) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:85) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at com.learnclass.config.JwtAuthFilter.doFilterInternal(JwtAuthFilter.java:67) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195) ~[spring-webmvc-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230) ~[spring-security-config-6.3.4.jar:6.3.4]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.14.jar:6.1.14]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:164) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:140) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:483) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:344) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:384) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:905) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1190) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:63) ~[tomcat-embed-core-10.1.31.jar:10.1.31]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+2026-12-05T16:49:05.286+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 5ba434e1-dd05-43bd-afe8-409e3ef367e4
+2026-12-05T16:49:07.303+07:00  INFO 38768 --- [learnclass] [o-auto-3-exec-8] c.learnclass.storage.FileStorageService  : Stored file first.pdf (2 bytes) as 1d85c419-d6a9-45a9-9754-978b88abbdb7
+2026-12-05T16:49:07.430+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 1d85c419-d6a9-45a9-9754-978b88abbdb7
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 66.55 s -- in com.learnclass.assignment.SubmissionIntegrationTest
+[INFO] Running com.learnclass.assignment.SubmissionProcessingRegistryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in com.learnclass.assignment.SubmissionProcessingRegistryTest
+[INFO] Running com.learnclass.assignment.SubmissionReceiptTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in com.learnclass.assignment.SubmissionReceiptTest
+[INFO] Running com.learnclass.assignment.TeacherSubmissionIntegrationTest
+2026-12-05T16:49:07.564+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.assignment.TeacherSubmissionIntegrationTest]: TeacherSubmissionIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:07.570+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.assignment.TeacherSubmissionIntegrationTest
+2026-12-05T16:49:09.315+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file internal-only.pdf
+2026-12-05T16:49:12.686+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-6] c.learnclass.storage.FileStorageService  : Stored file first.pdf (2 bytes) as eaf4836b-a3e3-4d8f-b948-3b509b023a84
+2026-12-05T16:49:12.727+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-7] c.learnclass.storage.FileStorageService  : Stored file replacement.pdf (3 bytes) as b49a4bd3-f7f6-4a7f-aaa6-b3739b81ebaa
+2026-12-05T16:49:12.735+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-7] c.learnclass.storage.FileStorageService  : Deleted physical file eaf4836b-a3e3-4d8f-b948-3b509b023a84
+2026-12-05T16:49:12.841+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file b49a4bd3-f7f6-4a7f-aaa6-b3739b81ebaa
+2026-12-05T16:49:14.543+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-4] c.learnclass.storage.FileStorageService  : Stored file work.pdf (2 bytes) as d5b44800-5357-44c2-bb14-1ed6c58aa81a
+2026-12-05T16:49:14.792+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file d5b44800-5357-44c2-bb14-1ed6c58aa81a
+2026-12-05T16:49:16.416+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-4] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as ab4897f0-84cc-41d4-865c-c07a2b8148aa
+2026-12-05T16:49:16.571+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file ab4897f0-84cc-41d4-865c-c07a2b8148aa
+2026-12-05T16:49:18.161+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-4] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as 0d5fe9c7-f2ff-43f0-9bc5-328450fc43c0
+2026-12-05T16:49:18.206+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-5] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as d5d7453a-0e99-428b-9310-f92ffe92c228
+2026-12-05T16:49:18.266+07:00  INFO 38768 --- [learnclass] [o-auto-2-exec-7] c.learnclass.storage.FileStorageService  : Stored file work.pdf (1 bytes) as 9ca282bc-ce3c-4059-b8a8-f9cf7a7cfdeb
+2026-12-05T16:49:18.641+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 0d5fe9c7-f2ff-43f0-9bc5-328450fc43c0
+2026-12-05T16:49:18.642+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file d5d7453a-0e99-428b-9310-f92ffe92c228
+2026-12-05T16:49:18.643+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file 9ca282bc-ce3c-4059-b8a8-f9cf7a7cfdeb
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.12 s -- in com.learnclass.assignment.TeacherSubmissionIntegrationTest
+[INFO] Running com.learnclass.classes.ClassCreateIntegrationTest
+2026-12-05T16:49:18.682+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.classes.ClassCreateIntegrationTest]: ClassCreateIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:18.745+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.classes.ClassCreateIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.977 s -- in com.learnclass.classes.ClassCreateIntegrationTest
+[INFO] Running com.learnclass.classes.ClassDeleteIntegrationTest
+2026-12-05T16:49:21.669+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.classes.ClassDeleteIntegrationTest]: ClassDeleteIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:21.676+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.classes.ClassDeleteIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.067 s -- in com.learnclass.classes.ClassDeleteIntegrationTest
+[INFO] Running com.learnclass.classes.ClassJoinIntegrationTest
+2026-12-05T16:49:27.753+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.classes.ClassJoinIntegrationTest]: ClassJoinIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:27.766+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.classes.ClassJoinIntegrationTest
+2026-12-05T16:49:31.270+07:00  WARN 38768 --- [learnclass] [o-auto-2-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-05T16:49:31.270+07:00 ERROR 38768 --- [learnclass] [o-auto-2-exec-8] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_class_member"
+  Detail: Key (class_id, student_id)=(74, 238) already exists.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.420 s -- in com.learnclass.classes.ClassJoinIntegrationTest
+[INFO] Running com.learnclass.classes.ClassLeaveRemoveIntegrationTest
+2026-12-05T16:49:32.171+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.classes.ClassLeaveRemoveIntegrationTest]: ClassLeaveRemoveIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:32.176+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.classes.ClassLeaveRemoveIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.739 s -- in com.learnclass.classes.ClassLeaveRemoveIntegrationTest
+[INFO] Running com.learnclass.classes.ClassViewsIntegrationTest
+2026-12-05T16:49:38.915+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.classes.ClassViewsIntegrationTest]: ClassViewsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:38.919+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.classes.ClassViewsIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.404 s -- in com.learnclass.classes.ClassViewsIntegrationTest
+[INFO] Running com.learnclass.config.JwtAuthFilterIntegrationTest
+2026-12-05T16:49:46.326+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.config.JwtAuthFilterIntegrationTest]: JwtAuthFilterIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:46.454+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.config.JwtAuthFilterIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.481 s -- in com.learnclass.config.JwtAuthFilterIntegrationTest
+[INFO] Running com.learnclass.document.DocumentUploadIntegrationTest
+2026-12-05T16:49:48.810+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.document.DocumentUploadIntegrationTest]: DocumentUploadIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:49:49.084+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.document.DocumentUploadIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T16:49:49.532+07:00  INFO 38768 --- [learnclass] [           main] c.l.d.DocumentUploadIntegrationTest      : Starting DocumentUploadIntegrationTest using Java 21.0.13.1 with PID 38768 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-05T16:49:49.534+07:00  INFO 38768 --- [learnclass] [           main] c.l.d.DocumentUploadIntegrationTest      : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:49:54.531+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:49:54.686+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 153 ms. Found 11 JPA repository interfaces.
+2026-12-05T16:49:55.256+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-05T16:49:55.261+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T16:49:55.262+07:00  INFO 38768 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-05T16:49:55.439+07:00  INFO 38768 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-05T16:49:55.440+07:00  INFO 38768 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 5892 ms
+2026-12-05T16:49:55.559+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Starting...
+2026-12-05T16:49:55.689+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-4 - Added connection org.postgresql.jdbc.PgConnection@3c41d4e8
+2026-12-05T16:49:55.690+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-4 - Start completed.
+2026-12-05T16:49:55.882+07:00  INFO 38768 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:49:55.967+07:00  INFO 38768 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T16:49:56.586+07:00  INFO 38768 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:49:59.841+07:00  INFO 38768 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:50:00.080+07:00  INFO 38768 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:50:02.316+07:00  WARN 38768 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T16:50:02.322+07:00  INFO 38768 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T16:50:03.053+07:00  INFO 38768 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 64389 (http) with context path '/api/v1'
+2026-12-05T16:50:03.081+07:00  INFO 38768 --- [learnclass] [           main] c.l.d.DocumentUploadIntegrationTest      : Started DocumentUploadIntegrationTest in 13.966 seconds (process running for 208.053)
+2026-12-05T16:50:03.347+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T16:50:03.348+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T16:50:03.351+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2026-12-05T16:50:04.767+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-4] c.learnclass.storage.FileStorageService  : Stored file older.pdf (14 bytes) as adfed14f-4917-4fec-a533-07998a0fcfdb
+2026-12-05T16:50:04.885+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-5] c.learnclass.storage.FileStorageService  : Stored file newer.txt (11 bytes) as 24c3dc19-d24b-486a-9e19-285a715536ec
+2026-12-05T16:50:04.960+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-6] c.learnclass.storage.FileStorageService  : Stored file other.pdf (14 bytes) as 87cd9f5e-eab6-4c5d-88fb-14287f2bfcf6
+2026-12-05T16:50:05.739+07:00  INFO 38768 --- [learnclass] [-auto-4-exec-10] c.learnclass.storage.FileStorageService  : Stored file toan1.pdf (17 bytes) as 5d8c8aec-8c6d-44b7-98b3-88a14554e61e
+2026-12-05T16:50:07.156+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-6] c.learnclass.storage.FileStorageService  : Stored file delete.txt (9 bytes) as a27808cd-aa5f-4424-b800-02a428cb2b63
+2026-12-05T16:50:07.285+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-9] c.learnclass.storage.FileStorageService  : Deleted physical file a27808cd-aa5f-4424-b800-02a428cb2b63
+2026-12-05T16:50:09.926+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-4] c.learnclass.storage.FileStorageService  : Stored file B�i gi?ng l� thuy?t.pdf (26 bytes) as b4b1087a-5b0d-4d55-8472-02fb027bf476
+2026-12-05T16:50:10.983+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-2] c.learnclass.storage.FileStorageService  : Stored file original.pdf (10 bytes) as ac97d007-8336-495c-8310-c2fe3093a0e5
+2026-12-05T16:50:11.327+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-6] c.learnclass.storage.FileStorageService  : Stored file replacement.txt (13 bytes) as ea360e40-7084-4cca-a601-0fb8714453bc
+2026-12-05T16:50:11.332+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-6] c.learnclass.storage.FileStorageService  : Deleted physical file ac97d007-8336-495c-8310-c2fe3093a0e5
+2026-12-05T16:50:13.966+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-4] c.learnclass.storage.FileStorageService  : Stored file baitap.docx (24 bytes) as a3a0b429-d6cb-4ac3-95d8-5bce6a32356a
+2026-12-05T16:50:14.007+07:00  INFO 38768 --- [learnclass] [o-auto-4-exec-7] c.learnclass.storage.FileStorageService  : Stored file note.txt (15 bytes) as 22a2caf3-9422-4c29-aac6-d9b7912c580e
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.21 s -- in com.learnclass.document.DocumentUploadIntegrationTest
+[INFO] Running com.learnclass.LearnClassApplicationTests
+2026-12-05T16:50:14.022+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.LearnClassApplicationTests]: LearnClassApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:14.043+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.LearnClassApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-05T16:50:14.195+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.LearnClassApplicationTests  : Starting LearnClassApplicationTests using Java 21.0.13.1 with PID 38768 (started by loq in C:\LMS-SE\learning-management-application\backend)
+2026-12-05T16:50:14.196+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.LearnClassApplicationTests  : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T16:50:14.896+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T16:50:15.116+07:00  INFO 38768 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 219 ms. Found 11 JPA repository interfaces.
+2026-12-05T16:50:15.500+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Starting...
+2026-12-05T16:50:15.722+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-5 - Added connection org.postgresql.jdbc.PgConnection@4cc2f4a0
+2026-12-05T16:50:15.722+07:00  INFO 38768 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-5 - Start completed.
+2026-12-05T16:50:15.791+07:00  INFO 38768 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-05T16:50:15.808+07:00  INFO 38768 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-05T16:50:15.859+07:00  INFO 38768 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T16:50:16.963+07:00  INFO 38768 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T16:50:17.048+07:00  INFO 38768 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T16:50:18.116+07:00  WARN 38768 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration :
+
+Using generated security password: [REDACTED ephemeral test value]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T16:50:18.117+07:00  INFO 38768 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T16:50:18.484+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.LearnClassApplicationTests  : Started LearnClassApplicationTests in 4.407 seconds (process running for 223.455)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.506 s -- in com.learnclass.LearnClassApplicationTests
+[INFO] Running com.learnclass.quiz.QuestionEntityMappingTest
+2026-12-05T16:50:18.533+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuestionEntityMappingTest]: QuestionEntityMappingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:18.623+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuestionEntityMappingTest
+2026-12-05T16:50:19.274+07:00  WARN 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23503
+2026-12-05T16:50:19.274+07:00 ERROR 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: insert or update on table "question" violates foreign key constraint "question_quiz_id_fkey"
+  Detail: Key (quiz_id)=(999999) is not present in table "quiz".
+2026-12-05T16:50:19.279+07:00  WARN 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23503
+2026-12-05T16:50:19.280+07:00 ERROR 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: insert or update on table "question_option" violates foreign key constraint "question_option_question_id_fkey"
+  Detail: Key (question_id)=(999999) is not present in table "question".
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.766 s -- in com.learnclass.quiz.QuestionEntityMappingTest
+[INFO] Running com.learnclass.quiz.QuizAttemptStartIntegrationTest
+2026-12-05T16:50:19.316+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizAttemptStartIntegrationTest]: QuizAttemptStartIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:19.330+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizAttemptStartIntegrationTest
+2026-12-05T16:50:34.324+07:00  WARN 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-05T16:50:34.324+07:00 ERROR 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_quiz_attempt"
+  Detail: Key (quiz_id, student_id)=(32, 349) already exists.
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.07 s -- in com.learnclass.quiz.QuizAttemptStartIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizAutosaveIntegrationTest
+2026-12-05T16:50:34.383+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizAutosaveIntegrationTest]: QuizAutosaveIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:34.389+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizAutosaveIntegrationTest
+2026-12-05T16:50:35.288+07:00  WARN 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23505
+2026-12-05T16:50:35.289+07:00 ERROR 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: duplicate key value violates unique constraint "uq_quiz_answer"
+  Detail: Key (attempt_id, question_id)=(11, 20) already exists.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.558 s -- in com.learnclass.quiz.QuizAutosaveIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+2026-12-05T16:50:41.955+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizAutoSubmitEligibilityTest]: QuizAutoSubmitEligibilityTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:41.966+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.217 s -- in com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+[INFO] Running com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+2026-12-05T16:50:44.163+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizAutoSubmitIntegrationTest]: QuizAutoSubmitIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:44.165+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.670 s -- in com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizCreateDraftIntegrationTest
+2026-12-05T16:50:49.837+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizCreateDraftIntegrationTest]: QuizCreateDraftIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:49.844+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizCreateDraftIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.338 s -- in com.learnclass.quiz.QuizCreateDraftIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizEntityMappingTest
+2026-12-05T16:50:55.177+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizEntityMappingTest]: QuizEntityMappingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:55.180+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizEntityMappingTest
+2026-12-05T16:50:55.304+07:00  WARN 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : SQL Error: 0, SQLState: 23503
+2026-12-05T16:50:55.304+07:00 ERROR 38768 --- [learnclass] [           main] o.h.engine.jdbc.spi.SqlExceptionHelper   : ERROR: insert or update on table "quiz" violates foreign key constraint "quiz_class_id_fkey"
+  Detail: Key (class_id)=(999999) is not present in table "classes".
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in com.learnclass.quiz.QuizEntityMappingTest
+[INFO] Running com.learnclass.quiz.QuizInFlightTrackingTest
+2026-12-05T16:50:55.352+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizInFlightTrackingTest]: QuizInFlightTrackingTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:55.357+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizInFlightTrackingTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.795 s -- in com.learnclass.quiz.QuizInFlightTrackingTest
+[INFO] Running com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+2026-12-05T16:50:57.152+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizLateJoinAccessIntegrationTest]: QuizLateJoinAccessIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:50:57.158+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.774 s -- in com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizManualSubmitIntegrationTest
+2026-12-05T16:51:05.932+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizManualSubmitIntegrationTest]: QuizManualSubmitIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:05.935+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizManualSubmitIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.763 s -- in com.learnclass.quiz.QuizManualSubmitIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizManualSubmitTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.learnclass.quiz.QuizManualSubmitTest
+[INFO] Running com.learnclass.quiz.QuizPublishIntegrationTest
+2026-12-05T16:51:14.704+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizPublishIntegrationTest]: QuizPublishIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:14.706+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizPublishIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.459 s -- in com.learnclass.quiz.QuizPublishIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizQuestionsIntegrationTest
+2026-12-05T16:51:22.173+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizQuestionsIntegrationTest]: QuizQuestionsIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:22.175+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizQuestionsIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.576 s -- in com.learnclass.quiz.QuizQuestionsIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+2026-12-05T16:51:27.748+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizReadVisibilityIntegrationTest]: QuizReadVisibilityIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:27.754+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.896 s -- in com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizResultAccessTest
+2026-12-05T16:51:32.649+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizResultAccessTest]: QuizResultAccessTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:32.652+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizResultAccessTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.819 s -- in com.learnclass.quiz.QuizResultAccessTest
+[INFO] Running com.learnclass.quiz.QuizResultIntegrationTest
+2026-12-05T16:51:35.465+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizResultIntegrationTest]: QuizResultIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:35.475+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizResultIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.177 s -- in com.learnclass.quiz.QuizResultIntegrationTest
+[INFO] Running com.learnclass.quiz.QuizScoringServiceTest
+2026-12-05T16:51:44.651+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizScoringServiceTest]: QuizScoringServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:44.655+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizScoringServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.680 s -- in com.learnclass.quiz.QuizScoringServiceTest
+[INFO] Running com.learnclass.quiz.QuizShufflePresentationTest
+2026-12-05T16:51:46.337+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.quiz.QuizShufflePresentationTest]: QuizShufflePresentationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:46.342+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.quiz.QuizShufflePresentationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.471 s -- in com.learnclass.quiz.QuizShufflePresentationTest
+[INFO] Running com.learnclass.storage.FileStorageServiceTest
+2026-12-05T16:51:51.832+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file old.pdf (100 bytes) as 46983666-b99c-4244-8eb0-ef5fe4232ed4
+2026-12-05T16:51:51.834+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file new.pdf (200 bytes) as c9cd0f2d-7f67-4e2f-9828-e46cb1fdd868
+2026-12-05T16:51:51.837+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file c9cd0f2d-7f67-4e2f-9828-e46cb1fdd868
+2026-12-05T16:51:51.856+07:00  WARN 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : T? ch?i x�a file ngo�i th? m?c l?u tr?: ../../etc/passwd
+2026-12-05T16:51:51.865+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file read.pdf (42 bytes) as a85d2eb6-0425-4925-aa5c-0a23a1775fe9
+2026-12-05T16:51:51.876+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file a.pdf (10 bytes) as f7279ec0-aa06-425e-bd34-fbdacdfbfce5
+2026-12-05T16:51:51.877+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file b.pdf (10 bytes) as 69e17f1a-55cc-4772-80d0-2e3bdd80e99f
+2026-12-05T16:51:51.879+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file c.pdf (10 bytes) as 06ce125b-b1cf-4230-bb93-6619074f61fe
+2026-12-05T16:51:51.882+07:00  WARN 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Ph�t hi?n 1 file m? c�i (tr�n disk nh?ng kh�ng c� tham chi?u DB): [06ce125b-b1cf-4230-bb93-6619074f61fe]
+2026-12-05T16:51:51.891+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file lecture.pdf (1024 bytes) as f52d57ff-f736-4c23-af05-7cc481f3d9f1
+2026-12-05T16:51:51.899+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Stored file to-delete.pdf (50 bytes) as fa8cc015-c51d-40a4-a94f-2b0d44176f8a
+2026-12-05T16:51:51.901+07:00  INFO 38768 --- [learnclass] [           main] c.learnclass.storage.FileStorageService  : Deleted physical file fa8cc015-c51d-40a4-a94f-2b0d44176f8a
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in com.learnclass.storage.FileStorageServiceTest
+[INFO] Running com.learnclass.storage.FileValidatorTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.238 s -- in com.learnclass.storage.FileValidatorTest
+[INFO] Running com.learnclass.user.AuthLogoutIntegrationTest
+2026-12-05T16:51:52.162+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.user.AuthLogoutIntegrationTest]: AuthLogoutIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:52.415+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.user.AuthLogoutIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.430 s -- in com.learnclass.user.AuthLogoutIntegrationTest
+[INFO] Running com.learnclass.user.AuthServiceLoginTest
+2026-12-05T16:51:53.585+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.user.AuthServiceLoginTest]: AuthServiceLoginTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:53.590+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.user.AuthServiceLoginTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.631 s -- in com.learnclass.user.AuthServiceLoginTest
+[INFO] Running com.learnclass.user.AuthServiceTest
+2026-12-05T16:51:55.216+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.user.AuthServiceTest]: AuthServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:55.218+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.user.AuthServiceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.887 s -- in com.learnclass.user.AuthServiceTest
+[INFO] Running com.learnclass.user.ChangePasswordIntegrationTest
+2026-12-05T16:51:56.109+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.user.ChangePasswordIntegrationTest]: ChangePasswordIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:56.115+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.user.ChangePasswordIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.494 s -- in com.learnclass.user.ChangePasswordIntegrationTest
+[INFO] Running com.learnclass.user.UserProfileIntegrationTest
+2026-12-05T16:51:59.602+07:00  INFO 38768 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.user.UserProfileIntegrationTest]: UserProfileIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T16:51:59.605+07:00  INFO 38768 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.user.UserProfileIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.217 s -- in com.learnclass.user.UserProfileIntegrationTest
+[INFO]
+[INFO] Results:
+[INFO]
+[INFO] Tests run: 263, Failures: 0, Errors: 0, Skipped: 0
+[INFO]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  06:23 min
+[INFO] Finished at: 2026-12-05T16:52:01+07:00
+[INFO] ------------------------------------------------------------------------

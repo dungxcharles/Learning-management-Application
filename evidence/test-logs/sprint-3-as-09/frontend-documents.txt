@@ -1,0 +1,16 @@
+
+> learnclass-frontend@0.1.0 test:documents
+> node --test test/documentFileSelection.test.js
+
+✔ invalid extension clears a previously selected file (13.6528ms)
+✔ oversized selection clears a previously selected file (6.0281ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (8.4986ms)
+✔ valid selection replaces the previous file and cancel keeps it (6.8193ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1109.7539

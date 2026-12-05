@@ -29,6 +29,8 @@ import org.springframework.util.MultiValueMap;
 import java.util.Map;
 import java.util.UUID;
 import java.nio.file.Files;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -74,7 +76,11 @@ class AssignmentDraftIntegrationTest {
         reset(assignments);
         if (clazz != null) {
             var saved = assignments.findByClassIdOrderByCreatedAtDescIdDesc(clazz.getId());
-            for (Assignment assignment : saved) jdbc.update("DELETE FROM submission WHERE assignment_id = ?", assignment.getId());
+            for (Assignment assignment : saved) {
+                jdbc.queryForList("SELECT stored_file_path FROM submission WHERE assignment_id = ?", String.class,
+                        assignment.getId()).forEach(storage::delete);
+                jdbc.update("DELETE FROM submission WHERE assignment_id = ?", assignment.getId());
+            }
             for (Assignment assignment : saved) storage.delete(assignment.getAttachmentStoredPath());
             assignments.deleteAll(saved);
             members.deleteAll(members.findByClassIdOrderByJoinedAtAsc(clazz.getId()));
@@ -110,6 +116,27 @@ class AssignmentDraftIntegrationTest {
             }, partHeaders));
         }
         return rest.postForEntity("http://localhost:" + port + "/api/v1/classes/" + clazz.getId() + "/assignments",
+                new HttpEntity<>(form, headers), Map.class);
+    }
+
+    private ResponseEntity<Map> update(long id, String token, String title, String instructions, Instant deadline,
+                                       String filename, byte[] bytes, boolean removeAttachment) {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+        if (token != null) headers.setBearerAuth(token);
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        if (title != null) form.add("title", title);
+        if (instructions != null) form.add("instructions", instructions);
+        if (deadline != null) form.add("deadline", deadline.toString());
+        if (removeAttachment) form.add("removeAttachment", "true");
+        if (filename != null) {
+            HttpHeaders partHeaders = new HttpHeaders();
+            partHeaders.setContentType(MediaType.APPLICATION_PDF);
+            form.add("file", new HttpEntity<>(new ByteArrayResource(bytes) {
+                @Override public String getFilename() { return filename; }
+            }, partHeaders));
+        }
+        return rest.exchange("http://localhost:" + port + "/api/v1/assignments/" + id, HttpMethod.PUT,
                 new HttpEntity<>(form, headers), Map.class);
     }
 
@@ -333,7 +360,7 @@ class AssignmentDraftIntegrationTest {
         assertEquals(HttpStatus.OK, published.getStatusCode());
         assertEquals("PUBLISHED", published.getBody().get("status"));
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-        assertEquals(HttpStatus.CONFLICT, rest.exchange(url, HttpMethod.PUT, new HttpEntity<>(form, headers), Map.class).getStatusCode());
+        assertEquals(HttpStatus.OK, rest.exchange(url, HttpMethod.PUT, new HttpEntity<>(form, headers), Map.class).getStatusCode());
     }
 
     @Test
@@ -360,5 +387,154 @@ class AssignmentDraftIntegrationTest {
             assertEquals("PUBLISHED", published.getBody().get("status"));
             assertEquals(file[0], published.getBody().get("attachmentOriginalName"));
         }
+    }
+
+    @Test
+    void publishedWithoutSubmissionsAllowsFullEditAndAttachmentRemoval() throws Exception {
+        var oldFile = storage.store(new MockMultipartFile("file", "old.pdf", "application/pdf", new byte[]{1}), AllowedType.AS);
+        Instant originalDeadline = Instant.now().plusSeconds(3600);
+        Assignment assignment = new Assignment(clazz.getId(), "Original title", "Original instructions", originalDeadline,
+                oldFile.originalName(), oldFile.storedPath(), oldFile.size());
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        long id = assignment.getId();
+
+        assertEquals(HttpStatus.UNAUTHORIZED, update(id, null, "Edited title", "Edited instructions", null,
+                null, null, false).getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, update(id, studentToken, "Edited title", "Edited instructions", null,
+                null, null, false).getStatusCode());
+        assertEquals(HttpStatus.FORBIDDEN, update(id, otherToken, "Edited title", "Edited instructions", null,
+                null, null, false).getStatusCode());
+
+        Instant extended = Instant.now().plusSeconds(7200).truncatedTo(ChronoUnit.MICROS);
+        var changed = update(id, ownerToken, "Edited title", "Edited instructions", extended,
+                "new.pdf", new byte[]{2, 3}, false);
+        assertEquals(HttpStatus.OK, changed.getStatusCode());
+        assertEquals("Edited title", changed.getBody().get("title"));
+        assertEquals("Edited instructions", changed.getBody().get("instructions"));
+        assertEquals("new.pdf", changed.getBody().get("attachmentOriginalName"));
+        assertFalse(Files.exists(storage.storageDir().resolve(oldFile.storedPath())));
+        String newPath = assignments.findById(id).orElseThrow().getAttachmentStoredPath();
+        assertArrayEquals(new byte[]{2, 3}, Files.readAllBytes(storage.storageDir().resolve(newPath)));
+
+        var removed = update(id, ownerToken, "Edited title", "Edited instructions", extended,
+                null, null, true);
+        assertEquals(HttpStatus.OK, removed.getStatusCode());
+        assertNull(removed.getBody().get("attachmentOriginalName"));
+        assertNull(assignments.findById(id).orElseThrow().getAttachmentStoredPath());
+        assertFalse(Files.exists(storage.storageDir().resolve(newPath)));
+
+        var invalidDeadline = update(id, ownerToken, "Edited title", "Edited instructions", Instant.now().minusSeconds(10),
+                null, null, false);
+        assertEquals(HttpStatus.BAD_REQUEST, invalidDeadline.getStatusCode());
+        assertEquals(extended, assignments.findById(id).orElseThrow().getDeadline());
+    }
+
+    @Test
+    void failedPublishedAttachmentReplaceKeepsOldFile() throws Exception {
+        var oldFile = storage.store(new MockMultipartFile("file", "old.pdf", "application/pdf", new byte[]{4}), AllowedType.AS);
+        Assignment assignment = new Assignment(clazz.getId(), "Original title", "Original instructions",
+                Instant.now().plusSeconds(3600), oldFile.originalName(), oldFile.storedPath(), oldFile.size());
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        long id = assignment.getId();
+        Set<String> before;
+        try (var paths = Files.list(storage.storageDir())) {
+            before = paths.map(path -> path.getFileName().toString()).collect(Collectors.toSet());
+        }
+        doThrow(new DataIntegrityViolationException("simulated database failure"))
+                .when(assignments).saveAndFlush(any(Assignment.class));
+        var response = update(id, ownerToken, "Original title", "Original instructions", null,
+                "new.pdf", new byte[]{5}, false);
+        assertEquals(HttpStatus.CONFLICT, response.getStatusCode());
+        assertArrayEquals(new byte[]{4}, Files.readAllBytes(storage.storageDir().resolve(oldFile.storedPath())));
+        try (var paths = Files.list(storage.storageDir())) {
+            assertEquals(before, paths.map(path -> path.getFileName().toString()).collect(Collectors.toSet()));
+        }
+    }
+
+    @Test
+    void staleEditCannotChangeLockedFieldsAndZeroGradeLocksDeadline() {
+        Instant deadline = Instant.now().plusSeconds(3600).truncatedTo(ChronoUnit.MICROS);
+        var attachment = storage.store(new MockMultipartFile("file", "question.pdf", "application/pdf", new byte[]{8}), AllowedType.AS);
+        Assignment assignment = new Assignment(clazz.getId(), "Original title", "Original instructions",
+                deadline, attachment.originalName(), attachment.storedPath(), attachment.size());
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        long id = assignment.getId();
+        members.saveAndFlush(new ClassMember(clazz.getId(), student.getId(), Instant.now().minusSeconds(60)));
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(ownerToken);
+        var openedBeforeSubmission = rest.exchange("http://localhost:" + port + "/api/v1/assignments/" + id,
+                HttpMethod.GET, new HttpEntity<>(headers), Map.class);
+        assertEquals(HttpStatus.OK, openedBeforeSubmission.getStatusCode());
+        jdbc.update("INSERT INTO submission (assignment_id, student_id, original_file_name, stored_file_path, content_type, file_size, submitted_at) VALUES (?, ?, ?, ?, ?, ?, now())",
+                id, student.getId(), "student.pdf", "fixture-as09", "application/pdf", 1);
+
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Edited title", "Changed instructions", deadline,
+                null, null, false).getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Edited title", "", deadline,
+                null, null, false).getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Edited title", "Original instructions", deadline,
+                "changed.pdf", new byte[]{6}, false).getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Edited title", "Original instructions", deadline,
+                null, null, true).getStatusCode());
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Edited title", "Original instructions",
+                deadline.minusSeconds(60), null, null, false).getStatusCode());
+        assertEquals("Original title", assignments.findById(id).orElseThrow().getTitle());
+        assertEquals("Original instructions", assignments.findById(id).orElseThrow().getInstructions());
+        assertEquals(deadline, assignments.findById(id).orElseThrow().getDeadline());
+
+        Instant extended = deadline.plusSeconds(3600);
+        assertEquals(HttpStatus.OK, update(id, ownerToken, "Fixed title", "Original instructions", extended,
+                null, null, false).getStatusCode());
+        jdbc.update("UPDATE submission SET score = 0, graded_at = now() WHERE assignment_id = ?", id);
+        assertEquals(HttpStatus.CONFLICT, update(id, ownerToken, "Fixed title", "Original instructions",
+                extended.plusSeconds(3600), null, null, false).getStatusCode());
+        assertEquals(HttpStatus.OK, update(id, ownerToken, "Corrected title", "Original instructions", extended,
+                null, null, false).getStatusCode());
+        assertEquals(extended, assignments.findById(id).orElseThrow().getDeadline());
+    }
+
+    @Test
+    void extensionAfterExpiryReopensSubmissionAndRecomputesEligibility() {
+        String username = "asn" + UUID.randomUUID().toString().replace("-", "").substring(0, 10);
+        String newcomerToken = register(username, Role.STUDENT);
+        otherStudent = users.findByUsername(username).orElseThrow();
+        Instant oldDeadline = Instant.now().minusSeconds(3600);
+        members.saveAndFlush(new ClassMember(clazz.getId(), student.getId(), oldDeadline.minusSeconds(60)));
+        members.saveAndFlush(new ClassMember(clazz.getId(), otherStudent.getId(), oldDeadline.plusSeconds(60)));
+        Assignment assignment = new Assignment(clazz.getId(), "Expired assignment", "Original instructions",
+                oldDeadline, null, null, null);
+        assignment.publish();
+        assignment = assignments.saveAndFlush(assignment);
+        long id = assignment.getId();
+        jdbc.update("INSERT INTO submission (assignment_id, student_id, original_file_name, stored_file_path, content_type, file_size, submitted_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                id, student.getId(), "student.pdf", "fixture-as09", "application/pdf", 1,
+                java.sql.Timestamp.from(oldDeadline.minusSeconds(30)));
+        HttpHeaders teacherHeaders = new HttpHeaders();
+        teacherHeaders.setBearerAuth(ownerToken);
+        String listUrl = "http://localhost:" + port + "/api/v1/assignments/" + id + "/submissions";
+        assertEquals(1, rest.exchange(listUrl, HttpMethod.GET, new HttpEntity<>(teacherHeaders), java.util.List.class)
+                .getBody().size());
+
+        Instant newDeadline = Instant.now().plusSeconds(3600);
+        assertEquals(HttpStatus.OK, update(id, ownerToken, "Expired assignment", "Original instructions", newDeadline,
+                null, null, false).getStatusCode());
+        assertEquals(2, rest.exchange(listUrl, HttpMethod.GET, new HttpEntity<>(teacherHeaders), java.util.List.class)
+                .getBody().size());
+        HttpHeaders studentHeaders = new HttpHeaders();
+        studentHeaders.setBearerAuth(newcomerToken);
+        studentHeaders.setContentType(MediaType.MULTIPART_FORM_DATA);
+        MultiValueMap<String, Object> form = new LinkedMultiValueMap<>();
+        HttpHeaders fileHeaders = new HttpHeaders();
+        fileHeaders.setContentType(MediaType.APPLICATION_PDF);
+        form.add("file", new HttpEntity<>(new ByteArrayResource(new byte[]{7}) {
+            @Override public String getFilename() { return "late-join.pdf"; }
+        }, fileHeaders));
+        var submitted = rest.postForEntity("http://localhost:" + port + "/api/v1/assignments/" + id + "/submission",
+                new HttpEntity<>(form, studentHeaders), Map.class);
+        assertEquals(HttpStatus.CREATED, submitted.getStatusCode());
+        assertTrue(jdbc.queryForObject("SELECT COUNT(*) FROM submission WHERE assignment_id = ?", Integer.class, id) == 2);
     }
 }

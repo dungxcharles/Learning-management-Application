@@ -23,6 +23,7 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.List;
+import java.util.Objects;
 
 @Service
 public class AssignmentService {
@@ -107,24 +108,48 @@ public class AssignmentService {
     }
 
     @Transactional
-    public AssignmentResponse updateDraft(Long assignmentId, String rawTitle, String rawInstructions,
-                                          Instant deadline, MultipartFile file) {
+    public AssignmentResponse update(Long assignmentId, String rawTitle, String rawInstructions,
+                                     Instant deadline, MultipartFile file, boolean removeAttachment) {
         Assignment assignment = assignments.lockById(assignmentId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
         Clazz clazz = classes.findById(assignment.getClassId())
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         requireOwner(clazz);
-        if (assignment.getStatus() != AssignmentStatus.DRAFT) {
-            throw new BusinessException(409, "ASSIGNMENT_ALREADY_PUBLISHED", "Chỉ được sửa nháp");
-        }
+        // Submission and grading writers take this same assignment lock, so these
+        // counts reflect the state when the edit is actually applied.
+        boolean hasSubmission = submissions.existsByAssignmentId(assignmentId);
+        boolean hasGraded = hasSubmission && submissions.existsByAssignmentIdAndScoreIsNotNull(assignmentId);
+        boolean published = assignment.getStatus() == AssignmentStatus.PUBLISHED;
         String title = rawTitle == null ? "" : rawTitle.trim();
-        String instructions = rawInstructions == null ? null : rawInstructions.trim();
+        String instructions = rawInstructions == null && published ? assignment.getInstructions()
+                : rawInstructions == null ? null : rawInstructions.trim();
+        Instant nextDeadline = deadline == null && published ? assignment.getDeadline() : deadline;
         Map<String, String> errors = new LinkedHashMap<>();
         if (title.length() < 3 || title.length() > 200) errors.put("title", "Tiêu đề phải từ 3 đến 200 ký tự");
         if (instructions != null && instructions.length() > 5000) errors.put("instructions", "Yêu cầu tối đa 5000 ký tự");
         if (file != null && file.getOriginalFilename() != null && file.getOriginalFilename().length() > 255) errors.put("file", "Tên file tối đa 255 ký tự");
-        if (!errors.isEmpty()) throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        if (file != null && removeAttachment) errors.put("file", "Không thể vừa thay vừa xóa file đề");
+        if (published && (instructions == null || instructions.isEmpty())) errors.put("instructions", "Yêu cầu bài tập là bắt buộc");
         if (instructions != null && instructions.isEmpty()) instructions = null;
+        if (hasSubmission && !Objects.equals(instructions, assignment.getInstructions())) {
+            throw new BusinessException(409, "ASSIGNMENT_INSTRUCTIONS_LOCKED", "Không thể sửa yêu cầu khi đã có bài nộp");
+        }
+        if (hasSubmission && (file != null || (removeAttachment && assignment.getAttachmentStoredPath() != null))) {
+            throw new BusinessException(409, "ASSIGNMENT_ATTACHMENT_LOCKED", "Không thể thay hoặc xóa file đề khi đã có bài nộp");
+        }
+        if (!errors.isEmpty()) throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+        if (published && !Objects.equals(nextDeadline, assignment.getDeadline())) {
+            if (hasGraded) {
+                throw new BusinessException(409, "ASSIGNMENT_DEADLINE_LOCKED", "Không thể đổi hạn khi đã có bài chấm");
+            }
+            if (hasSubmission && (nextDeadline == null || !nextDeadline.isAfter(assignment.getDeadline()))) {
+                throw new BusinessException(409, "ASSIGNMENT_DEADLINE_SHORTENED", "Không thể rút ngắn hạn khi đã có bài nộp");
+            }
+            if (nextDeadline == null || !nextDeadline.isAfter(Instant.now())) {
+                throw new BusinessException(400, "VALIDATION_ERROR", "Hạn mới phải ở trong tương lai",
+                        Map.of("deadline", "Hạn mới phải ở trong tương lai"));
+            }
+        }
         if (file != null) {
             StoredFile stored = storage.store(file, AllowedType.AS);
             String previous = assignment.getAttachmentStoredPath();
@@ -135,8 +160,16 @@ public class AssignmentService {
                 }
             });
             assignment.replaceAttachment(stored.originalName(), stored.storedPath(), stored.size());
+        } else if (removeAttachment && assignment.getAttachmentStoredPath() != null) {
+            String previous = assignment.getAttachmentStoredPath();
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override public void afterCompletion(int status) {
+                    if (status == STATUS_COMMITTED) storage.delete(previous);
+                }
+            });
+            assignment.removeAttachment();
         }
-        assignment.updateDraft(title, instructions, deadline);
+        assignment.updateDraft(title, instructions, nextDeadline);
         return AssignmentResponse.from(assignments.saveAndFlush(assignment));
     }
 

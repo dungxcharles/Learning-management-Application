@@ -1,0 +1,25 @@
+AS-09 browser acceptance — 2026-12-05 17:07 UTC+07:00
+Environment: isolated backend 127.0.0.1:18080, Vite 127.0.0.1:15174, PostgreSQL learnclass_test 127.0.0.1:5433.
+Fixture: class 17, assignments 1 (initially no Submission), 2 (one ungraded Submission), 3 (one score=0 Graded Submission); see browser-fixture.txt. No user server on 8080/5173 was touched.
+
+TC-FE-AS-01-02 — PASS for AS-09 scope:
+- Opened published assignment 2. Instructions textarea and attachment control disabled with reasons; Deadline date/time enabled with extension-only explanation.
+- Tried earlier Deadline 2026-12-05: form showed extension-only error and did not save.
+- Extended Deadline from 2026-12-06 to 2026-12-07: saved successfully; list showed 07/12/2026 16:56 GMT+7.
+
+TC-FE-AS-01-03 — Deadline portion PASS (Delete belongs to AS-10, not tested here):
+- Opened assignment 3 with a score=0 Graded Submission. Instructions, attachment, and Deadline disabled with reasons. Title remained editable.
+- Saved title "AS09 Graded corrected"; list showed changed title and success toast. Deadline remained unchanged.
+
+TC-AS-09-01 / AS-09.05 — PASS for edit form and file removal:
+- Opened assignment 1 with zero Submissions. Title, Instructions, Deadline, and attachment controls enabled.
+- Changed title to "AS09 Editable corrected", Instructions to "Updated assignment instructions", removed question.pdf, saved. List showed new title and no Attachment.
+- Read-only DB check: assignment 1 has new title/instructions, attachment_stored_path IS NULL; old file as09-edit-question.pdf absent on disk.
+
+Stale form / 409 — PASS:
+- Opened assignment 1 editor while it had zero Submissions. Inserted one test Submission in the isolated DB after the form had loaded, then attempted to save changed Instructions.
+- API rejected the stale edit with 409. Form reloaded saved Instructions, disabled Instructions/attachment, showed extension-only Deadline guidance and "Instructions are locked after a student submits. The latest details have been loaded."
+- Read-only DB check after rejection: assignment 1 still has "Updated assignment instructions" and one Submission.
+
+The attempted browser file chooser interaction was interrupted by the browser-control tool before a file was selected. Attachment replacement and rollback were verified by AssignmentDraftIntegrationTest (15/15 PASS); no browser upload result is claimed.
+Browser screenshot of the refreshed form was visually inspected: lock reasons and 409 message are readable, no clipping observed. Test tab closed.

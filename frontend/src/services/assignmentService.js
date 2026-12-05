@@ -63,16 +63,17 @@ export const assignmentService = {
     return (await api.put(`/submissions/${id}/grade`, { fileVersion, score, feedback })).data
   },
 
-  async saveDraft(id, data, file) {
+  async saveDraft(id, data, file, removeAttachment = false) {
     const form = new FormData()
     form.append('title', data.title)
-    if (data.instructions) form.append('instructions', data.instructions)
+    form.append('instructions', data.instructions ?? '')
     if (data.deadline) form.append('deadline', data.deadline)
     if (file) {
       const ext = getFileExtension(file.name)
       const mime = ext === 'pdf' ? 'application/pdf' : 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
       form.append('file', file.type === mime ? file : new File([file], file.name, { type: mime }))
     }
+    if (removeAttachment) form.append('removeAttachment', 'true')
     return (await api.put(`/assignments/${id}`, form)).data
   },
 

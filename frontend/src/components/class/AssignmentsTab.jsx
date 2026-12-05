@@ -58,6 +58,10 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [formLoading, setFormLoading] = useState(false)
   const [formError, setFormError] = useState('')
   const [attachmentError, setAttachmentError] = useState('')
+  const [removeAttachment, setRemoveAttachment] = useState(false)
+  const [deadlineTouched, setDeadlineTouched] = useState(false)
+  const [editHasSubmission, setEditHasSubmission] = useState(false)
+  const [editHasGraded, setEditHasGraded] = useState(false)
 
   // Teacher Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -111,22 +115,35 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     setExistingAttachment('')
     setFormError('')
     setAttachmentError('')
+    setRemoveAttachment(false)
+    setDeadlineTouched(false)
+    setEditHasSubmission(false)
+    setEditHasGraded(false)
     setView('editor')
+  }
+
+  const loadEditor = async (id) => {
+    const assignment = await assignmentService.readAssignment(id)
+    const rows = assignment.status === 'PUBLISHED' ? await assignmentService.listTeacherSubmissions(id) : []
+    setEditingAs(assignment)
+    setFormTitle(assignment.title)
+    setFormInstructions(assignment.instructions || '')
+    const local = gmt7Parts(assignment.deadline)
+    setDeadlineDate(local.date)
+    setDeadlineTime(local.time)
+    setDeadlineTouched(false)
+    setAttachmentFile(null)
+    setExistingAttachment(assignment.attachmentFilename || '')
+    setRemoveAttachment(false)
+    setEditHasSubmission(rows.some((row) => row.submissionId != null))
+    setEditHasGraded(rows.some((row) => row.score != null))
+    setAttachmentError('')
   }
 
   const handleOpenEdit = async (as) => {
     try {
-      const draft = await assignmentService.readAssignment(as.id)
-      setEditingAs(draft)
-      setFormTitle(draft.title)
-      setFormInstructions(draft.instructions || '')
-      const local = gmt7Parts(draft.deadline)
-      setDeadlineDate(local.date)
-      setDeadlineTime(local.time)
-      setAttachmentFile(null)
-      setExistingAttachment(draft.attachmentFilename || '')
+      await loadEditor(as.id)
       setFormError('')
-      setAttachmentError('')
       setView('editor')
     } catch {
       showToast({ type: 'error', message: STRINGS.assignments.openFailed })
@@ -151,8 +168,21 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       setFormError(STRINGS.assignments.deadlineIncomplete)
       return
     }
+    if (editingAs?.status === 'PUBLISHED' && (!deadlineDate || !deadlineTime)) {
+      setFormError(STRINGS.assignments.errors.deadlineFuture)
+      return
+    }
 
-    const isoDeadline = deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
+    const originalParts = gmt7Parts(editingAs?.deadline)
+    const deadlineUnchanged = deadlineDate === originalParts.date && deadlineTime === originalParts.time
+    const isoDeadline = editingAs?.status === 'PUBLISHED' && (!deadlineTouched || deadlineUnchanged)
+      ? editingAs.deadline
+      : deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
+    if (editingAs?.status === 'PUBLISHED' && editHasSubmission && deadlineTouched &&
+      Date.parse(isoDeadline) < Date.parse(editingAs.deadline)) {
+      setFormError(STRINGS.assignments.deadlineExtendOnly)
+      return
+    }
 
     setFormLoading(true)
     try {
@@ -162,15 +192,32 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         deadline: isoDeadline,
       }
 
-      if (editingAs) await assignmentService.saveDraft(editingAs.id, payload, attachmentFile)
+      if (editingAs) await assignmentService.saveDraft(editingAs.id, payload, attachmentFile, removeAttachment)
       else await assignmentService.createDraft(classId, payload, attachmentFile)
-      showToast({ type: 'success', message: STRINGS.assignments.saveDraftSuccess })
+      showToast({ type: 'success', message: editingAs?.status === 'PUBLISHED'
+        ? STRINGS.assignments.saveChangesSuccess : STRINGS.assignments.saveDraftSuccess })
       setView('list')
       loadAssignments()
     } catch (err) {
+      if (err.status === 409 && editingAs) {
+        const reason = ({
+          ASSIGNMENT_INSTRUCTIONS_LOCKED: STRINGS.assignments.instructionsLocked,
+          ASSIGNMENT_ATTACHMENT_LOCKED: STRINGS.assignments.attachmentLocked,
+          ASSIGNMENT_DEADLINE_SHORTENED: STRINGS.assignments.deadlineExtendOnly,
+          ASSIGNMENT_DEADLINE_LOCKED: STRINGS.assignments.deadlineGradedLocked,
+        })[err.code] || STRINGS.assignments.editConflict
+        try {
+          await loadEditor(editingAs.id)
+          setFormError(`${reason} ${STRINGS.assignments.editReloaded}`)
+        } catch {
+          setFormError(STRINGS.assignments.editReloadFailed)
+        }
+        return
+      }
       const field = Object.keys(err.fieldErrors || {})[0]
       setFormError(field === 'title' ? STRINGS.assignments.errors.titleInvalid
         : field === 'instructions' ? (formInstructions.trim() ? STRINGS.assignments.errors.instructionsTooLong : STRINGS.assignments.errors.instructionsRequired)
+          : field === 'deadline' ? STRINGS.assignments.errors.deadlineFuture
           : field === 'file' ? (err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded : STRINGS.assignments.errors.fileTypeInvalid)
             : STRINGS.assignments.saveFailed)
     } finally {
@@ -186,7 +233,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     setFormLoading(true)
     try {
       const deadline = deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
-      const saved = await assignmentService.saveDraft(editingAs.id, { title: formTitle.trim(), instructions: formInstructions.trim(), deadline }, attachmentFile)
+      const saved = await assignmentService.saveDraft(editingAs.id, { title: formTitle.trim(), instructions: formInstructions.trim(), deadline }, attachmentFile, removeAttachment)
       setExistingAttachment(saved.attachmentOriginalName || '')
       setAttachmentFile(null)
       await assignmentService.publishDraft(editingAs.id)
@@ -286,7 +333,10 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   // 2. TEACHER CREATE / EDIT FORM (mockup 03)
   if (view === 'editor') {
-    const readOnly = editingAs?.status === 'PUBLISHED'
+    const published = editingAs?.status === 'PUBLISHED'
+    const instructionsLocked = published && editHasSubmission
+    const deadlineLocked = published && editHasGraded
+    const attachmentLocked = published && editHasSubmission
     return (
       <div>
         <PageHeader
@@ -308,7 +358,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder={STRINGS.assignments.titlePlaceholder}
-                  disabled={readOnly || formLoading}
+                  disabled={formLoading}
                   required
                 />
               </div>
@@ -326,13 +376,14 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   value={formInstructions}
                   onChange={(e) => setFormInstructions(e.target.value)}
                   placeholder={STRINGS.assignments.instructionsPlaceholder}
-                  disabled={readOnly || formLoading}
+                  disabled={instructionsLocked || formLoading}
                 />
+                {instructionsLocked && <p className="form-helper-text">{STRINGS.assignments.instructionsLocked}</p>}
               </div>
             </div>
 
             <div className="form-horizontal-row">
-              <label className="form-horizontal-label">{STRINGS.assignments.deadlineOptional}</label>
+              <label className="form-horizontal-label">{published ? STRINGS.assignments.deadlineDisplay : STRINGS.assignments.deadlineOptional}</label>
               <div className="form-horizontal-control">
                 <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -342,8 +393,8 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                       className="form-input"
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineDate}
-                      onChange={(e) => setDeadlineDate(e.target.value)}
-                      disabled={readOnly || formLoading}
+                      onChange={(e) => { setDeadlineDate(e.target.value); setDeadlineTouched(true) }}
+                      disabled={deadlineLocked || formLoading}
                     />
                   </div>
                   <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -353,11 +404,14 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                       className="form-input"
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineTime}
-                      onChange={(e) => setDeadlineTime(e.target.value)}
-                      disabled={readOnly || formLoading}
+                      onChange={(e) => { setDeadlineTime(e.target.value); setDeadlineTouched(true) }}
+                      disabled={deadlineLocked || formLoading}
                     />
                   </div>
                 </div>
+                {deadlineLocked && <p className="form-helper-text">{STRINGS.assignments.deadlineGradedLocked}</p>}
+                {published && editHasSubmission && !deadlineLocked &&
+                  <p className="form-helper-text">{STRINGS.assignments.deadlineExtendOnly}</p>}
               </div>
             </div>
 
@@ -370,23 +424,33 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   id="as-attachment"
                   file={attachmentFile}
                   existingFileName={existingAttachment}
-                  onSelect={(file) => setAttachmentFile(file)}
+                  onSelect={(file) => {
+                    setAttachmentFile(file)
+                    if (file) setRemoveAttachment(false)
+                  }}
                   onValidationChange={(message) => {
                     const key = Object.keys(STRINGS.documents.errors).find((k) => STRINGS.documents.errors[k] === message)
                     const translated = message ? (STRINGS.assignments.errors[key] || STRINGS.assignments.errors.fileTypeInvalid) : ''
                     setAttachmentError(translated)
                     setFormError(translated)
                   }}
-                  onRemove={attachmentFile ? () => {
-                    setAttachmentFile(null)
+                  onRemove={attachmentFile || existingAttachment ? () => {
+                    if (attachmentFile) {
+                      setAttachmentFile(null)
+                      setRemoveAttachment(Boolean(editingAs?.attachmentFilename && !existingAttachment))
+                    } else {
+                      setExistingAttachment('')
+                      setRemoveAttachment(true)
+                    }
                     setAttachmentError('')
                     setFormError('')
                   } : undefined}
                   accept=".pdf,.docx"
                   maxSizeMB={10}
                   helper={STRINGS.assignments.fileHint}
-                  disabled={readOnly || formLoading}
+                  disabled={attachmentLocked || formLoading}
                 />
+                {attachmentLocked && <p className="form-helper-text">{STRINGS.assignments.attachmentLocked}</p>}
               </div>
             </div>
 
@@ -401,7 +465,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               >
                 {STRINGS.common.cancel}
               </button>
-              {!readOnly && <button
+              <button
                 type="submit"
                 className="btn btn-primary"
                 disabled={formLoading}
@@ -411,8 +475,8 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                 ) : (
                   editingAs ? STRINGS.assignments.saveChanges : STRINGS.assignments.saveDraftBtn
                 )}
-              </button>}
-              {editingAs && !readOnly && <button type="button" className="btn btn-primary"
+              </button>
+              {editingAs && !published && <button type="button" className="btn btn-primary"
                 disabled={formLoading} onClick={handlePublish}>{STRINGS.assignments.publishBtn}</button>}
             </div>
           </form>
@@ -603,7 +667,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                         onClick={() => handleOpenEdit(as)}
                         style={{ fontSize: '13px', padding: '6px 10px' }}
                       >
-                        {isPublished ? STRINGS.assignments.viewDetails : STRINGS.assignments.openDraft}
+                        {isPublished ? STRINGS.assignments.editBtn : STRINGS.assignments.openDraft}
                       </button>
                     </div>
                   ) : (

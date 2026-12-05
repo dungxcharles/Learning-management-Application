@@ -7,4 +7,6 @@ import java.util.List;
 public interface SubmissionRepository extends JpaRepository<Submission, Long> {
     Optional<Submission> findByAssignmentIdAndStudentId(Long assignmentId, Long studentId);
     List<Submission> findByAssignmentId(Long assignmentId);
+    boolean existsByAssignmentId(Long assignmentId);
+    boolean existsByAssignmentIdAndScoreIsNotNull(Long assignmentId);
 }

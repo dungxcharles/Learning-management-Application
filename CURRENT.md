@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-05 14:24 (UTC+07:00)
-- **Nhánh làm việc:** `feat/sprint3-as08-update-grade` (tách từ `main` sạch tại `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3 đang mở — `AS-07` và `AS-08` đã PASS; chưa bắt đầu `AS-09`.
+- **Cập nhật:** 2026-12-05 17:20 (UTC+07:00)
+- **Nhánh làm việc:** `feat/sprint3-as09-assignment-edit-locks` (tách từ commit AS-08 `b8f4427`; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3 đang mở — `AS-07`, `AS-08` và `AS-09` đã PASS; chưa bắt đầu `AS-10`.
 
 ## Ngữ cảnh cần đọc
 
@@ -27,18 +27,24 @@
 
 **Đầu ra sprint** (theo `plans/sprint-3/README.md`): chấm/sửa điểm Assignment, khóa sửa và xóa Assignment, thống kê tiến độ, sửa/gia hạn Quiz đã khóa, nghiệm thu tổng thể và bàn giao cuối.
 
-**Đã hoàn thành:** `AS-07` (chấm bài lần đầu) và `AS-08` (sửa điểm/nhận xét) — PASS. [Evidence Sprint 3](evidence/sprint-3.md#as-08--sửa-điểm-và-nhận-xét-2026-12-05-1410-utc0700) · [Browser/UI](evidence/ui.md#as-08--browser-sửa-điểm-và-hồi-quy-2026-12-05-1410-utc0700).
+**Đã hoàn thành:** `AS-07` (chấm bài lần đầu), `AS-08` (sửa điểm/nhận xét) và `AS-09` (sửa Assignment theo trạng thái) — PASS. [Evidence AS-08](evidence/sprint-3.md#as-08--sửa-điểm-và-nhận-xét-2026-12-05-1410-utc0700) · [Chốt AS-09](evidence/sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700).
 
 **Gate AS-08:** Backend `mvn clean test` **259/259 PASS**; targeted integration **6/6 PASS** sau sửa fixture test; FE `test:progress` **2/2**, `test:documents` **4/4**, `test:quiz` **43/43**, build và `git diff --check` **PASS**. Browser `TC-FE-AS-02-01/02/03`, `TC-AS-08-01/02`, `AC-AS-08`/`NFR-08` **PASS** với đối chiếu Student/Tiến độ tại điểm `0` và `8`. [Log](evidence/test-logs/sprint-3-as-08/) ghi cả lần integration lỗi fixture ban đầu và lần chạy lại đạt. Ba fixture đã dọn, `learnclass_test` sạch (users/classes/assignment/submission = 0/0/0/0); server thử 18080/15174 đã dừng.
 
 **Git AS-08:** các thay đổi đã được commit trên nhánh `feat/sprint3-as08-update-grade`: backend `com.learnclass.assignment` và integration test; frontend bảng chấm, Tab Tiến độ, adapter/service/test tiến độ, cấu hình proxy thử; `docs/api.md`, `docs/ui-index.md`, evidence/log và `CURRENT.md`. `main` giữ nguyên tại `d2b6856`.
 
+**AS-09.01–.04 PASS:** đã đối chiếu bảng quyền sửa với Spec/TC; backend khóa Assignment trước khi xét Submission/Graded, khóa Instructions/file khi có bài nộp và khóa Deadline khi có điểm (kể cả `0`). Hỗ trợ thay/bỏ file an toàn giao dịch; người giao việc đã xác nhận cho gia hạn bài hết hạn nhưng chưa chấm để mở lại nộp và tính lại diện phải làm. Rà cuối đã sửa Instructions rỗng sau Submission trả đúng 409.
+
+**Gate AS-09 bản cuối:** `mvn clean test` **263/263 PASS**, 0 failures/errors/skipped (17:18:25); trong đó integration sửa Assignment **15/15**, hồi quy sửa điểm AS-08 **6/6**. FE `test:progress` **2/2**, `test:documents` **4/4**, `test:quiz` **43/43**, `build` và `git diff --check` **PASS**. [Lệnh, kết quả và lịch sử lỗi môi trường](evidence/sprint-3.md#as-09--chốt-nghiệm-thu-2026-12-05-1720-utc0700) · [log cuối backend](evidence/test-logs/sprint-3-as-09/backend-full-final.txt).
+
+**AS-09.05 PASS:** form Teacher phản ánh trường khóa/lý do, hỗ trợ bỏ file đề và tải lại sau 409. Browser `TC-FE-AS-01-02`, phần Deadline của `TC-FE-AS-01-03`, sửa/bỏ file ở 0 Submission và tải lại sau 409 **PASS**. Thay file qua browser bị công cụ gián đoạn trước khi chọn file; thao tác thay/rollback đã kiểm bằng integration. Phần xóa Assignment thuộc AS-10, chưa kiểm. [Chi tiết UI](evidence/ui.md#as-09--browser-sửa-assignment-theo-trạng-thái-2026-12-05-1707-utc0700). Fixture/file đã dọn, server thử 18080/15174 và DB test đã dừng; DB cuối phiên users/classes/assignment/submission = **0/0/0/0**.
+
 **Lưu ý ngoài gate:** checker cấu trúc context báo ba link `Skills/...` trong `AGENTS.md:22` không có file đích từ trước; [log](evidence/test-logs/sprint-3-as-08/context-check.txt). Quy tắc chung này đang chờ nhóm duyệt.
 
-**Lộ trình còn lại:** `AS-09` (khóa sửa Assignment) → `AS-10` (xóa Assignment) → `LP-01`..`LP-04` (thống kê tiến độ) → `QZ-11` (sửa/gia hạn Quiz đã khóa) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối).
+**Lộ trình còn lại:** `AS-10` (xóa Assignment) → `LP-01`..`LP-04` (thống kê tiến độ) → `QZ-11` (sửa/gia hạn Quiz đã khóa) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối).
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
 ## Next action
 
-Bắt đầu **`AS-09.01`**: đọc [plan AS-09](plans/sprint-3/as-09-assignment-edit-locks.md), Spec `AS-09`/`AC-AS-09` và [test case](docs/tests/sprint-3/as-09.md), đối chiếu commit AS-08 trước khi sửa code.
+Bắt đầu **`AS-10.01`**: đọc plan/Spec/TC xóa Assignment, kiểm Git và tạo nhánh mới từ nhánh AS-09 trước khi sửa code.

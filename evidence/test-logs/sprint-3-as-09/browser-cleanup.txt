@@ -1,0 +1,13 @@
+BEGIN
+DELETE 3
+DELETE 3
+DELETE 1
+DELETE 1
+DELETE 2
+COMMIT
+ submissions | assignments | classes | users
+-------------+-------------+---------+-------
+           0 |           0 |       0 |     0
+(1 row)
+
+AS09_FIXTURE_CLEANED
