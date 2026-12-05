@@ -1,0 +1,4 @@
+ users | classes | quizzes | attempts | questions | options | answers
+-------+---------+---------+----------+-----------+---------+---------
+     0 |       0 |       0 |        0 |         0 |       0 |       0
+(1 row)

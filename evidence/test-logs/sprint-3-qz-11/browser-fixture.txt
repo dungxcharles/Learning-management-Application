@@ -1,0 +1,13 @@
+studentA username=q11studentafa201f3e
+late username=q11latefa201f3e
+studentB username=q11studentbfa201f3e
+teacher username=q11teacherfa201f3e
+ClassId=1
+Expired empty QuizId=2
+Remove QuizId=3
+Stale delete QuizId=6
+Stale edit QuizId=5
+Open QuizId=1
+Closed started QuizId=4
+Open AttemptId=1; Submitted AttemptId=2
+Credentials/tokens are excluded from this log; state is stored only in the local tools directory.

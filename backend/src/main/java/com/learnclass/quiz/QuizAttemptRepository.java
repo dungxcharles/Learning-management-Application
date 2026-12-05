@@ -27,6 +27,10 @@ public interface QuizAttemptRepository extends JpaRepository<QuizAttempt, Long> 
 
     List<QuizAttempt> findByQuizIdAndStatus(Long quizId, QuizAttemptStatus status);
 
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT a FROM QuizAttempt a WHERE a.quizId = :quizId AND a.status = :status ORDER BY a.id")
+    List<QuizAttempt> lockByQuizIdAndStatus(@Param("quizId") Long quizId, @Param("status") QuizAttemptStatus status);
+
     @Query("SELECT a FROM QuizAttempt a WHERE a.status = :status AND a.effectiveEndTime < :graceCutoff ORDER BY a.effectiveEndTime ASC, a.id ASC")
     List<QuizAttempt> findExpiredOpenAttempts(@Param("status") QuizAttemptStatus status,
                                               @Param("graceCutoff") Instant graceCutoff);

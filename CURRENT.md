@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-05 20:15 (UTC+07:00)
-- **Nhánh làm việc:** `feat/sprint3-as10-delete-assignment` (tách từ commit rà AS-08/AS-09 `2dd8cb0`; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` PASS, gồm rà sâu AS-08/AS-09; chưa bắt đầu QZ-11/LP.
+- **Cập nhật:** 2026-12-06 00:41 (UTC+07:00)
+- **Nhánh làm việc:** `feat/sprint3-qz11-quiz-edit-locks` (tách từ AS-10 `07d6664`; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` và toàn case `QZ-11` PASS; chưa bắt đầu LP.
 
 ## Ngữ cảnh cần đọc
 
@@ -45,10 +45,14 @@
 
 **AS-10.01–.04 PASS:** API xóa thật chỉ cho chủ lớp khi 0 Submission, chặn cả bài chưa chấm/điểm `0`; cùng khóa với nộp bài, xóa không tạo bài/file mồ côi. File đề chỉ dọn sau commit, rollback giữ file cũ. Gate theo step **2/2 → 4/4 → 6/6 PASS**, full backend **274/274** (0 failures/errors/skipped), FE progress **3/3**, documents **4/4**, quiz **43/43**, build và diff check PASS. Test Quiz đầu lỗi vì chờ cứng 80 ms, đã sửa test bằng scheduler inject sẵn rồi chạy lại đạt. Browser xác nhận/hủy, xóa Draft/Published, chặn bài đã nộp/điểm 0 và modal cũ sau Student nộp **PASS**. [Lệnh/log và nghiệm thu](evidence/sprint-3.md#as-10--chốt-nghiệm-thu-2026-12-05-2012-utc0700) · [UI](evidence/ui.md#as-10--xác-nhận-xóa-và-tải-lại-sau-409-2026-12-05-2012-utc0700). Tab/fixture/file/server thử đã dọn, DB sạch **0/0/0/0**, PostgreSQL thử đã dừng; file trạng thái chứa token test đã xóa.
 
-**Lộ trình còn lại:** `QZ-11` (sửa/gia hạn Quiz đã khóa) → `LP-01`..`LP-04` (thống kê tiến độ) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối). Theo bảng phụ thuộc Sprint 3, `LP-01` cần QZ-11 hoàn tất nên làm QZ-11 trước.
+**QZ-11.01–.06 PASS:** sửa toàn bộ/xóa khi 0 Attempt kể cả sau hạn; có Attempt khóa cấu trúc/xóa nhưng sửa Title/Description và gia hạn khi còn mở. Cùng khóa với Start; gia hạn khóa Attempt đang mở, cập nhật EET tới min(hạn mới, Start+Limit), giữ nguyên SUBMITTED. UI khóa có lý do, GMT+7 giữ chính xác hạn không đổi, DELETE thật và tải lại sau 409. Student vào muộn thấy bản mở lại hợp lệ; kết quả/chi tiết dùng hạn hiện hành. Targeted theo step **4/4 → 13/13 → 13/13 → 23/23 PASS**; full cuối `mvn clean test` **285/285 PASS**, 0 failures/errors/skipped (00:40:11). FE progress **3/3**, documents **4/4**, quiz **45/45**, build và browser teacher/student PASS. Lượt full đầu lỗi 14 test do fixture Result cũ; đã thêm teardown, kiểm riêng **4/4 PASS**, DB sạch rồi full lại đạt. [Chốt case và toàn bộ lệnh/log](evidence/sprint-3.md#qz-11--chốt-nghiệm-thu-2026-12-06-0041-utc0700) · [UI](evidence/ui.md#qz-11--editor-xóa-và-student-sau-gia-hạn-2026-12-06-0031-utc0700).
+
+**Môi trường cuối QZ-11:** đã dọn tab, fixture, backend 18111/Vite 15175 và token state. DB riêng `learnclass_qz11_20261206` sạch 7 bảng rồi đã xóa; `learnclass_test` vẫn **3 User/1 Quiz/0 Attempt**, PostgreSQL có sẵn PID 36812/port 5433 giữ chạy. Phiên sau cần DB test riêng trước chạy test; không dùng/xóa dữ liệu có sẵn. [Log dọn và đối chiếu](evidence/test-logs/sprint-3-qz-11/db-final-cleanup.txt).
+
+**Lộ trình còn lại:** `LP-01`..`LP-04` (thống kê tiến độ) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối). Phụ thuộc QZ-11 của LP-01 đã hoàn tất.
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
 ## Next action
 
-Bắt đầu **`QZ-11.01`**: đọc plan/Spec/TC sửa, xóa và gia hạn Quiz, kiểm Git và tạo nhánh mới từ nhánh AS-10 trước khi sửa code.
+Bắt đầu **`LP-01.01`** theo [plan Tiến độ Quiz](plans/sprint-3/lp-01-quiz-progress.md): kiểm quyền Teacher chủ lớp trên lớp và Quiz được chọn, đối chiếu Spec/TC và code thực tế trước khi sửa; tạo nhánh mới từ nhánh QZ-11 hiện tại theo quy tắc Git của người giao việc.

@@ -12,6 +12,7 @@ import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.RegisterRequest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -159,6 +160,18 @@ class QuizResultIntegrationTest {
         questionOptionRepository.saveAndFlush(new QuestionOption(q3.getId(), "Q3-B", true));
         questionOptionRepository.saveAndFlush(new QuestionOption(q3.getId(), "Q3-C", false));
         questionOptionRepository.saveAndFlush(new QuestionOption(q3.getId(), "Q3-D", false));
+    }
+
+    @AfterEach
+    void tearDown() {
+        // Leave no Quiz fixture for a subsequent Maven invocation's Assignment tests.
+        if (quiz != null) {
+            jdbc.update("DELETE FROM quiz_attempt WHERE quiz_id = ?", quiz.getId());
+            jdbc.update("DELETE FROM quiz WHERE id = ?", quiz.getId());
+            jdbc.update("DELETE FROM class_member WHERE class_id = ?", quiz.getClassId());
+            jdbc.update("DELETE FROM classes WHERE id = ?", quiz.getClassId());
+        }
+        jdbc.update("DELETE FROM users WHERE username IN ('qz1002_t1','qz1002_t2','qz1002_s1','qz1002_s2','qz1002_s3')");
     }
 
     @Test

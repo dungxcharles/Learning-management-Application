@@ -104,32 +104,7 @@ export const quizService = {
   },
 
   async deleteQuiz(quizId) {
-    await delay()
-    const currentUser = authService.getCurrentUser()
-    if (!currentUser || currentUser.role !== 'TEACHER') {
-      const err = new Error('Forbidden')
-      err.status = 403
-      throw err
-    }
-
-    const db = mockDb.get()
-    const attempts = db.quizAttempts.filter((a) => a.quizId === quizId)
-    if (attempts.length > 0) {
-      const err = new Error('Cannot delete quiz: Students have already submitted or started attempts.')
-      err.status = 409
-      err.code = 'QUIZ_HAS_ATTEMPTS'
-      throw err
-    }
-
-    const idx = db.quizzes.findIndex((q) => q.id === quizId)
-    if (idx === -1) {
-      const err = new Error('Quiz not found')
-      err.status = 404
-      throw err
-    }
-
-    db.quizzes.splice(idx, 1)
-    return { success: true }
+    await api.delete(`/quizzes/${quizId}`)
   },
 
   async startAttempt(quizId) {

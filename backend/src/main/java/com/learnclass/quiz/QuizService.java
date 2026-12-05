@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
@@ -196,10 +197,7 @@ public class QuizService {
         return QuizResponse.from(quizRepository.saveAndFlush(quiz));
     }
 
-    /**
-     * QZ-03.05 (hỗ trợ luồng sửa nháp trước khi giao): PUT /quizzes/{id} cập nhật metadata
-     * cho Quiz chưa khóa (0 attempt). Khóa nâng cao sau khi có attempt thuộc QZ-11.
-     */
+    /** QZ-11: all writes serialize with start; extension also locks the open attempts. */
     @Transactional
     public QuizResponse updateMetadata(Long quizId, CreateQuizRequest req) {
         Quiz quiz = quizRepository.lockById(quizId)
@@ -207,17 +205,21 @@ public class QuizService {
         Clazz clazz = classRepository.findById(quiz.getClassId())
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         requireOwner(clazz);
-        requireUnlockedForStructureEdit(quiz.getId());
-
+        long attemptCount = quizAttemptRepository.countByQuizId(quizId);
+        boolean locked = attemptCount > 0;
         CreateQuizRequest body = req == null
                 ? new CreateQuizRequest(null, null, null, null, null, null)
                 : req;
+        if (locked) QuizEditPolicy.requireUnchangedStructure(quiz, body);
+        Instant nextDeadline = locked && body.deadline() == null ? quiz.getDeadline() : body.deadline();
+        Integer nextLimit = locked && body.timeLimit() == null ? quiz.getTimeLimit() : body.timeLimit();
         Map<String, String> errors = validateDraft(body);
         if (quiz.getStatus() == QuizStatus.PUBLISHED) {
-            if (body.deadline() == null || !body.deadline().isAfter(Instant.now())) {
-                errors.put("deadline", "Hạn nộp phải lớn hơn thời điểm hiện tại");
+            // QZ-11 permits editing a published quiz with zero attempts even after its deadline.
+            if (nextDeadline == null) {
+                errors.put("deadline", "Hạn nộp là bắt buộc cho Quiz đã giao");
             }
-            if (body.timeLimit() == null) {
+            if (nextLimit == null) {
                 errors.put("timeLimit", "Thời gian làm bài phải từ 1 đến 180 phút");
             }
         }
@@ -225,13 +227,39 @@ public class QuizService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
+        if (locked && !Objects.equals(nextDeadline, quiz.getDeadline())) {
+            List<QuizAttempt> open = quizAttemptRepository.lockByQuizIdAndStatus(quizId, QuizAttemptStatus.IN_PROGRESS);
+            // Check server time after acquiring every lock; a wait must not reopen a closed quiz.
+            QuizEditPolicy.requireAllowedExtension(quiz.getDeadline(), nextDeadline, Instant.now());
+            for (QuizAttempt attempt : open) {
+                attempt.setEffectiveEndTime(QuizAttemptService.computeEffectiveEndTime(
+                        attempt.getStartTime(), quiz.getTimeLimit(), nextDeadline));
+            }
+        }
+
         quiz.setTitle(body.title().trim());
         quiz.setDescription(normalizeDescription(body.description()));
-        quiz.setDeadline(body.deadline());
-        quiz.setTimeLimit(body.timeLimit());
-        quiz.setShuffleQuestions(Boolean.TRUE.equals(body.shuffleQuestions()));
-        quiz.setShuffleOptions(Boolean.TRUE.equals(body.shuffleOptions()));
-        return QuizResponse.from(quizRepository.saveAndFlush(quiz), questionRepository.countByQuizId(quiz.getId()));
+        quiz.setDeadline(nextDeadline);
+        quiz.setTimeLimit(nextLimit);
+        if (!locked || body.shuffleQuestions() != null) quiz.setShuffleQuestions(Boolean.TRUE.equals(body.shuffleQuestions()));
+        if (!locked || body.shuffleOptions() != null) quiz.setShuffleOptions(Boolean.TRUE.equals(body.shuffleOptions()));
+        return QuizResponse.forTeacher(quizRepository.saveAndFlush(quiz),
+                questionRepository.countByQuizId(quizId), attemptCount, Instant.now());
+    }
+
+    @Transactional
+    public void delete(Long quizId) {
+        Quiz quiz = quizRepository.lockById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.findById(quiz.getClassId())
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireOwner(clazz);
+        if (quizAttemptRepository.existsByQuizId(quizId)) {
+            throw new BusinessException(409, "QUIZ_HAS_ATTEMPTS", "Không thể xóa Quiz đã có lượt làm");
+        }
+        // Question/option children cascade in the schema; attempts are never cascaded.
+        quizRepository.delete(quiz);
+        quizRepository.flush();
     }
 
     // ================= QZ-02 =================

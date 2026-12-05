@@ -1,0 +1,13 @@
+BEGIN
+DELETE 6
+DELETE 5
+DELETE 3
+DELETE 1
+DELETE 4
+COMMIT
+ users | classes | quizzes | attempts | questions | options | answers
+-------+---------+---------+----------+-----------+---------+---------
+     0 |       0 |       0 |        0 |         0 |       0 |       0
+(1 row)
+
+QZ11_BROWSER_FIXTURES_CLEANED=True

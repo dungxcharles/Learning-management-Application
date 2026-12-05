@@ -1,0 +1,15 @@
+QZ-11 verification environment / 2026-12-06 UTC+07:00
+Preexisting PostgreSQL cluster postgres-as09-data PID36812 / port5433 was preserved.
+learnclass_test contained 3 users / 1 quiz / 0 attempts on resumption; it was not used or cleared by this run.
+Remaining browser and test gates used new database learnclass_qz11_20261206.
+Earlier step02/03/04 commands and logs belong to the preceding session and were preserved.
+
+Non-product verification issues encountered and resolved:
+- Browser initial navigation timed out; reattaching same tab recovered it. All acceptance interactions then completed.
+- First API readback in sandbox timed out reaching localhost. Repeated with required local process/network access.
+- Readback script initially treated the JSON array as a nested array and used DateTime.Parse on converted dates. Corrected array/date handling; final readback assertions PASS.
+- The preexisting PostgreSQL status was initially misread under sandbox restrictions. External status confirmed it running; failed start did not replace it. Dedicated database avoided changing existing fixture data.
+
+browser-readback.txt timestamp fields printed by PowerShell are UTC; header explicitly gives GMT+7.
+This run stopped only Java21000 port18111 and Node30548 port15175 after matching command lines, then removed disposable runtime/token JSON files.
+Staged diff check first flagged an extra blank line at EOF in psql output. Normalized log endings to one newline and rechecked before commit.

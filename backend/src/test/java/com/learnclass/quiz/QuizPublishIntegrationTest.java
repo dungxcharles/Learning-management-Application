@@ -445,7 +445,7 @@ class QuizPublishIntegrationTest {
                 new HttpEntity<>(Map.of("title", "Hack"), studentJson),
                 Map.class).getStatusCode());
 
-        // 5. Locked quiz (with attempt) PUT -> 409 QUIZ_LOCKED
+        // 5. QZ-11 allows Title/Description, but changing Time Limit after an attempt remains locked.
         User student = userRepository.findByUsername("qz03_student").orElseThrow();
         Instant now = Instant.now();
         jdbc.update(
@@ -456,7 +456,7 @@ class QuizPublishIntegrationTest {
         ResponseEntity<Map> lockedPut = rest.exchange(
                 base() + "/quizzes/" + titleOnly.getId(),
                 HttpMethod.PUT,
-                new HttpEntity<>(Map.of("title", "Locked Edit", "deadline", futureDeadline, "timeLimit", 25), jsonHeaders),
+                new HttpEntity<>(Map.of("title", "Locked Edit", "deadline", futureDeadline, "timeLimit", 26), jsonHeaders),
                 Map.class);
         assertEquals(HttpStatus.CONFLICT, lockedPut.getStatusCode());
         assertEquals("QUIZ_LOCKED", lockedPut.getBody().get("errorCode"));

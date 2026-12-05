@@ -1,0 +1,13 @@
+ users | classes | quizzes | attempts | questions | options | answers
+-------+---------+---------+----------+-----------+---------+---------
+     0 |       0 |       0 |        0 |         0 |       0 |       0
+(1 row)
+
+Dropped only disposable database learnclass_qz11_20261206
+ preserved_users | preserved_quizzes | preserved_attempts
+-----------------+-------------------+--------------------
+               3 |                 1 |                  0
+(1 row)
+
+pg_ctl: server is running (PID: 36812)
+C:/Program Files/PostgreSQL/18/bin/postgres.exe "-D" "C:/LMS-SE/.tools/postgres-as09-data" "-p" "5433" "-h" "127.0.0.1"

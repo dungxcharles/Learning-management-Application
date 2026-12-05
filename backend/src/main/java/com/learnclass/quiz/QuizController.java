@@ -43,12 +43,18 @@ public class QuizController {
         return quizService.getDetail(quizId);
     }
 
-    /** QZ-03.05: Teacher chủ lớp cập nhật metadata Quiz chưa khóa (0 attempt). */
+    /** QZ-11: Teacher chủ lớp sửa cấu hình hoặc Title/Description/gia hạn theo trạng thái. */
     @PutMapping("/quizzes/{quizId}")
     public QuizResponse updateMetadata(
             @PathVariable Long quizId,
             @RequestBody(required = false) CreateQuizRequest request) {
         return quizService.updateMetadata(quizId, request);
+    }
+
+    @DeleteMapping("/quizzes/{quizId}")
+    public ResponseEntity<Void> delete(@PathVariable Long quizId) {
+        quizService.delete(quizId);
+        return ResponseEntity.noContent().build();
     }
 
     /** QZ-02: Teacher chủ lớp xem danh sách câu hỏi và đáp án đúng để soạn đề. */

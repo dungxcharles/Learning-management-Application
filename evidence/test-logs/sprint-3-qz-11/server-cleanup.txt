@@ -1,0 +1,3 @@
+Stopped QZ11 backend 21000 port18111
+Stopped QZ11 Vite 30548 port15175
+Removed disposable runtime/token state; preexisting PostgreSQL left running.

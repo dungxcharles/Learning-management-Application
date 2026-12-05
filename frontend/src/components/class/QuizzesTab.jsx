@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { quizService } from '../../services/quizService.js'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
+import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
@@ -12,14 +13,6 @@ import QuizTakeView from './QuizTakeView.jsx'
 import QuizResultView from './QuizResultView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
-
-function toDatetimeLocal(iso) {
-  if (!iso) return ''
-  const d = new Date(iso)
-  if (Number.isNaN(d.getTime())) return ''
-  const pad = (n) => String(n).padStart(2, '0')
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`
-}
 
 /**
  * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
@@ -44,6 +37,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const [shuffleOptions, setShuffleOptions] = useState(false)
   const [questions, setQuestions] = useState([])
   const [questionsLoading, setQuestionsLoading] = useState(false)
+  const [editorLoadFailed, setEditorLoadFailed] = useState(false)
   const [questionErrors, setQuestionErrors] = useState({})
   const [editorSubmitting, setEditorSubmitting] = useState(false)
   const [editorError, setEditorError] = useState('')
@@ -92,6 +86,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }, [classId])
 
   const openCreateEditor = () => {
+    setEditorLoadFailed(false)
     editLoadGuardRef.current.invalidate()
     setEditingQuiz(null)
     setTitle('')
@@ -107,26 +102,35 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setActiveView('editor')
   }
 
-  const openEditEditor = async (quiz) => {
-    const reqId = editLoadGuardRef.current.next()
+  const applyEditorData = (quiz, loadedQuestions) => {
     setEditingQuiz(quiz)
     setTitle(quiz.title)
     setDescription(quiz.description || '')
-    setDeadline(toDatetimeLocal(quiz.deadline))
+    setDeadline(toQuizDeadlineInput(quiz.deadline))
     setTimeLimit(quiz.timeLimit ?? '')
     setShuffleQuestions(Boolean(quiz.shuffleQuestions))
     setShuffleOptions(Boolean(quiz.shuffleOptions))
-    setQuestions([])
+    setQuestions(loadedQuestions)
+  }
+
+  const openEditEditor = async (quiz, conflictMessage = '') => {
+    setEditorLoadFailed(false)
+    const reqId = editLoadGuardRef.current.next()
+    applyEditorData(quiz, [])
     setQuestionErrors({})
-    setEditorError('')
+    setEditorError(conflictMessage)
     setActiveView('editor')
     setQuestionsLoading(true)
     try {
-      const loaded = await quizService.getQuestions(quiz.id)
+      const [current, loaded] = await Promise.all([
+        quizService.getQuizById(quiz.id), quizService.getQuestions(quiz.id),
+      ])
       if (!mountedRef.current || !editLoadGuardRef.current.isCurrent(reqId)) return
-      setQuestions(loaded)
+      applyEditorData(current, loaded)
     } catch (err) {
       if (!mountedRef.current || !editLoadGuardRef.current.isCurrent(reqId)) return
+      setEditorError(STRINGS.quizzes.errors.editReloadFailed)
+      setEditorLoadFailed(true)
       showToast({
         type: 'error',
         message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.questionsLoadFailed,
@@ -256,6 +260,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const handleSaveEditor = async (publishImmediate = false) => {
+    if (editorSubmitting || questionsLoading || editorLoadFailed) return
     setEditorError('')
     setQuestionErrors({})
 
@@ -286,7 +291,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
     }
 
     if (publishImmediate) {
-      if (!deadline || new Date(deadline) <= new Date()) {
+      const referenceNow = editingQuiz?.serverTime ? Date.parse(editingQuiz.serverTime) : Date.now()
+      if (!deadline || Date.parse(resolveQuizDeadline(deadline, editingQuiz?.deadline)) <= referenceNow) {
         setEditorError(STRINGS.quizzes.errors.deadlineFuture)
         return
       }
@@ -314,7 +320,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       const payload = {
         title: trimmedTitle,
         description: description.trim(),
-        deadline: deadline ? new Date(deadline).toISOString() : null,
+        deadline: resolveQuizDeadline(deadline, editingQuiz?.deadline),
         timeLimit: parsedTimeLimit,
         shuffleQuestions,
         shuffleOptions,
@@ -325,7 +331,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       if (editingQuiz) {
         const updated = await quizService.updateQuiz(editingQuiz.id, payload)
         setEditingQuiz(updated)
-        await quizService.saveQuestions(editingQuiz.id, questions)
+        if (!editingQuiz.isLocked) await quizService.saveQuestions(editingQuiz.id, questions)
         savedQuizId = editingQuiz.id
         if (!publishImmediate) {
           showToast({ type: 'success', message: STRINGS.quizzes.updateSuccess })
@@ -355,19 +361,11 @@ export default function QuizzesTab({ classId, isTeacher }) {
         closeEditor()
         loadQuizzes()
       } else if (err?.status === 409 && editingQuiz) {
-        setEditingQuiz((prev) => (prev ? { ...prev, isLocked: true } : prev))
-        setEditorError(STRINGS.quizzes.errors.lockedEditing)
-        showToast({ type: 'error', message: STRINGS.quizzes.errors.lockedEditing })
-        loadQuizzes()
-        const reqId = editLoadGuardRef.current.next()
-        quizService
-          .getQuestions(editingQuiz.id)
-          .then((loaded) => {
-            if (mountedRef.current && editLoadGuardRef.current.isCurrent(reqId)) {
-              setQuestions(loaded)
-            }
-          })
-          .catch(() => {})
+        const reason = err.code === 'QUIZ_DEADLINE_CLOSED' ? STRINGS.quizzes.errors.deadlineClosed
+          : err.code === 'QUIZ_DEADLINE_NOT_EXTENDED' ? STRINGS.quizzes.errors.deadlineExtendOnly
+            : err.code === 'QUIZ_LOCKED' ? STRINGS.quizzes.errors.lockedEditing : STRINGS.quizzes.errors.editConflict
+        await loadQuizzes()
+        await openEditEditor(editingQuiz, `${reason} ${STRINGS.quizzes.errors.editReloaded}`)
       } else {
         setEditorError(mapSaveError(err))
       }
@@ -377,15 +375,21 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const handleDeleteConfirm = async () => {
-    if (!deleteTarget) return
+    if (!deleteTarget || deleteLoading) return
     setDeleteLoading(true)
     try {
       await quizService.deleteQuiz(deleteTarget.id)
-      showToast({ type: 'success', message: 'Quiz deleted successfully.' })
+      showToast({ type: 'success', message: STRINGS.quizzes.deleteSuccess })
       setDeleteTarget(null)
-      loadQuizzes()
+      await loadQuizzes()
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot delete quiz.' })
+      showToast({ type: 'error', message: err.code === 'QUIZ_HAS_ATTEMPTS' ? STRINGS.quizzes.errors.deleteLocked
+        : err.status === 404 ? STRINGS.quizzes.deleteNotFound
+          : err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.deleteFailed })
+      if (err.status === 409 || err.status === 404) {
+        setDeleteTarget(null)
+        await loadQuizzes()
+      }
     } finally {
       setDeleteLoading(false)
     }
@@ -428,6 +432,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
   // 3. QUIZ EDITOR VIEW (Teacher)
   if (activeView === 'editor') {
     const isLocked = Boolean(editingQuiz?.isLocked)
+    const deadlineLocked = isQuizDeadlineLocked(editingQuiz)
+    const editorBusy = editorSubmitting || questionsLoading
 
     return (
       <div>
@@ -449,7 +455,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
               marginBottom: 'var(--space-6)',
             }}
           >
-            {STRINGS.quizzes.errors.lockedEditing} Only title, description, and extending deadline can be modified.
+            {STRINGS.quizzes.errors.lockedEditing} {STRINGS.quizzes.errors.deadlineExtendOnly}
           </div>
         )}
 
@@ -467,7 +473,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="e.g. Midterm Assessment: Chapter 1-4"
-                  disabled={editorSubmitting}
+                  disabled={editorBusy}
                   required
                 />
               </div>
@@ -485,7 +491,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Brief instructions or topics covered..."
-                  disabled={editorSubmitting}
+                  disabled={editorBusy}
                 />
               </div>
             </div>
@@ -496,7 +502,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 'var(--space-4)' }}>
                   <div>
                     <label htmlFor="qz-deadline" style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '4px' }}>
-                      Deadline (optional for draft)
+                      Deadline (GMT+7; optional for draft)
                     </label>
                     <input
                       id="qz-deadline"
@@ -504,8 +510,10 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       className="form-input"
                       value={deadline}
                       onChange={(e) => setDeadline(e.target.value)}
-                      disabled={editorSubmitting}
+                      disabled={deadlineLocked || editorBusy}
                     />
+                    {deadlineLocked && <p className="form-helper-text">{STRINGS.quizzes.errors.deadlineClosed}</p>}
+                    {isLocked && !deadlineLocked && <p className="form-helper-text">{STRINGS.quizzes.errors.deadlineExtendOnly}</p>}
                   </div>
 
                   <div>
@@ -520,7 +528,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       className="form-input"
                       value={timeLimit}
                       onChange={(e) => setTimeLimit(e.target.value)}
-                      disabled={isLocked || editorSubmitting}
+                      disabled={isLocked || editorBusy}
                     />
                   </div>
                 </div>
@@ -530,7 +538,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                     <input
                       type="checkbox"
                       checked={shuffleQuestions}
-                      disabled={isLocked || editorSubmitting}
+                      disabled={isLocked || editorBusy}
                       onChange={(e) => setShuffleQuestions(e.target.checked)}
                       style={{ accentColor: 'var(--color-accent)' }}
                     />
@@ -540,7 +548,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                     <input
                       type="checkbox"
                       checked={shuffleOptions}
-                      disabled={isLocked || editorSubmitting}
+                      disabled={isLocked || editorBusy}
                       onChange={(e) => setShuffleOptions(e.target.checked)}
                       style={{ accentColor: 'var(--color-accent)' }}
                     />
@@ -656,7 +664,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
             type="button"
             className="btn btn-secondary"
             onClick={() => handleSaveEditor(false)}
-            disabled={editorSubmitting}
+            disabled={editorBusy || editorLoadFailed}
           >
             {editorSubmitting ? <Loading size={14} label="" /> : (editingQuiz?.status === 'PUBLISHED' ? STRINGS.quizzes.saveChangesBtn : 'Save as Draft')}
           </button>
@@ -665,7 +673,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
               type="button"
               className="btn btn-primary"
               onClick={() => handleSaveEditor(true)}
-              disabled={editorSubmitting}
+              disabled={editorBusy || editorLoadFailed}
             >
               {editorSubmitting ? <Loading size={14} label="" /> : 'Save & Publish'}
             </button>
@@ -752,7 +760,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
 
                 <div className="list-row-right">
                   {isTeacher ? (
-                    <div style={{ display: 'flex', gap: 'var(--space-2)' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 'var(--space-2)' }}>
                       <button
                         type="button"
                         className="btn btn-secondary"
@@ -769,6 +777,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => openEditEditor(quiz)}
+                        aria-label={`${STRINGS.quizzes.editBtn}: ${quiz.title}`}
                         style={{ fontSize: '13px', padding: '6px 10px' }}
                       >
                         <AssetImage slot="ui-edit" alt="" width={14} height={14} />
@@ -777,10 +786,15 @@ export default function QuizzesTab({ classId, isTeacher }) {
                         type="button"
                         className="btn btn-secondary"
                         onClick={() => setDeleteTarget(quiz)}
+                        aria-label={`${STRINGS.quizzes.deleteBtn}: ${quiz.title}`}
+                        disabled={quiz.isLocked || deleteLoading}
                         style={{ fontSize: '13px', padding: '6px 10px', color: 'var(--color-danger)' }}
                       >
                         <AssetImage slot="ui-trash" alt="" width={14} height={14} />
                       </button>
+                      {quiz.isLocked && <small style={{ flexBasis: '100%', textAlign: 'right', color: 'var(--color-text-muted)' }}>
+                        {STRINGS.quizzes.errors.deleteLocked}
+                      </small>}
                     </div>
                   ) : (
                     <div>
@@ -843,14 +857,14 @@ export default function QuizzesTab({ classId, isTeacher }) {
       {/* Delete Confirmation */}
       <ConfirmModal
         open={Boolean(deleteTarget)}
-        title={STRINGS.quizzes.deleteModalTitle}
-        message={STRINGS.quizzes.deleteModalMsg}
+        title={STRINGS.quizzes.deleteConfirmTitle}
+        message={STRINGS.quizzes.deleteConfirmMsg.replace('{title}', deleteTarget?.title || '')}
         confirmLabel={STRINGS.common.delete}
         cancelLabel={STRINGS.common.cancel}
         danger
         loading={deleteLoading}
         onConfirm={handleDeleteConfirm}
-        onCancel={() => setDeleteTarget(null)}
+        onCancel={() => { if (!deleteLoading) setDeleteTarget(null) }}
       />
     </div>
   )

@@ -1,0 +1,27 @@
+QZ-11.05/.06 / FE-QZ-01.04/.05 browser acceptance — 2026-12-06 GMT+7
+Target: isolated DB learnclass_qz11_20261206; backend 18111, Vite 15175.
+Browser: in-app browser, disposable QZ11 teacher/student accounts, class QZ11 Browser acceptance.
+Initial navigation timeout recovered by reattaching the same tab; subsequent controls worked.
+
+Teacher / TC-QZ-11-01/02/03 and TC-FE-QZ-01-02/03: PASS
+- Quiz with attempts: questions, time limit, shuffle flags and delete disabled with visible reason; title/description editable.
+- Saved title QZ11 Open corrected and description Corrected QZ11 instructions; original deadline retained.
+- Shorten deadline 00:34 -> 00:20: 409; editor restored current 00:34 and displayed English extension error.
+- Extend deadline 00:34 -> 01:04 GMT+7: saved successfully.
+- Closed started quiz: deadline disabled with reason; title saved as QZ11 Closed corrected.
+- Expired quiz with zero attempts: changed limit 60 -> 30 and question QZ11 edited after deadline; saved with past deadline.
+- Delete separate expired zero-attempt quiz: Cancel kept quiz; Confirm removed quiz with success feedback.
+- Stale editor opened with zero attempts, then Student started via API: question save rejected 409; editor restored original question and locked controls.
+- Stale delete modal opened with zero attempts, then Student started via API: confirm rejected 409; list retained quiz, refreshed attempt count and disabled delete with reason.
+- Error editor and modal/list screenshots visually inspected: readable controls/reasons, no clipping observed.
+
+Student / QZ-11.06: PASS
+- Late student initially could not see Expired empty quiz (joined after its old deadline).
+- Teacher API reopened this zero-attempt quiz to 00:41 GMT+7. Reload: late student now saw Not Started and could Start.
+- Late student take view showed QZ11 edited after deadline and 19:31 remaining, using current deadline/questions.
+- Student A continued Open corrected: original attempt resumed with 41:16 remaining after extension (past original 00:34 deadline).
+- Student B remained Submitted, offered View Results without Start/Continue.
+- Student B result showed 10/10, 1/1 correct, original submitted time 06/12/2026 00:14; Review answers disabled with deadline+5 seconds message under extended deadline.
+- Take/result screenshots visually inspected. Temporary browser tab closed after acceptance.
+
+Exact EET/submitted timestamps/deletion/stale content are independently checked in browser-readback.txt.

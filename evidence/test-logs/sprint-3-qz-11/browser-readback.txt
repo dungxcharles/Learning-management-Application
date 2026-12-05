@@ -1,0 +1,5 @@
+Readback at 2026-12-06 00:28:49 +07:00
+Open attempt: status=IN_PROGRESS, EET=12/05/2026 18:04:00, min(current deadline, start+limit) verified; increased from 12/05/2026 17:34:48
+Submitted attempt: status=SUBMITTED, score=10; start/submit/EET unchanged
+Deleted quiz: GET 404; stale question unchanged; late student attempt on reopened quiz verified
+Reopened deadline=12/05/2026 17:41:40
