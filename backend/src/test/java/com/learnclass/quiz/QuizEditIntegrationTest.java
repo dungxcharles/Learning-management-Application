@@ -18,6 +18,7 @@ import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.dao.DataIntegrityViolationException;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -102,6 +103,34 @@ class QuizEditIntegrationTest {
         return Map.of("questions", List.of(Map.of("content", "Updated question", "options", List.of(
                 Map.of("content", "A", "isCorrect", false), Map.of("content", "B", "isCorrect", true),
                 Map.of("content", "C", "isCorrect", false), Map.of("content", "D", "isCorrect", false)))));
+    }
+
+    @Test void fractionalTimeLimitCannotMutatePublishedOrLockedQuiz() {
+        Quiz quiz = quiz(Instant.now().plusSeconds(600));
+        String path = "/quizzes/" + quiz.getId();
+        for (boolean started : List.of(false, true)) {
+            if (started) {
+                assertTrue(request(HttpMethod.POST, path + "/attempts", studentToken, null, Map.class)
+                        .getStatusCode().is2xxSuccessful());
+            }
+            var invalid = Map.of("title", "Must not save fractional limit",
+                    "deadline", quiz.getDeadline().toString(), "timeLimit", new BigDecimal("30.9"),
+                    "shuffleQuestions", false, "shuffleOptions", false);
+            assertEquals(HttpStatus.BAD_REQUEST,
+                    request(HttpMethod.PUT, path, ownerToken, invalid, Map.class).getStatusCode());
+            Quiz unchanged = quizzes.findById(quiz.getId()).orElseThrow();
+            assertEquals("Original Quiz", unchanged.getTitle());
+            assertEquals(30, unchanged.getTimeLimit());
+        }
+    }
+
+    @Test void fractionalTimeLimitCannotCreateQuiz() {
+        for (String limit : List.of("1.9", "180.9")) {
+            var invalid = Map.of("title", "Invalid fractional limit", "timeLimit", new BigDecimal(limit));
+            assertEquals(HttpStatus.BAD_REQUEST, request(HttpMethod.POST,
+                    "/classes/" + clazz.getId() + "/quizzes", ownerToken, invalid, Map.class).getStatusCode());
+            assertEquals(0, quizzes.countByClassId(clazz.getId()));
+        }
     }
 
     @Test void zeroAttemptsAllowsEditingExpiredPublishedQuizAndDeletingChildren() {

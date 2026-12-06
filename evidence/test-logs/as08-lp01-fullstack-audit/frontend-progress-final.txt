@@ -1,0 +1,18 @@
+
+> learnclass-frontend@0.1.0 test:progress
+> node --test test/assignmentProgress.test.js test/quizProgress.test.js
+
+✔ the current grade replaces the old result in the roster and statistics (4.3718ms)
+✔ submitted without a grade counts as complete but not as a score (4.4313ms)
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries (4.6059ms)
+✔ LP-01 displays server states and keeps submitted zero distinct from an absent score (4.8997ms)
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector (6.0676ms)
+✔ LP-01 propagates authorization failures and preserves the current Assignment API path (6.1587ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.4721

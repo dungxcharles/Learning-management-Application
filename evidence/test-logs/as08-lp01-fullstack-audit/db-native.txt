@@ -1,0 +1,159 @@
+BEGIN
+    database     | encoding
+-----------------+----------
+ learnclass_test | UTF8
+(1 row)
+
+  table_name  |       column_name        |        data_type         | character_maximum_length | numeric_precision | numeric_scale | is_nullable
+--------------+--------------------------+--------------------------+--------------------------+-------------------+---------------+-------------
+ assignment   | id                       | bigint                   |                          |                64 |             0 | NO
+ assignment   | class_id                 | bigint                   |                          |                64 |             0 | NO
+ assignment   | title                    | character varying        |                      200 |                   |               | NO
+ assignment   | instructions             | character varying        |                     5000 |                   |               | YES
+ assignment   | status                   | character varying        |                       10 |                   |               | NO
+ assignment   | deadline                 | timestamp with time zone |                          |                   |               | YES
+ assignment   | attachment_original_name | character varying        |                      255 |                   |               | YES
+ assignment   | attachment_stored_path   | character varying        |                      255 |                   |               | YES
+ assignment   | attachment_size          | bigint                   |                          |                64 |             0 | YES
+ assignment   | created_at               | timestamp with time zone |                          |                   |               | NO
+ class_member | id                       | bigint                   |                          |                64 |             0 | NO
+ class_member | class_id                 | bigint                   |                          |                64 |             0 | NO
+ class_member | student_id               | bigint                   |                          |                64 |             0 | NO
+ class_member | joined_at                | timestamp with time zone |                          |                   |               | NO
+ quiz         | id                       | bigint                   |                          |                64 |             0 | NO
+ quiz         | class_id                 | bigint                   |                          |                64 |             0 | NO
+ quiz         | title                    | character varying        |                      200 |                   |               | NO
+ quiz         | description              | character varying        |                     5000 |                   |               | YES
+ quiz         | status                   | character varying        |                       10 |                   |               | NO
+ quiz         | deadline                 | timestamp with time zone |                          |                   |               | YES
+ quiz         | time_limit               | integer                  |                          |                32 |             0 | YES
+ quiz         | shuffle_questions        | boolean                  |                          |                   |               | NO
+ quiz         | shuffle_options          | boolean                  |                          |                   |               | NO
+ quiz         | created_at               | timestamp with time zone |                          |                   |               | NO
+ quiz_answer  | id                       | bigint                   |                          |                64 |             0 | NO
+ quiz_answer  | attempt_id               | bigint                   |                          |                64 |             0 | NO
+ quiz_answer  | question_id              | bigint                   |                          |                64 |             0 | NO
+ quiz_answer  | selected_option_id       | bigint                   |                          |                64 |             0 | YES
+ quiz_answer  | updated_at               | timestamp with time zone |                          |                   |               | NO
+ quiz_attempt | id                       | bigint                   |                          |                64 |             0 | NO
+ quiz_attempt | quiz_id                  | bigint                   |                          |                64 |             0 | NO
+ quiz_attempt | student_id               | bigint                   |                          |                64 |             0 | NO
+ quiz_attempt | start_time               | timestamp with time zone |                          |                   |               | NO
+ quiz_attempt | effective_end_time       | timestamp with time zone |                          |                   |               | NO
+ quiz_attempt | submit_time              | timestamp with time zone |                          |                   |               | YES
+ quiz_attempt | status                   | character varying        |                       12 |                   |               | NO
+ quiz_attempt | score                    | numeric                  |                          |                 4 |             2 | YES
+ quiz_attempt | presentation_order       | jsonb                    |                          |                   |               | NO
+ submission   | id                       | bigint                   |                          |                64 |             0 | NO
+ submission   | assignment_id            | bigint                   |                          |                64 |             0 | NO
+ submission   | student_id               | bigint                   |                          |                64 |             0 | NO
+ submission   | original_file_name       | character varying        |                      255 |                   |               | NO
+ submission   | stored_file_path         | character varying        |                      255 |                   |               | NO
+ submission   | content_type             | character varying        |                      100 |                   |               | YES
+ submission   | file_size                | bigint                   |                          |                64 |             0 | NO
+ submission   | submitted_at             | timestamp with time zone |                          |                   |               | NO
+ submission   | score                    | numeric                  |                          |                 4 |             2 | YES
+ submission   | feedback                 | character varying        |                     5000 |                   |               | YES
+ submission   | graded_at                | timestamp with time zone |                          |                   |               | YES
+(49 rows)
+
+  table_name  |                 conname                  | contype | convalidated |                                                     definition
+--------------+------------------------------------------+---------+--------------+--------------------------------------------------------------------------------------------------------------------
+ assignment   | assignment_class_id_fkey                 | f       | t            | FOREIGN KEY (class_id) REFERENCES classes(id)
+ assignment   | assignment_class_id_not_null             | n       | t            | NOT NULL class_id
+ assignment   | assignment_created_at_not_null           | n       | t            | NOT NULL created_at
+ assignment   | assignment_id_not_null                   | n       | t            | NOT NULL id
+ assignment   | assignment_pkey                          | p       | t            | PRIMARY KEY (id)
+ assignment   | assignment_status_check                  | c       | t            | CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))
+ assignment   | assignment_status_not_null               | n       | t            | NOT NULL status
+ assignment   | assignment_title_not_null                | n       | t            | NOT NULL title
+ class_member | class_member_class_id_fkey               | f       | t            | FOREIGN KEY (class_id) REFERENCES classes(id)
+ class_member | class_member_class_id_not_null           | n       | t            | NOT NULL class_id
+ class_member | class_member_id_not_null                 | n       | t            | NOT NULL id
+ class_member | class_member_joined_at_not_null          | n       | t            | NOT NULL joined_at
+ class_member | class_member_pkey                        | p       | t            | PRIMARY KEY (id)
+ class_member | class_member_student_id_fkey             | f       | t            | FOREIGN KEY (student_id) REFERENCES users(id)
+ class_member | class_member_student_id_not_null         | n       | t            | NOT NULL student_id
+ class_member | uq_class_member                          | u       | t            | UNIQUE (class_id, student_id)
+ quiz         | quiz_class_id_fkey                       | f       | t            | FOREIGN KEY (class_id) REFERENCES classes(id)
+ quiz         | quiz_class_id_not_null                   | n       | t            | NOT NULL class_id
+ quiz         | quiz_created_at_not_null                 | n       | t            | NOT NULL created_at
+ quiz         | quiz_id_not_null                         | n       | t            | NOT NULL id
+ quiz         | quiz_pkey                                | p       | t            | PRIMARY KEY (id)
+ quiz         | quiz_shuffle_options_not_null            | n       | t            | NOT NULL shuffle_options
+ quiz         | quiz_shuffle_questions_not_null          | n       | t            | NOT NULL shuffle_questions
+ quiz         | quiz_status_check                        | c       | t            | CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))
+ quiz         | quiz_status_not_null                     | n       | t            | NOT NULL status
+ quiz         | quiz_title_not_null                      | n       | t            | NOT NULL title
+ quiz_answer  | quiz_answer_attempt_id_fkey              | f       | t            | FOREIGN KEY (attempt_id) REFERENCES quiz_attempt(id) ON DELETE CASCADE
+ quiz_answer  | quiz_answer_attempt_id_not_null          | n       | t            | NOT NULL attempt_id
+ quiz_answer  | quiz_answer_id_not_null                  | n       | t            | NOT NULL id
+ quiz_answer  | quiz_answer_pkey                         | p       | t            | PRIMARY KEY (id)
+ quiz_answer  | quiz_answer_question_id_fkey             | f       | t            | FOREIGN KEY (question_id) REFERENCES question(id)
+ quiz_answer  | quiz_answer_question_id_not_null         | n       | t            | NOT NULL question_id
+ quiz_answer  | quiz_answer_selected_option_id_fkey      | f       | t            | FOREIGN KEY (selected_option_id) REFERENCES question_option(id)
+ quiz_answer  | quiz_answer_updated_at_not_null          | n       | t            | NOT NULL updated_at
+ quiz_answer  | uq_quiz_answer                           | u       | t            | UNIQUE (attempt_id, question_id)
+ quiz_attempt | quiz_attempt_effective_end_time_not_null | n       | t            | NOT NULL effective_end_time
+ quiz_attempt | quiz_attempt_id_not_null                 | n       | t            | NOT NULL id
+ quiz_attempt | quiz_attempt_pkey                        | p       | t            | PRIMARY KEY (id)
+ quiz_attempt | quiz_attempt_presentation_order_not_null | n       | t            | NOT NULL presentation_order
+ quiz_attempt | quiz_attempt_quiz_id_fkey                | f       | t            | FOREIGN KEY (quiz_id) REFERENCES quiz(id)
+ quiz_attempt | quiz_attempt_quiz_id_not_null            | n       | t            | NOT NULL quiz_id
+ quiz_attempt | quiz_attempt_start_time_not_null         | n       | t            | NOT NULL start_time
+ quiz_attempt | quiz_attempt_status_check                | c       | t            | CHECK (((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'SUBMITTED'::character varying])::text[])))
+ quiz_attempt | quiz_attempt_status_not_null             | n       | t            | NOT NULL status
+ quiz_attempt | quiz_attempt_student_id_fkey             | f       | t            | FOREIGN KEY (student_id) REFERENCES users(id)
+ quiz_attempt | quiz_attempt_student_id_not_null         | n       | t            | NOT NULL student_id
+ quiz_attempt | uq_quiz_attempt                          | u       | t            | UNIQUE (quiz_id, student_id)
+ submission   | submission_assignment_id_fkey            | f       | t            | FOREIGN KEY (assignment_id) REFERENCES assignment(id)
+ submission   | submission_assignment_id_not_null        | n       | t            | NOT NULL assignment_id
+ submission   | submission_file_size_not_null            | n       | t            | NOT NULL file_size
+ submission   | submission_id_not_null                   | n       | t            | NOT NULL id
+ submission   | submission_original_file_name_not_null   | n       | t            | NOT NULL original_file_name
+ submission   | submission_pkey                          | p       | t            | PRIMARY KEY (id)
+ submission   | submission_stored_file_path_not_null     | n       | t            | NOT NULL stored_file_path
+ submission   | submission_student_id_fkey               | f       | t            | FOREIGN KEY (student_id) REFERENCES users(id)
+ submission   | submission_student_id_not_null           | n       | t            | NOT NULL student_id
+ submission   | submission_submitted_at_not_null         | n       | t            | NOT NULL submitted_at
+ submission   | uq_submission                            | u       | t            | UNIQUE (assignment_id, student_id)
+(58 rows)
+
+  tablename   |         indexname         |                                            indexdef
+--------------+---------------------------+------------------------------------------------------------------------------------------------
+ assignment   | assignment_pkey           | CREATE UNIQUE INDEX assignment_pkey ON public.assignment USING btree (id)
+ assignment   | idx_assignment_class      | CREATE INDEX idx_assignment_class ON public.assignment USING btree (class_id)
+ class_member | class_member_pkey         | CREATE UNIQUE INDEX class_member_pkey ON public.class_member USING btree (id)
+ class_member | idx_class_member_student  | CREATE INDEX idx_class_member_student ON public.class_member USING btree (student_id)
+ class_member | uq_class_member           | CREATE UNIQUE INDEX uq_class_member ON public.class_member USING btree (class_id, student_id)
+ quiz         | idx_quiz_class            | CREATE INDEX idx_quiz_class ON public.quiz USING btree (class_id)
+ quiz         | quiz_pkey                 | CREATE UNIQUE INDEX quiz_pkey ON public.quiz USING btree (id)
+ quiz_answer  | idx_answer_attempt        | CREATE INDEX idx_answer_attempt ON public.quiz_answer USING btree (attempt_id)
+ quiz_answer  | quiz_answer_pkey          | CREATE UNIQUE INDEX quiz_answer_pkey ON public.quiz_answer USING btree (id)
+ quiz_answer  | uq_quiz_answer            | CREATE UNIQUE INDEX uq_quiz_answer ON public.quiz_answer USING btree (attempt_id, question_id)
+ quiz_attempt | idx_attempt_student       | CREATE INDEX idx_attempt_student ON public.quiz_attempt USING btree (student_id)
+ quiz_attempt | quiz_attempt_pkey         | CREATE UNIQUE INDEX quiz_attempt_pkey ON public.quiz_attempt USING btree (id)
+ quiz_attempt | uq_quiz_attempt           | CREATE UNIQUE INDEX uq_quiz_attempt ON public.quiz_attempt USING btree (quiz_id, student_id)
+ submission   | idx_submission_assignment | CREATE INDEX idx_submission_assignment ON public.submission USING btree (assignment_id)
+ submission   | idx_submission_student    | CREATE INDEX idx_submission_student ON public.submission USING btree (student_id)
+ submission   | submission_pkey           | CREATE UNIQUE INDEX submission_pkey ON public.submission USING btree (id)
+ submission   | uq_submission             | CREATE UNIQUE INDEX uq_submission ON public.submission USING btree (assignment_id, student_id)
+(17 rows)
+
+                  check_name                  | violations
+----------------------------------------------+------------
+ invalid_submission_score_or_grade_time       |          0
+ invalid_attempt_state                        |          0
+ published_assignment_missing_required_values |          0
+ published_quiz_invalid_time_limit            |          0
+ orphan_submission                            |          0
+ orphan_attempt                               |          0
+ answer_outside_attempt_quiz_or_question      |          0
+(7 rows)
+
+ users | classes | quizzes | attempts | assignments | submissions
+-------+---------+---------+----------+-------------+-------------
+     3 |       1 |       1 |        0 |           0 |           0
+(1 row)
+
+ROLLBACK

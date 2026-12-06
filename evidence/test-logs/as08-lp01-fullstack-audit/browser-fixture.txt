@@ -1,0 +1,5 @@
+Teacher username=lp01teacherdcf8d0
+Main class=1; Empty class=2; Main quiz=1; Closed quiz=2
+Main roster: A Not Started, B In Progress (correct answer saved), C Submitted score0, LATE Not Started.
+Closed roster: A/B/C Expired; LATE excluded. Draft absent from selector. Assignment C Graded0/current feedback.
+UPDATE 1

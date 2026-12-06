@@ -1,0 +1,55 @@
+AS-08/09/10, QZ-11 and LP-01 full-stack audit, 2026-12-06.
+Branch review/as08-lp01-fullstack-audit from clean8a7d19f. main remains d2b6856.
+
+Confirmed backend finding, Spec5.1 / QZ-11:
+Raw fractional JSON timeLimit was silently coerced to Integer by Jackson. Two HTTP regression tests expected400 but got200(edit) and201(create), recorded in fractional-before-http.txt. Initial attempt in fractional-before.txt failed to compile because the newly added tests lacked a BigDecimal import. Fixed test setup before obtaining the actual HTTP reproduction.
+Disabled ACCEPT_FLOAT_AS_INT through spring.jackson.deserialization.accept-float-as-int=false. Tests cover rejected creation and no persisted mutation on published Quiz before/after first Attempt. Same two tests2/2 PASS, fractional-after.txt.
+Backend commands run in backend/ after sourcing C:\LMS-SE\.tools\learnclass-env.ps1, setting DB_HOST=127.0.0.1 and TEST_DB_NAME=learnclass_as08_lp01_audit_20261206.
+Targeted command: mvn '-Dtest=QuizEditIntegrationTest#fractionalTimeLimitCannotMutatePublishedOrLockedQuiz+fractionalTimeLimitCannotCreateQuiz' test
+Full command: mvn clean test, log backend-full.txt. Completion not yet recorded here.
+
+Database audit:
+Read-only transaction script C:\LMS-SE\.tools\as08-lp01-db-audit.sql inspected types/nullability, validated constraints/FK/unique and indexes, plus7 data-consistency counts. Both existing DBs returned0 violations. Docker types include numeric(4,2) scores and timestamptz. Required unique/FKs/supporting indexes present. Native PostgreSQL18 exposes NOT NULL constraints separately in pg_constraint; this accounts for more metadata rows than Docker.
+psql -w -X -v ON_ERROR_STOP=1 -h 127.0.0.1 -p5433 -U learnclass -d learnclass_test -f <script> => db-native.txt
+psql -w -X -v ON_ERROR_STOP=1 -h ::1 -p5433 -U learnclass -d learnclass -f <script> => db-docker.txt
+Native preserved3 users/1 class/1 quiz/0 attempts/0 assignments/0 submissions. Docker preserved5 users/1 class/0 quizzes/0 attempts/1 assignment/1 submission. No real-data writes in this audit.
+
+Confirmed frontend finding, AS-08 grading table:
+AssignmentSubmissionsView started another request every5s and advanced requestSequence while the prior request was pending. Responses taking>5s were repeatedly discarded and Loading never finished.
+Reproduced in isolated Vite15177 -> local proxy18113 -> backend18114, DB learnclass_auditui_20261206. Proxy delays only GET /api/v1/assignments/{id}/submissions by6000ms. Source script C:\LMS-SE\.tools\auditui-delay-proxy.mjs; no browser state/network monkeypatching.
+Logged in fixture Teacher lp01teacherdcf8d0, opened class1 -> Assignments -> View Submissions. At09:17:54.575Z table was still absent and Loading shown after waiting across multiple responses. proxy.txt shows repeated successful HTTP200 responses from09:17:34 onward.
+Added a counter so periodic polling skips while a request is pending. Explicit loads after initial entry and grade/conflict still supersede older data immediately, preserving latest-response and unmount guards.
+Frontend gates after fix: npm run test:progress6/6, test:documents4/4, test:quiz45/45, npm run build PASS. Logs frontend-*.txt. Browser verification after fix pending at this checkpoint.
+
+Isolation/runtime:
+Backend35212/18114 runs a copied jar at .tools/auditui-backend.jar so Maven clean does not touch its active artifact. Proxy28696/18113, Vite29900/15177. State .tools/auditui-runtime.json and auditui-browser-state.json (the latter has tokens, never commit).
+Browser fixture adapted from LP-01 script with explicit audit UI DB/API/state paths. Created a124-byte physical PDF fixture at .tools/auditui-uploads/lp01-browser-metadata-only after seeding metadata, adjusted submission.file_size accordingly for actual Teacher download/grade checks. Disposable data only.
+Browser tab2 at15177 is retained as a temporary handoff for after-fix verification. Original user tab5173 preserved.
+
+Final verification, 2026-12-06 16:40 GMT+7 (the paragraphs above preserve the earlier checkpoint):
+Backend full completed16:22:02:299 tests,0 failures/errors/skipped, BUILD SUCCESS. No backend changes after this run. Final package command in backend/: mvn -DskipTests package => BUILD SUCCESS16:35:24, backend-package-final.txt. Tests were executed by the preceding full gate, not by the skipTests package command.
+
+AS-08 after-fix browser:
+At09:20:37.123Z the submissions table appeared with the same6000ms delay. Download fixture.pdf through Teacher row, edit grade0 ->8 ->0 with new feedback. Row reloads completed, inputs enabled and normalized0.00 with Audit current zero. Teacher Assignment Progress showed C Graded0.00/current feedback, A/B Missing, LATE excluded and summary cards based on current score. Student C -> same class -> Assignment View Details showed0.00/10/current feedback and Grade received0. Screenshots of table/cards inspected visually. Initial screenshot while loading was followed by DOM/image showing actual data before PASS.
+
+Confirmed second frontend finding, AS-09 editor selection race:
+Created published assignment B(id2), no submissions; existing A(id1) has graded0. Restrict proxy delay to GET /api/v1/assignments/1/submissions so A slow/B fast; restarted only proxy PID28696 to51900. Click A Edit then B Edit. B editor initially showed Audit second assignment/enabled Instructions. At09:28:11.582Z the old A response replaced it with LP01 Assignment regression/disabled Instructions. This can make the Teacher edit a different assignment than the latest selection.
+Added createRequestGuard tickets to open/save/409-reload; invalidate on Create/Cancel/Back/class cleanup. Apply setters/toasts only for current request. Browser after fix: click slow A then fast B and type Audit second typed title; old A request finished, but typed B title/instructions still current at09:30:49.707Z. Cancel, click slow A then Create Assignment, type Audit new unsaved; old A did not replace Create. Cancel, open A normally: Title enabled, Instructions/Deadline/Attachment locked with graded0 reason. Save title Audit corrected graded assignment -> list visibly updated; DB readback confirms title and unchanged instructions/grade.
+
+AS-09 409 reload regression after guard fix:
+Open B editor while0 submissions, Instructions enabled. In a separate API fixture request, Student C submits actual124-byte PDF via HttpClient MultipartFormDataContent (file content-type application/pdf) to POST /api/v1/assignments/2/submission: HTTP201, submission2. In the still-open Teacher form fill Instructions=Stale instructions must not persist, Save Changes. Browser displays original Second assignment instructions disabled, attachment locked, deadline extension-only reason, alert Instructions are locked after a student submits. The latest details have been loaded. Image/DOM inspected. SQL readback browser-readback.txt confirms B original instructions, A current title, submission1 score0.00/Audit current zero and new ungraded submission2. Cancel, verify saved A title visible, Sign out -> Sign in, close only test tab2.
+
+Frontend final commands after both fixes (cwd frontend/, env helper sourced):
+npm run test:progress =>6/6 PASS, frontend-progress-final.txt
+npm run test:documents =>4/4 PASS, frontend-documents-final.txt
+npm run test:quiz =>45/45 PASS, frontend-quiz-final.txt
+npm run build =>PASS, frontend-build-final.txt. Existing >500kB chunk warning remains. No source changes after this final frontend gate.
+Actual Browser Use code used DOM-based role locators and screenshots. One initial navigation timeout while Vite warmed up was recovered by binding the already-created tab2. One wait for the short Grade saved toast timed out after it disappeared; the persisted row, enabled normalized input, Student/Progress and SQL were observed separately before marking PASS. No page-state/network injection was used. Full browser suites for AS-10/QZ-11/LP-01 were not rerun in this audit; previous acceptance remains historical. New manual regressions above cover the changed frontend behavior.
+
+Cleanup provenance:
+Ran PowerShell helper C:\LMS-SE\.tools\finish-as08-lp01-audit.ps1. Initial helper failed at Tee-Object -LiteralPath with -Append after stopping owned backend35212; corrected to -FilePath and safely resumed with identity/port checks. No app test failure or real-data mutation. Final helper stopped verified UI/backend/proxy processes, fixture Cleanup deleted only recorded class/user IDs, both audit DBs had11 named tables0 before drop. Physical UI files were exactly metadata fixture and API-created UUID18323cab-00c0-48e4-b73c-381a4dfb32f5,124 bytes each. Downloaded C:\Users\loq\Downloads\fixture.pdf matched SHA256 before removal. Each of8 remaining test-upload UUIDs was present in backend-full.txt and within the resolved exact target directory before individual removal. No recursive deletion. Token/runtime/jar/delay flag removed, only two owned empty DBs dropped, both existing DBs preserved. See cleanup-final.txt. The inherited fixture Cleanup sentence saying no physical files were created describes its original metadata-only setup; the subsequently created physical files were explicitly removed separately.
+
+Runtime handoff:
+Ran C:\LMS-SE\.tools\restart-as08-lp01-runtime.ps1 after final gates/package: verified old8080 PID29012/launcher28896 then restarted same configured Docker IPv6 backend via start-learnclass-docker-ipv6.ps1. New backend15532/launcher39404, frontend43520/5173 preserved. Runtime state .tools/learnclass-runtime.json, backend/logs/local-run-as08-lp01-audit.out.log. Local login/classes through frontend5173 both200. PUT /api/v1/quizzes/0 with valid authorization and timeLimit1.9 returns400 BAD_REQUEST before lookup, demonstrating active decoding fix without writes. Docker snapshot still5 users/1 class/0 quiz/0 attempt/1 assignment/1 submission. No tokens/passwords copied to evidence. local-runtime.txt records safe status output.
+
+Final result: three confirmed bugs fixed;299 backend +55 frontend/build/package and focused browser regression PASS. No unresolved findings within reviewed paths; this does not guarantee absence of every possible bug. CURRENT has exactly one Next action, LP-02.01; main is unchanged. Commands/results/logs are indexed in evidence/sprint-3.md and evidence/ui.md.

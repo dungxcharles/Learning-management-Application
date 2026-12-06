@@ -33,10 +33,15 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
   const [messages, setMessages] = useState({})
   const [savingId, setSavingId] = useState(null)
   const requestSequence = useRef(0)
+  const inFlightRequests = useRef(0)
   const { showToast } = useToast()
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (force = false) => {
+    // A slow poll must finish before another poll can supersede its response.
+    // Explicit reloads after grading still fetch fresh data immediately.
+    if (!force && inFlightRequests.current > 0) return
     const sequence = ++requestSequence.current
+    inFlightRequests.current++
     try {
       const [item, submissions] = await Promise.all([
         assignmentService.readAssignment(assignmentId),
@@ -46,12 +51,13 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
     } catch {
       if (sequence === requestSequence.current) setError(STRINGS.assignments.submissionsLoadFailed)
     } finally {
+      inFlightRequests.current--
       if (sequence === requestSequence.current) setLoading(false)
     }
   }, [assignmentId])
 
   useEffect(() => {
-    load()
+    load(true)
     const timer = setInterval(load, 5000)
     return () => { requestSequence.current++; clearInterval(timer) }
   }, [load])
@@ -89,7 +95,7 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
       setMessages((previous) => ({ ...previous, [row.id]: '' }))
       showToast({ type: 'success', message: STRINGS.assignments.gradingSuccess })
       setForms((previous) => { const next = { ...previous }; delete next[row.id]; return next })
-      await load()
+      await load(true)
     } catch (err) {
       if (err.status === 409) {
         const conflict = err.code === 'SUBMISSION_PROCESSING' ? STRINGS.assignments.gradingConflictProcessing
@@ -97,7 +103,7 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
         setOpenedVersions((previous) => ({ ...previous, [row.id]: null }))
         setForms((previous) => ({ ...previous, [row.id]: { score: '', feedback: '' } }))
         setMessages((previous) => ({ ...previous, [row.id]: conflict }))
-        await load()
+        await load(true)
       } else {
         setMessages((previous) => ({ ...previous, [row.id]: STRINGS.assignments.gradingFailed }))
       }

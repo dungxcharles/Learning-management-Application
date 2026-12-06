@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-06 15:57 (UTC+07:00)
-- **Nhánh làm việc:** `chore/browser-session-recovery` (tách từ commit LP-01 `addb750` khi Git sạch; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. LP-01.01–.04 đủ integration/FE/browser, full backend **297/297 PASS**, FE **55/55 PASS**, build/package PASS. Local5173 đã nạp backend mới và kiểm đăng nhập/API. [Chốt LP-01](evidence/sprint-3.md#lp-01--chốt-nghiệm-thu-2026-12-06-1540-utc0700).
+- **Cập nhật:** 2026-12-06 16:40 (UTC+07:00)
+- **Nhánh làm việc:** `review/as08-lp01-fullstack-audit` (tách từ `8a7d19f` khi Git sạch; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. Lượt rà AS-08 đến LP-01 đã sửa 3 lỗi; full backend mới nhất **299/299 PASS**, FE **55/55 PASS**, build/package và browser hồi quy PASS. Local5173 đã nạp bản sửa, login/API PASS; dữ liệu cũ giữ nguyên. [Chốt lượt rà](evidence/sprint-3.md#rà-as-08-đến-lp-01--backend-database-và-frontend-2026-12-06-1640-utc0700).
 
 ## Ngữ cảnh cần đọc
 
@@ -55,18 +55,20 @@
 
 **LP-01.01–.04 PASS:** Teacher chủ lớp đọc Quiz Published theo đúng lớp, roster thành viên hiện tại với Joined At ≤ Deadline hiện hành, dùng trạng thái và tự thu của Quiz. Browser Chrome xác nhận trước hạn/chờ tự thu/Submitted, điểm0 khác thiếu điểm, selector Draft bị ẩn, đổi Quiz, Assignment hiện hành, empty/error/Retry. Full `mvn clean test` **297/297 PASS**, 0 failures/errors/skipped lúc15:35:02; FE progress6/documents4/quiz45 và build PASS, package cuối PASS. Fixture/tab/server riêng/token state đã dọn, 10 bảng DB riêng đều0 rồi drop, 8 file test đã xác minh trong log rồi dọn từng file. DB có sẵn vẫn3 User/1 Quiz/0 Attempt. [Evidence](evidence/sprint-3.md#lp-01--chốt-nghiệm-thu-2026-12-06-1540-utc0700).
 
+**Rà AS-08 đến LP-01 — PASS sau sửa (16:40):** phát hiện/sửa JSON timeLimit thập phân bị Jackson cắt phần lẻ (2 HTTP regression FAIL trước → PASS sau), bảng chấm Loading mãi với mạng>5s, và phản hồi mở Assignment cũ ghi đè form mới. Browser cùng độ trễ6s xác nhận cả hai sửa FE, grade0→8→0/feedback đồng nhất Student/Progress, giữ form B/Create, lưu Title bài đã chấm và reload/khóa đúng sau409 khi Student vừa nộp. Full `mvn clean test` **299/299**, 0 failures/errors/skipped (16:22:02); FE progress6/documents4/quiz45/build, package và diff check PASS. Kiểm schema/constraint/index và7 phép kiểm dữ liệu trên hai DB có sẵn đều0 vi phạm. Hai DB audit đều11 bảng0 rồi drop, dọn file/token/tab/server thử; native3 User/1 Quiz và Docker5 User/1 Assignment/1 Submission giữ nguyên. Browser lượt này tập trung lỗi mới/hồi quy liên quan, không chạy lại toàn bộ browser AS-10/QZ-11/LP-01. [Lệnh/kết quả/giới hạn](evidence/sprint-3.md#rà-as-08-đến-lp-01--backend-database-và-frontend-2026-12-06-1640-utc0700) · [logs](evidence/test-logs/as08-lp01-fullstack-audit/).
+
 **Lộ trình còn lại:** `LP-02`..`LP-04` (thống kê tiến độ) → `QA-01`/`QA-02` (nghiệm thu tổng thể) → `REL-01` (bàn giao cuối).
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
 ## Chạy thử local — đã khôi phục sau gián đoạn
 
-- Mở `http://localhost:5173`; backend port8080 PID29012 (launcher28896), frontend PID43520. Đã nạp LP-01 và kiểm Teacher đăng nhập, danh sách lớp, endpoint progress mới qua proxy5173. Backend dùng DB Docker **`jdbc:postgresql://[::1]:5433/learnclass`**. IPv4 `127.0.0.1:5433` là cụm PostgreSQL test riêng, không có DB `learnclass`; dùng nhầm điểm này gây 500 ở đăng ký/đăng nhập. Giữ cả hai cụm và dữ liệu hiện có.
-- Khởi động backend local trên máy này bằng [script đã xác minh](C:/LMS-SE/.tools/start-learnclass-docker-ipv6.ps1) sau khi kiểm tra chưa có backend chạy; script chọn rõ DB Docker IPv6. Runtime state ở `C:\LMS-SE\.tools\learnclass-runtime.json`, log hiện tại ở `backend/logs/local-run-lp01.out.log`. Docker trước/sau restart đều5 User/1 lớp/0 Quiz/0 Attempt/1 Assignment/1 Submission. Test integration dùng DB riêng/`TEST_DB_NAME` và host IPv4. [Kiểm runtime](evidence/test-logs/sprint-3-lp-01/local-runtime.txt).
+- Mở `http://localhost:5173`; backend port8080 PID15532 (launcher39404), frontend PID43520. Đã nạp LP-01 và ba sửa của lượt audit, kiểm Teacher đăng nhập/danh sách lớp qua proxy5173 đều200; JSON fractional trả400 BAD_REQUEST, không ghi dữ liệu. Backend dùng DB Docker **`jdbc:postgresql://[::1]:5433/learnclass`**. IPv4 `127.0.0.1:5433` là cụm PostgreSQL test riêng, không có DB `learnclass`; dùng nhầm điểm này gây 500 ở đăng ký/đăng nhập. Giữ cả hai cụm và dữ liệu hiện có.
+- Khởi động backend local trên máy này bằng [script đã xác minh](C:/LMS-SE/.tools/start-learnclass-docker-ipv6.ps1) sau khi kiểm tra chưa có backend chạy; script chọn rõ DB Docker IPv6. Runtime state ở `C:\LMS-SE\.tools\learnclass-runtime.json`, log hiện tại ở `backend/logs/local-run-as08-lp01-audit.out.log`. Docker trước/sau restart đều5 User/1 lớp/0 Quiz/0 Attempt/1 Assignment/1 Submission. Test integration dùng DB riêng/`TEST_DB_NAME` và host IPv4. [Kiểm runtime cuối](evidence/test-logs/as08-lp01-fullstack-audit/local-runtime.txt).
 - Đã tạo tài khoản Student `lc_trial_mxaqxfq4`; kiểm lại Register → Login → Profile → Reload → Logout → Login đều PASS; DB có đúng 1 tài khoản này và tài khoản cũ vẫn còn. Không ghi mật khẩu/token vào repo. [Bằng chứng và lệnh đối chiếu](evidence/test-logs/local-auth-recovery-2026-12-06/checks.txt) · [UI](evidence/ui.md#khôi-phục-đăng-kýđăng-nhập-local-2026-12-06-0928-utc0700).
 
 - Browser trong chat **đã khôi phục sau mở lại ứng dụng**. Đã đọc được tab5173/login, bấm Sign up thấy form Register rồi Back về Sign in và giữ tab cho người dùng. Dùng `cua.getTab({url:'http://localhost:5173/login'},{browser:'iab'})` khi tiếp tục từ trang này. Nguyên nhân nội bộ của lỗi unavailable trước đó chưa được xác định. [Log khôi phục](evidence/test-logs/browser-connection-recovery-2026-12-06.txt).
 
 ## Next action
 
-Thực hiện **LP-02.01** theo [plan tiến độ Assignment](plans/sprint-3/lp-02-assignment-progress.md) và TC tương ứng, kiểm quyền chủ lớp và roster thuộc diện phải làm với Deadline hiện hành. Trước sửa code tạo nhánh mới từ nhánh hiện tại đã có LP-01 sau đối chiếu Git và giữ thay đổi của nhóm. LP-01 đã đủ gate và dọn môi trường riêng, cần DB test riêng UTF8 mới cho lượt LP-02. Runtime app5173/8080 và DB dev Docker có dữ liệu hiện hành.
+Triển khai `LP-02.01` (tiến độ theo từng Assignment) trên nhánh mới từ nhánh review hiện tại; đọc đúng plan/Spec/TC và kiểm Git trước khi sửa. Tạo DB test UTF-8 riêng, giữ nguyên hai cụm DB và app5173 đang chạy.

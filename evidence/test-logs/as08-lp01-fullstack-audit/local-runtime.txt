@@ -1,0 +1,5 @@
+Teacher login through frontend5173: HTTP 200
+Class list through frontend5173: HTTP 200
+Fractional JSON on nonexistent quiz (no data write): HTTP 400; errorCode=BAD_REQUEST
+Runtime backend=15532 launcher=39404 Docker [::1]:5433/learnclass; frontend5173 unchanged.
+5|1|0|0|1|1

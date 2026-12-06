@@ -230,3 +230,46 @@
 
 - Theo yêu cầu kiểm tra/sửa Browser Use, đã tái hiện unavailable khi khởi tạo phiên mới và gắn lại chat. Codex Doctor kiểm HTTP/WebSocket đạt, Store không cung cấp bản nâng cấp cho gói hiện tại. Sau khi người dùng mở lại ứng dụng, đọc/điều hướng in-app browser **PASS** với Sign in → Sign up/Register → Back/Sign in. Nguyên nhân nội bộ chưa được xác định. [Nhật ký](test-logs/browser-connection-recovery-2026-12-06.txt).
 - Nhánh `chore/browser-session-recovery` tạo từ `addb750` khi sạch, chỉ cập nhật evidence/CURRENT. LP-01 đã nghiệm thu đủ và commit ở `addb750`. Code không đổi, không chạy lại backend/FE. Lượt tiếp theo có thể dùng Browser Use trong chat cho LP-02.01 theo CURRENT.
+
+## Rà AS-08 đến LP-01 — Backend, database và frontend (2026-12-06 16:40 UTC+07:00)
+
+- **Phạm vi chat:** kiểm tra các phần đã làm từ AS-08: AS-08/09/10, QZ-11, LP-01 và các đường dùng chung chấm/nộp bài. Đọc AGENTS/CURRENT, plan/Spec/TC tương ứng và đối chiếu code, schema, dữ liệu, test thực tế. Không triển khai LP-02. Nhánh `review/as08-lp01-fullstack-audit` tách từ `8a7d19f` khi Git sạch; giữ `main` ở `d2b68560f27234294072e2c5ed3a7a5c25636a01`.
+
+### Backend
+
+- **Lỗi xác nhận:** Jackson cắt phần lẻ của JSON `timeLimit` trước validation. Create với `1.9`/`180.9` nhận 201; sửa Quiz với `30.9` nhận 200 thay vì từ chối. Có Attempt cũng có thể nhận giá trị bị cắt bằng limit cũ. Hai regression HTTP đã tái hiện **2 FAIL** ([log trước sửa](test-logs/as08-lp01-fullstack-audit/fractional-before-http.txt)). Lần đầu test mới thiếu import BigDecimal và chưa biên dịch được ([log riêng](test-logs/as08-lp01-fullstack-audit/fractional-before.txt)); sửa harness rồi mới thu bằng chứng HTTP.
+- **Sửa:** tắt Jackson `ACCEPT_FLOAT_AS_INT` trong `application.yml`; số nguyên hợp lệ giữ nguyên, JSON thập phân cho trường integer trả `400 BAD_REQUEST` trước ghi DB. Test kiểm create không thêm Quiz, update không đổi Title/timeLimit trước và sau first Attempt. Đã cập nhật [API](../docs/api.md). Cùng hai test **2/2 PASS** ([sau sửa](test-logs/as08-lp01-fullstack-audit/fractional-after.txt)).
+- **Rà đường nghiệp vụ:** quyền chủ lớp/thành viên, Assignment row lock chung cho submit/grade/edit/delete; Processing/file version, grade0, rollback score/file và dọn file sau commit; khóa Instructions/file/hạn đã chấm; Quiz row/Attempt lock, gia hạn/EET, Submitted không mở lại, độ chính xác Deadline; LP-01 Published/class scope/eligibility/auto-submit. Các regression hiện có được chạy trong full gate, không phát hiện thêm lỗi chưa xử lý ở các đường này.
+
+### Cơ sở dữ liệu
+
+- Kiểm **hai DB có sẵn** bằng transaction READ ONLY: kiểu dữ liệu/nullability, FK/unique/constraint đã validate, index; score `numeric(4,2)`, thời gian `timestamptz`. Bảy phép kiểm dữ liệu đều **0 vi phạm**: score/gradedAt, trạng thái Attempt, trường bắt buộc bài Published, giới hạn Quiz, Submission/Attempt mồ côi và Answer sai Quiz/Question/Option. [SQL tái chạy](test-logs/as08-lp01-fullstack-audit/db-audit.sql) · [native](test-logs/as08-lp01-fullstack-audit/db-native.txt) · [Docker](test-logs/as08-lp01-fullstack-audit/db-docker.txt). Không cần migration/schema mới.
+- Native `127.0.0.1:5433/learnclass_test` giữ **3 User/1 lớp/1 Quiz/0 Attempt/0 Assignment/0 Submission**. Docker `[::1]:5433/learnclass` giữ **5 User/1 lớp/0 Quiz/0 Attempt/1 Assignment/1 Submission**. Không dùng DB có sẵn để chạy integration hoặc seed fixture browser.
+
+### Frontend và nghiệm thu trình duyệt
+
+| Lỗi tái hiện | Sửa và kết quả kiểm lại |
+|---|---|
+| AS-08: polling5s luôn loại phản hồi >5s, bảng chấm Loading mãi dù HTTP200 | Không mở poll mới khi request đang chờ; initial load và reload sau grade/409 vẫn làm mới ngay. Proxy riêng trì hoãn GET Submissions6000ms: trước sửa không có bảng, sau sửa bảng hiện đúng. Tải file thật và sửa điểm0→8→0/nhận xét PASS; Student và Assignment Progress cùng thấy0/nhận xét mới. |
+| AS-09: mở A chậm rồi B nhanh, phản hồi A đến muộn đổi form B thành A | Dùng request guard cho mở/lưu/reload409, vô hiệu hóa khi Create/Cancel/Back/unmount/đổi lớp. Sau sửa B giữ title đang gõ sau khi A trả về; Create giữ nội dung mới. Title của bài đã chấm lưu được, Instructions/hạn/file khóa đúng. Student nộp trong khi form B mở: Save Instructions trả409, form tải nội dung gốc và khóa trường/lý do đúng; DB giữ nội dung gốc. |
+
+- Đã quan sát ảnh và DOM của bảng Progress/form khóa/409 bằng Browser Use trong chat. [Nhật ký trước/sau và thời điểm](test-logs/as08-lp01-fullstack-audit/verification-notes.txt) · [log proxy](test-logs/as08-lp01-fullstack-audit/proxy.txt) · [đối chiếu DB](test-logs/as08-lp01-fullstack-audit/browser-readback.txt) · [UI](ui.md#rà-as-08-đến-lp-01--hai-lỗi-frontend-2026-12-06-1640-utc0700). Lượt này tập trung browser vào hai lỗi mới và hồi quy điểm/409; không coi là chạy lại toàn bộ browser AS-10/QZ-11/LP-01 đã nghiệm thu trước đó.
+
+### Lệnh kiểm và kết quả cuối
+
+Nạp `. C:\LMS-SE\.tools\learnclass-env.ps1`; backend dùng `$env:DB_HOST='127.0.0.1'`, `$env:TEST_DB_NAME='learnclass_as08_lp01_audit_20261206'`. Hai DB audit tạo UTF-8 riêng. Các log dưới đây nằm trong [thư mục lượt rà](test-logs/as08-lp01-fullstack-audit/).
+
+| Thư mục | Lệnh | Kết quả / log |
+|---|---|---|
+| `backend/` | `mvn '-Dtest=QuizEditIntegrationTest#fractionalTimeLimitCannotMutatePublishedOrLockedQuiz+fractionalTimeLimitCannotCreateQuiz' test` | 2/2 PASS, `fractional-after.txt` |
+| `backend/` | `mvn clean test` | **299/299 PASS**, 0 failures/errors/skipped, 16:22:02; `backend-full.txt` |
+| `frontend/` | `npm run test:progress` | **6/6 PASS**, `frontend-progress-final.txt` |
+| `frontend/` | `npm run test:documents` | **4/4 PASS**, `frontend-documents-final.txt` |
+| `frontend/` | `npm run test:quiz` | **45/45 PASS**, `frontend-quiz-final.txt` |
+| `frontend/` | `npm run build` | PASS, `frontend-build-final.txt`; cảnh báo chunk >500kB có sẵn |
+| `backend/` | `mvn -DskipTests package` | PASS16:35:24 sau full test, `backend-package-final.txt` |
+| repo | `git diff --check` và `git diff --cached --check` | PASS; `final-checks.txt` |
+
+- **Dọn/môi trường:** đăng xuất/đóng tab2 thử; dừng đúng backend18114/proxy18113/Vite15177 sau kiểm PID/command/cổng. Hai DB audit đều **11 bảng =0** rồi drop đúng tên; xác minh UUID8 file `target/test-uploads` có trong log full và đường dẫn đúng trước dọn từng file, dọn2 file UI và bản tải xuống sau so hash. Token/runtime/jar thử/delay flag đã xóa. Hai cụm PostgreSQL/dữ liệu cũ giữ nguyên ([log dọn](test-logs/as08-lp01-fullstack-audit/cleanup-final.txt)). Helper Cleanup thừa kế dòng “no physical files were created” từ fixture gốc chỉ seed metadata; hai file UI thực tế đã được xác minh và dọn riêng ở các dòng sau.
+- **Local5173 đã nạp bản sửa:** backend8080 PID15532/launcher39404, frontend5173 giữ nguyên. Login Teacher và GET classes qua proxy200; PUT Quiz không tồn tại với JSON fractional trả400 BAD_REQUEST trước lookup, không ghi dữ liệu. Docker vẫn5/1/0/0/1/1. [Smoke](test-logs/as08-lp01-fullstack-audit/local-runtime.txt). Log runtime `backend/logs/local-run-as08-lp01-audit.out.log`; state `.tools/learnclass-runtime.json`.
+- **Kết luận:** ba lỗi đã sửa và các gate áp dụng PASS; không còn phát hiện chưa xử lý trong phạm vi đã rà/kiểm trên đây. Không khẳng định loại trừ mọi lỗi ngoài những tình huống đã kiểm. Log đã che mật khẩu tạm Spring, quét JWT và chuẩn hóa whitespace. Tiếp theo duy nhất: **LP-02.01** trên nhánh mới từ review hiện tại.

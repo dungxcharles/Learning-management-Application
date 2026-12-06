@@ -1,0 +1,37 @@
+Stopped or confirmed stopped verified audit PID35212/port18114
+Stopped or confirmed stopped verified audit PID51900/port18113
+Stopped or confirmed stopped verified audit PID29900/port15177
+BEGIN
+DELETE 2
+DELETE 4
+DELETE 2
+DELETE 2
+DELETE 4
+DELETE 2
+DELETE 5
+COMMIT
+ users | classes | quizzes | attempts | assignments | submissions
+-------+---------+---------+----------+-------------+-------------
+     0 |       0 |       0 |        0 |           0 |           0
+(1 row)
+
+LP01 exact fixture cleanup completed; no physical files were created.
+learnclass_as08_lp01_audit_20261206 {"users" : 0, "classes" : 0, "members" : 0, "assignments" : 0, "submissions" : 0, "quizzes" : 0, "attempts" : 0, "questions" : 0, "options" : 0, "answers" : 0, "documents" : 0}
+learnclass_auditui_20261206 {"users" : 0, "classes" : 0, "members" : 0, "assignments" : 0, "submissions" : 0, "quizzes" : 0, "attempts" : 0, "questions" : 0, "options" : 0, "answers" : 0, "documents" : 0}
+Removed owned fixture: C:\LMS-SE\.tools\auditui-uploads\18323cab-00c0-48e4-b73c-381a4dfb32f5
+Removed owned fixture: C:\LMS-SE\.tools\auditui-uploads\lp01-browser-metadata-only
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\0372a3d0-dadd-4de6-91c0-090d650a3fe3
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\0612cb65-ae3b-45de-8ce1-59d62fa6bd16
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\13f1ae4a-762d-4563-ba15-3a1c98c30836
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\64d8315f-e891-429d-bb4f-449946824860
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\664f3136-4d49-4eab-830b-c34eaac02f3c
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\7ea729e7-96d4-4fbd-8045-fbca103366b2
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\b97b4a76-75d0-403a-9d69-5efe69481942
+Removed owned fixture: C:\LMS-SE\learning-management-application\backend\target\test-uploads\ffa6880b-f9be-4e60-81d1-d435a90d65b6
+Removed exact downloaded fixture after SHA256 equality check.
+Dropped only empty owned DB learnclass_as08_lp01_audit_20261206
+Dropped only empty owned DB learnclass_auditui_20261206
+Removed audit token/runtime state, copied jar and delay flag.
+Preserved native: {"users" : 3, "classes" : 1, "members" : 2, "assignments" : 0, "submissions" : 0, "quizzes" : 1, "attempts" : 0, "questions" : 3, "options" : 12, "answers" : 0, "documents" : 0}
+Preserved Docker: {"users" : 5, "classes" : 1, "members" : 1, "assignments" : 1, "submissions" : 1, "quizzes" : 0, "attempts" : 0, "questions" : 0, "options" : 0, "answers" : 0, "documents" : 1}
+Remaining owned test/UI files: 0/0

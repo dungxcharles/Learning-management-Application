@@ -1,0 +1,57 @@
+
+> learnclass-frontend@0.1.0 test:quiz
+> node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js test/quizEditPolicy.test.js
+
+✔ serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02) (20.238ms)
+✔ failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02) (12.7508ms)
+✔ coalesces rapid A -> B -> C on the same question so only A then C are sent (1.2338ms)
+✔ different questions save independently without blocking each other (0.8749ms)
+✔ cancel stops pending queued saves from firing after unmount or lock (7.5648ms)
+✔ QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed (1.4256ms)
+✔ QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved (0.3451ms)
+✔ QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange (23.9019ms)
+✔ QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks (5.0473ms)
+✔ QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId (23.5772ms)
+✔ QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice (0.8984ms)
+✔ QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas (7.0492ms)
+✔ QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully (0.524ms)
+✔ QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions (14.6101ms)
+✔ QZ-11: deadline lock trusts server time and includes the exact old deadline (0.5215ms)
+✔ QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline (9.5198ms)
+✔ QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score (2.5295ms)
+✔ Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid (5.4668ms)
+✔ QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08) (0.5685ms)
+✔ Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm (2.5608ms)
+✔ Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor (0.4978ms)
+✔ QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view (0.4331ms)
+✔ QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions (8.0789ms)
+✔ Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness (6.1455ms)
+✔ Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers (4.5826ms)
+✔ QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks (1.7577ms)
+✔ QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success (1.3808ms)
+✔ QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry (45.154ms)
+✔ QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft (1.9291ms)
+✔ QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic (0.8481ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02) (1.0894ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03) (1.1663ms)
+✔ QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03) (0.6586ms)
+✔ QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue (0.4999ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline (0.9979ms)
+✔ QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE (1.223ms)
+✔ QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles (21.5119ms)
+✔ QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire (7.5026ms)
+✔ QZ-07.01: formatCountdown handles null and multi-minute values cleanly (0.4502ms)
+✔ QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time (9.0728ms)
+✔ QZ-07.05: formatCountdown guards NaN and non-finite inputs safely (0.5426ms)
+✔ QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops (1.2226ms)
+✔ QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop() (69.3128ms)
+✔ QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED (96.3944ms)
+✔ QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll (59.2747ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 979.3019

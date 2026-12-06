@@ -11,6 +11,10 @@ server:
 spring:
   application:
     name: learnclass
+  jackson:
+    deserialization:
+      # Integer fields such as Quiz timeLimit must not silently truncate JSON decimals.
+      accept-float-as-int: false
   datasource:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:learnclass}
     username: ${DB_USER:learnclass}

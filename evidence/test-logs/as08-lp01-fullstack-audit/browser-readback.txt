@@ -1,0 +1,11 @@
+ id |               title               |          instructions          |           deadline
+----+-----------------------------------+--------------------------------+-------------------------------
+  1 | Audit corrected graded assignment | Regression                     | 2026-12-06 15:15:28.656107+07
+  2 | Audit second assignment           | Second assignment instructions | 2026-12-06 17:27:19.521127+07
+(2 rows)
+
+ id | assignment_id | score |      feedback      |           graded_at           |           stored_file_path
+----+---------------+-------+--------------------+-------------------------------+--------------------------------------
+  1 |             1 |  0.00 | Audit current zero | 2026-12-06 16:23:06.185563+07 | lp01-browser-metadata-only
+  2 |             2 |       |                    |                               | 18323cab-00c0-48e4-b73c-381a4dfb32f5
+(2 rows)

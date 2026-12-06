@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { assignmentService } from '../../services/assignmentService.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
@@ -13,6 +13,7 @@ import AssignmentSubmissionsView from './AssignmentSubmissionsView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
+import { createRequestGuard } from './quizResultAdapter.js'
 
 function gmt7Parts(iso) {
   if (!iso) return { date: '', time: '' }
@@ -41,6 +42,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const { showToast } = useToast()
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
+  const editorRequests = useRef(createRequestGuard())
 
   // Sub-views: 'list' | 'editor' | 'student-detail' | 'grading'
   const [view, setView] = useState('list')
@@ -87,6 +89,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   useEffect(() => {
     loadAssignments()
+    return () => editorRequests.current.invalidate()
   }, [classId])
 
   // Refresh from server time rather than relying on the device clock, including
@@ -106,6 +109,8 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   // Open Teacher Editor (Mockup 03)
   const handleOpenCreate = () => {
+    editorRequests.current.invalidate()
+    setFormLoading(false)
     setEditingAs(null)
     setFormTitle('')
     setFormInstructions('')
@@ -122,10 +127,17 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     setView('editor')
   }
 
-  const loadEditor = async (id) => {
+  const closeEditor = () => {
+    editorRequests.current.invalidate()
+    setView('list')
+  }
+
+  const loadEditor = async (id, requestId) => {
     const assignment = await assignmentService.readAssignment(id)
     const rows = assignment.status === 'PUBLISHED' ? await assignmentService.listTeacherSubmissions(id) : []
+    if (!editorRequests.current.isCurrent(requestId)) return false
     setEditingAs(assignment)
+    setFormLoading(false)
     setFormTitle(assignment.title)
     setFormInstructions(assignment.instructions || '')
     const local = gmt7Parts(assignment.deadline)
@@ -138,15 +150,19 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     setEditHasSubmission(rows.some((row) => row.submissionId != null))
     setEditHasGraded(rows.some((row) => row.score != null))
     setAttachmentError('')
+    return true
   }
 
   const handleOpenEdit = async (as) => {
+    const requestId = editorRequests.current.next()
     try {
-      await loadEditor(as.id)
+      if (!await loadEditor(as.id, requestId)) return
       setFormError('')
       setView('editor')
     } catch {
-      showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      if (editorRequests.current.isCurrent(requestId)) {
+        showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      }
     }
   }
 
@@ -185,6 +201,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     }
 
     setFormLoading(true)
+    const requestId = editorRequests.current.next()
     try {
       const payload = {
         title: formTitle.trim(),
@@ -194,11 +211,13 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
       if (editingAs) await assignmentService.saveDraft(editingAs.id, payload, attachmentFile, removeAttachment)
       else await assignmentService.createDraft(classId, payload, attachmentFile)
+      if (!editorRequests.current.isCurrent(requestId)) return
       showToast({ type: 'success', message: editingAs?.status === 'PUBLISHED'
         ? STRINGS.assignments.saveChangesSuccess : STRINGS.assignments.saveDraftSuccess })
       setView('list')
       loadAssignments()
     } catch (err) {
+      if (!editorRequests.current.isCurrent(requestId)) return
       if (err.status === 409 && editingAs) {
         const reason = ({
           ASSIGNMENT_INSTRUCTIONS_LOCKED: STRINGS.assignments.instructionsLocked,
@@ -207,10 +226,11 @@ export default function AssignmentsTab({ classId, isTeacher }) {
           ASSIGNMENT_DEADLINE_LOCKED: STRINGS.assignments.deadlineGradedLocked,
         })[err.code] || STRINGS.assignments.editConflict
         try {
-          await loadEditor(editingAs.id)
-          setFormError(`${reason} ${STRINGS.assignments.editReloaded}`)
+          if (await loadEditor(editingAs.id, requestId)) {
+            setFormError(`${reason} ${STRINGS.assignments.editReloaded}`)
+          }
         } catch {
-          setFormError(STRINGS.assignments.editReloadFailed)
+          if (editorRequests.current.isCurrent(requestId)) setFormError(STRINGS.assignments.editReloadFailed)
         }
         return
       }
@@ -221,7 +241,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
           : field === 'file' ? (err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded : STRINGS.assignments.errors.fileTypeInvalid)
             : STRINGS.assignments.saveFailed)
     } finally {
-      setFormLoading(false)
+      if (editorRequests.current.isCurrent(requestId)) setFormLoading(false)
     }
   }
 
@@ -350,7 +370,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       <div>
         <PageHeader
           title={editingAs ? STRINGS.assignments.editBtn : STRINGS.assignments.newDraftTitle}
-          onBack={() => setView('list')}
+          onBack={closeEditor}
         />
 
         <div className="content-card">
@@ -469,7 +489,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               <button
                 type="button"
                 className="btn btn-secondary"
-                onClick={() => setView('list')}
+                onClick={closeEditor}
                 disabled={formLoading}
               >
                 {STRINGS.common.cancel}
