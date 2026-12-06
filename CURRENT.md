@@ -1,7 +1,7 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-06 15:40 (UTC+07:00)
-- **Nhánh làm việc:** `feat/sprint3-lp01-quiz-progress` (tách từ `67c088d` khi Git sạch ở lượt trước ngắt; `main` vẫn ở `d2b6856`)
+- **Cập nhật:** 2026-12-06 15:57 (UTC+07:00)
+- **Nhánh làm việc:** `chore/browser-session-recovery` (tách từ commit LP-01 `addb750` khi Git sạch; `main` vẫn ở `d2b6856`)
 - **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. LP-01.01–.04 đủ integration/FE/browser, full backend **297/297 PASS**, FE **55/55 PASS**, build/package PASS. Local5173 đã nạp backend mới và kiểm đăng nhập/API. [Chốt LP-01](evidence/sprint-3.md#lp-01--chốt-nghiệm-thu-2026-12-06-1540-utc0700).
 
 ## Ngữ cảnh cần đọc
@@ -65,6 +65,8 @@
 - Khởi động backend local trên máy này bằng [script đã xác minh](C:/LMS-SE/.tools/start-learnclass-docker-ipv6.ps1) sau khi kiểm tra chưa có backend chạy; script chọn rõ DB Docker IPv6. Runtime state ở `C:\LMS-SE\.tools\learnclass-runtime.json`, log hiện tại ở `backend/logs/local-run-lp01.out.log`. Docker trước/sau restart đều5 User/1 lớp/0 Quiz/0 Attempt/1 Assignment/1 Submission. Test integration dùng DB riêng/`TEST_DB_NAME` và host IPv4. [Kiểm runtime](evidence/test-logs/sprint-3-lp-01/local-runtime.txt).
 - Đã tạo tài khoản Student `lc_trial_mxaqxfq4`; kiểm lại Register → Login → Profile → Reload → Logout → Login đều PASS; DB có đúng 1 tài khoản này và tài khoản cũ vẫn còn. Không ghi mật khẩu/token vào repo. [Bằng chứng và lệnh đối chiếu](evidence/test-logs/local-auth-recovery-2026-12-06/checks.txt) · [UI](evidence/ui.md#khôi-phục-đăng-kýđăng-nhập-local-2026-12-06-0928-utc0700).
 
+- Browser trong chat **đã khôi phục sau mở lại ứng dụng**. Đã đọc được tab5173/login, bấm Sign up thấy form Register rồi Back về Sign in và giữ tab cho người dùng. Dùng `cua.getTab({url:'http://localhost:5173/login'},{browser:'iab'})` khi tiếp tục từ trang này. Nguyên nhân nội bộ của lỗi unavailable trước đó chưa được xác định. [Log khôi phục](evidence/test-logs/browser-connection-recovery-2026-12-06.txt).
+
 ## Next action
 
-Thực hiện **LP-02.01** theo [plan tiến độ Assignment](plans/sprint-3/lp-02-assignment-progress.md) và TC tương ứng, kiểm quyền chủ lớp và roster thuộc diện phải làm với Deadline hiện hành. Trước sửa code tạo nhánh mới từ nhánh LP-01 sau đối chiếu Git và giữ thay đổi của nhóm. LP-01 đã đủ gate và dọn môi trường riêng, cần DB test riêng UTF8 mới cho lượt LP-02. Runtime app5173/8080 và DB dev Docker có dữ liệu hiện hành.
+Thực hiện **LP-02.01** theo [plan tiến độ Assignment](plans/sprint-3/lp-02-assignment-progress.md) và TC tương ứng, kiểm quyền chủ lớp và roster thuộc diện phải làm với Deadline hiện hành. Trước sửa code tạo nhánh mới từ nhánh hiện tại đã có LP-01 sau đối chiếu Git và giữ thay đổi của nhóm. LP-01 đã đủ gate và dọn môi trường riêng, cần DB test riêng UTF8 mới cho lượt LP-02. Runtime app5173/8080 và DB dev Docker có dữ liệu hiện hành.

@@ -1,0 +1,22 @@
+Browser Use in chat — recovery PASS, 2026-12-06 15:57 UTC+07:00
+Branch chore/browser-session-recovery created from addb750 with a clean worktree.
+
+Before recovery:
+- A fresh cua_repl session could not create/read an in-app tab. Error: Local browser access is unavailable for this chat.
+- getState returned browsers=[] and the same error. Rebinding the correct local chat and requesting its browser panel did not restore control.
+- codex doctor --json completed exit0. Provider HTTP and Responses WebSocket checks passed. Installed desktop package was26.1120.6357.0. Doctor did not recognize the running ChatGPT.exe desktop processes, so its desktop-handshake result cannot establish the root cause.
+- Doctor advertised an update. winget show verified official OpenAI Store package9PLM9XGG6VKS. winget upgrade --id 9PLM9XGG6VKS --source msstore --exact --disable-interactivity returned "No available upgrade found." No update was installed by that command.
+- User then fully reopened the application and explicitly confirmed completion.
+
+After recovery, directly observed through cua_repl:
+1. cua.getTab({url:"http://localhost:5173/login"},{browser:"iab"}) succeeded. In-app browser selected and page accessibility tree returned Sign in — LearnClass, Username, Password, Sign In and Sign up.
+2. Clicked the visible Sign up link. getAXState returned Register — LearnClass at /register, with Create an Account, Username, Display Name, Password, Confirm Password, Student/Teacher and Register.
+3. Called back() and getAXState. Returned to Sign in — LearnClass at /login with the expected controls.
+4. Marked the login tab as a deliverable so the user can continue from it.
+
+Conclusion: in-chat Browser Use read/navigation/back control PASS after reopening the desktop app. The precise internal cause of the earlier unavailable connection is unproven. No application-code or security-setting change was needed for this recovery.
+
+Project UI acceptance is separate and already PASS for LP-01.01–.04, recorded in sprint-3-lp-01/browser-acceptance.txt and commit addb750. That acceptance directly observed native Chrome before/after deadline and pending auto-submit, scores0/10, Published selector, Assignment regression, empty states and Retry. Backend297/297 and frontend55/55 with builds PASS. No code changed during this recovery, so those suites were not repeated.
+
+Local diagnostic checkpoint/report are in C:\LMS-SE\.tools and were not copied into Git. Documentation and final diff checks apply to this handoff-only change. The next project step is LP-02.01.
+git diff --check after the handoff update: PASS. CURRENT has exactly one Next action for LP-02.01.

@@ -342,3 +342,8 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - Đã đăng xuất và đóng tab thử riêng. Browser Use trong chat vẫn unavailable, native Chrome đọc/điều khiển được sau retry. Chờ full backend để chốt case LP-01.
 
 - **Chốt LP-01 15:40:** full backend **297/297 PASS**, FE progress6/documents4/quiz45 và build PASS, package cuối PASS. Môi trường fixture đã dọn, app5173 đã nạp backend mới và kiểm Teacher login/route LP-01 qua proxy thành công. [Kết quả cuối và log](sprint-3.md#lp-01--chốt-nghiệm-thu-2026-12-06-1540-utc0700).
+
+## Khôi phục Browser Use trong chat — PASS (2026-12-06 15:57 UTC+07:00)
+
+- Sau khi người dùng thoát/mở lại ứng dụng, `cua.getTab` đọc được tab5173/login ngay trong in-app browser. Bấm Sign up và quan sát form Register, Back về Sign in thành công. Giữ trang đăng nhập cho người dùng. [Lệnh kiểm, kết quả và chẩn đoán trước/sau](test-logs/browser-connection-recovery-2026-12-06.txt).
+- Browser trong chat đã hoạt động. Nguyên nhân nội bộ của lỗi kết nối trước đó chưa được xác minh. Nghiệm thu LP-01 bằng native Chrome đã PASS ở các mục phía trên, code không đổi trong lượt khôi phục này.
