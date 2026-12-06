@@ -1,0 +1,33 @@
+Local LearnClass registration/login recovery — verified 2026-12-06 09:28 UTC+07:00
+
+Scope: resume interrupted new-account creation, log in, and recheck the complete requested flow.
+No source code or schema changes. Trial password and JWT are intentionally excluded from evidence.
+
+Cause and runtime recovery:
+- Old backend PID45400 reported SQLState 3D000: database "learnclass" does not exist, with Hikari connection timeouts.
+- 127.0.0.1:5433 is the separate native PostgreSQL test cluster, with learnclass_test but no learnclass database.
+- Docker learnclass-postgres publishes port5433 too; its IPv6 endpoint [::1]:5433 contains the existing learnclass database and original account.
+- Confirmed Docker endpoint with psql before replacing the failed backend process.
+- Restarted only the identified backend/Maven pair. Runtime launcher: C:\LMS-SE\.tools\start-learnclass-docker-ipv6.ps1.
+- Effective datasource: jdbc:postgresql://[::1]:5433/learnclass.
+- Backend PID50732 / port8080; frontend PID43520 / localhost:5173; launcher PID7844.
+- Startup log: backend/logs/local-run-docker-ipv6.out.log. Hikari connected and application started 2026-12-06 01:34:49 UTC+07:00.
+- Kept both PostgreSQL services and all existing databases/data.
+
+Browser observations after interruption:
+- Old tab could not be reattached; it timed out before any new write. Created a fresh tab in the same in-app browser.
+- Register lc_trial_mxaqxfq4 / LearnClass Trial / Student: submitted through the real form and redirected to Sign in. PASS.
+- Login with the newly created account: redirected to /classes; My Classes and Join Class visible, zero joined classes. PASS.
+- Profile: username lc_trial_mxaqxfq4, role Student, display name LearnClass Trial. PASS.
+- Reload Profile: same account/role remains logged in. PASS.
+- Sign out: returned to /login. PASS.
+- Sign in again with the same new credentials: returned to /classes. PASS.
+- Final Classes screenshot inspected: correct account label, Student role, loaded empty state, no system-error message. PASS.
+- Kept the successful logged-in tab as the user-facing result.
+
+Read-only DB verification (credentials supplied through environment, not saved here):
+psql -w -X -v ON_ERROR_STOP=1 -h ::1 -p 5433 -U learnclass -d learnclass -c "SELECT username, display_name, role, (SELECT count(*) FROM class_member WHERE student_id = users.id) AS class_count FROM users WHERE username = 'lc_trial_mxaqxfq4'; SELECT count(*) AS trial_account_count FROM users WHERE username = 'lc_trial_mxaqxfq4'; SELECT EXISTS (SELECT 1 FROM users WHERE username = 'thang11122') AS original_account_preserved;"
+Result: username=lc_trial_mxaqxfq4; display_name=LearnClass Trial; role=STUDENT; class_count=0; trial_account_count=1; original_account_preserved=true. PASS.
+
+Git: clean before creating chore/local-auth-runtime-recovery from 35e165a. main remains d2b68560f27234294072e2c5ed3a7a5c25636a01.
+No backend/full frontend test rerun: this recovery changed runtime connectivity only; real browser registration/login/session checks above cover the requested action.

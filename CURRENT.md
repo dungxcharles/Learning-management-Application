@@ -1,8 +1,8 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-06 01:16 (UTC+07:00)
-- **Nhánh làm việc:** `review/sprint3-completed-features` (tách từ QZ-11 `3de0b9d` khi Git sạch; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` và `QZ-11` PASS; rà sâu toàn bộ phần đã làm PASS sau sửa lỗi Deadline. Chưa bắt đầu LP.
+- **Cập nhật:** 2026-12-06 09:28 (UTC+07:00)
+- **Nhánh làm việc:** `chore/local-auth-runtime-recovery` (tách từ lượt rà Sprint 3 `35e165a` khi Git sạch; `main` vẫn ở `d2b6856`)
+- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10` và `QZ-11` PASS; rà sâu PASS sau sửa Deadline. Luồng tạo tài khoản/đăng nhập local đã khôi phục và kiểm lại PASS sau gián đoạn. Chưa bắt đầu LP.
 
 ## Ngữ cảnh cần đọc
 
@@ -57,6 +57,12 @@
 
 **Lưu ý bàn giao từ Sprint 2** (chi tiết trong evidence tổng kết): LP dùng `EligibilityPolicy` với Deadline hiện hành và loại Student vào muộn khỏi mẫu số "Cần hoàn thành"; `LP-01` gọi `QuizAutoSubmitService` trên đường đọc Teacher; `QZ-11` cho phép sửa Quiz 0 attempt kể cả sau hạn.
 
+## Chạy thử local — đã khôi phục sau gián đoạn
+
+- Mở `http://localhost:5173`; backend port8080 PID50732, frontend PID43520. Backend dùng DB Docker **`jdbc:postgresql://[::1]:5433/learnclass`**. IPv4 `127.0.0.1:5433` là cụm PostgreSQL test riêng, không có DB `learnclass`; dùng nhầm điểm này gây 500 ở đăng ký/đăng nhập. Giữ cả hai cụm và dữ liệu hiện có.
+- Khởi động backend local trên máy này bằng [script đã xác minh](C:/LMS-SE/.tools/start-learnclass-docker-ipv6.ps1) sau khi kiểm tra chưa có backend chạy; script chọn rõ DB Docker IPv6. Runtime state ở `C:\LMS-SE\.tools\learnclass-runtime.json`, log ở `backend/logs/local-run-docker-ipv6.out.log`. Test integration vẫn phải dùng DB riêng/`TEST_DB_NAME` và host IPv4, không dùng DB dev Docker có dữ liệu thật.
+- Đã tạo tài khoản Student `lc_trial_mxaqxfq4`; kiểm lại Register → Login → Profile → Reload → Logout → Login đều PASS; DB có đúng 1 tài khoản này và tài khoản cũ vẫn còn. Không ghi mật khẩu/token vào repo. [Bằng chứng và lệnh đối chiếu](evidence/test-logs/local-auth-recovery-2026-12-06/checks.txt) · [UI](evidence/ui.md#khôi-phục-đăng-kýđăng-nhập-local-2026-12-06-0928-utc0700).
+
 ## Next action
 
-Bắt đầu **`LP-01.01`** theo [plan Tiến độ Quiz](plans/sprint-3/lp-01-quiz-progress.md): kiểm quyền Teacher chủ lớp trên lớp và Quiz được chọn, đối chiếu Spec/TC và code trước khi sửa; tạo nhánh mới từ nhánh review hiện tại theo quy tắc của người giao việc.
+Bắt đầu **`LP-01.01`** theo [plan Tiến độ Quiz](plans/sprint-3/lp-01-quiz-progress.md): kiểm quyền Teacher chủ lớp trên lớp và Quiz được chọn, đối chiếu Spec/TC và code trước khi sửa; tạo nhánh mới từ nhánh bàn giao hiện tại theo quy tắc của người giao việc.
