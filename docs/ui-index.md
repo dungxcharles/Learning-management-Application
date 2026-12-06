@@ -74,7 +74,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Danh sách bài nộp, tải file hiện hành, chấm và sửa điểm của Teacher | `components/class/AssignmentSubmissionsView.jsx` | `default` (AssignmentSubmissionsView) | `assignmentService` | AS-06.04, AS-07.06, AS-08.04, FE-AS-02.04, FE-VIS-03.03 |
 | Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-VIS-03.04 |
 | Tab Danh sách học sinh (Teacher) | `components/class/MembersTab.jsx` | `default` (MembersTab) | `classService` | FE-VIS-02.04 |
-| Tab Báo cáo tiến độ (Teacher); Assignment đọc dữ liệu hiện hành/nhận xét từ API, giờ nộp GMT+7 | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `assignmentProgress`, `utils/dateTime` | AS-08.04, rà AS-08/09, FE-VIS-04.04; Quiz còn chờ LP-01 |
+| Tab Báo cáo tiến độ (Teacher): Quiz và Assignment từ API, trạng thái/điểm 0, refresh 5s, empty/error/retry, giờ GMT+7 | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `quizProgress`, `assignmentProgress`, `utils/dateTime` | AS-08.04, FE-VIS-04.04, LP-01.04 browser PASS |
+| Chuyển đổi roster Quiz, bộ chọn bài Published và đường đọc progress theo class/id | `services/quizProgress.js` | `buildQuizProgress`, `createProgressReader` | `assignmentProgress` | LP-01.04 browser PASS |
 | Định dạng giờ GMT+7 dùng chung cho Quiz và Tiến độ | `utils/dateTime.js` | `formatDateTimeGmt7` (Quiz adapter re-export để giữ các import hiện có) | — | Spec §5.2, rà AS-08/09 |
 | Trang 403 Forbidden (`/403`) | `pages/ForbiddenPage.jsx` | `default` (ForbiddenPage) | — | FE-SYS-01.01 |
 | Trang 404 Not Found (`/404`) | `pages/NotFoundPage.jsx` | `default` (NotFoundPage) | — | FE-SYS-01.01 |
@@ -89,7 +90,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument`, `openDocument` | 400, 401, 403, 404, 413 | DOC-01..DOC-05 |
 | Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `getQuestions`, `saveQuestions`, `updateQuiz`, `publishQuiz`, `deleteQuiz` (DELETE thật), `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getAttemptResult`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-06.03, QZ-08.05, QZ-10.05, QZ-11.05/.06 |
 | Bài tập | `services/assignmentService.js` | `listAssignments`, `readAssignment`, `createDraft`, `saveDraft` (kèm bỏ file đề), `publishDraft`, `deleteAssignment` (DELETE thật), `downloadAssignmentAttachment`, `submitAssignmentFile`, `downloadOwnSubmission`, `listTeacherSubmissions`, `downloadTeacherSubmission`, `gradeCurrentSubmission` | 400, 401, 403, 404, 409, 413 | AS-01.04, AS-02.05, AS-03.05, AS-04.05, AS-06.04, AS-07.06, AS-08.04, AS-09.05, AS-10.04 |
-| Tiến độ | `services/progressService.js`, `services/assignmentProgress.js` | `getProgressItems`, `getItemProgress`, `buildAssignmentProgress` (Assignment từ API, tính lại chỉ số theo điểm hiện hành) | 401, 403, 404 | AS-08.04, FE-SET-01.06; LP-01/02/03/04 tiếp tục theo plan |
+| Tiến độ | `services/progressService.js`, `services/assignmentProgress.js`, `services/quizProgress.js` | `getProgressItems`, `getItemProgress`, `buildAssignmentProgress`, `buildQuizProgress` (Quiz/Assignment từ API) | 400, 401, 403, 404 | AS-08.04, LP-01.04 browser PASS; LP-02/03/04 chưa nghiệm thu |
 | In-memory DB | `mock/db.js` | `mockDb.get`, `mockDb.reset` | — | FE-SET-01.06 |
 
 ## Chuỗi hiển thị

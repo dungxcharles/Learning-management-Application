@@ -1,0 +1,35 @@
+[INFO] Scanning for projects...
+[INFO]
+[INFO] -----------------< com.learnclass:learnclass-backend >------------------
+[INFO] Building LearnClass Backend 0.1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO]
+[INFO] --- resources:3.3.1:resources (default-resources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO]
+[INFO] --- compiler:3.13.0:compile (default-compile) @ learnclass-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ learnclass-backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO]
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ learnclass-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO]
+[INFO] --- surefire:3.2.5:test (default-test) @ learnclass-backend ---
+[INFO] Tests are skipped.
+[INFO]
+[INFO] --- jar:3.4.2:jar (default-jar) @ learnclass-backend ---
+[INFO] Building jar: C:\LMS-SE\learning-management-application\backend\target\learnclass-backend-0.1.0-SNAPSHOT.jar
+[INFO]
+[INFO] --- spring-boot:3.3.5:repackage (repackage) @ learnclass-backend ---
+[INFO] Replacing main artifact C:\LMS-SE\learning-management-application\backend\target\learnclass-backend-0.1.0-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\LMS-SE\learning-management-application\backend\target\learnclass-backend-0.1.0-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  7.427 s
+[INFO] Finished at: 2026-12-06T15:36:29+07:00
+[INFO] ------------------------------------------------------------------------

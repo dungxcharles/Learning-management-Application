@@ -1,0 +1,7 @@
+Initial psql read had no password supplied; retried using the same configured application development credential before any restart.
+Docker [::1]:5433/learnclass counts before backend restart: {"users":5,"classes":1,"quizzes":0,"attempts":0,"assignments":1,"submissions":1}
+Restarted verified backend50732/launcher7844. New launcherPID=28896; frontend43520/5173 remains active.
+Frontend5173/login HTTP200; Teacher login through Vite proxy HTTP200; authenticated class list HTTP200; LP-01 route with missing id HTTP400/errorCode VALIDATION_ERROR/fieldErrors.id.
+First verification used property code instead of the actual errorCode response contract; corrected verification only and repeated successfully.
+Docker counts after restart/login: {"users":5,"classes":1,"quizzes":0,"attempts":0,"assignments":1,"submissions":1}
+[{"LocalPort":8080,"OwningProcess":29012},{"LocalPort":5173,"OwningProcess":43520}]

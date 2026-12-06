@@ -1,0 +1,45 @@
+LP-01.04 / AC-LP-01 / TC-LP-01-01 / TC-FE-PRG-01-03
+Observed 2026-12-06 10:58–11:02 UTC+07:00 using cua_repl, native Chrome window 2102666.
+Branch feat/sprint3-lp01-quiz-progress. Isolated frontend15176/backend18112/DB learnclass_lp01_20261206.
+
+Recovery: direct Browser Use (iab/Chrome) still returned "Local browser access is unavailable for this chat". In this resumed turn, native Chrome getApp returned a verified address bar and page accessibility tree successfully. Opened a new tab to the isolated login URL through the Chrome address bar. No setting or security protection changed. The native route worked, while the chat Browser Use connection remains unavailable.
+
+Login and normal entry PASS:
+- Sign in page directly observed, with Username/Password/Sign In.
+- Signed in with the disposable Teacher fixture. Classes showed LP01 Browser acceptance and LP01 Empty class.
+- Opened class2 Stream, clicked its Progress tab. Coordinate fallback was used after an index click had unavailable geometry. Screenshots confirmed the live page.
+
+Published selection / eligibility PASS:
+- Quiz selector contained only LP01 Closed and LP01 Main. LP01 Draft excluded was absent.
+- Closed selected first. Exactly A/B/C were Expired, score/submitted time were em dashes, LATE absent. To Complete3/Completed0/Not Completed3, score cards em dashes.
+- Selected Main through its native combo box. Four rows: A Not Started, B In Progress, C Submitted0.00 at 06/12/2026 10:41, LATE Not Started. No score shown on open/missing attempts. Score cards0.00 with C submitted.
+
+Before/after deadline and polling PASS, with no browser reload:
+- Only disposable quiz2/class2 (title LP01 Main) and its IN_PROGRESS attempt were time-controlled in test DB.
+- SQL: BEGIN; UPDATE quiz SET deadline=now()+interval '24 seconds' WHERE id=2 AND class_id=2 AND title='LP01 Main' RETURNING deadline; UPDATE quiz_attempt SET effective_end_time=(SELECT deadline FROM quiz WHERE id=2 AND class_id=2 AND title='LP01 Main') WHERE quiz_id=2 AND status='IN_PROGRESS'; COMMIT;
+- Result: one Quiz and one Attempt changed, deadline 2026-12-06 11:00:40.478898+07.
+- Chrome accessibility observation at 11:00:25.046: A Not Started, B In Progress, C Submitted0.00, LATE Not Started.
+- At 11:00:41.881: A Expired, B In Progress, C Submitted0.00, LATE Expired. This directly observed the pending auto-collection period.
+- At 11:00:46.380: A Expired, B Submitted10.00 at 06/12/2026 11:00, C Submitted0.00 retaining its prior timestamp, LATE Expired.
+- To Complete4/Completed2/Not Completed2, Average5.00/Highest10.00/Lowest0.00. These existing cards were checked for integration consistency, with LP-03/04 acceptance still separate.
+- Screenshot of the four rows at Chrome window1543x517: names, usernames, statuses, scores and GMT+7 timestamps readable. Scrolling exposes the table and selector.
+
+Assignment regression PASS:
+- Switched to Assignments(1). Selected LP01 Assignment regression.
+- A/B Missing with em dashes. C Graded0.00, feedback "LP01 current feedback", submitted06/12/2026 09:31. LATE absent. To Complete3/Completed1/Not Completed2, score cards0.00.
+
+Empty / no selection PASS:
+- Navigated through class3 Stream -> Progress. LP01 Empty selected, roster empty, counters0, score cards em dashes, "No students are required to complete this item."
+- Assignments(0) displayed "No assignments available in this class." without remaining in Loading. Returning to Quizzes restored its empty roster.
+
+Error and Retry PASS:
+- Temporarily changed only fixture quiz4/class3/title LP01 Empty from PUBLISHED to DRAFT in DB while it was selected. One row updated.
+- Polling cleared old progress and displayed "The selected item is no longer available in this class." and Retry.
+- Clicked Retry while unavailable. Same readable error, no stale table.
+- Restored this exact Quiz to PUBLISHED (one row updated). Clicked Retry on the current page. Empty roster/counters returned successfully.
+
+End of browser run:
+- Clicked Sign out and observed Sign in. Closed only the newly created fixture Chrome tab.
+- No application code changed during browser acceptance. Screenshots were inspected inline, no exported screenshot artifact.
+- UI acceptance PASS. Full backend regression remains a separate required gate before LP-01 case completion.
+- Subsequent read-only PID/port verification was blocked before execution because automatic approval review hit its usage limit. No fixture/server cleanup or full suite ran in that interrupted turn.

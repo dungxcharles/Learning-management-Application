@@ -1,0 +1,17 @@
+{"users":0,"classes":0,"assignments":0,"submissions":0,"quizzes":0,"attempts":0,"questions":0,"options":0,"answers":0,"documents":0}
+Removed exact test fixture from current full log: 09e1bf42-49fa-4d40-b212-5e418568b237
+Removed exact test fixture from current full log: 2e6b0b9b-8607-468c-98a5-01246b1a0a63
+Removed exact test fixture from current full log: 3e8fc590-7b72-4bfe-82c6-e5e68d0550ee
+Removed exact test fixture from current full log: 4c0618ef-6985-4df6-8d1f-4ccb20edeb52
+Removed exact test fixture from current full log: 6fbfc7d6-7780-4cb9-85e7-751e41c5adfa
+Removed exact test fixture from current full log: 8db7e5ff-2d20-44a1-8268-e1944a4e7afa
+Removed exact test fixture from current full log: a3f86c53-2628-495a-899f-39578ca09a8c
+Removed exact test fixture from current full log: b8f3bec9-6c2e-45bb-9761-f60d82b03a64
+Physical test files remaining=0
+Dropped only empty owned DB learnclass_lp01_20261206.
+ preserved_users | preserved_quizzes | preserved_attempts
+-----------------+-------------------+--------------------
+               3 |                 1 |                  0
+(1 row)
+
+Redacted generated Spring passwords. JWT occurrences before sanitization=0

@@ -1,0 +1,18 @@
+Verified fixture servers: java22856/18112 and Vite30308/15176.
+BEGIN
+DELETE 2
+DELETE 4
+DELETE 1
+DELETE 1
+DELETE 4
+DELETE 2
+DELETE 5
+COMMIT
+ users | classes | quizzes | attempts | assignments | submissions
+-------+---------+---------+----------+-------------+-------------
+     0 |       0 |       0 |        0 |           0 |           0
+(1 row)
+
+LP01 exact fixture cleanup completed; no physical files were created.
+Stopped only the two verified fixture server processes.
+Removed the exact local fixture token/runtime state files.

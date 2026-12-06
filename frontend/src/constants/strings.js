@@ -634,6 +634,10 @@ export const STRINGS = {
 
   progress: {
     title: 'Learning Progress',
+    forbidden: 'Only the class teacher can view this progress.',
+    notFound: 'The selected item is no longer available in this class.',
+    loadFailed: 'Progress could not be loaded. Please try again.',
+    noEligibleStudents: 'No students are required to complete this item.',
     selectItemLabel: 'Select Quiz or Assignment:',
     quizGroup: 'Quizzes',
     assignmentGroup: 'Assignments',

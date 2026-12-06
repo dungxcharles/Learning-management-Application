@@ -6,7 +6,6 @@ import PageHeader from '../PageHeader.jsx'
 import TabStrip from '../TabStrip.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
-import { useToast } from '../../context/ToastContext.jsx'
 import { formatDateTimeGmt7 } from '../../utils/dateTime.js'
 
 function getStudentInitials(name) {
@@ -23,7 +22,6 @@ function getStudentInitials(name) {
  * Teacher learning progress overview with TabStrip, item selector, 6 statistic cards, and roster table.
  */
 export default function ProgressTab({ classId }) {
-  const { showToast } = useToast()
   const [loadingItems, setLoadingItems] = useState(true)
   const [items, setItems] = useState({ quizzes: [], assignments: [], all: [] })
 
@@ -35,6 +33,11 @@ export default function ProgressTab({ classId }) {
   const [loadingData, setLoadingData] = useState(false)
   const [loadError, setLoadError] = useState(null)
   const [retryCounter, setRetryCounter] = useState(0)
+  const [itemsError, setItemsError] = useState('')
+  const [itemsRetry, setItemsRetry] = useState(0)
+
+  const errorMessage = (err) => err.status === 403 ? STRINGS.progress.forbidden
+    : err.status === 404 ? STRINGS.progress.notFound : STRINGS.progress.loadFailed
 
   // Load available quizzes and assignments
   useEffect(() => {
@@ -43,6 +46,10 @@ export default function ProgressTab({ classId }) {
     const loadItems = async () => {
       try {
         setLoadingItems(true)
+        setItemsError('')
+        setSelectedId('')
+        setProgressData(null)
+        setItems({ quizzes: [], assignments: [], all: [] })
         const res = await progressService.getProgressItems(classId)
         if (cancelled) return
         setItems(res)
@@ -57,7 +64,7 @@ export default function ProgressTab({ classId }) {
         }
       } catch (err) {
         if (!cancelled) {
-          showToast({ type: 'error', message: err.message || 'Failed to load progress items.' })
+          setItemsError(errorMessage(err))
         }
       } finally {
         if (!cancelled) {
@@ -70,10 +77,12 @@ export default function ProgressTab({ classId }) {
     return () => {
       cancelled = true
     }
-  }, [classId])
+  }, [classId, itemsRetry])
 
   // When switching type (Quizzes / Assignments), select first item of that type
   const handleTypeChange = (newType) => {
+    setProgressData(null)
+    setLoadError(null)
     setActiveType(newType)
     const list = newType === 'quizzes' ? items.quizzes : items.assignments
     if (list.length > 0) {
@@ -90,29 +99,35 @@ export default function ProgressTab({ classId }) {
     let cancelled = false
     const singularType = activeType === 'quizzes' ? 'quiz' : 'assignment'
 
-    const loadProgress = async () => {
+    let inFlight = false
+    const loadProgress = async (initial = false) => {
+      if (inFlight) return
+      inFlight = true
       try {
-        setLoadingData(true)
-        setLoadError(null)
+        if (initial) { setLoadingData(true); setLoadError(null) }
         const data = await progressService.getItemProgress(classId, selectedId, singularType)
         if (!cancelled) {
           setProgressData(data)
+          setLoadError(null)
         }
       } catch (err) {
         if (!cancelled) {
-          setLoadError(err.message || 'Failed to load item progress.')
-          showToast({ type: 'error', message: err.message || 'Failed to load item progress.' })
+          setProgressData(null)
+          setLoadError(errorMessage(err))
         }
       } finally {
+        inFlight = false
         if (!cancelled) {
           setLoadingData(false)
         }
       }
     }
-    loadProgress()
+    loadProgress(true)
+    const timer = setInterval(() => loadProgress(), 5000)
 
     return () => {
       cancelled = true
+      clearInterval(timer)
     }
   }, [selectedId, activeType, classId, retryCounter])
 
@@ -122,6 +137,11 @@ export default function ProgressTab({ classId }) {
         <Loading label={STRINGS.common.loading} />
       </div>
     )
+  }
+
+  if (itemsError) {
+    return <div className="content-card" role="alert"><p>{itemsError}</p>
+      <button className="btn btn-secondary" onClick={() => setItemsRetry((n) => n + 1)}>Retry</button></div>
   }
 
   if (items.all.length === 0) {
@@ -175,7 +195,7 @@ export default function ProgressTab({ classId }) {
             className="form-select"
             style={{ maxWidth: '400px' }}
             value={selectedId}
-            onChange={(e) => setSelectedId(e.target.value)}
+            onChange={(e) => { setProgressData(null); setLoadError(null); setSelectedId(e.target.value) }}
           >
             {activeList.map((item) => (
               <option key={item.id} value={item.id}>
@@ -192,7 +212,7 @@ export default function ProgressTab({ classId }) {
         </div>
       )}
 
-      {loadError ? (
+      {!selectedId ? null : loadError ? (
         <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
           <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
             {loadError}
@@ -282,7 +302,8 @@ export default function ProgressTab({ classId }) {
           </div>
 
           {/* Detailed Student Table */}
-          <div className="table-card">
+          {studentList.length === 0 && <EmptyState message={STRINGS.progress.noEligibleStudents} slot="empty-progress" />}
+          {studentList.length > 0 && <div className="table-card" style={{ overflowX: 'auto' }}>
             <table className="data-table">
               <thead>
                 <tr>
@@ -335,7 +356,7 @@ export default function ProgressTab({ classId }) {
                 ))}
               </tbody>
             </table>
-          </div>
+          </div>}
         </div>
       )}
     </div>

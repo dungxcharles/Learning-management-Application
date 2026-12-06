@@ -1,0 +1,8 @@
+LP-01.04 browser gate — NOT RUN / 2026-12-06 10:42 UTC+07:00
+Own isolated environment ready: backend18112, Vite15176, learnclass_lp01_20261206.
+createBrowserTab(iab, http://127.0.0.1:15176/login) returned: Local browser access is unavailable for this chat.
+getState confirmed browsers=[], with the same local browser availability error. Native Chrome was listed as available.
+Fallback getApp for the returned Chrome window was stopped by Computer Use because it could not determine the current browser URL on Windows with enough confidence to enforce policy.
+No browser UI interaction or acceptance observation completed. No PASS claimed for UI, no later case started.
+This was a Computer Use policy/availability stop, not an automatic shell approval rejection and not an application test failure.
+Fixture/server retained for an authorized resumed browser check; exact state/IDs are recorded in CURRENT.md and the local .tools state file. Tokens are not stored in evidence/Git.

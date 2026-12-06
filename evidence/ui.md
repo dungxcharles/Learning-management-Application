@@ -324,3 +324,21 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - Tiếp tục yêu cầu tạo tài khoản mới rồi đăng nhập sau gián đoạn usage. Nguyên nhân 500 là backend đi vào PostgreSQL native IPv4 port5433 không có DB `learnclass`, trong khi DB và tài khoản hiện có nằm ở Docker cùng cổng. Xác minh DB trước, khởi động lại đúng backend với `jdbc:postgresql://[::1]:5433/learnclass`; giữ cả hai PostgreSQL, không sửa/xóa schema hay dữ liệu cũ.
 - Browser tab cũ bị treo; mở tab mới trong cùng trình duyệt. **PASS toàn luồng kiểm lại:** đăng ký mới → Sign in; đăng nhập → My Classes; Profile đúng username/Student; Reload giữ phiên; Sign out → Sign in; đăng nhập lại cùng thông tin → My Classes. Đã xem ảnh màn cuối, không có lỗi hệ thống. Giữ tab đăng nhập thành công cho người dùng.
 - Đối chiếu DB: `lc_trial_mxaqxfq4` / LearnClass Trial / STUDENT, 0 lớp; đúng 1 tài khoản thử, tài khoản cũ còn nguyên. [Nhật ký, endpoint, PID, lệnh và kết quả](test-logs/local-auth-recovery-2026-12-06/checks.txt). Mật khẩu mới chỉ bàn giao trong chat, không ghi vào Git/evidence. Không sửa code nên không lặp full 292 backend/52 frontend; bằng chứng mới ở đây là browser và DB của đúng luồng local.
+
+## LP-01.04 — Đã nối API, chờ nghiệm thu browser (2026-12-06 10:43 UTC+07:00)
+
+- `ProgressTab`/`progressService` chuyển Quiz từ mock sang API progress theo class/id; Assignment giữ API hiện hành. Selector chỉ Published, trạng thái server, điểm 0 khác null; polling5s không chồng request, đổi bài/lớp hủy kết quả cũ, thông báo lỗi tiếng Anh/Retry và Empty State. Adapter/test mới ở `services/quizProgress.js`/`test/quizProgress.test.js`, không thêm dependency/icon; ui-index đã cập nhật.
+- Node progress **6/6**, documents **4/4**, quiz **45/45**, build cuối **PASS** (cảnh báo chunk >500kB có sẵn). [Log](test-logs/sprint-3-lp-01/). Backend .01/.02/.03 PASS **1/1 → 2/2 → 13/13**. Đây là bằng chứng tự động, không phải nghiệm thu trình duyệt.
+- Browser **CHƯA CHẠY**: công cụ in-app không khả dụng; native Chrome fallback bị Computer Use dừng vì không xác minh URL đủ chắc chắn. Không có ảnh/trạng thái UI để đánh dấu PASS; dừng tại LP-01.04 theo AGENTS. [Lý do](test-logs/sprint-3-lp-01/browser-unavailable.txt). Môi trường riêng15176/18112 và fixture được giữ theo CURRENT để nghiệm thu khi công cụ được khôi phục; chưa chạy full bản LP-01 hay sang LP-02.
+
+## LP-01.04 — Thử lại công cụ Chrome (2026-12-06 10:52 UTC+07:00)
+
+- Thử mở Chrome từ công cụ, mở panel chat, kiểm inventory và reset phiên công cụ: vẫn báo browser unavailable, không có browser handle. Chưa quan sát được UI và không đánh dấu TC-LP-01-01/TC-FE-PRG-01-03 PASS. Frontend15176 HTTP200/backend18112 đúng endpoint không token HTTP401; đây chỉ là kiểm server còn đáp ứng.
+- Cần kết nối Browser/@Chrome trong chat trước nghiệm thu. Giữ môi trường riêng và fixture; kiểm lại Deadline/Attempt trước quan sát vì thời gian đã trôi qua. [Nhật ký lần thử lại](test-logs/sprint-3-lp-01/browser-retry-2026-12-06.txt); trạng thái và đúng một việc tiếp theo ở CURRENT.
+
+## LP-01.04 — Nghiệm thu Chrome PASS (2026-12-06 15:27 UTC+07:00)
+
+- Quan sát trực tiếp lúc10:58–11:02 bằng native Chrome qua cua_repl, đăng nhập Teacher → lớp → Progress. TC-LP-01-01 PASS với ba mốc trước hạn/chờ tự thu/Submitted, điểm0 giữ nguyên và điểm10 từ autosave. Selector Published/đổi Quiz, loại học sinh vào muộn, hồi quy Assignment0/feedback, lớp trống/không có bài, thông báo lỗi và Retry đều PASS. Screenshot bảng đã kiểm chữ/cột đọc được qua cuộn, thời gian GMT+7. [Nhật ký chi tiết](test-logs/sprint-3-lp-01/browser-acceptance.txt).
+- Đã đăng xuất và đóng tab thử riêng. Browser Use trong chat vẫn unavailable, native Chrome đọc/điều khiển được sau retry. Chờ full backend để chốt case LP-01.
+
+- **Chốt LP-01 15:40:** full backend **297/297 PASS**, FE progress6/documents4/quiz45 và build PASS, package cuối PASS. Môi trường fixture đã dọn, app5173 đã nạp backend mới và kiểm Teacher login/route LP-01 qua proxy thành công. [Kết quả cuối và log](sprint-3.md#lp-01--chốt-nghiệm-thu-2026-12-06-1540-utc0700).

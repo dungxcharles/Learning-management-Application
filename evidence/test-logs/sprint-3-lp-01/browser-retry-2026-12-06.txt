@@ -1,0 +1,39 @@
+LP-01.04 / TC-LP-01-01 / TC-FE-PRG-01-03 — retry, 2026-12-06 10:52 UTC+07:00
+Branch: feat/sprint3-lp01-quiz-progress; main remains d2b68560f27234294072e2c5ed3a7a5c25636a01.
+UI acceptance: NOT RUN. No screenshot or UI state of the application was obtained.
+
+Browser diagnostics, in order:
+1. cua.createBrowserTab("chrome", "http://127.0.0.1:15176/login", {sessionName:"LP-01"})
+   Result: Local browser access is unavailable for this chat.
+2. open_in_codex({target:{type:"browser",url:"http://127.0.0.1:15176/login"},placement:"right"})
+   Result: queued; navigating to the calling chat and retrying still returned queued. This does not prove that a tab opened.
+3. cua.getState() after the panel attempt
+   Result: Chrome is running as a native application, browsers=[], errors=["Browsers: Error: Local browser access is unavailable for this chat"].
+4. Reset cua_repl session, then retry createBrowserTab("chrome", same URL).
+   Result: Local browser access is unavailable for this chat.
+No native Chrome input retry was attempted after the prior URL policy stop. No raw CDP/other automation bypass was used.
+Observed blocker is the chat's browser connection availability. The tool does not expose a more specific underlying cause or a repair setting.
+
+Read-only environment verification:
+- Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -in @(22856,30308) } | Select-Object ProcessId,Name
+  Result: 22856 java.exe; 30308 node.exe.
+- Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 -Uri 'http://127.0.0.1:15176/login'
+  Result: HTTP 200.
+- Invoke-WebRequest -UseBasicParsing -TimeoutSec 8 -Uri 'http://127.0.0.1:18112/api/v1/classes/2/progress?type=quiz&id=2'
+  Result: HTTP 401 without authentication, expected for this protected endpoint; confirms backend responds, not authenticated acceptance.
+- Diagnostic request to backend URL without /api/v1 returned 404; corrected to the configured context path above. No application fix inferred from this request.
+Initial sandbox CIM read was denied and loopback request timed out. Repeated these read-only checks with approved sandbox escalation; obtained results above. No automatic approval rejection occurred.
+
+No application code changed and no regression suite repeated in this retry. Previous gates remain historical evidence: targeted backend 13/13; frontend progress6/documents4/quiz45; build/package PASS. Full LP-01 backend not yet run.
+git diff --check: PASS after the evidence/CURRENT update; CURRENT contains exactly one Next action heading. Git branch/main verified as recorded above.
+Fixture, own servers and local token state retained for resumption. Before browser acceptance, recheck current deadlines/attempts because fixture states depend on elapsed time. Real development servers, existing data and main unchanged.
+
+Supported setup references:
+https://help.openai.com/en/articles/20001277-using-the-built-in-browser-in-the-chatgpt-desktop-app
+https://developers.openai.com/training/walkthroughs/using-your-computer-and-browser
+Needed next condition: user connects Browser/@Chrome to this chat and allows the intended local site. Tool availability must be rechecked before claiming recovery.
+
+2026-12-06 10:56 UTC+07:00 — New attempt with the login tab already open in the desktop panel.
+The chat supplied the open URL http://127.0.0.1:15176/login. Two calls to cua.getTab({url:loginURL},{browser:"iab"}) and cua.listBrowsers() returned "Local browser access is unavailable for this chat" before any page contents were returned.
+Read-only fixture check: psql -w -X -h 127.0.0.1 -p 5433 -U learnclass -d learnclass_lp01_20261206 -c "SELECT q.title, q.deadline, q.deadline > now() AS before_deadline, a.status, a.score FROM quiz q LEFT JOIN quiz_attempt a ON a.quiz_id=q.id WHERE q.class_id=2 AND q.id IN (2,3) ORDER BY q.id,a.id;"
+Result: LP01 Main deadline 11:41:00.831415+07, IN_PROGRESS/null and SUBMITTED/0.00. LP01 Closed deadline 09:41:02.034375+07, no attempts. Browser acceptance still NOT RUN.
