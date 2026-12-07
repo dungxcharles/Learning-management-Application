@@ -173,3 +173,10 @@
 - `git fetch origin feat/stabilization-navigation` thành công, HEAD và origin cùng e556efb, ahead/behind0/0. Các kiểm STAB-01 giữ kết quả cũ4/4; lượt lưu Git không chạy lại suite hoặc dịch vụ. Chuẩn bị stage/commit/push rồi kiểm hash remote; chưa coi bước chuẩn bị là push thành công.
 
 - **Đối chiếu sau stage:** Git phát hiện17 cảnh báo whitespace trong3file output gốc: fixture-final-state.txt, backend-package.txt, backend-startup-sanitized.txt. Giữ nguyên output đã lọc secret, không sửa log lịch sử chỉ để bỏ padding của psql/Maven. `git diff --cached --check` trên các file còn lại Đạt; riêng3log kiểm với tùy chọn chỉ bỏ cảnh báo blank-at-eol/blank-at-eof Đạt, không thay config Git. Đây là kiểm định dạng khi lưu, không đổi test/expected sản phẩm.
+
+### 2026-12-07 21:13 (UTC+07:00) — Đã push nội dung và đối chiếu GitLab
+
+- Commit `8c06627a379be3498b67e7952035935a9026be50` — `docs: finalize STAB-01 evidence and reporting standards`;133file,3881insertions/16deletions, không có code ứng dụng.
+- `git push origin HEAD:refs/heads/feat/stabilization-navigation` thành công; `git ls-remote --heads origin refs/heads/feat/stabilization-navigation` trả đúng hash trên. Giữ origin/main/SE-ver2, không force push hoặc tạo/merge MR.
+- File Word khóa `docs/stabilization/~$ec-v1.1.docx` xuất hiện sau commit do tài liệu đang mở; giữ local, không stage hoặc xóa. Logs/secret/DB/uploads giữ ngoài Git. Lượt này không chạy lại test ứng dụng hoặc tác động dịch vụ.
+- CURRENT đã ghi STAB-01/run-02 Đạt4/4 và chờ giaoSTAB-02; quy chuẩn Word áp dụng lượt mới. Lưu mục xác nhận Git và CURRENT bằng commit bàn giao tiếp theo, rồi push/kiểm remote cuối phiên; kết quả hash cuối được trả trong chat và log local `logs/stab01-publish-20261207/`.
