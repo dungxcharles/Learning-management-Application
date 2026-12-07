@@ -85,3 +85,12 @@
 - **Phạm vi commit:** spec nguồn và các bản Word, plan/test STAB, quy chuẩn AGENTS/TEAMWORK/báo cáo/ảnh/CURRENT, index và các evidence trước đó được CURRENT dẫn tới. Không có sửa source backend/frontend/schema. File Word khóa tạm `~$*.docx`, logs và dữ liệu local không đưa vào commit.
 - **Kiểm trước lưu:** checker quy chuẩn PASS: 13 task/test, 55 step, 59 GATE, 20 AC/43 TC bảo toàn; git diff --check PASS. Các test ứng dụng vẫn Chưa chạy.
 - **Trạng thái tại mốc:** chuẩn bị stage/commit/push theo ủy quyền; sẽ xác minh hash remote bằng ls-remote sau push và ghi kết quả thực tế. Không tác động runtime/DB.
+
+### 18:42 — Đã push và xác minh GitLab
+
+- Commit tài liệu: `bf6614a3b993ec2afed3a5aa570468c2b585e904` — `docs: add stabilization spec plans tests and evidence standards`, 63 file; không có backend/frontend/schema.
+- `git push --set-upstream origin feat/stabilization-navigation` thành công, tạo nhánh remote và thiết lập upstream. `git ls-remote --heads origin refs/heads/feat/stabilization-navigation` trả đúng hash trên; HEAD so với origin là `0 0` tại mốc kiểm.
+- `git diff --cached --check` PASS trước commit. File khóa Word `docs/stabilization/~$ec-v1.1.docx` giữ local, không stage/xóa; logs và dữ liệu local không push. Các bản Word/spec/plan/test và evidence được CURRENT tham chiếu đã có trong commit.
+- Kết nối GitLab trong môi trường hạn chế lúc đầu lỗi DNS; kết nối được cấp quyền cho thao tác Git theo yêu cầu người dùng đã thành công. Không đổi URL remote, không force push, không tạo merge request/merge.
+- CURRENT và mục bằng chứng Git này được lưu tiếp bằng commit bàn giao trên cùng nhánh; kiểm HEAD/remote sau push cuối để xác nhận bản mới nhất. Đây là cập nhật bàn giao, không chạy lại test ứng dụng.
+- **Next action:** chờ giao triển khai STAB-01.01; giữ các điều kiện test/ảnh/báo cáo/CURRENT đã duyệt. 43 TC sản phẩm và STAB-01..12 vẫn Chưa chạy.

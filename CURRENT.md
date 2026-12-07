@@ -1,7 +1,7 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-07 18:41 (UTC+07:00; chuẩn bị commit/push bộ tài liệu theo yêu cầu người dùng)
-- **Nhánh làm việc:** `feat/stabilization-navigation`, tách từ `SE-ver2`/`4d26bdc`; giữ nguyên các thay đổi local trước phiên, chưa commit/push.
+- **Cập nhật:** 2026-12-07 18:42 (UTC+07:00; đã push bộ tài liệu lên GitLab, lưu bàn giao cuối)
+- **Nhánh làm việc:** `feat/stabilization-navigation`, tách từ `SE-ver2`/`4d26bdc`, theo dõi `origin/feat/stabilization-navigation`. Bộ tài liệu đã commit/push tại `bf6614a`; mốc bàn giao Git được lưu bằng commit bổ sung trên cùng nhánh.
 - **Trạng thái đợt STAB:** spec v1.1 giữ nguyên 20 AC và 43 TC gốc. Plan/test có 7 chặng, 13 task STAB-00..12, 55 step và 59 phép kiểm bắt buộc (5 tài liệu, 54 triển khai/nghiệm thu). Kết quả STAB-00 Đạt 5/5 là lịch sử trước quy chuẩn ảnh; STAB-01..12 và toàn bộ test ứng dụng Chưa chạy. Mọi step thực hiện mới phải đủ test, ảnh trước–sau/log, báo cáo và cập nhật bàn giao mới được qua; gặp chặn phải dừng hỏi/chờ. [Bàn giao plan/test](evidence/stabilization.md#stab-plan-20261207).
 - **Công việc vừa hoàn tất:** cập nhật quy chuẩn vào AGENTS/TEAMWORK và toàn bộ 13 task/test; có mẫu report.md sáu phần và hướng dẫn lưu từng lượt. Kiểm tài liệu/liên kết Đạt; không có step ứng dụng đang được thực hiện. [Bàn giao quy chuẩn](evidence/stabilization.md#stab-evidence-standard-20261207).
 - **Mốc nền tại 4d26bdc (lịch sử):** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. Lượt rà AS-08 đến LP-01 đã sửa 3 lỗi; full backend **299/299 PASS**, FE **55/55 PASS**, build/package và browser hồi quy PASS theo bằng chứng nguồn. Những kết quả/PID/bản chạy này chưa được xác minh lại trong đợt STAB. [Chốt lượt rà](evidence/sprint-3.md#rà-as-08-đến-lp-01--backend-database-và-frontend-2026-12-06-1640-utc0700).
@@ -113,10 +113,10 @@ Các mốc bên dưới được giữ từ phiên local trước khi chuyển n
 
 ## Next action
 
-**Đang lưu bộ tài liệu lên GitLab theo yêu cầu người dùng.** Kiểm tài liệu/liên kết và diff đã Đạt; sẽ commit spec/Word, plan/test 7 chặng, quy chuẩn/mẫu và các bàn giao liên quan, rồi push `feat/stabilization-navigation`. Giữ ngoài commit file khóa Word `~$*.docx`, log tạm và dữ liệu local. Khi tiếp tục phiên bị ngắt, kiểm HEAD/status và nhánh remote trước khi commit/push lại. Chưa được giao triển khai ứng dụng.
+**Chờ giao triển khai ứng dụng.** Bộ spec/Word, plan/test 7 chặng, quy chuẩn/mẫu và các evidence liên quan đã được push lên `origin/feat/stabilization-navigation`; hash `bf6614a` đã đối chiếu trực tiếp trên GitLab. Khi được giao code, bắt đầu [STAB-01.01](plans/stabilization/01-chuan-bi/stab-01-moi-truong.md)/GATE-STAB-01-01 theo [quy chuẩn](plans/stabilization/evidence-rules.md). Kiểm Git/runtime thực tế trước khi chạy; không tự merge hoặc khởi động step chỉ từ bàn giao này.
 
 Khi bắt đầu lượt sửa code, mở STAB-01 trong plan và TC-STAB-BASE-01, xác minh source/build/runtime/DB thử trước. Chưa thực hiện STAB-01 trong phiên này. Bản `docs/stabilization/spec.docx` v1.0 được giữ làm lịch sử, dùng v1.1 khi review.
 
-Chưa sửa backend/frontend/schema, chưa chạy 43 TC hoặc kiểm runtime trong phiên tài liệu; chưa commit/push. Giữ các evidence/DOCX và CURRENT local có sẵn. Plan Word cũ là lịch sử trước thay đổi phạm vi, dùng đặc tả/plan Markdown mới khi thực hiện.
+Chưa sửa backend/frontend/schema, chưa chạy 43 TC hoặc kiểm runtime trong phiên tài liệu. Các tài liệu/evidence đã được lưu Git; file khóa Word đang mở `~$*.docx` và logs giữ local ngoài commit. Plan Word cũ là lịch sử trước thay đổi phạm vi, dùng đặc tả/plan Markdown mới khi thực hiện.
 
-HEAD vẫn `4d26bdc`; mọi PID/cổng/đường dẫn runtime ở các mốc trên là lịch sử. Kiểm actual trước khi chạy lại; giữ dữ liệu người dùng, dùng DB thử UTF-8 riêng. Lựa chọn local trước là Docker 5434, không suy từ bàn giao nguồn dùng 5433 rằng máy hiện tại đã đổi theo.
+Mã nguồn ứng dụng vẫn theo nền `4d26bdc`, các commit mới chỉ thay tài liệu. Mọi PID/cổng/đường dẫn runtime ở các mốc trên là lịch sử. Kiểm actual trước khi chạy lại; giữ dữ liệu người dùng, dùng DB thử UTF-8 riêng. Lựa chọn local trước là Docker 5434, không suy từ bàn giao nguồn dùng 5433 rằng máy hiện tại đã đổi theo.
