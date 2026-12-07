@@ -6,6 +6,8 @@
 **Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần  
 **Công nghệ cốt lõi:** Java Spring Boot, Spring Security + JWT, PostgreSQL, React.js, Docker (môi trường phát triển)
 
+**Bổ sung đã duyệt ngày 07/12/2026:** [STAB v1.1 — đặc tả triển khai đợt ổn định](docs/stabilization/spec.md) là đặc tả bổ sung cho nhánh `feat/stabilization-navigation`. Phần A gom toàn bộ yêu cầu cần triển khai; Phần B cuối tài liệu gom việc để sau. Trong phạm vi đợt này, các quy tắc sidebar/trang toàn cục/Notifications/Stream và làm rõ 401 trong tài liệu bổ sung được ưu tiên trước mô tả baseline tương ứng. Các quy tắc khác của baseline giữ nguyên. Bản Word là bản đọc xuất từ Markdown. [Plan](plans/stabilization/README.md) và [test đối chiếu](docs/tests/stabilization/README.md) theo dõi riêng; bộ AC đã được duyệt không có nghĩa ứng dụng đã được sửa hoặc nghiệm thu.
+
 ---
 
 ## **Mục lục**

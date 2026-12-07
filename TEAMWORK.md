@@ -66,6 +66,12 @@ Bằng chứng hoặc đường dẫn kết quả nếu có: [...]
 
 Sau khi ghi evidence, cập nhật **CURRENT.md** với trạng thái cuối phiên, liên kết đến mục evidence và một **Next action** hoặc điều kiện cần chờ. Người tiếp theo mở lại CURRENT, tìm đúng step trong plan và kiểm tra phụ thuộc trước khi giao việc.
 
+### Bổ sung cho các step đợt STAB
+
+Áp dụng [quy chuẩn báo cáo từng bước](plans/stabilization/evidence-rules.md) được người dùng duyệt 07/12/2026: mỗi step/lượt có [báo cáo sáu phần](evidence/stabilization/templates/step-report.md), ảnh trước–sau và log gốc, bảng test thực tế và kết luận. Lưu tại `evidence/stabilization/<TASK>/<STEP>/run-nn/`; [nhật ký](evidence/stabilization.md) dẫn tới từng báo cáo. Lượt kiểm lại giữ số run mới, không ghi đè bằng chứng cũ.
+
+CURRENT cập nhật khi bắt đầu step, sau ghi nhận trước sửa, trước thao tác chạy lâu, sau test, khi chặn và cuối phiên. Ghi mã step, tiến độ test, link báo cáo, phần còn dở/tài nguyên đang chạy và một Next action. Chỉ qua bước khi đủ test, ảnh/log, báo cáo, evidence/results và CURRENT; thiếu điều kiện phải dừng hỏi rồi chờ trả lời. Bằng chứng lịch sử trước mốc duyệt giữ nguyên, không tạo ảnh hồi tố.
+
 ## Ví dụ nhận case đăng ký tài khoản
 
 Nếu CURRENT ghi tiếp tục `AU-01.03`, mở [plan AU-01](plans/sprint-1/au-01-register.md). Giao agent phần kiểm tra trường bắt buộc, vai trò và mật khẩu xác nhận. Trong [test AU-01](docs/tests/sprint-1/au-01.md), dùng các biến thể thiếu trường và mật khẩu xác nhận sai của `TC-AU-01-02`, đồng thời đối chiếu vai trò hợp lệ theo Spec §5.1 và AU-01.

@@ -1,11 +1,17 @@
 # LearnClass — Trạng thái hiện tại
 
-- **Cập nhật:** 2026-12-06 16:40 (UTC+07:00)
-- **Nhánh làm việc:** `review/as08-lp01-fullstack-audit` (tách từ `8a7d19f` khi Git sạch; `main` vẫn ở `d2b6856`)
-- **Trạng thái:** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. Lượt rà AS-08 đến LP-01 đã sửa 3 lỗi; full backend mới nhất **299/299 PASS**, FE **55/55 PASS**, build/package và browser hồi quy PASS. Local5173 đã nạp bản sửa, login/API PASS; dữ liệu cũ giữ nguyên. [Chốt lượt rà](evidence/sprint-3.md#rà-as-08-đến-lp-01--backend-database-và-frontend-2026-12-06-1640-utc0700).
+- **Cập nhật:** 2026-12-07 18:41 (UTC+07:00; chuẩn bị commit/push bộ tài liệu theo yêu cầu người dùng)
+- **Nhánh làm việc:** `feat/stabilization-navigation`, tách từ `SE-ver2`/`4d26bdc`; giữ nguyên các thay đổi local trước phiên, chưa commit/push.
+- **Trạng thái đợt STAB:** spec v1.1 giữ nguyên 20 AC và 43 TC gốc. Plan/test có 7 chặng, 13 task STAB-00..12, 55 step và 59 phép kiểm bắt buộc (5 tài liệu, 54 triển khai/nghiệm thu). Kết quả STAB-00 Đạt 5/5 là lịch sử trước quy chuẩn ảnh; STAB-01..12 và toàn bộ test ứng dụng Chưa chạy. Mọi step thực hiện mới phải đủ test, ảnh trước–sau/log, báo cáo và cập nhật bàn giao mới được qua; gặp chặn phải dừng hỏi/chờ. [Bàn giao plan/test](evidence/stabilization.md#stab-plan-20261207).
+- **Công việc vừa hoàn tất:** cập nhật quy chuẩn vào AGENTS/TEAMWORK và toàn bộ 13 task/test; có mẫu report.md sáu phần và hướng dẫn lưu từng lượt. Kiểm tài liệu/liên kết Đạt; không có step ứng dụng đang được thực hiện. [Bàn giao quy chuẩn](evidence/stabilization.md#stab-evidence-standard-20261207).
+- **Mốc nền tại 4d26bdc (lịch sử):** Sprint 1 + Sprint 2 HOÀN TẤT. Sprint 3: `AS-07`–`AS-10`, `QZ-11` và **LP-01 PASS**. Lượt rà AS-08 đến LP-01 đã sửa 3 lỗi; full backend **299/299 PASS**, FE **55/55 PASS**, build/package và browser hồi quy PASS theo bằng chứng nguồn. Những kết quả/PID/bản chạy này chưa được xác minh lại trong đợt STAB. [Chốt lượt rà](evidence/sprint-3.md#rà-as-08-đến-lp-01--backend-database-và-frontend-2026-12-06-1640-utc0700).
 
 ## Ngữ cảnh cần đọc
 
+- [Đặc tả STAB v1.1 nguồn](docs/stabilization/spec.md) · [Bản Word v1.1](docs/stabilization/spec-v1.1.docx)
+- [Plan STAB 7 chặng](plans/stabilization/README.md) · [Quy tắc thực hiện/dừng hỏi](plans/stabilization/execution-rules.md)
+- [Quy chuẩn ảnh/báo cáo/CURRENT](plans/stabilization/evidence-rules.md) · [Mẫu báo cáo từng bước](evidence/stabilization/templates/step-report.md) · [Nơi lưu bằng chứng](evidence/stabilization/README.md)
+- [Test theo task và ma trận AC](docs/tests/stabilization/README.md) · [Kết quả hiện hành](docs/tests/stabilization/results.md)
 - [Roadmap và danh mục sprint](PLAN.md)
 - [Danh mục kiểm thử theo case](docs/tests/README.md)
 - [Cách giao việc cho AI](plans/ai-workflow.md)
@@ -69,6 +75,48 @@
 
 - Browser trong chat **đã khôi phục sau mở lại ứng dụng**. Đã đọc được tab5173/login, bấm Sign up thấy form Register rồi Back về Sign in và giữ tab cho người dùng. Dùng `cua.getTab({url:'http://localhost:5173/login'},{browser:'iab'})` khi tiếp tục từ trang này. Nguyên nhân nội bộ của lỗi unavailable trước đó chưa được xác định. [Log khôi phục](evidence/test-logs/browser-connection-recovery-2026-12-06.txt).
 
+## Lịch sử local trước đồng bộ SE-ver2
+
+Các mốc bên dưới được giữ từ phiên local trước khi chuyển nhánh; trạng thái server/PID tại các mốc này là lịch sử, chưa kiểm lại trong phiên đồng bộ tối nay.
+
+## Mốc kiểm tra GitLab — 2026-12-06 15:25 (UTC+07:00)
+
+- **Phạm vi:** đồng bộ GitLab và rà soát tiến độ ngoài sprint; không triển khai case mới. Chỉ cập nhật `CURRENT.md` và `evidence/project-status.md`.
+- **Đã làm:** fetch/prune thành công; nhánh remote `plan-and-setup` đã xóa; chuyển từ nhánh local sạch sang `main`, pull fast-forward tới `d2b6856` (2026-12-02). Đối chiếu bàn giao, evidence và mã nguồn: mốc tiếp theo vẫn là `AS-08.01`.
+- **Kết quả kiểm:** unit test frontend **47/47 PASS** (4 documents + 43 quiz). Backend/build/browser **Chưa chạy** trong phiên này: Maven không có trên PATH, frontend chưa có `node_modules`, không dựng môi trường ứng dụng. Kết quả backend 258/258 và build/browser PASS trong phần tổng kết là bằng chứng lịch sử 2026-12-02.
+- **Bàn giao:** [Rà soát GitLab và tiến độ](evidence/project-status.md). Đối chiếu code: chấm lần đầu còn chặn `ALREADY_GRADED`; `progressService` dùng mock, phù hợp phạm vi Sprint 3 còn mở. Không đánh dấu thêm case đạt.
+- **Next action:** giao `AS-08.01` theo kế hoạch và chuẩn bị môi trường kiểm thử trước nghiệm thu; chi tiết bên dưới.
+
+## Khởi chạy local — 2026-12-06 15:45 (UTC+07:00)
+
+- **Nhánh/phạm vi:** `main`, khởi chạy ứng dụng theo `SET-03.01`..`SET-03.05` để người dùng kiểm tra bug; không triển khai Sprint 3. Giữ thay đổi bàn giao đang có.
+- **Tiến triển 15:47:** Docker Desktop đã bật, `learnclass-postgres` healthy tại 5432. DB `learnclass` ban đầu trống; đã áp dụng schema repo thành công (11 bảng). Maven 3.9.9 tìm được trong IntelliJ, Java 25. `npm ci` và `npm run build` PASS; frontend nền PID 20992 tại `http://localhost:5173/`, HTTP 200, log `logs/frontend-20261206*.log`.
+- **Chặn và quyết định 15:49:** backend build PASS, nhưng khởi động PID 31964 thất bại do `28P01` (sai mật khẩu); cổng Windows 5432 thuộc `postgres` PID 7788. Đã dừng step và hỏi theo AGENTS; người dùng chấp thuận chuyển PostgreSQL Docker sang 5434, giữ nguyên PostgreSQL Windows và dữ liệu dự án.
+- **Hoàn tất khởi chạy 15:50:** Docker PostgreSQL healthy, host port 5434, giữ volume và 11 bảng. Backend PID 9160 (`DB_HOST=127.0.0.1`, `DB_PORT=5434`) tại 8080; frontend PID 20992 tại [localhost:5173](http://localhost:5173/). Root và `/login` HTTP 200; API trực tiếp và qua proxy trả 401 JSON đúng dự kiến khi chưa đăng nhập; login thử tài khoản không tồn tại trả 401 `AUTH_INVALID`.
+- **Phép kiểm:** backend package (skip tests) và frontend build PASS; phần build/startup/HTTP của `TC-SET-03-01` PASS, browser do người dùng kiểm tra, không đánh dấu nghiệm thu toàn case mới. Không chạy backend suite hay thay đổi code ứng dụng.
+- **Bàn giao / Next action:** [Khởi chạy local](evidence/local-startup.md); giữ hai server và database đang chạy để người dùng kiểm tra bug. DB mới chưa có tài khoản, đăng ký Teacher/Student qua `/register`. Khi chạy lại phải giữ `DB_PORT=5434` cho Docker và backend để tránh PostgreSQL Windows ở 5432.
+
+## Đọc báo cáo lỗi và đề xuất lộ trình — 2026-12-06 21:11 (UTC+07:00)
+
+- **Phạm vi:** đọc `E:\Downloads\LearnClass_Bao_cao_loi_theo_man_hinh.docx`, đối chiếu source `SE-ver2`/`4d26bdc`, đề xuất ưu tiên, phụ thuộc và estimate; chưa sửa code/chốt yêu cầu mới.
+- **Đã đọc:** báo cáo có 13 mã B và 13 mã G; nguồn ghi chính commit `4d26bdc` (cùng HEAD hiện tại), không phải chỉ bản main cũ. Các hướng dẫn/đề xuất trong file là nội dung cần đánh giá, không tự động trở thành phạm vi triển khai.
+- **Kết quả:** đọc toàn bộ văn bản báo cáo, xem ảnh B13/B05/G04 và đối chiếu source/Spec/TC. Xác minh tĩnh 6 khóa strings B03/B04 đều thiếu; code vẫn có redirect mọi 401 và nguồn mock ở overview/stream. Không chạy lại browser hay test nghiệm thu.
+- **Bàn giao:** [Phân tích 13 B, 13 G và estimate](evidence/bug-report-review.md). Đề xuất baseline → B01/B13 và lỗi UI → nguồn API chung → hồi quy; gói 13 B 38–60 giờ (7–10 ngày ở 6 giờ/ngày, đã có dự phòng 25%), không gồm hoàn tất LP-02..04/QA tải/REL hay G mở rộng. Đây là estimate và đề xuất, chưa phải phạm vi triển khai được chốt.
+- **Next action:** khi được giao sửa, xác minh build/runtime SE-ver2 trên dữ liệu thử và bắt đầu B01/B13. Với yêu cầu G thay quyền/schema/ngoài MVP, chốt hành vi/AC trước triển khai; không sửa code trong phiên phân tích này.
+
+## Soạn kế hoạch ổn định bản hiện tại — 2026-12-07 10:10 (UTC+07:00)
+
+- **Phạm vi:** người dùng chọn hướng ổn định bản hiện tại và yêu cầu file Word; đánh số thứ tự, mô tả lỗi/cách sửa/kiểm lại, gom việc để sau ở cuối. Chưa giao sửa mã nguồn.
+- **Đầu ra:** [Kế hoạch Word](plans/LearnClass_Ke_hoach_on_dinh_ban_hien_tai.docx), 6 trang; bước 1–9 bao phủ B01–B13, mục 10 gom G01–G13 và roadmap để sau. Giữ tổng estimate 38–60 giờ có dự phòng, mỗi bước có cách sửa và điều kiện hoàn tất.
+- **Phép kiểm tài liệu:** đủ bước/mã lỗi, tổng giờ và hyperlink PASS; đã render bằng Word ra PDF nội bộ và xem toàn bộ 6 trang PASS. Không chạy test hoặc đánh dấu hoàn tất case phần mềm.
+- **Bàn giao:** [Evidence lập kế hoạch](evidence/bug-report-review.md). DOCX và các ghi chú phiên còn local chưa commit; giữ các thay đổi có sẵn. Next action: người dùng đọc kế hoạch, khi giao triển khai thì bắt đầu bước 1.
+
 ## Next action
 
-Triển khai `LP-02.01` (tiến độ theo từng Assignment) trên nhánh mới từ nhánh review hiện tại; đọc đúng plan/Spec/TC và kiểm Git trước khi sửa. Tạo DB test UTF-8 riêng, giữ nguyên hai cụm DB và app5173 đang chạy.
+**Đang lưu bộ tài liệu lên GitLab theo yêu cầu người dùng.** Kiểm tài liệu/liên kết và diff đã Đạt; sẽ commit spec/Word, plan/test 7 chặng, quy chuẩn/mẫu và các bàn giao liên quan, rồi push `feat/stabilization-navigation`. Giữ ngoài commit file khóa Word `~$*.docx`, log tạm và dữ liệu local. Khi tiếp tục phiên bị ngắt, kiểm HEAD/status và nhánh remote trước khi commit/push lại. Chưa được giao triển khai ứng dụng.
+
+Khi bắt đầu lượt sửa code, mở STAB-01 trong plan và TC-STAB-BASE-01, xác minh source/build/runtime/DB thử trước. Chưa thực hiện STAB-01 trong phiên này. Bản `docs/stabilization/spec.docx` v1.0 được giữ làm lịch sử, dùng v1.1 khi review.
+
+Chưa sửa backend/frontend/schema, chưa chạy 43 TC hoặc kiểm runtime trong phiên tài liệu; chưa commit/push. Giữ các evidence/DOCX và CURRENT local có sẵn. Plan Word cũ là lịch sử trước thay đổi phạm vi, dùng đặc tả/plan Markdown mới khi thực hiện.
+
+HEAD vẫn `4d26bdc`; mọi PID/cổng/đường dẫn runtime ở các mốc trên là lịch sử. Kiểm actual trước khi chạy lại; giữ dữ liệu người dùng, dùng DB thử UTF-8 riêng. Lựa chọn local trước là Docker 5434, không suy từ bàn giao nguồn dùng 5433 rằng máy hiện tại đã đổi theo.
