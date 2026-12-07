@@ -12,6 +12,8 @@ evidence/stabilization/<TASK>/<STEP>/run-01/
 
 Ví dụ tên: `STAB-03/STAB-03.01/run-01/`. Chỉ tạo thư mục lượt khi thực sự bắt đầu step. Sao nội dung mẫu thành `report.md`, điền metadata và các link theo vị trí báo cáo; lưu ảnh/log thật bên cạnh.
 
+Từ mốc bổ sung [báo cáo Word sau mỗi step](../../plans/stabilization/evidence-rules.md#11-file-word-báo-cáo-sau-mỗi-step), tạo thêm `report.docx` cùng thư mục cho mỗi step/lượt mới. Bản Word có lỗi/hiện trạng, ảnh trước–sau được nhúng trực tiếp, các bước xử lý và kết quả; kiểm từng trang, đối chiếu với report.md/results rồi gửi link Word cùng ảnh chính và kết quả trong chat. CURRENT và nhật ký dẫn tới cả hai bản; không tạo DOCX trống hoặc đổi trạng thái lượt cũ để áp dụng hồi tố.
+
 Mỗi báo cáo có sáu phần: mục tiêu, hiện trạng trước, thay đổi, kết quả sau, bảng test và kết luận. Mỗi ảnh được gắn TC/biến thể, điều kiện, thời điểm và nguồn/build tương ứng; giữ ảnh gốc. Với test yêu cầu nhiều viewport/vai trò, có đủ bằng chứng từng biến thể. Backend/tài liệu dùng ảnh màn hình kết quả thực và log/diff gốc theo quy chuẩn.
 
 ## 2. Kiểm lại và giữ lịch sử

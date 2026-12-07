@@ -13,7 +13,7 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 | Task | Số kiểm bắt buộc | Đã đạt | Trạng thái | Actual / bằng chứng hoặc điều kiện còn thiếu |
 |---|---:|---:|---|---|
 | [STAB-00](stab-00-chuan-bi-tai-lieu.md) | 5 | 5 | Đạt | Kiểm tài liệu 07/12/2026: cấu trúc, truy vết, ranh giới nghiệm thu và quy tắc dừng hỏi. [Actual từng GATE](../../../evidence/stabilization.md#stab-plan-20261207); không phải test ứng dụng. |
-| [STAB-01](01-chuan-bi/stab-01-moi-truong.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
+| [STAB-01](01-chuan-bi/stab-01-moi-truong.md) | 4 | 4 | Đạt | Run-02: đúng nguồn/tài nguyên, fixture, build/runtime/proxy/login và baseline có bằng chứng. [4 báo cáo từng step](../../../evidence/stabilization/STAB-01/README.md); run-01 giữ lịch sử, chưa sửa bug. |
 | [STAB-02](02-sua-loi-co-ban/stab-02-dang-nhap-dang-ky.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-03](02-sua-loi-co-ban/stab-03-man-cham-bai.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-04](02-sua-loi-co-ban/stab-04-nhan-form.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
@@ -28,7 +28,7 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 
 ## 2. Nghiệm thu 20 AC ứng dụng
 
-Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. Cả 43 TC sản phẩm hiện Chưa chạy; khi thực hiện, ghi từng TC/biến thể và log vào evidence, chỉ chốt AC sau khi mọi TC áp dụng đạt.
+Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. TC-STAB-BASE-01 Đạt setup/khảo sát tại run-02; 42 TC tính năng còn Chưa chạy; khi thực hiện, ghi từng TC/biến thể và log vào evidence, chỉ chốt AC sau khi mọi TC áp dụng đạt.
 
 | AC | Trạng thái | Bằng chứng / điều kiện |
 |---|---|---|

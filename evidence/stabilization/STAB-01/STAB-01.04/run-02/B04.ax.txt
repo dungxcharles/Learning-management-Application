@@ -1,0 +1,80 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: ST
+    - generic: STAB01 TA
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB01 Main Class" [level=1]
+  - generic: "Join Code:"
+  - strong: 8IUZSO
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Upload Document" [active]
+  - table:
+    - rowgroup:
+      - row "Name Date posted Size Actions":
+        - columnheader "Name"
+        - columnheader "Date posted"
+        - columnheader "Size"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "STAB01 Single Document One-row menu baseline stab01-reading.txt · TXT Dec 5, 2026 33.0 B Document options":
+        - cell "STAB01 Single Document One-row menu baseline stab01-reading.txt · TXT":
+          - generic: STAB01 Single Document
+          - generic: One-row menu baseline
+          - button "stab01-reading.txt · TXT"
+        - cell "Dec 5, 2026"
+        - cell "33.0 B"
+        - cell "Document options":
+          - button "Document options"
+  - dialog:
+    - heading [level=3]
+    - generic: "*"
+    - textbox "*"
+    - textbox
+    - generic: Select file *
+    - button "Attach":
+      - generic: Attach
+    - generic: "Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB."
+    - button "Cancel"
+    - button "Upload Document"

@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-07 20:57 (UTC+07:00)",
+  "gate": "GATE-STAB-01-04",
+  "expected": "Baseline đủ10mãB trong phạm vi và NAV/Notifications, điều kiện/ảnh/giới hạn rõ; không tính bug tái hiện là sửa xong.",
+  "actual": "B01/B02/B03/B04/B05/B06/B08/B11/B12/B13 và NAV/Notifications có bảng hiện trạng, ảnh gốc run-01 và kiểm lại browser run-02; không sửa app. Xem baseline.md cho nguồn/điều kiện/giới hạn từng mã, không nghiệm thu TC sửa bug.",
+  "status": "PASS",
+  "evidence": [
+    "before-live-query.json",
+    "before-live-query.jpg",
+    "after-live-query.json",
+    "after-live-query.jpg"
+  ],
+  "scope": "setup/baseline only; no product bug fixed"
+}

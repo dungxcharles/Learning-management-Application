@@ -1,0 +1,9 @@
+{
+  "BackendPid": 34340,
+  "FrontendPid": 34000,
+  "BackendPort": 18080,
+  "FrontendPort": 15174,
+  "Database": "learnclass_stab_20261207",
+  "DockerPort": 5434,
+  "JarHash": "7354B86B142881238B869C724D418B1141460B43A7CC914FBF25C76866DCAC44"
+}

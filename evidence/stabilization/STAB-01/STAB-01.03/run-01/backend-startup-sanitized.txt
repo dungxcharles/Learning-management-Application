@@ -1,0 +1,46 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-07T19:05:42.590+07:00  INFO 34340 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Starting LearnClassApplication v0.1.0-SNAPSHOT using Java 25.0.1 with PID 34340 (F:\SE Project\learning-management-application\backend\target\learnclass-backend-0.1.0-SNAPSHOT.jar started by Trung in F:\SE Project\learning-management-application\backend)
+2026-12-07T19:05:42.601+07:00  INFO 34340 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-07T19:05:44.245+07:00  INFO 34340 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-07T19:05:44.412+07:00  INFO 34340 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 152 ms. Found 11 JPA repository interfaces.
+2026-12-07T19:05:45.781+07:00  INFO 34340 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18080 (http)
+2026-12-07T19:05:45.810+07:00  INFO 34340 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-07T19:05:45.811+07:00  INFO 34340 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-07T19:05:45.881+07:00  INFO 34340 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-07T19:05:45.884+07:00  INFO 34340 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 3107 ms
+2026-12-07T19:05:46.226+07:00  INFO 34340 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-07T19:05:46.380+07:00  INFO 34340 --- [learnclass] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-07T19:05:46.468+07:00  INFO 34340 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-07T19:05:47.170+07:00  INFO 34340 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-07T19:05:47.237+07:00  INFO 34340 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-07T19:05:47.686+07:00  INFO 34340 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@5ad57e90
+2026-12-07T19:05:47.691+07:00  INFO 34340 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-07T19:05:49.751+07:00  INFO 34340 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-07T19:05:49.845+07:00  INFO 34340 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-07T19:05:50.400+07:00  INFO 34340 --- [learnclass] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-07T19:05:51.681+07:00  WARN 34340 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [REDACTED]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-07T19:05:51.702+07:00  INFO 34340 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-07T19:05:52.457+07:00  INFO 34340 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18080 (http) with context path '/api/v1'
+2026-12-07T19:05:52.479+07:00  INFO 34340 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Started LearnClassApplication in 10.967 seconds (process running for 11.821)
+2026-12-07T19:06:06.140+07:00  INFO 34340 --- [learnclass] [io-18080-exec-1] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-07T19:06:06.141+07:00  INFO 34340 --- [learnclass] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-07T19:06:06.142+07:00  INFO 34340 --- [learnclass] [io-18080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-12-07T19:09:03.611+07:00  INFO 34340 --- [learnclass] [io-18080-exec-6] c.learnclass.storage.FileStorageService  : Stored file stab01-reading.txt (33 bytes) as fc21bedb-2a9d-4904-8092-186c4aa553fb
+2026-12-07T19:09:04.215+07:00  INFO 34340 --- [learnclass] [io-18080-exec-6] c.learnclass.storage.FileStorageService  : Stored file STAB01_long_submission_filename_long_submission_filename_long_submission_filename_long_submission_filename_long_submission_filename_.pdf (431 bytes) as 4b9fa6ee-c34e-4924-ba4f-83e91726ad26
+2026-12-07T19:09:04.294+07:00  INFO 34340 --- [learnclass] [io-18080-exec-5] c.learnclass.storage.FileStorageService  : Stored file stab01-submission.pdf (431 bytes) as 9331d727-24e2-43ce-b219-40bf68b5163b
+2026-12-07T19:09:04.359+07:00  INFO 34340 --- [learnclass] [io-18080-exec-3] c.learnclass.storage.FileStorageService  : Stored file stab01-submission.pdf (431 bytes) as 71573615-042f-44db-811e-6b5a767cd319
+2026-12-07T20:20:49.841+07:00  WARN 34340 --- [learnclass] [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h11m30s448ms299µs100ns).

@@ -1,0 +1,62 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: ST
+    - generic: STAB01 TA
+    - generic: Teacher
+- main:
+  - heading "My Classes" [level=1]
+  - button "Create Class"
+  - 'link "SM STAB01 Main Class Created Nov 30, 2026 Code: 8IUZSO Enter"':
+    - /url: /classes/1/stream
+    - generic: SM
+    - generic: STAB01 Main Class
+    - generic: Created Nov 30, 2026
+    - generic: "Code: 8IUZSO"
+    - generic: Enter
+  - 'link "SE STAB01 Empty Class Created Nov 30, 2026 Code: R09HIR Enter"':
+    - /url: /classes/2/stream
+    - generic: SE
+    - generic: STAB01 Empty Class
+    - generic: Created Nov 30, 2026
+    - generic: "Code: R09HIR"
+    - generic: Enter
+  - 'link "ST STAB01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL Created Nov 30, 2026 Code: ZGM9KG Enter"':
+    - /url: /classes/3/stream
+    - generic: ST
+    - generic: STAB01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+    - generic: Created Nov 30, 2026
+    - generic: "Code: ZGM9KG"
+    - generic: Enter
+  - dialog "Create Class":
+    - heading "Create Class" [level=3]
+    - generic: "*"
+    - textbox "*" [active]:
+      - /placeholder: e.g. Advanced Web Development
+    - textbox:
+      - /placeholder: Brief overview of course topics...
+    - button "Cancel"
+    - button

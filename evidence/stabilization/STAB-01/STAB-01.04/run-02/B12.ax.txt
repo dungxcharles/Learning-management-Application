@@ -1,0 +1,68 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: ST
+    - generic: STAB01 TA
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB01 Main Class" [level=1]
+  - generic: "Join Code:"
+  - strong: 8IUZSO
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents":
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments" [selected]:
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Go back"
+  - heading "New assignment" [level=1]
+  - generic: Assignment Title *
+  - textbox "Assignment Title *":
+    - /placeholder: e.g. Essay on Systems Architecture
+  - generic: Instructions
+  - textbox "Instructions":
+    - /placeholder: Explain requirements, guidelines, deliverables...
+  - generic: Deadline (optional)
+  - textbox
+  - textbox
+  - generic: Attachment
+  - button "Attach":
+    - generic: Attach
+  - generic: "Supported formats: PDF, DOCX. Maximum size 10 MB."
+  - button "Cancel"
+  - button "Save Draft"

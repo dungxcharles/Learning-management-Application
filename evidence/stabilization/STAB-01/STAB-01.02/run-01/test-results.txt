@@ -1,0 +1,7 @@
+2026-12-07 20:41 (UTC+07:00)
+STAB-01.02 / GATE-STAB-01-02
+Expected: xem test task, không yêu cầu hết bug ở baseline.
+Actual: Fixture kiểm vai trò/lớp/trạng thái/tải file đúng bytes. 28/28 request kiểm chứng trả status mong đợi, score0/8/null; submittedAt<=deadline<=gradedAt cho hai bài đã chấm. Snapshot fixture-final-state.txt là trạng thái cuối; fixtures-public.json là phản hồi lúc tạo, deadline/score ở đó chưa phản ánh SQL/chấm sau đó.
+Evidence: fixture-requests.json (38 request seed), verification.json (28 request kiểm), fixture-final-state.txt, fixtures-public.json (ID seed). Không đưa private-state/token/password vào Git.
+Technical check: PASS trong phạm vi đã nêu; formal step acceptance: PENDING (ảnh setup trước thao tác thiếu).
+Không chạy backend full test suite; không chứng nhận AC sửa bug.

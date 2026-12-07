@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-07T13:38:50.1101246Z",
+  "http": [
+    {
+      "url": "http://127.0.0.1:15174/",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18080/api/v1/users/me",
+      "status": 401
+    },
+    {
+      "url": "http://127.0.0.1:15174/api/v1/users/me",
+      "status": 401
+    }
+  ],
+  "docker": "running/healthy",
+  "processes": [
+    {
+      "Id": 34340,
+      "ProcessName": "java"
+    },
+    {
+      "Id": 34000,
+      "ProcessName": "node"
+    }
+  ],
+  "sourceChanged": []
+}

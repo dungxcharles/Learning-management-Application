@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-07T13:47:49.6864883Z",
+  "ports": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18080,
+      "OwningProcess": 34340
+    },
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 5434,
+      "OwningProcess": 34924
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5434,
+      "OwningProcess": 17648
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 15174,
+      "OwningProcess": 34000
+    },
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    }
+  ],
+  "processes": [
+    {
+      "ProcessId": 34340,
+      "ExecutablePath": "C:\\Program Files\\Java\\jdk-25\\bin\\java.exe",
+      "CommandLine": "\"C:\\Program Files\\Java\\jdk-25\\bin\\java.exe\" -jar target/learnclass-backend-0.1.0-SNAPSHOT.jar"
+    },
+    {
+      "ProcessId": 34000,
+      "ExecutablePath": "C:\\Program Files\\nodejs\\node.exe",
+      "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" node_modules/vite/bin/vite.js --host 127.0.0.1 --port 15174 --strictPort"
+    }
+  ],
+  "container": "running/healthy {\"5432/tcp\":[{\"HostIp\":\"0.0.0.0\",\"HostPort\":\"5434\"},{\"HostIp\":\"::\",\"HostPort\":\"5434\"}]}",
+  "sourceChanged": []
+}

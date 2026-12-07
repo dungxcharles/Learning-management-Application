@@ -68,7 +68,11 @@ Sau khi ghi evidence, cập nhật **CURRENT.md** với trạng thái cuối phi
 
 ### Bổ sung cho các step đợt STAB
 
+Khi cần chạy ứng dụng, AI tự chuẩn bị cấu hình, khởi động đủ dịch vụ và kiểm bản local trước; sau đó dùng trình duyệt trong chat để thao tác và lấy bằng chứng theo [trình tự môi trường/browser](plans/stabilization/evidence-rules.md#0-chuẩn-bị-môi-trường-rồi-thao-tác-trên-trình-duyệt-trong-chat). Giữ tài nguyên người dùng và chỉ dùng quyền đã được cho phép.
+
 Áp dụng [quy chuẩn báo cáo từng bước](plans/stabilization/evidence-rules.md) được người dùng duyệt 07/12/2026: mỗi step/lượt có [báo cáo sáu phần](evidence/stabilization/templates/step-report.md), ảnh trước–sau và log gốc, bảng test thực tế và kết luận. Lưu tại `evidence/stabilization/<TASK>/<STEP>/run-nn/`; [nhật ký](evidence/stabilization.md) dẫn tới từng báo cáo. Lượt kiểm lại giữ số run mới, không ghi đè bằng chứng cũ.
+
+Từ mốc bổ sung [báo cáo Word](plans/stabilization/evidence-rules.md#11-file-word-báo-cáo-sau-mỗi-step), mỗi step/lượt mới có thêm `report.docx` bên cạnh `report.md`, trình bày lỗi/hiện trạng, nhúng ảnh trước–sau, các bước xử lý và kết quả test. Kiểm từng trang rồi gửi ngay trong chat link Word, ảnh đối chiếu chính và kết quả; CURRENT/evidence dẫn tới cả hai bản. Đây là điều kiện bàn giao của lượt mới, không đổi nghiệm thu lượt cũ.
 
 CURRENT cập nhật khi bắt đầu step, sau ghi nhận trước sửa, trước thao tác chạy lâu, sau test, khi chặn và cuối phiên. Ghi mã step, tiến độ test, link báo cáo, phần còn dở/tài nguyên đang chạy và một Next action. Chỉ qua bước khi đủ test, ảnh/log, báo cáo, evidence/results và CURRENT; thiếu điều kiện phải dừng hỏi rồi chờ trả lời. Bằng chứng lịch sử trước mốc duyệt giữ nguyên, không tạo ảnh hồi tố.
 

@@ -1,0 +1,191 @@
+[
+  {
+    "path": "STAB-01.01/run-02/after-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      720
+    ],
+    "sha256": "d77c7044a4ca8f669854e64f58cd7af0da1ecabbcd4414d6d21918b2a41322b0",
+    "file_modified_at": "2026-12-07T20:50:08.378891+07:00"
+  },
+  {
+    "path": "STAB-01.01/run-02/before-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      720
+    ],
+    "sha256": "95efb25bfd8ff4afc61cf897bfd2d6d60291d3d99fa2a7b106e310d2b89a93ac",
+    "file_modified_at": "2026-12-07T20:50:00.296446+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-02/after-fixed-viewport.jpg",
+    "bitmap_dimensions": [
+      937,
+      900
+    ],
+    "sha256": "0d7ed3cfbb0dc220d2d1610ff0d6170bd1673ebf6fdadabda603d819ec6733da",
+    "file_modified_at": "2026-12-07T20:52:39.280133+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-02/after-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      900
+    ],
+    "sha256": "eeb46f9b173dd7b04cd72556e5938a175cf2bbe5ff38b74efba80b90d7ab4bbf",
+    "file_modified_at": "2026-12-07T20:53:46.466855+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-02/before-initial-capture.jpg",
+    "bitmap_dimensions": [
+      470,
+      900
+    ],
+    "sha256": "1658b32e9fc3d975fc0b55bcad3598424c5a46c19ecc43087551f6efb916fdf0",
+    "file_modified_at": "2026-12-07T20:52:01.403831+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-02/before-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      900
+    ],
+    "sha256": "c7b2b9c498a9ff911715f96bdb75eeee798dfa9a01a31889c249be86535b6ccd",
+    "file_modified_at": "2026-12-07T20:53:18.279042+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-02/after-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      900
+    ],
+    "sha256": "f283746bdbc554f5cbc256a9c8c725050b5a2c2f46c790a07bed6fa56ff18663",
+    "file_modified_at": "2026-12-07T20:55:13.395421+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-02/before-live-query.jpg",
+    "bitmap_dimensions": [
+      937,
+      900
+    ],
+    "sha256": "adff04f7b92f74c6da99a5d319d7ed6a35d95e55703e56e5975cc6056193aa74",
+    "file_modified_at": "2026-12-07T20:54:07.659789+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-02/login-before.jpg",
+    "bitmap_dimensions": [
+      328,
+      628
+    ],
+    "sha256": "a4078cebfb1c3581d6b812c9add91a9431e6e389c16cb0939b7669883e46cf5c",
+    "file_modified_at": "2026-12-07T20:54:34.575407+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-02/student-login.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "e811f9486ba8c54fbbf4619fd08cc00cc3796c2d839e3954f9f269476532226b",
+    "file_modified_at": "2026-12-07T20:54:40.628449+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-02/teacher-login.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "c9be346f73356513c2a6981d34a67c0ad109d05f89680a7100a6318b69ccc31d",
+    "file_modified_at": "2026-12-07T20:55:11.359145+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/after-live-query.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "2d4515ca89fcba9d200e47ac2881248e1c2a71b3689824e859a5ca82209e8765",
+    "file_modified_at": "2026-12-07T20:57:07.441729+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B03-create-class.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "02acd3a95a2a8186612e562b86ee2bd058928d5880f4c1aa346a41e87e669aa1",
+    "file_modified_at": "2026-12-07T20:55:57.338141+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B04-upload-settled.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "a2a807c87004acfa16c023e097a38c4ce1b8624131f07184a06d952aebd1a7e2",
+    "file_modified_at": "2026-12-07T20:56:24.847557+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B04-upload.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "489b973ec274913e9b5d9619624f36f0f17166cf1d5dc4b81a87c2383322c936",
+    "file_modified_at": "2026-12-07T20:56:17.731716+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B08-class.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "f8e0e0af7851f57f3b98d54c9309a55d8eec73ca10cbb65e6c590512c7ac40ab",
+    "file_modified_at": "2026-12-07T20:56:41.406826+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B08-global.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "cc1079de1e9ac438179f6d1cf7006c07dbf39a2cfa03c30bded65a54e3ef5601",
+    "file_modified_at": "2026-12-07T20:56:32.847961+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B11-stream.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "a986f475f062174ddd1eec24af014236ae297527d0e5ffc416ed5ffb02125f42",
+    "file_modified_at": "2026-12-07T20:56:03.698026+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/B12-deadline.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "b4e170948c09f1b9d90f1efd9eb53436cdeb363927f3ea6cd9e59454811678f8",
+    "file_modified_at": "2026-12-07T20:56:54.849034+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/before-live-query.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "c9be346f73356513c2a6981d34a67c0ad109d05f89680a7100a6318b69ccc31d",
+    "file_modified_at": "2026-12-07T20:55:52.375956+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-02/NAV-notifications.jpg",
+    "bitmap_dimensions": [
+      313,
+      599
+    ],
+    "sha256": "6e6779e4089f6ec65821a71d71dbd12285f18fbdaec3aea44068b4f548312290",
+    "file_modified_at": "2026-12-07T20:57:07.044684+07:00"
+  }
+]

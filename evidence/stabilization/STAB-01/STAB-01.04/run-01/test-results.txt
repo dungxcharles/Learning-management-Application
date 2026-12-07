@@ -1,0 +1,7 @@
+2026-12-07 20:41 (UTC+07:00)
+STAB-01.04 / GATE-STAB-01-04
+Expected: xem test task, không yêu cầu hết bug ở baseline.
+Actual: 10/10 mã trong tập baseline có quan sát tái hiện; xem baseline.md cho điều kiện và phần chưa kiểm. Quan sát bug là expected của khảo sát, không phải sản phẩm hết lỗi. Các ảnh là trước sửa; không có ảnh sửa thành công.
+Evidence: baseline.md và các ảnh/AX/metadata trong thư mục này. Kiểm dữ liệu/quyền ở verification.json của step02; không thay TC UI bằng API.
+Technical check: PASS trong phạm vi đã nêu; formal step acceptance: PENDING (ảnh setup trước thao tác thiếu).
+Không chạy backend full test suite; không chứng nhận AC sửa bug.

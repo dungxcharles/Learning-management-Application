@@ -1,0 +1,7 @@
+2026-12-07 20:41 (UTC+07:00)
+STAB-01.01 / GATE-STAB-01-01
+Expected: xem test task, không yêu cầu hết bug ở baseline.
+Actual: Backend PID34340/18080; frontend PID34000/15174; Docker learnclass-postgres running/healthy tại5434. Final-runtime-check.json kiểm lại lúc20:38:50 UTC+7. Source backend/frontend không đổi.
+Evidence: runtime.json, processes.json, startup-authorization.txt, final-runtime-check.json; dev-counts-before.txt và dev-counts-after.txt giống nhau trên7 bảng (2users/1class/0 các bảng còn lại). Đây là kiểm đếm, không phải hash toàn bộ DB.
+Technical check: PASS trong phạm vi đã nêu; formal step acceptance: PENDING (ảnh setup trước thao tác thiếu).
+Không chạy backend full test suite; không chứng nhận AC sửa bug.

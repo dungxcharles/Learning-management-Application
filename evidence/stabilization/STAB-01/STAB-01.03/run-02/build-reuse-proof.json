@@ -1,0 +1,15 @@
+{
+  "application_sources_unchanged": true,
+  "jar_matches_packaged_build": true,
+  "jar_sha256": "7354b86b142881238b869c724d418b1141460b43a7cc914fbf25c76866dcac44",
+  "head": "e556efb26bc053382edc2e1c10de9619c04d2c7c",
+  "build_backend_log": "../run-01/backend-package.txt",
+  "build_frontend_log": "../run-01/frontend-build.txt",
+  "backend_tests": "skipped by package in run-01; not claiming full suite PASS",
+  "frontend_modules": 180,
+  "build_log_sha256": {
+    "backend-package.txt": "cb41402a098a89296c90a4762cad56894dfae091ea51450ea1f62bf727594b4c",
+    "frontend-build.txt": "2244df8f6489aeddd8434557c4a5780548d7a50937c6073f0e413920d4dff729"
+  },
+  "reason": "Cùng HEAD, app diff rỗng từ run-01 tới run-02, binary hash không đổi; giữ app PID hiện tại thay vì rebuild/restart trùng."
+}

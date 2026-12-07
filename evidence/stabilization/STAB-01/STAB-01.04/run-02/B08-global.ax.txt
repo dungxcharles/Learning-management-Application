@@ -1,0 +1,39 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes" [active]:
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: ST
+    - generic: STAB01 TA
+    - generic: Teacher
+- main:
+  - heading "Quizzes" [level=1]
+  - generic: Quizzes across all your classes.
+  - generic: Filter by class
+  - combobox "Filter by class":
+    - option "All classes" [selected]
+  - status:
+    - paragraph: No quizzes found across your classes.
+    - link "Go to Classes":
+      - /url: /classes

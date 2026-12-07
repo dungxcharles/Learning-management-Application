@@ -1,0 +1,45 @@
+Browser tab: 3, Title: "STAB01 Main Class — LearnClass", URL: "http://127.0.0.1:15174/classes/1/quizzes".
+1 AXWebArea STAB01 Main Class — LearnClass, URL: 127.0.0.1:15174/classes/1/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15174/home
+			5 container
+				6 link Description: Home, Value: 127.0.0.1:15174/home
+				7 link Description: Classes, Value: 127.0.0.1:15174/classes
+				8 link Description: Documents, Value: 127.0.0.1:15174/documents
+				9 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				10 link Description: Results, Value: 127.0.0.1:15174/results
+			11 link Description: Profile, Value: 127.0.0.1:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: 127.0.0.1:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB01 Main Class, Value: 1
+				19 text STAB01 Main Class
+			20 text Join Code: 8IUZSO
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selectable, settable, boolean) Documents, Value: 0
+				28 tab (selected, settable, boolean) Quizzes, Value: 1
+				29 tab (selectable, settable, boolean) Assignments, Value: 0
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 heading Quizzes, Value: 1
+				33 text Quizzes
+			34 button Create Quiz
+			35 text STAB01 Quiz published Published 1  questions • 10 mins • Deadline: 09/12/2026 19:09 • 0  attempts
+			36 button Results
+			37 button Edit Quiz: STAB01 Quiz published
+			38 button Delete Quiz: STAB01 Quiz published
+			39 text STAB01 Quiz draft Draft 0  questions • 10 mins • Deadline: 09/12/2026 19:09 • 0  attempts
+			40 button Results
+			41 button Edit Quiz: STAB01 Quiz draft
+			42 button Delete Quiz: STAB01 Quiz draft
+
+The focused UI element is 28 tab (selected, settable, boolean) Quizzes, Value: 1

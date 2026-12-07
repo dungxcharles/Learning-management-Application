@@ -14,7 +14,7 @@ Thứ tự mặc định: STAB-00 → 01 → 02 → 03 → 04 → 05 → 06 → 
 
 Mỗi step có mã và phép kiểm trong file task. Mỗi task có một file test với danh sách GATE bắt buộc. Đủ tất cả GATE, mọi biến thể TC trong phạm vi và test hồi quy đã xác định đều Đạt, có actual/evidence đúng source/build thì mới được qua task. Chặng chỉ đạt khi mọi task của chặng đạt. Đợt chỉ đạt sau STAB-12 với đủ 43 TC và 20 AC. Kết quả cũ chỉ dùng lại khi chứng minh cùng source/build và phần liên quan không đổi; thay đổi liên quan phải kiểm lại.
 
-Mọi step thực hiện từ mốc duyệt 07/12/2026 còn phải đủ [quy chuẩn báo cáo, ảnh trước–sau và CURRENT](evidence-rules.md): report.md theo từng step/lượt, ảnh/log thực, nhật ký evidence, kết quả và CURRENT đã cập nhật. Đạt test nhưng thiếu bàn giao thì chưa được qua step. Dùng [mẫu sáu phần](../../evidence/stabilization/templates/step-report.md); không tạo ảnh hồi tố cho các lượt cũ.
+Mọi step thực hiện từ mốc duyệt 07/12/2026 còn phải đủ [quy chuẩn báo cáo, ảnh trước–sau và CURRENT](evidence-rules.md): report.md theo từng step/lượt, ảnh/log thực, nhật ký evidence, kết quả và CURRENT đã cập nhật. Từ mốc bổ sung [báo cáo Word sau mỗi step](evidence-rules.md#11-file-word-báo-cáo-sau-mỗi-step), có thêm report.docx cùng thư mục, nhúng ảnh trước–sau, ghi các bước xử lý/kết quả, kiểm từng trang rồi gửi link và ảnh chính ngay trong chat. Đạt test nhưng thiếu bàn giao thì chưa được qua step. Dùng [mẫu sáu phần](../../evidence/stabilization/templates/step-report.md); không tạo ảnh hồi tố hoặc thay trạng thái lượt cũ chỉ vì quy chuẩn mới.
 
 Không đạt, Chưa chạy hoặc skipped trong tập bắt buộc đều chặn việc qua step/task. Không dùng N/A, giảm expected, xóa test, mock dữ liệu nghiệm thu hoặc số PASS lịch sử để vượt gate. Nếu cần thay đổi tập test do phạm vi, dừng để người giao việc chốt bằng yêu cầu mới; không tự đổi tập rồi đánh dấu đạt.
 
@@ -47,6 +47,8 @@ Chờ câu trả lời rõ ràng trước khi chạy tiếp step bị chặn ho�
 Những lựa chọn triển khai thông thường đã nằm trong spec/phạm vi và không gây chặn được xử lý trong step; không cần hỏi lại yêu cầu đã chốt. Hợp đồng dùng chung cần người phụ trách chốt theo AGENTS trước code phụ thuộc; trình phương án cụ thể có thể review.
 
 ## 4. Test và bằng chứng
+
+Với phần việc cần chạy ứng dụng, thực hiện [trình tự chuẩn bị môi trường và browser trong chat](evidence-rules.md#0-chuẩn-bị-môi-trường-rồi-thao-tác-trên-trình-duyệt-trong-chat): xác minh cấu hình/tài nguyên → tự khởi động đủ database/backend/frontend và phụ thuộc cần thiết → kiểm đường chạy local → thao tác và lấy bằng chứng bằng trình duyệt trong chat → sửa và kiểm lại. Lưu hiện trạng cấu hình trước khi đổi; ảnh UI trước sửa lấy sau khi môi trường sẵn sàng. Dùng quyền đã được cho phép, giữ dữ liệu/server người dùng, không tự chuyển Full Access hay desktop. Quy trình này không miễn GATE, ảnh trước–sau hoặc điều kiện dừng hỏi.
 
 43 TC trong `docs/tests/stabilization/cases.md` là kịch bản sản phẩm. GATE theo task tách rõ kiểm tài liệu, schema/harness, backend, shell và browser; không biến một gate thành PASS cho TC tích hợp chưa chạy. Đặc biệt STAB-06 chưa chốt producer/endpoint, STAB-07 chưa chốt trang toàn cục/Notifications, STAB-10 chưa chốt click/layout UI.
 

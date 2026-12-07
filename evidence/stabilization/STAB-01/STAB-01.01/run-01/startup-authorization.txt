@@ -1,0 +1,3 @@
+User approved narrowly scoped Docker, Java/Maven, Node commands on 2026-12-07. Browser local only; no native desktop automation. User instructed database/backend/frontend bootstrap before browser evidence; no gate is automatically passed by bootstrap.
+HEAD e556efb26bc053382edc2e1c10de9619c04d2c7c
+Docker 28.4.0, learnclass-postgres stopped with existing port5434 mapping. Windows PostgreSQL port5432 PID7788 must be kept.

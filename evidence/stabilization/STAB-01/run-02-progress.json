@@ -1,0 +1,26 @@
+{
+  "1": {
+    "gate": "GATE-STAB-01-01",
+    "status": "PASS",
+    "closed_at": "2026-12-07 20:51 (UTC+07:00)",
+    "report": "evidence/stabilization/STAB-01/STAB-01.01/run-02/report.md"
+  },
+  "2": {
+    "gate": "GATE-STAB-01-02",
+    "status": "PASS",
+    "closed_at": "2026-12-07 20:54 (UTC+07:00)",
+    "report": "evidence/stabilization/STAB-01/STAB-01.02/run-02/report.md"
+  },
+  "3": {
+    "gate": "GATE-STAB-01-03",
+    "status": "PASS",
+    "closed_at": "2026-12-07 20:55 (UTC+07:00)",
+    "report": "evidence/stabilization/STAB-01/STAB-01.03/run-02/report.md"
+  },
+  "4": {
+    "gate": "GATE-STAB-01-04",
+    "status": "PASS",
+    "closed_at": "2026-12-07 20:57 (UTC+07:00)",
+    "report": "evidence/stabilization/STAB-01/STAB-01.04/run-02/report.md"
+  }
+}

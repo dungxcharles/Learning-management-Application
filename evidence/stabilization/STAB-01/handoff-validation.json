@@ -1,0 +1,23 @@
+{
+  "reports_with_six_parts": 4,
+  "missing_evidence_links": 0,
+  "password_or_token_matches": 0,
+  "current_next_action_count": 1,
+  "application_source_changes": [],
+  "image_count": 32,
+  "authoritative_b13_bitmap_dimensions": {
+    "CSS768": [
+      753,
+      956
+    ],
+    "CSS1105": [
+      1105,
+      900
+    ],
+    "CSS1920": [
+      1920,
+      900
+    ]
+  },
+  "note": "Kiểm cấu trúc hồ sơ; không thay nghiệm thu thiếu ảnh setup trước thao tác. Runtime cuối được lưu riêng."
+}

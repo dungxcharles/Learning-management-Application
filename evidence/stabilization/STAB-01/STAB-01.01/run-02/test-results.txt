@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-07 20:51 (UTC+07:00)",
+  "gate": "GATE-STAB-01-01",
+  "expected": "Đúng branch/HEAD/binary/PID/cổng/DB; không thay nhánh/source, giữ tài nguyên người dùng.",
+  "actual": "HEAD e556efb trên feat/stabilization-navigation; source app không đổi; JAR SHA256 trùng run-01. Java PID34340/18080, Node PID34000/15174; Docker5434 healthy, volume cũ giữ nguyên; Windows PostgreSQL5432/PID7788 giữ. Dev DB trước/sau cùng 2user/1class/0 các bảng được đếm khác.",
+  "status": "PASS",
+  "evidence": [
+    "before-live-query.json",
+    "before-live-query.jpg",
+    "after-live-query.json",
+    "after-live-query.jpg"
+  ],
+  "scope": "setup/baseline only; no product bug fixed"
+}

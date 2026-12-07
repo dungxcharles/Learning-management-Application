@@ -1,0 +1,19 @@
+[
+  {
+    "documentWidth": 753,
+    "viewportHeight": 900,
+    "viewportWidth": 768,
+    "file": "B13-fullpage-768.jpg"
+  },
+  {
+    "documentWidth": 1105,
+    "viewportHeight": 900,
+    "viewportWidth": 1105,
+    "file": "B13-fullpage-1105.jpg"
+  },
+  {
+    "viewportWidth": 1920,
+    "viewportHeight": 900,
+    "file": "B13-fullpage-1920.jpg"
+  }
+]

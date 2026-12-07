@@ -1,0 +1,12 @@
+[
+  {
+    "ProcessId": 34340,
+    "ExecutablePath": "C:\\Program Files\\Java\\jdk-25\\bin\\java.exe",
+    "CommandLine": "\"C:\\Program Files\\Java\\jdk-25\\bin\\java.exe\" -jar target/learnclass-backend-0.1.0-SNAPSHOT.jar"
+  },
+  {
+    "ProcessId": 34000,
+    "ExecutablePath": "C:\\Program Files\\nodejs\\node.exe",
+    "CommandLine": "\"C:\\Program Files\\nodejs\\node.exe\" node_modules/vite/bin/vite.js --host 127.0.0.1 --port 15174 --strictPort"
+  }
+]

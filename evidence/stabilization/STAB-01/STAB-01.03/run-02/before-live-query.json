@@ -1,0 +1,24 @@
+{
+  "tool": "LearnClass local read-only diagnostic endpoint; not a product feature",
+  "observed_at_utc": "2026-12-07T13:54:05.486029+00:00",
+  "mode": "Live commands/queries executed on this HTTP request. No database writes.",
+  "frontend": {
+    "url": "http://127.0.0.1:15174/",
+    "status": 200
+  },
+  "backend_unauthenticated": {
+    "url": "http://127.0.0.1:18080/api/v1/users/me",
+    "status": 401
+  },
+  "proxy_unauthenticated": {
+    "url": "http://127.0.0.1:15174/api/v1/users/me",
+    "status": 401
+  },
+  "database": "learnclass_stab_20261207",
+  "database_port": 5434,
+  "backend_port": 18080,
+  "frontend_port": 15174,
+  "jar_sha256": "7354b86b142881238b869c724d418b1141460b43a7cc914fbf25c76866dcac44",
+  "build_policy": "Reuse successful run-01 builds only if source diff is empty and JAR/source hashes match; package used skipTests.",
+  "phase": "before"
+}

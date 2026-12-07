@@ -1,0 +1,20 @@
+[
+  {
+    "target": "frontend",
+    "url": "http://127.0.0.1:15174/",
+    "status": 200,
+    "content_type": "text/html"
+  },
+  {
+    "target": "backend",
+    "url": "http://127.0.0.1:18080/api/v1/users/me",
+    "status": 401,
+    "body": "{\"timestamp\":\"2026-12-07T12:06:06.160269800Z\",\"status\":401,\"errorCode\":\"UNAUTHORIZED\",\"message\":\"Phi\u00ean kh\u00f4ng h\u1ee3p l\u1ec7 ho\u1eb7c \u0111\u00e3 h\u1ebft h\u1ea1n\",\"fieldErrors\":null}"
+  },
+  {
+    "target": "proxy",
+    "url": "http://127.0.0.1:15174/api/v1/users/me",
+    "status": 401,
+    "body": "{\"timestamp\":\"2026-12-07T12:06:07.374366Z\",\"status\":401,\"errorCode\":\"UNAUTHORIZED\",\"message\":\"Phi\u00ean kh\u00f4ng h\u1ee3p l\u1ec7 ho\u1eb7c \u0111\u00e3 h\u1ebft h\u1ea1n\",\"fieldErrors\":null}"
+  }
+]

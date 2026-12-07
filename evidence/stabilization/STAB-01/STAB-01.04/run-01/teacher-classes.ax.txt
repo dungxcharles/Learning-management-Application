@@ -1,0 +1,25 @@
+Browser tab: 3, Title: "Classes — LearnClass", URL: "http://127.0.0.1:15174/classes".
+1 AXWebArea Classes — LearnClass, URL: 127.0.0.1:15174/classes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15174/home
+			5 container
+				6 link Description: Home, Value: 127.0.0.1:15174/home
+				7 link Description: Classes, Value: 127.0.0.1:15174/classes
+				8 link Description: Documents, Value: 127.0.0.1:15174/documents
+				9 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				10 link Description: Results, Value: 127.0.0.1:15174/results
+			11 link Description: Profile, Value: 127.0.0.1:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: 127.0.0.1:15174/profile
+		16 container
+			17 heading My Classes, Value: 1
+				18 text My Classes
+			19 button Create Class
+			20 link Description: SM STAB01 Main Class Created Nov 30, 2026 Code: 8IUZSO Enter, Value: 127.0.0.1:15174/classes/1/stream
+			21 link Description: SE STAB01 Empty Class Created Nov 30, 2026 Code: R09HIR Enter, Value: 127.0.0.1:15174/classes/2/stream
+			22 link Value: 127.0.0.1:15174/classes/3/stream, Description: ST STAB01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL Created Nov 30, 2026 Code: ZGM9KG Enter
+
+The focused UI element is 1 AXWebArea Classes — LearnClass, URL: 127.0.0.1:15174/classes

@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-07 20:55 (UTC+07:00)",
+  "gate": "GATE-STAB-01-03",
+  "expected": "Build FE/packageBE thành công đúng source, server/proxy dùng đúng DB/cổng riêng, login account thử vào vùng riêng, giữ server người dùng.",
+  "actual": "Frontend200; backend và proxy401 lúc chưa login đúng expected. Browser đăng nhập Teacher và Student thật, vào Classes và đọc dữ liệu đúng vai trò. Tái sử dụng build/package thành công run-01 theo cùng HEAD, app source không đổi và JAR hash trùng; không chạy suite BE (package gốc skipTests).",
+  "status": "PASS",
+  "evidence": [
+    "before-live-query.json",
+    "before-live-query.jpg",
+    "after-live-query.json",
+    "after-live-query.jpg"
+  ],
+  "scope": "setup/baseline only; no product bug fixed"
+}

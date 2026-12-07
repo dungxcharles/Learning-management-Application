@@ -1,0 +1,7 @@
+2026-12-07 20:41 (UTC+07:00)
+STAB-01.03 / GATE-STAB-01-03
+Expected: xem test task, không yêu cầu hết bug ở baseline.
+Actual: Frontend200; /api/v1/users/me trực tiếp và qua proxy401 khi chưa login đúng mong đợi. Đã login TA/S1 qua browser, trang private hiện dữ liệu đúng vai trò. Không chạy backend unit/integration suite trong lệnh package skipTests.
+Evidence: backend-package.txt, frontend-build.txt, backend-startup-sanitized.txt, frontend.out.txt, http-startup.json; kiểm runtime cuối tại step01. JAR SHA2567354B86B142881238B869C724D418B1141460B43A7CC914FBF25C76866DCAC44.
+Technical check: PASS trong phạm vi đã nêu; formal step acceptance: PENDING (ảnh setup trước thao tác thiếu).
+Không chạy backend full test suite; không chứng nhận AC sửa bug.

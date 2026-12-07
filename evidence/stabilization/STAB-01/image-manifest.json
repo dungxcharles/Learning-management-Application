@@ -1,0 +1,322 @@
+[
+  {
+    "path": "STAB-01.01/run-01/after-login-classes.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "7f480c7fba90c10f9df2a32bf70b827930df947932359e005a148f166ea8ae75",
+    "file_modified_at": "2026-12-07T20:22:29.474514+07:00"
+  },
+  {
+    "path": "STAB-01.01/run-01/before-login.jpg",
+    "bitmap_dimensions": [
+      496,
+      660
+    ],
+    "format": "JPEG",
+    "sha256": "8b9e04868a30386732cbd3ed99ece67c56268643c7a33d1c4114b5fb52e22fee",
+    "file_modified_at": "2026-12-07T19:06:47.055025+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-01/student-assignments.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "f9458f8fae961fe6f4e3f4d9f5559d6a8ee597a1da789afc1bd63f0e3d0983fc",
+    "file_modified_at": "2026-12-07T20:26:05.228288+07:00"
+  },
+  {
+    "path": "STAB-01.02/run-01/student-fixtures.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "e7fb0b602794f2f283a2c0c60169bec9fea2d5297d9af8cbc1555f22094e929a",
+    "file_modified_at": "2026-12-07T20:25:50.355141+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-01/final-live-app.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "3782c4633b4264d468273c6b8d5ad2484d699e46e52e7482b8f5cdaa1a551285",
+    "file_modified_at": "2026-12-07T20:31:13.695328+07:00"
+  },
+  {
+    "path": "STAB-01.03/run-01/verified-live-app.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "29310cccbb90c769bf695a398c4f88a7d5a38b3194ee4590fe146b10071fe31e",
+    "file_modified_at": "2026-12-07T20:27:03.773226+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B01-after-redirect.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "87854140588c2db3a53a0f29d01546ffde69aa658008b3c50f689b365635102f",
+    "file_modified_at": "2026-12-07T20:22:12.706003+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B01-after-submit.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "44306734d24bb99aa1aeb526c65098276a6dcaa218535ac5409907c43752fe89",
+    "file_modified_at": "2026-12-07T20:22:03.151151+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B01-before-submit.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "250f12d5eb413a568ab6ccafda7028e0b2d9c432727d56c821ba542e58d3a519",
+    "file_modified_at": "2026-12-07T20:21:57.709671+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B02-after-register.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "2e5494b45ba6eced060f2a2178f85bebd9f2bbc61f610d060c9348a5a6de2973",
+    "file_modified_at": "2026-12-07T20:25:26.532229+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B02-before-register.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "1c91ea3228137bb3ab989ecc9f05ab0ceaae020c7d486d617175c9a0c73f2a20",
+    "file_modified_at": "2026-12-07T20:24:47.462972+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B03-create-class.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "482c969f89a163bdf4344f91df106d0a1bdf3e79986fd995310ca67d19ff561b",
+    "file_modified_at": "2026-12-07T20:22:29.962167+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B04-upload-form.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "dacb86d44cba39bbb5d6be5bffe2866ab573d5507e63cb08f636ec460de41012",
+    "file_modified_at": "2026-12-07T20:23:09.016805+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B05-after-menu.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "69f947f790f6101d6d64d5e6ea12373571b4488198d1b55a9ec5fd7b81e0d018",
+    "file_modified_at": "2026-12-07T20:23:01.702073+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B05-before-menu.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "25216c35dcb1054f6cf463768e941f42be5bd28556b25094573a794db42da452",
+    "file_modified_at": "2026-12-07T20:23:01.316211+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B06-classes-1105.jpg",
+    "bitmap_dimensions": [
+      1105,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "e2dc15092dace8a5cf6da073786d603aaf58221292abf814f8c319a01bb4f4db",
+    "file_modified_at": "2026-12-07T20:22:41.793437+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B06-classes-768.jpg",
+    "bitmap_dimensions": [
+      753,
+      882
+    ],
+    "format": "JPEG",
+    "sha256": "21a9195e326aac5cb86bebc234cabfceaa9f431456055e84eb3eed223e83cfd8",
+    "file_modified_at": "2026-12-07T20:22:41.637426+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B06-student-768-verified.jpg",
+    "bitmap_dimensions": [
+      753,
+      882
+    ],
+    "format": "JPEG",
+    "sha256": "9684e1a94663f23324733271c51d7d6ae55e9a4f17ac336a134c98e04f88f4d4",
+    "file_modified_at": "2026-12-07T20:25:50.495086+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B08-class-quizzes-real.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "dad021042be01df8a410540f2eb96f5bcd746d01ecaecc16873b750b5072e43f",
+    "file_modified_at": "2026-12-07T20:30:10.960866+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B08-global-quizzes.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "a0140c03eee36b84ba32a0b47b1926d0097410f285f4cb413ed01f0a06a3281f",
+    "file_modified_at": "2026-12-07T20:24:20.441782+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B11-stream-with-real-data.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "64075329083c93a8db360d3e8b75fe7119b446280c6745b682d739cb82091791",
+    "file_modified_at": "2026-12-07T20:22:55.913886+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B12-assignment-deadline.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "d56cbb3ba0d5a666e642bff791d217ba65f7c36d1e969c2e8217c3732a0d1986",
+    "file_modified_at": "2026-12-07T20:23:25.820400+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-fullpage-1105.jpg",
+    "bitmap_dimensions": [
+      1105,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "c8745849bc4bc2df02a7d65bbb77829b80539bb53eded34a3cb328cd4cfc1c52",
+    "file_modified_at": "2026-12-07T20:30:56.434081+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-fullpage-1920.jpg",
+    "bitmap_dimensions": [
+      1920,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "c726ac7be9262974db107eaae76d2457a9ea5b38f4e4581439d8c1ea49cb9dba",
+    "file_modified_at": "2026-12-07T20:30:18.195690+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-fullpage-768.jpg",
+    "bitmap_dimensions": [
+      753,
+      956
+    ],
+    "format": "JPEG",
+    "sha256": "14327ff3cb879cf12c4763099adda46f54e2e5f6bccc8b9314dec2bf51859779",
+    "file_modified_at": "2026-12-07T20:30:56.334302+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-1105-verified.jpg",
+    "bitmap_dimensions": [
+      1105,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "616221bbd8f90dd5ced5f5f38816de0adf4c8ec0514f42e000f1987bcb09bc69",
+    "file_modified_at": "2026-12-07T20:24:11.197958+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-1105.jpg",
+    "bitmap_dimensions": [
+      768,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "af5bbd0e1240f4ea4e18761dc7ea756837f37af654858c8eede7fe9a6c583e2d",
+    "file_modified_at": "2026-12-07T20:23:51.337247+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-1920-verified.jpg",
+    "bitmap_dimensions": [
+      1105,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "65ce490c2ea6bfd357816c1217cc90ad8ae47680f18b727432ea05548118894d",
+    "file_modified_at": "2026-12-07T20:24:11.337849+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-1920.jpg",
+    "bitmap_dimensions": [
+      1105,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "4da5e0cb73f71e117f72a5baae1d815ddae3b9d6d3b9ff49d03bcda872cd78e3",
+    "file_modified_at": "2026-12-07T20:23:51.383693+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-768-verified.jpg",
+    "bitmap_dimensions": [
+      753,
+      882
+    ],
+    "format": "JPEG",
+    "sha256": "0406101c4d9884847f968266f16870f80fdd5db6f2f1453a36f3d939e086e5bb",
+    "file_modified_at": "2026-12-07T20:24:11.122336+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/B13-submissions-768.jpg",
+    "bitmap_dimensions": [
+      753,
+      529
+    ],
+    "format": "JPEG",
+    "sha256": "ac757a831cd79963eebffa9b3a577bdeb6da94190fbc87788c9ff726a53118f3",
+    "file_modified_at": "2026-12-07T20:23:51.249382+07:00"
+  },
+  {
+    "path": "STAB-01.04/run-01/NAV-notifications-before.jpg",
+    "bitmap_dimensions": [
+      1280,
+      900
+    ],
+    "format": "JPEG",
+    "sha256": "124dcc80bb99cb1cb1e5bb01c37224b55e7c800b361713c0a367f41931ded22b",
+    "file_modified_at": "2026-12-07T20:24:20.879107+07:00"
+  }
+]

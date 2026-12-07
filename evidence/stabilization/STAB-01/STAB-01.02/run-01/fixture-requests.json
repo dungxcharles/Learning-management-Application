@@ -1,0 +1,268 @@
+[
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "actor": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "actor": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "actor": "tb",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "actor": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "actor": "s2",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "actor": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "actor": "s3",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/documents",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/quizzes",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/quizzes",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "PUT",
+    "path": "/quizzes/2/questions",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/quizzes/2/publish",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/assignments",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/assignments",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/2/publish",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/assignments",
+    "actor": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/3/publish",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/2/submission",
+    "actor": "s1",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/2/submission",
+    "actor": "s2",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/3/submission",
+    "actor": "s1",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "GET",
+    "path": "/submissions/1/download",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "PUT",
+    "path": "/submissions/1/grade",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/submissions/2/download",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "PUT",
+    "path": "/submissions/2/grade",
+    "actor": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "actor": "snew",
+    "expected": 200,
+    "actual": 200
+  }
+]

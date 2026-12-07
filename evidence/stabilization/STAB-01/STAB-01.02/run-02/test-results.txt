@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-07 20:54 (UTC+07:00)",
+  "gate": "GATE-STAB-01-02",
+  "expected": "DB thử UTF8 riêng, fixture đủ vai trò/lớp/trạng thái/thời gian/tên dài/score null0/8; ID và kế hoạch dọn rõ, không reset DB người dùng.",
+  "actual": "DB learnclass_stab_20261207 UTF8/11bảng; 6user,4class,1Document,2Quiz,3Assignment,3Submission,0Attempt; tên lớp150ký tự, file dài hợp lệ, score0/8/null. 28/28 request khớp status; kiểm membership/quyền, tải bytes đúng và mốc nộp/hạn/chấm hợp lệ. Không seed/reset hoặc sửa fixture trong lượt này.",
+  "status": "PASS",
+  "evidence": [
+    "before-live-query.json",
+    "before-live-query.jpg",
+    "after-live-query.json",
+    "after-live-query.jpg"
+  ],
+  "scope": "setup/baseline only; no product bug fixed"
+}

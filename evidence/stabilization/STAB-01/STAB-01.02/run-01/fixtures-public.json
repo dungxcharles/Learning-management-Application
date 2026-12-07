@@ -1,0 +1,192 @@
+{
+  "classes": {
+    "main": {
+      "id": 1,
+      "name": "STAB01 Main Class",
+      "description": "Isolated STAB-01 fixture",
+      "joinCode": "8IUZSO",
+      "teacherId": 1,
+      "createdAt": "2026-12-07T12:09:03.203752900Z"
+    },
+    "empty": {
+      "id": 2,
+      "name": "STAB01 Empty Class",
+      "description": "Isolated STAB-01 fixture",
+      "joinCode": "R09HIR",
+      "teacherId": 1,
+      "createdAt": "2026-12-07T12:09:03.256987Z"
+    },
+    "long": {
+      "id": 3,
+      "name": "STAB01LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+      "description": "Isolated STAB-01 fixture",
+      "joinCode": "ZGM9KG",
+      "teacherId": 1,
+      "createdAt": "2026-12-07T12:09:03.284746900Z"
+    },
+    "other": {
+      "id": 4,
+      "name": "STAB01 Other Teacher",
+      "description": "Isolated STAB-01 fixture",
+      "joinCode": "R9FLEB",
+      "teacherId": 2,
+      "createdAt": "2026-12-07T12:09:03.312063700Z"
+    }
+  },
+  "assignments": {
+    "draft": {
+      "id": 1,
+      "classId": 1,
+      "title": "STAB01 Assignment draft",
+      "instructions": "Read and submit the fixture PDF.",
+      "status": "DRAFT",
+      "deadline": "2026-12-09T12:09:00.552372Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-07T12:09:03.966331600Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-07T12:09:03.974006600Z"
+    },
+    "closed": {
+      "id": 2,
+      "classId": 1,
+      "title": "STAB01 Assignment closed",
+      "instructions": "Read and submit the fixture PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-09T12:09:00.552372Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-07T12:09:04.024338Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-07T12:09:04.069212200Z"
+    },
+    "open": {
+      "id": 3,
+      "classId": 1,
+      "title": "STAB01 Assignment open",
+      "instructions": "Read and submit the fixture PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-09T12:09:00.552372Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-07T12:09:04.104055Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-07T12:09:04.141635500Z"
+    }
+  },
+  "quizzes": {
+    "draft": {
+      "id": 1,
+      "classId": 1,
+      "title": "STAB01 Quiz draft",
+      "description": "Actual API fixture",
+      "status": "DRAFT",
+      "deadline": "2026-12-09T12:09:00.552372Z",
+      "timeLimit": 10,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 0,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-07T12:09:03.681160800Z",
+      "createdAt": "2026-12-07T12:09:03.669120900Z"
+    },
+    "published": {
+      "id": 2,
+      "classId": 1,
+      "title": "STAB01 Quiz published",
+      "description": "Actual API fixture",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-09T12:09:00.552372Z",
+      "timeLimit": 10,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-07T12:09:03.921135300Z",
+      "createdAt": "2026-12-07T12:09:03.740775Z"
+    }
+  },
+  "document": {
+    "id": 1,
+    "classId": 1,
+    "title": "STAB01 Single Document",
+    "description": "One-row menu baseline",
+    "originalFileName": "stab01-reading.txt",
+    "fileType": "TXT",
+    "contentType": "text/plain",
+    "fileSize": 33,
+    "createdAt": "2026-12-07T12:09:03.614707200Z",
+    "updatedAt": "2026-12-07T12:09:03.614707200Z"
+  },
+  "submissions": {
+    "zero": {
+      "id": 1,
+      "originalFileName": "STAB01_long_submission_filename_long_submission_filename_long_submission_filename_long_submission_filename_long_submission_filename_.pdf",
+      "submittedAt": "2026-12-07T12:09:04.179289Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    },
+    "eight": {
+      "id": 2,
+      "originalFileName": "stab01-submission.pdf",
+      "submittedAt": "2026-12-07T12:09:04.271034Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    },
+    "ungraded": {
+      "id": 3,
+      "originalFileName": "stab01-submission.pdf",
+      "submittedAt": "2026-12-07T12:09:04.334263Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  },
+  "accounts": {
+    "ta": {
+      "username": "stab01_ta",
+      "id": 1,
+      "role": "TEACHER"
+    },
+    "tb": {
+      "username": "stab01_tb",
+      "id": 2,
+      "role": "TEACHER"
+    },
+    "s1": {
+      "username": "stab01_s1",
+      "id": 3,
+      "role": "STUDENT"
+    },
+    "s2": {
+      "username": "stab01_s2",
+      "id": 4,
+      "role": "STUDENT"
+    },
+    "s3": {
+      "username": "stab01_s3",
+      "id": 5,
+      "role": "STUDENT"
+    },
+    "snew": {
+      "username": "stab01_snew",
+      "id": 6,
+      "role": "STUDENT"
+    }
+  }
+}

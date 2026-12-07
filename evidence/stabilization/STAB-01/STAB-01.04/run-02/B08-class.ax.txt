@@ -1,0 +1,77 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: ST
+    - generic: STAB01 TA
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB01 Main Class" [level=1]
+  - generic: "Join Code:"
+  - strong: 8IUZSO
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents":
+      - generic: Documents
+    - tab "Quizzes" [active] [selected]:
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - heading "Quizzes" [level=1]
+  - button "Create Quiz"
+  - generic: STAB01 Quiz published
+  - generic: Published
+  - generic: 1 questions
+  - generic: •
+  - generic: 10 mins
+  - generic: •
+  - generic: "Deadline: 09/12/2026 19:09"
+  - generic: •
+  - generic: 0 attempts
+  - button "Results"
+  - 'button "Edit Quiz: STAB01 Quiz published"'
+  - 'button "Delete Quiz: STAB01 Quiz published"'
+  - generic: STAB01 Quiz draft
+  - generic: Draft
+  - generic: 0 questions
+  - generic: •
+  - generic: 10 mins
+  - generic: •
+  - generic: "Deadline: 09/12/2026 19:09"
+  - generic: •
+  - generic: 0 attempts
+  - button "Results"
+  - 'button "Edit Quiz: STAB01 Quiz draft"'
+  - 'button "Delete Quiz: STAB01 Quiz draft"'

@@ -94,3 +94,82 @@
 - Kết nối GitLab trong môi trường hạn chế lúc đầu lỗi DNS; kết nối được cấp quyền cho thao tác Git theo yêu cầu người dùng đã thành công. Không đổi URL remote, không force push, không tạo merge request/merge.
 - CURRENT và mục bằng chứng Git này được lưu tiếp bằng commit bàn giao trên cùng nhánh; kiểm HEAD/remote sau push cuối để xác nhận bản mới nhất. Đây là cập nhật bàn giao, không chạy lại test ứng dụng.
 - **Next action:** chờ giao triển khai STAB-01.01; giữ các điều kiện test/ảnh/báo cáo/CURRENT đã duyệt. 43 TC sản phẩm và STAB-01..12 vẫn Chưa chạy.
+
+<a id="stab-01-run-20261207"></a>
+## 2026-12-07 20:41 (UTC+07:00) — STAB-01: đã chạy local, khảo sát; chưa chốt hồ sơ
+
+- Nhánh/HEAD: feat/stabilization-navigation / e556efb26bc053382edc2e1c10de9619c04d2c7c; phạm vi setup/baseline theo yêu cầu người dùng, không sửa source/API/schema/spec. Không commit/push.
+- Người dùng cho phép lệnh Docker/Java/Maven/Node cần thiết và yêu cầu tự bootstrap trước browser. Đã dùng lệnh theo phạm vi và browser local; không Full Access/native desktop.
+- [Báo cáo tổng và4 báo cáo step](stabilization/STAB-01/README.md): build FE/package BE thành công (BE skipTests), runtime200/401 đúng, DB riêng UTF8/11 bảng,6 account/4 class/1 document/2 quiz/3 assignment/3 submission,28 API kiểm chứng đúng expected;10 bug và NAV được ghi baseline có ảnh thật.
+- Kết quả kiểm kỹ thuật4/4; thiếu ảnh trước bootstrap/setup tại01/02/03 nên chưa chốt step/task theo quy chuẩn. 0/4 GATE chốt, TC-BASE đã thực hiện nội dung nhưng chưa nghiệm thu hồ sơ.42 TC tính năng/20 AC chưa chạy/chưa nghiệm thu; tái hiện10 bug không phải sửa thành công.
+- Đã ghi rõ helper Assignment-late sai kỳ vọng ban đầu, SQL alias lỗi và sửa mốc Deadline chỉ trên fixture, các ảnhB13crop không làm bằng chứng chính; không đổi spec/expected sản phẩm. Log an toàn được giữ cạnh report, secret ở local ignored.
+- Bản chạy giữ http://127.0.0.1:15174/; backend18080, Docker5434, DBtest riêng; PostgreSQL Windows5432/DB dev/volume giữ. CURRENT/results cập nhật. Next action: chờ quyết định kiểm lại phần setup thiếu ảnh bằng lượt mới; chưa chạy STAB-02.
+
+<a id="stab-browser-standard-20261207"></a>
+## 07/12/2026 20:47 (UTC+07:00) — Bổ sung quy chuẩn môi trường và browser trong chat
+
+- **Yêu cầu/phạm vi:** người dùng tạm dừng phần triển khai và yêu cầu ghi thành quy chuẩn việc tự mở cấu hình/dịch vụ cần thiết rồi thao tác trên browser trong chat. Đây là cập nhật tài liệu ngoài step ứng dụng; không chạy lại STAB-01 hoặc bắt đầu task sửa lỗi.
+- **Nhánh/HEAD:** `feat/stabilization-navigation` / `e556efb26bc053382edc2e1c10de9619c04d2c7c`. Giữ các thay đổi CURRENT/results/evidence và ảnh từ lượt trước.
+- **Đầu ra:** [mục 0 của quy chuẩn](../plans/stabilization/evidence-rules.md#0-chuẩn-bị-môi-trường-rồi-thao-tác-trên-trình-duyệt-trong-chat) quy định xác minh cấu hình/tài nguyên → tự khởi động đủ DB/backend/frontend/phụ thuộc → kiểm bản local → thao tác thật bằng trình duyệt trong chat → sửa/kiểm lại/bàn giao. AGENTS, TEAMWORK và execution-rules dẫn cùng nguồn.
+- **Điều kiện bằng chứng:** ảnh UI trước sửa được lấy sau khi môi trường sẵn sàng; thay cấu hình/setup vẫn phải giữ bằng chứng trước thay đổi. Giữ quyền đã cho phép và tài nguyên người dùng, không tự chuyển Full Access/desktop. Không dùng web search/API/build để thay kiểm browser; lỗi kết nối browser phải ghi chặn/hỏi. Không đổi GATE/AC/TC hoặc chốt hồi tố run-01.
+- **Kiểm tài liệu:** review diff và `git diff --check` Đạt; các liên kết mới/heading mục 0 và một Next action trong CURRENT đã đối chiếu. Không có thay đổi source backend/frontend/schema/spec/testcase; không chạy test ứng dụng, không tạo ảnh ứng dụng mới, không thay trạng thái nghiệm thu. Log kiểm tài liệu: `logs/stab-browser-standard-20261207/checks.json` (local).
+- **Bàn giao:** CURRENT ghi tạm dừng/chờ giao việc tiếp theo. Lượt này không khởi động lại, kiểm lại hoặc dọn dịch vụ; thông tin runtime gần nhất vẫn là mốc 20:38:50. Không commit/push.
+
+### 2026-12-07 20:51 (UTC+07:00) — STAB-01.01/run-02
+
+- Nhánh/HEAD: feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c; GATE-STAB-01-01 Đạt; tiến độ1/4. [Báo cáo6phần, ảnh/query trước–sau và test](stabilization/STAB-01/STAB-01.01/run-02/report.md).
+- Actual: HEAD e556efb trên feat/stabilization-navigation; source app không đổi; JAR SHA256 trùng run-01. Java PID34340/18080, Node PID34000/15174; Docker5434 healthy, volume cũ giữ nguyên; Windows PostgreSQL5432/PID7788 giữ. Dev DB trước/sau cùng 2user/1class/0 các bảng được đếm khác.
+- Run-01 giữ nguyên; run-02 kiểm hiện trạng bằng truy vấn thật/browser, không sửa app hoặc chốt hồi tố. Tiếp tục trong phạm vi bước1 đã được giao; không commit/push.
+
+### 2026-12-07 20:54 (UTC+07:00) — STAB-01.02/run-02
+
+- Nhánh/HEAD: feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c; GATE-STAB-01-02 Đạt; tiến độ2/4. [Báo cáo6phần, ảnh/query trước–sau và test](stabilization/STAB-01/STAB-01.02/run-02/report.md).
+- Actual: DB learnclass_stab_20261207 UTF8/11bảng; 6user,4class,1Document,2Quiz,3Assignment,3Submission,0Attempt; tên lớp150ký tự, file dài hợp lệ, score0/8/null. 28/28 request khớp status; kiểm membership/quyền, tải bytes đúng và mốc nộp/hạn/chấm hợp lệ. Không seed/reset hoặc sửa fixture trong lượt này.
+- Run-01 giữ nguyên; run-02 kiểm hiện trạng bằng truy vấn thật/browser, không sửa app hoặc chốt hồi tố. Tiếp tục trong phạm vi bước1 đã được giao; không commit/push.
+
+### 2026-12-07 20:55 (UTC+07:00) — STAB-01.03/run-02
+
+- Nhánh/HEAD: feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c; GATE-STAB-01-03 Đạt; tiến độ3/4. [Báo cáo6phần, ảnh/query trước–sau và test](stabilization/STAB-01/STAB-01.03/run-02/report.md).
+- Actual: Frontend200; backend và proxy401 lúc chưa login đúng expected. Browser đăng nhập Teacher và Student thật, vào Classes và đọc dữ liệu đúng vai trò. Tái sử dụng build/package thành công run-01 theo cùng HEAD, app source không đổi và JAR hash trùng; không chạy suite BE (package gốc skipTests).
+- Run-01 giữ nguyên; run-02 kiểm hiện trạng bằng truy vấn thật/browser, không sửa app hoặc chốt hồi tố. Tiếp tục trong phạm vi bước1 đã được giao; không commit/push.
+
+### 2026-12-07 20:57 (UTC+07:00) — STAB-01.04/run-02
+
+- Nhánh/HEAD: feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c; GATE-STAB-01-04 Đạt; tiến độ4/4. [Báo cáo6phần, ảnh/query trước–sau và test](stabilization/STAB-01/STAB-01.04/run-02/report.md).
+- Actual: B01/B02/B03/B04/B05/B06/B08/B11/B12/B13 và NAV/Notifications có bảng hiện trạng, ảnh gốc run-01 và kiểm lại browser run-02; không sửa app. Xem baseline.md cho nguồn/điều kiện/giới hạn từng mã, không nghiệm thu TC sửa bug.
+- Run-01 giữ nguyên; run-02 kiểm hiện trạng bằng truy vấn thật/browser, không sửa app hoặc chốt hồi tố. Tiếp tục trong phạm vi bước1 đã được giao; không commit/push.
+
+<a id="stab-01-run02-final-20261207"></a>
+## 2026-12-07 20:59 (UTC+07:00) — Chốt STAB-01/run-02,4/4 GATE Đạt
+
+- **Ủy quyền:** người dùng yêu cầu chạy nốt phần còn lại bước1, sau khi duyệt quy chuẩn tự chuẩn bị môi trường rồi thao tác bằng browser trong chat. Không triển khai STAB-02 hoặc sửa app.
+- **Nhánh/HEAD:** feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c. Giữ thay đổi local quy chuẩn và report run-01; không commit/push.
+- **Đầu ra/kiểm:** [4report run-02](stabilization/STAB-01/README.md), ảnh query thực trước–sau và snapshot gốc, nhận diện nguồn/PID/cổng/DB, fixture UTF8/11bảng và28APIđạt, loginTA/S1 thật qua browser, baseline10mãB+NAV đủđiều kiện/giới hạn. Build/package cùngsource/hash được dùng lại có proof; packageBE gốcskipTests, không nhận đã chạy suite. TC-STAB-BASE-01 Đạt setup/khảo sát;20AC/42TC tính năng Chưa chạy/chưa nghiệm thu.
+- **Phạm vi chứng minh:** run-02 kiểm lại hiện trạng đang chạy, không phải ảnh quá khứ trước bootstrap. Ảnh run-01 được dẫn lại theo cùng source/fixture, giữ nguyên trạng thái lịch sử thiếu ảnh. Công cụ chẩn đoán chỉ đọc thực thi query live khi browser gọi; không dựng screenshot từ log. Ảnh app mới viewport328×628 không thay bằng chứng responsive gốc768/1105/1920.
+- **Sự cố công cụ:** full-page/clip screenshot có lúc không trả ảnh; dùng ảnh vùng hiển thị thực và rawJSON/DOM, giữ ảnh chụp sớm B04 và DB khi chưa ổn định viewport để truy vết; chỉ chọn ảnh settled/cặp cùng kích thước cho đối chiếu. Helper28API chạy lại sau khi lấy lại cặp ảnhDB, không đổi expected. Không có lỗi nghiệm thu sản phẩm mới được sửa trong lượt này.
+- **Tài nguyên cuối20:58:01:** app15174/18080 vàDocker5434 giữ chạy; WindowsPostgreSQL5432/DBdev/volume giữ; công cụ15176/PID4888 đã dừng đúngcommandline, cổngđóng. [Runtime cuối](stabilization/STAB-01/run-02-final-runtime.json), [cleanup](stabilization/STAB-01/run-02-cleanup.json). Chưa dọn fixture để người dùng testtay.
+- **Bàn giao:** CURRENT/results/cases-status cập nhật; expected của43TC và20AC không đổi. Rà diff/liên kết/báo cáo6phần/ảnh/secret và trạngthái tài nguyên theo logkiểm cuối, không coi kiểm tài liệu là backend suite. Nextaction: chờ giao STAB-02 hoặc phần việc khác.
+
+### 2026-12-07 21:00 (UTC+07:00) — Kiểm hồ sơ bàn giao run-02
+
+- [Kết quả kiểm cuối](stabilization/STAB-01/handoff-validation-run02.json) Đạt:4 báo cáo đủ6phần,4 cặp ảnh trước/sau cùng bitmap, mọi link evidence hiện hữu, không khớp password/JWT; một Next action trong CURRENT. `git diff --check` Đạt. Không có thay đổi app/spec hoặc expected43TC; cases.md chỉ cập nhật câu trạng thái ở đầu file. Giữ mọi thay đổi local và runtime đã bàn giao.
+
+<a id="stab-docx-standard-20261207"></a>
+## 2026-12-07 21:07 (UTC+07:00) — Bổ sung file Word báo cáo sau mỗi step
+
+- **Yêu cầu/phạm vi:** người dùng yêu cầu sau mỗi step có file docs báo cáo lỗi/ảnh, các bước đã xử lý và kết quả. Quy định định dạng Word `.docx`, một file cho mỗi step/lượt mới, đặt cùng report.md trong evidence. Đây là cập nhật quy chuẩn ngoài step ứng dụng; không tạo DOCX cho bước chưa làm hoặc tự tổng hợp hồi tố run cũ.
+- **Nhánh/HEAD:** feat/stabilization-navigation/e556efb26bc053382edc2e1c10de9619c04d2c7c. Giữ mọi thay đổi local và báo cáo/ảnh STAB-01 đã có; không commit/push.
+- **Đầu ra:** [quy chuẩn mục1.1](../plans/stabilization/evidence-rules.md#11-file-word-báo-cáo-sau-mỗi-step), AGENTS/TEAMWORK/execution-rules, [mẫu report](stabilization/templates/step-report.md), [index evidence](stabilization/README.md). Word giữ đủ6phần, nhúng ảnh thực có chú thích trước–sau, bước xử lý đánh số, bảng expected/actual/test và kết luận/chặn/việc tiếp theo. Kiểm mở/render/xem từng trang, rà secret và đối chiếu kết quả với report.md/results trước bàn giao.
+- **Báo trong chat:** ngay sau step gửi mã/trạng thái, phần đã làm, sốtest đạt/tổng/phần chưa chạy, ảnh chính hiển thị trực tiếp và link Word thực tế/report.md. CURRENT/evidence dẫn tới cả hai bản. Thiếu file/kiểm tài liệu thì chưa đủ bàn giao lượt mới, không biến test đã chạy thành Chưa chạy; giữ quy tắc dừng hỏi.
+- **Kiểm tài liệu:** review diff, liên kết mới và mẫu sáu phần, phạm vi áp dụng lượt mới và thứ tự khởi chạy/browser vẫn giữ; `git diff --check` Đạt. Snapshot trước và kết quả kiểm: logs/stab-docx-report-standard-20261207/ (local). Các13task/13filetest vẫn dẫn tới quy chuẩn chung; không đổi55step/59GATE/43TC/20AC hoặc expected. Không tạo DOCX ở lượt chỉnh quy chuẩn này nên không có kiểm render một tài liệu Word mới.
+- **Trạng thái giữ:** STAB-01/run-02 Đạt4/4 setup/khảo sát; chưa sửa bug hoặc chạySTAB-02,20AC/42TC tính năng chưa nghiệm thu. Không thao tác server/DB/browser hoặc kiểm lại runtime ở lượt tài liệu. CURRENT có một Nextaction: chờ giao việc tiếp theo, áp dụng Word từ step/lượt mới.
+
+<a id="stab01-publish-20261207"></a>
+## 2026-12-07 21:11 (UTC+07:00) — Chuẩn bị commit/push STAB-01 và quy chuẩn
+
+- Người dùng yêu cầu commit rồi push lên GitLab. Nhánh giữ `feat/stabilization-navigation`; remote origin là repo learning-management-application của nhóm, không force push/merge hoặc chuyển main.
+- Phạm vi133file khoảng2,5MB: báo cáo/ảnh/query/log đã loại secret của STAB-01/run-01/run-02, quy chuẩn tự khởi chạy/browser và báo cáo Word sau mỗi step, mẫu/index, CURRENT và bảng trạng thái test. Không có sửa app/API/schema/spec hoặc expected testcase.
+- Kiểm trước lưu: diff-check Đạt; manifest ảnh khớp hash; không phát hiện password thử/JWT/password sinh bởi Spring trong file đưa lên; không có logs/, private-state, uploads, env, node_modules, binary build hoặc DBdump. Các file/helper trong evidence chỉ là công cụ kiểm và kết quả đã lọc. Log nội bộ: logs/stab01-publish-20261207/publication-scope.json.
+- `git fetch origin feat/stabilization-navigation` thành công, HEAD và origin cùng e556efb, ahead/behind0/0. Các kiểm STAB-01 giữ kết quả cũ4/4; lượt lưu Git không chạy lại suite hoặc dịch vụ. Chuẩn bị stage/commit/push rồi kiểm hash remote; chưa coi bước chuẩn bị là push thành công.
+
+- **Đối chiếu sau stage:** Git phát hiện17 cảnh báo whitespace trong3file output gốc: fixture-final-state.txt, backend-package.txt, backend-startup-sanitized.txt. Giữ nguyên output đã lọc secret, không sửa log lịch sử chỉ để bỏ padding của psql/Maven. `git diff --cached --check` trên các file còn lại Đạt; riêng3log kiểm với tùy chọn chỉ bỏ cảnh báo blank-at-eol/blank-at-eof Đạt, không thay config Git. Đây là kiểm định dạng khi lưu, không đổi test/expected sản phẩm.

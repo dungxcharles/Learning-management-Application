@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "reports_six_parts": 4,
+  "image_pairs_same_bitmap_dimensions": {
+    "1": [
+      [
+        937,
+        720
+      ],
+      [
+        937,
+        720
+      ]
+    ],
+    "2": [
+      [
+        937,
+        900
+      ],
+      [
+        937,
+        900
+      ]
+    ],
+    "3": [
+      [
+        937,
+        900
+      ],
+      [
+        937,
+        900
+      ]
+    ],
+    "4": [
+      [
+        313,
+        599
+      ],
+      [
+        313,
+        599
+      ]
+    ]
+  },
+  "missing_links": [],
+  "secret_matches": [],
+  "application_and_spec_unchanged": true,
+  "all_43_test_definitions_unchanged": true,
+  "product_acceptance_criteria_not_marked_pass": 20,
+  "note": "Structural/integrity check; gate evidence and actual runtime are linked separately."
+}
