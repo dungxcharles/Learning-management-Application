@@ -1,4 +1,5 @@
 import api from '../api/axios.js'
+import { clearSessionStorage } from './sessionStorage.js'
 
 // FE-API-01 — authService nối API thật (backend port 8080, prefix /api/v1).
 // JWT lưu ở localStorage['jwt'] (axios.js đọc key này — KHÔNG đổi key),
@@ -30,7 +31,7 @@ export const authService = {
     const res = await api.post('/auth/login', {
       username: (username || '').trim(),
       password,
-    })
+    }, { handleLoginErrorLocally: true })
     const { accessToken, user } = res.data
     localStorage.setItem(JWT_KEY, accessToken)
     cacheUser(user)
@@ -99,8 +100,7 @@ export const authService = {
     try {
       await api.post('/auth/logout')
     } finally {
-      localStorage.removeItem(JWT_KEY)
-      localStorage.removeItem(AUTH_STORAGE_KEY)
+      clearSessionStorage()
     }
   },
 

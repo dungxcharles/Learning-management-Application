@@ -14,7 +14,7 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 |---|---:|---:|---|---|
 | [STAB-00](stab-00-chuan-bi-tai-lieu.md) | 5 | 5 | Đạt | Kiểm tài liệu 07/12/2026: cấu trúc, truy vết, ranh giới nghiệm thu và quy tắc dừng hỏi. [Actual từng GATE](../../../evidence/stabilization.md#stab-plan-20261207); không phải test ứng dụng. |
 | [STAB-01](01-chuan-bi/stab-01-moi-truong.md) | 4 | 4 | Đạt | Run-02: đúng nguồn/tài nguyên, fixture, build/runtime/proxy/login và baseline có bằng chứng. [4 báo cáo từng step](../../../evidence/stabilization/STAB-01/README.md); run-01 giữ lịch sử, chưa sửa bug. |
-| [STAB-02](02-sua-loi-co-ban/stab-02-dang-nhap-dang-ky.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
+| [STAB-02](02-sua-loi-co-ban/stab-02-dang-nhap-dang-ky.md) | 4 | 4 | Đạt | GATE-STAB-02-01..04 và AUTH-01..05 Đạt, đủ hồ sơ: [step01](../../../evidence/stabilization/STAB-02/STAB-02.01/run-01/report.md), [step02](../../../evidence/stabilization/STAB-02/STAB-02.02/run-01/report.md), [step03](../../../evidence/stabilization/STAB-02/STAB-02.03/run-01/report.md), [step04](../../../evidence/stabilization/STAB-02/STAB-02.04/run-01/report.md). Hồi quy step04: browser 14/14, API 12/12 (24 request),frontend 64/64 gồm 9 auth, build Đạt; Teacher/Student login/logout/login, Profile và 401/403/cache đúng; [Word 4/4 trang headless](../../../evidence/stabilization/STAB-02/STAB-02.04/run-01/document-validation.json), [bàn giao](../../../evidence/stabilization.md#stab02-step04-20261208). Source không đổi; User 4→4 sau thêm 1 Student fixture, account ngoài fixture giữ nguyên. Backend không đổi/full suite BE không chạy lại. |
 | [STAB-03](02-sua-loi-co-ban/stab-03-man-cham-bai.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-04](02-sua-loi-co-ban/stab-04-nhan-form.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-05](02-sua-loi-co-ban/stab-05-menu-ten-lop.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
@@ -28,12 +28,12 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 
 ## 2. Nghiệm thu 20 AC ứng dụng
 
-Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. TC-STAB-BASE-01 Đạt setup/khảo sát tại run-02; 42 TC tính năng còn Chưa chạy; khi thực hiện, ghi từng TC/biến thể và log vào evidence, chỉ chốt AC sau khi mọi TC áp dụng đạt.
+Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. TC-STAB-BASE-01 Đạt setup/khảo sát tại run-02; AUTH-01..05 đã hồi quy Đạt trên cùng source/build ở STAB-02.04, đủ 4/4 GATE và báo cáo từng step. **AC-STAB-01 và AC-STAB-02 Đạt (2/20 AC); còn 18 AC ứng dụng chưa nghiệm thu.** Các TC tính năng khác chưa có kết quả nghiệm thu. Tổng 13/59 kiểm đã chốt gồm tài liệu/setup, không phải tỷ lệ sản phẩm.
 
 | AC | Trạng thái | Bằng chứng / điều kiện |
 |---|---|---|
-| AC-STAB-01 | Chưa chạy | Chưa triển khai và chưa có kết quả ứng dụng đợt STAB. |
-| AC-STAB-02 | Chưa chạy | Chưa triển khai và chưa có kết quả ứng dụng đợt STAB. |
+| AC-STAB-01 | Đạt | AUTH-01..04 và toàn task STAB-02 đủ 4/4 GATE; [hồi quy step04](../../../evidence/stabilization/STAB-02/STAB-02.04/run-01/report.md): hai lỗi Login, thử lại,401/403/cache, Teacher/Student login/logout/login và Profile đều Đạt; browser/API/test/build và Word đã kiểm đủ. |
+| AC-STAB-02 | Đạt | AUTH-05 và toàn task STAB-02 đủ 4/4 GATE; [hồi quy step04](../../../evidence/stabilization/STAB-02/STAB-02.04/run-01/report.md): duplicate thường/hoa-thường tiếng Anh đúng Username, giữ form, không thêm User; trống/mismatch đúng. |
 | AC-STAB-03 | Chưa chạy | Chưa triển khai và chưa có kết quả ứng dụng đợt STAB. |
 | AC-STAB-04 | Chưa chạy | Chưa triển khai và chưa có kết quả ứng dụng đợt STAB. |
 | AC-STAB-05 | Chưa chạy | Chưa triển khai và chưa có kết quả ứng dụng đợt STAB. |

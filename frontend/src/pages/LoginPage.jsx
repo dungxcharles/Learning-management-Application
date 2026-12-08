@@ -38,7 +38,9 @@ export default function LoginPage() {
       await authService.login(username.trim(), password)
       navigate(from, { replace: true })
     } catch (err) {
-      setGeneralError(err.message || STRINGS.auth.errors.invalidCredentials)
+      setGeneralError(err.status === 401 && err.code === 'AUTH_INVALID'
+        ? STRINGS.auth.errors.invalidCredentials
+        : err.message || STRINGS.auth.errors.invalidCredentials)
     } finally {
       setLoading(false)
     }

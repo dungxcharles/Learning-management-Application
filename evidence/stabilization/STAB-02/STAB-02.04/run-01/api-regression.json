@@ -1,0 +1,467 @@
+{
+  "time": "2026-12-08T10:26:07.634961+07:00",
+  "gate": "GATE-STAB-02-04",
+  "passed": 12,
+  "total": 12,
+  "checks": [
+    {
+      "case": "wrong_password",
+      "result": "Đạt",
+      "actual": {
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "tokenIssued": false
+      }
+    },
+    {
+      "case": "unknown_username",
+      "result": "Đạt",
+      "actual": {
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "tokenIssued": false
+      }
+    },
+    {
+      "case": "teacher_login_case_insensitive",
+      "result": "Đạt",
+      "actual": {
+        "role": "TEACHER",
+        "claims": {
+          "userId": 1,
+          "username": "stab02_teacher_a",
+          "role": "TEACHER",
+          "tokenVersion": 7
+        },
+        "meAndClasses": 200
+      }
+    },
+    {
+      "case": "student_login_case_insensitive",
+      "result": "Đạt",
+      "actual": {
+        "role": "STUDENT",
+        "claims": {
+          "userId": 4,
+          "username": "stab02_student_step04",
+          "role": "STUDENT",
+          "tokenVersion": 3
+        },
+        "meAndClasses": 200
+      }
+    },
+    {
+      "case": "forbidden_preserves_server_session",
+      "result": "Đạt",
+      "actual": {
+        "forbiddenStatus": 403,
+        "meAfterForbidden": 200
+      }
+    },
+    {
+      "case": "duplicate_exact",
+      "result": "Đạt",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      }
+    },
+    {
+      "case": "duplicate_case",
+      "result": "Đạt",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      }
+    },
+    {
+      "case": "empty_fields",
+      "result": "Đạt",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "fieldErrors": {
+          "username": "Tên đăng nhập không được để trống",
+          "password": "Mật khẩu không được để trống",
+          "displayName": "Tên hiển thị không được để trống"
+        }
+      }
+    },
+    {
+      "case": "password_mismatch",
+      "result": "Đạt",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "fieldErrors": {
+          "confirmPassword": "Mật khẩu xác nhận không khớp"
+        }
+      }
+    },
+    {
+      "case": "student_logout_revokes_old_token_and_relogin",
+      "result": "Đạt",
+      "actual": {
+        "logout": 200,
+        "oldTokenMe": 401,
+        "newTokenMeClasses": 200,
+        "tokenVersionIncrement": 1
+      }
+    },
+    {
+      "case": "teacher_logout_revokes_old_token_and_relogin",
+      "result": "Đạt",
+      "actual": {
+        "logout": 200,
+        "oldTokenMe": 401,
+        "newTokenMeClasses": 200,
+        "tokenVersionIncrement": 1
+      }
+    },
+    {
+      "case": "database_integrity",
+      "result": "Đạt",
+      "actual": {
+        "usersBefore": 4,
+        "usersAfter": 4,
+        "teacherMatches": 1,
+        "classesUnchanged": true,
+        "attemptsUnchanged": true,
+        "nonFixtureAccountsUnchanged": true,
+        "teacherIdentityAndPasswordUnchanged": true
+      }
+    }
+  ],
+  "requests": [
+    {
+      "time": "2026-12-08T10:26:02.353446+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-08T03:26:02.345419900Z",
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "message": "Tên đăng nhập hoặc mật khẩu không đúng",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:02.381903+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-08T03:26:02.377708100Z",
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "message": "Tên đăng nhập hoặc mật khẩu không đúng",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:02.650240+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "accessTokenIssued": true,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 7,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:02.683403+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 7,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:02.737309+07:00",
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T10:26:03.050732+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "accessTokenIssued": true,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 3,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.198452+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 3,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.255922+07:00",
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T10:26:03.321430+07:00",
+      "method": "GET",
+      "path": "/classes/1",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.316968Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem lớp học này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.352219+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 7,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.385790+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.379888500Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Tên đăng nhập đã tồn tại",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.419684+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.414459200Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Tên đăng nhập đã tồn tại",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.440728+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.434168300Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "username": "Tên đăng nhập không được để trống",
+          "password": "Mật khẩu không được để trống",
+          "displayName": "Tên hiển thị không được để trống"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.463721+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.458730200Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "confirmPassword": "Mật khẩu xác nhận không khớp"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.505059+07:00",
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 200,
+      "response": {
+        "message": "Đã đăng xuất"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.566995+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-08T03:26:03.561518600Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:03.838694+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "accessTokenIssued": true,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 4,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.031387+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 4,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.098981+07:00",
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T10:26:04.146219+07:00",
+      "method": "POST",
+      "path": "/auth/logout",
+      "status": 200,
+      "response": {
+        "message": "Đã đăng xuất"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.178517+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-08T03:26:04.174747900Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.492315+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "accessTokenIssued": true,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 8,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.530925+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 8,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-08T10:26:04.568220+07:00",
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "response": []
+    }
+  ],
+  "databaseBefore": {
+    "users": 4,
+    "classes": 1,
+    "attempts": 0,
+    "teacherMatches": 1,
+    "untouchedAccountsFingerprint": "9d6834a0e63cd117d265ac65253ea2ea",
+    "teacherIdentityPasswordFingerprint": "3c176fa81c0e867c163e4c1097771688"
+  },
+  "databaseAfter": {
+    "users": 4,
+    "classes": 1,
+    "attempts": 0,
+    "teacherMatches": 1,
+    "untouchedAccountsFingerprint": "9d6834a0e63cd117d265ac65253ea2ea",
+    "teacherIdentityPasswordFingerprint": "3c176fa81c0e867c163e4c1097771688"
+  },
+  "notes": [
+    "Requests use real backend through Vite proxy; JWTs/passwords are omitted. JWT claims are validated against returned user and token accepted by protected endpoints.",
+    "Teacher logout deliberately invalidates the existing browser Teacher session for subsequent AUTH-04 UI 401 test. Only fixture tokenVersion changes are expected.",
+    "No password or profile update, account deletion, or change to unrelated accounts."
+  ]
+}

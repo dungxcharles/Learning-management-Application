@@ -1,0 +1,75 @@
+{
+  "time": "2026-12-08T09:36:19.306839+07:00",
+  "status": "Đạt",
+  "step": "STAB-02.02",
+  "gate": "GATE-STAB-02-02",
+  "testCase": "TC-STAB-AUTH-04",
+  "branch": "feat/stabilization-navigation",
+  "head": "fbd3135",
+  "uncommittedChanges": true,
+  "pageInspectionComplete": true,
+  "pagesInspected": 5,
+  "pageCount": 5,
+  "conversion": "Native Microsoft Word Save As PDF through cua_repl",
+  "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+  "dpi": 100,
+  "docxSha256": "f8fc35d35523ce148159454dcfe84938309c7126e3d9ddc8fd6e64d2357679c3",
+  "pdfSha256": "1c120a3fca90c0de5b4dc0302d3d6544f657f7cc62ab39dc84d54c879dbc5522",
+  "renderDirectory": "C:\\LMS-SE\\.tools\\stab02-step02\\render",
+  "pageResults": [
+    {
+      "page": 1,
+      "result": "Đạt",
+      "review": "Tiêu đề, metadata, mục1–3 và các bước xử lý đầy đủ; chữ tiếng Việt, lề và chân trang rõ; không tràn/chồng."
+    },
+    {
+      "page": 2,
+      "result": "Đạt",
+      "review": "Ảnh trước401 nhúng đúng nguồn, trạng thái draft=true đọc được; caption gồm vai trò,fixture,thời điểm,kích thước."
+    },
+    {
+      "page": 3,
+      "result": "Đạt",
+      "review": "Ảnh sau401 nhúng đúng nguồn, draft=false và preference=true đọc được; điều kiện đối chiếu rõ, không cắt ảnh hoặc caption."
+    },
+    {
+      "page": 4,
+      "result": "Đạt",
+      "review": "Ảnh403 đầy đủ; thông báo không quyền, nguồn AX/live và giới hạn kiểm bảo toàn đọc được; không mô tả403 là bug mới sửa."
+    },
+    {
+      "page": 5,
+      "result": "Đạt",
+      "review": "Bảng4cột đọc được, đủ kết quả/giới hạn backend Chưa chạy; log và mục6 đầy đủ, kết luận2/4GATE, không chốt toàn task."
+    }
+  ],
+  "structure": {
+    "sixSections": true,
+    "embeddedImages": 3,
+    "embeddedSourceHashesMatch": true,
+    "externalImageLinks": false,
+    "tableColumns": 4,
+    "reportLinksChecked": 36
+  },
+  "verification": {
+    "auth": "9/9 PASS after fix;6/9 before fix retained",
+    "frontend": "64/64 PASS,0fail/skipped",
+    "build": "PASS, chunk-size warning recorded",
+    "browser401": "JWT/user/private draft cleared; Login; unrelated preference kept",
+    "browser403": "403 UI message; session/cache kept; Classes available",
+    "browserLogout": "Session/private cache cleared",
+    "backendSuite": "Chưa chạy; no backend changes",
+    "sourceAndBuildHashesUnchangedSinceVerification": true,
+    "gitDiffCheck": "Đạt"
+  },
+  "limitations": "Dummy scoped draft checks actual browser storage and real API client; no real Quiz attempt changed. Incomplete AX diff/input-append attempt retained and excluded as product defects. Word UI occasional unavailable/cached indexes recovered with fresh observation/coordinates; PDF generated from final DOCX.",
+  "taskProgress": "2/4 GATE after handoff; STAB-02.03..04 and full task/AC not accepted",
+  "nextAction": "STAB-02.03 Register duplicate username",
+  "handoffChecks": {
+    "currentSingleNextAction": true,
+    "resultsGateCount": "2/4",
+    "evidenceAnchorExists": true,
+    "wordMarkdownConclusionConsistent": true,
+    "runtimeEvidence": "runtime-final.json"
+  }
+}

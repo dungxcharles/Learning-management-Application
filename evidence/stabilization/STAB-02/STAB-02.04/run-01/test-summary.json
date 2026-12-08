@@ -1,0 +1,30 @@
+{
+  "time": "08/12/2026 10:31 UTC+07:00",
+  "gate": "GATE-STAB-02-04",
+  "technicalResult": "Đạt",
+  "browserPassed": 14,
+  "browserTotal": 14,
+  "apiPassed": 12,
+  "apiTotal": 12,
+  "apiRequests": 24,
+  "authPassed": 9,
+  "authTotal": 9,
+  "frontendPassed": 64,
+  "frontendTotal": 64,
+  "authIsSubsetOfFrontend": true,
+  "build": "Đạt",
+  "sourceChangedInStep": false,
+  "backendTestsRerun": false,
+  "usersBeforeSetup": 3,
+  "usersAfterSetup": 4,
+  "usersAfterRegression": 4,
+  "documentReviewPending": false,
+  "documentPagesInspected": 4,
+  "gateResult": "Đạt",
+  "taskGatesPassed": 4,
+  "taskGatesTotal": 4,
+  "acceptedACs": [
+    "AC-STAB-01",
+    "AC-STAB-02"
+  ]
+}

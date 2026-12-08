@@ -1,0 +1,46 @@
+{
+  "time": "08/12/2026 09:56 UTC+07:00",
+  "gate": "GATE-STAB-02-03",
+  "testCase": "TC-STAB-AUTH-05",
+  "source": "Actual in-chat browser, original JPEG and full AX snapshots. No desktop app used for documents.",
+  "cases": [
+    {
+      "case": "duplicate_exact",
+      "result": "Đạt",
+      "before": "before-duplicate.jpg",
+      "after": "after-duplicate.jpg",
+      "actual": "Vietnamese username field error becomes Username is already taken.; form stays on Register, display name and Teacher role retained, masked password inputs remain filled, Register enabled."
+    },
+    {
+      "case": "duplicate_case",
+      "result": "Đạt",
+      "before": "before-case-variant.jpg",
+      "after": "after-case-variant.jpg",
+      "actual": "Uppercase username rejected with same English field message; valid fields retained."
+    },
+    {
+      "case": "empty_fields",
+      "result": "Đạt",
+      "before": "before-empty.jpg",
+      "after": "after-empty.jpg",
+      "actual": "English Username, Display Name and Password validation remains active."
+    },
+    {
+      "case": "password_mismatch",
+      "result": "Đạt",
+      "before": "before-mismatch.jpg",
+      "after": "after-mismatch.jpg",
+      "actual": "Passwords do not match. remains at Confirm Password; existing valid fields retained."
+    }
+  ],
+  "limitations": [
+    "Browser DOM scope redacts Username and Password values. Raw length/equality observations read the redaction placeholder and are not accepted as actual secret lengths or contents. Original redacted observations are preserved; acceptance uses actual screenshots, field alerts, safe display-name/role observations, source review and API/DB checks.",
+    "No successful registration was requested in this step; all requests were duplicate or validation-negative."
+  ],
+  "database": {
+    "usersBefore": 3,
+    "usersAfter": 3,
+    "caseInsensitiveUsernameCount": 1,
+    "existingAccountUnchanged": true
+  }
+}

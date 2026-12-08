@@ -1,0 +1,100 @@
+{
+  "validatedAt": "2026-12-08T10:36:12.184866+07:00",
+  "gate": "GATE-STAB-02-04",
+  "result": "Đạt",
+  "document": "report.docx",
+  "docxSha256": "ac694f179d3846f5ff92f9cf26e094632d771306b5c41ee90467cc316f4d581b",
+  "render": {
+    "createdAt": "2026-12-08T10:33:19.039024+07:00",
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-02\\STAB-02.04\\run-01\\report.docx",
+    "docxSha256": "ac694f179d3846f5ff92f9cf26e094632d771306b5c41ee90467cc316f4d581b",
+    "pdf": "C:\\LMS-SE\\.tools\\stab02-step04\\render-pdf\\report.pdf",
+    "pdfSha256": "6f1a6eadf645fec9d231c17f422b6b7dd7265d577a75435179043da832d5e9ba",
+    "pageCount": 4,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "LibreOffice headless, Gotenberg official image, no network, readonly report/fonts mounts",
+    "image": "gotenberg/gotenberg@sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab02-step04\\render\\page-1.png",
+        "sha256": "498a3e70fbecb7e03bed17236475ccb5b07a800a4d2661eebc5ab7237da5c003"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab02-step04\\render\\page-2.png",
+        "sha256": "d6e82d2308a9ef7752f91856a747b3aed636063535dd78d94343f9697d8465b7"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab02-step04\\render\\page-3.png",
+        "sha256": "3d1dd17bf31bae1901b83f2f7b49846d2783902fbf880f9c63d577ed033bdb3b"
+      },
+      {
+        "page": 4,
+        "path": "C:\\LMS-SE\\.tools\\stab02-step04\\render\\page-4.png",
+        "sha256": "b9b7a9d66095705b03140cafccbe1c979fbe24cf2bceec38704849989f5faae2"
+      }
+    ]
+  },
+  "pagesInspected": 4,
+  "inspectionDpi": 100,
+  "desktopAutomationUsed": false,
+  "pageReview": [
+    {
+      "page": 1,
+      "result": "Đạt",
+      "observed": "Title, sections1-3 and four work steps readable; Vietnamese glyphs complete; no clipping/overlap."
+    },
+    {
+      "page": 2,
+      "result": "Đạt",
+      "observed": "Before401 full viewport screenshot, all four boolean cache values, label/caption and page number visible. Screenshot is explicitly a real harness, not product UI."
+    },
+    {
+      "page": 3,
+      "result": "Đạt",
+      "observed": "After401 full viewport screenshot shows JWT/user/draft false and preference true; caption and page number readable."
+    },
+    {
+      "page": 4,
+      "result": "Đạt",
+      "observed": "Four table columns, eight result rows, log references and section6 conclusion readable; no clipping/overlap."
+    }
+  ],
+  "structure": {
+    "zipIntact": true,
+    "sectionNumbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "embeddedImages": 2,
+    "embeddedImagesMatchOriginals": true,
+    "externalImageLinks": false,
+    "tableColumns": 4
+  },
+  "sourceAndBuildHashesMatch": true,
+  "originalImageHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "technicalResults": {
+    "browserPassed": 14,
+    "browserTotal": 14,
+    "apiPassed": 12,
+    "apiTotal": 12,
+    "authPassed": 9,
+    "frontendPassed": 64,
+    "authIsSubsetOfFrontend": true,
+    "build": "Đạt"
+  },
+  "limitations": [
+    "Profile viewed/reloaded; no password or profile updates submitted.",
+    "Backend unchanged; full backend suite not rerun.",
+    "DOM sensitive values are redacted. No secret lengths/equality inferred from placeholder observations."
+  ]
+}

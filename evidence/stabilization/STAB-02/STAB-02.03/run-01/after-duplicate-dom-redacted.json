@@ -1,0 +1,3 @@
+{
+  "note": "Username/password values are redacted by the browser DOM scope; length/equality checks from this observation are not used for acceptance."
+}

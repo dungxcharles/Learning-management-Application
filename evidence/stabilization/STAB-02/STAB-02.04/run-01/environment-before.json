@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-08T10:14:21.973410+07:00",
+  "database": "learnclass_stab02_20261207",
+  "encoding": "UTF8",
+  "frontendPort": 15174,
+  "backendPort": 18080,
+  "dockerHostPort": 5433,
+  "usersBeforeSetup": 3,
+  "usersAfterSetup": 4,
+  "newFixture": {
+    "id": 4,
+    "username": "stab02_student_step04",
+    "displayName": "STAB04 Student",
+    "role": "STUDENT",
+    "tokenVersion": 1,
+    "createdAt": "2026-12-08T03:14:21.364410300Z"
+  },
+  "untouchedAccountsFingerprint": "9d6834a0e63cd117d265ac65253ea2ea",
+  "sourceHashesBefore": {
+    "frontend/src/api/axios.js": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5",
+    "frontend/src/pages/LoginPage.jsx": "7bb473b4c2e36abf6afcb84ac89ded6b6c05c0e25b27ebb4826f18bd77b6de27",
+    "frontend/src/pages/RegisterPage.jsx": "249cda2aa4fe78a272508e0830e89393823002740d22eeef9794996b8678d631",
+    "frontend/src/pages/ProfilePage.jsx": "b283481a2e74972b1826f21d3594eb8601e08ecd31bd5d8a51cd4ab6e844fbfa",
+    "frontend/src/services/authService.js": "d0b4f5212bcb6b2868cbb7c51e5aa5c474dd858c1c7dc684e5c77e6a58fb25fa",
+    "frontend/src/services/sessionStorage.js": "86014f84ee3a94a7b3ff8326b4da8a2362a8c0216d4f25c32a49a03d87c8154d",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/test/authErrorHandling.test.js": "9cdf25206d1c25eb926cea886b494e397f1f91a34906628b8a31dc83dcc96134",
+    "frontend/package.json": "61b3d2dfa78826b85153dcf8cd7e9ca73e948f7dc37d4eca938e34d98df19331"
+  },
+  "selectedChecks": [
+    "AUTH-01 wrong password",
+    "AUTH-02 unknown username",
+    "AUTH-03 successful retry",
+    "AUTH-04 invalid private session and independent 403",
+    "AUTH-05 duplicate exact/case and empty/mismatch",
+    "TC-FE-AUTH-01-01/03",
+    "TC-AU-02-01 Teacher and Student case-insensitive login / JWT claims",
+    "TC-AU-02-02",
+    "login/logout/login and Profile, both roles",
+    "npm run test:auth + all existing frontend tests + npm run build"
+  ],
+  "notes": [
+    "Student fixture created through real API, credentials kept only in ignored .tools outside repository. Existing Student account is not used or changed.",
+    "No application source changes planned. Existing nine behavioral auth tests cover interceptor/cache/retry/logout; register UI will be checked in real browser.",
+    "A read-only initial diagnostic used a nonexistent quiz_attempts name; corrected against schema, not a product test failure."
+  ]
+}

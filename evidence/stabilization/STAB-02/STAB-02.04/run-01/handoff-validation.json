@@ -1,0 +1,36 @@
+{
+  "validatedAt": "2026-12-08T10:36:12.184866+07:00",
+  "gate": "GATE-STAB-02-04",
+  "result": "Đạt",
+  "taskGatesPassed": 4,
+  "taskGatesTotal": 4,
+  "acceptedACs": [
+    "AC-STAB-01",
+    "AC-STAB-02"
+  ],
+  "acceptedACsCount": 2,
+  "allACsCount": 20,
+  "overallChecksClosed": 13,
+  "overallChecksTotal": 59,
+  "reportSections": 6,
+  "documentPagesInspected": 4,
+  "reportLinksChecked": 77,
+  "reportLinksExist": true,
+  "sourceAndBuildUnchanged": true,
+  "docxUnchangedSinceRender": true,
+  "sourceImageHashesUnchanged": true,
+  "credentialAndJwtScan": "Đạt",
+  "temporaryFrontendHarnessRemoved": true,
+  "nextActionHeadings": 1,
+  "gitDiffCheck": "Đạt",
+  "noCommitOrPush": true,
+  "desktopAutomationUsedForDocuments": false,
+  "statusFilesUpdated": [
+    "CURRENT.md",
+    "docs/tests/stabilization/results.md",
+    "docs/tests/stabilization/cases.md",
+    "docs/ui-index.md",
+    "evidence/stabilization.md",
+    "evidence/ui.md"
+  ]
+}

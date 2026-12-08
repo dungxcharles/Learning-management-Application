@@ -1,0 +1,21 @@
+{
+  "wrong": {
+    "alert": "Invalid username or password.",
+    "disabled": false,
+    "time": "2026-12-07T15:05:50.496Z",
+    "url": "http://127.0.0.1:15174/login",
+    "username": "<redacted>"
+  },
+  "unknown": {
+    "alert": "Invalid username or password.",
+    "disabled": false,
+    "time": "2026-12-07T15:06:05.382Z",
+    "url": "http://127.0.0.1:15174/login"
+  },
+  "retry": {
+    "url": "http://127.0.0.1:15174/classes",
+    "heading": "My Classes",
+    "time": "2026-12-07T15:10:17.507Z"
+  },
+  "screenshotNote": "Full-page screenshot API produced some blank images; stable AXStateAndScreenshot captures are the accepted after-*visible images."
+}

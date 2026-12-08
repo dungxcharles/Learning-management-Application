@@ -48,6 +48,8 @@ Nhúng ảnh thực vào Word để người đọc xem trực tiếp, không ch
 
 Trước bàn giao, kiểm file mở được, render và xem từng trang bằng công cụ được phép: chữ/bảng/ảnh đọc được, không mất ảnh, cắt nội dung hoặc lỗi font; rà secret và đối chiếu kết luận với `report.md`/results. Ghi kết quả kiểm tài liệu trong evidence. Bản Word thiếu hoặc chưa kiểm xong thì chưa đủ bàn giao của step mới; không đổi kết quả test đã chạy để che phần thiếu.
 
+Bổ sung theo yêu cầu người dùng ngày 08/12/2026: **không mở Word hoặc điều khiển desktop của người dùng để xử lý báo cáo**. Tạo, đọc và render tài liệu bằng công cụ chạy nền; vẫn phải chuyển đổi từ đúng DOCX cuối, xem từng trang và ghi hash/phương pháp kiểm. STAB-02.03 đã kiểm được phương án LibreOffice headless trong container tạm, không mạng, mount báo cáo/font chỉ đọc; xem [kết quả và phương pháp](../../evidence/stabilization/STAB-02/STAB-02.03/run-01/document-validation.json). Đây là cách thực hiện mới, không đổi yêu cầu nghiệm thu hoặc hồ sơ lịch sử.
+
 Sau mỗi step, báo ngay trong chat: mã step/trạng thái, nội dung đã làm, kết quả đạt/tổng và phần chưa chạy, ảnh đối chiếu chính hiển thị trực tiếp, cùng link mở **file Word thực tế** và `report.md`. Không chỉ nói đã xong hoặc yêu cầu người dùng tự tìm trong thư mục. CURRENT và nhật ký evidence dẫn tới cả hai file; báo cáo Word không thay các điều kiện nghiệm thu trước đó.
 
 Áp dụng cho các step/lượt tiếp theo. Không tự sửa trạng thái nghiệm thu của STAB-01/run-02 đã bàn giao trước mốc này, không tạo DOCX trống cho step chưa thực hiện. Chỉ bổ sung Word cho lượt cũ khi được giao, dựa đúng bằng chứng đã lưu và ghi ngày tạo bản tổng hợp.

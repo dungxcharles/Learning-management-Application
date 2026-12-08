@@ -1,0 +1,36 @@
+Browser tab: 1, Title: "Profile — LearnClass", URL: "http://127.0.0.1:15174/profile".
+0 AXWebArea Profile — LearnClass, URL: 127.0.0.1:15174/profile
+	1 container root
+		2 container Sidebar navigation
+			3 container
+				4 link Description: Home, Value: 127.0.0.1:15174/home
+				5 link Description: Classes, Value: 127.0.0.1:15174/classes
+				6 link Description: Documents, Value: 127.0.0.1:15174/documents
+				7 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				8 link Description: Results, Value: 127.0.0.1:15174/results
+			9 link Description: Profile, Value: 127.0.0.1:15174/profile
+			10 button Sign out
+		11 container
+			12 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			13 link Description: View profile, Value: 127.0.0.1:15174/profile
+		14 container
+			15 button Go back
+			16 heading My Profile, Value: 1
+				17 text My Profile
+			18 heading Account Details, Value: 2
+				19 text Account Details
+			20 text Username stab02_teacher_a Role Teacher
+			21 text Display Name
+			22 text field (settable) Display Name, Value: STAB02 Teacher A, ID: prof-displayName
+			23 button Save Profile
+			24 heading Change Password, Value: 2
+				25 text Change Password
+			26 text Current Password
+			27 text field (settable) Current Password
+			28 text New Password
+			29 text field (settable) New Password
+			30 text Confirm Password
+			31 text field (settable) Confirm Password
+			32 button Change Password
+
+The focused UI element is 9 link Description: Profile, URL: 127.0.0.1:15174/profile

@@ -1,0 +1,23 @@
+Browser tab: 1, Title: "Register — LearnClass", URL: "http://127.0.0.1:15174/register".
+1 AXWebArea Register — LearnClass, URL: 127.0.0.1:15174/register
+	2 container root
+		3 image LearnClass
+		4 heading Create an Account, Value: 1
+			5 text Create an Account
+		6 text Simple classroom management for teachers and students.
+		7 container
+			8 text Username
+			9 text field (settable) Username, Value: <redacted>
+			21 text Display Name
+			11 text field (settable) Display Name, Value: STAB04 Register Check, ID: reg-displayName
+			22 text Password
+			13 text field (settable) Password, Value: <redacted>
+			23 text Confirm Password
+			15 text field (settable) Confirm Password, Value: <redacted>
+			24 text Passwords do not match. Role
+			17 button Student
+			18 button Teacher
+			19 button Register
+		20 link Description: Already have an account? Sign In, Value: 127.0.0.1:15174/login
+
+The focused UI element is 19 button Register

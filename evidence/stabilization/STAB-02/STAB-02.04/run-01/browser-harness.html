@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>STAB-02.04 session cache check</title>
+<style>
+body { margin: 40px auto; max-width: 840px; padding: 0 24px; font: 18px/1.5 system-ui,sans-serif; color: #17202a; }
+button,a { display: inline-block; margin: 6px 10px 6px 0; padding: 10px 14px; font: inherit; }
+pre { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 20px; white-space: pre-wrap; }
+</style>
+<h1>STAB-02.04 session cache check</h1>
+<p>Local test harness for the existing Teacher A fixture. Calls the real API client. Tokens and passwords are never displayed.</p>
+<button id="prepare">Prepare dummy private cache</button>
+<button id="inspect">Refresh storage snapshot</button>
+<button id="private">Load private Classes API</button>
+<button id="forbidden">Load Teacher B class API</button>
+<p><a href="/classes">Open Classes</a> <a href="/login">Open Login</a></p>
+<h2>Live storage snapshot</h2>
+<pre id="snapshot"></pre>
+<h2>Latest API result</h2>
+<pre id="result">No API request in this page yet.</pre>
+<script type="module">
+import api from '/src/api/axios.js'
+
+const draftKey = 'learnclass:quiz-draft:s1:q0:a0'
+const preferenceKey = 'codex:stab04:unrelated-preference'
+const snapshot = document.querySelector('#snapshot')
+const result = document.querySelector('#result')
+function inspect() {
+  snapshot.textContent = JSON.stringify({
+    time: new Date().toISOString(),
+    jwtPresent: localStorage.getItem('jwt') !== null,
+    authUserPresent: localStorage.getItem('learnclass_auth_user') !== null,
+    dummyPrivateDraftPresent: localStorage.getItem(draftKey) !== null,
+    unrelatedPreferencePresent: localStorage.getItem(preferenceKey) !== null,
+  }, null, 2)
+}
+document.querySelector('#prepare').onclick = () => {
+  localStorage.setItem(draftKey, JSON.stringify({pending:{'0':'0'}}))
+  localStorage.setItem(preferenceKey, 'keep')
+  inspect()
+}
+document.querySelector('#inspect').onclick = inspect
+async function check(path) {
+  try {
+    const response = await api.get(path)
+    result.textContent = JSON.stringify({time:new Date().toISOString(),path,status:response.status},null,2)
+  } catch (error) {
+    result.textContent = JSON.stringify({time:new Date().toISOString(),path,status:error.status,code:error.code},null,2)
+  }
+  inspect()
+}
+document.querySelector('#private').onclick = () => check('/classes')
+document.querySelector('#forbidden').onclick = () => check('/classes/1')
+inspect()
+</script>
+</html>
+

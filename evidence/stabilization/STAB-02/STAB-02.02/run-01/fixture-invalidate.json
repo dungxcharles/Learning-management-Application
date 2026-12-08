@@ -1,0 +1,29 @@
+{
+  "time": "2026-12-08T09:12:03.822934+07:00",
+  "mode": "invalidate",
+  "db": "learnclass_stab02_20261207|UTF8",
+  "fixtureId": 1,
+  "fixtureUsername": "stab02_teacher_a",
+  "fixtureCounts": [
+    "users=3",
+    "classes=1",
+    "quiz_attempts=0"
+  ],
+  "fixtureAccounts": [
+    "1|stab02_teacher_a|TEACHER",
+    "2|stab02_teacher_b_step02|TEACHER"
+  ],
+  "serverInvalidation": {
+    "before": 200,
+    "logout": 200,
+    "after": 401,
+    "errorCode": "UNAUTHORIZED"
+  },
+  "note": "Only the existing stab02_teacher_a fixture tokens were invalidated through the normal logout API; no password or token is logged.",
+  "sourceHashes": {
+    "frontend/src/api/axios.js": "2206d42637db21ad41aa9b912f7c4fb1b5aa3eb26bca7952a87569b758b76876",
+    "frontend/src/services/authService.js": "7d1871fd66bc7517aaf04075dd53a6b7ac7c2620b9f9c9fba199c51bf9ce7654",
+    "frontend/src/pages/LoginPage.jsx": "7bb473b4c2e36abf6afcb84ac89ded6b6c05c0e25b27ebb4826f18bd77b6de27",
+    "frontend/test/authErrorHandling.test.js": "9cdf25206d1c25eb926cea886b494e397f1f91a34906628b8a31dc83dcc96134"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-08T17:11:32.030931+07:00",
+  "scope": "Completed STAB-02 only; no STAB-03 changes",
+  "branch": "feat/stabilization-navigation",
+  "parent": "fbd31359c8b3c602791988a4a8d7b42e5a343946",
+  "remoteBefore": "fbd31359c8b3c602791988a4a8d7b42e5a343946",
+  "sourceAndBuildMatchLastAcceptedRun": true,
+  "documents": [
+    {
+      "step": "STAB-02.01",
+      "docxSha256": "d28da33bbbaee9f062535c049353b1729e921acd1330a4a74c7b559f565e5464",
+      "pagesInspected": 4
+    },
+    {
+      "step": "STAB-02.02",
+      "docxSha256": "f8fc35d35523ce148159454dcfe84938309c7126e3d9ddc8fd6e64d2357679c3",
+      "pagesInspected": 5
+    },
+    {
+      "step": "STAB-02.03",
+      "docxSha256": "4e7e213bc1dd3939594e9c416ed7b4319de0b8e74310667054b86185c2a62519",
+      "pagesInspected": 4
+    },
+    {
+      "step": "STAB-02.04",
+      "docxSha256": "ac694f179d3846f5ff92f9cf26e094632d771306b5c41ee90467cc316f4d581b",
+      "pagesInspected": 4
+    }
+  ],
+  "credentialAndJWTScan": "Đạt",
+  "scanScope": "All new text/DOCX files and added diff lines in tracked files; existing unchanged HEAD content is not part of the new publication.",
+  "textAndDocxFilesScanned": 136,
+  "officeLockFilesExcluded": true,
+  "filesPlanned": 198,
+  "bytesPlanned": 3398091,
+  "testResultsReusedByHash": {
+    "frontend": "64/64 including9auth",
+    "api": "12/12",
+    "browser": "14/14",
+    "build": "Đạt"
+  },
+  "noApplicationTestsRerunInGitStep": true,
+  "noSTAB03Changes": true,
+  "rawEvidenceWhitespacePreserved": [
+    "evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt",
+    "evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt",
+    "evidence/stabilization/STAB-02/STAB-02.04/run-01/browser-harness.html"
+  ],
+  "strictStagedDiffCheckExit": 2,
+  "sourceAndDocumentationDiffCheck": "Đạt; only exact raw evidence files excluded, original logs kept",
+  "stagedWhitespaceLog": "staged-raw-log-whitespace.txt"
+}

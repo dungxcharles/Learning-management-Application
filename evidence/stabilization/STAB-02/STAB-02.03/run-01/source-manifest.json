@@ -1,0 +1,25 @@
+{
+  "time": "08/12/2026 09:56 UTC+07:00",
+  "branch": "feat/stabilization-navigation",
+  "head": "fbd3135",
+  "uncommitted": true,
+  "sourceHashes": {
+    "frontend/src/pages/RegisterPage.jsx": "249cda2aa4fe78a272508e0830e89393823002740d22eeef9794996b8678d631",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/src/services/authService.js": "d0b4f5212bcb6b2868cbb7c51e5aa5c474dd858c1c7dc684e5c77e6a58fb25fa",
+    "frontend/src/api/axios.js": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5",
+    "frontend/src/services/sessionStorage.js": "86014f84ee3a94a7b3ff8326b4da8a2362a8c0216d4f25c32a49a03d87c8154d"
+  },
+  "build": "frontend/dist/assets/index-B2onq_aW.js",
+  "buildSha256": "c7fb1d20519ad03dae6fcebbc5655d563dc36dcb22c551a1947a2b4e9e5a0ea0",
+  "images": {
+    "after-case-variant.jpg": "eb93bbe000c23e1817926ecb391d90a4900f01db774d12e3171e43f1ed7f5664",
+    "after-duplicate.jpg": "bcfdd91985045c031e8150ad1db96a16eff66a28a7441f31b8a2ef36b290a971",
+    "after-empty.jpg": "7d5c955affdac02c826446c00e8e0e6d89d125e4e5e6b02c258c6889fe306f32",
+    "after-mismatch.jpg": "dd8960581b53169e5acbb021f2f1a1c1979a6369831a9b87a72b48fe76c39f30",
+    "before-case-variant.jpg": "016c8ffc1d133b922c3bf6bd09ad9374ec319cb5932b9c5c86ac4c2de1f5d845",
+    "before-duplicate.jpg": "6d9a8351fb3b853f8192b8735f416747c9a80fae6e82769f52703e444780ba0c",
+    "before-empty.jpg": "7d5c955affdac02c826446c00e8e0e6d89d125e4e5e6b02c258c6889fe306f32",
+    "before-mismatch.jpg": "dd8960581b53169e5acbb021f2f1a1c1979a6369831a9b87a72b48fe76c39f30"
+  }
+}

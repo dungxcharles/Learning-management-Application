@@ -1,0 +1,162 @@
+{
+  "time": "08/12/2026 10:31 UTC+07:00",
+  "branch": "feat/stabilization-navigation",
+  "head": "fbd3135",
+  "uncommitted": true,
+  "sourceHashes": {
+    "frontend/src/api/axios.js": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5",
+    "frontend/src/pages/LoginPage.jsx": "7bb473b4c2e36abf6afcb84ac89ded6b6c05c0e25b27ebb4826f18bd77b6de27",
+    "frontend/src/pages/RegisterPage.jsx": "249cda2aa4fe78a272508e0830e89393823002740d22eeef9794996b8678d631",
+    "frontend/src/pages/ProfilePage.jsx": "b283481a2e74972b1826f21d3594eb8601e08ecd31bd5d8a51cd4ab6e844fbfa",
+    "frontend/src/services/authService.js": "d0b4f5212bcb6b2868cbb7c51e5aa5c474dd858c1c7dc684e5c77e6a58fb25fa",
+    "frontend/src/services/sessionStorage.js": "86014f84ee3a94a7b3ff8326b4da8a2362a8c0216d4f25c32a49a03d87c8154d",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/test/authErrorHandling.test.js": "9cdf25206d1c25eb926cea886b494e397f1f91a34906628b8a31dc83dcc96134",
+    "frontend/package.json": "61b3d2dfa78826b85153dcf8cd7e9ca73e948f7dc37d4eca938e34d98df19331"
+  },
+  "sourceUnchangedDuringStep": true,
+  "build": "frontend/dist/assets/index-B2onq_aW.js",
+  "buildSha256": "c7fb1d20519ad03dae6fcebbc5655d563dc36dcb22c551a1947a2b4e9e5a0ea0",
+  "images": {
+    "after-401-cache.jpg": {
+      "sha256": "e55a37f7c01da976839ce59dcee5d7470c84caf132a50c72c99ca4e6a87fb465",
+      "width": 973,
+      "height": 827
+    },
+    "after-login-regression.jpg": {
+      "sha256": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+      "width": 988,
+      "height": 840
+    },
+    "after-logout-cache.jpg": {
+      "sha256": "e86a80c60f6353665d4753dcf29e461286d752314de3b95f500979db30604160",
+      "width": 973,
+      "height": 827
+    },
+    "auth01-wrong-password.jpg": {
+      "sha256": "2cdafc762ee4f3a0c31de013b4e74d4ec4fc7087afea4d4913e7876be5df5fc6",
+      "width": 988,
+      "height": 840
+    },
+    "auth02-unknown-username.jpg": {
+      "sha256": "65b029f7d56b04fa6d8fe373312069b3ffbfb70e5f35a59b98b4c8fe8259b9a3",
+      "width": 988,
+      "height": 840
+    },
+    "auth03-teacher-classes.jpg": {
+      "sha256": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+      "width": 973,
+      "height": 827
+    },
+    "auth04-401-login.jpg": {
+      "sha256": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+      "width": 988,
+      "height": 840
+    },
+    "auth04-403-cache-preserved.jpg": {
+      "sha256": "5626cef8126d2445f047866cbe2f311ad5c19508a9f3f92011cef584d5ad4a9c",
+      "width": 973,
+      "height": 827
+    },
+    "auth04-403-ui.jpg": {
+      "sha256": "e5718056fd24bcb5c084c00368ef55d06ea7bc4932704021f61e0e2423c0679c",
+      "width": 988,
+      "height": 840
+    },
+    "auth04-before-session-check.jpg": {
+      "sha256": "340f3fdcd114a88b0905268c1c916497cea56446e5d36e3e15016ca3584ab92c",
+      "width": 973,
+      "height": 827
+    },
+    "auth04-classes-after-403.jpg": {
+      "sha256": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+      "width": 973,
+      "height": 827
+    },
+    "auth05-case-variant.jpg": {
+      "sha256": "d9b89234c11a9825ff6af59fd910ea20266313fa5a907d285ab7cc51aeafedbd",
+      "width": 988,
+      "height": 840
+    },
+    "auth05-duplicate.jpg": {
+      "sha256": "eea003780b6ee6393e5db8ffee05a67d80c8a18670a592e4f344d35ce51cb967",
+      "width": 988,
+      "height": 840
+    },
+    "auth05-empty.jpg": {
+      "sha256": "7d5c955affdac02c826446c00e8e0e6d89d125e4e5e6b02c258c6889fe306f32",
+      "width": 973,
+      "height": 827
+    },
+    "auth05-mismatch.jpg": {
+      "sha256": "752994b0f3880eb6b7a85054e83e905eb85ba616bf8e863d4fcf7268a844c4fb",
+      "width": 988,
+      "height": 840
+    },
+    "before-401-cache.jpg": {
+      "sha256": "c8992f4acbc9b7fd7ae16eef0f69e54a7c45eb3a7c9cdf7bc964bcbf0db3e255",
+      "width": 973,
+      "height": 827
+    },
+    "before-login-regression.jpg": {
+      "sha256": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+      "width": 988,
+      "height": 840
+    },
+    "before-logout-cache.jpg": {
+      "sha256": "b65c420e197b53c97b9321fcc6af4dfc1cce86274d5df3d4c99445e4e68f51cc",
+      "width": 973,
+      "height": 827
+    },
+    "before-register-state.jpg": {
+      "sha256": "e15d4c881f305c0cbfcf0cb7e1a394ca2db11c88a392b347256792498db23cd3",
+      "width": 988,
+      "height": 840
+    },
+    "logout-login.jpg": {
+      "sha256": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+      "width": 988,
+      "height": 840
+    },
+    "student-classes.jpg": {
+      "sha256": "33bfc624791db7a6748bd203413484bf854c5ce57ff71ad094d13aeb7d79260b",
+      "width": 973,
+      "height": 827
+    },
+    "student-profile.jpg": {
+      "sha256": "0205223057264563c15d9c3f90d8c70e9e0daa84dff826ceeb522292e231fe33",
+      "width": 973,
+      "height": 827
+    },
+    "student-relogin.jpg": {
+      "sha256": "33bfc624791db7a6748bd203413484bf854c5ce57ff71ad094d13aeb7d79260b",
+      "width": 973,
+      "height": 827
+    },
+    "teacher-final-profile.jpg": {
+      "sha256": "192ce8bea03ad176f0ae2bce8d8fcc609d59b7660e03a43fd5af9eef9950c70c",
+      "width": 973,
+      "height": 827
+    },
+    "teacher-final-relogin.jpg": {
+      "sha256": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+      "width": 973,
+      "height": 827
+    },
+    "teacher-profile-after-reload.jpg": {
+      "sha256": "192ce8bea03ad176f0ae2bce8d8fcc609d59b7660e03a43fd5af9eef9950c70c",
+      "width": 973,
+      "height": 827
+    },
+    "teacher-profile-before-reload.jpg": {
+      "sha256": "192ce8bea03ad176f0ae2bce8d8fcc609d59b7660e03a43fd5af9eef9950c70c",
+      "width": 973,
+      "height": 827
+    },
+    "teacher-signout-login.jpg": {
+      "sha256": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+      "width": 988,
+      "height": 840
+    }
+  }
+}

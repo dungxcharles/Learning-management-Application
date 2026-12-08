@@ -1,0 +1,21 @@
+{
+  "alerts": [
+    "Passwords do not match."
+  ],
+  "confirmPasswordLength": 10,
+  "displayName": "STAB03 Registration Check",
+  "passwordLength": 10,
+  "passwordsMatch": true,
+  "registerEnabled": true,
+  "selectedRole": "TEACHER",
+  "time": "2026-12-08T02:51:07.020Z",
+  "url": "http://127.0.0.1:15174/register",
+  "usernameError": null,
+  "usernameIsCaseVariant": false,
+  "usernameIsEmpty": false,
+  "usernameIsExact": false,
+  "viewport": {
+    "height": 840,
+    "width": 988
+  }
+}

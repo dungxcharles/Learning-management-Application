@@ -1,0 +1,189 @@
+{
+  "time": "08/12/2026 10:31 UTC+07:00",
+  "gate": "GATE-STAB-02-04",
+  "passed": 14,
+  "total": 14,
+  "cases": [
+    {
+      "case": "AUTH-01",
+      "result": "Đạt",
+      "actual": "Sai mật khẩu: lỗi chung, giữ username và nút dùng lại được.",
+      "screenshots": [
+        "auth01-wrong-password.jpg"
+      ],
+      "fullAX": [
+        "auth01-wrong-password.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-02",
+      "result": "Đạt",
+      "actual": "Username không tồn tại: cùng lỗi chung, giữ form.",
+      "screenshots": [
+        "auth02-unknown-username.jpg"
+      ],
+      "fullAX": [
+        "auth02-unknown-username.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-03 / Teacher",
+      "result": "Đạt",
+      "actual": "Sửa credentials hợp lệ, username viết hoa vào Classes, hết lỗi.",
+      "screenshots": [
+        "auth03-teacher-classes.jpg"
+      ],
+      "fullAX": [
+        "auth03-teacher-classes.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-04 / 401",
+      "result": "Đạt",
+      "actual": "Logout API làm token vô hiệu; API riêng tư về Login, dọn JWT/user/draft, giữ preference.",
+      "screenshots": [
+        "before-401-cache.jpg",
+        "auth04-401-login.jpg",
+        "after-401-cache.jpg"
+      ],
+      "fullAX": [
+        "before-401-cache.ax.txt",
+        "auth04-401-login.ax.txt",
+        "after-401-cache.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-04 / 403",
+      "result": "Đạt",
+      "actual": "API lớp ngoài quyền403; UI Access Forbidden tiếng Anh; JWT/user/draft còn, về Classes được.",
+      "screenshots": [
+        "auth04-403-cache-preserved.jpg",
+        "auth04-403-ui.jpg",
+        "auth04-classes-after-403.jpg"
+      ],
+      "fullAX": [
+        "auth04-403-cache-preserved.ax.txt",
+        "auth04-403-ui.ax.txt",
+        "auth04-classes-after-403.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-05 / duplicate",
+      "result": "Đạt",
+      "actual": "400, Username is already taken. đúng trường, giữ form.",
+      "screenshots": [
+        "auth05-duplicate.jpg"
+      ],
+      "fullAX": [
+        "auth05-duplicate.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-05 / case",
+      "result": "Đạt",
+      "actual": "Username viết hoa bị chặn như tên thường, giữ form.",
+      "screenshots": [
+        "auth05-case-variant.jpg"
+      ],
+      "fullAX": [
+        "auth05-case-variant.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-05 / empty",
+      "result": "Đạt",
+      "actual": "Validation Username/Display Name/Password tiếng Anh.",
+      "screenshots": [
+        "auth05-empty.jpg"
+      ],
+      "fullAX": [
+        "auth05-empty.ax.txt"
+      ]
+    },
+    {
+      "case": "AUTH-05 / mismatch",
+      "result": "Đạt",
+      "actual": "Passwords do not match. tại Confirm Password.",
+      "screenshots": [
+        "auth05-mismatch.jpg"
+      ],
+      "fullAX": [
+        "auth05-mismatch.ax.txt"
+      ]
+    },
+    {
+      "case": "Profile / reload",
+      "result": "Đạt",
+      "actual": "Teacher Profile đúng, F5 giữ dữ liệu và form hiện hành.",
+      "screenshots": [
+        "teacher-profile-before-reload.jpg",
+        "teacher-profile-after-reload.jpg"
+      ],
+      "fullAX": [
+        "teacher-profile-before-reload.ax.txt",
+        "teacher-profile-after-reload.ax.txt"
+      ]
+    },
+    {
+      "case": "Teacher / relogin",
+      "result": "Đạt",
+      "actual": "Đăng xuất→Login→đăng nhập lại→Classes/Profile đúng.",
+      "screenshots": [
+        "teacher-signout-login.jpg",
+        "teacher-final-relogin.jpg",
+        "teacher-final-profile.jpg"
+      ],
+      "fullAX": [
+        "teacher-signout-login.ax.txt",
+        "teacher-final-relogin.ax.txt",
+        "teacher-final-profile.ax.txt"
+      ]
+    },
+    {
+      "case": "Student / uppercase",
+      "result": "Đạt",
+      "actual": "Username viết hoa vào Classes, Join Class và Profile đúng Student.",
+      "screenshots": [
+        "student-classes.jpg",
+        "student-profile.jpg"
+      ],
+      "fullAX": [
+        "student-classes.ax.txt",
+        "student-profile.ax.txt"
+      ]
+    },
+    {
+      "case": "Student / relogin",
+      "result": "Đạt",
+      "actual": "Đăng xuất rồi đăng nhập lại vào Classes đúng vai trò.",
+      "screenshots": [
+        "student-relogin.jpg"
+      ],
+      "fullAX": [
+        "student-relogin.ax.txt"
+      ]
+    },
+    {
+      "case": "Sign out / cache",
+      "result": "Đạt",
+      "actual": "Sign out UI dọn JWT/user/draft và về Login; preference giữ.",
+      "screenshots": [
+        "before-logout-cache.jpg",
+        "logout-login.jpg",
+        "after-logout-cache.jpg"
+      ],
+      "fullAX": [
+        "before-logout-cache.ax.txt",
+        "logout-login.ax.txt",
+        "after-logout-cache.ax.txt"
+      ]
+    }
+  ],
+  "finalBrowser": "Login, logged out",
+  "limitations": [
+    "Username/password values are redacted in browser DOM/AX. Do not infer secret value lengths or equality from placeholders. Retention checked from actual screenshots, safe visible fields and unchanged source; passwords remain masked.",
+    "Profile checks view/reload and role identity; no profile or password update was submitted. Existing shell navigation is outside this auth step; STAB-07 remains pending."
+  ],
+  "testHarness": "Temporary local HTML imports the real API client; dummy private key uses s1:q0:a0, no real Attempt. Harness removed from frontend; evidence source retained.",
+  "desktopAutomationUsedForDocuments": false
+}

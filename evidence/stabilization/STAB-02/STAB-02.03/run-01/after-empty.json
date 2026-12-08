@@ -1,0 +1,23 @@
+{
+  "alerts": [
+    "Username must be 4-30 letters, numbers or underscores.",
+    "Display name must be between 2 and 100 characters.",
+    "Password must be 6-72 characters with no leading or trailing spaces."
+  ],
+  "confirmPasswordLength": 0,
+  "displayName": "",
+  "passwordLength": 0,
+  "passwordsMatch": true,
+  "registerEnabled": true,
+  "selectedRole": "STUDENT",
+  "time": "2026-12-08T02:50:56.224Z",
+  "url": "http://127.0.0.1:15174/register",
+  "usernameError": "Username must be 4-30 letters, numbers or underscores.",
+  "usernameIsCaseVariant": false,
+  "usernameIsEmpty": true,
+  "usernameIsExact": false,
+  "viewport": {
+    "height": 840,
+    "width": 973
+  }
+}

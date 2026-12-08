@@ -1,0 +1,14 @@
+{
+  "timeUtc": "2026-12-08T03:28:42.6747976Z",
+  "frontend": 200,
+  "proxyMe": 401,
+  "backendMe": 401,
+  "dockerHealth": "healthy",
+  "database": [
+    "learnclass_stab02_20261207|UTF8",
+    "users|4",
+    "classes|1",
+    "attempts|0",
+    "unrelatedFingerprint|9d6834a0e63cd117d265ac65253ea2ea"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-07T15:08:47.723298+00:00",
+  "results": [
+    {
+      "case": "stab02_teacher_a",
+      "status": 401,
+      "body": {
+        "timestamp": "2026-12-07T15:08:47.507089600Z",
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "message": "Tên đăng nhập hoặc mật khẩu không đúng",
+        "fieldErrors": null
+      }
+    },
+    {
+      "case": "stab02_unknown_user",
+      "status": 401,
+      "body": {
+        "timestamp": "2026-12-07T15:08:47.548204100Z",
+        "status": 401,
+        "errorCode": "AUTH_INVALID",
+        "message": "Tên đăng nhập hoặc mật khẩu không đúng",
+        "fieldErrors": null
+      }
+    },
+    {
+      "case": "valid_retry",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 2,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "token_received": true
+    }
+  ],
+  "passed": 3,
+  "total": 3
+}

@@ -56,8 +56,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 
 | Màn hình / route | File | Export | Service dùng | Step |
 |---|---|---|---|---|
-| Đăng nhập (`/login`) | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService` | FE-AUTH-01.01 |
-| Đăng ký (`/register`) | `pages/RegisterPage.jsx` | `default` (RegisterPage) | `authService` | FE-AUTH-01.03 |
+| Đăng nhập (`/login`), giữ lỗi AUTH_INVALID và form | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService` | STAB-02.01 |
+| Đăng ký (`/register`), lỗi username trùng bằng tiếng Anh | `pages/RegisterPage.jsx` | `default` (RegisterPage) | `authService` | STAB-02.03 |
 | Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService` | FE-VIS-01.06 |
 | Danh sách lớp học (`/classes`) | `pages/ClassListPage.jsx` | `default` (ClassListPage) | `classService`, `authService` | FE-VIS-02.01 |
 | Khung chi tiết lớp (`/classes/:id/*`) | `pages/ClassDetailPage.jsx` | `default` (ClassDetailPage) | `classService`, `authService` | FE-VIS-02.02 |
@@ -85,7 +85,9 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 
 | Miền | File service | Hàm | Lỗi có thể ném | Step |
 |---|---|---|---|---|
-| Tài khoản & Phiên | `services/authService.js` | `login`, `demoLogin`, `register`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 409 | FE-SET-01.06 |
+| Tài khoản & Phiên | `services/authService.js` | `login`, `loginAs`, `register`, `fetchMe`, `initSession`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 403, 409 | STAB-02.01/.02; hồi quy STAB-02.04 |
+| Dọn storage thuộc phiên, giữ preference ngoài phiên | `services/sessionStorage.js` | `clearSessionStorage` | Dọn JWT, user và prefix quiz-draft khi 401/logout | STAB-02.02; hồi quy STAB-02.04 |
+| Client API, phân biệt AUTH_INVALID Login với 401 phiên/403 | `api/axios.js` | `default` (api) | Chuẩn hóa status/code/fieldErrors; dọn phiên đúng nhánh | STAB-02.02; hồi quy STAB-02.04 |
 | Lớp học | `services/classService.js` | `getClasses`, `getClassById`, `createClass`, `updateClass`, `joinClass`, `deleteClass`, `getMembers`, `removeMember`, `leaveClass` | 400, 401, 403, 404, 409 | FE-SET-01.06 |
 | Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument`, `openDocument` | 400, 401, 403, 404, 413 | DOC-01..DOC-05 |
 | Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `getQuestions`, `saveQuestions`, `updateQuiz`, `publishQuiz`, `deleteQuiz` (DELETE thật), `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getAttemptResult`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-06.03, QZ-08.05, QZ-10.05, QZ-11.05/.06 |

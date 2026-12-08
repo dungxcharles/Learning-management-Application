@@ -1,0 +1,29 @@
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:2: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:7: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:11: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:14: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:17: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:20: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:23: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.01/run-01/backend-package.txt:26: trailing whitespace.
++[INFO] 
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:24: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:26: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:41: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:43: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:58: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.02/run-01/auth-before-fix.txt:60: trailing whitespace.
++  
+evidence/stabilization/STAB-02/STAB-02.04/run-01/browser-harness.html:57: new blank line at EOF.

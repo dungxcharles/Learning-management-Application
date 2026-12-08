@@ -1,0 +1,34 @@
+{
+  "time": "08/12/2026 09:23 UTC+07:00",
+  "head": "fbd3135",
+  "branch": "feat/stabilization-navigation",
+  "uncommitted": true,
+  "sourceHashes": {
+    "frontend/src/api/axios.js": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5",
+    "frontend/src/services/authService.js": "d0b4f5212bcb6b2868cbb7c51e5aa5c474dd858c1c7dc684e5c77e6a58fb25fa",
+    "frontend/src/services/sessionStorage.js": "86014f84ee3a94a7b3ff8326b4da8a2362a8c0216d4f25c32a49a03d87c8154d",
+    "frontend/src/pages/LoginPage.jsx": "7bb473b4c2e36abf6afcb84ac89ded6b6c05c0e25b27ebb4826f18bd77b6de27",
+    "frontend/test/authErrorHandling.test.js": "9cdf25206d1c25eb926cea886b494e397f1f91a34906628b8a31dc83dcc96134"
+  },
+  "build": "frontend/dist/assets/index-DMLyfJI5.js",
+  "buildSha256": "cb9bcfb1410cfad9118f8f31a09d0e54bb78983388828fcfd91e3a3e19edf351",
+  "images": {
+    "after-401-cache-cleared.jpg": "6a8512dcec790e66c1efda2143c93066f9142a5146fbcfb7f9d41e2717a21ceb",
+    "after-401-login.jpg": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+    "after-403-page.jpg": "e5718056fd24bcb5c084c00368ef55d06ea7bc4932704021f61e0e2423c0679c",
+    "after-403-session-kept.jpg": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+    "after-403-storage-full.jpg": "d6788f0ec48e5e25c9ebbf680c7f8d50193211d6106d73f7d6d441b7c2b11f9b",
+    "after-403-storage.jpg": "ce5e3a34ee151bc9a799c7c9c123bebc5432830ce5f9a3318a798c47d9660890",
+    "after-login-invalid-kept.jpg": "51fc263a8a0961f8a53d5771394c0c09425f6ed712d7698d38ca6329d826acbd",
+    "after-login-retry-input-appended.jpg": "5a6b336e1d71583df81ff04f5f13bab3094ffae2621960e809c48ec7b800a2ab",
+    "after-login-retry.jpg": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+    "after-logout-cache-cleared.jpg": "6e2350d15b0cfd7be2141095a64319035b681a5a0167ce262d3dcbaa5c230065",
+    "before-401-cache-remained.jpg": "f398cdc35cf4d5d4982a750c5b1341216301bce0a3f4999f8e14e273fe4aeb4f",
+    "before-401-login.jpg": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+    "before-403-page.jpg": "e5718056fd24bcb5c084c00368ef55d06ea7bc4932704021f61e0e2423c0679c",
+    "before-403-session-kept.jpg": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5",
+    "before-403-storage.jpg": "3fc1234d8c95a2f39b35029b042939fdcac6b54617e7cf0ffc64557d328dc8bf",
+    "before-login.jpg": "b96e5ced8a3fb5901c5f5e2671bd0daa5a84453c2052bb7ec07849e68468eeea",
+    "before-private-page.jpg": "2a47d9c05a2f5917fca278b23bbb46dbc4ae88a6650f174f61e1e5396d87eaa5"
+  }
+}

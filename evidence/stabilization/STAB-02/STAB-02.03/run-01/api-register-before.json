@@ -1,0 +1,89 @@
+{
+  "time": "2026-12-08T09:46:54.593211+07:00",
+  "stage": "before",
+  "before": {
+    "database": "learnclass_stab02_20261207|UTF8",
+    "users": 3,
+    "sameUsernameCount": 1,
+    "existingAccountFingerprint": "4332821e3c6665ea6cfb1283d097aacc"
+  },
+  "after": {
+    "database": "learnclass_stab02_20261207|UTF8",
+    "users": 3,
+    "sameUsernameCount": 1,
+    "existingAccountFingerprint": "4332821e3c6665ea6cfb1283d097aacc"
+  },
+  "passed": 4,
+  "total": 4,
+  "cases": [
+    {
+      "case": "duplicate_exact",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T02:46:53.589947800Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Tên đăng nhập đã tồn tại",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      },
+      "expectedField": "username",
+      "result": "Đạt"
+    },
+    {
+      "case": "duplicate_case",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T02:46:53.672603Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Tên đăng nhập đã tồn tại",
+        "fieldErrors": {
+          "username": "Tên đăng nhập đã tồn tại"
+        }
+      },
+      "expectedField": "username",
+      "result": "Đạt"
+    },
+    {
+      "case": "empty_fields",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T02:46:53.686912200Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "username": "Tên đăng nhập không được để trống",
+          "password": "Mật khẩu không được để trống",
+          "displayName": "Tên hiển thị không được để trống"
+        }
+      },
+      "expectedField": "username",
+      "result": "Đạt"
+    },
+    {
+      "case": "password_mismatch",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T02:46:53.699834800Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "confirmPassword": "Mật khẩu xác nhận không khớp"
+        }
+      },
+      "expectedField": "confirmPassword",
+      "result": "Đạt"
+    }
+  ],
+  "sourceHashes": {
+    "frontend/src/pages/RegisterPage.jsx": "d1ed271902e7a1ec8db6648d7b30700d7bc8aceadd98f1e770b0a83c35b4009a",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/src/services/authService.js": "d0b4f5212bcb6b2868cbb7c51e5aa5c474dd858c1c7dc684e5c77e6a58fb25fa",
+    "frontend/src/api/axios.js": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5"
+  },
+  "note": "Only rejected registration requests. No user account created or password changed; request passwords omitted."
+}

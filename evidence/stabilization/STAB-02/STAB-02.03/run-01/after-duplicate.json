@@ -1,0 +1,18 @@
+{
+  "alerts": [
+    "Username is already taken."
+  ],
+  "confirmPasswordFieldMasked": true,
+  "displayName": "STAB03 Registration Check",
+  "passwordFieldMasked": true,
+  "registerEnabled": true,
+  "selectedRole": "TEACHER",
+  "time": "2026-12-08T02:52:13.693Z",
+  "url": "http://127.0.0.1:15174/register",
+  "usernameError": "Username is already taken.",
+  "usernameReadback": "<redacted>",
+  "viewport": {
+    "height": 840,
+    "width": 988
+  }
+}

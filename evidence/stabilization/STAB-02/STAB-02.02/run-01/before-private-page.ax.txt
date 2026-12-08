@@ -1,0 +1,23 @@
+Browser tab: 1, Title: "Classes — LearnClass", URL: "http://127.0.0.1:15174/classes".
+0 AXWebArea Classes — LearnClass, URL: 127.0.0.1:15174/classes
+	1 container root
+		2 container Sidebar navigation
+			3 container
+				4 link Description: Home, Value: 127.0.0.1:15174/home
+				5 link Description: Classes, Value: 127.0.0.1:15174/classes
+				6 link Description: Documents, Value: 127.0.0.1:15174/documents
+				7 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				8 link Description: Results, Value: 127.0.0.1:15174/results
+			9 link Description: Profile, Value: 127.0.0.1:15174/profile
+			10 button Sign out
+		11 container
+			12 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			13 link Description: View profile, Value: 127.0.0.1:15174/profile
+		14 container
+			15 heading My Classes, Value: 1
+				16 text My Classes
+			17 button Create Class
+			18 text You have not created any classes yet.
+			19 button Create Class
+
+The focused UI element is 0 AXWebArea Classes — LearnClass, URL: 127.0.0.1:15174/classes

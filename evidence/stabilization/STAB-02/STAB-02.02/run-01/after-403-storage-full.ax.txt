@@ -1,0 +1,31 @@
+Browser tab: 1, Title: "STAB-02.02 session cache check", URL: "http://127.0.0.1:15174/test/sessionStorageHarness.html".
+1 AXWebArea STAB-02.02 session cache check, URL: 127.0.0.1:15174/test/sessionStorageHarness.html
+	2 heading STAB-02.02 session cache check, Value: 1
+		3 text STAB-02.02 session cache check
+	4 text Local test harness for the existing Teacher A fixture. Calls the real API client. Tokens and passwords are never displayed.
+	5 button Prepare dummy private cache, ID: prepare
+	6 button Refresh storage snapshot, ID: inspect
+	7 button Load private Classes API, ID: private
+	8 button Load Teacher B class API, ID: forbidden
+	9 container
+		10 link Description: Open Classes, Value: 127.0.0.1:15174/classes
+		11 link Description: Open Login, Value: 127.0.0.1:15174/login
+	12 heading Live storage snapshot, Value: 2
+		13 text Live storage snapshot
+	17 text {
+  "time": "2026-12-08T02:19:33.026Z",
+  "jwtPresent": true,
+  "authUserPresent": true,
+  "dummyPrivateDraftPresent": true,
+  "unrelatedPreferencePresent": true
+}
+	15 heading Latest API result, Value: 2
+		16 text Latest API result
+	18 text {
+  "time": "2026-12-08T02:19:33.026Z",
+  "path": "/classes/1",
+  "status": 403,
+  "code": "FORBIDDEN"
+}
+
+The focused UI element is 8 button Load Teacher B class API, ID: forbidden

@@ -1,0 +1,133 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { AxiosError } from 'axios'
+import api from '../src/api/axios.js'
+import { authService } from '../src/services/authService.js'
+
+function setup(adapter, cachedEntries = []) {
+  const values = new Map([['jwt', 'previous-token'], ['learnclass_auth_user', '{"id":7}'], ...cachedEntries])
+  globalThis.localStorage = {
+    get length() { return values.size },
+    key: (index) => [...values.keys()][index] ?? null,
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, String(value)),
+    removeItem: (key) => values.delete(key),
+  }
+  globalThis.window = { location: { href: '/login' } }
+  api.defaults.adapter = async (config) => adapter(config)
+  return values
+}
+
+function rejectResponse(config, status, errorCode, message = 'Server message') {
+  const response = { config, status, statusText: String(status), headers: {}, data: { errorCode, message } }
+  throw new AxiosError(message, AxiosError.ERR_BAD_REQUEST, config, null, response)
+}
+
+test('invalid login rejects to the form without clearing session or navigating', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => {
+    assert.equal(config.url, '/auth/login')
+    assert.deepEqual(JSON.parse(config.data), { username: 'teacher_a', password: 'incorrect' })
+    return rejectResponse(config, 401, 'AUTH_INVALID')
+  }, [[draftKey, '{"pending":{"1":"4"}}']])
+  window.location.href = '/login?from=classes'
+  await assert.rejects(authService.login(' teacher_a ', 'incorrect'), (error) => {
+    assert.equal(error.status, 401)
+    assert.equal(error.code, 'AUTH_INVALID')
+    return true
+  })
+  assert.equal(window.location.href, '/login?from=classes')
+  assert.equal(values.get('jwt'), 'previous-token')
+  assert.equal(values.get('learnclass_auth_user'), '{"id":7}')
+  assert.equal(values.get(draftKey), '{"pending":{"1":"4"}}')
+})
+
+test('a successful retry replaces cached credentials with the returned user', async () => {
+  let requests = 0
+  const user = { id: 23, username: 'teacher_a', role: 'TEACHER' }
+  const values = setup((config) => {
+    requests++
+    if (requests === 1) return rejectResponse(config, 401, 'AUTH_INVALID')
+    return { config, status: 200, statusText: 'OK', headers: {}, data: { accessToken: 'new-token', user } }
+  })
+  await assert.rejects(authService.login('teacher_a', 'incorrect'))
+  assert.deepEqual(await authService.login('teacher_a', 'correct'), user)
+  assert.equal(requests, 2)
+  assert.equal(values.get('jwt'), 'new-token')
+  assert.deepEqual(JSON.parse(values.get('learnclass_auth_user')), user)
+})
+
+test('a private API 401 clears session and redirects even for AUTH_INVALID', async () => {
+  const values = setup((config) => rejectResponse(config, 401, 'AUTH_INVALID'))
+  window.location.href = '/classes'
+  await assert.rejects(api.get('/classes'))
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(window.location.href, '/login')
+})
+
+test('an unexpected login 401 is not mistaken for a credential validation error', async () => {
+  const values = setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'))
+  window.location.href = '/classes'
+  await assert.rejects(authService.login('teacher_a', 'correct'))
+  assert.equal(values.has('jwt'), false)
+  assert.equal(window.location.href, '/login')
+})
+
+test('a forbidden response preserves the session and exposes its status', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => rejectResponse(config, 403, 'FORBIDDEN'), [[draftKey, 'pending answers']])
+  window.location.href = '/classes/99'
+  await assert.rejects(api.get('/classes/99'), (error) => error.status === 403 && error.code === 'FORBIDDEN')
+  assert.equal(values.get('jwt'), 'previous-token')
+  assert.equal(values.get('learnclass_auth_user'), '{"id":7}')
+  assert.equal(values.get(draftKey), 'pending answers')
+  assert.equal(window.location.href, '/classes/99')
+})
+
+test('a login server failure is propagated without silently logging out', async () => {
+  const values = setup((config) => rejectResponse(config, 500, 'INTERNAL_ERROR', 'Please try again'))
+  await assert.rejects(authService.login('teacher_a', 'correct'), (error) => error.status === 500 && error.message === 'Please try again')
+  assert.equal(values.get('jwt'), 'previous-token')
+})
+
+test('an invalid private session clears private quiz drafts and preserves unrelated storage', async () => {
+  const draftKeys = ['learnclass:quiz-draft:s7:q2:a3', 'learnclass:quiz-draft:s8:q4:a5']
+  const values = setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'), [
+    ...draftKeys.map((key) => [key, 'pending answers']),
+    ['preferred-theme', 'light'],
+    ['other-app:cache', 'keep'],
+  ])
+  window.location.href = '/classes'
+  await assert.rejects(api.get('/classes'), (error) => error.status === 401 && error.code === 'UNAUTHORIZED')
+  assert.equal(window.location.href, '/login')
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  for (const key of draftKeys) assert.equal(values.has(key), false, `Private cache remained: ${key}`)
+  assert.equal(values.get('preferred-theme'), 'light')
+  assert.equal(values.get('other-app:cache'), 'keep')
+})
+
+test('logout clears private drafts after invalidating the server session', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => {
+    assert.equal(config.url, '/auth/logout')
+    assert.equal(config.headers.Authorization, 'Bearer previous-token')
+    assert.equal(values.get(draftKey), 'pending answers')
+    return { config, status: 200, statusText: 'OK', headers: {}, data: null }
+  }, [[draftKey, 'pending answers'], ['preferred-theme', 'light']])
+  await authService.logout()
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(values.has(draftKey), false)
+  assert.equal(values.get('preferred-theme'), 'light')
+})
+
+test('a failed logout still clears private cache before another account can sign in', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => rejectResponse(config, 500, 'INTERNAL_ERROR'), [[draftKey, 'pending answers']])
+  await assert.rejects(authService.logout(), (error) => error.status === 500)
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(values.has(draftKey), false)
+})

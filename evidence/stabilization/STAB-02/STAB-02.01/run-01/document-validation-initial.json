@@ -1,0 +1,9 @@
+{
+  "applicationTests": "6/6 unit;3/3 API;AUTH01..03 browser verified;frontend build PASS",
+  "wordUiResult": "Accessibility state unavailable for window 133838; refreshed app selection and retried with same result",
+  "wordNativePermission": "User approved in chat",
+  "status": "Blocked",
+  "cause": "LibreOffice soffice.exe was not found on PATH",
+  "gateClosure": "Not closed: Word page inspection pending",
+  "pageInspectionComplete": false
+}

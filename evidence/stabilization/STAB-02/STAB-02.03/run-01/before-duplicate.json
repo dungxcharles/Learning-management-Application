@@ -1,0 +1,14 @@
+{
+  "alerts": [
+    "Tên đăng nhập đã tồn tại"
+  ],
+  "confirmPasswordLength": 10,
+  "displayName": "STAB03 Registration Check",
+  "passwordLength": 10,
+  "registerEnabled": true,
+  "selectedRole": "TEACHER",
+  "time": "2026-12-08T02:49:12.563Z",
+  "url": "http://127.0.0.1:15174/register",
+  "username": "<redacted>",
+  "usernameError": "Tên đăng nhập đã tồn tại"
+}

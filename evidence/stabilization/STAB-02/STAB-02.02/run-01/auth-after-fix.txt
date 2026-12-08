@@ -1,0 +1,17 @@
+✔ invalid login rejects to the form without clearing session or navigating (25.8764ms)
+✔ a successful retry replaces cached credentials with the returned user (4.7863ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (1.8433ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (1.4381ms)
+✔ a forbidden response preserves the session and exposes its status (1.9299ms)
+✔ a login server failure is propagated without silently logging out (2.3838ms)
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage (1.5895ms)
+✔ logout clears private drafts after invalidating the server session (1.3642ms)
+✔ a failed logout still clears private cache before another account can sign in (2.346ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4463.0393

@@ -1,0 +1,43 @@
+{
+  "time": "08/12/2026 09:23 UTC+07:00",
+  "gate": "GATE-STAB-02-02",
+  "testCase": "TC-STAB-AUTH-04",
+  "source": "Actual in-chat browser, same-origin harness imports actual axios client; normal app pages checked independently. No screenshots synthesized from logs.",
+  "before401": {
+    "jwtPresent": false,
+    "authUserPresent": false,
+    "dummyPrivateDraftPresent": true,
+    "unrelatedPreferencePresent": true,
+    "evidence": "before-401-cache-remained.ax.txt"
+  },
+  "after401": {
+    "jwtPresent": false,
+    "authUserPresent": false,
+    "dummyPrivateDraftPresent": false,
+    "unrelatedPreferencePresent": true,
+    "evidence": "after-401-cache-cleared.ax.txt"
+  },
+  "after403": {
+    "status": 403,
+    "jwtPresent": true,
+    "authUserPresent": true,
+    "dummyPrivateDraftPresent": true,
+    "evidence": "after-403-storage-full.ax.txt",
+    "appMessage": "Access Forbidden; You do not have permission to access this.",
+    "appEvidence": "after-403-page.ax.txt",
+    "sessionRetainedEvidence": "after-403-session-kept.ax.txt"
+  },
+  "afterLogout": {
+    "jwtPresent": false,
+    "authUserPresent": false,
+    "dummyPrivateDraftPresent": false,
+    "unrelatedPreferencePresent": true,
+    "evidence": "after-logout-cache-cleared.ax.txt"
+  },
+  "limitations": [
+    "Harness inspects a dummy private draft for the existing Teacher A fixture, not a real Quiz attempt.",
+    "One AX capture contained only a diff; retained as after-403-storage.ax.txt, repeated as a full actual capture for acceptance.",
+    "A correction attempt used append instead of replace for password; retained as after-login-retry-input-appended.* and excluded from product defects. Corrected input method and valid login verified.",
+    "A browser locator timed out while navigation completed afterward; actual final Login state was inspected."
+  ]
+}

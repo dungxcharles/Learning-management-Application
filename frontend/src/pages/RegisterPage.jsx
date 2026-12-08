@@ -67,7 +67,10 @@ export default function RegisterPage() {
       // 400 VALIDATION_ERROR: hiện fieldErrors từng trường ngay dưới input
       if (err.status === 400 && err.fieldErrors) {
         setErrors({
-          username: err.fieldErrors.username,
+          username: err.code === 'VALIDATION_ERROR'
+            && err.fieldErrors.username === 'Tên đăng nhập đã tồn tại'
+            ? STRINGS.auth.errors.usernameTaken
+            : err.fieldErrors.username,
           displayName: err.fieldErrors.displayName,
           password: err.fieldErrors.password,
           confirmPassword: err.fieldErrors.confirmPassword,

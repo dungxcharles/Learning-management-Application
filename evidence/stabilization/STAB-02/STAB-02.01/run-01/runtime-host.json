@@ -1,0 +1,10 @@
+{
+    "time":  "2026-12-07T22:00:07.0394136+07:00",
+    "backendPID":  40512,
+    "frontendPID":  21344,
+    "database":  "learnclass_stab02_20261207",
+    "dbPort":  "5433",
+    "backendPort":  18080,
+    "frontendPort":  15174,
+    "source":  "fbd3135"
+}

@@ -1,0 +1,70 @@
+✔ invalid login rejects to the form without clearing session or navigating (24.4788ms)
+✔ a successful retry replaces cached credentials with the returned user (7.518ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (2.1058ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (2.8502ms)
+✔ a forbidden response preserves the session and exposes its status (3.7205ms)
+✔ a login server failure is propagated without silently logging out (3.495ms)
+✖ an invalid private session clears private quiz drafts and preserves unrelated storage (5.3548ms)
+✖ logout clears private drafts after invalidating the server session (2.2761ms)
+✖ a failed logout still clears private cache before another account can sign in (4.0299ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 6
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5012.9621
+
+✖ failing tests:
+
+test at test\authErrorHandling.test.js:94:1
+✖ an invalid private session clears private quiz drafts and preserves unrelated storage (5.3548ms)
+  AssertionError [ERR_ASSERTION]: Private cache remained: learnclass:quiz-draft:s7:q2:a3
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/LMS-SE/learning-management-application/frontend/test/authErrorHandling.test.js:106:39)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\authErrorHandling.test.js:111:1
+✖ logout clears private drafts after invalidating the server session (2.2761ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/LMS-SE/learning-management-application/frontend/test/authErrorHandling.test.js:122:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test\authErrorHandling.test.js:126:1
+✖ a failed logout still clears private cache before another account can sign in (4.0299ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file:///C:/LMS-SE/learning-management-application/frontend/test/authErrorHandling.test.js:132:10)
+      at async Test.run (node:internal/test_runner/test:1454:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1019:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

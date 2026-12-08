@@ -1,0 +1,14 @@
+✔ invalid login rejects to the form without clearing session or navigating (17.973ms)
+✔ a successful retry replaces cached credentials with the returned user (13.6981ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (2.3773ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (2.1272ms)
+✔ a forbidden response preserves the session and exposes its status (1.949ms)
+✔ a login server failure is propagated without silently logging out (3.4943ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1406.7783

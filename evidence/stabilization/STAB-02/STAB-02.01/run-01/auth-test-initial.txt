@@ -1,0 +1,28 @@
+✔ invalid login rejects to the form without clearing session or navigating (15.1056ms)
+✖ a successful retry replaces cached credentials with the returned user (4.4834ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (1.3536ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (2.0975ms)
+✔ a forbidden response preserves the session and exposes its status (2.535ms)
+✔ a login server failure is propagated without silently logging out (5.1664ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7675.0304
+
+✖ failing tests:
+
+test at test\authErrorHandling.test.js:41:1
+✖ a successful retry replaces cached credentials with the returned user (4.4834ms)
+  TypeError [Error]: adapter(...).then is not a function
+      at Axios.dispatchRequest (file:///C:/LMS-SE/learning-management-application/frontend/node_modules/axios/lib/core/dispatchRequest.js:88:26)
+      at async Axios.request (file:///C:/LMS-SE/learning-management-application/frontend/node_modules/axios/lib/core/Axios.js:74:14)
+      at async Object.login (file:///C:/LMS-SE/learning-management-application/frontend/src/services/authService.js:30:17)
+      at async TestContext.<anonymous> (file:///C:/LMS-SE/learning-management-application/frontend/test/authErrorHandling.test.js:50:20)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    status: undefined
+  }
