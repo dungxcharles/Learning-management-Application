@@ -6,7 +6,7 @@ Nguồn: [plan06](../../../../../plans/stabilization/03-du-lieu-api/stab-06-hop-
 
 Đã kiểm lại đủ STAB-06 ngày10/12/2026. [06.03/run-04](../../../../../evidence/stabilization/STAB-06/STAB-06.03/run-04/report.md) đạt22migration/21ORM-API/299backend/69frontend cùngnguồn/6composition vàStudent0sauF5; Word5/5trang. [06.04/run-02](../../../../../evidence/stabilization/STAB-06/STAB-06.04/run-02/report.md) đạt60/60(47SQL+9restart+4persistence),Word6/6trang. Các script/hợp đồng/expected giữ nguyên; launcher chọn container riêng qua tham số helper và UTF-8 cho output. Lỗi console cuối sau22check được lưu nguyên, không áp lại migration để thay kết quả.
 
-Lượt mới dùng containerlearnclass-stab06-harness-final-20261209,loopback15436 và5DBprefixđượcguard; không dùng DBngười dùng. App/container thử đãdừng, dữliệu giữlại. Mốc06.03/04cũ đãpushtrênGitLab; hồsơkiểmlạimới cònlocal. Không nhậnACNotifications hoặcDATA-02trọnluồng từharness; xem matrix13TCbàn giao10/11/12.
+Lượt mới dùng containerlearnclass-stab06-harness-final-20261209,loopback15436 và5DBprefixđượcguard; không dùng DBngười dùng. Lượt harness đãdừng các worker riêng; app15190/18090 vàcontainer15436 được mởlại đểkiểm browser/testtay sauđó, dữliệu giữlại. Mốc06.03/04cũ đãpushtrênGitLab; hồsơkiểmlạimới đãpushtronggói07 trênfeat/stab07-complete tại4848f7c. Không nhậnACNotifications hoặcDATA-02trọnluồng từharness; xem matrix13TCbàn giao10/11/12.
 
 ## Phạm vi và cách vận hành
 

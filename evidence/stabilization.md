@@ -549,3 +549,7 @@ Word03 cuối đã gửi trong chat trước04. QA logout/đóng tab/reset viewp
 ## 10/12/2026 — Bàn giao Git đến hết STAB-07
 
 Người dùng yêu cầu tạo nhánh mới và push. Đã tạo feat/stab07-complete từ feat/stabilization-navigation tại827bc51; phạm vi gồm mã nguồn07, hồ sơ bốn bước07 và các lượt kiểm lại06 còn local. Đã đối chiếu102 file nguồn khớp mốc kiểm07.04, hash bốn Word cuối khớp bản đã xem, quét nội dung text/Word không có secret thử hoặc JWT. Giữ nguyên các lượt lỗi lịch sử; file khóa Word và Python cache không đưa lên Git. Không sửa mã thêm hoặc chạy lại các test đã đạt khi source không đổi. Mốc này ghi yêu cầu/phạm vi; kết quả push được đối chiếu HEAD với remote sau commit. Chưa triển khai08.
+
+## 2026-12-10T03:27:42.469292+07:00 — Đã push nhánh bàn giao STAB-07
+
+GitLab xác nhận nhánh mới origin/feat/stab07-complete đã nhận commit4848f7c (Complete STAB-07 navigation and account menu with verified evidence), upstream đã thiết lập. Gói gồm456 file mã nguồn/tài liệu/evidence, đã quét nội dung text/Word không có secret thử/JWT và đối chiếu102 file nguồn cùng hash bốn Word cuối. Git diff check mã nguồn/tài liệu Đạt; log TXT, snapshot BEFORE và diff gốc giữ nguyên whitespace để bảo toàn bằng chứng. Chỉ ba đường dẫn file tạm còn untracked (Python cache và hai Word lock); không stage/xóa chúng. Không force push hoặc merge; không đổi source/test hay bắt đầu08. Lượt này chỉ cập nhật thông tin bàn giao và được lưu trong commit tài liệu tiếp theo; xác minh hash remote sau push cuối trước trả tên nhánh.
