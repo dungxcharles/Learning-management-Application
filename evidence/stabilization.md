@@ -465,3 +465,87 @@ Người giao việc xác nhận trong chat: “Tôi duyệt cả 4 mục bạn 
 - [Report06.04](stabilization/STAB-06/STAB-06.04/run-01/report.md),[Word4trang](stabilization/STAB-06/STAB-06.04/run-01/report.docx),[kiểm4/4trang/hash](stabilization/STAB-06/STAB-06.04/run-01/document-validation.json). Wordnhúng2ảnhgốc,renderheadlesskhôngmạng,input/fontreadonly,đãxemtừngtrang,khôngdesktop;SHA664df5bf8c6134bb6de52a85412a0d36b6e25dca686457097b14ad82ba8022a0. 03Word5trangvàhistoryrun-01giữnguyên. LogSQLSTATE/snapshots/ảnh/AX/viewport đầyđủ,theođúngsourcevàDB.
 - Dọnđúngappharness/test03/viewerthuộclượt,containerharnessdừng vàgiữdata/volume;[runtimecuối](stabilization/STAB-06/STAB-06.04/run-01/runtime-final.json). App15186/PID21960/18086/PID17596,Docker5434vàWindows5432/PID7788giữchạy;mọiDB/filecũnguyêngiữ. KhôngmigratehoặcbậtNotifications trênDBngườidùng. Privatecreds/JWTchỉtronglogsignored,khôngcopyvàohồsơ.
 - GATE06-04Đạt,STAB-06hoàntất4/4;toànđợt29/59GATEthiếtkế/setup/triểnkhai,8/20ACsảnphẩmgiữnguyên. DATA02trọnluồng vàglobal/Stream/Notificationsruntimechưanghiệmthu,khônglấyschema/harnessđểđiềnAC. CURRENT/results/README/ERDđãcậpnhật. **Nextaction:** bàngiaobáocáocuốicho userđọc, chờgiaoSTAB-07;khôngtựtriểnkhai07hoặcpush04.
+
+
+<a id="stab06-recheck-blocked-20261209"></a>
+## 2026-12-09T21:44:12.593621+07:00 — STAB-06 kiểm lại, dừng tại build trước backend tests
+
+- Người dùng yêu cầu hoàn tất, kiểm đủ STAB-06 và bàn giao Word trước khi chốt/chuyển tiếp. Đã đọc lại4GATE và quy tắc; chưa bắt đầu07. Browser trong chat đã khôi phục sau user mở lại app; không mở Word/desktop.
+- Tạo container thử riêng learnclass-stab06-harness-final-20261209, loopback15436 và5DBUTF8; clean/suite/harness0bảng,legacy/guard11bảng. Không thay schema DBngười dùng. Dấu số lượng/hash11bảng DBứngdụng trước–sau khớp.
+- Frontend69/69test,0fail/skip và build Đạt; bundle giữ index-DL83YDnY.js/index-MHvOyhEy.css. Backend `mvn -B -o clean verify` thoát1 khi không xóa được JAR đang chạy; dừng trước test, không gán lỗi nghiệp vụ hoặc đánh dấu BEpass. Không chạy tiếp migration/ORM/API/constraint/restart mới sau chặn.
+- Đã chuẩn bị bản sao src/pom backend173file trong thư mục thử, hash từng file khớp; chưa chạy build/test ở đó. Theo execution-rules §3, chờ userduyệt cách tiếp tục sau lỗi build. [Báo cáo](stabilization/STAB-06/STAB-06.03/run-03/report.md), [Word](stabilization/STAB-06/STAB-06.03/run-03/report.docx), [checkpoint](stabilization/STAB-06/STAB-06.03/run-03/checkpoint.json), [kiểmWord4/4trang](stabilization/STAB-06/STAB-06.03/run-03/document-validation.json). Ảnhgốc trước–sau và log lỗi/FEđủ trong lượt. Kết quả4/4cũ giữ lịch sử; lượt kiểm lại chưa chốt.
+
+
+<a id="stab06-03-recheck-20261210"></a>
+## 2026-12-10T00:36:35.924948+07:00 — STAB-06.03/run-04 Đạt sau kiểm lại trên bản sao riêng
+
+Người dùng đồng ý chạy backend trên bản sao173file khớp nguồn. Backend clean verify299/299,0fail/error/skip/build Đạt; FE69/69/build dùng lại cùng nguồn có hash. Migration22/22, ORM/API21/21, compositionC=0/1/2đủ6/6, Student0/feedback/file sauF5Đạt. Dòng print cuối migration lỗi cp1252 sau khi22kết quả/manifest đã lưu; mãthoát1 giữ nguyên, UTF8 chỉ sửa launcher, không áp lại migration hoặc sửaexpected. Ghi rõ probeAXdiff/selector và ảnh đầu bịcắt; chốt bằngfullAX/ảnhsauviewport1105×840ngày10/12.
+
+[Word5trang](stabilization/STAB-06/STAB-06.03/run-04/report.docx), [report](stabilization/STAB-06/STAB-06.03/run-04/report.md), [kiểm5/5](stabilization/STAB-06/STAB-06.03/run-04/document-validation.json), [checkpoint](stabilization/STAB-06/STAB-06.03/run-04/handoff-checkpoint.json). 11bảng DBngười dùng trước–sau khớp, ứngdụng15174/18080/Docker5433 giữ nguyên. Backend thử18090/18091 vàfrontend15190đãdừng; DB/file mới giữ lại. Hợp đồng01/02 review9+11 và4nhómduyệt giữ nguyên; chưa nhậnACsảnphẩmmới. Tiếp06.04/run-02 trongphạmviđượcgiao; chưa07/commit/push.
+
+
+<a id="stab06-final-recheck-20261210"></a>
+## 2026-12-10T00:48:55.770257+07:00 — Hoàn tất kiểm lại và bàn giao STAB-06, đủ4/4 GATE
+
+- Bước03 đã đủ Word5/5trang và bàn giao trongchat trước khi chuẩn bị04; timestampcheckpoint03 sớm hơn environment-before04. Hợp đồng01/02 review9+11mục,4nhómđãduyệt giữ nguyên. Backend299/299,FE69/69/build cùng nguồn,migration22/22,ORM/API21/21,composition6/6 vàStudent0/feedback/file sauF5đạt; không chạy lại fullsuite ở04 khi nguồn không đổi.
+- Bước04/run-02 trên DBharnessUTF8riêng15436:47/47SQLĐạt,9/9restart qua3appstart+1DBrestart,4/4persistenceĐạt. Snapshot9event/11recipient/1read khớp; cutoff/readAt giữ nguyên, triggerchặnreset vàcanonicalreapplykhôngreset. Không đổiSQL/expected hoặc nhậnTCruntimeNotifications. Logstartup3lần đã loại secret, identityPID/postmaster/container vàSQL/query gốc đầyđủ.
+- [Word03,5trang](stabilization/STAB-06/STAB-06.03/run-04/report.docx), [Word04,6trang](stabilization/STAB-06/STAB-06.04/run-02/report.docx), [report04](stabilization/STAB-06/STAB-06.04/run-02/report.md), [kiểm6/6trang](stabilization/STAB-06/STAB-06.04/run-02/document-validation.json), [chốt4GATE](stabilization/STAB-06/STAB-06.04/run-02/handoff-validation.json). Word04 cóbảngchi tiết60phépkiểm,2ảnhgốc,renderheadlesskhôngmạng/read-onlyinput-font vàđãxemmọitrang;khôngmởWord/desktop. Ảnhbefore/aftercùng1105×840.
+- Giữlịch sử run03khóaJAR, consolecp1252sau22check, probeAXdiff/selector vàảnhfullpagebịcắt; các artifactgốc không bịghiđè thànhpass. Phầnlogger/ảnh/bố cụcbáocáo đãđược xửlý, khôngđổiexpected hoặcnguồnứngdụng.
+- [Runtimecuối](stabilization/STAB-06/STAB-06.04/run-02/runtime-final.json): ứngdụngngườidùng15174HTTP200/backend18080unauth401/Postgres5433running;11bảngDBkhớp,4filethửkhớp. Appthử18090/18091/18092/frontend15190vàcontainerthửđãdừng;data/volume/filegiữlại. ChưaSTAB07/commit/pushmới. Tổnggiữ29/59GATE,8/20AC; chờngườidùngxemWordvàgiaobướctiếp.
+
+
+## 2026-12-10T00:57:45.399304+07:00 — Mở lại bản STAB-06 để người dùng test tay
+
+Người dùng hỏi đã làm gì/cáchtest. Đã khởi động lại đúng container thử cólabelSTAB-06-final, DBlegacy14bảng đãmigrate; backend18090từJARđãkiểm,JPAvalidate/SQLinitnever;frontend15190proxy18090. Khôngreseed/reset/áp migration lại. LoginHTTP200,usersmequa proxy401; [runtime](stabilization/STAB-06/manual-test-20261210/runtime-ready.json). Tài khoảnS1/Snew/TA/Sx dùngfixtureriêng; mật khẩu giữtạifilelocalngoàirepo,khôngcopyvàoevidence. Giữdịchvụđểusertest; bản15174/18080/DB5433khôngđụng. GATE/testsWordlượctrướcgiữkếtquảlịchsử,chưanhậnmanualacceptancemới,chưa07/commit/push.
+
+
+<a id="stab06-browser-close-20261210"></a>
+## 2026-12-10T01:31:46.995779+07:00 — Chốt STAB-06 sau kiểm lại browser, 23/23 Đạt
+
+- Theo yêu cầu dùng browser kiểm lại rồi kết luận: S1điểm0/feedback/file/F5, SNEWchưachấm/tách tài khoản/F5, TeacherSubmissions/guard/F5/Documents, SXngoài lớp/URL403/giữ phiên và kháchURLriêng→Login đều Đạt23/23. Tải thật4file, bytes/SHA-256 khớp storage; không thay bằng API download.
+- Nguồn274file backend/frontend,5file schema/harness/hợp đồng và JAR khớp hash hồi quy cũ; appdiff rỗng. Giữ kết quả299BE/69FE/build/22migration/21ORM-API/6composition/60SQL-restart-persistence, không nói chạy lại chúng ở lượt browser.
+- [Report](stabilization/STAB-06/STAB-06.04/run-03/report.md), [Word13trang](stabilization/STAB-06/STAB-06.04/run-03/report.docx), [đã xem13/13trang](stabilization/STAB-06/STAB-06.04/run-03/document-validation.json), [chốt4GATE](stabilization/STAB-06/STAB-06.04/run-03/handoff-validation.json). Word có9vị trí ảnh gốc (7ảnh nhúng riêng vì có cặp ảnh giống hệt), đủ6phần,23expected/actual; render headless không mở desktop. Ghi kích thước thật: S1pair1090×829, các ảnh khác1105×840. Giữ log locator/launcher/console trong ghi chú công cụ, không đổi expected hay source.
+- [Sau kiểm](stabilization/STAB-06/STAB-06.04/run-03/after.json):11bảng DBngười dùng,2dòng bài nộp và4hashfile giữ nguyên. Bản thử15190/18090/15436 giữ chạy; bản người dùng15174/18080/5433 vẫn200/401. QA logout/đóng tab/reset viewport, phiên127củauser giữ nguyên.
+- STAB-06 **hoàn thành4/4**, tổng29/59GATE và8/20AC giữ nguyên; Notifications/Global/Stream theo task sau. ChưaSTAB-07/commit/push. Next action: gửiWord/ảnh/kết luận trongchat, chờ được giaoSTAB-07.
+
+
+## 2026-12-10T01:52:56.504362+07:00 — STAB-07.01/run-01 Đạt
+
+GATE-STAB-07-01 Đạt; browser51/51, Word12/12trang đã render/xem, ảnh gốc trước–sau/log/source đầy đủ. [Report](stabilization/STAB-07/STAB-07.01/run-01/report.md), [Word](stabilization/STAB-07/STAB-07.01/run-01/report.docx), [kiểm tài liệu](stabilization/STAB-07/STAB-07.01/run-01/document-validation.json). Task07 hiện1/4GATE; không nhận Global/NotificationsACtoànluồng. Dữ liệu/backend giữ nguyên; tiếp bước kế sau bàn giaoWord trongchat.
+
+
+## 2026-12-10T02:06:26.032158+07:00 — STAB-07.02/run-01 Đạt
+
+GATE-STAB-07-02 Đạt; browser33/33, Word12/12trang đã render/xem, ảnh gốc trước–sau/log/source đầy đủ. [Report](stabilization/STAB-07/STAB-07.02/run-01/report.md), [Word](stabilization/STAB-07/STAB-07.02/run-01/report.docx), [kiểm tài liệu](stabilization/STAB-07/STAB-07.02/run-01/document-validation.json). Task07 hiện2/4GATE; không nhận Global/NotificationsACtoànluồng. Dữ liệu/backend giữ nguyên; tiếp bước kế sau bàn giaoWord trongchat.
+
+
+## 2026-12-10T02:16:29.519507+07:00 — STAB-07.03/run-01 Khôngđạt, dừng hỏi theoAGENTS
+
+ĐãtriểnkhaiAccountMenu/header/CSSvàauthsubscribe; khôngđổiProfilePage. BrowserStudentmenu/keyboard/Profileform10kiểmĐạt; SaveProfiletênmớikhônglưu,1Khôngđạt. Input/header vàserverđềugiữSTAB07Student. SourceProfileeffectphụthuộcobjectJSONparsemớimỗirender,formtựresetgiátrịcũ. Chuẩnbịpatchdependencyid/displayName,chưaáp. Auth9/9/buildĐạt; chưakiểmTeacher/logout/JWT/password, chưasang07.04. [Report](stabilization/STAB-07/STAB-07.03/run-01/report.md),[Word6trang](stabilization/STAB-07/STAB-07.03/run-01/report.docx),[đãxem6/6](stabilization/STAB-07/STAB-07.03/run-01/document-validation.json),[chẩnđoán](stabilization/STAB-07/STAB-07.03/run-01/diagnosis.md). HaiUserfixturemới8/9trênDBthử,khôngđụngaccountngười dùng. [Runtime](stabilization/STAB-07/STAB-07.03/run-01/runtime-final.json):200/401cảbảnthửvàbảnngười dùng; tabQAProfilegiữvàviewportreset. Task07giữ2/4GATE,tổng31/59,8/20AC. Chờuserđồngýsửavàkiểmlạirun-02;chưacommit/push.
+
+
+## 2026-12-10T02:29:37.065146+07:00 — STAB-07.03/run-02 sửaProfileĐạt, chờkiểmPassword
+
+Userđãđồngýpatch1dòngProfiledependencyid/displayName. Browser42/42,API10/10,Auth9/9/buildĐạt; hairolelưutên/header/F5đúng,keyboardmenu/Signoutvàđổiaccountkhônglẫn,JWTcũsauUIlogout401cho2User. [Report](stabilization/STAB-07/STAB-07.03/run-02/report.md),[Wordcheckpoint10trang](stabilization/STAB-07/STAB-07.03/run-02/report.docx),[đãxem10/10](stabilization/STAB-07/STAB-07.03/run-02/document-validation.json). ChỉProfilePagesửasođầurun02;backendkhôngđổi. FormPasswordTeacherđãsẵnsàng,agentchưađụngcredential; sẽhandoffuserđổitrướckhikiểmrotation. GATE03chưachốt,07giữ2/4/31trên59/8trên20AC;chưa07.04/commit/push. Lượtnàycònđangmở, tiếp tục sauusertrảquyền.
+
+
+## 2026-12-10T02:34:59.738659+07:00 — STAB-07.03 vẫn chờ thao tác Password
+
+User nói tiếp tục sauhandoff; [kiểm actual](stabilization/STAB-07/STAB-07.03/run-02/password-action-observed.json) cho thấy token trước đổi200, mật khẩu cũ200,newpassword401. Chưa ghi nhận đổi mật khẩu, không đánh dấu lỗiứngdụng hoặcPassPassword. Mở lại form đúngTeacherfixture đểuser tựthực hiện;42/42browser/10API/9Authvàbuild giữ kết quả trước, task07vẫn2/4,chưa04.
+
+
+## 2026-12-10T02:48:50.300995+07:00 — STAB-07.03/run-02 Đạt đầy đủ
+
+49/49browser,17/17API,9/9Auth/buildĐạt. UserđãđổiPassword;token/mậtkhẩucũ401,newpassword200;UIF5/APIClasses/logout/reloginĐạt. [Word13trang](stabilization/STAB-07/STAB-07.03/run-02/report.docx),[report](stabilization/STAB-07/STAB-07.03/run-02/report.md),[kiểm13/13](stabilization/STAB-07/STAB-07.03/run-02/document-validation.json). Giữlịchsửrun01Profilevàcheckpoint10trangđangchờPassword,khôngghiđèthànhPASS. Task07hiện3/4GATE,tổng32/59GATE,8/20AC. GửiWord03trước04;chưacommit/push.
+
+
+<a id="stab07-complete-20261210"></a>
+## 2026-12-10T03:21:13.048895+07:00 — STAB-07.04/run-01 Đạt, chốt STAB-07
+
+[Report và test tay](stabilization/STAB-07/STAB-07.04/run-01/report.md), [Word 14 trang](stabilization/STAB-07/STAB-07.04/run-01/report.docx), [đã xem 14/14 trang](stabilization/STAB-07/STAB-07.04/run-01/document-validation.json), [chốt kiểm](stabilization/STAB-07/STAB-07.04/run-01/handoff-validation.json). 120/120 browser: hai vai trò ×768/1105/1920, tên100 ký tự, trước/sauF5, keyboard/tab/quyền, route chờ, legacy/authguard/403/404, switch account và logout cuối. 37/37 API/dữ liệu: khôi phục hai tên,14 bảng QA ngoài fixture/11 bảng DB người dùng/4 file SHA giữ nguyên;102 file nguồn trùng mốc trước04. Frontend69/69,0 fail/skip và build Đạt; backend full suite không chạy lại trong04. Hai probe lỗi quan sát công cụ được giữ và giải thích trong report, không tính thành case ứng dụng hoặc thay expected.
+
+Word03 cuối đã gửi trong chat trước04. QA logout/đóng tab/reset viewport; tab/server/dữ liệu người dùng giữ nguyên. Fixture lớp5/join giữ test tay, tên Teacher8/Student9 đã khôi phục; Teacher dùng mật khẩu mới do người dùng đổi ở03. Không sửa source trong04. STAB-07 đủ4/4 GATE; tổng33/59 GATE và10/20 AC (thêm NAV-02/03). Chưa nhận NAV-01/04 toàn luồng hoặc sản phẩm global/Stream/Notifications; chờ08/09/10/11/12. [4 hồ sơ hiện hành](stabilization/STAB-07/README.md); giữ nguyên03/run-01 và checkpoint chờ password làm lịch sử. Chưa triển khai08 hoặc commit/push.
+
+## 10/12/2026 — Bàn giao Git đến hết STAB-07
+
+Người dùng yêu cầu tạo nhánh mới và push. Đã tạo feat/stab07-complete từ feat/stabilization-navigation tại827bc51; phạm vi gồm mã nguồn07, hồ sơ bốn bước07 và các lượt kiểm lại06 còn local. Đã đối chiếu102 file nguồn khớp mốc kiểm07.04, hash bốn Word cuối khớp bản đã xem, quét nội dung text/Word không có secret thử hoặc JWT. Giữ nguyên các lượt lỗi lịch sử; file khóa Word và Python cache không đưa lên Git. Không sửa mã thêm hoặc chạy lại các test đã đạt khi source không đổi. Mốc này ghi yêu cầu/phạm vi; kết quả push được đối chiếu HEAD với remote sau commit. Chưa triển khai08.

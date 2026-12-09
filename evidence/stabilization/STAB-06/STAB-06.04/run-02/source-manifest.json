@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-10T00:42:10.554302+07:00",
+  "head": "827bc5193f8a0dc7b0f8302ac03e0a353bd33a11",
+  "source": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "docs/tests/stabilization/harness/stab06/verify_constraints.py": "959e4541ddcc2d39298c4f6707e1f6bede332a92d73600baa8d10c2728f9d32b",
+    "docs/api.md": "8068be1d65b83e7c14f12aba8576e48d49abc05a7bf58fd74e6241ff4327565b",
+    "docs/erd.md": "18b8101d0df310e8ab700fa2b210b0b5791ec8333827388339551d4cd8271d83"
+  },
+  "runtimeJar": "0e9e83960971bb96ca8dabaa61dce9178c79b29f726fa8a8cacf0684a29caf84",
+  "testFixtureOnly": true,
+  "sourceApplicationChanged": false
+}

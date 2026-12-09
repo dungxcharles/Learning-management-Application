@@ -24,7 +24,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Spinner quay thuần CSS | `components/Loading.jsx` | `default` (Loading) | `{ size, label }` | FE-SET-01.04 |
 | Modal xác nhận chung | `components/ConfirmModal.jsx` | `default` (ConfirmModal) | `{ open, title, message, confirmLabel, cancelLabel, danger, onConfirm, onCancel, loading }` | FE-SET-01.04 |
 | Toast thông báo góc màn hình | `components/Toast.jsx` | `default` (Toast) | `{ toast, onClose }` | FE-SET-01.04 |
-| Khung ứng dụng sau đăng nhập | `components/Layout.jsx` | `default` (Layout) | — | FE-VIS-01.03 |
+| Khung ứng dụng sau đăng nhập, bốn mục sidebar | `components/Layout.jsx` | `default` (Layout) | — | STAB-07.01 |
 | Tiêu đề trang kèm nút quay lại và hành động | `components/PageHeader.jsx` | `default` (PageHeader) | `{ title, subtitle, onBack, backTo, actions, className }` | FE-VIS-01.04 |
 | Dải tab ngang kèm gạch chân accent | `components/TabStrip.jsx` | `default` (TabStrip) | `{ tabs, activeTab, onChange, className }` | FE-VIS-01.04 |
 | Chip hiển thị tệp đính kèm | `components/FileChip.jsx` | `default` (FileChip) | `{ filename, size, onRemove, onDownload, className }` | FE-VIS-01.04 |
@@ -58,7 +58,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 |---|---|---|---|---|
 | Đăng nhập (`/login`), giữ lỗi AUTH_INVALID và form | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService` | STAB-02.01 |
 | Đăng ký (`/register`), lỗi username trùng bằng tiếng Anh | `pages/RegisterPage.jsx` | `default` (RegisterPage) | `authService` | STAB-02.03 |
-| Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService` | FE-VIS-01.06 |
+| Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService` | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
 | Danh sách lớp học (`/classes`), nhãn/nút Create Class, keyboard vàtên150ký tự hiểnthịđầyđủ | `pages/ClassListPage.jsx` | `default` (ClassListPage) | `classService`, `authService` | STAB-05.03 Đạt, STAB-04.01 Đạt, FE-VIS-02.01 |
 | Khung chi tiết lớp (`/classes/:id/*`) | `pages/ClassDetailPage.jsx`, `styles/classNames.css` | `default` (ClassDetailPage) | `classService`, `authService` | STAB-05.03 Đạt, FE-VIS-02.02 |
 | Tab Tài liệu lớp học, nhãn Upload/Edit Document | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | STAB-04.02 Đạt, FE-VIS-02.03 |
@@ -115,3 +115,14 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 STAB-05.04/run-01 ngày09/12/2026: hồi quy menu24/24,6bố cục,4scroll,2vai tròkeyboard; upload/sửaTitle/file/Empty và quyền API đạt phần đã chạy. Còn xóa vĩnh viễn Doc20 chờxácnhận, chưa chốtGATE04. [Report](../evidence/stabilization/STAB-05/STAB-05.04/run-01/report.md). Không sửa mã thêm trong05.04.
 
 STAB-05.04/run-02 hoàn tất09/12/2026:đã xóa đúngQA20quaUI sau xác nhận,Empty saureload,DB/file6/6đạt;hồi quy menu/keyboard/Document/tên lớp đủ cùngsource/build. **STAB-05 đạt4/4GATE,AC05/06Đạt.** [Report](../evidence/stabilization/STAB-05/STAB-05.04/run-02/report.md). Không sửa mã thêm;QA tabđãđóng,giữtab/dữliệu/serverngườidùng.
+
+
+## Shell STAB-07 đã hoàn thành
+
+| Chức năng | File | Export | Props / tham số | Step |
+|---|---|---|---|---|
+| Trang chờ route toàn cục chưa nối dữ liệu | `pages/PendingFeaturePage.jsx` | `default` (PendingFeaturePage) | `title` | STAB-07.01 Đạt |
+| Menu tài khoản header | `components/AccountMenu.jsx` | `default` (AccountMenu) | — | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
+| Theo dõi user cache cho header | `services/authService.js` | `authService.subscribe` | `listener`, trả unsubscribe | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
+
+STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/stabilization/STAB-07/README.md). Hồi quy120/120 browser,37/37 API/dữ liệu,69/69 frontend/build Đạt; names100 ký tự ở768/1105/1920, F5/tab/quyền/đổi account đúng. Header không mount NotificationBell mock. PendingFeaturePage chỉ nhận shell, nội dung thật thuộc08/11; Stream thuộc09; chưa nhận TC-NAV-01/04 toàn luồng.

@@ -1,0 +1,78 @@
+{
+  "validatedAt": "2026-12-10T02:16:21.023911+07:00",
+  "docxSha256": "1c47835ab141929b5df4debba085a1ff91c2cb72e358143c7752375c9e579b98",
+  "pdfSha256": "c6326090e3f1e990efdfee46c46b963e60575ef6698af25ada535fcd52daabe0",
+  "pageCount": 6,
+  "pagesInspected": 6,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "edfd09d3f3a8bd51d75c322a13ea5c6d99ec9b737d9cb8838320472b8c76e89d",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "ba66641c5a5de3f38c198201007de6de97518dac03258e30e9cd5d4085506449",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "27fbf8e4dbd4beb17784ebcd7f906ecc2fd787f6c570d3b16355816f6eeff045",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "40db6216ee14429b140d1c908f972817682129e552839c72f6e67a903b331ab0",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 5,
+      "sha256": "7deb4a6cb40e31d00bafefa3da8fc6df118c12c182f6a76a01c0b8ca8d899a34",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 6,
+      "sha256": "1c4593dc10d56f12fe58198051bfdda76b54751aff91caf33b137d51ea79267d",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-student.jpg",
+      "sha256": "1aa498968eece9dd0cbb424bfec90768d8572967da42678db3effeff5d903a9d",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-student.jpg",
+      "sha256": "5796777dbcb12706b69a622bd54cd0e309e10daaea220ce65b41379127a75049",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "before-profile.jpg",
+      "sha256": "a237cc2b4b834c7eee7d5add214225c8a6ec2e37577f0ce6832a3755dbd99e2d",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "after-profile-failed.jpg",
+      "sha256": "7fa12b91c03e50261c817485279af0fbeb4ba73c107cd4bc10371687a818b4ff",
+      "dimensions": [
+        1090,
+        829
+      ]
+    }
+  ],
+  "linksChecked": 14,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-10T00:37:00.882974+07:00",
+  "database": "learnclass_stab06_harness_final_20261209",
+  "container": "learnclass-stab06-harness-final-20261209",
+  "port": 15436,
+  "tables": 14,
+  "notificationState": {
+    "state": [
+      {
+        "id": 1,
+        "activated_at": null
+      }
+    ],
+    "events": null,
+    "recipients": null
+  },
+  "counts": "3|2|2|2",
+  "note": "Synthetic SQL fixtures only; actual app producers/API/UI are outside STAB06"
+}

@@ -1,0 +1,9 @@
+Browser tab: 8, Title: "403 Forbidden — LearnClass", URL: "http://localhost:15190/403".
+1 AXWebArea 403 Forbidden — LearnClass, URL: localhost:15190/403
+	2 container root
+		3 heading Access Forbidden, Value: 1
+			4 text Access Forbidden
+		5 text You don't have permission to access this.
+		6 link Description: Go to Home, Value: localhost:15190/classes
+
+The focused UI element is 1 AXWebArea 403 Forbidden — LearnClass, URL: localhost:15190/403

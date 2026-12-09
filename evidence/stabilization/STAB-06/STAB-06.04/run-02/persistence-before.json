@@ -1,0 +1,233 @@
+{
+  "state": [
+    {
+      "id": 1,
+      "activated_at": "2026-12-09T17:39:13.088557+00:00"
+    }
+  ],
+  "events": [
+    {
+      "id": "0ef65c17-39a6-4177-b72e-62b9065bd939",
+      "type": "ASSIGNMENT_GRADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 1,
+      "target_id": 1,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": 0.0,
+      "source_type": "SUBMISSION",
+      "target_type": "ASSIGNMENT",
+      "event_family": "GRADE_CHANGED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "1c325e3c-646e-4ecf-aba9-1e750c5790b2",
+      "type": "ASSIGNMENT_GRADE_UPDATED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 3,
+      "target_id": 2,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": 8.0,
+      "source_type": "SUBMISSION",
+      "target_type": "ASSIGNMENT",
+      "event_family": "GRADE_CHANGED",
+      "score_before": 0.0,
+      "source_version": 1
+    },
+    {
+      "id": "27bdf7cb-5ddd-4c05-80d9-c29e6700e198",
+      "type": "DOCUMENT_UPLOADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": null,
+      "source_id": 999,
+      "target_id": 999,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": null,
+      "source_type": "DOCUMENT",
+      "target_type": "DOCUMENT",
+      "event_family": "CREATED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "31737d0a-4313-43b8-a3e2-76cb528e6e1d",
+      "type": "DOCUMENT_UPLOADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 2,
+      "target_id": 2,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": null,
+      "source_type": "DOCUMENT",
+      "target_type": "DOCUMENT",
+      "event_family": "CREATED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "53091207-1276-438d-811b-4daca8f7f7bf",
+      "type": "ASSIGNMENT_GRADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 2,
+      "target_id": 1,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": 0.0,
+      "source_type": "SUBMISSION",
+      "target_type": "ASSIGNMENT",
+      "event_family": "GRADE_CHANGED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "597f2ff7-ee8c-42ac-8403-2296ee9d16d5",
+      "type": "DOCUMENT_UPLOADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 3,
+      "target_id": 3,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": null,
+      "source_type": "DOCUMENT",
+      "target_type": "DOCUMENT",
+      "event_family": "CREATED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "64172692-30e1-49dd-b6dc-7e1d6644bc52",
+      "type": "DOCUMENT_UPLOADED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 1,
+      "target_id": 1,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": null,
+      "source_type": "DOCUMENT",
+      "target_type": "DOCUMENT",
+      "event_family": "CREATED",
+      "score_before": null,
+      "source_version": 1
+    },
+    {
+      "id": "9f599f9e-66ba-414b-9aa4-85999042b44a",
+      "type": "ASSIGNMENT_GRADE_UPDATED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 1,
+      "target_id": 1,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": 0.0,
+      "source_type": "SUBMISSION",
+      "target_type": "ASSIGNMENT",
+      "event_family": "GRADE_CHANGED",
+      "score_before": 8.0,
+      "source_version": 3
+    },
+    {
+      "id": "d975f534-db1a-41d0-8c36-b7e420511a4e",
+      "type": "ASSIGNMENT_GRADE_UPDATED",
+      "title": "Harness event",
+      "actor_id": 1,
+      "class_id": 1,
+      "source_id": 1,
+      "target_id": 1,
+      "occurred_at": "2026-12-09T17:39:14.088557+00:00",
+      "score_after": 8.0,
+      "source_type": "SUBMISSION",
+      "target_type": "ASSIGNMENT",
+      "event_family": "GRADE_CHANGED",
+      "score_before": 0.0,
+      "source_version": 2
+    }
+  ],
+  "recipients": [
+    {
+      "id": 1,
+      "read_at": "2026-12-09T17:39:24.022808+00:00",
+      "event_id": "0ef65c17-39a6-4177-b72e-62b9065bd939",
+      "created_at": "2026-12-09T17:39:15.031978+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 2,
+      "read_at": null,
+      "event_id": "d975f534-db1a-41d0-8c36-b7e420511a4e",
+      "created_at": "2026-12-09T17:39:15.528795+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 3,
+      "read_at": null,
+      "event_id": "9f599f9e-66ba-414b-9aa4-85999042b44a",
+      "created_at": "2026-12-09T17:39:15.972006+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 4,
+      "read_at": null,
+      "event_id": "53091207-1276-438d-811b-4daca8f7f7bf",
+      "created_at": "2026-12-09T17:39:16.667772+00:00",
+      "recipient_id": 3
+    },
+    {
+      "id": 5,
+      "read_at": null,
+      "event_id": "64172692-30e1-49dd-b6dc-7e1d6644bc52",
+      "created_at": "2026-12-09T17:39:17.133878+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 6,
+      "read_at": null,
+      "event_id": "64172692-30e1-49dd-b6dc-7e1d6644bc52",
+      "created_at": "2026-12-09T17:39:17.135612+00:00",
+      "recipient_id": 3
+    },
+    {
+      "id": 7,
+      "read_at": null,
+      "event_id": "31737d0a-4313-43b8-a3e2-76cb528e6e1d",
+      "created_at": "2026-12-09T17:39:17.346274+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 8,
+      "read_at": null,
+      "event_id": "31737d0a-4313-43b8-a3e2-76cb528e6e1d",
+      "created_at": "2026-12-09T17:39:17.347592+00:00",
+      "recipient_id": 3
+    },
+    {
+      "id": 12,
+      "read_at": null,
+      "event_id": "1c325e3c-646e-4ecf-aba9-1e750c5790b2",
+      "created_at": "2026-12-09T17:39:20.425915+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 14,
+      "read_at": null,
+      "event_id": "27bdf7cb-5ddd-4c05-80d9-c29e6700e198",
+      "created_at": "2026-12-09T17:39:22.849489+00:00",
+      "recipient_id": 2
+    },
+    {
+      "id": 15,
+      "read_at": null,
+      "event_id": "597f2ff7-ee8c-42ac-8403-2296ee9d16d5",
+      "created_at": "2026-12-09T17:39:23.640039+00:00",
+      "recipient_id": 2
+    }
+  ]
+}

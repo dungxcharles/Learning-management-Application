@@ -1,0 +1,23 @@
+{
+  "time": "2026-12-10T03:21:13.048895+07:00",
+  "step": "STAB-07.04",
+  "gate": "GATE-STAB-07-04",
+  "result": "Đạt",
+  "taskGatesPassed": 4,
+  "taskGatesTotal": 4,
+  "browserPassed": 120,
+  "browserTotal": 120,
+  "apiAndIntegrityPassed": 37,
+  "apiAndIntegrityTotal": 37,
+  "frontendTestsPassed": 69,
+  "frontendFailures": 0,
+  "frontendSkipped": 0,
+  "build": "PASS",
+  "wordPagesInspected": 14,
+  "wordSha256": "f58e0cc6403570d52d072f46befa447e149c4ba5f9e36e9d7c9c1a15086e0e22",
+  "previousStepWordDeliveredBeforeThisStep": true,
+  "readyForChatDelivery": true,
+  "nextTaskStarted": false,
+  "commitPushPerformed": false,
+  "fullGlobalNotificationsAcceptance": false
+}

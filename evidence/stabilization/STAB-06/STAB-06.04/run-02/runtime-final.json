@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-10T00:46:42.518389+07:00",
+  "originalFrontendHTTP": 200,
+  "originalBackendUnauthHTTP": 401,
+  "originalUserDatabaseUnchanged": true,
+  "originalPostgresContainerState": "running",
+  "ownedTestBackendsStopped": true,
+  "ownedFrontend15190StoppedEarlier": true,
+  "ownedDatabaseContainerStopped": true,
+  "ownedDatabaseFilesRetained": true,
+  "testFilesHashUnchanged": true,
+  "nativeDesktopAutomationUsed": false
+}

@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-10T02:12:16.497155+07:00",
+  "status": 200,
+  "username": "s07_student_20261210",
+  "displayName": "STAB07 Student",
+  "role": "STUDENT",
+  "expectedDisplayName": "STAB07 Student Updated",
+  "result": "Không đạt: server vẫn giữ tên cũ sau thao tác Save Profile",
+  "noAdditionalBusinessWrite": true
+}

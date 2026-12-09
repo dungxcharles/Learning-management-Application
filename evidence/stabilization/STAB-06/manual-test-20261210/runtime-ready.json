@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-10T00:55:29.850819+07:00",
+  "purpose": "Prepare retained migrated test DB for user manual readback",
+  "container": "learnclass-stab06-harness-final-20261209",
+  "dbPort": 15436,
+  "database": "learnclass_stab06_legacy_final_20261209",
+  "backend": {
+    "pid": 12088,
+    "port": 18090,
+    "db": "learnclass_stab06_legacy_final_20261209",
+    "log": "manual-stab06-runtime.log",
+    "ormValidate": true
+  },
+  "frontendUrl": "http://127.0.0.1:15190/",
+  "schemaInit": "never",
+  "dataReset": false,
+  "migrationReapplied": false,
+  "credentialsInRepository": false,
+  "credentialFile": "C:\\LMS-SE\\.tools\\stab06-final\\manual-test-accounts.txt",
+  "frontendPid": 38596,
+  "loginHTTP": 200,
+  "proxyUnauthHTTP": 401,
+  "readyAt": "2026-12-10T00:57:45.399304+07:00",
+  "keepRunningForUser": true
+}

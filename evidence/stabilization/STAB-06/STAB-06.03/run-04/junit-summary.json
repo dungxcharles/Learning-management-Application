@@ -1,0 +1,1942 @@
+{
+  "time": "2026-12-09T21:53:56.699739+07:00",
+  "scope": "Full backend clean verify on isolated source copy and disposable DB",
+  "suites": [
+    {
+      "name": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "draftAndPublishedDeletionRevokeAttachmentOnlyAfterCommit",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "5.204"
+        },
+        {
+          "name": "deletionCommitWinsAgainstFirstSubmissionWithoutOrphans",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "1.18"
+        },
+        {
+          "name": "failedDeletionKeepsAssignmentMetadataAndAttachment",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "1.109"
+        },
+        {
+          "name": "onlyOwnerCanDeleteAndMissingReturns404",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "1.058"
+        },
+        {
+          "name": "firstSubmissionCommitWinsAgainstDeletion",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "1.116"
+        },
+        {
+          "name": "ungradedAndZeroGradedSubmissionBlockDeletion",
+          "class": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+          "seconds": "1.143"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+      "tests": 24,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "publishedWithoutSubmissionsAllowsFullEditAndAttachmentRemoval",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.549"
+        },
+        {
+          "name": "attachmentDownloadRespectsMembershipAndPublication",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.261"
+        },
+        {
+          "name": "titleOnlyDraftCanBeUpdatedAndPublishedWithoutAttachment",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.357"
+        },
+        {
+          "name": "staleEditCannotChangeLockedFieldsAndZeroGradeLocksDeadline",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.769"
+        },
+        {
+          "name": "failedPublishedAttachmentReplaceKeepsOldFile",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.065"
+        },
+        {
+          "name": "ownerCanReloadDraftAndOtherUsersCannotReadIt",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.122"
+        },
+        {
+          "name": "gradingWaitsForExtensionCommitThenRejectsGradingBeforeNewDeadline",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.265"
+        },
+        {
+          "name": "optionalAttachmentAcceptsPdfAndDocxAndRejectsInvalidFiles",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.701"
+        },
+        {
+          "name": "createdDeadlineMatchesPersistedValueAtSubMicrosecondInputPrecision",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.798"
+        },
+        {
+          "name": "failedGradeUpdateRollsBackScoreFeedbackAndTimeAfterDatabaseFlush",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.995"
+        },
+        {
+          "name": "publishRequiresOwnerAndValidDraftAndDoesNotNeedAttachment",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.878"
+        },
+        {
+          "name": "malformedEditParametersReturnClientErrorsAndLeaveAssignmentUnchanged",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.834"
+        },
+        {
+          "name": "accessAndValidationUseStandardErrors",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.89"
+        },
+        {
+          "name": "studentListShowsOnlyPublishedAssignments",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.005"
+        },
+        {
+          "name": "extensionAfterExpiryReopensSubmissionAndRecomputesEligibility",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.355"
+        },
+        {
+          "name": "failedAttachmentRemovalKeepsMetadataAndPhysicalFile",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.011"
+        },
+        {
+          "name": "pdfAndDocxDraftsCanBeCompletedAndPublished",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.263"
+        },
+        {
+          "name": "returnedDeadlineCanBeReusedAfterSubmissionWithoutFalseShorteningConflict",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.12"
+        },
+        {
+          "name": "extensionWaitsForGradeCommitThenRejectsChangingDeadline",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.204"
+        },
+        {
+          "name": "failedDatabaseSaveRemovesNewFile",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.81"
+        },
+        {
+          "name": "studentDetailOnlyContainsOwnSubmission",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.479"
+        },
+        {
+          "name": "titleOnlyCreatesDraftBelongingToClass",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "1.04"
+        },
+        {
+          "name": "gradingRejectsPendingReplacementThenStaleFileAndAcceptsReloadedCurrentFile",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "9.205"
+        },
+        {
+          "name": "editWaitsForFirstSubmissionCommitThenEnforcesInstructionsLock",
+          "class": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+          "seconds": "0.97"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "lateJoinerList_showsClosedAssignmentWithoutMissingStatus",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.491"
+        },
+        {
+          "name": "openAssignment_lateJoinerCanSubmitAndSeeSubmitted",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.41"
+        },
+        {
+          "name": "lateJoinerDetail_closedAssignment_hasNoMissingStatus",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.417"
+        },
+        {
+          "name": "lateJoinerCanStillDownloadClassDocument",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.561"
+        },
+        {
+          "name": "boundaryStudentDetail_closedAssignment_isMissing",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.466"
+        },
+        {
+          "name": "lateJoinerCannotSubmit_closedAssignment",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.756"
+        },
+        {
+          "name": "teacherEligibleList_excludesLateJoiner_keepsEarlyAndBoundary",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.624"
+        },
+        {
+          "name": "draftAssignmentWithNullDeadline_eligibleListIsEmpty",
+          "class": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+          "seconds": "1.533"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.AssignmentPublishValidationTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingFieldsAndBoundaryDeadlineFailWithoutChangingDraft",
+          "class": "com.learnclass.assignment.AssignmentPublishValidationTest",
+          "seconds": "0.003"
+        },
+        {
+          "name": "readyDraftNeedsNoAttachment",
+          "class": "com.learnclass.assignment.AssignmentPublishValidationTest",
+          "seconds": "0.002"
+        },
+        {
+          "name": "onlyOwnerCanPublishAndAlreadyPublishedIsRejected",
+          "class": "com.learnclass.assignment.AssignmentPublishValidationTest",
+          "seconds": "0.002"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.AssignmentStudentStatusTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "savedSubmissionTakesPrecedenceOverPendingAndDeadline",
+          "class": "com.learnclass.assignment.AssignmentStudentStatusTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "missingRequiresEligibilityDeadlineAndNoOnTimeProcessing",
+          "class": "com.learnclass.assignment.AssignmentStudentStatusTest",
+          "seconds": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.AssignmentTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "newAssignmentBelongsToClassAndStartsAsDraft",
+          "class": "com.learnclass.assignment.AssignmentTest",
+          "seconds": "0.0"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.SubmissionAccessPolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "onlyNonemptyPdfAndDocxWithinLimitAreAccepted",
+          "class": "com.learnclass.assignment.SubmissionAccessPolicyTest",
+          "seconds": "0.013"
+        },
+        {
+          "name": "onlyStudentMemberCanSubmitToPublishedAssignment",
+          "class": "com.learnclass.assignment.SubmissionAccessPolicyTest",
+          "seconds": "0.002"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.SubmissionGradePolicyTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "onlyOwnerCanGradeAnExistingSubmissionAfterDeadline",
+          "class": "com.learnclass.assignment.SubmissionGradePolicyTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "validatesDecimalRangeScaleAndOptionalFeedbackWithoutRounding",
+          "class": "com.learnclass.assignment.SubmissionGradePolicyTest",
+          "seconds": "0.002"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.SubmissionIntegrationTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "twoConcurrentRequestsProduceOneSubmission",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.898"
+        },
+        {
+          "name": "disconnectedMultipartRequestKeepsExistingSubmission",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.059"
+        },
+        {
+          "name": "validReplacementUpdatesMetadataAndRevokesPreviousFile",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.877"
+        },
+        {
+          "name": "databaseFailureRemovesNewFile",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.876"
+        },
+        {
+          "name": "submissionSerializesAgainstLeaveAndTeacherRemoval",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.182"
+        },
+        {
+          "name": "missingOnlyAppliesToStudentsWhoJoinedByDeadline",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.0"
+        },
+        {
+          "name": "gradingRejectsOnTimeReplacementInFlightAndStaleFileVersion",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.36"
+        },
+        {
+          "name": "receiptAtDeadlineSurvivesDelayedStorage",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "8.856"
+        },
+        {
+          "name": "interruptedReplacementKeepsOriginalAndDeletesPartialFile",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.0"
+        },
+        {
+          "name": "authorizationAndFileValidationDoNotWrite",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "1.474"
+        },
+        {
+          "name": "multipartStartedBeforeDeadlineButCompletedAfterIsRejectedAndMissing",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "4.92"
+        },
+        {
+          "name": "onTimeReplacementIsRegisteredBeforeWaitingForLocksAndCannotBeGraded",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "16.123"
+        },
+        {
+          "name": "pendingOnTimeFirstUploadShowsProcessingThenSubmitted",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "8.977"
+        },
+        {
+          "name": "rejectedReplacementLeavesOriginalMetadataAndDownloadIntact",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.946"
+        },
+        {
+          "name": "clientSuppliedPastDateCannotBypassServerDeadline",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.787"
+        },
+        {
+          "name": "concurrentFirstCommitNeverTurnsProcessingIntoFalseMissing",
+          "class": "com.learnclass.assignment.SubmissionIntegrationTest",
+          "seconds": "0.858"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "tracksEachAttemptUntilFinishedAndOnlyCountsOnTimeRequests",
+          "class": "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+          "seconds": "0.003"
+        },
+        {
+          "name": "gradingTreatsArrivalWhoseTimestampIsBeingCapturedAsPending",
+          "class": "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+          "seconds": "0.007"
+        },
+        {
+          "name": "arrivalIsCapturedWithoutWaitingForTheSameGradingGate",
+          "class": "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+          "seconds": "0.009"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.SubmissionReceiptTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "databasePrecisionRoundingPreservesStrictDeadlineBoundary",
+          "class": "com.learnclass.assignment.SubmissionReceiptTest",
+          "seconds": "0.003"
+        },
+        {
+          "name": "receiptAfterDeadlineIsRejectedEvenAtFractionalSecond",
+          "class": "com.learnclass.assignment.SubmissionReceiptTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "serverClockCapturesCompleteFileTime",
+          "class": "com.learnclass.assignment.SubmissionReceiptTest",
+          "seconds": "0.002"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "listsCurrentFileAndProcessingWithoutExposingStoragePath",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.297"
+        },
+        {
+          "name": "onlyOwnerSeesStudentsWhoJoinedByCurrentDeadline",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.344"
+        },
+        {
+          "name": "ownerDownloadsCurrentReplacementAndOtherUsersAreDenied",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.868"
+        },
+        {
+          "name": "ownerUpdatesExistingGradeAndBothReadsExposeOnlyTheLatestResult",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.901"
+        },
+        {
+          "name": "deniedOrInvalidGradesLeaveSubmissionUnchanged",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.749"
+        },
+        {
+          "name": "firstGradesAreVisibleOnlyOnEachStudentsOwnSubmission",
+          "class": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+          "seconds": "1.927"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.classes.ClassCreateIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "createWithoutTokenReturns401",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.049"
+        },
+        {
+          "name": "teacherCreatesTwoClasses_distinctValidJoinCodes_teacherFromSession",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.307"
+        },
+        {
+          "name": "nameTrimmedBeforeSave",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.345"
+        },
+        {
+          "name": "invalidNameReturns400FieldErrors",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.244"
+        },
+        {
+          "name": "studentCannotCreateClass_403_andNoClassCreated",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.222"
+        },
+        {
+          "name": "descriptionTooLongReturns400",
+          "class": "com.learnclass.classes.ClassCreateIntegrationTest",
+          "seconds": "0.262"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.classes.ClassDeleteIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "deleteWithDocument_409_reasonListed_dataKept",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.404"
+        },
+        {
+          "name": "deleteWithMember_409_reasonListed_dataKept",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.827"
+        },
+        {
+          "name": "deleteWithDraftAssignment_409_reasonListed_dataKept",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.375"
+        },
+        {
+          "name": "deleteNonExistentClass_404",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.292"
+        },
+        {
+          "name": "outsiderTeacher_403_student_403",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.938"
+        },
+        {
+          "name": "deleteWithAllFourGroups_409_listsEveryReason",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.63"
+        },
+        {
+          "name": "deleteEmptyClass_200_andGoneFromDb_TC_CL_05_01",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.353"
+        },
+        {
+          "name": "noToken_401",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.073"
+        },
+        {
+          "name": "deleteWithDraftQuiz_409_reasonListed_dataKept",
+          "class": "com.learnclass.classes.ClassDeleteIntegrationTest",
+          "seconds": "0.322"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.classes.ClassJoinIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "studentJoinsWithLowercaseCode_200_andMembershipSaved",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.58"
+        },
+        {
+          "name": "teacherCannotJoin_403_noMembership",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.637"
+        },
+        {
+          "name": "joinWithoutTokenReturns401",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.042"
+        },
+        {
+          "name": "joinTwiceIsIdempotent_singleMembership_originalJoinedAtKept",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.635"
+        },
+        {
+          "name": "validFormatButNotExistsReturns404_noMembership",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.243"
+        },
+        {
+          "name": "concurrentJoin_twoRequestsExactlyOneMembership",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.575"
+        },
+        {
+          "name": "badFormatCodeReturns400_noMembership",
+          "class": "com.learnclass.classes.ClassJoinIntegrationTest",
+          "seconds": "0.638"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "roleChecks_teacherLeave_403_studentRemove_403_outsiderTeacher_403",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.988"
+        },
+        {
+          "name": "activityInOtherClass_doesNotBlock_leaveInThisClass_CL_04_02",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.686"
+        },
+        {
+          "name": "noToken_401_bothRoutes",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.063"
+        },
+        {
+          "name": "notFoundCases_leaveMissingClass_404_removeNonMember_404",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.522"
+        },
+        {
+          "name": "studentLeave_success_membershipRemoved_TC_CL_04_01",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.663"
+        },
+        {
+          "name": "removeMemberWithSubmissionInClass_409_andKept_TC_CL_04_02",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.852"
+        },
+        {
+          "name": "leaveWithAttemptInClass_409_andEverythingKept_TC_CL_04_02",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.723"
+        },
+        {
+          "name": "teacherRemoveMember_success_TC_CL_04_01",
+          "class": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+          "seconds": "0.887"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.classes.ClassViewsIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "updateValidation_400_fieldErrors_name",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.307"
+        },
+        {
+          "name": "outsiderGets403_andNoClassData_TC_AU_04_01",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "1.107"
+        },
+        {
+          "name": "teacherListShowsOnlyOwnedClasses_withJoinCode",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.65"
+        },
+        {
+          "name": "getNonExistentClass_404",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.284"
+        },
+        {
+          "name": "ownerDetailIsFull_memberDetailIsLimited",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.582"
+        },
+        {
+          "name": "studentListShowsJoinedClasses_withJoinedAt_noJoinCode",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.625"
+        },
+        {
+          "name": "membersList_teacherOwnerOnly_withStudentInfo",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.583"
+        },
+        {
+          "name": "updateByOwnerWorks_othersForbidden_andPersisted",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.774"
+        },
+        {
+          "name": "noToken_401",
+          "class": "com.learnclass.classes.ClassViewsIntegrationTest",
+          "seconds": "0.055"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "garbageTokenReturns401",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.016"
+        },
+        {
+          "name": "validTokenPassesFilter_not401",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.1"
+        },
+        {
+          "name": "publicAuthRoutesNotBlockedByFilter",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.224"
+        },
+        {
+          "name": "validTokenButTokenVersionBumpedInDbReturns401",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.121"
+        },
+        {
+          "name": "tokenSignedWithWrongSecretReturns401",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.129"
+        },
+        {
+          "name": "protectedRouteWithoutTokenReturns401Json",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.011"
+        },
+        {
+          "name": "expiredTokenReturns401",
+          "class": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+          "seconds": "0.112"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.document.DocumentUploadIntegrationTest",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "uploadNoToken_401",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.056"
+        },
+        {
+          "name": "listDocuments_ownerAndMemberSeeOnlyTheirClassNewestFirst_TC_DOC_02_01",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "1.319"
+        },
+        {
+          "name": "uploadPdf_valid_201_dbAndDiskSaved_TC_DOC_01_01",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.378"
+        },
+        {
+          "name": "uploadValidationErrors_titleInvalid_400",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.795"
+        },
+        {
+          "name": "deleteDocument_revokesDownloadDeletesFileAndKeepsClassDeleteGuard_TC_DOC_05_01",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "2.054"
+        },
+        {
+          "name": "listDocuments_requiresAuthenticationAndClassAccess",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "1.339"
+        },
+        {
+          "name": "uploadInvalidFormatOrMimeMismatch_400",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.406"
+        },
+        {
+          "name": "downloadDocument_memberGetsExactBytesAndUtf8OriginalFilename_TC_DOC_03_01",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "1.175"
+        },
+        {
+          "name": "updateDocument_preservesOldFileOnFailureAndDeletesItAfterReplacement_TC_DOC_04_01",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.813"
+        },
+        {
+          "name": "uploadValidationErrors_fileMissingOrEmpty_400",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.353"
+        },
+        {
+          "name": "uploadFileSizeExceeds10MB_413",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.616"
+        },
+        {
+          "name": "uploadStudentOrOutsiderTeacher_403",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.794"
+        },
+        {
+          "name": "uploadNonExistentClass_404",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.269"
+        },
+        {
+          "name": "uploadDocxAndTxt_valid_201",
+          "class": "com.learnclass.document.DocumentUploadIntegrationTest",
+          "seconds": "0.405"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.LearnClassApplicationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "contextLoads",
+          "class": "com.learnclass.LearnClassApplicationTests",
+          "seconds": "0.002"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuestionEntityMappingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "saveQuestionsAndOptions_scopesToQuiz_preservesOrderIndexAndOptionOwnership",
+          "class": "com.learnclass.quiz.QuestionEntityMappingTest",
+          "seconds": "0.162"
+        },
+        {
+          "name": "deleteCascade_removesOptionsWhenQuestionOrQuizDeleted",
+          "class": "com.learnclass.quiz.QuestionEntityMappingTest",
+          "seconds": "0.123"
+        },
+        {
+          "name": "foreignKeys_rejectOrphanQuestionAndOption",
+          "class": "com.learnclass.quiz.QuestionEntityMappingTest",
+          "seconds": "0.078"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "startAttempt_accessControlAndDraftGate_401_403_404",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.66"
+        },
+        {
+          "name": "startAttempt_deadlineBoundary_TC_QZ_04_02_pastRejected400_exactEqualityAllowed",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.85"
+        },
+        {
+          "name": "startAttempt_concurrentWithTeacherRemoveAndStudentLeave_mutuallyExclusive_CL0405",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.686"
+        },
+        {
+          "name": "listAndDetailQuizzes_enrichStudentStatusAndTeacherLockSummary_QZ0405",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.656"
+        },
+        {
+          "name": "startAttempt_concurrentTwoTabsAndReload_idempotentSameAttempt_TC_QZ_04_01",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.261"
+        },
+        {
+          "name": "startAttempt_afterStudentLeavesOrRemoved_rejected403_andHoldsSharedRowLocks_QZ0402",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.69"
+        },
+        {
+          "name": "startAttempt_createsAttemptWithMinEffectiveEndTime_andNeverLeaksIsCorrect_QZ0403",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.986"
+        },
+        {
+          "name": "startAttempt_lateJoinerAfterDeadline_rejected403QuizNotEligible_CL06",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.596"
+        },
+        {
+          "name": "startAttempt_whenAlreadySubmitted_rejected409AndUniqueConstraintEnforced_TC_QZ_04_02",
+          "class": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+          "seconds": "1.541"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "quizAnswerEntity_enforcesUniqueAttemptAndQuestion_QZ0601",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.093"
+        },
+        {
+          "name": "resumeAttempt_restoresSavedAnswersFromServerScopedPerStudentAndQuiz_TC_QZ_06_01",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.553"
+        },
+        {
+          "name": "saveAnswer_insertsAndUpdatesQuizAnswerUpsert_QZ0602",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.415"
+        },
+        {
+          "name": "saveAnswer_validatesPayloadAndOptionBelongsToAttemptQuestion_QZ0601",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.241"
+        },
+        {
+          "name": "saveAnswer_graceWindowBoundary_exact5sAllowed_after5sRejected409_QZ0602",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.364"
+        },
+        {
+          "name": "saveAnswer_whenAttemptSubmitted_rejected409AndNeverOverwrites_QZ0602",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.677"
+        },
+        {
+          "name": "saveAnswer_accessControlAndMissingAttempt_401_403_404_QZ0601",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.061"
+        },
+        {
+          "name": "saveAnswer_concurrentTwoTabsOnSameQuestion_serializedLastWriteWins_TC_QZ_06_02",
+          "class": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+          "seconds": "1.145"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizAutoSubmitEligibilityTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "evaluateEligibility_enforcesStatusGraceWindowAndTimelyInFlightRules_QZ0703",
+          "class": "com.learnclass.quiz.QuizAutoSubmitEligibilityTest",
+          "seconds": "0.909"
+        },
+        {
+          "name": "jobAndReadPath_shareEligibilityAndDeferUntilTimelyRequestFinishes_TC_QZ_07_02",
+          "class": "com.learnclass.quiz.QuizAutoSubmitEligibilityTest",
+          "seconds": "1.07"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "autoSubmit_defersDuringInFlightTimelyAutosavePastGrace_thenFinalizesOnceForJobAndRead_TC_QZ_07_02",
+          "class": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+          "seconds": "1.429"
+        },
+        {
+          "name": "twoFlowScoringEquivalence_manualSubmitAndAutoSubmitProduceIdenticalScore_TC_QZ_09_01",
+          "class": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+          "seconds": "1.469"
+        },
+        {
+          "name": "lateFirstManualSubmit_rejected409WithoutMutatingAnswers_thenAutoSubmittedFromAutosaved_TC_QZ_08_02",
+          "class": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+          "seconds": "1.411"
+        },
+        {
+          "name": "evaluateEligibility_nullEffectiveEndTimeReturnsWithinGraceNotEligible_QZ0704",
+          "class": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+          "seconds": "1.176"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "teacherOwner_createsDraftWithTitleOnly_201",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.932"
+        },
+        {
+          "name": "teacherOwner_createsDraftWithOptionalFields_201AndAlwaysDraft",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.882"
+        },
+        {
+          "name": "accessControl_401Unauthenticated_403StudentAndOtherTeacher_404MissingClass",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.905"
+        },
+        {
+          "name": "invalidPayload_returns400WithFieldErrors_andSavesNothing",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.968"
+        },
+        {
+          "name": "draftQuizBlocksClassDelete_CL05",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.881"
+        },
+        {
+          "name": "emptyBody_returns400ValidationError_andValidBoundariesPass_201",
+          "class": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+          "seconds": "0.88"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizEditIntegrationTest",
+      "tests": 15,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "fractionalTimeLimitCannotMutatePublishedOrLockedQuiz",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.125"
+        },
+        {
+          "name": "extensionUpdatesOnlyOpenAttemptsWithinTheirOriginalTimeLimit",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.892"
+        },
+        {
+          "name": "reopeningUnattemptedExpiredQuizRecomputesLateStudentEligibility",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.341"
+        },
+        {
+          "name": "onlyOwnerCanEditAndAttemptsLockStructureAndDeletionButAllowTitle",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.254"
+        },
+        {
+          "name": "returnedDeadlineCanBeReusedAfterFirstAttemptWithoutFalseShorteningConflict",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "0.952"
+        },
+        {
+          "name": "firstAttemptCommitWinsAgainstStructureEditAndDelete",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.03"
+        },
+        {
+          "name": "createdDeadlineMatchesPersistedValueAtSubMicrosecondInputPrecision",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "0.882"
+        },
+        {
+          "name": "submittedResultUnlockUsesExtendedCurrentDeadline",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.363"
+        },
+        {
+          "name": "extensionWaitingOnAttemptLockCannotReopenAfterOldDeadline",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "10.927"
+        },
+        {
+          "name": "zeroAttemptsAllowsEditingExpiredPublishedQuizAndDeletingChildren",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.045"
+        },
+        {
+          "name": "deletionCommitWinsAgainstStartWithoutOrphanAttempt",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "0.968"
+        },
+        {
+          "name": "submittedCommitWhileExtensionWaitsNeverReopensTheAttempt",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.045"
+        },
+        {
+          "name": "failedExtensionRollsBackQuizAndAttemptTimesTogether",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "0.934"
+        },
+        {
+          "name": "deadlineCannotBeShortenedOrExtendedAfterClosingButTitleRemainsEditable",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "1.028"
+        },
+        {
+          "name": "fractionalTimeLimitCannotCreateQuiz",
+          "class": "com.learnclass.quiz.QuizEditIntegrationTest",
+          "seconds": "0.844"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizEditPolicyTest",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "extensionUsesInclusiveOldDeadlineAndRejectsShorteningOrReopening",
+          "class": "com.learnclass.quiz.QuizEditPolicyTest",
+          "seconds": "0.003"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizEntityMappingTest",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "queryByClassAndStatus_scopesToClassAndFiltersDraft",
+          "class": "com.learnclass.quiz.QuizEntityMappingTest",
+          "seconds": "0.129"
+        },
+        {
+          "name": "saveQuiz_withNonExistentClass_violatesForeignKey",
+          "class": "com.learnclass.quiz.QuizEntityMappingTest",
+          "seconds": "0.076"
+        },
+        {
+          "name": "saveDraftQuiz_defaultsToDraftAndPersistsClassRelation",
+          "class": "com.learnclass.quiz.QuizEntityMappingTest",
+          "seconds": "0.091"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizInFlightTrackingTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "graceWindowBoundary_andTrackerIgnoresLateRequests_QZ0702",
+          "class": "com.learnclass.quiz.QuizInFlightTrackingTest",
+          "seconds": "0.968"
+        },
+        {
+          "name": "httpAutosaveAndSubmit_trackedBeforeLockAcquisitionAndCleanedUpAfterCommitOrError_QZ0702",
+          "class": "com.learnclass.quiz.QuizInFlightTrackingTest",
+          "seconds": "0.928"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "lateStudentDirectDetail_openQuiz_200",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.242"
+        },
+        {
+          "name": "boundaryStudentJoinedExactlyAtDeadline_isEligible",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.157"
+        },
+        {
+          "name": "lateStudentList_hidesQuizClosedBeforeJoin_keepsOpenQuiz_CL0602",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "0.782"
+        },
+        {
+          "name": "teacherDirectDetail_closedQuiz_still200",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "0.948"
+        },
+        {
+          "name": "lateStudentDirectDetail_closedQuiz_403QuizNotEligible_sameAsStartAttempt_CL0603",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.281"
+        },
+        {
+          "name": "teacherList_seesAllQuizzes_includingClosedAndDraft",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.326"
+        },
+        {
+          "name": "earlyStudentList_stillSeesQuizClosedAfterJoin",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.273"
+        },
+        {
+          "name": "earlyStudentDirectDetail_closedQuiz_still200",
+          "class": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+          "seconds": "1.109"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "submitAttempt_concurrentWithAutosave_preservesImmutableSubmittedAnswers_QZ0804",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.062"
+        },
+        {
+          "name": "submitAttempt_rollsBackFlushedAnswerReplacementWhenScoringFails_QZ0804",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.122"
+        },
+        {
+          "name": "submitAttempt_clearsAutosavedAnswerUsingExplicitNullOptionId_QZ0804",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.122"
+        },
+        {
+          "name": "submitAttempt_graceWindowBoundary_exact5sAllowed_after5sRejected409WithoutMutatingDb_QZ0802",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.258"
+        },
+        {
+          "name": "submitAttempt_rejectsForeignQuestionEvenWithNullOption_andInvalidOptionsWithoutMutatingDb_QZ0802",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.184"
+        },
+        {
+          "name": "submitAttempt_concurrentSubmitVsSubmit_bothReturnIdenticalWinningResult_QZ0806",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.177"
+        },
+        {
+          "name": "submitAttempt_overridesAutosavedWithScreenSnapshot_scoresAndTransitionsToSubmitted_QZ0803",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.605"
+        },
+        {
+          "name": "submitAttempt_accessControlAndMissingAttempt_401_403_404_QZ0802",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.155"
+        },
+        {
+          "name": "submitAttempt_idempotentRepeatWithinAndAfterGrace_andLateAutosaveRejected_TC_QZ_08_01",
+          "class": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+          "seconds": "1.16"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizManualSubmitTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "normalizeSubmitSnapshot_rejectsMissingAnswersNullQuestionIdAndDuplicates_QZ0801",
+          "class": "com.learnclass.quiz.QuizManualSubmitTest",
+          "seconds": "0.004"
+        },
+        {
+          "name": "normalizeSubmitSnapshot_handlesSelectedExplicitNullBlankAndOmittedBlank_QZ0801",
+          "class": "com.learnclass.quiz.QuizManualSubmitTest",
+          "seconds": "0.001"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizProgressIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "mapsFourStatesAndKeepsPendingAutoCollectionInProgressThenFinalizesSavedAnswers",
+          "class": "com.learnclass.quiz.QuizProgressIntegrationTest",
+          "seconds": "1.634"
+        },
+        {
+          "name": "invalidProgressSelectionReturns400InsteadOf500",
+          "class": "com.learnclass.quiz.QuizProgressIntegrationTest",
+          "seconds": "0.852"
+        },
+        {
+          "name": "teacherHttpReadAutoSubmitsExpiredAttemptAndNeverLeaksAnswersOrCredentials",
+          "class": "com.learnclass.quiz.QuizProgressIntegrationTest",
+          "seconds": "0.782"
+        },
+        {
+          "name": "onlyOwnerCanReadPublishedQuizProgressWithinTheSelectedClass",
+          "class": "com.learnclass.quiz.QuizProgressIntegrationTest",
+          "seconds": "0.951"
+        },
+        {
+          "name": "rosterUsesCurrentDeadlineIncludesBoundaryAndRemovesDepartedMembers",
+          "class": "com.learnclass.quiz.QuizProgressIntegrationTest",
+          "seconds": "1.281"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizPublishIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "titleOnlyDraft_updateMetadataAddQuestionAndPublish_endToEnd_andLocked409",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "0.876"
+        },
+        {
+          "name": "publish_validDraft_transitionsToPublished_andVisibleToStudent_TC_QZ_03_01",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "0.915"
+        },
+        {
+          "name": "publish_validBoundaries_timeLimit1And180_passConfigValidation",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "0.955"
+        },
+        {
+          "name": "publish_invalidConfig_TC_QZ_03_02_returns400FieldErrorsAndKeepsDraft",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "1.121"
+        },
+        {
+          "name": "publish_invalidQuestionsInDb_TC_QZ_02_02_returns400IndexedFieldErrorsAndKeepsDraft",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "1.514"
+        },
+        {
+          "name": "publish_alreadyPublished_returns409QuizAlreadyPublished",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "1.27"
+        },
+        {
+          "name": "publish_accessControl_401_403_404",
+          "class": "com.learnclass.quiz.QuizPublishIntegrationTest",
+          "seconds": "1.202"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "publishedQuiz_rejectsEmptyQuestionsList_400_andPreservesExistingQuestions",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "0.986"
+        },
+        {
+          "name": "invalidQuestions_returns400WithFieldErrors_andKeepsPreviousData",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "1.15"
+        },
+        {
+          "name": "accessControl_onlyTeacherOwnerCanReadOrWriteQuestions",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "1.112"
+        },
+        {
+          "name": "validBoundaries_2000CharQuestionAnd500CharOption_pass",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "0.912"
+        },
+        {
+          "name": "replaceQuestions_whenQuizHasAttempt_returns409QuizLocked_andPreservesQuestions",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "0.983"
+        },
+        {
+          "name": "addEditDeleteQuestions_TC_QZ_02_01_preservesContentOrderAndOptions",
+          "class": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+          "seconds": "1.091"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "getQuizDetail_teacherSeesDraftAndPublished_studentCannotOpenDraft",
+          "class": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+          "seconds": "1.28"
+        },
+        {
+          "name": "listQuizzes_teacherSeesDraftAndPublished_studentSeesPublishedOnly",
+          "class": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+          "seconds": "1.023"
+        },
+        {
+          "name": "listQuizzes_accessControl_401_403_404",
+          "class": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+          "seconds": "1.128"
+        },
+        {
+          "name": "getQuizDetail_accessControl_401_403_404",
+          "class": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+          "seconds": "1.09"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizResultAccessTest",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "resolveAttemptResultAccess_allowsOwnerStudentAndOwnerTeacher_rejectsOthers403AndMissing404_QZ1001",
+          "class": "com.learnclass.quiz.QuizResultAccessTest",
+          "seconds": "0.995"
+        },
+        {
+          "name": "resolveTeacherQuizAccess_allowsOwnerTeacherOnly_rejectsStudentsOtherTeachers403AndMissing404_QZ1001",
+          "class": "com.learnclass.quiz.QuizResultAccessTest",
+          "seconds": "0.993"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizResultIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "getAttemptResult_accessControl_401_403WithoutLeakage_404_QZ1002",
+          "class": "com.learnclass.quiz.QuizResultIntegrationTest",
+          "seconds": "1.604"
+        },
+        {
+          "name": "getAttemptResult_summaryPayload_inProgress409_andLazyReadAutoSubmitForTeacherAndStudent_QZ1002",
+          "class": "com.learnclass.quiz.QuizResultIntegrationTest",
+          "seconds": "1.95"
+        },
+        {
+          "name": "getAttemptResult_studentDetailUnlockBoundaryAndPreLockInFlightGating_TC_QZ_10_01",
+          "class": "com.learnclass.quiz.QuizResultIntegrationTest",
+          "seconds": "2.08"
+        },
+        {
+          "name": "getAttemptResultAndList_teacherImmediateDetail_shuffledOrder_andLazyAutoSubmit_QZ1004",
+          "class": "com.learnclass.quiz.QuizResultIntegrationTest",
+          "seconds": "1.98"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizScoringServiceTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "countCorrectAnswers_treatsBlankWrongAndForeignAnswersAsIncorrect_QZ0902",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.212"
+        },
+        {
+          "name": "sharedScoringEntryPoint_producesIdenticalResultForManualMapAndPersistedAttemptAnswers_QZ0904",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.428"
+        },
+        {
+          "name": "countCorrectAnswers_comparesActualOptionIdRegardlessOfShuffledPresentationOrder_QZ0902",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.252"
+        },
+        {
+          "name": "buildAnswerKey_rejectsEmptyQuiz_zeroCorrect_andMultipleCorrect_QZ0901",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.214"
+        },
+        {
+          "name": "evaluate_returnsScoreResultAndAlignsNullAnswerKeyGuardOnListOverload_QZ0903",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.232"
+        },
+        {
+          "name": "loadAnswerKey_resolvesLockedQuestionSetAndCorrectOptionIdsScopedToQuiz_QZ0901",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.364"
+        },
+        {
+          "name": "calculateScore_roundsHalfUpToTwoDecimalsOnTenPointScale_QZ0903",
+          "class": "com.learnclass.quiz.QuizScoringServiceTest",
+          "seconds": "0.232"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.quiz.QuizShufflePresentationTest",
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "buildPresentationOrder_enforcesExactCompletenessAndIntegrity_QZ0502",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.748"
+        },
+        {
+          "name": "buildPresentationOrder_respectsShuffleFlagsIndependently_QZ0501",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.728"
+        },
+        {
+          "name": "startAttempt_persistsCompleteQuestionAndOptionIdLists_QZ0502",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.915"
+        },
+        {
+          "name": "resumeAttempt_repeatedCallsNeverRegeneratePresentationOrder_QZ0503",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.842"
+        },
+        {
+          "name": "concurrentStartAndResume_shareExactSameImmutablePresentationOrder_QZ0503",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.829"
+        },
+        {
+          "name": "startAndReload_withShuffleOnAndOff_keepsFixedOrderAndNeverLeaksAnswerKey_TC_QZ_05_01",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "1.247"
+        },
+        {
+          "name": "startAttempt_readsQuizShuffleFlagsIndependently_QZ0501",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.991"
+        },
+        {
+          "name": "resumeAttempt_buildsPayloadStrictlyFromSavedPresentationOrderWithRealOptionIds_QZ0504",
+          "class": "com.learnclass.quiz.QuizShufflePresentationTest",
+          "seconds": "0.653"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.storage.FileStorageServiceTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "replaceFailureKeepsOldFileIntact",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.031"
+        },
+        {
+          "name": "deleteIgnoresPathOutsideStorageDir",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.005"
+        },
+        {
+          "name": "openStreamReadsCurrentFile",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.013"
+        },
+        {
+          "name": "findOrphansListsUnreferencedFiles",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.016"
+        },
+        {
+          "name": "storeWritesUuidFileAndReturnsMetadata",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.004"
+        },
+        {
+          "name": "deleteRemovesPhysicalFile",
+          "class": "com.learnclass.storage.FileStorageServiceTest",
+          "seconds": "0.005"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.storage.FileValidatorTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "zeroByteFileIsRejected",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "exactly10MbIsAllowed",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.003"
+        },
+        {
+          "name": "exeAndPngAreRejected",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "asRejectsTxt",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.001"
+        },
+        {
+          "name": "docAcceptsTxt",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.0"
+        },
+        {
+          "name": "mimeMismatchIsRejected",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.002"
+        },
+        {
+          "name": "over10MbIsRejected413",
+          "class": "com.learnclass.storage.FileValidatorTest",
+          "seconds": "0.005"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.user.AuthLogoutIntegrationTest",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "loginAfterLogoutSucceedsAndNewTokenCarriesBumpedVersion",
+          "class": "com.learnclass.user.AuthLogoutIntegrationTest",
+          "seconds": "0.355"
+        },
+        {
+          "name": "logoutWithoutTokenReturns401",
+          "class": "com.learnclass.user.AuthLogoutIntegrationTest",
+          "seconds": "0.018"
+        },
+        {
+          "name": "logoutReturns200AndBumpsTokenVersionInDb",
+          "class": "com.learnclass.user.AuthLogoutIntegrationTest",
+          "seconds": "0.256"
+        },
+        {
+          "name": "oldTokenRejected401ImmediatelyAfterLogout",
+          "class": "com.learnclass.user.AuthLogoutIntegrationTest",
+          "seconds": "0.239"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.user.AuthServiceLoginTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "loginSuccessReturnsTokenWithClaimsMatchingDb",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.259"
+        },
+        {
+          "name": "missingFieldsRejected400WithFieldErrors",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.011"
+        },
+        {
+          "name": "wrongPasswordRejected401",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.249"
+        },
+        {
+          "name": "unknownUserRejected401_sameMessageAsWrongPassword",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.204"
+        },
+        {
+          "name": "loginWithUppercaseAndPaddedUsernameStillWorks",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.244"
+        },
+        {
+          "name": "tokenVersionClaimReflectsCurrentDbValue",
+          "class": "com.learnclass.user.AuthServiceLoginTest",
+          "seconds": "0.236"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.user.AuthServiceTest",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "missingFieldsRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.02"
+        },
+        {
+          "name": "duplicateUsernameDifferentCaseRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.136"
+        },
+        {
+          "name": "passwordWithLeadingSpaceRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.01"
+        },
+        {
+          "name": "invalidRoleRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.007"
+        },
+        {
+          "name": "registerValidReturns201Data_noPasswordHash",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.111"
+        },
+        {
+          "name": "usernameTooShortRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.014"
+        },
+        {
+          "name": "registerStoresLowercaseUsernameAndBCryptHash",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.137"
+        },
+        {
+          "name": "usernameWithSpacesTrimmedBeforeSave",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.11"
+        },
+        {
+          "name": "passwordTooShortRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.012"
+        },
+        {
+          "name": "usernameInvalidCharsRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.005"
+        },
+        {
+          "name": "confirmPasswordMismatchRejected",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.005"
+        },
+        {
+          "name": "duplicateUsernameRejected400",
+          "class": "com.learnclass.user.AuthServiceTest",
+          "seconds": "0.109"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.user.ChangePasswordIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "changePasswordSuccessReturnsNewTokenAndDbUpdated",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.451"
+        },
+        {
+          "name": "confirmMismatchReturns400AndDbUnchanged",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.354"
+        },
+        {
+          "name": "changePasswordWithoutTokenReturns401",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.022"
+        },
+        {
+          "name": "oldPasswordStopsWorking_newPasswordWorks",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.548"
+        },
+        {
+          "name": "invalidNewPasswordReturns400FieldErrors",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.541"
+        },
+        {
+          "name": "oldJwtRejected401_newJwtWorksImmediately",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.494"
+        },
+        {
+          "name": "wrongCurrentPasswordReturns400AndDbUnchanged",
+          "class": "com.learnclass.user.ChangePasswordIntegrationTest",
+          "seconds": "0.348"
+        }
+      ]
+    },
+    {
+      "name": "com.learnclass.user.UserProfileIntegrationTest",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "cases": [
+        {
+          "name": "putMeInvalidDisplayNameReturns400FieldErrors",
+          "class": "com.learnclass.user.UserProfileIntegrationTest",
+          "seconds": "0.225"
+        },
+        {
+          "name": "getMeReturnsCurrentUserWithoutHash",
+          "class": "com.learnclass.user.UserProfileIntegrationTest",
+          "seconds": "0.258"
+        },
+        {
+          "name": "putMeIgnoresUsernameAndRoleInPayload",
+          "class": "com.learnclass.user.UserProfileIntegrationTest",
+          "seconds": "0.262"
+        },
+        {
+          "name": "putMeUpdatesDisplayNameTrimmed",
+          "class": "com.learnclass.user.UserProfileIntegrationTest",
+          "seconds": "0.247"
+        },
+        {
+          "name": "getMeWithoutTokenReturns401",
+          "class": "com.learnclass.user.UserProfileIntegrationTest",
+          "seconds": "0.019"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "tests": 299,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "result": "Đạt",
+  "java": "21.0.13.1",
+  "jarSha256": "0e9e83960971bb96ca8dabaa61dce9178c79b29f726fa8a8cacf0684a29caf84"
+}

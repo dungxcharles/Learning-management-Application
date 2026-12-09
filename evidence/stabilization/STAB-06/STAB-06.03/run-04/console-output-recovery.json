@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-09T21:57:24.539998+07:00",
+  "originalCommandExit": 1,
+  "exception": "UnicodeEncodeError at final console print, verify_migration.py line61, stdout cp1252",
+  "checksCompleted": 22,
+  "checksPassed": 22,
+  "structuredResultsAndSourceManifestWrittenBeforeException": true,
+  "migrationRerun": false,
+  "fix": "UTF-8 stdout/stderr configured in task-local launcher; SQL, comparator and expectations unchanged",
+  "resultSha256": "df478280243d2647cef780fe1f921408dfa7a71060ee2385b23b6e43b8e17b02",
+  "currentTables": {
+    "clean": "14",
+    "legacy": "14"
+  },
+  "preserveOriginalExit": true
+}

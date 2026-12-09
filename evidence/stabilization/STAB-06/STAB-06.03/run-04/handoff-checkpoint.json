@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-09T22:01:47.812788+07:00",
+  "gate": "GATE-STAB-06-03",
+  "technicalResult": "Đạt GATE06-03",
+  "backend": 299,
+  "frontend": 69,
+  "migration": 22,
+  "ormApi": 21,
+  "composition": 6,
+  "browser": 1,
+  "originalUserDataUnchanged": true,
+  "wordReviewPending": false,
+  "next": "Finish Word review and delivery before STAB06.04 recheck",
+  "newProductAc": 0,
+  "pagesInspected": 5,
+  "finalDocxSha256": "d54122d0781df3c0607f6af3bce30bd4b1746cb9bd7af5cddbd9d85f01fdea3e",
+  "handoffAt": "2026-12-10T00:36:35.924948+07:00"
+}

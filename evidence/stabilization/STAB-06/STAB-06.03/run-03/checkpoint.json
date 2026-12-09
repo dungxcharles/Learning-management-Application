@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-09T21:36:34.207365+07:00",
+  "head": "827bc5193f8a0dc7b0f8302ac03e0a353bd33a11",
+  "freshFrontend": {
+    "tests": 69,
+    "passed": 69,
+    "failed": 0,
+    "skipped": 0,
+    "build": "PASS"
+  },
+  "freshBackend": {
+    "command": "mvn -B -o clean verify",
+    "exit": 1,
+    "phase": "maven-clean, before tests",
+    "reason": "Windows file lock on running application JAR",
+    "testStatus": "NOT RUN"
+  },
+  "freshMigration": "NOT RUN after build blocker",
+  "freshConstraintRestart": "NOT RUN after build blocker",
+  "originalUserDatabaseUnchanged": true,
+  "proposedBuildCopy": {
+    "path": "C:\\LMS-SE\\.tools\\stab06-final\\backend-checkout",
+    "files": 173,
+    "sourceHashesMatch": true,
+    "testsStarted": false
+  },
+  "browserRestored": true,
+  "STAB07Started": false,
+  "closed": false
+}

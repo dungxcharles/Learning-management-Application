@@ -1,0 +1,16 @@
+{
+  "passed": 42,
+  "total": 42,
+  "roles": [
+    "Teacher id8",
+    "Student id9",
+    "Guest"
+  ],
+  "profileFix": "Typed name persists, save updates header immediately, F5 preserves for both roles",
+  "passwordChange": "Pending user-owned credential action; not run",
+  "logoutUI": [
+    "Teacher keyboard",
+    "Student mouse"
+  ],
+  "userCredentialsTouched": false
+}

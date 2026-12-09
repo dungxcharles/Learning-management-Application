@@ -1,0 +1,226 @@
+diff --git a/frontend/src/components/Layout.jsx b/frontend/src/components/Layout.jsx
+index cefe8d4..5cb1dd8 100644
+--- a/frontend/src/components/Layout.jsx
++++ b/frontend/src/components/Layout.jsx
+@@ -1,133 +1,54 @@
+-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
++import { Outlet, Link, useLocation } from 'react-router-dom'
+ import AssetImage from './AssetImage.jsx'
+-import NotificationBell from './NotificationBell.jsx'
++import AccountMenu from './AccountMenu.jsx'
+ import { STRINGS } from '../constants/strings.js'
+-import { authService } from '../services/authService.js'
+-
+-function getInitials(name) {
+-  if (!name) return 'U'
+-  const parts = name.trim().split(/\s+/)
+-  if (parts.length >= 2) {
+-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+-  }
+-  return name.slice(0, 2).toUpperCase()
+-}
+ 
+ /**
+  * App Shell Layout — ui-spec §4.4, §6.7, FE-D-09
+  * Fixed 240px sidebar (collapses to horizontal scroll on mobile/tablet) + topbar with CSS initial avatar.
+  */
+ export default function Layout() {
+-  const navigate = useNavigate()
+   const location = useLocation()
+-  const currentUser = authService.getCurrentUser()
+-
+-  // AU-03.04 — gọi POST /auth/logout (có JWT) trước, rồi mới xóa token ở trình duyệt
+-  const handleLogout = async () => {
+-    try {
+-      await authService.logout()
+-    } finally {
+-      navigate('/login')
+-    }
+-  }
+ 
+-  const isHomeActive = location.pathname === '/home'
+-  const isClassesActive = location.pathname === '/classes' || location.pathname.startsWith('/classes/')
+-  const isDocsActive = location.pathname === '/documents'
+-  const isQuizzesActive = location.pathname === '/quizzes'
+-  const isResultsActive = location.pathname === '/results'
+-  const isProfileActive = location.pathname === '/profile'
++  const navigation = [
++    { path: '/notifications', label: 'Notifications', asset: 'ui-bell' },
++    { path: '/classes', label: 'Classes', asset: 'nav-classes' },
++    { path: '/quizzes', label: 'Quizzes', asset: 'nav-quizzes' },
++    { path: '/assignments', label: 'Assignments', asset: 'nav-assignments' },
++  ]
+ 
+   return (
+     <div className="app-container">
+       {/* 240px Sidebar — FE-D-12, FE-PL-09 */}
+       <aside className="app-sidebar" aria-label="Sidebar navigation">
+         <div className="sidebar-brand">
+-          <Link to="/home" className="sidebar-brand-link">
++          <Link to="/classes" className="sidebar-brand-link">
+             <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={208} height={28} />
+           </Link>
+         </div>
+ 
+-        <nav className="sidebar-nav-container">
++        <nav className="sidebar-nav-container" aria-label="Main navigation">
+           <div className="sidebar-nav-section">
+-            <Link
+-              to="/home"
+-              className={`sidebar-link ${isHomeActive ? 'active' : ''}`}
+-            >
+-              <AssetImage slot="nav-home" width={20} height={20} alt="" />
+-              <span>Home</span>
+-            </Link>
+-
+-            <Link
+-              to="/classes"
+-              className={`sidebar-link ${isClassesActive ? 'active' : ''}`}
+-            >
+-              <AssetImage slot="nav-classes" width={20} height={20} alt="" />
+-              <span>Classes</span>
+-            </Link>
+-
+-            <Link
+-              to="/documents"
+-              className={`sidebar-link ${isDocsActive ? 'active' : ''}`}
+-            >
+-              <AssetImage slot="nav-documents" width={20} height={20} alt="" />
+-              <span>Documents</span>
+-            </Link>
+-
+-            <Link
+-              to="/quizzes"
+-              className={`sidebar-link ${isQuizzesActive ? 'active' : ''}`}
+-            >
+-              <AssetImage slot="nav-quizzes" width={20} height={20} alt="" />
+-              <span>Quizzes</span>
+-            </Link>
+-
+-            <Link
+-              to="/results"
+-              className={`sidebar-link ${isResultsActive ? 'active' : ''}`}
+-            >
+-              <AssetImage slot="nav-results" width={20} height={20} alt="" />
+-              <span>Results</span>
+-            </Link>
++            {navigation.map(({ path, label, asset }) => {
++              const active = location.pathname === path ||
++                (path === '/classes' && location.pathname.startsWith('/classes/'))
++              return (
++                <Link key={path} to={path}
++                  className={`sidebar-link ${active ? 'active' : ''}`}
++                  aria-current={active ? 'page' : undefined}>
++                  <AssetImage slot={asset} width={20} height={20} alt="" />
++                  <span>{label}</span>
++                </Link>
++              )
++            })}
+           </div>
+         </nav>
+-
+-        {/* Bottom Pinned Nav (Profile & Logout) — FE-PL-13 */}
+-        <div className="sidebar-footer">
+-          <div className="sidebar-nav-divider" />
+-          <Link
+-            to="/profile"
+-            className={`sidebar-link ${isProfileActive ? 'active' : ''}`}
+-          >
+-            <AssetImage slot="nav-profile" width={20} height={20} alt="" />
+-            <span>Profile</span>
+-          </Link>
+-          <button
+-            type="button"
+-            onClick={handleLogout}
+-            className="sidebar-link sidebar-link-btn"
+-          >
+-            <AssetImage slot="nav-logout" width={20} height={20} alt="" />
+-            <span>{STRINGS.auth.signOutBtn}</span>
+-          </button>
+-        </div>
+       </aside>
+ 
+       {/* Main Content Area */}
+       <div className="app-content-wrapper">
+         <header className="app-topbar">
+-          <NotificationBell />
+-          <Link to="/profile" className="topbar-user-profile" aria-label="View profile">
+-            <div className="topbar-avatar" aria-hidden="true">
+-              {getInitials(currentUser?.displayName)}
+-            </div>
+-            <div className="topbar-user-info">
+-              <span className="topbar-user-name">{currentUser?.displayName || 'User'}</span>
+-              <span className="topbar-user-role">
+-                {currentUser?.role === 'TEACHER' ? STRINGS.auth.teacherRole : STRINGS.auth.studentRole}
+-              </span>
+-            </div>
+-          </Link>
++          <AccountMenu />
+         </header>
+ 
+         <main className="app-main-content">
+diff --git a/frontend/src/services/authService.js b/frontend/src/services/authService.js
+index ce022f5..e97cbb2 100644
+--- a/frontend/src/services/authService.js
++++ b/frontend/src/services/authService.js
+@@ -7,15 +7,21 @@ import { clearSessionStorage } from './sessionStorage.js'
+ 
+ const AUTH_STORAGE_KEY = 'learnclass_auth_user'
+ const JWT_KEY = 'jwt'
++const userListeners = new Set()
+ 
+ // Demo accounts có thật trong DB (dùng cho trang /demo-states)
+ const DEMO_PASSWORD = 'demo123'
+ 
+ function cacheUser(user) {
+   if (user) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user))
++  userListeners.forEach((listener) => listener(user))
+ }
+ 
+ export const authService = {
++  subscribe(listener) {
++    userListeners.add(listener)
++    return () => userListeners.delete(listener)
++  },
+   getCurrentUser() {
+     try {
+       const saved = localStorage.getItem(AUTH_STORAGE_KEY)
+@@ -101,6 +107,7 @@ export const authService = {
+       await api.post('/auth/logout')
+     } finally {
+       clearSessionStorage()
++      userListeners.forEach((listener) => listener(null))
+     }
+   },
+ 
+diff --git a/frontend/src/styles/app.css b/frontend/src/styles/app.css
+index 5738b79..48703a5 100644
+--- a/frontend/src/styles/app.css
++++ b/frontend/src/styles/app.css
+@@ -208,6 +208,26 @@
+   text-transform: capitalize;
+ }
+ 
++.account-menu { position: relative; min-width: 0; max-width: 100%; }
++.account-menu-trigger { border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; max-width: 100%; }
++.account-menu-trigger .topbar-avatar { flex-shrink: 0; }
++.account-menu-trigger .topbar-user-info { min-width: 0; max-width: 240px; }
++.account-menu-trigger .topbar-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
++.account-menu-trigger:focus-visible, .account-menu-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
++.account-menu-popup {
++  position: absolute; top: calc(100% + 8px); right: 0; z-index: 100;
++  width: 200px; max-width: calc(100vw - 32px); padding: var(--space-1);
++  background: var(--color-bg); border: 1px solid var(--color-border);
++  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
++}
++.account-menu-item {
++  display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 40px;
++  border: 0; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
++  background: transparent; color: var(--color-text); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
++}
++.account-menu-item:hover, .account-menu-item:focus-visible { background: var(--color-surface-subtle); }
++.account-menu-item:disabled { cursor: wait; opacity: 0.6; }
++
+ .app-main-content {
+   flex: 1;
+   padding: var(--space-6);

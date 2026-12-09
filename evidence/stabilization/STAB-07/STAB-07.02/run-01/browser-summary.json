@@ -1,0 +1,17 @@
+{
+  "passed": 33,
+  "total": 33,
+  "roles": [
+    "Teacher",
+    "Student submitted quiz/score0",
+    "Student ungraded",
+    "Student outside class",
+    "Guest"
+  ],
+  "actualBrowserDownloads": 1,
+  "sourceChangedOnlyRoutes": true,
+  "notes": [
+    "Whitespace-only AX probe mistakes retained separately. Grade expected0/null unchanged.",
+    "One login navigation was issued before login route completed; confirmed visible old account, repeated login waiting forClasses and visible S1 before Quiz result check. No application cache failure."
+  ]
+}

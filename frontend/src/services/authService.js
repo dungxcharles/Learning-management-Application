@@ -7,15 +7,21 @@ import { clearSessionStorage } from './sessionStorage.js'
 
 const AUTH_STORAGE_KEY = 'learnclass_auth_user'
 const JWT_KEY = 'jwt'
+const userListeners = new Set()
 
 // Demo accounts có thật trong DB (dùng cho trang /demo-states)
 const DEMO_PASSWORD = 'demo123'
 
 function cacheUser(user) {
   if (user) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user))
+  userListeners.forEach((listener) => listener(user))
 }
 
 export const authService = {
+  subscribe(listener) {
+    userListeners.add(listener)
+    return () => userListeners.delete(listener)
+  },
   getCurrentUser() {
     try {
       const saved = localStorage.getItem(AUTH_STORAGE_KEY)
@@ -101,6 +107,7 @@ export const authService = {
       await api.post('/auth/logout')
     } finally {
       clearSessionStorage()
+      userListeners.forEach((listener) => listener(null))
     }
   },
 

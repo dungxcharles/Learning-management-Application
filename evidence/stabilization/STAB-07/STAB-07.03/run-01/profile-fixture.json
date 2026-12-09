@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-10T02:07:53.807250+07:00",
+  "accounts": {
+    "teacher": {
+      "username": "s07_teacher_20261210",
+      "id": 8,
+      "displayName": "STAB07 Teacher"
+    },
+    "student": {
+      "username": "s07_student_20261210",
+      "id": 9,
+      "displayName": "STAB07 Student"
+    }
+  },
+  "passwordStoredOutsideRepository": true,
+  "database": "learnclass_stab06_legacy_final_20261209",
+  "backend": 18090,
+  "existingUsersChanged": false,
+  "businessDataCreated": false
+}

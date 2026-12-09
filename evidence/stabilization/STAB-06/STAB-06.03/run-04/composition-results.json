@@ -1,0 +1,71 @@
+{
+  "time": "2026-12-09T21:57:58.729120+07:00",
+  "measures": [
+    {
+      "fixture": "ta",
+      "kind": "quizzes",
+      "classes": 2,
+      "requests": 3,
+      "expectedRequests": 3,
+      "items": 2,
+      "durationMs": 157.29,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    },
+    {
+      "fixture": "ta",
+      "kind": "assignments",
+      "classes": 2,
+      "requests": 3,
+      "expectedRequests": 3,
+      "items": 2,
+      "durationMs": 117.8,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    },
+    {
+      "fixture": "s1",
+      "kind": "quizzes",
+      "classes": 1,
+      "requests": 2,
+      "expectedRequests": 2,
+      "items": 1,
+      "durationMs": 91.19,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    },
+    {
+      "fixture": "s1",
+      "kind": "assignments",
+      "classes": 1,
+      "requests": 2,
+      "expectedRequests": 2,
+      "items": 1,
+      "durationMs": 78.66,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    },
+    {
+      "fixture": "s0",
+      "kind": "quizzes",
+      "classes": 0,
+      "requests": 1,
+      "expectedRequests": 1,
+      "items": 0,
+      "durationMs": 29.95,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    },
+    {
+      "fixture": "s0",
+      "kind": "assignments",
+      "classes": 0,
+      "requests": 1,
+      "expectedRequests": 1,
+      "items": 0,
+      "durationMs": 45.13,
+      "result": "Đạt",
+      "scope": "Existing API composition feasibility; not a new global screen"
+    }
+  ]
+}

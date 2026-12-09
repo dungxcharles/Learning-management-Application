@@ -1,0 +1,30 @@
+Browser tab: 9, Title: "STAB06 Source Contract — LearnClass", URL: "http://localhost:15190/classes/1/quizzes".
+1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 button Go back
+			13 heading STAB06 Source Contract, Value: 1
+				14 text STAB06 Source Contract
+			15 button Leave Class
+			16 tab group
+				17 tab (selectable, settable, boolean) Stream, Value: 0
+				18 tab (selectable, settable, boolean) Documents, Value: 0
+				19 tab (selected, settable, boolean) Quizzes, Value: 1
+				20 tab (selectable, settable, boolean) Assignments, Value: 0
+			21 button Go back
+			22 heading Results: STAB06 Quiz published, Value: 1
+				23 text Results: STAB06 Quiz published
+			24 heading You have completed the quiz!, Value: 2
+				25 text You have completed the quiz!
+			26 text 0 / 10 Correct answers 1  /  1 Time taken 5m 0s Submitted at 07/12/2026 18:54
+			27 button Review answers
+
+The focused UI element is 1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/quizzes

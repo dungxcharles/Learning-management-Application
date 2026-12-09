@@ -1,0 +1,52 @@
+Browser tab: 9, Title: "STAB07 Shell Regression — LearnClass", URL: "http://localhost:15190/classes/5/members".
+1 AXWebArea STAB07 Shell Regression — LearnClass, URL: localhost:15190/classes/5/members
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15190/notifications
+				6 link Description: Classes, Value: localhost:15190/classes
+				7 link Description: Quizzes, Value: localhost:15190/quizzes
+				8 link Description: Assignments, Value: localhost:15190/assignments
+		37 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			38 text STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+			39 text Teacher
+		12 container
+			13 button Go back
+			14 heading STAB07 Shell Regression, Value: 1
+				15 text STAB07 Shell Regression
+			16 text Join Code: J649XQ
+			17 button Copy code
+				18 image Copy code
+			19 button Edit Class
+			20 button Delete Class
+			21 tab group
+				22 tab (selectable, settable, boolean) Stream, Value: 0
+				23 tab (selectable, settable, boolean) Documents, Value: 0
+				24 tab (selectable, settable, boolean) Quizzes, Value: 0
+				25 tab (selectable, settable, boolean) Assignments, Value: 0
+				26 tab (selected, settable, boolean) Members, Value: 1
+				27 tab (selectable, settable, boolean) Progress, Value: 0
+			40 heading Members (1), Value: 2
+				41 text Members  ( 1 )
+			42 text Roster of students enrolled in this class.
+			43 table
+				44 row
+					45 cell
+						46 text Student
+					47 cell
+						48 text Username
+					49 cell
+						50 text Joined at
+					51 cell
+						52 text Actions
+				53 row
+					54 cell
+						55 text SD STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX
+					56 cell
+						57 text s07_student_20261210
+					58 cell
+						59 text Dec 10, 2026
+					60 cell
+						61 button Remove
+
+The focused UI element is 26 tab (selected, settable, boolean) Members, Value: 1

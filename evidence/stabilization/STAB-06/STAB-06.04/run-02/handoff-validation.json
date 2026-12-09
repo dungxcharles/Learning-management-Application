@@ -1,0 +1,51 @@
+{
+  "time": "2026-12-10T00:48:55.770257+07:00",
+  "task": "STAB-06",
+  "result": "Đạt trong phạm vi thiết kế/migration/harness",
+  "gatesPassed": 4,
+  "gatesTotal": 4,
+  "sourceGate01ManualItems": 9,
+  "notificationGate02ManualItems": 11,
+  "approvedDesignGroups": 4,
+  "backendTests": 299,
+  "frontendTests": 69,
+  "frontendReusedSameSource": true,
+  "migrationChecks": 22,
+  "ormApiChecks": 21,
+  "compositionChecks": 6,
+  "browserReadbackAndReload": "PASS",
+  "gate04Automatic": {
+    "sql": 47,
+    "restart": 9,
+    "persistence": 4,
+    "passed": 60,
+    "total": 60
+  },
+  "wordReports": {
+    "06.03": {
+      "path": "../../STAB-06.03/run-04/report.docx",
+      "pagesInspected": 5,
+      "sha256": "d54122d0781df3c0607f6af3bce30bd4b1746cb9bd7af5cddbd9d85f01fdea3e"
+    },
+    "06.04": {
+      "path": "report.docx",
+      "pagesInspected": 6,
+      "sha256": "0c48d92583146a4a6473b72693347ba92e102572c6cf5b080ab9964b8ef5a948"
+    }
+  },
+  "step03WordHandoffBefore04": true,
+  "sourceApplicationChanged": false,
+  "userDataUnchanged": true,
+  "newProductAc": 0,
+  "totalPlanGates": {
+    "passed": 29,
+    "total": 59
+  },
+  "productAc": {
+    "passed": 8,
+    "total": 20
+  },
+  "STAB07Started": false,
+  "commitPushPerformed": false,
+  "notificationsProducerApiUiAcceptance": "Pending planned STAB10/11/12; not part of STAB06 acceptance"
+}

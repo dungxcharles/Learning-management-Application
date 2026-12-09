@@ -1,0 +1,395 @@
+{
+  "checks": [
+    {
+      "id": "teacher-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.807353+07:00"
+    },
+    {
+      "id": "teacher-LONG-NAME",
+      "expected": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "actual": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.808768+07:00"
+    },
+    {
+      "id": "teacher-LIST-HTTP",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.842178+07:00"
+    },
+    {
+      "id": "teacher-ALLOWED-CLASS-IDS",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.843810+07:00"
+    },
+    {
+      "id": "teacher-CLASS-DETAIL",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.869411+07:00"
+    },
+    {
+      "id": "teacher-CLASS-CODE-PERMISSION",
+      "expected": "J649XQ",
+      "actual": "J649XQ",
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.869966+07:00"
+    },
+    {
+      "id": "teacher-documents-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.881118+07:00"
+    },
+    {
+      "id": "teacher-quizzes-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.908886+07:00"
+    },
+    {
+      "id": "teacher-assignments-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.923086+07:00"
+    },
+    {
+      "id": "teacher-ROSTER",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:06.970863+07:00"
+    },
+    {
+      "id": "teacher-OTHER-CLASS",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.000192+07:00"
+    },
+    {
+      "id": "teacher-RESTORE-OWN-NAME",
+      "expected": [
+        200,
+        "STAB07 Teacher Updated"
+      ],
+      "actual": [
+        200,
+        "STAB07 Teacher Updated"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.022577+07:00"
+    },
+    {
+      "id": "teacher-RESTORED-SERVER-NAME",
+      "expected": [
+        200,
+        "STAB07 Teacher Updated"
+      ],
+      "actual": [
+        200,
+        "STAB07 Teacher Updated"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.050009+07:00"
+    },
+    {
+      "id": "student-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.189876+07:00"
+    },
+    {
+      "id": "student-LONG-NAME",
+      "expected": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+      "actual": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.191662+07:00"
+    },
+    {
+      "id": "student-LIST-HTTP",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.224733+07:00"
+    },
+    {
+      "id": "student-ALLOWED-CLASS-IDS",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.226736+07:00"
+    },
+    {
+      "id": "student-CLASS-DETAIL",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.265738+07:00"
+    },
+    {
+      "id": "student-CLASS-CODE-PERMISSION",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.268031+07:00"
+    },
+    {
+      "id": "student-documents-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.312088+07:00"
+    },
+    {
+      "id": "student-quizzes-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.348959+07:00"
+    },
+    {
+      "id": "student-assignments-EMPTY",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.384063+07:00"
+    },
+    {
+      "id": "student-ROSTER",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.415060+07:00"
+    },
+    {
+      "id": "student-OTHER-CLASS",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.438651+07:00"
+    },
+    {
+      "id": "student-RESTORE-OWN-NAME",
+      "expected": [
+        200,
+        "STAB07 Student Updated"
+      ],
+      "actual": [
+        200,
+        "STAB07 Student Updated"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.465076+07:00"
+    },
+    {
+      "id": "student-RESTORED-SERVER-NAME",
+      "expected": [
+        200,
+        "STAB07 Student Updated"
+      ],
+      "actual": [
+        200,
+        "STAB07 Student Updated"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:07.485733+07:00"
+    },
+    {
+      "id": "LEGACY-NON-FIXTURE-DATA-PRESERVED",
+      "expected": {
+        "assignment": "2|e5dbea7aacacccf6ba60e8e9a32ad3d5",
+        "class_member": "3|e368f7929fe78c2b3f3a3418caa18ac8",
+        "classes": "4|b2a0db02d6d6f2ba2a535f58afca64b2",
+        "document": "1|e4423c8dd599198adab1a254356116e7",
+        "notification": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "notification_event": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "notification_state": "1|ad21c6d633c2b4a7f99b2a9cff31aa25",
+        "question": "1|339bae8130d949ea4192fccb97533658",
+        "question_option": "4|6c41bcf9752d4469384f4dda13e0a36e",
+        "quiz": "2|cbb3727064d712144feec6fc315cac8a",
+        "quiz_answer": "1|a7777406c14fc00587f8e6fe6493e120",
+        "quiz_attempt": "1|f01bb021dba87f6fd9d4b96609692e34",
+        "submission": "2|511f3550e74da3f89c3adc7ec83da29d",
+        "users": "7|fee3b51878b8ff3a57d1de9716547240"
+      },
+      "actual": {
+        "assignment": "2|e5dbea7aacacccf6ba60e8e9a32ad3d5",
+        "class_member": "3|e368f7929fe78c2b3f3a3418caa18ac8",
+        "classes": "4|b2a0db02d6d6f2ba2a535f58afca64b2",
+        "document": "1|e4423c8dd599198adab1a254356116e7",
+        "notification": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "notification_event": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "notification_state": "1|ad21c6d633c2b4a7f99b2a9cff31aa25",
+        "question": "1|339bae8130d949ea4192fccb97533658",
+        "question_option": "4|6c41bcf9752d4469384f4dda13e0a36e",
+        "quiz": "2|cbb3727064d712144feec6fc315cac8a",
+        "quiz_answer": "1|a7777406c14fc00587f8e6fe6493e120",
+        "quiz_attempt": "1|f01bb021dba87f6fd9d4b96609692e34",
+        "submission": "2|511f3550e74da3f89c3adc7ec83da29d",
+        "users": "7|fee3b51878b8ff3a57d1de9716547240"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:10.079243+07:00"
+    },
+    {
+      "id": "ORIGINAL-USER-DB-PRESERVED",
+      "expected": {
+        "users": "5|5eef8fb43fb12435e3ab03ca57d7827a",
+        "classes": "11|337640ef3c8730e66c2959eb0575e2f6",
+        "class_member": "7|01dcd574e47a501f456d588fe5206ceb",
+        "document": "19|699eb72a367f5ede9941ba4d52bb0256",
+        "quiz": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "question": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "question_option": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "quiz_attempt": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "quiz_answer": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "assignment": "11|520ecd3e0c024d27ad2916148b7b3d8b",
+        "submission": "5|15ff47e6e321349c23b401949bffca20"
+      },
+      "actual": {
+        "users": "5|5eef8fb43fb12435e3ab03ca57d7827a",
+        "classes": "11|337640ef3c8730e66c2959eb0575e2f6",
+        "class_member": "7|01dcd574e47a501f456d588fe5206ceb",
+        "document": "19|699eb72a367f5ede9941ba4d52bb0256",
+        "quiz": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "question": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "question_option": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "quiz_attempt": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "quiz_answer": "0|d41d8cd98f00b204e9800998ecf8427e",
+        "assignment": "11|520ecd3e0c024d27ad2916148b7b3d8b",
+        "submission": "5|15ff47e6e321349c23b401949bffca20"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.069671+07:00"
+    },
+    {
+      "id": "FOUR-ORIGINAL-FILES-SHA",
+      "expected": {
+        "11111111-1111-4111-8111-111111111111.txt": "225e9fb87ae41f13830a6c51d0848d29a876c3cbbd9c36c06cc040843f942843",
+        "22222222-2222-4222-8222-222222222222.txt": "89bf1ff9d9bd05c532b25ced41e2262a27c66c7b626cd3f344fae89e1af23069",
+        "33333333-3333-4333-8333-333333333333.txt": "e8d27b50283b5dbdff43518fa584d13f3167df6d2489780d139d91fc5cfb0e69",
+        "9b8db923-1f84-4f2f-be57-b2cc07a90e18": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf"
+      },
+      "actual": {
+        "11111111-1111-4111-8111-111111111111.txt": "225e9fb87ae41f13830a6c51d0848d29a876c3cbbd9c36c06cc040843f942843",
+        "22222222-2222-4222-8222-222222222222.txt": "89bf1ff9d9bd05c532b25ced41e2262a27c66c7b626cd3f344fae89e1af23069",
+        "33333333-3333-4333-8333-333333333333.txt": "e8d27b50283b5dbdff43518fa584d13f3167df6d2489780d139d91fc5cfb0e69",
+        "9b8db923-1f84-4f2f-be57-b2cc07a90e18": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.074685+07:00"
+    },
+    {
+      "id": "APPLICATION-SOURCE-NOT-CHANGED-IN04",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.137930+07:00"
+    },
+    {
+      "id": "BACKEND-NOT-CHANGED",
+      "expected": "",
+      "actual": "",
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.208373+07:00"
+    },
+    {
+      "id": "NO-MOCK-IMPORT-components/Layout.jsx",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.210375+07:00"
+    },
+    {
+      "id": "NO-MOCK-IMPORT-components/AccountMenu.jsx",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.210881+07:00"
+    },
+    {
+      "id": "NO-MOCK-IMPORT-pages/PendingFeaturePage.jsx",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.212467+07:00"
+    },
+    {
+      "id": "NO-MOCK-IMPORT-routes.jsx",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.213564+07:00"
+    },
+    {
+      "id": "FRONTEND69-NO-FAIL-SKIP",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.215562+07:00"
+    },
+    {
+      "id": "FRONTEND-BUILD",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T03:06:12.216562+07:00"
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "validatedAt": "2026-12-10T01:52:13.733267+07:00",
+  "docxSha256": "3b04e849fdf439d18ab5cca70008982e766952a275ce1f53ec91014fef7daef4",
+  "pdfSha256": "a02582d4fe952857534f4c118801535ff472bfca22bc1d59507139b9c646d3db",
+  "pageCount": 12,
+  "pagesInspected": 12,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "ea62b8595d348a58a828d577fe1eb84b652db4ec45781352bd3049c17dbf504f",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "37dfbb37799bc7d19a4b73b906c0e7566d80226c85d7acde3d73aedf47ea8c61",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "698a17a433ce7f787e6b3acbd7cf0186f554cada182e3ba14ffe8302f9158408",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "36b808112865763d3f6db616e245c0dff87df4cc714adce201e4a5e95c30370e",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 5,
+      "sha256": "3f57e97583a64508e82ae5d102c29d1d7c7605e4d6f7c3fc7ae72b2c65557e82",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 6,
+      "sha256": "f3bfa271b038c3886ca0481af9bf20e48f6659660754bb40a8b927cfbd897681",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 7,
+      "sha256": "5f3d85b34650bbec1371a981c28a0794b2a39c850426c656afc3c1dcb573f61c",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 8,
+      "sha256": "aa5929511eb756cdc3c0482046d978d5e556231f0bff82373c3fd1ad578b8737",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 9,
+      "sha256": "a5f94aedac3b08d7d617a1edb54576a6e47aa6ff7e9b3d9c172e49dd6a1a5606",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 10,
+      "sha256": "6863d8700927cd38e6d761ee705d59a8eb899100d7f8e09aa7e1d3e0ab1c507a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 11,
+      "sha256": "31d22d5dbd5e2a95f85e5d7b43aaeed2c3de32bdf88354f6a5178b1043f59ff4",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 12,
+      "sha256": "526e68bfa09b2c65115d5f823abc0e3089e96859319a764cbf1654ec393da4a1",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-teacher.jpg",
+      "sha256": "416f4e8e1e2fc68fdb47e2f3df3bce3bb296c3b0503c0d409b9f8c96b2ea72f7",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-teacher.jpg",
+      "sha256": "cd8cffb86590fd98293f7a77bd10649ae4c200d58c7f89e58c8444627033072a",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "before-student-class.jpg",
+      "sha256": "5647b22b0b24530349993cfb0089b151e37318ac4c3c3ae9c58a046f75a5f0c8",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-student-class.jpg",
+      "sha256": "5253e67f0a93b3ecb13926f6e3ce5618a5fd5e8b353c20b5e8c472a77d6a3e63",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "before-notifications.jpg",
+      "sha256": "73185f1edf17901570263eb38d59882f6f1b18468ad09d25ca6613d2a7bc12de",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-notifications.jpg",
+      "sha256": "6903e0f764349f2f86a7c20af5c8224b2d75ca34f9b26579bc2a1ae31ed5f008",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "before-assignments.jpg",
+      "sha256": "73185f1edf17901570263eb38d59882f6f1b18468ad09d25ca6613d2a7bc12de",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-assignments.jpg",
+      "sha256": "f45009ee43fff0bf16d7ce17444f21744c88ea12d0c9a0dc4b5c8b240dce6a26",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "before-quizzes.jpg",
+      "sha256": "d66c299a0ca7d51f1bcc88d89cf9de1aa4d0fed8147a9ab40f8ce1259658c0b4",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after-quizzes.jpg",
+      "sha256": "ca86925f9da9557a06c94a1702cd3a35d6569ccd8c1a791cced2ab3b1cea6d58",
+      "dimensions": [
+        1105,
+        840
+      ]
+    }
+  ],
+  "linksChecked": 21,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

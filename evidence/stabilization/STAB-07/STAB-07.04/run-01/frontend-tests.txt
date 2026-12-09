@@ -1,0 +1,424 @@
+TAP version 13
+# Subtest: the current grade replaces the old result in the roster and statistics
+ok 1 - the current grade replaces the old result in the roster and statistics
+  ---
+  duration_ms: 2.8777
+  type: 'test'
+  ...
+# Subtest: submitted without a grade counts as complete but not as a score
+ok 2 - submitted without a grade counts as complete but not as a score
+  ---
+  duration_ms: 1.5579
+  type: 'test'
+  ...
+# Subtest: progress timestamps stay in GMT+7 across device timezones and year boundaries
+ok 3 - progress timestamps stay in GMT+7 across device timezones and year boundaries
+  ---
+  duration_ms: 3.8824
+  type: 'test'
+  ...
+# Subtest: invalid login rejects to the form without clearing session or navigating
+ok 4 - invalid login rejects to the form without clearing session or navigating
+  ---
+  duration_ms: 6.9937
+  type: 'test'
+  ...
+# Subtest: a successful retry replaces cached credentials with the returned user
+ok 5 - a successful retry replaces cached credentials with the returned user
+  ---
+  duration_ms: 1.6403
+  type: 'test'
+  ...
+# Subtest: a private API 401 clears session and redirects even for AUTH_INVALID
+ok 6 - a private API 401 clears session and redirects even for AUTH_INVALID
+  ---
+  duration_ms: 0.8074
+  type: 'test'
+  ...
+# Subtest: an unexpected login 401 is not mistaken for a credential validation error
+ok 7 - an unexpected login 401 is not mistaken for a credential validation error
+  ---
+  duration_ms: 0.8522
+  type: 'test'
+  ...
+# Subtest: a forbidden response preserves the session and exposes its status
+ok 8 - a forbidden response preserves the session and exposes its status
+  ---
+  duration_ms: 0.7178
+  type: 'test'
+  ...
+# Subtest: a login server failure is propagated without silently logging out
+ok 9 - a login server failure is propagated without silently logging out
+  ---
+  duration_ms: 0.7639
+  type: 'test'
+  ...
+# Subtest: an invalid private session clears private quiz drafts and preserves unrelated storage
+ok 10 - an invalid private session clears private quiz drafts and preserves unrelated storage
+  ---
+  duration_ms: 0.8955
+  type: 'test'
+  ...
+# Subtest: logout clears private drafts after invalidating the server session
+ok 11 - logout clears private drafts after invalidating the server session
+  ---
+  duration_ms: 0.8035
+  type: 'test'
+  ...
+# Subtest: a failed logout still clears private cache before another account can sign in
+ok 12 - a failed logout still clears private cache before another account can sign in
+  ---
+  duration_ms: 1.3411
+  type: 'test'
+  ...
+# Subtest: invalid extension clears a previously selected file
+ok 13 - invalid extension clears a previously selected file
+  ---
+  duration_ms: 1.6899
+  type: 'test'
+  ...
+# Subtest: oversized selection clears a previously selected file
+ok 14 - oversized selection clears a previously selected file
+  ---
+  duration_ms: 0.3167
+  type: 'test'
+  ...
+# Subtest: empty selection is rejected (Spec 5.3: no 0-byte file)
+ok 15 - empty selection is rejected (Spec 5.3: no 0-byte file)
+  ---
+  duration_ms: 1.2493
+  type: 'test'
+  ...
+# Subtest: valid selection replaces the previous file and cancel keeps it
+ok 16 - valid selection replaces the previous file and cancel keeps it
+  ---
+  duration_ms: 3.3384
+  type: 'test'
+  ...
+# Subtest: one-row menu can extend below the table while remaining inside the viewport
+ok 17 - one-row menu can extend below the table while remaining inside the viewport
+  ---
+  duration_ms: 2.3561
+  type: 'test'
+  ...
+# Subtest: bottom-edge trigger opens the menu above itself
+ok 18 - bottom-edge trigger opens the menu above itself
+  ---
+  duration_ms: 0.4023
+  type: 'test'
+  ...
+# Subtest: top-edge trigger opens below itself
+ok 19 - top-edge trigger opens below itself
+  ---
+  duration_ms: 1.4749
+  type: 'test'
+  ...
+# Subtest: menus stay within all viewport edges at narrow and desktop sizes
+ok 20 - menus stay within all viewport edges at narrow and desktop sizes
+  ---
+  duration_ms: 0.845
+  type: 'test'
+  ...
+# Subtest: oversized overlays receive viewport limits and can scroll within those limits
+ok 21 - oversized overlays receive viewport limits and can scroll within those limits
+  ---
+  duration_ms: 0.2821
+  type: 'test'
+  ...
+# Subtest: serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02)
+ok 22 - serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02)
+  ---
+  duration_ms: 5.9835
+  type: 'test'
+  ...
+# Subtest: failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02)
+ok 23 - failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02)
+  ---
+  duration_ms: 1.3326
+  type: 'test'
+  ...
+# Subtest: coalesces rapid A -> B -> C on the same question so only A then C are sent
+ok 24 - coalesces rapid A -> B -> C on the same question so only A then C are sent
+  ---
+  duration_ms: 0.6006
+  type: 'test'
+  ...
+# Subtest: different questions save independently without blocking each other
+ok 25 - different questions save independently without blocking each other
+  ---
+  duration_ms: 0.6776
+  type: 'test'
+  ...
+# Subtest: cancel stops pending queued saves from firing after unmount or lock
+ok 26 - cancel stops pending queued saves from firing after unmount or lock
+  ---
+  duration_ms: 0.6151
+  type: 'test'
+  ...
+# Subtest: QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed
+ok 27 - QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed
+  ---
+  duration_ms: 1.2539
+  type: 'test'
+  ...
+# Subtest: QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved
+ok 28 - QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved
+  ---
+  duration_ms: 0.3767
+  type: 'test'
+  ...
+# Subtest: QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange
+ok 29 - QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange
+  ---
+  duration_ms: 0.9981
+  type: 'test'
+  ...
+# Subtest: QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks
+ok 30 - QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks
+  ---
+  duration_ms: 0.7476
+  type: 'test'
+  ...
+# Subtest: QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId
+ok 31 - QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId
+  ---
+  duration_ms: 4.5885
+  type: 'test'
+  ...
+# Subtest: QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice
+ok 32 - QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice
+  ---
+  duration_ms: 1.3113
+  type: 'test'
+  ...
+# Subtest: QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas
+ok 33 - QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas
+  ---
+  duration_ms: 0.7106
+  type: 'test'
+  ...
+# Subtest: QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully
+ok 34 - QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully
+  ---
+  duration_ms: 0.3146
+  type: 'test'
+  ...
+# Subtest: QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions
+ok 35 - QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions
+  ---
+  duration_ms: 4.4911
+  type: 'test'
+  ...
+# Subtest: QZ-11: deadline lock trusts server time and includes the exact old deadline
+ok 36 - QZ-11: deadline lock trusts server time and includes the exact old deadline
+  ---
+  duration_ms: 0.3863
+  type: 'test'
+  ...
+# Subtest: LP-01 displays server states and keeps submitted zero distinct from an absent score
+ok 37 - LP-01 displays server states and keeps submitted zero distinct from an absent score
+  ---
+  duration_ms: 2.6298
+  type: 'test'
+  ...
+# Subtest: LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector
+ok 38 - LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector
+  ---
+  duration_ms: 2.9984
+  type: 'test'
+  ...
+# Subtest: LP-01 propagates authorization failures and preserves the current Assignment API path
+ok 39 - LP-01 propagates authorization failures and preserves the current Assignment API path
+  ---
+  duration_ms: 1.0542
+  type: 'test'
+  ...
+# Subtest: QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline
+ok 40 - QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline
+  ---
+  duration_ms: 1.9938
+  type: 'test'
+  ...
+# Subtest: QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score
+ok 41 - QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score
+  ---
+  duration_ms: 1.2328
+  type: 'test'
+  ...
+# Subtest: Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid
+ok 42 - Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid
+  ---
+  duration_ms: 0.3416
+  type: 'test'
+  ...
+# Subtest: QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08)
+ok 43 - QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08)
+  ---
+  duration_ms: 0.4171
+  type: 'test'
+  ...
+# Subtest: Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm
+ok 44 - Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm
+  ---
+  duration_ms: 0.3923
+  type: 'test'
+  ...
+# Subtest: Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor
+ok 45 - Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor
+  ---
+  duration_ms: 0.2212
+  type: 'test'
+  ...
+# Subtest: QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view
+ok 46 - QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view
+  ---
+  duration_ms: 0.2376
+  type: 'test'
+  ...
+# Subtest: QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions
+ok 47 - QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions
+  ---
+  duration_ms: 1.0976
+  type: 'test'
+  ...
+# Subtest: Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness
+ok 48 - Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness
+  ---
+  duration_ms: 0.9831
+  type: 'test'
+  ...
+# Subtest: Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers
+ok 49 - Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers
+  ---
+  duration_ms: 0.5944
+  type: 'test'
+  ...
+# Subtest: QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks
+ok 50 - QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks
+  ---
+  duration_ms: 0.2509
+  type: 'test'
+  ...
+# Subtest: QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success
+ok 51 - QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success
+  ---
+  duration_ms: 0.4861
+  type: 'test'
+  ...
+# Subtest: QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry
+ok 52 - QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry
+  ---
+  duration_ms: 35.9121
+  type: 'test'
+  ...
+# Subtest: QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft
+ok 53 - QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft
+  ---
+  duration_ms: 0.4859
+  type: 'test'
+  ...
+# Subtest: QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic
+ok 54 - QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic
+  ---
+  duration_ms: 0.2981
+  type: 'test'
+  ...
+# Subtest: QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02)
+ok 55 - QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02)
+  ---
+  duration_ms: 0.5336
+  type: 'test'
+  ...
+# Subtest: QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03)
+ok 56 - QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03)
+  ---
+  duration_ms: 0.5421
+  type: 'test'
+  ...
+# Subtest: QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03)
+ok 57 - QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03)
+  ---
+  duration_ms: 0.3194
+  type: 'test'
+  ...
+# Subtest: QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue
+ok 58 - QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue
+  ---
+  duration_ms: 0.1752
+  type: 'test'
+  ...
+# Subtest: QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline
+ok 59 - QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline
+  ---
+  duration_ms: 0.2468
+  type: 'test'
+  ...
+# Subtest: QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE
+ok 60 - QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE
+  ---
+  duration_ms: 0.3881
+  type: 'test'
+  ...
+# Subtest: QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles
+ok 61 - QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles
+  ---
+  duration_ms: 14.7909
+  type: 'test'
+  ...
+# Subtest: QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire
+ok 62 - QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire
+  ---
+  duration_ms: 1.0361
+  type: 'test'
+  ...
+# Subtest: QZ-07.01: formatCountdown handles null and multi-minute values cleanly
+ok 63 - QZ-07.01: formatCountdown handles null and multi-minute values cleanly
+  ---
+  duration_ms: 0.153
+  type: 'test'
+  ...
+# Subtest: QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time
+ok 64 - QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time
+  ---
+  duration_ms: 0.2837
+  type: 'test'
+  ...
+# Subtest: QZ-07.05: formatCountdown guards NaN and non-finite inputs safely
+ok 65 - QZ-07.05: formatCountdown guards NaN and non-finite inputs safely
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops
+ok 66 - QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops
+  ---
+  duration_ms: 0.5297
+  type: 'test'
+  ...
+# Subtest: QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop()
+ok 67 - QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop()
+  ---
+  duration_ms: 54.9657
+  type: 'test'
+  ...
+# Subtest: QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED
+ok 68 - QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED
+  ---
+  duration_ms: 66.8783
+  type: 'test'
+  ...
+# Subtest: QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll
+ok 69 - QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll
+  ---
+  duration_ms: 65.7064
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 562.3179

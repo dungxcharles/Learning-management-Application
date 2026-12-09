@@ -1,0 +1,422 @@
+[
+  {
+    "sql": "SELECT count(*),bool_and(activated_at IS NULL),(SELECT count(*) FROM notification_event),(SELECT count(*) FROM notification) FROM notification_state",
+    "exit": 0,
+    "stdout": "1|t|0|0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE notification_state SET activated_at=clock_timestamp() WHERE id=1 AND activated_at IS NULL; ROLLBACK;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT activated_at IS NULL FROM notification_state WHERE id=1",
+    "exit": 0,
+    "stdout": "t\n",
+    "stderr": ""
+  },
+  {
+    "sql": "UPDATE notification_state SET activated_at=clock_timestamp() WHERE id=1 AND activated_at IS NULL; SELECT activated_at::text FROM notification_state WHERE id=1",
+    "exit": 0,
+    "stdout": "2026-12-09 17:39:13.088557+00\n",
+    "stderr": ""
+  },
+  {
+    "sql": "UPDATE notification_state SET activated_at=activated_at WHERE id=1;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT activated_at::text FROM notification_state WHERE id=1",
+    "exit": 0,
+    "stdout": "2026-12-09 17:39:13.088557+00\n",
+    "stderr": ""
+  },
+  {
+    "case": "CUTOFF-RESET",
+    "sql": "UPDATE notification_state SET activated_at=NULL WHERE id=1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification activation cutoff is write-once\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 8 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3913\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "CUTOFF-CHANGE",
+    "sql": "UPDATE notification_state SET activated_at=activated_at+interval '1 second' WHERE id=1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification activation cutoff is write-once\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 8 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3913\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "STATE-DELETE",
+    "sql": "DELETE FROM notification_state;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification_state singleton cannot be removed\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 4 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3913\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "STATE-TRUNCATE",
+    "sql": "TRUNCATE notification_state;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification_state singleton cannot be removed\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 4 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3913\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "STATE-ID",
+    "sql": "INSERT INTO notification_state(id) VALUES(2);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_state\" violates check constraint \"notification_state_id_check\"\nDETAIL:  Failing row contains (2, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_state\nCONSTRAINT NAME:  notification_state_id_check\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=0,grade_revision=grade_revision+1 WHERE id=1 AND score IS DISTINCT FROM 0; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('0ef65c17-39a6-4177-b72e-62b9065bd939','SUBMISSION',1,'GRADE_CHANGED',1,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,0);INSERT INTO notification(event_id,recipient_id) VALUES('0ef65c17-39a6-4177-b72e-62b9065bd939',2); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT score,grade_revision FROM submission WHERE id=1",
+    "exit": 0,
+    "stdout": "0.00|1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=8,grade_revision=grade_revision+1 WHERE id=1 AND score IS DISTINCT FROM 8; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('d975f534-db1a-41d0-8c36-b7e420511a4e','SUBMISSION',1,'GRADE_CHANGED',2,'ASSIGNMENT_GRADE_UPDATED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),0,8);INSERT INTO notification(event_id,recipient_id) VALUES('d975f534-db1a-41d0-8c36-b7e420511a4e',2); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT score,grade_revision FROM submission WHERE id=1",
+    "exit": 0,
+    "stdout": "8.00|2\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=0,grade_revision=grade_revision+1 WHERE id=1 AND score IS DISTINCT FROM 0; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('9f599f9e-66ba-414b-9aa4-85999042b44a','SUBMISSION',1,'GRADE_CHANGED',3,'ASSIGNMENT_GRADE_UPDATED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),8,0);INSERT INTO notification(event_id,recipient_id) VALUES('9f599f9e-66ba-414b-9aa4-85999042b44a',2); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT score,grade_revision FROM submission WHERE id=1",
+    "exit": 0,
+    "stdout": "0.00|3\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT string_agg(source_version::text||':'||score_after::text,',' ORDER BY source_version) FROM notification_event WHERE source_type='SUBMISSION' AND source_id=1",
+    "exit": 0,
+    "stdout": "1:0.00,2:8.00,3:0.00\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=0,grade_revision=grade_revision+1 WHERE id=2 AND score IS DISTINCT FROM 0; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('53091207-1276-438d-811b-4daca8f7f7bf','SUBMISSION',2,'GRADE_CHANGED',1,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,0);INSERT INTO notification(event_id,recipient_id) VALUES('53091207-1276-438d-811b-4daca8f7f7bf',3); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*),count(DISTINCT occurred_at),count(DISTINCT score_after) FROM notification_event WHERE id IN ('0ef65c17-39a6-4177-b72e-62b9065bd939','53091207-1276-438d-811b-4daca8f7f7bf')",
+    "exit": 0,
+    "stdout": "2|1|1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('64172692-30e1-49dd-b6dc-7e1d6644bc52','DOCUMENT',1,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'DOCUMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('64172692-30e1-49dd-b6dc-7e1d6644bc52',2);INSERT INTO notification(event_id,recipient_id) VALUES('64172692-30e1-49dd-b6dc-7e1d6644bc52',3); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('31737d0a-4313-43b8-a3e2-76cb528e6e1d','DOCUMENT',2,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'DOCUMENT',2,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('31737d0a-4313-43b8-a3e2-76cb528e6e1d',2);INSERT INTO notification(event_id,recipient_id) VALUES('31737d0a-4313-43b8-a3e2-76cb528e6e1d',3); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT (SELECT count(*) FROM notification_event WHERE source_type='DOCUMENT'),(SELECT count(*) FROM notification n JOIN notification_event e ON n.event_id=e.id WHERE e.source_type='DOCUMENT')",
+    "exit": 0,
+    "stdout": "2|4\n",
+    "stderr": ""
+  },
+  {
+    "case": "DUPLICATE-EVENT-PK",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('0ef65c17-39a6-4177-b72e-62b9065bd939','SUBMISSION',1,'GRADE_CHANGED',1,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,0);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"notification_event_pkey\"\nDETAIL:  Key (id)=(0ef65c17-39a6-4177-b72e-62b9065bd939) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  notification_event_pkey\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "case": "DUPLICATE-BUSINESS-IDENTITY",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('18e161ac-e542-49d0-9745-0e518c7a6396','SUBMISSION',1,'GRADE_CHANGED',1,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,0);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"uq_notification_event_source\"\nDETAIL:  Key (source_type, source_id, event_family, source_version)=(SUBMISSION, 1, GRADE_CHANGED, 1) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  uq_notification_event_source\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "case": "DUPLICATE-EVENT-RECIPIENT",
+    "sql": "INSERT INTO notification(event_id,recipient_id) VALUES('0ef65c17-39a6-4177-b72e-62b9065bd939',2);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"uq_notification_event_recipient\"\nDETAIL:  Key (event_id, recipient_id)=(0ef65c17-39a6-4177-b72e-62b9065bd939, 2) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification\nCONSTRAINT NAME:  uq_notification_event_recipient\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "sql": "SELECT jsonb_build_object('state',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM notification_state s),'events',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM notification_event e),'recipients',(SELECT jsonb_agg(to_jsonb(n) ORDER BY id) FROM notification n));",
+    "exit": 0,
+    "stdout": "{\"state\": [{\"id\": 1, \"activated_at\": \"2026-12-09T17:39:13.088557+00:00\"}], \"events\": [{\"id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 8.00, \"source_version\": 3}, {\"id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 2}], \"recipients\": [{\"id\": 1, \"read_at\": null, \"event_id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"created_at\": \"2026-12-09T17:39:15.031978+00:00\", \"recipient_id\": 2}, {\"id\": 2, \"read_at\": null, \"event_id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"created_at\": \"2026-12-09T17:39:15.528795+00:00\", \"recipient_id\": 2}, {\"id\": 3, \"read_at\": null, \"event_id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"created_at\": \"2026-12-09T17:39:15.972006+00:00\", \"recipient_id\": 2}, {\"id\": 4, \"read_at\": null, \"event_id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"created_at\": \"2026-12-09T17:39:16.667772+00:00\", \"recipient_id\": 3}, {\"id\": 5, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.133878+00:00\", \"recipient_id\": 2}, {\"id\": 6, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.135612+00:00\", \"recipient_id\": 3}, {\"id\": 7, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.346274+00:00\", \"recipient_id\": 2}, {\"id\": 8, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.347592+00:00\", \"recipient_id\": 3}]}\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=0,grade_revision=grade_revision+1 WHERE id=1 AND score IS DISTINCT FROM 0; UPDATE submission SET feedback='feedback-only' WHERE id=1; COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT jsonb_build_object('state',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM notification_state s),'events',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM notification_event e),'recipients',(SELECT jsonb_agg(to_jsonb(n) ORDER BY id) FROM notification n));",
+    "exit": 0,
+    "stdout": "{\"state\": [{\"id\": 1, \"activated_at\": \"2026-12-09T17:39:13.088557+00:00\"}], \"events\": [{\"id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 8.00, \"source_version\": 3}, {\"id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 2}], \"recipients\": [{\"id\": 1, \"read_at\": null, \"event_id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"created_at\": \"2026-12-09T17:39:15.031978+00:00\", \"recipient_id\": 2}, {\"id\": 2, \"read_at\": null, \"event_id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"created_at\": \"2026-12-09T17:39:15.528795+00:00\", \"recipient_id\": 2}, {\"id\": 3, \"read_at\": null, \"event_id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"created_at\": \"2026-12-09T17:39:15.972006+00:00\", \"recipient_id\": 2}, {\"id\": 4, \"read_at\": null, \"event_id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"created_at\": \"2026-12-09T17:39:16.667772+00:00\", \"recipient_id\": 3}, {\"id\": 5, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.133878+00:00\", \"recipient_id\": 2}, {\"id\": 6, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.135612+00:00\", \"recipient_id\": 3}, {\"id\": 7, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.346274+00:00\", \"recipient_id\": 2}, {\"id\": 8, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.347592+00:00\", \"recipient_id\": 3}]}\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT grade_revision FROM submission WHERE id=1",
+    "exit": 0,
+    "stdout": "3\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE quiz SET status='PUBLISHED',published_at=clock_timestamp() WHERE id=1; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('ad8e29b4-c49b-45a6-a795-c8551164b21e','QUIZ',1,'PUBLISHED',1,'QUIZ_PUBLISHED',1,1,'QUIZ',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('ad8e29b4-c49b-45a6-a795-c8551164b21e',2); ROLLBACK;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT status,published_at IS NULL,(SELECT count(*) FROM notification_event WHERE id='ad8e29b4-c49b-45a6-a795-c8551164b21e') FROM quiz WHERE id=1",
+    "exit": 0,
+    "stdout": "DRAFT|t|0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*) FROM notification WHERE event_id='ad8e29b4-c49b-45a6-a795-c8551164b21e'",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=8,grade_revision=grade_revision+1 WHERE id=1 AND score IS DISTINCT FROM 8; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('952bcf93-256e-40a1-9c59-d1ca93edd9da','SUBMISSION',1,'GRADE_CHANGED',4,'ASSIGNMENT_GRADE_UPDATED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),0,8);INSERT INTO notification(event_id,recipient_id) VALUES('952bcf93-256e-40a1-9c59-d1ca93edd9da',2); ROLLBACK;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT score,grade_revision,(SELECT count(*) FROM notification_event WHERE id='952bcf93-256e-40a1-9c59-d1ca93edd9da') FROM submission WHERE id=1",
+    "exit": 0,
+    "stdout": "0.00|3|0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*) FROM notification WHERE event_id='952bcf93-256e-40a1-9c59-d1ca93edd9da'",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO assignment(class_id,title,status,deadline,created_at) VALUES(1,'Legacy graded','PUBLISHED',now()-interval '1 hour',now()-interval '1 day'); INSERT INTO submission(assignment_id,student_id,original_file_name,stored_file_path,file_size,submitted_at,score,graded_at) VALUES(2,2,'legacy.txt','legacy-source',1,now()-interval '2 hours',0,now()-interval '30 minutes');",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; UPDATE submission SET score=8,grade_revision=grade_revision+1 WHERE id=3 AND score IS DISTINCT FROM 8; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('1c325e3c-646e-4ecf-aba9-1e750c5790b2','SUBMISSION',3,'GRADE_CHANGED',1,'ASSIGNMENT_GRADE_UPDATED',1,1,'ASSIGNMENT',2,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),0,8);INSERT INTO notification(event_id,recipient_id) VALUES('1c325e3c-646e-4ecf-aba9-1e750c5790b2',2); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT score,grade_revision FROM submission WHERE id=3",
+    "exit": 0,
+    "stdout": "8.00|1\n",
+    "stderr": ""
+  },
+  {
+    "case": "SAME-GRADE-EVENT-REJECT",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('7ed8d38c-bc6e-4651-a0a0-15ead26b1916','SUBMISSION',1,'GRADE_CHANGED',99,'ASSIGNMENT_GRADE_UPDATED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),0,0);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (7ed8d38c-bc6e-4651-a0a0-15ead26b1916, SUBMISSION, 1, GRADE_CHANGED, 99, ASSIGNMENT_GRADE_UPDATED, 1, 1, ASSIGNMENT, 1, Harness event, 2026-12-09 17:39:14.088557+00, 0.00, 0.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "FIRST-GRADE-BEFORE-NONNULL",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('a14bc1bb-89a9-428a-9cec-407844c7c6dc','SUBMISSION',1,'GRADE_CHANGED',99,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),0,8);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (a14bc1bb-89a9-428a-9cec-407844c7c6dc, SUBMISSION, 1, GRADE_CHANGED, 99, ASSIGNMENT_GRADED, 1, 1, ASSIGNMENT, 1, Harness event, 2026-12-09 17:39:14.088557+00, 0.00, 8.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "GRADE-OUT-OF-RANGE",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('106cd540-e86f-4e9f-b639-8e903ef9eaca','SUBMISSION',1,'GRADE_CHANGED',99,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,11);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (106cd540-e86f-4e9f-b639-8e903ef9eaca, SUBMISSION, 1, GRADE_CHANGED, 99, ASSIGNMENT_GRADED, 1, 1, ASSIGNMENT, 1, Harness event, 2026-12-09 17:39:14.088557+00, null, 11.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "UNKNOWN-TYPE",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('9872deca-e84a-4a66-9aac-c0cb80805706','DOCUMENT',999,'CREATED',1,'UNKNOWN',1,1,'DOCUMENT',999,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (9872deca-e84a-4a66-9aac-c0cb80805706, DOCUMENT, 999, CREATED, 1, UNKNOWN, 1, 1, DOCUMENT, 999, Harness event, 2026-12-09 17:39:14.088557+00, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "TARGET-TYPE-MISMATCH",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('141f7325-5f01-4783-a576-5e92d4221fda','DOCUMENT',999,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'QUIZ',999,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (141f7325-5f01-4783-a576-5e92d4221fda, DOCUMENT, 999, CREATED, 1, DOCUMENT_UPLOADED, 1, 1, QUIZ, 999, Harness event, 2026-12-09 17:39:14.088557+00, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "TARGET-ID-MISMATCH",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('ba8bd6bd-fa3c-4da3-a483-fabf535357d2','DOCUMENT',999,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'DOCUMENT',998,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (ba8bd6bd-fa3c-4da3-a483-fabf535357d2, DOCUMENT, 999, CREATED, 1, DOCUMENT_UPLOADED, 1, 1, DOCUMENT, 998, Harness event, 2026-12-09 17:39:14.088557+00, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "EVENT-ZERO-REVISION",
+    "sql": "INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('d61ed175-d4c4-4d03-92da-7f89aaf39664','SUBMISSION',1,'GRADE_CHANGED',0,'ASSIGNMENT_GRADED',1,1,'ASSIGNMENT',1,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,0);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"notification_event_source_version_check\"\nDETAIL:  Failing row contains (d61ed175-d4c4-4d03-92da-7f89aaf39664, SUBMISSION, 1, GRADE_CHANGED, 0, ASSIGNMENT_GRADED, 1, 1, ASSIGNMENT, 1, Harness event, 2026-12-09 17:39:14.088557+00, null, 0.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  notification_event_source_version_check\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "SUBMISSION-NEGATIVE-REVISION",
+    "sql": "UPDATE submission SET grade_revision=-1 WHERE id=1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"submission\" violates check constraint \"ck_submission_grade_revision\"\nDETAIL:  Failing row contains (1, 1, 2, s1.txt, h-sub-1, null, 1, 2026-12-09 15:37:00.798955+00, 0.00, feedback-only, null, -1).\nSCHEMA NAME:  public\nTABLE NAME:  submission\nCONSTRAINT NAME:  ck_submission_grade_revision\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "DRAFT-PUBLISH-TIME-REJECT",
+    "sql": "UPDATE quiz SET published_at=clock_timestamp() WHERE id=1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"quiz\" violates check constraint \"ck_quiz_published_at\"\nDETAIL:  Failing row contains (1, 1, Harness Draft, null, DRAFT, null, null, f, f, 2026-12-09 17:37:00.798955+00, 2026-12-09 17:39:22.460161+00).\nSCHEMA NAME:  public\nTABLE NAME:  quiz\nCONSTRAINT NAME:  ck_quiz_published_at\nLOCATION:  ExecConstraints, execMain.c:2125\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "UNKNOWN-RECIPIENT-FK",
+    "sql": "INSERT INTO notification(event_id,recipient_id) VALUES('0ef65c17-39a6-4177-b72e-62b9065bd939',99999);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23503: insert or update on table \"notification\" violates foreign key constraint \"notification_recipient_id_fkey\"\nDETAIL:  Key (recipient_id)=(99999) is not present in table \"users\".\nSCHEMA NAME:  public\nTABLE NAME:  notification\nCONSTRAINT NAME:  notification_recipient_id_fkey\nLOCATION:  ri_ReportViolation, ri_triggers.c:2663\n",
+    "expectedSqlState": "23503"
+  },
+  {
+    "sql": "BEGIN; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('27bdf7cb-5ddd-4c05-80d9-c29e6700e198','DOCUMENT',999,'CREATED',1,'DOCUMENT_UPLOADED',2,1,'DOCUMENT',999,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('27bdf7cb-5ddd-4c05-80d9-c29e6700e198',2); DELETE FROM classes WHERE id=2; DELETE FROM document WHERE id=2; COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT class_id IS NULL,(SELECT count(*) FROM notification WHERE event_id='27bdf7cb-5ddd-4c05-80d9-c29e6700e198') FROM notification_event WHERE id='27bdf7cb-5ddd-4c05-80d9-c29e6700e198'",
+    "exit": 0,
+    "stdout": "t|1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT (SELECT count(*) FROM notification_event WHERE id='31737d0a-4313-43b8-a3e2-76cb528e6e1d'),(SELECT count(*) FROM notification WHERE event_id='31737d0a-4313-43b8-a3e2-76cb528e6e1d')",
+    "exit": 0,
+    "stdout": "1|2\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO document(class_id,title,original_file_name,stored_file_path,file_size) VALUES(1,'Race source','same-name.txt','h-doc-race',1);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*),(SELECT count(*) FROM notification n JOIN notification_event e ON e.id=n.event_id WHERE e.source_type='DOCUMENT' AND e.source_id=3) FROM notification_event WHERE source_type='DOCUMENT' AND source_id=3",
+    "exit": 0,
+    "stdout": "1|1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "UPDATE notification SET read_at=COALESCE(read_at,clock_timestamp()) WHERE event_id='0ef65c17-39a6-4177-b72e-62b9065bd939' AND recipient_id=2; SELECT read_at::text FROM notification WHERE event_id='0ef65c17-39a6-4177-b72e-62b9065bd939' AND recipient_id=2;",
+    "exit": 0,
+    "stdout": "2026-12-09 17:39:24.022808+00\n",
+    "stderr": ""
+  },
+  {
+    "sql": "UPDATE notification SET read_at=COALESCE(read_at,clock_timestamp()) WHERE event_id='0ef65c17-39a6-4177-b72e-62b9065bd939' AND recipient_id=2;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT read_at::text FROM notification WHERE event_id='0ef65c17-39a6-4177-b72e-62b9065bd939' AND recipient_id=2",
+    "exit": 0,
+    "stdout": "2026-12-09 17:39:24.022808+00\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*) FROM notification WHERE read_at IS NOT NULL",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "WITH updated AS (UPDATE notification SET read_at=clock_timestamp() WHERE event_id='0ef65c17-39a6-4177-b72e-62b9065bd939' AND recipient_id=3 RETURNING id) SELECT count(*) FROM updated",
+    "exit": 0,
+    "stdout": "0\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*) FROM notification WHERE recipient_id=3 AND read_at IS NULL",
+    "exit": 0,
+    "stdout": "3\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT (SELECT count(*) FROM notification_event),(SELECT count(*) FROM notification),(SELECT count(*) FROM notification WHERE read_at IS NOT NULL)",
+    "exit": 0,
+    "stdout": "9|11|1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT jsonb_build_object('state',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM notification_state s),'events',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM notification_event e),'recipients',(SELECT jsonb_agg(to_jsonb(n) ORDER BY id) FROM notification n));",
+    "exit": 0,
+    "stdout": "{\"state\": [{\"id\": 1, \"activated_at\": \"2026-12-09T17:39:13.088557+00:00\"}], \"events\": [{\"id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 1}, {\"id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": null, \"source_id\": 999, \"target_id\": 999, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 3, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 8.00, \"source_version\": 3}, {\"id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 2}], \"recipients\": [{\"id\": 1, \"read_at\": \"2026-12-09T17:39:24.022808+00:00\", \"event_id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"created_at\": \"2026-12-09T17:39:15.031978+00:00\", \"recipient_id\": 2}, {\"id\": 2, \"read_at\": null, \"event_id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"created_at\": \"2026-12-09T17:39:15.528795+00:00\", \"recipient_id\": 2}, {\"id\": 3, \"read_at\": null, \"event_id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"created_at\": \"2026-12-09T17:39:15.972006+00:00\", \"recipient_id\": 2}, {\"id\": 4, \"read_at\": null, \"event_id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"created_at\": \"2026-12-09T17:39:16.667772+00:00\", \"recipient_id\": 3}, {\"id\": 5, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.133878+00:00\", \"recipient_id\": 2}, {\"id\": 6, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.135612+00:00\", \"recipient_id\": 3}, {\"id\": 7, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.346274+00:00\", \"recipient_id\": 2}, {\"id\": 8, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.347592+00:00\", \"recipient_id\": 3}, {\"id\": 12, \"read_at\": null, \"event_id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"created_at\": \"2026-12-09T17:39:20.425915+00:00\", \"recipient_id\": 2}, {\"id\": 14, \"read_at\": null, \"event_id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"created_at\": \"2026-12-09T17:39:22.849489+00:00\", \"recipient_id\": 2}, {\"id\": 15, \"read_at\": null, \"event_id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"created_at\": \"2026-12-09T17:39:23.640039+00:00\", \"recipient_id\": 2}]}\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT jsonb_build_object('state',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM notification_state s),'events',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM notification_event e),'recipients',(SELECT jsonb_agg(to_jsonb(n) ORDER BY id) FROM notification n));",
+    "exit": 0,
+    "stdout": "{\"state\": [{\"id\": 1, \"activated_at\": \"2026-12-09T17:39:13.088557+00:00\"}], \"events\": [{\"id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 1}, {\"id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": null, \"source_id\": 999, \"target_id\": 999, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 3, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 8.00, \"source_version\": 3}, {\"id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 2}], \"recipients\": [{\"id\": 1, \"read_at\": \"2026-12-09T17:39:24.022808+00:00\", \"event_id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"created_at\": \"2026-12-09T17:39:15.031978+00:00\", \"recipient_id\": 2}, {\"id\": 2, \"read_at\": null, \"event_id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"created_at\": \"2026-12-09T17:39:15.528795+00:00\", \"recipient_id\": 2}, {\"id\": 3, \"read_at\": null, \"event_id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"created_at\": \"2026-12-09T17:39:15.972006+00:00\", \"recipient_id\": 2}, {\"id\": 4, \"read_at\": null, \"event_id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"created_at\": \"2026-12-09T17:39:16.667772+00:00\", \"recipient_id\": 3}, {\"id\": 5, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.133878+00:00\", \"recipient_id\": 2}, {\"id\": 6, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.135612+00:00\", \"recipient_id\": 3}, {\"id\": 7, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.346274+00:00\", \"recipient_id\": 2}, {\"id\": 8, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.347592+00:00\", \"recipient_id\": 3}, {\"id\": 12, \"read_at\": null, \"event_id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"created_at\": \"2026-12-09T17:39:20.425915+00:00\", \"recipient_id\": 2}, {\"id\": 14, \"read_at\": null, \"event_id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"created_at\": \"2026-12-09T17:39:22.849489+00:00\", \"recipient_id\": 2}, {\"id\": 15, \"read_at\": null, \"event_id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"created_at\": \"2026-12-09T17:39:23.640039+00:00\", \"recipient_id\": 2}]}\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT jsonb_build_object('state',(SELECT jsonb_agg(to_jsonb(s) ORDER BY id) FROM notification_state s),'events',(SELECT jsonb_agg(to_jsonb(e) ORDER BY id) FROM notification_event e),'recipients',(SELECT jsonb_agg(to_jsonb(n) ORDER BY id) FROM notification n));",
+    "exit": 0,
+    "stdout": "{\"state\": [{\"id\": 1, \"activated_at\": \"2026-12-09T17:39:13.088557+00:00\"}], \"events\": [{\"id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 1}, {\"id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": null, \"source_id\": 999, \"target_id\": 999, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 2, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"type\": \"ASSIGNMENT_GRADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 2, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 3, \"target_id\": 3, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"type\": \"DOCUMENT_UPLOADED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": null, \"source_type\": \"DOCUMENT\", \"target_type\": \"DOCUMENT\", \"event_family\": \"CREATED\", \"score_before\": null, \"source_version\": 1}, {\"id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 0.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 8.00, \"source_version\": 3}, {\"id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"type\": \"ASSIGNMENT_GRADE_UPDATED\", \"title\": \"Harness event\", \"actor_id\": 1, \"class_id\": 1, \"source_id\": 1, \"target_id\": 1, \"occurred_at\": \"2026-12-09T17:39:14.088557+00:00\", \"score_after\": 8.00, \"source_type\": \"SUBMISSION\", \"target_type\": \"ASSIGNMENT\", \"event_family\": \"GRADE_CHANGED\", \"score_before\": 0.00, \"source_version\": 2}], \"recipients\": [{\"id\": 1, \"read_at\": \"2026-12-09T17:39:24.022808+00:00\", \"event_id\": \"0ef65c17-39a6-4177-b72e-62b9065bd939\", \"created_at\": \"2026-12-09T17:39:15.031978+00:00\", \"recipient_id\": 2}, {\"id\": 2, \"read_at\": null, \"event_id\": \"d975f534-db1a-41d0-8c36-b7e420511a4e\", \"created_at\": \"2026-12-09T17:39:15.528795+00:00\", \"recipient_id\": 2}, {\"id\": 3, \"read_at\": null, \"event_id\": \"9f599f9e-66ba-414b-9aa4-85999042b44a\", \"created_at\": \"2026-12-09T17:39:15.972006+00:00\", \"recipient_id\": 2}, {\"id\": 4, \"read_at\": null, \"event_id\": \"53091207-1276-438d-811b-4daca8f7f7bf\", \"created_at\": \"2026-12-09T17:39:16.667772+00:00\", \"recipient_id\": 3}, {\"id\": 5, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.133878+00:00\", \"recipient_id\": 2}, {\"id\": 6, \"read_at\": null, \"event_id\": \"64172692-30e1-49dd-b6dc-7e1d6644bc52\", \"created_at\": \"2026-12-09T17:39:17.135612+00:00\", \"recipient_id\": 3}, {\"id\": 7, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.346274+00:00\", \"recipient_id\": 2}, {\"id\": 8, \"read_at\": null, \"event_id\": \"31737d0a-4313-43b8-a3e2-76cb528e6e1d\", \"created_at\": \"2026-12-09T17:39:17.347592+00:00\", \"recipient_id\": 3}, {\"id\": 12, \"read_at\": null, \"event_id\": \"1c325e3c-646e-4ecf-aba9-1e750c5790b2\", \"created_at\": \"2026-12-09T17:39:20.425915+00:00\", \"recipient_id\": 2}, {\"id\": 14, \"read_at\": null, \"event_id\": \"27bdf7cb-5ddd-4c05-80d9-c29e6700e198\", \"created_at\": \"2026-12-09T17:39:22.849489+00:00\", \"recipient_id\": 2}, {\"id\": 15, \"read_at\": null, \"event_id\": \"597f2ff7-ee8c-42ac-8403-2296ee9d16d5\", \"created_at\": \"2026-12-09T17:39:23.640039+00:00\", \"recipient_id\": 2}]}\n",
+    "stderr": ""
+  }
+]

@@ -1,0 +1,81 @@
+Browser tab: 9, Title: "STAB06 Source Contract — LearnClass", URL: "http://localhost:15190/classes/1/assignments".
+1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 button Go back
+			13 heading STAB06 Source Contract, Value: 1
+				14 text STAB06 Source Contract
+			15 text Join Code: H2JRP1
+			16 button Copy code
+				17 image Copy code
+			18 button Edit Class
+			19 button Delete Class
+			20 tab group
+				21 tab (selectable, settable, boolean) Stream, Value: 0
+				22 tab (selectable, settable, boolean) Documents, Value: 0
+				23 tab (selectable, settable, boolean) Quizzes, Value: 0
+				24 tab (selected, settable, boolean) Assignments, Value: 1
+				25 tab (selectable, settable, boolean) Members, Value: 0
+				26 tab (selectable, settable, boolean) Progress, Value: 0
+			27 button Go back
+			28 heading Submissions: STAB06 Assignment published — Lớp học cũ, Value: 1
+				29 text Submissions: STAB06 Assignment published — Lớp học cũ
+			30 text Deadline: 09/12/2026, 17:59 GMT+7
+			31 table
+				32 row
+					33 cell
+						34 text Student
+					35 cell
+						36 text Status
+					37 cell
+						38 text File
+					39 cell
+						40 text Submitted at
+					41 cell
+						42 text Score (0–10)
+					43 cell
+						44 text Feedback
+				45 row
+					46 cell
+						47 text STAB06 S1
+						48 text s06_s1
+					49 cell
+						50 text Graded
+					51 cell
+						52 button Download Bài điểm không.txt
+					53 cell
+						54 text 08/12/2026, 18:49 GMT+7
+					55 cell
+						56 text field (disabled) Description: Score (0–10) STAB06 S1, Value: 0.00
+					57 cell
+						58 text entry area (disabled) Description: Feedback STAB06 S1, Value: Giữ điểm 0
+					59 cell
+						60 button (disabled) Save Grade
+						61 text Download the current file before saving a grade.
+				62 row
+					63 cell
+						64 text STAB06 SNEW
+						65 text s06_snew
+					66 cell
+						67 text Submitted
+					68 cell
+						69 button Download Chưa chấm.txt
+					70 cell
+						71 text 08/12/2026, 18:49 GMT+7
+					72 cell
+						73 text field (disabled) Score (0–10) STAB06 SNEW
+					74 cell
+						75 text entry area (disabled) Feedback STAB06 SNEW
+					76 cell
+						77 button (disabled) Save Grade
+						78 text Download the current file before saving a grade.
+
+The focused UI element is 1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/assignments

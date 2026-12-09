@@ -1,0 +1,9 @@
+Browser tab: 9, Title: "404 Not Found — LearnClass", URL: "http://localhost:15190/404".
+1 AXWebArea 404 Not Found — LearnClass, URL: localhost:15190/404
+	2 container root
+		3 heading Page Not Found, Value: 1
+			4 text Page Not Found
+		5 text The page you are looking for does not exist.
+		6 link Description: Go to Home, Value: localhost:15190/classes
+
+The focused UI element is 1 AXWebArea 404 Not Found — LearnClass, URL: localhost:15190/404

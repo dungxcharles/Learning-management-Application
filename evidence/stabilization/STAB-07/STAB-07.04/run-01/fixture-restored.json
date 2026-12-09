@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-10T03:06:07.487615+07:00",
+  "classRetained": {
+    "id": 5,
+    "name": "STAB07 Shell Regression",
+    "joinCode": "J649XQ"
+  },
+  "restoredProfiles": {
+    "teacher": "STAB07 Teacher Updated",
+    "student": "STAB07 Student Updated"
+  },
+  "passwordChangedDuring04": false,
+  "newClassAndJoinRetained": true,
+  "existingDataNotDeleted": true
+}

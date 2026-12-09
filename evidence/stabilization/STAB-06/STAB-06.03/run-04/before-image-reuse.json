@@ -1,0 +1,6 @@
+{
+  "source": "../run-03/before.jpg",
+  "sha256": "49dde5a8dbc53adb3b13f85aac199a2266da60130acc311fd62da75aef96f0eb",
+  "reason": "Same unmodified disposable DBs and table counts checked again; backend build failed before tests/migration. Original capture retained; not called a new screenshot.",
+  "freshEnvironment": "environment-before.json"
+}

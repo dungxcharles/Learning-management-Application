@@ -1,0 +1,49 @@
+{
+  "time": "2026-12-10T02:52:25.691392+07:00",
+  "class": {
+    "id": 5,
+    "name": "STAB07 Shell Regression",
+    "joinCode": "J649XQ"
+  },
+  "profileChanges": [
+    {
+      "role": "teacher",
+      "username": "s07_teacher_20261210",
+      "beforeName": "STAB07 Teacher Updated",
+      "testName": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+      "testNameLength": 100,
+      "updateHTTP": 200
+    },
+    {
+      "role": "student",
+      "username": "s07_student_20261210",
+      "beforeName": "STAB07 Student Updated",
+      "testName": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+      "testNameLength": 100,
+      "updateHTTP": 200
+    }
+  ],
+  "syntheticUserIds": [
+    8,
+    9
+  ],
+  "classCreateHTTP": 201,
+  "studentJoinHTTP": 200,
+  "existingLegacyClassIds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "nonFixtureUsersChanged": false,
+  "profileNamesWillRestoreAfterChecks": true,
+  "passwordChangedByAgent": false,
+  "expectedClassIdsByRole": {
+    "teacher": [
+      5
+    ],
+    "student": [
+      5
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+Browser tab: 3, Title: "STAB06 Source Contract — LearnClass", URL: "http://127.0.0.1:15190/classes/1/assignments".
+There has been no change in the accessibility tree.
+The focused UI element is 0 AXWebArea STAB06 Source Contract — LearnClass, URL: 127.0.0.1:15190/classes/1/assignments

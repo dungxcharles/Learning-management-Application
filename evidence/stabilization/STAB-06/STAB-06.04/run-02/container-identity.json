@@ -1,0 +1,32 @@
+{
+  "name": "learnclass-stab06-harness-final-20261209",
+  "label": "STAB-06-final",
+  "id": "31b0c96e44de805e3d9766042a064bafed1520870dc1ce94d0171b206bc8d39f",
+  "image": "sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d",
+  "stateBeforeStop": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 66159,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-09T17:40:14.834374227Z",
+    "FinishedAt": "2026-12-09T17:40:14.374383525Z"
+  },
+  "stateAfterStop": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-12-09T17:40:14.834374227Z",
+    "FinishedAt": "2026-12-09T17:46:39.314949693Z"
+  }
+}

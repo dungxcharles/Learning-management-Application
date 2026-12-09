@@ -1,0 +1,371 @@
+{
+  "checks": [
+    {
+      "id": "TEACHER-EDIT-PRESERVED",
+      "expected": "STAB07 Teacher Updated",
+      "actual": "STAB07 Teacher Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:21:30.147Z"
+    },
+    {
+      "id": "TEACHER-HEADER-UPDATED",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:21:30.718Z"
+    },
+    {
+      "id": "TEACHER-SAVED-INPUT",
+      "expected": "STAB07 Teacher Updated",
+      "actual": "STAB07 Teacher Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:21:30.745Z"
+    },
+    {
+      "id": "TEACHER-F5-NAME",
+      "expected": "STAB07 Teacher Updated",
+      "actual": "STAB07 Teacher Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:21:31.915Z"
+    },
+    {
+      "id": "TEACHER-PASSWORD-FORM",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-09T19:21:31.950Z"
+    },
+    {
+      "id": "TEACHER-OPTIONS",
+      "expected": [
+        "View profile",
+        "Sign out"
+      ],
+      "actual": [
+        "View profile",
+        "Sign out"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.110Z"
+    },
+    {
+      "id": "TEACHER-EXPANDED",
+      "expected": "true",
+      "actual": "true",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.134Z"
+    },
+    {
+      "id": "TEACHER-OPEN-FOCUS",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.318Z"
+    },
+    {
+      "id": "TEACHER-DOWN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.392Z"
+    },
+    {
+      "id": "TEACHER-WRAP",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.474Z"
+    },
+    {
+      "id": "TEACHER-END",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.554Z"
+    },
+    {
+      "id": "TEACHER-HOME",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.630Z"
+    },
+    {
+      "id": "TEACHER-ESCAPE-CLOSE",
+      "expected": "false",
+      "actual": "false",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.781Z"
+    },
+    {
+      "id": "TEACHER-ESCAPE-FOCUS",
+      "expected": "Account menu",
+      "actual": "Account menu",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.815Z"
+    },
+    {
+      "id": "TEACHER-UP-OPEN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:05.985Z"
+    },
+    {
+      "id": "TEACHER-TAB-CLOSE",
+      "expected": "false",
+      "actual": "false",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:06.144Z"
+    },
+    {
+      "id": "TEACHER-PROFILE-ENTER",
+      "expected": "http://localhost:15190/profile",
+      "actual": "http://localhost:15190/profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:06.560Z"
+    },
+    {
+      "id": "TEACHER-NO-FOOTER",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:06.587Z"
+    },
+    {
+      "id": "TEACHER-LOGOUT-KEYBOARD",
+      "expected": "http://localhost:15190/login",
+      "actual": "http://localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:07.076Z"
+    },
+    {
+      "id": "STUDENT-AFTER-TEACHER-NO-OLD-ACCOUNT",
+      "expected": {
+        "student": true,
+        "teacherAbsent": true
+      },
+      "actual": {
+        "student": true,
+        "teacherAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:41.555Z"
+    },
+    {
+      "id": "STUDENT-PROFILE-OWN-ACCOUNT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:42.272Z"
+    },
+    {
+      "id": "STUDENT-EDIT-PRESERVED",
+      "expected": "STAB07 Student Updated",
+      "actual": "STAB07 Student Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:42.460Z"
+    },
+    {
+      "id": "STUDENT-HEADER-UPDATED",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:43.039Z"
+    },
+    {
+      "id": "STUDENT-SAVED-INPUT",
+      "expected": "STAB07 Student Updated",
+      "actual": "STAB07 Student Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:43.074Z"
+    },
+    {
+      "id": "STUDENT-F5-NAME",
+      "expected": "STAB07 Student Updated",
+      "actual": "STAB07 Student Updated",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.272Z"
+    },
+    {
+      "id": "STUDENT-PASSWORD-FORM",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.299Z"
+    },
+    {
+      "id": "STUDENT-OPTIONS",
+      "expected": [
+        "View profile",
+        "Sign out"
+      ],
+      "actual": [
+        "View profile",
+        "Sign out"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.705Z"
+    },
+    {
+      "id": "STUDENT-EXPANDED",
+      "expected": "true",
+      "actual": "true",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.745Z"
+    },
+    {
+      "id": "STUDENT-OPEN-FOCUS",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.920Z"
+    },
+    {
+      "id": "STUDENT-DOWN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:44.997Z"
+    },
+    {
+      "id": "STUDENT-WRAP",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.065Z"
+    },
+    {
+      "id": "STUDENT-END",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.133Z"
+    },
+    {
+      "id": "STUDENT-HOME",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.210Z"
+    },
+    {
+      "id": "STUDENT-ESCAPE-CLOSE",
+      "expected": "false",
+      "actual": "false",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.351Z"
+    },
+    {
+      "id": "STUDENT-ESCAPE-FOCUS",
+      "expected": "Account menu",
+      "actual": "Account menu",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.380Z"
+    },
+    {
+      "id": "STUDENT-UP-OPEN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.533Z"
+    },
+    {
+      "id": "STUDENT-TAB-CLOSE",
+      "expected": "false",
+      "actual": "false",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:45.671Z"
+    },
+    {
+      "id": "STUDENT-PROFILE-ENTER",
+      "expected": "http://localhost:15190/profile",
+      "actual": "http://localhost:15190/profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:46.065Z"
+    },
+    {
+      "id": "STUDENT-NO-FOOTER",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:46.087Z"
+    },
+    {
+      "id": "STUDENT-LOGOUT-MOUSE",
+      "expected": "http://localhost:15190/login",
+      "actual": "http://localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T19:22:46.938Z"
+    },
+    {
+      "id": "LOGGED-OUT-PROFILE-GUARDED",
+      "expected": "http://localhost:15190/login",
+      "actual": "http://localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T19:23:23.363Z"
+    },
+    {
+      "id": "TEACHER-AFTER-STUDENT-NO-OLD-ACCOUNT",
+      "expected": {
+        "teacher": true,
+        "studentAbsent": true
+      },
+      "actual": {
+        "teacher": true,
+        "studentAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:23:24.239Z"
+    },
+    {
+      "id": "PASSWORD-FORM-CLEARED",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:12.224Z"
+    },
+    {
+      "id": "PASSWORD-USER-AND-NAME-KEPT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:12.255Z"
+    },
+    {
+      "id": "PASSWORD-F5-PROFILE",
+      "expected": "http://localhost:15190/profile",
+      "actual": "http://localhost:15190/profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:12.713Z"
+    },
+    {
+      "id": "PASSWORD-CLIENT-TOKEN-CLASS-API",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:42.574Z"
+    },
+    {
+      "id": "PASSWORD-NEW-SESSION-LOGOUT",
+      "expected": "http://localhost:15190/login",
+      "actual": "http://localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:44.113Z"
+    },
+    {
+      "id": "PASSWORD-NEW-CREDENTIAL-UI-LOGIN",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:45.184Z"
+    },
+    {
+      "id": "PASSWORD-RELOGIN-PROFILE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:39:46.420Z"
+    }
+  ]
+}

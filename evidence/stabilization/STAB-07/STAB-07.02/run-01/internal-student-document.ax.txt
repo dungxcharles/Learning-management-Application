@@ -1,0 +1,47 @@
+Browser tab: 9, Title: "STAB06 Source Contract — LearnClass", URL: "http://localhost:15190/classes/1/documents".
+1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/documents
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 button Go back
+			13 heading STAB06 Source Contract, Value: 1
+				14 text STAB06 Source Contract
+			15 button Leave Class
+			16 tab group
+				17 tab (selectable, settable, boolean) Stream, Value: 0
+				18 tab (selected, settable, boolean) Documents, Value: 1
+				19 tab (selectable, settable, boolean) Quizzes, Value: 0
+				20 tab (selectable, settable, boolean) Assignments, Value: 0
+			21 table
+				22 row
+					23 cell
+						24 text Name
+					25 cell
+						26 text Date posted
+					27 cell
+						28 text Size
+					29 cell Actions
+						30 text Actions
+				31 row
+					32 cell
+						33 text STAB06 Reading
+						34 text Actual document source
+						35 button stab06-source.txt · TXT, Help: stab06-source.txt
+							36 text stab06-source.txt
+							37 text  · 
+							38 text TXT
+					39 cell
+						40 text Dec 7, 2026
+					41 cell
+						42 text 20.0 B
+					43 cell
+						44 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+
+The focused UI element is 1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/documents

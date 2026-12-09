@@ -1,0 +1,59 @@
+Browser tab: 9, Title: "STAB06 Source Contract — LearnClass", URL: "http://localhost:15190/classes/1/quizzes".
+1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 button Go back
+			13 heading STAB06 Source Contract, Value: 1
+				14 text STAB06 Source Contract
+			15 text Join Code: H2JRP1
+			16 button Copy code
+				17 image Copy code
+			18 button Edit Class
+			19 button Delete Class
+			20 tab group
+				21 tab (selectable, settable, boolean) Stream, Value: 0
+				22 tab (selectable, settable, boolean) Documents, Value: 0
+				23 tab (selected, settable, boolean) Quizzes, Value: 1
+				24 tab (selectable, settable, boolean) Assignments, Value: 0
+				25 tab (selectable, settable, boolean) Members, Value: 0
+				26 tab (selectable, settable, boolean) Progress, Value: 0
+			27 button Go back
+			28 heading Results: STAB06 Quiz published, Value: 1
+				29 text Results: STAB06 Quiz published
+			30 table
+				31 row
+					32 cell
+						33 text Student
+					34 cell
+						35 text Username
+					36 cell
+						37 text Status
+					38 cell
+						39 text Score
+					40 cell
+						41 text Time taken
+					42 cell
+						43 text Submitted at
+				44 row Click to inspect answers
+					45 cell
+						46 text STAB06 S1
+					47 cell
+						48 text s06_s1
+					49 cell
+						50 text SUBMITTED
+					51 cell
+						52 text 0
+					53 cell
+						54 text 5m 0s
+					55 cell
+						56 text 07/12/2026 18:54
+
+The focused UI element is 1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/quizzes

@@ -1,0 +1,255 @@
+{
+  "checks": [
+    {
+      "id": "STUDENT-REDIRECT-/home",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:55.271Z"
+    },
+    {
+      "id": "STUDENT-REDIRECT-DATA-/home",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:55.273Z"
+    },
+    {
+      "id": "STUDENT-REDIRECT-/documents",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:56.417Z"
+    },
+    {
+      "id": "STUDENT-REDIRECT-DATA-/documents",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:56.422Z"
+    },
+    {
+      "id": "STUDENT-REDIRECT-/results",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:57.707Z"
+    },
+    {
+      "id": "STUDENT-REDIRECT-DATA-/results",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:57.710Z"
+    },
+    {
+      "id": "GUEST-GUARD-/home",
+      "expected": "http://guest.localhost:15190/login",
+      "actual": "http://guest.localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:59.906Z"
+    },
+    {
+      "id": "GUEST-NO-PRIVATE-/home",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-09T18:55:59.909Z"
+    },
+    {
+      "id": "GUEST-GUARD-/documents",
+      "expected": "http://guest.localhost:15190/login",
+      "actual": "http://guest.localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:01.023Z"
+    },
+    {
+      "id": "GUEST-NO-PRIVATE-/documents",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:01.026Z"
+    },
+    {
+      "id": "GUEST-GUARD-/results",
+      "expected": "http://guest.localhost:15190/login",
+      "actual": "http://guest.localhost:15190/login",
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:01.863Z"
+    },
+    {
+      "id": "GUEST-NO-PRIVATE-/results",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:01.868Z"
+    },
+    {
+      "id": "STUDENT-INTERNAL-DOCUMENT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:16.124Z"
+    },
+    {
+      "id": "STUDENT-DOCUMENT-DOWNLOAD",
+      "expected": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "actual": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:31.948Z"
+    },
+    {
+      "id": "STUDENT-INTERNAL-QUIZ",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:56:48.887Z"
+    },
+    {
+      "id": "STUDENT-ASSIGNMENT-NULL-READBACK",
+      "expected": {
+        "ownFile": true,
+        "gradeIsDash": true
+      },
+      "actual": {
+        "ownFile": true,
+        "gradeIsDash": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:57:22.087Z"
+    },
+    {
+      "id": "STUDENT-QUIZ-RESULT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:18.355Z"
+    },
+    {
+      "id": "STUDENT-ASSIGNMENT-ZERO-READBACK",
+      "expected": {
+        "zero": true,
+        "feedback": true,
+        "file": true
+      },
+      "actual": {
+        "zero": true,
+        "feedback": true,
+        "file": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:55.204Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-/home",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:58.079Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-DATA-/home",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:58.091Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-/documents",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:59.990Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-DATA-/documents",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:59:59.992Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-/results",
+      "expected": "http://localhost:15190/classes",
+      "actual": "http://localhost:15190/classes",
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:01.141Z"
+    },
+    {
+      "id": "TEACHER-REDIRECT-DATA-/results",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:01.144Z"
+    },
+    {
+      "id": "TEACHER-INTERNAL-QUIZZES",
+      "expected": {
+        "draft": true,
+        "published": true
+      },
+      "actual": {
+        "draft": true,
+        "published": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:17.569Z"
+    },
+    {
+      "id": "TEACHER-QUIZ-RESULTS",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:41.757Z"
+    },
+    {
+      "id": "TEACHER-INTERNAL-DOCUMENT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:43.433Z"
+    },
+    {
+      "id": "TEACHER-ASSIGNMENT-SCORE",
+      "expected": "0.00",
+      "actual": "0.00",
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:46.021Z"
+    },
+    {
+      "id": "MISSING-CLASS-404",
+      "expected": "http://localhost:15190/404",
+      "actual": "http://localhost:15190/404",
+      "result": "Đạt",
+      "time": "2026-12-09T19:00:47.699Z"
+    },
+    {
+      "id": "OUTSIDE-documents-403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:01:04.777Z"
+    },
+    {
+      "id": "OUTSIDE-quizzes-403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:01:06.172Z"
+    },
+    {
+      "id": "OUTSIDE-assignments-403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:01:08.743Z"
+    },
+    {
+      "id": "OUTSIDE-SESSION-KEPT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T19:01:09.212Z"
+    }
+  ]
+}

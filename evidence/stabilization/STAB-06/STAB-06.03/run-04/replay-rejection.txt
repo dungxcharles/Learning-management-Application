@@ -1,0 +1,7 @@
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+ERROR:  V001 requires original 11-table baseline; already migrated or unexpected schema
+CONTEXT:  PL/pgSQL function inline_code_block line 7 at RAISE

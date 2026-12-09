@@ -1,0 +1,3 @@
+Before app reopen: Local browser access is unavailable for this chat.
+User reopened the app. In-app browser connected and captured before.jpg.
+No native desktop automation was used.

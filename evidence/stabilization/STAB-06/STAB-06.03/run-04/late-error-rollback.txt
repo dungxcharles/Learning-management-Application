@@ -1,0 +1,18 @@
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+LOCK TABLE
+ALTER TABLE
+ALTER TABLE
+ALTER TABLE
+CREATE TABLE
+INSERT 0 1
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TABLE
+ERROR:  relation "idx_notification_recipient_id" already exists

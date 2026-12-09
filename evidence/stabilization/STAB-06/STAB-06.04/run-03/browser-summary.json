@@ -1,0 +1,22 @@
+{
+  "finishedAt": "2026-12-09T18:21:58.373Z",
+  "passed": 23,
+  "total": 23,
+  "downloads": 4,
+  "roles": [
+    "Student graded0",
+    "Student ungraded",
+    "Teacher",
+    "Student outside class",
+    "Guest"
+  ],
+  "noBusinessDataEdits": true,
+  "sourceApplicationChanged": false,
+  "toolNotes": [
+    "Teacher class-card label includes Created/Code; initial exact Student label wait was corrected after full AX inspection."
+  ],
+  "viewport": {
+    "width": 1105,
+    "height": 840
+  }
+}

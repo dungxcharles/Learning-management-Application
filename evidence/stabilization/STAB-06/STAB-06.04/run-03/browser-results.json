@@ -1,0 +1,241 @@
+{
+  "checks": [
+    {
+      "id": "S1-LOGIN",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:03:06.849Z"
+    },
+    {
+      "id": "S1-READ-ZERO-FEEDBACK-FILES",
+      "expected": {
+        "zero": true,
+        "feedback": true,
+        "attachment": true,
+        "submission": true
+      },
+      "actual": {
+        "zero": true,
+        "feedback": true,
+        "attachment": true,
+        "submission": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:03:34.198Z"
+    },
+    {
+      "id": "S1-DOWNLOAD-ATTACHMENT",
+      "expected": "225e9fb87ae41f13830a6c51d0848d29a876c3cbbd9c36c06cc040843f942843",
+      "actual": "225e9fb87ae41f13830a6c51d0848d29a876c3cbbd9c36c06cc040843f942843",
+      "result": "Đạt",
+      "time": "2026-12-09T18:07:31.797Z"
+    },
+    {
+      "id": "S1-RELOAD-PRESERVES-DATA",
+      "expected": {
+        "zero": true,
+        "feedback": true,
+        "submission": true
+      },
+      "actual": {
+        "zero": true,
+        "feedback": true,
+        "submission": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:08:44.918Z"
+    },
+    {
+      "id": "S1-DOWNLOAD-SUBMISSION",
+      "expected": "89bf1ff9d9bd05c532b25ced41e2262a27c66c7b626cd3f344fae89e1af23069",
+      "actual": "89bf1ff9d9bd05c532b25ced41e2262a27c66c7b626cd3f344fae89e1af23069",
+      "result": "Đạt",
+      "time": "2026-12-09T18:08:45.009Z"
+    },
+    {
+      "id": "S1-LOGOUT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:09:11.241Z"
+    },
+    {
+      "id": "SNEW-LOGIN",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:09:12.424Z"
+    },
+    {
+      "id": "SNEW-UNGRADED-AND-ACCOUNT-ISOLATION",
+      "expected": {
+        "ungraded": true,
+        "zeroNotShown": true,
+        "ownFile": true,
+        "oldUserFileAbsent": true
+      },
+      "actual": {
+        "ungraded": true,
+        "zeroNotShown": true,
+        "ownFile": true,
+        "oldUserFileAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:09:31.909Z"
+    },
+    {
+      "id": "SNEW-RELOAD-PRESERVES-NULL",
+      "expected": {
+        "ungraded": true,
+        "ownFile": true
+      },
+      "actual": {
+        "ungraded": true,
+        "ownFile": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:16:45.201Z"
+    },
+    {
+      "id": "SNEW-DOWNLOAD-OWN-SUBMISSION",
+      "expected": "e8d27b50283b5dbdff43518fa584d13f3167df6d2489780d139d91fc5cfb0e69",
+      "actual": "e8d27b50283b5dbdff43518fa584d13f3167df6d2489780d139d91fc5cfb0e69",
+      "result": "Đạt",
+      "time": "2026-12-09T18:16:45.290Z"
+    },
+    {
+      "id": "SNEW-LOGOUT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:16:46.043Z"
+    },
+    {
+      "id": "TEACHER-LOGIN",
+      "expected": {
+        "classes": true,
+        "teacherControls": true
+      },
+      "actual": {
+        "classes": true,
+        "teacherControls": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:17:14.334Z"
+    },
+    {
+      "id": "TEACHER-ROWS-AND-VALUES",
+      "expected": {
+        "rows": 3,
+        "zero": "0.00",
+        "ungraded": "",
+        "feedback": "Giữ điểm 0"
+      },
+      "actual": {
+        "rows": 3,
+        "zero": "0.00",
+        "ungraded": "",
+        "feedback": "Giữ điểm 0"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:18:13.126Z"
+    },
+    {
+      "id": "TEACHER-DOWNLOAD-GUARD",
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T18:18:13.175Z"
+    },
+    {
+      "id": "TEACHER-RELOAD-VALUES",
+      "expected": {
+        "zero": "0.00",
+        "ungraded": ""
+      },
+      "actual": {
+        "zero": "0.00",
+        "ungraded": ""
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:18:14.092Z"
+    },
+    {
+      "id": "TEACHER-DOCUMENT-READBACK",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:18:23.718Z"
+    },
+    {
+      "id": "TEACHER-DOWNLOAD-DOCUMENT",
+      "expected": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "actual": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "result": "Đạt",
+      "time": "2026-12-09T18:20:38.586Z"
+    },
+    {
+      "id": "TEACHER-LOGOUT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:20:39.511Z"
+    },
+    {
+      "id": "OUTSIDE-LOGIN-CLASS-LIST",
+      "expected": {
+        "ownClass": true,
+        "privateClassAbsent": true
+      },
+      "actual": {
+        "ownClass": true,
+        "privateClassAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:20:51.071Z"
+    },
+    {
+      "id": "OUTSIDE-DIRECT-CLASS-403",
+      "expected": {
+        "forbiddenRoute": true,
+        "forbiddenMessage": true,
+        "privateDataAbsent": true
+      },
+      "actual": {
+        "forbiddenRoute": true,
+        "forbiddenMessage": true,
+        "privateDataAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T18:21:56.550Z"
+    },
+    {
+      "id": "OUTSIDE-403-KEEPS-SESSION",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:21:57.288Z"
+    },
+    {
+      "id": "OUTSIDE-LOGOUT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:21:57.993Z"
+    },
+    {
+      "id": "GUEST-DIRECT-CLASS-LOGIN",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T18:21:58.222Z"
+    }
+  ]
+}

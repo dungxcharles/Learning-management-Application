@@ -1,0 +1,115 @@
+{
+  "time": "2026-12-09T21:55:22.335009+07:00",
+  "kind": "Manual review of API/ERD and approved boundaries; not product runtime tests",
+  "sourceContract": [
+    {
+      "id": "SOURCE",
+      "actual": "Nguồn theo lớp tiếp tục kiểm quyền server; DTO và quy tắc Student Quiz/Assignment được giữ theo API hiện hành.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "REQUESTS",
+      "actual": "Thiết kế global 1+C request, C=0/1/nhiều; fan-out tối đa4 và Retry phần lỗi. Đối chứng API mới lưu riêng ở composition-results.json.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "DTO",
+      "actual": "Projection đủ kind/id/classId/className/title/deadline/status/serverTime và trạng thái cá nhân; không lộ roster/đáp án.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "PUBLISH",
+      "actual": "publishedAt chỉ đọc, serverUTC/microsecond, cùng transaction với Publish; Publish lỗi/replay/edit không đổi sai mốc.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "LEGACY",
+      "actual": "published_at nullable/no-default; không lấy Deadline hoặc backfill. Fallback Created chỉ ở hiển thị.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "SORT",
+      "actual": "Global deadline asc/null-last/classId asc/id desc; Stream occurredAt desc/kind cố định/id desc; identity kind:id.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "TARGET",
+      "actual": "Target có kind/classId/resourceId; server recheck quyền, không tự start/submit/grade/download khi mở đích.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "SESSION",
+      "actual": "Loading/Error/Empty tách biệt, guard response cũ, cache theo account/type/class và dọn401/logout.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "BOUNDARY",
+      "actual": "06 chỉ thiết kế/migration; JPA/DTO writerPublish và UI global/Stream nghiệm thu08/09; không cộng AC sản phẩm.",
+      "result": "Đạt thiết kế"
+    }
+  ],
+  "notificationsContract": [
+    {
+      "id": "IDENTITY",
+      "actual": "Unique business identity bốn phần và event/recipient; không dedup theo tên, điểm hoặc timestamp.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "GRADE",
+      "actual": "null→0→8→0 là ba phiên bản; feedback-only/cùng điểm không event; legacy revision0 được UPDATED revision1.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "RECIPIENT",
+      "actual": "Chỉ Student đủ quyền, grade chỉ owner; không Teacher/backfill; replay không bổ sung thành viên mới.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "SNAPSHOT",
+      "actual": "Class-first lock, giờ sau khóa, joinedAt<=event, giữ eligibility/fileVersion/deadline; race nghiệp vụ bàn giao10/12.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "CUTOFF",
+      "actual": "Migration stateNULL chưa kích hoạt; cutoff chỉ bật một lần bằng giờ DB ở10; persist qua restart và không reset.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "TRANSACTION",
+      "actual": "Business write/revision/event/recipient nguyên tử; lỗi rollback mọi phần; chưa thêm queue/outbox.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "READ",
+      "actual": "Mark từng item, owner từJWT, COALESCE timestamp server, idempotent; chưa là endpoint runtime ở06.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "TARGET-GUARD",
+      "actual": "List/resolve/chi tiết/file kiểm lại quyền, generic khi mất quyền hoặc bị xóa; không lộ score/metadata cũ.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "MIGRATION",
+      "actual": "14bảng từ11+3; PublishNULL/revision0/khôngevents; versionedSQL một transaction, guard/replay/lateerror rollback.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "TRACE",
+      "actual": "13TCNotifications phân rõ phầnSQL/design06 và producer/API/UI/runtime10/11/12; không lấy review làm runtime PASS.",
+      "result": "Đạt thiết kế"
+    },
+    {
+      "id": "APPROVAL",
+      "actual": "Bốn nhóm thiết kế đã được người giao việc duyệt; lượt này không đổi API/schema/Java/UI/hợp đồng đã duyệt.",
+      "result": "Đạt thiết kế"
+    }
+  ],
+  "approvalSource": "evidence\\stabilization\\STAB-06\\STAB-06.02\\run-02\\approval.json",
+  "approvalQuote": "Tôi duyệt cả 4 mục bạn tiếp tục đi",
+  "files": {
+    "docs/api.md": "8068be1d65b83e7c14f12aba8576e48d49abc05a7bf58fd74e6241ff4327565b",
+    "docs/erd.md": "18b8101d0df310e8ab700fa2b210b0b5791ec8333827388339551d4cd8271d83"
+  },
+  "newProductAc": 0
+}

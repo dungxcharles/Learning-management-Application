@@ -1,0 +1,83 @@
+[
+  {
+    "file": "before.jpg",
+    "fileWrittenAt": "2026-12-10T01:03:34+07:00",
+    "dimensions": [
+      1090,
+      829
+    ],
+    "sha256": "6a3c58e3aaa7b327fbaa2eb8b7815cf59e5a1dda4c947b80b847522ad5957f21"
+  },
+  {
+    "file": "after.jpg",
+    "fileWrittenAt": "2026-12-10T01:08:44+07:00",
+    "dimensions": [
+      1090,
+      829
+    ],
+    "sha256": "8ded93a323a0ae0677b7f353f6c9c1dae2dd8863f28761299246f4bcca335a96"
+  },
+  {
+    "file": "snew-before.jpg",
+    "fileWrittenAt": "2026-12-10T01:09:31+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "5e6bf16b346fad1d5147f4ef19df2412a3ae1736acaab2c592f221b713a83590"
+  },
+  {
+    "file": "snew-after.jpg",
+    "fileWrittenAt": "2026-12-10T01:16:45+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "5e6bf16b346fad1d5147f4ef19df2412a3ae1736acaab2c592f221b713a83590"
+  },
+  {
+    "file": "teacher-before.jpg",
+    "fileWrittenAt": "2026-12-10T01:18:13+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "150c3e0b3124295d62add6ec5fd6a9c3ebbe7f3d4bcecdd8557ca5ee380b4715"
+  },
+  {
+    "file": "teacher-after.jpg",
+    "fileWrittenAt": "2026-12-10T01:18:14+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "150c3e0b3124295d62add6ec5fd6a9c3ebbe7f3d4bcecdd8557ca5ee380b4715"
+  },
+  {
+    "file": "outside-before.jpg",
+    "fileWrittenAt": "2026-12-10T01:20:51+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "f7f1e83b413f0e3359573733f038d5a726498d0f5f4702a34257252092be6e46"
+  },
+  {
+    "file": "outside-after.jpg",
+    "fileWrittenAt": "2026-12-10T01:21:56+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "c52cc9b1d2c309cea0eb2279a517f6be15baf38aab5d765e82d546043339d35a"
+  },
+  {
+    "file": "guest-login.jpg",
+    "fileWrittenAt": "2026-12-10T01:21:58+07:00",
+    "dimensions": [
+      1105,
+      840
+    ],
+    "sha256": "66237dbae29d6d6ac851137fb722c9917780b3dea2b4b780ee4c8429603c9e3b"
+  }
+]

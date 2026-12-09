@@ -1,0 +1,137 @@
+{
+  "time": "2026-12-10T02:01:51.711625+07:00",
+  "checks": [
+    {
+      "id": "ta-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "s1-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "snew-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "sx-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "ta/classes/1/documents",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "ta/classes/1/quizzes",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "ta/classes/1/assignments",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "ta/attempts/1",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "s1/classes/1/documents",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "s1/classes/1/quizzes",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "s1/classes/1/assignments",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "s1/attempts/1",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "DOWNLOAD-HTTP",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "DOWNLOAD-SHA",
+      "expected": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "actual": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+      "result": "Đạt"
+    },
+    {
+      "id": "OUTSIDE/classes/1/documents",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "OUTSIDE/classes/1/quizzes",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "OUTSIDE/classes/1/assignments",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "OUTSIDE/attempts/1",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "OUTSIDE/documents/1/download",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "OTHER-STUDENT-RESULT",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "MISSING-CLASS",
+      "expected": 404,
+      "actual": 404,
+      "result": "Đạt"
+    },
+    {
+      "id": "GUEST-DOWNLOAD",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt"
+    }
+  ]
+}

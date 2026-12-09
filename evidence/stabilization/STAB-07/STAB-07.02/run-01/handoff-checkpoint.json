@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-10T02:06:26.032158+07:00",
+  "step": "STAB-07.02",
+  "gate": "GATE-STAB-07-02",
+  "result": "Đạt",
+  "browserPassed": 33,
+  "pagesInspected": 12,
+  "wordSha256": "86799841a01c8aa2fdc93a8246db37d66c24a9798f8401b00022d528d00863a0",
+  "readyForChatDelivery": true,
+  "applicationBackendChanged": false,
+  "commitPushPerformed": false
+}

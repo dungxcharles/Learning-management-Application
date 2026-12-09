@@ -1,0 +1,342 @@
+{
+  "title": "STAB-06.04 / run-03 — Kiểm lại bằng trình duyệt và chốt STAB-06",
+  "intro": "Kết quả: 23/23 kiểm browser đạt, 4/4 file tải thật khớp SHA-256. STAB-06 đủ 4/4 GATE trong phạm vi thiết kế hợp đồng, migration và harness. Lượt này kiểm lại trên ứng dụng thật; không sửa mã nghiệp vụ.",
+  "metadata": "Codex | Bắt đầu 2026-12-10T01:02:17.142672+07:00 | Hoàn tất kiểm 2026-12-10T01:28:36.773561+07:00 (UTC+07:00) | feat/stabilization-navigation / 827bc51 | QA localhost:15190 → backend18090 → PostgreSQL15436.",
+  "sections": [
+    {
+      "heading": "1. Mục tiêu, yêu cầu và phạm vi",
+      "paragraphs": [
+        "Theo yêu cầu dùng browser kiểm lại rồi kết luận hoàn thành hay chưa. Phạm vi: đọc dữ liệu cũ sau migration, phân biệt điểm 0/chưa chấm, tải file, F5, đổi tài khoản và quyền truy cập của Teacher, Student trong/ngoài lớp và khách. Áp dụng GATE-STAB-06-01..04 theo plan; không cộng các quan sát browser thành AC mới.",
+        "Các mốc thiết kế 06.01 (9 mục), 06.02 (11 mục và 4 nhóm quyết định đã duyệt), migration/ORM và harness đã có kết quả cùng nguồn. Notifications producer/API/UI và DATA-02 toàn luồng thuộc STAB-10/11/12; giao diện Global/Stream thuộc STAB-08/09."
+      ]
+    },
+    {
+      "heading": "2. Hiện trạng trước kiểm",
+      "paragraphs": [
+        "Login trả 200, API chưa đăng nhập trả 401. Dùng origin localhost để tách phiên 127.0.0.1 của người dùng; viewport 1105×840. Fixture lớp STAB06 Source Contract, assignment2; s06_s1 có điểm0, s06_snew chưa chấm; s06_ta là Teacher, s06_sx chỉ thuộc lớp ngoài. Mật khẩu/JWT không đưa vào hồ sơ.",
+        "before.json ghi hai dòng bài nộp, bốn hash file, HEAD và diff trước kiểm; original-user-db-before.json ghi fingerprint11 bảng của DB người dùng. Ảnh Trước là trạng thái thật trước F5 hoặc trước mở URL ngoài quyền, không phải ảnh lỗi trước sửa."
+      ]
+    },
+    {
+      "heading": "3. Thực hiện và thay đổi",
+      "paragraphs": [
+        "Lần lượt đăng nhập S1 → đọc/tải/F5 → đăng xuất; SNEW → đọc/tải/F5 → đăng xuất; Teacher → View Submissions/F5/Documents/tải → đăng xuất; SX → lớp thuộc quyền/URL ngoài quyền/Go to Home → đăng xuất; khách → URL lớp riêng. Bốn lần tải dùng sự kiện download thật của browser, đọc bytes file đã tải và đối chiếu SHA-256.",
+        "Không sửa grade, feedback, bài nộp hoặc tài liệu; không áp lại migration/seed/reset. Chỉ thêm ảnh, log, báo cáo và cập nhật chỉ mục/CURRENT. Logout thay token_version của tài khoản fixture theo hợp đồng; dữ liệu nghiệp vụ vẫn giữ nguyên.",
+        "Ghi chú công cụ: ban đầu bộ chờ Teacher dùng nhãn thẻ lớp của Student nên không khớp; đã đọc đầy đủ cây UI và chọn nhãn thực có Created/Code của Teacher. Đây là điều chỉnh locator quan sát, không phải sửa ứng dụng hoặc bỏ qua kết quả lỗi nghiệp vụ."
+      ]
+    },
+    {
+      "heading": "4. Ảnh trước–sau và kết quả UI",
+      "paragraphs": [
+        "Cùng HEAD và fixture cho từng cặp. Browser được đặt viewport1105×840; hai ảnh S1 được công cụ lưu1090×829, các ảnh còn lại1105×840. Kích thước hai ảnh trong mỗi cặp khớp nhau; giữ nguyên ảnh gốc. Sau F5, ứng dụng về danh sách; đã bấm mở lại chi tiết/Submissions rồi mới đối chiếu. Ảnh Teacher ở vị trí cuộn ngang hiển thị điểm; nhận xét và trạng thái disabled được ghi trực tiếp trong AX/expected-actual đi kèm.",
+        "Các cặp dưới đây bao phủ S1, SNEW, Teacher và SX; ảnh cuối xác nhận khách. Không có thay đổi bố cục hoặc bugfix trong lượt này."
+      ],
+      "figures": [
+        {
+          "file": "before.jpg",
+          "caption": "Trước F5 — Student S1, điểm 0 và dữ liệu cũ. Ảnh gốc ghi lúc 2026-12-10T01:03:34+07:00; ảnh 1090×829 px; HEAD 827bc51."
+        },
+        {
+          "file": "after.jpg",
+          "caption": "Sau F5 và mở lại chi tiết — Student S1, dữ liệu giữ nguyên. Ảnh gốc ghi lúc 2026-12-10T01:08:44+07:00; ảnh 1090×829 px; HEAD 827bc51."
+        },
+        {
+          "file": "snew-before.jpg",
+          "caption": "Trước F5 — Student SNEW, bài chưa chấm và file riêng. Ảnh gốc ghi lúc 2026-12-10T01:09:31+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "snew-after.jpg",
+          "caption": "Sau F5 — Student SNEW vẫn chưa chấm, không lẫn điểm S1. Ảnh gốc ghi lúc 2026-12-10T01:16:45+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "teacher-before.jpg",
+          "caption": "Trước F5 — Teacher xem hai bài nộp, điểm 0 và ô chưa chấm. Ảnh gốc ghi lúc 2026-12-10T01:18:13+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "teacher-after.jpg",
+          "caption": "Sau F5 — Teacher mở lại Submissions, các giá trị giữ nguyên. Ảnh gốc ghi lúc 2026-12-10T01:18:14+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "outside-before.jpg",
+          "caption": "Trước mở URL trực tiếp — SX chỉ thấy lớp thuộc quyền. Ảnh gốc ghi lúc 2026-12-10T01:20:51+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "outside-after.jpg",
+          "caption": "Sau mở URL lớp ngoài quyền — 403 Access Forbidden. Ảnh gốc ghi lúc 2026-12-10T01:21:56+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        },
+        {
+          "file": "guest-login.jpg",
+          "caption": "Sau đăng xuất — khách mở URL lớp riêng được đưa tới Login. Ảnh gốc ghi lúc 2026-12-10T01:21:58+07:00; ảnh 1105×840 px; HEAD 827bc51."
+        }
+      ]
+    },
+    {
+      "heading": "5. Bảng kiểm và kết quả thực tế",
+      "paragraphs": [
+        "23 mục dưới đây đều đã thao tác trên browser, expected=actual; chi tiết gốc và timestamp giữ trong browser-results.json."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Mục / mã quan sát",
+            "Expected và Actual đã khớp",
+            "Kết quả"
+          ],
+          "widths": [
+            2,
+            3.9,
+            0.6
+          ],
+          "rows": [
+            [
+              "1. S1 đăng nhập\nS1-LOGIN",
+              "Student vào đúng lớp thử.",
+              "Đạt"
+            ],
+            [
+              "2. S1 đọc bài đã chấm\nS1-READ-ZERO-FEEDBACK-FILES",
+              "Điểm 0.00, nhận xét Giữ điểm 0, đề và bài nộp đúng.",
+              "Đạt"
+            ],
+            [
+              "3. S1 tải đề\nS1-DOWNLOAD-ATTACHMENT",
+              "Đề bài cũ.txt tải thật; SHA-256 khớp file gốc.",
+              "Đạt"
+            ],
+            [
+              "4. S1 F5\nS1-RELOAD-PRESERVES-DATA",
+              "Mở lại chi tiết: điểm 0, nhận xét và file giữ nguyên.",
+              "Đạt"
+            ],
+            [
+              "5. S1 tải bài nộp\nS1-DOWNLOAD-SUBMISSION",
+              "Bài điểm không.txt tải thật; SHA-256 khớp.",
+              "Đạt"
+            ],
+            [
+              "6. S1 đăng xuất\nS1-LOGOUT",
+              "Quay về Login.",
+              "Đạt"
+            ],
+            [
+              "7. SNEW đăng nhập\nSNEW-LOGIN",
+              "Vào bằng tài khoản Student chưa chấm.",
+              "Đạt"
+            ],
+            [
+              "8. SNEW và tách tài khoản\nSNEW-UNGRADED-AND-ACCOUNT-ISOLATION",
+              "Điểm là —, đúng Chưa chấm.txt; không hiện bài/điểm S1.",
+              "Đạt"
+            ],
+            [
+              "9. SNEW F5\nSNEW-RELOAD-PRESERVES-NULL",
+              "Điểm vẫn chưa chấm, file vẫn đúng.",
+              "Đạt"
+            ],
+            [
+              "10. SNEW tải bài nộp\nSNEW-DOWNLOAD-OWN-SUBMISSION",
+              "Chưa chấm.txt tải thật; SHA-256 khớp.",
+              "Đạt"
+            ],
+            [
+              "11. SNEW đăng xuất\nSNEW-LOGOUT",
+              "Quay về Login.",
+              "Đạt"
+            ],
+            [
+              "12. Teacher đăng nhập\nTEACHER-LOGIN",
+              "Có lớp và các thao tác Teacher.",
+              "Đạt"
+            ],
+            [
+              "13. Teacher đọc bài nộp\nTEACHER-ROWS-AND-VALUES",
+              "Hai Student: S1=0.00, SNEW=trống; nhận xét S1 đúng.",
+              "Đạt"
+            ],
+            [
+              "14. Teacher khóa Save Grade\nTEACHER-DOWNLOAD-GUARD",
+              "Cả hai nút lưu bị khóa trước khi tải bài tương ứng.",
+              "Đạt"
+            ],
+            [
+              "15. Teacher F5\nTEACHER-RELOAD-VALUES",
+              "Mở lại Submissions: 0.00 và ô trống vẫn phân biệt đúng.",
+              "Đạt"
+            ],
+            [
+              "16. Teacher đọc tài liệu\nTEACHER-DOCUMENT-READBACK",
+              "Documents hiện tài liệu đã có sau migration.",
+              "Đạt"
+            ],
+            [
+              "17. Teacher tải tài liệu\nTEACHER-DOWNLOAD-DOCUMENT",
+              "stab06-source.txt tải thật; SHA-256 khớp.",
+              "Đạt"
+            ],
+            [
+              "18. Teacher đăng xuất\nTEACHER-LOGOUT",
+              "Quay về Login.",
+              "Đạt"
+            ],
+            [
+              "19. Student ngoài lớp\nOUTSIDE-LOGIN-CLASS-LIST",
+              "Chỉ thấy lớp riêng; lớp Source Contract không hiện.",
+              "Đạt"
+            ],
+            [
+              "20. URL trực tiếp ngoài quyền\nOUTSIDE-DIRECT-CLASS-403",
+              "Đến /403, Access Forbidden; không lộ nội dung lớp.",
+              "Đạt"
+            ],
+            [
+              "21. 403 giữ phiên\nOUTSIDE-403-KEEPS-SESSION",
+              "Go to Home trở lại danh sách lớp của SX, không bị logout.",
+              "Đạt"
+            ],
+            [
+              "22. SX đăng xuất\nOUTSIDE-LOGOUT",
+              "Quay về Login.",
+              "Đạt"
+            ],
+            [
+              "23. Khách vào URL riêng\nGUEST-DIRECT-CLASS-LOGIN",
+              "Được chuyển tới Login, không thấy dữ liệu lớp.",
+              "Đạt"
+            ]
+          ]
+        },
+        {
+          "label": "Đối chiếu hồi quy và dữ liệu",
+          "headers": [
+            "Phép kiểm",
+            "Kết quả"
+          ],
+          "widths": [
+            2.1,
+            4.4
+          ],
+          "rows": [
+            [
+              "Nguồn/build để dùng lại hồi quy",
+              "173 file backend, 101 file frontend, 5 file schema/harness/hợp đồng và JAR khớp hash; diff app rỗng."
+            ],
+            [
+              "Hồi quy có sẵn, không chạy lại",
+              "Backend299/299; frontend69/69 và build; migration22/22; ORM/API21/21; composition6/6; SQL/restart/persistence60/60."
+            ],
+            [
+              "Dữ liệu sau browser",
+              "Hai bài nộp giữ điểm/feedback/tên file; bốn file storage giữ SHA; fingerprint11 bảng DB người dùng không đổi."
+            ],
+            [
+              "Tài nguyên cuối lượt",
+              "Bản thử15190/18090/15436 giữ chạy; bản người dùng15174/18080/5433 giữ nguyên. HTTPfrontend200 và APIunauth401 ở cả hai. QA đã logout/đóng tab/reset viewport."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "6. Kết luận, chặn và tiếp tục",
+      "paragraphs": [
+        "Chốt kỹ thuật: STAB-06 hoàn thành, đủ 4/4 GATE và lượt browser23/23 đạt. Không còn kiểm bắt buộc thiếu trong phạm vi STAB-06. Báo cáo Word của lượt này được render headless và kiểm từng trang trước khi bàn giao; kết quả/hash ở document-validation.json.",
+        "Toàn đợt vẫn29/59 kiểm theo plan và8/20AC sản phẩm; chưa nhận nghiệm thu Notifications/Global/Stream. Lượt này chưa triển khai STAB-07, chưa commit/push. Giữ tất cả lịch sử run cũ, file thử và dịch vụ cho người dùng test tay.",
+        "Next action: bàn giao kết luận và Word trong chat; chờ được giao STAB-07. Không yêu cầu người dùng duyệt lại các quyết định đã có."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "23 expected/actual và thời điểm thực tế",
+      "file": "browser-results.json"
+    },
+    {
+      "label": "Trước kiểm browser",
+      "file": "before.json"
+    },
+    {
+      "label": "Sau kiểm, dữ liệu và runtime",
+      "file": "after.json"
+    },
+    {
+      "label": "Chứng minh nguồn/build để dùng lại hồi quy",
+      "file": "reuse-proof.json"
+    },
+    {
+      "label": "Ảnh gốc: thời điểm, kích thước, hash",
+      "file": "image-manifest.json"
+    },
+    {
+      "label": "Tóm tắt thao tác browser",
+      "file": "browser-summary.json"
+    },
+    {
+      "label": "Tải thật: attachment",
+      "file": "download-attachment.json"
+    },
+    {
+      "label": "Tải thật: s1-submission",
+      "file": "download-s1-submission.json"
+    },
+    {
+      "label": "Tải thật: snew",
+      "file": "download-snew.json"
+    },
+    {
+      "label": "Tải thật: document",
+      "file": "download-document.json"
+    },
+    {
+      "label": "UI gốc s1-before.ax.txt",
+      "file": "s1-before.ax.txt"
+    },
+    {
+      "label": "UI gốc s1-reload.ax.txt",
+      "file": "s1-reload.ax.txt"
+    },
+    {
+      "label": "UI gốc snew-before.ax.txt",
+      "file": "snew-before.ax.txt"
+    },
+    {
+      "label": "UI gốc snew-after.ax.txt",
+      "file": "snew-after.ax.txt"
+    },
+    {
+      "label": "UI gốc teacher-before.ax.txt",
+      "file": "teacher-before.ax.txt"
+    },
+    {
+      "label": "UI gốc teacher-after.ax.txt",
+      "file": "teacher-after.ax.txt"
+    },
+    {
+      "label": "UI gốc outside-before.ax.txt",
+      "file": "outside-before.ax.txt"
+    },
+    {
+      "label": "UI gốc outside-after.ax.txt",
+      "file": "outside-after.ax.txt"
+    },
+    {
+      "label": "UI gốc guest-login.ax.txt",
+      "file": "guest-login.ax.txt"
+    },
+    {
+      "label": "06.03: hồi quy và migration đã đạt",
+      "file": "../../STAB-06.03/run-04/report.md"
+    },
+    {
+      "label": "06.04: 60 phép kiểm SQL/restart/persistence",
+      "file": "../run-02/report.md"
+    },
+    {
+      "label": "Bốn GATE đã kiểm",
+      "file": "../run-02/handoff-validation.json"
+    },
+    {
+      "label": "Plan và phạm vi STAB-06",
+      "file": "../../../../../plans/stabilization/03-du-lieu-api/stab-06-hop-dong-va-migration.md"
+    }
+  ]
+}

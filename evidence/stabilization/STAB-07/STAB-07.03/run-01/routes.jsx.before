@@ -1,0 +1,85 @@
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import { authService } from './services/authService.js'
+
+// Pages
+import WelcomePage from './pages/WelcomePage.jsx'
+import LoginPage from './pages/LoginPage.jsx'
+import RegisterPage from './pages/RegisterPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
+import ClassListPage from './pages/ClassListPage.jsx'
+import ClassDetailPage from './pages/ClassDetailPage.jsx'
+import PendingFeaturePage from './pages/PendingFeaturePage.jsx'
+import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
+import ForbiddenPage from './pages/ForbiddenPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import ConflictPage from './pages/ConflictPage.jsx'
+import NetworkErrorPage from './pages/NetworkErrorPage.jsx'
+import DemoStatesPage from './pages/DemoStatesPage.jsx'
+
+/**
+ * Route guards — ui-spec §5
+ */
+export function RequireAuth({ children }) {
+  const user = authService.getCurrentUser()
+  const location = useLocation()
+
+  if (!user) {
+    return <Navigate to="/login" state={{ from: location }} replace />
+  }
+
+  return children
+}
+
+export function RequireRole({ role, children }) {
+  const user = authService.getCurrentUser()
+  if (!user) {
+    return <Navigate to="/login" replace />
+  }
+  if (user.role !== role) {
+    return <Navigate to="/403" replace />
+  }
+  return children
+}
+
+/**
+ * Application Routes
+ */
+export default function AppRoutes() {
+  return (
+    <Routes>
+      {/* Public Pages */}
+      <Route path="/" element={<WelcomePage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/register" element={<RegisterPage />} />
+      <Route path="/401" element={<UnauthorizedPage />} />
+      <Route path="/403" element={<ForbiddenPage />} />
+      <Route path="/404" element={<NotFoundPage />} />
+      <Route path="/409" element={<ConflictPage />} />
+      <Route path="/network-error" element={<NetworkErrorPage />} />
+      <Route path="/demo-states" element={<DemoStatesPage />} />
+
+      {/* Authenticated Pages wrapped in Layout */}
+      <Route
+        element={
+          <RequireAuth>
+            <Layout />
+          </RequireAuth>
+        }
+      >
+        <Route path="/home" element={<Navigate to="/classes" replace />} />
+        <Route path="/classes" element={<ClassListPage />} />
+        <Route path="/classes/:id/*" element={<ClassDetailPage />} />
+        <Route path="/documents" element={<Navigate to="/classes" replace />} />
+        <Route path="/notifications" element={<PendingFeaturePage title="Notifications" />} />
+        <Route path="/quizzes" element={<PendingFeaturePage title="Quizzes" />} />
+        <Route path="/assignments" element={<PendingFeaturePage title="Assignments" />} />
+        <Route path="/results" element={<Navigate to="/classes" replace />} />
+        <Route path="/profile" element={<ProfilePage />} />
+      </Route>
+
+      {/* Catch-all */}
+      <Route path="*" element={<Navigate to="/404" replace />} />
+    </Routes>
+  )
+}

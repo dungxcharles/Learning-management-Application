@@ -1,0 +1,13 @@
+diff --git a/frontend/src/pages/ProfilePage.jsx b/frontend/src/pages/ProfilePage.jsx
+index 44693d8..e056262 100644
+--- a/frontend/src/pages/ProfilePage.jsx
++++ b/frontend/src/pages/ProfilePage.jsx
+@@ -30,7 +30,7 @@ export default function ProfilePage() {
+     if (currentUser?.displayName) {
+       setDisplayName(currentUser.displayName)
+     }
+-  }, [currentUser])
++  }, [currentUser?.id, currentUser?.displayName])
+ 
+   const handleUpdateProfile = async (e) => {
+     e.preventDefault()

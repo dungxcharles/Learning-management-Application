@@ -30,7 +30,7 @@ export default function ProfilePage() {
     if (currentUser?.displayName) {
       setDisplayName(currentUser.displayName)
     }
-  }, [currentUser])
+  }, [currentUser?.id, currentUser?.displayName])
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault()

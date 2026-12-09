@@ -1,0 +1,53 @@
+Browser tab: 6, Title: "STAB-06.04 — Before DB constraint/restart checks", URL: "http://127.0.0.1:15191/before04.html".
+0 AXWebArea STAB-06.04 — Before DB constraint/restart checks, URL: 127.0.0.1:15191/before04.html
+	1 heading STAB-06.04 — Before DB constraint/restart checks, Value: 1
+		2 text STAB-06.04 — Before DB constraint/restart checks
+	3 table
+		4 row
+			5 cell
+				6 text Check
+			7 cell
+				8 text Actual
+		9 row
+			10 cell
+				11 text Captured DB metadata at
+			12 cell
+				13 text 2026-12-10T00:37:00.882974+07:00
+		14 row
+			15 cell
+				16 text Owned container
+			17 cell
+				18 text learnclass-stab06-harness-final-20261209
+		19 row
+			20 cell
+				21 text Owned database
+			22 cell
+				23 text learnclass_stab06_harness_final_20261209
+		24 row
+			25 cell
+				26 text Loopback port
+			27 cell
+				28 text 15436
+		29 row
+			30 cell
+				31 text Canonical tables
+			32 cell
+				33 text 14
+		34 row
+			35 cell
+				36 text Cutoff before cases
+			37 cell
+				38 text None
+		39 row
+			40 cell
+				41 text Events / recipients before cases
+			42 cell
+				43 text 0 / 0
+		44 row
+			45 cell
+				46 text Users / classes / documents / submissions
+			47 cell
+				48 text 3|2|2|2
+	49 text Actual DB queries. Fresh constraint, restart and persistence checks have not run yet. Original application/database preserved.
+
+The focused UI element is 0 AXWebArea STAB-06.04 — Before DB constraint/restart checks, URL: 127.0.0.1:15191/before04.html

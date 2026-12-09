@@ -452,3 +452,28 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 - [Report](stabilization/STAB-05/STAB-05.04/run-02/report.md),[Word4trang/3ảnh](stabilization/STAB-05/STAB-05.04/run-02/report.docx),[kiểm4/4trang](stabilization/STAB-05/STAB-05.04/run-02/document-validation.json),[DB/file6/6](stabilization/STAB-05/STAB-05.04/run-02/after.json),[bàn giao](stabilization/STAB-05/STAB-05.04/run-02/handoff-validation.json). Word xử lý containerheadlesskhôngmạng,mọitrang cuối đãxem,khôngmởWord/desktop.
 - ChốtGATE05-04/task4/4 vàAC05/06; tổng25/59kiểm gồm tài liệu/setup,8/20AC sản phẩm. LỗiAPI500 khi request saiContent-Type làphát hiện thêm ởrun-01,chưa sửa backend;khôngtính500làPASSquyền. Preview chỉmodalmetadata,không chạyfullsuiteBE.
 - Runtime15174/18080/5433 vàDBUTF8 giữ chạy,khôngrestart/reset/schema. QA localhosttab2đãđóng sauảnhreload,viewportđãreset;tab127.0.0.1củangườidùngkhôngđụng. Khôngstage/commit/push. NextactionSTAB-06.01đốichiếuAPI/metadataPublish/DTO/danh sáchtoàncục;hợpđồngchungcầnchốt trướccode phụthuộc.
+
+
+## 2026-12-10T01:52:56.504362+07:00 — STAB-07.01
+
+Bàn giao shell theo specSTAB§3; [report](stabilization/STAB-07/STAB-07.01/run-01/report.md) và Word đã kiểm12trang. Kết quả UI/log cùng reportstabilization; chưa nghiệm thu nội dung toàncục/Notifications.
+
+
+## 2026-12-10T02:06:26.032158+07:00 — STAB-07.02
+
+Bàn giao shell theo specSTAB§3; [report](stabilization/STAB-07/STAB-07.02/run-01/report.md) và Word đã kiểm12trang. Kết quả UI/log cùng reportstabilization; chưa nghiệm thu nội dung toàncục/Notifications.
+
+
+## 2026-12-10T02:16:29.519507+07:00 — STAB-07.03 chưađạt
+
+[ReportlỗiProfile](stabilization/STAB-07/STAB-07.03/run-01/report.md):AccountMenuđãviết,Studentmenu/keyboardĐạt;SaveProfilegiữtêncũnênchưachốt03. Wordđãxem6/6trang; chờquyếtđịnhsửaProfile.
+
+
+## 2026-12-10T02:29:37.065146+07:00 — Profile07.03 đãsửa, GATEchờpassword
+
+[Run-02](stabilization/STAB-07/STAB-07.03/run-02/report.md):42/42browserchoTeacher/Student,header/tênlưu/F5vàmenu/logoutĐạt;Word10trangđãxem. Passwordrotationcònchờuser,07.04chưachạy;khôngghiđèlượt01Khôngđạt.
+
+
+## 2026-12-10T03:21:13.048895+07:00 — STAB-07 hoàn thành4/4 GATE
+
+[07.03 cuối](stabilization/STAB-07/STAB-07.03/run-02/report.md) đã xác minh đổi mật khẩu và kiểm49/49 browser,17/17 API,9/9 Auth/build; Word13/13 trang đã gửi trước04. [07.04](stabilization/STAB-07/STAB-07.04/run-01/report.md) đạt120/120 browser,37/37 API/dữ liệu,69/69 frontend/build; [Word 14/14 trang](stabilization/STAB-07/STAB-07.04/run-01/report.docx) đã kiểm headless. Shell bốn mục, menu header, Profile/tên/F5, switch account, quyền/tab/lớp và cache hiện có Đạt. Không source change trong04; tên thử khôi phục, lớp5 giữ, QA logout/tab đóng/viewport reset; giữ tab/server/dữ liệu người dùng. Nội dung global/Notifications/Stream thuộc task sau, không chốt toàn NAV-01/04. Chưa08/commit/push.

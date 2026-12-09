@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-10T02:16:56.238750+07:00",
+  "files": {
+    "frontend/src/components/AccountMenu.jsx": "d8bf155ed9f5259362a5bb4929257f409bbeceaf784e49eb533732b7f26e13d7",
+    "frontend/src/components/Layout.jsx": "58d70185946f1a120978553269ba024dc52adbe16c4e536373342e5a75939c7d",
+    "frontend/src/services/authService.js": "71e5e423f4573d62eaf3884f51c93c4984f7fcb392da3f066a662280148d1061",
+    "frontend/src/styles/app.css": "7ff3aa4a590f13708f4ccd67d8aefd6a729cb5a93ee949eba7d8c8a281f8ceba",
+    "frontend/src/pages/ProfilePage.jsx": "b283481a2e74972b1826f21d3594eb8601e08ecd31bd5d8a51cd4ab6e844fbfa",
+    "frontend/src/routes.jsx": "3e02c62779e2ef2bf45c8f2ef66ec901073f65cd7b3cc2a7bb4b7c882e9a959b",
+    "frontend/src/pages/PendingFeaturePage.jsx": "75cfe09af11599bd1ed090dd38260ba0a9f007f7f20c3c118381a5c45760cca8"
+  },
+  "profileFixApplied": false,
+  "gitDiffCheck": "PASS"
+}

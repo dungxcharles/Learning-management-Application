@@ -1,0 +1,63 @@
+{
+  "time": "2026-12-10T01:31:46.995779+07:00",
+  "task": "STAB-06",
+  "result": "STAB-06 hoàn thành trong phạm vi thiết kế/migration/harness; browser kiểm lại23/23 Đạt",
+  "gatesPassed": 4,
+  "gatesTotal": 4,
+  "sourceGate01ManualItems": 9,
+  "notificationGate02ManualItems": 11,
+  "approvedDesignGroups": 4,
+  "backendTests": 299,
+  "frontendTests": 69,
+  "frontendReusedSameSource": true,
+  "migrationChecks": 22,
+  "ormApiChecks": 21,
+  "compositionChecks": 6,
+  "browserReadbackAndReload": "PASS",
+  "gate04Automatic": {
+    "sql": 47,
+    "restart": 9,
+    "persistence": 4,
+    "passed": 60,
+    "total": 60
+  },
+  "wordReports": {
+    "06.03": {
+      "path": "../../STAB-06.03/run-04/report.docx",
+      "pagesInspected": 5,
+      "sha256": "d54122d0781df3c0607f6af3bce30bd4b1746cb9bd7af5cddbd9d85f01fdea3e"
+    },
+    "06.04": {
+      "path": "../run-02/report.docx",
+      "pagesInspected": 6,
+      "sha256": "0c48d92583146a4a6473b72693347ba92e102572c6cf5b080ab9964b8ef5a948"
+    },
+    "browserReview": {
+      "path": "report.docx",
+      "pagesInspected": 13,
+      "sha256": "394fc5ef124d5b4c6912a5f5d772cb65f09dff365c215e5280b018698e9f2bd1"
+    }
+  },
+  "step03WordHandoffBefore04": true,
+  "sourceApplicationChanged": false,
+  "userDataUnchanged": true,
+  "newProductAc": 0,
+  "totalPlanGates": {
+    "passed": 29,
+    "total": 59
+  },
+  "productAc": {
+    "passed": 8,
+    "total": 20
+  },
+  "STAB07Started": false,
+  "commitPushPerformed": false,
+  "notificationsProducerApiUiAcceptance": "Pending planned STAB10/11/12; not part of STAB06 acceptance",
+  "browserRun": "STAB-06.04/run-03",
+  "browserChecks": {
+    "passed": 23,
+    "total": 23,
+    "actualDownloadsShaMatched": 4
+  },
+  "manualTestServicesKeptRunning": true
+}

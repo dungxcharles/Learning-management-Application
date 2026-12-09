@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-10T03:06:12.216562+07:00",
+  "frontendSourceFilesMatched": 102,
+  "applicationChangesIn04": [],
+  "legacyTablesPreservedExceptDeclaredFixture": 14,
+  "originalUserTablesPreserved": 11,
+  "originalFilesShaMatched": 4,
+  "newFixtureClassId": 5,
+  "profileNamesRestored": true,
+  "apiAndIntegrityPassed": 37,
+  "apiAndIntegrityTotal": 37,
+  "testCount": 69,
+  "testFailures": 0,
+  "testSkipped": 0,
+  "build": "PASS",
+  "backendSuiteRerun": false,
+  "notificationsGlobalStreamProductAcceptance": "Pending planned08/09/10/11/12; only shell accepted here"
+}

@@ -1,0 +1,53 @@
+Browser tab: 9, Title: "STAB07 Shell Regression — LearnClass", URL: "http://localhost:15190/classes/5/members".
+1 AXWebArea STAB07 Shell Regression — LearnClass, URL: localhost:15190/classes/5/members
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		31 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			32 text STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+			33 text Teacher
+		13 container
+			14 button Go back
+			15 heading STAB07 Shell Regression, Value: 1
+				16 text STAB07 Shell Regression
+			17 text Join Code: J649XQ
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selected, settable, boolean) Members, Value: 1
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			34 heading Members (1), Value: 2
+				35 text Members  ( 1 )
+			36 text Roster of students enrolled in this class.
+			37 table
+				38 row
+					39 cell
+						40 text Student
+					41 cell
+						42 text Username
+					43 cell
+						44 text Joined at
+					45 cell
+						46 text Actions
+				47 row
+					48 cell
+						49 text SD STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX
+					50 cell
+						51 text s07_student_20261210
+					52 cell
+						53 text Dec 10, 2026
+					54 cell
+						55 button Remove
+
+The focused UI element is 27 tab (selected, settable, boolean) Members, Value: 1

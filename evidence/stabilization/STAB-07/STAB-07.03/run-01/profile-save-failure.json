@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-09T19:11:56.626Z",
+  "expectedDisplayName": "STAB07 Student Updated",
+  "actualInputValue": "STAB07 Student",
+  "actualHeaderText": "SS\nSTAB07 Student\nStudent",
+  "gate": "GATE-STAB-07-03",
+  "case": "TC-STAB-NAV-03",
+  "state": "Không đạt; stop before further implementation or step04",
+  "passwordChangeTest": "Chưa chạy",
+  "logoutAndOldJwtTest": "Chưa chạy"
+}

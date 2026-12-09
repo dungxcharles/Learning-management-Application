@@ -1,0 +1,38 @@
+Browser tab: 9, Title: "Profile — LearnClass", URL: "http://localhost:15190/profile".
+1 AXWebArea Profile — LearnClass, URL: localhost:15190/profile
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		32 container
+			33 pop up button (expanded) Description: Account menu, Secondary Actions: Collapse
+				34 text STAB07 Student Updated
+				35 text Student
+			36 menu Description: Account actions, ID: account-actions
+				37 View profile
+				38 Sign out
+		13 container
+			14 button Go back
+			15 heading My Profile, Value: 1
+				16 text My Profile
+			17 heading Account Details, Value: 2
+				18 text Account Details
+			19 text Username s07_student_20261210 Role Student
+			20 text Display Name
+			21 text field (settable) Display Name, Value: STAB07 Student Updated, ID: prof-displayName
+			22 button Save Profile
+			23 heading Change Password, Value: 2
+				24 text Change Password
+			25 text Current Password
+			26 text field (settable) Current Password
+			27 text New Password
+			28 text field (settable) New Password
+			29 text Confirm Password
+			30 text field (settable) Confirm Password
+			31 button Change Password
+
+The focused UI element is 37 View profile

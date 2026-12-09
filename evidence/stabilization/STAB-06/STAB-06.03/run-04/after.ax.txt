@@ -1,0 +1,60 @@
+Browser tab: 5, Title: "STAB06 migration verified", URL: "http://127.0.0.1:15191/after03.html".
+0 AXWebArea STAB06 migration verified, URL: 127.0.0.1:15191/after03.html
+	1 heading STAB-06.03 — Actual verification results, Value: 1
+		2 text STAB-06.03 — Actual verification results
+	3 text 2026-12-09T22:01:47.812788+07:00
+	4 table
+		5 row
+			6 cell
+				7 text Check
+			8 cell
+				9 text Expected / actual
+			10 cell
+				11 text Result
+		12 row
+			13 cell
+				14 text Backend hồi quy
+			15 cell
+				16 text 299/299, 0 lỗi, 0 skipped; clean verify/build thành công
+			17 cell
+				18 text Đạt
+		19 row
+			20 cell
+				21 text Frontend hồi quy
+			22 cell
+				23 text 69/69 và build; dùng lại cùng mã nguồn từ run-03
+			24 cell
+				25 text Đạt
+		26 row
+			27 cell
+				28 text Migration sạch/legacy
+			29 cell
+				30 text 22/22, 14 bảng; dữ liệu/quan hệ/4 file giữ nguyên
+			31 cell
+				32 text Đạt
+		33 row
+			34 cell
+				35 text ORM/API sau migrate
+			36 cell
+				37 text 21/21; 2 backend validate, quyền403 và file SHA khớp
+			38 cell
+				39 text Đạt
+		40 row
+			41 cell
+				42 text Đọc nguồn C=0/1/2
+			43 cell
+				44 text 6/6 phép đo; đúng1+C request; chưa là trang global mới
+			45 cell
+				46 text Đạt
+		47 row
+			48 cell
+				49 text Browser Student
+			50 cell
+				51 text Điểm0/feedback/file đúng sau tải lại và mở lại bài
+			52 cell
+				53 text Đạt
+	54 text Owned DBs: clean / legacy migrated to14tables. Legacy rows, relationships and4files preserved.
+	55 text Final console print had an encoding error after22checks; original exit recorded separately. No migration replay.
+	56 text STAB-06.04 recheck still pending. No STAB-07.
+
+The focused UI element is 0 AXWebArea STAB06 migration verified, URL: 127.0.0.1:15191/after03.html

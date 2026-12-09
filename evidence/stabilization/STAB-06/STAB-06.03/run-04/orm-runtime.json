@@ -1,0 +1,20 @@
+{
+  "runtimes": [
+    {
+      "pid": 22940,
+      "port": 18091,
+      "db": "learnclass_stab06_clean_final_20261209",
+      "log": "clean-after-migration-runtime.log",
+      "ormValidate": true
+    },
+    {
+      "pid": 35896,
+      "port": 18090,
+      "db": "learnclass_stab06_legacy_final_20261209",
+      "log": "legacy-after-migration-runtime.log",
+      "ormValidate": true
+    }
+  ],
+  "jarSha256": "0e9e83960971bb96ca8dabaa61dce9178c79b29f726fa8a8cacf0684a29caf84",
+  "fixtureOnly": true
+}

@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-10T01:28:36.773561+07:00",
+  "backendSourceFilesMatched": 173,
+  "frontendSourceFilesMatched": 101,
+  "schemaHarnessContractFilesMatched": 5,
+  "runtimeJarSha256": "0e9e83960971bb96ca8dabaa61dce9178c79b29f726fa8a8cacf0684a29caf84",
+  "historicalResultsReusedNotRerun": {
+    "backend": 299,
+    "frontend": 69,
+    "migration": 22,
+    "ormApi": 21,
+    "composition": 6,
+    "sqlRestartPersistence": 60
+  },
+  "newActualBrowserChecks": 23,
+  "newActualBrowserDownloads": 4,
+  "sourceApplicationDiff": ""
+}

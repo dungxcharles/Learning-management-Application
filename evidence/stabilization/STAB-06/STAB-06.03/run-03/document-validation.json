@@ -1,0 +1,35 @@
+{
+  "validatedAt": "2026-12-09T21:44:12.593621+07:00",
+  "docxSha256": "2bcdd1cab583a33404a0a815da253739d437520e5858134b8f2af5186cd42e0a",
+  "pdfSha256": "f296e6ead608bd427ef41a93bf9a4a35b6f96dfbe883bfc60fc68e438da6bd84",
+  "pageCount": 4,
+  "pagesInspected": 4,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "70e144fc0ce253cd392063817d1185a48ff65942cc2579f70eaffe96d9d1d864",
+      "result": "Đã xem toàn trang bản cuối, chữ/bảng/ảnh đọc được; không tràn hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "2bfecba4ee77800b608c4c32f4678188583c3614d91a9e7cb525b7a65ad2868f",
+      "result": "Đã xem toàn trang bản cuối, chữ/bảng/ảnh đọc được; không tràn hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "af2c79bd6833803ace7de384a4c0be86bdf1bdb38015febb27abb4dd75840a9b",
+      "result": "Đã xem toàn trang bản cuối, chữ/bảng/ảnh đọc được; không tràn hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "fdc8832c8d2258983915510e0b0322ab2069e14b339a6a5f0eae02dd9c1c5fcd",
+      "result": "Đã xem toàn trang bản cuối, chữ/bảng/ảnh đọc được; không tràn hoặc trang trắng"
+    }
+  ],
+  "renderer": "Pinned LibreOffice headless Docker, network none, readonly input/fonts; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "embeddedOriginalImages": 2,
+  "linksChecked": 7,
+  "secretScan": "PASS",
+  "result": "Đạt chất lượng tài liệu; lượt kiểm kỹ thuật chưa chốt do build bị chặn"
+}

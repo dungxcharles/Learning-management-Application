@@ -1,0 +1,7 @@
+{
+  "initialProbe": "Used AX diff after unchanged page; returned no-change text instead of complete tree",
+  "initialProbeAccepted": false,
+  "recovery": "Requested full AX state with disableDiffing; preserved observed expectation and application unchanged",
+  "guessedDialogWait": "Not used for acceptance; actual UI is inline detail, then observed My Submission heading",
+  "applicationChanged": false
+}

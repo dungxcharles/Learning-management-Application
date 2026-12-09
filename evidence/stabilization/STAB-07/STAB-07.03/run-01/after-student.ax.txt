@@ -1,0 +1,25 @@
+Browser tab: 9, Title: "Classes — LearnClass", URL: "http://localhost:15190/classes".
+1 AXWebArea Classes — LearnClass, URL: localhost:15190/classes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		19 container
+			20 pop up button (expanded) Description: Account menu, Secondary Actions: Collapse
+				21 text STAB07 Student
+				22 text Student
+			23 menu Description: Account actions, ID: account-actions
+				24 View profile
+				25 Sign out
+		13 container
+			14 heading My Classes, Value: 1
+				15 text My Classes
+			16 button Join Class
+			17 text You have not joined any classes yet.
+			18 button Join Class
+
+The focused UI element is 24 View profile

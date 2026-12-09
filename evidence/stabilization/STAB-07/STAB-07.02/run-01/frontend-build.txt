@@ -1,0 +1,13 @@
+
+> learnclass-frontend@0.1.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 177 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.55 kB │ gzip:   0.36 kB
+dist/assets/index-MHvOyhEy.css   25.46 kB │ gzip:   4.99 kB
+dist/assets/index-DQZBdIAX.js   477.65 kB │ gzip: 136.62 kB
+✓ built in 1.36s

@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-10T01:31:46.995779+07:00",
+  "newReportLinksChecked": 36,
+  "missingLinks": [],
+  "docxHashStillMatchesInspectedCopy": true,
+  "pagesInspected": 13,
+  "browserPassed": 23,
+  "browserTotal": 23,
+  "actualDownloadsMatched": 4,
+  "gatesPassed": 4,
+  "gatesTotal": 4,
+  "STAB07Started": false,
+  "commitPushPerformed": false,
+  "manualTestServicesKeptRunning": true,
+  "gitDiffCheck": "PASS"
+}

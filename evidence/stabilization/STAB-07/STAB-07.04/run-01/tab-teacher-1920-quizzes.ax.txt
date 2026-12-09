@@ -1,0 +1,35 @@
+Browser tab: 9, Title: "STAB07 Shell Regression — LearnClass", URL: "http://localhost:15190/classes/5/quizzes".
+1 AXWebArea STAB07 Shell Regression — LearnClass, URL: localhost:15190/classes/5/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		31 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			32 text STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+			33 text Teacher
+		13 container
+			14 button Go back
+			15 heading STAB07 Shell Regression, Value: 1
+				16 text STAB07 Shell Regression
+			17 text Join Code: J649XQ
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selected, settable, boolean) Quizzes, Value: 1
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			34 heading Quizzes, Value: 1
+				35 text Quizzes
+			36 button Create Quiz
+			37 text No quizzes created yet.
+
+The focused UI element is 25 tab (selected, settable, boolean) Quizzes, Value: 1

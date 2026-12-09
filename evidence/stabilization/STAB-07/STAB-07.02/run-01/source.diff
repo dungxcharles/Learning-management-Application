@@ -1,0 +1,34 @@
+diff --git a/frontend/src/routes.jsx b/frontend/src/routes.jsx
+index 3ae54bc..39ec228 100644
+--- a/frontend/src/routes.jsx
++++ b/frontend/src/routes.jsx
+@@ -9,10 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
+ import ProfilePage from './pages/ProfilePage.jsx'
+ import ClassListPage from './pages/ClassListPage.jsx'
+ import ClassDetailPage from './pages/ClassDetailPage.jsx'
+-import HomePage from './pages/HomePage.jsx'
+-import OverviewDocumentsPage from './pages/OverviewDocumentsPage.jsx'
+-import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
+-import ResultsPage from './pages/ResultsPage.jsx'
++import PendingFeaturePage from './pages/PendingFeaturePage.jsx'
+ import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
+ import ForbiddenPage from './pages/ForbiddenPage.jsx'
+ import NotFoundPage from './pages/NotFoundPage.jsx'
+@@ -70,12 +67,14 @@ export default function AppRoutes() {
+           </RequireAuth>
+         }
+       >
+-        <Route path="/home" element={<HomePage />} />
++        <Route path="/home" element={<Navigate to="/classes" replace />} />
+         <Route path="/classes" element={<ClassListPage />} />
+         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
+-        <Route path="/documents" element={<OverviewDocumentsPage />} />
+-        <Route path="/quizzes" element={<OverviewQuizzesPage />} />
+-        <Route path="/results" element={<ResultsPage />} />
++        <Route path="/documents" element={<Navigate to="/classes" replace />} />
++        <Route path="/notifications" element={<PendingFeaturePage title="Notifications" />} />
++        <Route path="/quizzes" element={<PendingFeaturePage title="Quizzes" />} />
++        <Route path="/assignments" element={<PendingFeaturePage title="Assignments" />} />
++        <Route path="/results" element={<Navigate to="/classes" replace />} />
+         <Route path="/profile" element={<ProfilePage />} />
+       </Route>

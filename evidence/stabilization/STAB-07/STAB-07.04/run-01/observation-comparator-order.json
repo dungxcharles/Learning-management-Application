@@ -1,0 +1,66 @@
+{
+  "originalProbe": {
+    "checks": [
+      {
+        "id": "teacher-768-before",
+        "expected": {
+          "width": 768,
+          "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+          "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+          "nav": [
+            "Notifications",
+            "Classes",
+            "Quizzes",
+            "Assignments"
+          ],
+          "active": [
+            "Classes"
+          ],
+          "noFooter": true,
+          "headerTriggers": [
+            "Account menu"
+          ],
+          "noRootOverflow": true,
+          "menuItems": [
+            "View profile",
+            "Sign out"
+          ],
+          "menuInViewport": true,
+          "selectedTabs": [
+            "Documents"
+          ]
+        },
+        "actual": {
+          "active": [
+            "Classes"
+          ],
+          "headerTriggers": [
+            "Account menu"
+          ],
+          "menuInViewport": true,
+          "menuItems": [
+            "View profile",
+            "Sign out"
+          ],
+          "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+          "nav": [
+            "Notifications",
+            "Classes",
+            "Quizzes",
+            "Assignments"
+          ],
+          "noFooter": true,
+          "noRootOverflow": true,
+          "selectedTabs": [
+            "Documents"
+          ],
+          "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+          "width": 768
+        },
+        "result": "Không đạt",
+        "time": "2026-12-09T19:56:56.087Z"
+      }
+    ]
+  },
+  "reason": "Initial tool compared JSON string key order. Browser returned the same object keys/values in alphabetical order. No application mismatch; preserve probe and compare object values recursively with sorted keys, keeping array order unchanged."
+}

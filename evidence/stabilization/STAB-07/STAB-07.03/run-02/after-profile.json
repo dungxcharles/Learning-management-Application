@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-10T02:24:31.307104+07:00",
+  "approvedFixApplied": true,
+  "profileSha256": "1d59cbae60a4d79ef99bcd3393f63bc1bda6d15269b5af2b87c756faad9f26db",
+  "apiPassed": 10,
+  "apiTotal": 10,
+  "uiPassed": 42,
+  "passwordChangePerformed": false,
+  "prePasswordTokenConfirmedValid": true,
+  "oldLogoutTokensRejectedForBothRoles": true,
+  "sourceBackendChanged": false
+}

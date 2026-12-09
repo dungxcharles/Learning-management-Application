@@ -1,0 +1,249 @@
+{
+  "title": "STAB-07.03 — Profile, menu tài khoản và đăng xuất",
+  "intro": "GATE-STAB-07-03 đạt: 49/49 kiểm browser, 17/17 kiểm API, 9/9 Auth và build thành công. Teacher/Student lưu tên mới đúng; menu dùng được bằng chuột và bàn phím. Sau khi người dùng đổi mật khẩu thử, token trước đổi và mật khẩu cũ bị từ chối; mật khẩu mới, phiên trình duyệt và đăng nhập lại đều đúng.",
+  "metadata": "Codex; nhánh feat/stabilization-navigation, HEAD 827bc51 và diff local. Bắt đầu 2026-12-10T02:19:39.697621+07:00; hoàn tất kiểm 2026-12-10T02:43:10.590468+07:00. Môi trường: localhost15190, backend18090, DB thử15436.",
+  "sections": [
+    {
+      "heading": "1. Mục tiêu và phạm vi",
+      "paragraphs": [
+        "Thực hiện GATE-STAB-07-03 theo TC-STAB-NAV-03 và phần phiên hiện có của NAV-04. Người dùng đã đồng ý sửa lỗi Profile ở run-01. Phạm vi gồm menu tài khoản, Profile/password, đăng xuất, token cũ và đổi tài khoản; giữ hợp đồng API và quyền hiện có."
+      ]
+    },
+    {
+      "heading": "2. Hiện trạng trước sửa",
+      "paragraphs": [
+        "Giữ nguyên run-01 Không đạt để đối chiếu. Đầu run-02, app trả 200/API unauth trả 401; Teacher id8 và Student id9 vẫn có tên cũ. Đã chụp Profile trước patch, lưu nguồn và quyết định được duyệt.",
+        "Nguyên nhân: getCurrentUser tạo object JSON mới ở mỗi render; effect Profile phụ thuộc object đó nên trả ô tên về cache cũ trong lúc nhập. Hai tài khoản đều là fixture riêng trên DB thử; mật khẩu/JWT giữ ngoài repository."
+      ]
+    },
+    {
+      "heading": "3. Thay đổi và kiểm lại",
+      "paragraphs": [
+        "Chỉ áp bản sửa đã duyệt tại ProfilePage.jsx: thay dependency currentUser bằng currentUser?.id và currentUser?.displayName. Việc tạo object mới với cùng dữ liệu không còn reset ô đang nhập; form vẫn đồng bộ khi người dùng hoặc tên đã lưu thay đổi.",
+        "Cả hai vai trò đã được kiểm nhập tên, Save Profile, cập nhật header ngay, F5, menu chuột/keyboard, Arrow/Home/End, Tab, Escape và trả focus. Teacher đăng xuất bằng bàn phím; Student bằng chuột. Đổi tài khoản theo cả hai chiều không lẫn dữ liệu.",
+        "Lần trả điều khiển đầu chưa ghi nhận đổi mật khẩu; quan sát 200/401/200 được giữ riêng, không nhận PASS. Sau lần tiếp theo, server xác nhận đổi thành công: token trước đổi401, mật khẩu cũ401 và mật khẩu mới200. Người dùng tự nhập và gửi thao tác đổi mật khẩu; agent chỉ kiểm sau đó.",
+        "Browser sau đổi: ba ô password đã xóa, Profile đúng người dùng, F5 giữ phiên, Classes gọi API được, Sign out về Login và đăng nhập lại bằng mật khẩu mới thành công. Token của phiên mới cũng bị401 sau Sign out. Không đổi backend, quyền hoặc quy tắc mật khẩu."
+      ]
+    },
+    {
+      "heading": "4. Ảnh và kết quả trước–sau",
+      "paragraphs": [
+        "Các cặp Profile dùng cùng fixture và kích thước ảnh gốc. Ảnh sau Save và sau đổi mật khẩu có log expected/actual riêng; ảnh không thay bằng chứng API/token. Ảnh sau đổi mật khẩu cùng kích thước được chụp sau khi đăng nhập lại để đối chiếu trạng thái hoàn tất."
+      ],
+      "figures": [
+        {
+          "file": "before-teacher-profile.jpg",
+          "caption": "Trước sửa — ProfileTeacher giữ tên cũ. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:20:15+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "after-teacher-profile.jpg",
+          "caption": "Sau sửa vàSaveProfile — Teacher lưu tên mới, header cập nhật ngay; F5 đã kiểm giữ đúng. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:21:30+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "before-student-profile.jpg",
+          "caption": "Trước sửa — ProfileStudent giữ tên cũ. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:20:12+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "after-student-profile.jpg",
+          "caption": "Sau sửa vàSaveProfile — Student lưu tên mới, header cập nhật ngay; F5 đã kiểm giữ đúng. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:22:43+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "after-teacher-menu.jpg",
+          "caption": "Teacher — menu chỉViewprofile/Signout; keyboard/Tab/Escape vàfocus đã kiểm. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:22:05+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "after-student-menu.jpg",
+          "caption": "Student — menu cùng hai mục; Signout bằngchuột đã kiểm. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:22:44+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "after-student-logout.jpg",
+          "caption": "SauSignout — quay vềLogin; JWTcũ của cảhaiUser đã bịservertừ chối401. Ảnh gốc1105×840px, ghi lúc2026-12-10T02:22:47+07:00; cùngfixturecho từngcặp."
+        },
+        {
+          "file": "ready-password-form.jpg",
+          "caption": "Trước thao tác đổi mật khẩu — Teacher fixture, tên mới đã lưu. Ảnh gốc 1090×829px, ghi lúc 2026-12-10T02:23:24+07:00."
+        },
+        {
+          "file": "after-password-matched-view.jpg",
+          "caption": "Sau đổi mật khẩu và đăng nhập lại — Profile đúng Teacher, form password trống; API đã xác nhận xoay token. Ảnh gốc 1090×829px, ghi lúc 2026-12-10T02:42:14+07:00."
+        },
+        {
+          "file": "after-password-relogin.jpg",
+          "caption": "Đăng nhập lại bằng mật khẩu mới — đúng Teacher và tên đã lưu. Ảnh gốc 1090×829px, ghi lúc 2026-12-10T02:39:46+07:00."
+        }
+      ]
+    },
+    {
+      "heading": "5. Kiểm thử và kết quả",
+      "tables": [
+        {
+          "headers": [
+            "Nhóm kiểm",
+            "Expected và Actual",
+            "Đạt"
+          ],
+          "widths": [
+            1.8,
+            4.05,
+            0.65
+          ],
+          "rows": [
+            [
+              "Teacher Profile",
+              "Nhập/Save/header/F5 và form password đúng.",
+              "5/5"
+            ],
+            [
+              "Teacher menu, Sign out",
+              "Hai mục, keyboard/Tab/Escape/focus, Profile và Sign out về Login.",
+              "14/14"
+            ],
+            [
+              "Student Profile và đổi tài khoản",
+              "Đúng Student, không còn Teacher; lưu tên/header/F5 đúng.",
+              "7/7"
+            ],
+            [
+              "Student menu, Sign out",
+              "Hai mục/keyboard đúng; Sign out bằng chuột.",
+              "14/14"
+            ],
+            [
+              "Guard và trở lại Teacher",
+              "Logged out mở Profile về Login; Teacher không lẫn Student.",
+              "2/2"
+            ],
+            [
+              "Browser sau đổi mật khẩu",
+              "Form xóa; Profile/F5/Classes API đúng; Sign out và đăng nhập mật khẩu mới thành công.",
+              "7/7"
+            ],
+            [
+              "API độc lập",
+              "10 kiểm tên/token logout trước đó và7 kiểm password/rotation/phiên mới.",
+              "17/17"
+            ],
+            [
+              "Auth và build",
+              "9 test Auth,0fail/skip; build thành công; diff sạch.",
+              "Đạt"
+            ]
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Tổng browser49/49 và API17/17 đều Đạt, không có fail/skipped trong tập kiểm bắt buộc của bước03. Auth9/9 và build được giữ theo đúng nguồn đã sửa; nguồn sau đó không đổi. Không chạy full backend vì backend không đổi. Full frontend và hồi quy shell tiếp tục ở bước04."
+      ]
+    },
+    {
+      "heading": "6. Kết luận và bước tiếp theo",
+      "paragraphs": [
+        "GATE-STAB-07-03 đủ kiểm và được bàn giao bằng Word đã render/xem từng trang. Task07 đạt3/4 GATE, toàn đợt32/59 GATE; số AC sản phẩm giữ8/20 cho đến khi chốt hồi quy task. Không nhận NAV-01/04 tích hợp toàn cục trước các bước08/11/12.",
+        "Giữ run-01 Không đạt và bản Word checkpoint chờ password trong cùng run-02. Lượt02 đã tiếp tục sau thao tác người dùng và hoàn tất kiểm, không ghi đè lịch sử lỗi hoặc giả định rằng lần trả điều khiển đầu đã đổi mật khẩu.",
+        "Giữ dịch vụ thử15190/18090/15436 và dịch vụ người dùng15174/18080/5433; không reset DB, xóa dữ liệu hoặc commit/push. Next action: gửi Word cuối03 trong chat, sau đó bắt đầu07.04 trong phạm vi đã giao."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Quyết định sửa đã được duyệt",
+      "file": "approval.json"
+    },
+    {
+      "label": "Expected GATE03 và phần còn thiếu",
+      "file": "../../../../../docs/tests/stabilization/04-dieu-huong/stab-07-sidebar-tai-khoan.md"
+    },
+    {
+      "label": "49 expected/actual browser",
+      "file": "browser-results.json"
+    },
+    {
+      "label": "17 expected/actual API, JWT cũ và tên server",
+      "file": "api-results.json"
+    },
+    {
+      "label": "Auth9/9 thực tế",
+      "file": "auth-tests.txt"
+    },
+    {
+      "label": "Build thực tế",
+      "file": "frontend-build.txt"
+    },
+    {
+      "label": "Bản sửaProfile một dòng",
+      "file": "profile-fix.diff"
+    },
+    {
+      "label": "Nguồn vàUser trước sửa",
+      "file": "before.json"
+    },
+    {
+      "label": "Kết quả sau sửaProfile",
+      "file": "after-profile.json"
+    },
+    {
+      "label": "Ảnhgốc/hash/kích thước",
+      "file": "image-manifest.json"
+    },
+    {
+      "label": "Form Teacher trước thao tác đổi mật khẩu",
+      "file": "ready-password-form.jpg"
+    },
+    {
+      "label": "Lượt01Khôngđạt giữ lịch sử",
+      "file": "../run-01/report.md"
+    },
+    {
+      "label": "UIgốc after-student-logout.ax",
+      "file": "after-student-logout.ax.txt"
+    },
+    {
+      "label": "UIgốc after-student-menu.ax",
+      "file": "after-student-menu.ax.txt"
+    },
+    {
+      "label": "UIgốc after-student-profile.ax",
+      "file": "after-student-profile.ax.txt"
+    },
+    {
+      "label": "UIgốc after-teacher-logout.ax",
+      "file": "after-teacher-logout.ax.txt"
+    },
+    {
+      "label": "UIgốc after-teacher-menu.ax",
+      "file": "after-teacher-menu.ax.txt"
+    },
+    {
+      "label": "UIgốc after-teacher-profile.ax",
+      "file": "after-teacher-profile.ax.txt"
+    },
+    {
+      "label": "UIgốc before-student-profile.ax",
+      "file": "before-student-profile.ax.txt"
+    },
+    {
+      "label": "UIgốc before-teacher-profile.ax",
+      "file": "before-teacher-profile.ax.txt"
+    },
+    {
+      "label": "UIgốc ready-password-form.ax",
+      "file": "ready-password-form.ax.txt"
+    },
+    {
+      "label": "Lần trả điều khiển đầu, password chưa đổi",
+      "file": "password-action-observed.json"
+    },
+    {
+      "label": "Lần sau xác nhận password đã đổi",
+      "file": "password-action-observed-02.json"
+    },
+    {
+      "label": "Browser cuối49/49",
+      "file": "browser-summary-final.json"
+    },
+    {
+      "label": "Word checkpoint trước đổi mật khẩu, giữ lịch sử",
+      "file": "report-awaiting-password.docx"
+    }
+  ]
+}

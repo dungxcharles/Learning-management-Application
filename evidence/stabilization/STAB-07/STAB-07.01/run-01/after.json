@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-10T01:51:09.582590+07:00",
+  "files": {
+    "components/Layout.jsx": "2779d6c7e1a31414a03a0bc74629c939b8462871802071cc83c8ac97e6c44520",
+    "routes.jsx": "b5a457d4bf979f2c25d391d567b91423ef80e9a8af9c93b123d1f2be826ea481",
+    "pages/PendingFeaturePage.jsx": "75cfe09af11599bd1ed090dd38260ba0a9f007f7f20c3c118381a5c45760cca8"
+  },
+  "browserPassed": 51,
+  "browserTotal": 51,
+  "frontendBuild": "PASS",
+  "gitDiffCheck": "PASS",
+  "backendChanged": false,
+  "businessDataEdits": false,
+  "pendingGlobalRoutesNotProductAcceptance": true
+}

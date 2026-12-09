@@ -1,0 +1,17 @@
+{
+  "passed": 119,
+  "total": 119,
+  "viewports": [
+    768,
+    1105,
+    1920
+  ],
+  "roles": [
+    "Teacher8",
+    "Student9",
+    "Guest"
+  ],
+  "profileNameLength": 100,
+  "classesPreserved": true,
+  "codeChangesDuring04": false
+}

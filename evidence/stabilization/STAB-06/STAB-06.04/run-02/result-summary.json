@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-10T00:42:10.554302+07:00",
+  "sql": 47,
+  "restart": 9,
+  "persistence": 4,
+  "passed": 60,
+  "total": 60,
+  "snapshotUnchanged": true,
+  "events": 9,
+  "recipients": 11,
+  "read": 1,
+  "originalUserDatabaseUnchanged": true,
+  "newProductAc": 0,
+  "scope": "Schema / real DB transactions and persistence only; Notifications runtime remains10/11/12"
+}

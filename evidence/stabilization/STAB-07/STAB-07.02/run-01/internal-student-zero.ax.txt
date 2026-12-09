@@ -1,0 +1,40 @@
+Browser tab: 9, Title: "STAB06 Source Contract — LearnClass", URL: "http://localhost:15190/classes/1/assignments".
+1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 button Go back
+			13 heading STAB06 Source Contract, Value: 1
+				14 text STAB06 Source Contract
+			15 button Leave Class
+			16 tab group
+				17 tab (selectable, settable, boolean) Stream, Value: 0
+				18 tab (selectable, settable, boolean) Documents, Value: 0
+				19 tab (selectable, settable, boolean) Quizzes, Value: 0
+				20 tab (selected, settable, boolean) Assignments, Value: 1
+			23 button Go back
+			21 heading STAB06 Assignment published — Lớp học cũ, Value: 1
+				22 text STAB06 Assignment published — Lớp học cũ
+			24 text Graded Deadline :  09/12/2026 17:59 GMT+7
+			25 heading Instructions, Value: 3
+				26 text Instructions
+			27 text Use the real API.
+			28 heading Attachment, Value: 3
+				29 text Attachment
+			30 text Đề bài cũ.txt
+			31 button Description: Download Đề bài cũ.txt, Help: Download
+			32 text Score (0–10) :  0.00  / 10 Feedback :  Giữ điểm 0
+			33 heading My Submission, Value: 3
+				34 text My Submission
+			35 text Bài điểm không.txt
+			36 button Description: Download Bài điểm không.txt, Help: Download
+			37 text Submitted at :  08/12/2026 18:49 GMT+7 Grade received :  0
+
+The focused UI element is 1 AXWebArea STAB06 Source Contract — LearnClass, URL: localhost:15190/classes/1/assignments

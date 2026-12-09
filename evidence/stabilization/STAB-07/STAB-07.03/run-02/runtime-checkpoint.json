@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-10T02:29:37.064129+07:00",
+  "http": {
+    "qaFrontend": 200,
+    "qaBackendUnauth": 401,
+    "userFrontend": 200,
+    "userBackendUnauth": 401
+  },
+  "testDatabase": "learnclass_stab06_legacy_final_20261209",
+  "dbPort": 15436,
+  "qaBrowserTab": 9,
+  "qaUser": "s07_teacher_20261210",
+  "qaBrowserState": "Profile, ready to hand over password change; no password entered by agent",
+  "passwordChangePerformed": false,
+  "servicesKeptRunning": true,
+  "userOrigin127Preserved": true,
+  "manualCredentialFileOutsideRepository": "C:\\LMS-SE\\.tools\\stab07\\manual-password-test.txt",
+  "commitPushPerformed": false
+}

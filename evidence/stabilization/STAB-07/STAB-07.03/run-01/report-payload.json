@@ -1,0 +1,176 @@
+{
+  "title": "STAB-07.03 — Dừng tại lỗi lưu tên Profile",
+  "intro": "Chưa chốt bước03. Kiểm browser đã chạy11mục:10Đạt,1Khôngđạt. Sau khi nhập tên mới vàSaveProfile, input/header vàserver vẫn giữ tên cũ. BộAuth9/9 vàbuild đạt; các kiểm Teacher/logout/JWT/đổi mật khẩu còn chưa chạy. TaskSTAB-07 hiện2/4GATE.",
+  "metadata": "Codex; feat/stabilization-navigation, HEAD827bc51 và diff local; bắt đầu2026-12-10T02:06:46.194055+07:00; dừng2026-12-10T02:14:24.364716+07:00; localhost15190/backend18090/DBthử15436. Khôngcommit/push.",
+  "sections": [
+    {
+      "heading": "1. Mục tiêu và phạm vi",
+      "paragraphs": [
+        "Thực hiện07.03/GATE-STAB-07-03, đối chứng TC-STAB-NAV-03/04 ở phần phiên hiện có. Đưa menuViewprofile/Signout lênheader, giữProfile/formđổi mật khẩu vàlogout API; kiểmmouse/keyboard, sửa displayName, vô hiệuJWT cũ vàđổi tài khoản. Chỉchốt khi toàn bộ kiểm bắt buộc đạt vàđủWord/ảnh."
+      ]
+    },
+    {
+      "heading": "2. Hiện trạng trước sửa",
+      "paragraphs": [
+        "Sau07.02, header chỉ làlinkViewprofile; footerđãgỡ ở07.01 nênSignout chờ được đưa vào menu03. Đã chụp Teacher vàStudent trước triển khai vàProfileStudent trước thao tác.",
+        "Tạo riêng haiUserfixture: s07_teacher_20261210/id8 vàs07_student_20261210/id9 trênDBthử; khôngsửa accountngười dùng hoặc dữ liệu06. Mật khẩu giữ tronglocalprivate ngoài repo, khôngđưa vào báo cáo."
+      ]
+    },
+    {
+      "heading": "3. Thay đổi đã thực hiện",
+      "paragraphs": [
+        "ThêmAccountMenu.jsx có hai menuitem, mở bằng chuột/Enter/ArrowUp/Down, di chuyểnArrow/Home/End, Escapeđóng vàtrảfocus; Tab/clickngoàiđóng; Signout gọi lạiauthService.logout vàvềLogin. LayoutthaylinkheaderbằngAccountMenu. CSSgiữtoken/font, giới hạn tên dài vàkích thướcpopup.",
+        "authService thêm subscribe đểheader nhận thông tin sauupdateProfile/fetch/login/changePassword vàdọn saulogout. Khôngđổi endpoint hoặcJWT/storagekeys. ProfilePage chưa sửa; hashkhớp trước bước.",
+        "Bản sửaProfile đề xuất đã chuẩn bị thànhpatch riêng, chưaáp. Khi kiểmSaveProfilekhôngđạt, đãdừng, khôngsửa tiếp hoặcchạy07.04."
+      ]
+    },
+    {
+      "heading": "4. Actual và ảnh trước–sau",
+      "paragraphs": [
+        "Student mở menu bằngchuột/bàn phím đúng, vàoProfileđúng. NhậpSTAB07StudentUpdated vàbấmSaveProfile, UI báo lưu thành công nhưng tên cònSTAB07Student. GET/users/me đọc lại cũng trảtêncũ. Đây làkiểmnghiệpvụkhôngđạt, khôngđổi thànhPASS bằng sửaexpected hoặcxóa log.",
+        "Chẩn đoán nguồn: getCurrentUser JSON.parse tạoobjectmới mỗi render; useEffectProfile phụthuộcobjectcurrentUser nên ghiđètêncũ lênform saukhi nhập. Đềxuất phụthuộc id/displayName đểkhôngreset khiobjectmới nhưngdữliệukhôngđổi."
+      ],
+      "figures": [
+        {
+          "file": "before-student.jpg",
+          "caption": "Trước — Student mới, header là linkViewprofile; chưa cómenu. Ảnh gốc1105×840px, ghi lúc2026-12-10T02:08:10+07:00; fixtures07_student_20261210."
+        },
+        {
+          "file": "after-student.jpg",
+          "caption": "Sau triển khai — Student mở menu cóViewprofile/Signout; bàn phím đã kiểm. Ảnh gốc1105×840px, ghi lúc2026-12-10T02:10:45+07:00; fixtures07_student_20261210."
+        },
+        {
+          "file": "before-profile.jpg",
+          "caption": "Trước lưu — ProfileStudent vàformđổi mật khẩu hiện có. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:08:11+07:00; fixtures07_student_20261210."
+        },
+        {
+          "file": "after-profile-failed.jpg",
+          "caption": "Sau thao tác nhập tên mới vàSaveProfile — tên vẫn làSTAB07Student, không đạt yêu cầu. Ảnh gốc1090×829px, ghi lúc2026-12-10T02:11:56+07:00; fixtures07_student_20261210."
+        }
+      ]
+    },
+    {
+      "heading": "5. Kiểm thử và kết quả",
+      "tables": [
+        {
+          "headers": [
+            "Kiểm",
+            "Expected / Actual",
+            "Trạng thái"
+          ],
+          "widths": [
+            1.8,
+            3.8,
+            0.9
+          ],
+          "rows": [
+            [
+              "Studentmenu/keyboard",
+              "Đúng2mục; expanded; ArrowDown/wrap; Escape/focus; ArrowUp/Home.",
+              "8/8Đạt"
+            ],
+            [
+              "Profile route/form",
+              "Mở/profile; đủ3ôpasswordhiện có.",
+              "2/2Đạt"
+            ],
+            [
+              "SaveProfile",
+              "Expectedtênmới; actualinput/header/servervẫntêncũ.",
+              "Khôngđạt"
+            ],
+            [
+              "Auth hiện có",
+              "npmruntest:auth9test,0fail/skip; dọncachevà401/403giữhợpđồng.",
+              "9/9Đạt"
+            ],
+            [
+              "Build",
+              "npmrunbuild thànhcông.",
+              "Đạt"
+            ],
+            [
+              "TeacherMenu/logout/JWT/đổiaccount/password",
+              "Dừng saulỗiProfile; chưa kiểm đủcácmục này.",
+              "Chưa chạy"
+            ],
+            [
+              "Hồi quy07.04",
+              "Chưa bắt đầu.",
+              "Chưa chạy"
+            ]
+          ]
+        }
+      ],
+      "paragraphs": [
+        "Kết quảbrowser10/11đãchạy;1Khôngđạt. KhôngcộngunitAuththành kiểmbrowser. Backendkhôngđổi vàkhôngchạyfullsuiteBE."
+      ]
+    },
+    {
+      "heading": "6. Chặn, phương án và quyết định cần chốt",
+      "paragraphs": [
+        "STAB-07.03 chưa đủ điều kiện qua; task07 giữ2/4GATE và31/59GATE toànđợt,8/20AC. Hai báo cáo07.01/02 đã bàn giao trước các bước kế; khôngđánhdấu toàntaskhoàntất.",
+        "TheoAGENTS.md: Dừng tại step hiện tại nếu test không đạt. Quyết định cầnngười giao việc: đồng ý sửa dependency củaeffectProfile sangcurrentUser?.id/currentUser?.displayName, rồi kiểm lại toàn bộ07.03 cùngảnh/log/Wordlượt mới. Khôngđổi API/quyền/passwordrule.",
+        "Giữcácdịchvụ15190/18090/15436 vàbảnngười dùng15174/18080/5433; tabQAởProfiletài khoảnStudentfixture đượcgiữ, viewportđãreset. Lượt này chưa đổi mật khẩu hoặclogout/nghiệmthuJWTcũ. Nextaction: chờđồngýsửaProfile; chưasang07.04/commit/push."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Expected GATE03/TC-NAV-03",
+      "file": "../../../../../docs/tests/stabilization/04-dieu-huong/stab-07-sidebar-tai-khoan.md"
+    },
+    {
+      "label": "Quy tắc dừng khi kiểm không đạt",
+      "file": "../../../../../AGENTS.md"
+    },
+    {
+      "label": "11expected/actual browser, có1Khôngđạt",
+      "file": "browser-results.json"
+    },
+    {
+      "label": "Giá trị input/header không đạt",
+      "file": "profile-save-failure.json"
+    },
+    {
+      "label": "Server readback tên cũ",
+      "file": "profile-server-readback.json"
+    },
+    {
+      "label": "Chẩn đoán và phương án chưa áp",
+      "file": "diagnosis.md"
+    },
+    {
+      "label": "Diff sửaProfile đề xuất, chưa áp",
+      "file": "proposed-profile-fix.patch"
+    },
+    {
+      "label": "9kiểmAuth đạt thực tế",
+      "file": "auth-tests.txt"
+    },
+    {
+      "label": "Build thực tế",
+      "file": "frontend-build.txt"
+    },
+    {
+      "label": "Checkpoint dừng",
+      "file": "checkpoint.json"
+    },
+    {
+      "label": "Nguồn trước bước",
+      "file": "before.json"
+    },
+    {
+      "label": "Fixture hai tài khoản mới, không cósecret",
+      "file": "profile-fixture.json"
+    },
+    {
+      "label": "AX sau lưu không đạt",
+      "file": "after-profile-failed.ax.txt"
+    },
+    {
+      "label": "Teacher trước sửa, chưa kiểm sau",
+      "file": "before-teacher.jpg"
+    }
+  ]
+}

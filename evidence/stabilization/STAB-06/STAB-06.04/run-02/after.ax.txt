@@ -1,0 +1,53 @@
+Browser tab: 6, Title: "STAB-06.04 — Actual DB verification results", URL: "http://127.0.0.1:15191/after04.html".
+1 AXWebArea STAB-06.04 — Actual DB verification results, URL: 127.0.0.1:15191/after04.html
+	2 heading STAB-06.04 — Actual DB verification results, Value: 1
+		3 text STAB-06.04 — Actual DB verification results
+	4 table
+		5 row
+			6 cell
+				7 text Check
+			8 cell
+				9 text Actual
+		10 row
+			11 cell
+				12 text 47 SQL cases
+			13 cell
+				14 text 47 / 47 PASS
+		15 row
+			16 cell
+				17 text App / DB restart checks
+			18 cell
+				19 text 9 / 9 PASS
+		20 row
+			21 cell
+				22 text Persistence recheck
+			23 cell
+				24 text 4 / 4 PASS
+		25 row
+			26 cell
+				27 text Total automatic checks
+			28 cell
+				29 text 60 / 60 PASS
+		30 row
+			31 cell
+				32 text After restart: events / recipients / read
+			33 cell
+				34 text 9 / 11 / 1
+		35 row
+			36 cell
+				37 text Cutoff / readAt / event snapshot
+			38 cell
+				39 text Identical before and after restart
+		40 row
+			41 cell
+				42 text Original application database
+			43 cell
+				44 text Unchanged
+		45 row
+			46 cell
+				47 text Notifications product runtime
+			48 cell
+				49 text Not implemented/tested in STAB06; remains10/11/12
+	50 text Actual JSON/SQL output at 2026-12-10T00:42:10.554302+07:00. Three owned app starts and one owned DB restart. SQL fixtures only; no STAB-07.
+
+The focused UI element is 1 AXWebArea STAB-06.04 — Actual DB verification results, URL: 127.0.0.1:15191/after04.html

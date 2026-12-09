@@ -1,0 +1,29 @@
+{
+  "apps": [
+    {
+      "pid": 23772,
+      "port": 18092,
+      "db": "learnclass_stab06_harness_final_20261209",
+      "log": "harness-app-1-runtime.log",
+      "ormValidate": true
+    },
+    {
+      "pid": 24948,
+      "port": 18092,
+      "db": "learnclass_stab06_harness_final_20261209",
+      "log": "harness-app-2-runtime.log",
+      "ormValidate": true
+    },
+    {
+      "pid": 30224,
+      "port": 18092,
+      "db": "learnclass_stab06_harness_final_20261209",
+      "log": "harness-app-3-runtime.log",
+      "ormValidate": true
+    }
+  ],
+  "postmasterBefore": "2026-12-09 14:33:06.886915+00",
+  "postmasterAfter": "2026-12-09 17:40:15.43849+00",
+  "container": "learnclass-stab06-harness-final-20261209",
+  "containerRestartedOnlyOwned": true
+}

@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-10T02:16:29.516494+07:00",
+  "http": {
+    "qaFrontend": 200,
+    "qaBackendUnauth": 401,
+    "userFrontend": 200,
+    "userBackendUnauth": 401
+  },
+  "qaServicesKeptRunning": true,
+  "originalUserServicesKeptRunning": true,
+  "newFixtureAccountIds": [
+    8,
+    9
+  ],
+  "qaBrowserTab": 9,
+  "qaBrowserState": "Profile; s07_student_20261210; handoff marked; viewport reset",
+  "passwordChangePerformed": false,
+  "proposedProfileFixApplied": false,
+  "applicationBackendChanged": false,
+  "commitPushPerformed": false
+}

@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-09T15:00:17.556Z",
+  "result": "Đạt",
+  "url": "http://127.0.0.1:15190/classes/1/assignments",
+  "scoreZeroVisible": true,
+  "feedbackVisible": true,
+  "fileNameVisible": true,
+  "reloadedAndReopened": true,
+  "scope": "Student reads migrated legacy Assignment after reload; downloads checked via API"
+}

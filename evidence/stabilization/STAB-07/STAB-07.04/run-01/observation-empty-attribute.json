@@ -1,0 +1,23 @@
+{
+  "originalProbe": {
+    "id": "FINAL-QA-LOGOUT",
+    "expected": {
+      "path": "/login",
+      "headerAbsent": true,
+      "usernameEmpty": true
+    },
+    "actual": {
+      "path": "/login",
+      "headerAbsent": true,
+      "usernameEmpty": false
+    },
+    "result": "Không đạt",
+    "time": "2026-12-09T20:07:06.843Z"
+  },
+  "reason": "Tool read HTML value attribute, which is absent(null) for an empty Login input. Actual DOM input.value is empty and the visible field is blank. Preserve probe; verify the field value rather than attribute presence.",
+  "actualDOM": {
+    "headerAbsent": true,
+    "path": "/login",
+    "usernameEmpty": true
+  }
+}

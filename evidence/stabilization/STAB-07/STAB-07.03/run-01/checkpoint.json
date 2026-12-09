@@ -1,0 +1,28 @@
+{
+  "time": "2026-12-10T02:14:24.172266+07:00",
+  "step": "STAB-07.03",
+  "gate": "GATE-STAB-07-03",
+  "case": "TC-STAB-NAV-03",
+  "status": "Không đạt; chờ quyết định theo AGENTS.md",
+  "browserPassed": 10,
+  "browserTotal": 11,
+  "browserFailed": 1,
+  "authTestsPassed": 9,
+  "authTestsTotal": 9,
+  "frontendBuild": "PASS",
+  "profileSourceUnchanged": true,
+  "expectedName": "STAB07 Student Updated",
+  "actualName": "STAB07 Student",
+  "proposedChangeApplied": false,
+  "remaining": [
+    "Teacher menu variants",
+    "Logout and old-JWT rejection",
+    "Login another account and cache",
+    "Password change",
+    "07.04 shell regression"
+  ],
+  "gatesPassed": 2,
+  "gatesTotal": 4,
+  "STAB04Started": false,
+  "commitPushPerformed": false
+}

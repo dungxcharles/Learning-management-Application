@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-10T03:21:13.048895+07:00",
+  "initialProbe": "/api/users/me",
+  "initialStatus": 404,
+  "reason": "Helper omitted the existing /v1 prefix; this was not an application route/test failure. Sandbox network timeout retried with authorized loopback access.",
+  "correctProbe": "/api/v1/users/me",
+  "correctStatus": 401,
+  "applicationSourceChanged": false
+}

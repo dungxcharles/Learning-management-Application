@@ -1,0 +1,62 @@
+{
+  "validatedAt": "2026-12-10T00:48:53.080091+07:00",
+  "docxSha256": "0c48d92583146a4a6473b72693347ba92e102572c6cf5b080ab9964b8ef5a948",
+  "pdfSha256": "4d8544a9d2b4137a08173773388d6b768457ec233135fff3797d475e850836af",
+  "pageCount": 6,
+  "pagesInspected": 6,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "f32bd812f79fee6a1c88b55e9b634bae549941d9d30d4281182465aa53e7523e",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "25edb2c88bfbaedaba0384e1110132a528e5eae364488b08728d167720b88448",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "7b6bc5701dfaa0825b768c59f763f7c1ee7229d622b76f442cb95fe6436097e0",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "2d2c1499b3e750b4a8b720d7c7b25e7bad6b09f2a3885d88122b9a350810f366",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 5,
+      "sha256": "27bec1bfaa0608be2466619267247a2a56e6d17291b03fc98d2328624fd0ff81",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 6,
+      "sha256": "5ebcf656a74324ea8c7e8538ac6a1b7a9c96dde085a4517d97fb69ddf0b15654",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before.jpg",
+      "sha256": "4e94e48f9d218d84d26d469ad143357307b419a33f3940c93184e78a7b6aa904",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "after.jpg",
+      "sha256": "cc7ff1fb92a2a731362b20aa03244773e2e4aa98b6953e9948971b6b7b96098b",
+      "dimensions": [
+        1105,
+        840
+      ]
+    }
+  ],
+  "linksChecked": 11,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

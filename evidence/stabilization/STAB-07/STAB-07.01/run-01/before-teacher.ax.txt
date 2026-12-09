@@ -1,0 +1,24 @@
+Browser tab: 9, Title: "Classes — LearnClass", URL: "http://localhost:15190/classes".
+0 AXWebArea Classes — LearnClass, URL: localhost:15190/classes
+	1 container root
+		2 container Sidebar navigation
+			3 link Description: LearnClass, Value: localhost:15190/home
+			4 container
+				5 link Description: Home, Value: localhost:15190/home
+				6 link Description: Classes, Value: localhost:15190/classes
+				7 link Description: Documents, Value: localhost:15190/documents
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Results, Value: localhost:15190/results
+			10 link Description: Profile, Value: localhost:15190/profile
+			11 button Sign out
+		12 container
+			13 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			14 link Description: View profile, Value: localhost:15190/profile
+		15 container
+			16 heading My Classes, Value: 1
+				17 text My Classes
+			18 button Create Class
+			19 link Description: SS STAB06 Source Contract Created Dec 5, 2026 Code: H2JRP1 Enter, Value: localhost:15190/classes/1/stream
+			20 link Description: SE STAB06 Empty Class Created Dec 5, 2026 Code: 3UP7W2 Enter, Value: localhost:15190/classes/2/stream
+
+The focused UI element is 0 AXWebArea Classes — LearnClass, URL: localhost:15190/classes

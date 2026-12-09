@@ -1,0 +1,2688 @@
+{
+  "checks": [
+    {
+      "id": "teacher-768-before",
+      "expected": {
+        "width": 768,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 768
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:58:20.634Z"
+    },
+    {
+      "id": "teacher-768-after",
+      "expected": {
+        "width": 768,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 768
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:58:21.536Z"
+    },
+    {
+      "id": "teacher-768-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:24.876Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:25.875Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:26.578Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:27.238Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:27.883Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Members",
+      "expected": {
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:28.554Z"
+    },
+    {
+      "id": "teacher-768-CLASS-Progress",
+      "expected": {
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:29.239Z"
+    },
+    {
+      "id": "teacher-768-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:29.513Z"
+    },
+    {
+      "id": "teacher-768-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:29.740Z"
+    },
+    {
+      "id": "teacher-768-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:29.927Z"
+    },
+    {
+      "id": "teacher-768-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:30.697Z"
+    },
+    {
+      "id": "teacher-768-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:31.169Z"
+    },
+    {
+      "id": "teacher-768-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:31.412Z"
+    },
+    {
+      "id": "teacher-768-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:31.646Z"
+    },
+    {
+      "id": "teacher-768-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:31.901Z"
+    },
+    {
+      "id": "teacher-1105-before",
+      "expected": {
+        "width": 1105,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 1105
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:52.467Z"
+    },
+    {
+      "id": "teacher-1105-after",
+      "expected": {
+        "width": 1105,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 1105
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:53.310Z"
+    },
+    {
+      "id": "teacher-1105-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:53.530Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:54.547Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:55.160Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:55.824Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:56.500Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Members",
+      "expected": {
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:57.205Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-Progress",
+      "expected": {
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:57.867Z"
+    },
+    {
+      "id": "teacher-1105-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:58.122Z"
+    },
+    {
+      "id": "teacher-1105-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:58.321Z"
+    },
+    {
+      "id": "teacher-1105-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:58.555Z"
+    },
+    {
+      "id": "teacher-1105-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:59.437Z"
+    },
+    {
+      "id": "teacher-1105-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T19:59:59.943Z"
+    },
+    {
+      "id": "teacher-1105-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:00.288Z"
+    },
+    {
+      "id": "teacher-1105-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:00.553Z"
+    },
+    {
+      "id": "teacher-1105-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:00.844Z"
+    },
+    {
+      "id": "teacher-1920-before",
+      "expected": {
+        "width": 1920,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 1920
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:02.027Z"
+    },
+    {
+      "id": "teacher-1920-after",
+      "expected": {
+        "width": 1920,
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "width": 1920
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:02.818Z"
+    },
+    {
+      "id": "teacher-1920-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments",
+        "Members",
+        "Progress"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:03.022Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:04.101Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:04.780Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:05.455Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:06.103Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Members",
+      "expected": {
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/members",
+        "selected": [
+          "Members"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:06.777Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-Progress",
+      "expected": {
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/progress",
+        "selected": [
+          "Progress"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:07.387Z"
+    },
+    {
+      "id": "teacher-1920-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:07.657Z"
+    },
+    {
+      "id": "teacher-1920-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:07.947Z"
+    },
+    {
+      "id": "teacher-1920-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:08.238Z"
+    },
+    {
+      "id": "teacher-1920-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:09.145Z"
+    },
+    {
+      "id": "teacher-1920-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:09.572Z"
+    },
+    {
+      "id": "teacher-1920-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:09.821Z"
+    },
+    {
+      "id": "teacher-1920-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:10.106Z"
+    },
+    {
+      "id": "teacher-1920-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:10.395Z"
+    },
+    {
+      "id": "SWITCH-TEACHER-TO-STUDENT",
+      "expected": {
+        "newName": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "oldNameAbsent": true
+      },
+      "actual": {
+        "newName": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "oldNameAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:52.406Z"
+    },
+    {
+      "id": "SWITCH-STUDENT-OWN-PROFILE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:53.673Z"
+    },
+    {
+      "id": "student-768-before",
+      "expected": {
+        "width": 768,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 768
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:54.763Z"
+    },
+    {
+      "id": "student-768-after",
+      "expected": {
+        "width": 768,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 768
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:55.646Z"
+    },
+    {
+      "id": "student-768-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:55.875Z"
+    },
+    {
+      "id": "student-768-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:56.926Z"
+    },
+    {
+      "id": "student-768-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:57.585Z"
+    },
+    {
+      "id": "student-768-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:58.211Z"
+    },
+    {
+      "id": "student-768-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:58.921Z"
+    },
+    {
+      "id": "student-768-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:59.237Z"
+    },
+    {
+      "id": "student-768-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:59.492Z"
+    },
+    {
+      "id": "student-768-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:00:59.737Z"
+    },
+    {
+      "id": "student-768-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:00.435Z"
+    },
+    {
+      "id": "student-768-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:00.935Z"
+    },
+    {
+      "id": "student-768-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:01.197Z"
+    },
+    {
+      "id": "student-768-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:01.418Z"
+    },
+    {
+      "id": "student-768-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:01.697Z"
+    },
+    {
+      "id": "student-1105-before",
+      "expected": {
+        "width": 1105,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 1105
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:07.896Z"
+    },
+    {
+      "id": "student-1105-after",
+      "expected": {
+        "width": 1105,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 1105
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:08.701Z"
+    },
+    {
+      "id": "student-1105-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:08.943Z"
+    },
+    {
+      "id": "student-1105-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:09.968Z"
+    },
+    {
+      "id": "student-1105-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:10.606Z"
+    },
+    {
+      "id": "student-1105-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:11.322Z"
+    },
+    {
+      "id": "student-1105-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:11.969Z"
+    },
+    {
+      "id": "student-1105-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:12.281Z"
+    },
+    {
+      "id": "student-1105-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:12.504Z"
+    },
+    {
+      "id": "student-1105-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:12.736Z"
+    },
+    {
+      "id": "student-1105-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:13.538Z"
+    },
+    {
+      "id": "student-1105-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:14.012Z"
+    },
+    {
+      "id": "student-1105-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:14.297Z"
+    },
+    {
+      "id": "student-1105-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:14.564Z"
+    },
+    {
+      "id": "student-1105-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:14.859Z"
+    },
+    {
+      "id": "student-1920-before",
+      "expected": {
+        "width": 1920,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 1920
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:16.162Z"
+    },
+    {
+      "id": "student-1920-after",
+      "expected": {
+        "width": 1920,
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noFooter": true,
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "noRootOverflow": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "menuInViewport": true,
+        "selectedTabs": [
+          "Documents"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "menuInViewport": true,
+        "menuItems": [
+          "View profile",
+          "Sign out"
+        ],
+        "name": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "nav": [
+          "Notifications",
+          "Classes",
+          "Quizzes",
+          "Assignments"
+        ],
+        "noFooter": true,
+        "noRootOverflow": true,
+        "selectedTabs": [
+          "Documents"
+        ],
+        "title": "STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX",
+        "width": 1920
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:17.102Z"
+    },
+    {
+      "id": "student-1920-TAB-PERMISSIONS",
+      "expected": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "actual": [
+        "Stream",
+        "Documents",
+        "Quizzes",
+        "Assignments"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:17.250Z"
+    },
+    {
+      "id": "student-1920-CLASS-Stream",
+      "expected": {
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/stream",
+        "selected": [
+          "Stream"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:18.321Z"
+    },
+    {
+      "id": "student-1920-CLASS-Documents",
+      "expected": {
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/documents",
+        "selected": [
+          "Documents"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:18.975Z"
+    },
+    {
+      "id": "student-1920-CLASS-Quizzes",
+      "expected": {
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/quizzes",
+        "selected": [
+          "Quizzes"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:19.666Z"
+    },
+    {
+      "id": "student-1920-CLASS-Assignments",
+      "expected": {
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ],
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true
+      },
+      "actual": {
+        "active": [
+          "Classes"
+        ],
+        "noRootOverflow": true,
+        "path": "/classes/5/assignments",
+        "selected": [
+          "Assignments"
+        ]
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:20.331Z"
+    },
+    {
+      "id": "student-1920-GLOBAL-Notifications",
+      "expected": {
+        "path": "/notifications",
+        "heading": "Notifications",
+        "active": [
+          "Notifications"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Notifications"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Notifications",
+        "path": "/notifications",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:20.667Z"
+    },
+    {
+      "id": "student-1920-GLOBAL-Quizzes",
+      "expected": {
+        "path": "/quizzes",
+        "heading": "Quizzes",
+        "active": [
+          "Quizzes"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Quizzes"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Quizzes",
+        "path": "/quizzes",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:20.921Z"
+    },
+    {
+      "id": "student-1920-GLOBAL-Assignments",
+      "expected": {
+        "path": "/assignments",
+        "heading": "Assignments",
+        "active": [
+          "Assignments"
+        ],
+        "pending": true,
+        "headerTriggers": [
+          "Account menu"
+        ]
+      },
+      "actual": {
+        "active": [
+          "Assignments"
+        ],
+        "headerTriggers": [
+          "Account menu"
+        ],
+        "heading": "Assignments",
+        "path": "/assignments",
+        "pending": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:21.207Z"
+    },
+    {
+      "id": "student-1920-CLASS-LIST-ACCOUNT",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:22.042Z"
+    },
+    {
+      "id": "student-1920-KEYBOARD-Classes",
+      "expected": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "actual": {
+        "focused": "Classes",
+        "path": "/classes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:22.565Z"
+    },
+    {
+      "id": "student-1920-KEYBOARD-Quizzes",
+      "expected": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "actual": {
+        "focused": "Quizzes",
+        "path": "/quizzes"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:22.837Z"
+    },
+    {
+      "id": "student-1920-KEYBOARD-Assignments",
+      "expected": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "actual": {
+        "focused": "Assignments",
+        "path": "/assignments"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:23.098Z"
+    },
+    {
+      "id": "student-1920-KEYBOARD-Notifications",
+      "expected": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "actual": {
+        "focused": "Notifications",
+        "path": "/notifications"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:01:23.355Z"
+    },
+    {
+      "id": "student-REDIRECT-/home",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:48.752Z"
+    },
+    {
+      "id": "student-REDIRECT-/documents",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:49.097Z"
+    },
+    {
+      "id": "student-REDIRECT-/results",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:49.411Z"
+    },
+    {
+      "id": "student-WRONG-CLASS-documents",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:49.742Z"
+    },
+    {
+      "id": "student-WRONG-CLASS-quizzes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:50.032Z"
+    },
+    {
+      "id": "student-WRONG-CLASS-assignments",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:50.323Z"
+    },
+    {
+      "id": "student-403-KEEPS-SESSION",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:51.402Z"
+    },
+    {
+      "id": "SWITCH-STUDENT-TO-TEACHER",
+      "expected": {
+        "newName": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "oldNameAbsent": true
+      },
+      "actual": {
+        "newName": "STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+        "oldNameAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:53.758Z"
+    },
+    {
+      "id": "SWITCH-TEACHER-OWN-PROFILE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:02:55.051Z"
+    },
+    {
+      "id": "teacher-REDIRECT-/home",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:11.450Z"
+    },
+    {
+      "id": "teacher-REDIRECT-/documents",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:11.952Z"
+    },
+    {
+      "id": "teacher-REDIRECT-/results",
+      "expected": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "actual": {
+        "path": "/classes",
+        "active": "page"
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:12.307Z"
+    },
+    {
+      "id": "teacher-WRONG-CLASS-documents",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:12.590Z"
+    },
+    {
+      "id": "teacher-WRONG-CLASS-quizzes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:12.879Z"
+    },
+    {
+      "id": "teacher-WRONG-CLASS-assignments",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:13.325Z"
+    },
+    {
+      "id": "teacher-403-KEEPS-SESSION",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:14.249Z"
+    },
+    {
+      "id": "MISSING-CLASS-404",
+      "expected": "http://localhost:15190/404",
+      "actual": "http://localhost:15190/404",
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:14.633Z"
+    },
+    {
+      "id": "GUEST-/home",
+      "expected": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "actual": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:38.351Z"
+    },
+    {
+      "id": "GUEST-/documents",
+      "expected": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "actual": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:38.766Z"
+    },
+    {
+      "id": "GUEST-/results",
+      "expected": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "actual": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:39.029Z"
+    },
+    {
+      "id": "GUEST-/classes/5/documents",
+      "expected": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "actual": {
+        "path": "/login",
+        "privateDataAbsent": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:03:39.372Z"
+    },
+    {
+      "id": "FINAL-QA-LOGOUT",
+      "expected": {
+        "path": "/login",
+        "headerAbsent": true,
+        "usernameEmpty": true
+      },
+      "actual": {
+        "headerAbsent": true,
+        "path": "/login",
+        "usernameEmpty": true
+      },
+      "result": "Đạt",
+      "time": "2026-12-09T20:07:40.601Z"
+    }
+  ]
+}

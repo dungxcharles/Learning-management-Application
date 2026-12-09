@@ -1,0 +1,6 @@
+{
+  "container": "learnclass-stab06-harness-final-20261209",
+  "change": "Only existing container default arguments are selected at runtime; no expected/check/SQL changes",
+  "originalScript": "C:\\LMS-SE\\learning-management-application\\docs\\tests\\stabilization\\harness\\stab06\\verify_migration.py",
+  "sha256": "f4851916fb3e14982eb4fd730ef0dce8e18f54a6b599099107c4259ab7c6ba4a"
+}

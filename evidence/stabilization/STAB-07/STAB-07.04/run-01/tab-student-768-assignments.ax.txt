@@ -1,0 +1,27 @@
+Browser tab: 9, Title: "STAB07 Shell Regression — LearnClass", URL: "http://localhost:15190/classes/5/assignments".
+1 AXWebArea STAB07 Shell Regression — LearnClass, URL: localhost:15190/classes/5/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15190/notifications
+				6 link Description: Classes, Value: localhost:15190/classes
+				7 link Description: Quizzes, Value: localhost:15190/quizzes
+				8 link Description: Assignments, Value: localhost:15190/assignments
+		23 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			24 text STAB07 Student Long Display Name Long Display Name Long Display Name Long Display Name Long DisplayX
+			25 text Student
+		12 container
+			13 button Go back
+			14 heading STAB07 Shell Regression, Value: 1
+				15 text STAB07 Shell Regression
+			16 button Leave Class
+			17 tab group
+				18 tab (selectable, settable, boolean) Stream, Value: 0
+				19 tab (selectable, settable, boolean) Documents, Value: 0
+				20 tab (selectable, settable, boolean) Quizzes, Value: 0
+				21 tab (selected, settable, boolean) Assignments, Value: 1
+			26 heading Assignments, Value: 1
+				27 text Assignments
+			28 text No assignments assigned yet.
+
+The focused UI element is 21 tab (selected, settable, boolean) Assignments, Value: 1

@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "id": "teacher-OLD-JWT-AFTER-UI-LOGOUT",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:30.898910+07:00"
+    },
+    {
+      "id": "teacher-RELOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.022977+07:00"
+    },
+    {
+      "id": "teacher-NEW-SESSION",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.034448+07:00"
+    },
+    {
+      "id": "teacher-SERVER-SAVED-NAME",
+      "expected": "STAB07 Teacher Updated",
+      "actual": "STAB07 Teacher Updated",
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.036837+07:00"
+    },
+    {
+      "id": "teacher-ACCOUNT-ISOLATION",
+      "expected": "s07_teacher_20261210",
+      "actual": "s07_teacher_20261210",
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.038854+07:00"
+    },
+    {
+      "id": "student-OLD-JWT-AFTER-UI-LOGOUT",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.049737+07:00"
+    },
+    {
+      "id": "student-RELOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.174461+07:00"
+    },
+    {
+      "id": "student-NEW-SESSION",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.187665+07:00"
+    },
+    {
+      "id": "student-SERVER-SAVED-NAME",
+      "expected": "STAB07 Student Updated",
+      "actual": "STAB07 Student Updated",
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.189667+07:00"
+    },
+    {
+      "id": "student-ACCOUNT-ISOLATION",
+      "expected": "s07_student_20261210",
+      "actual": "s07_student_20261210",
+      "result": "Đạt",
+      "time": "2026-12-10T02:24:31.191792+07:00"
+    },
+    {
+      "id": "PASSWORD-PRECHANGE-JWT-REJECTED",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:05.980064+07:00"
+    },
+    {
+      "id": "PASSWORD-OLD-CREDENTIAL-REJECTED",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:05.982017+07:00"
+    },
+    {
+      "id": "PASSWORD-PREPARED-NEW-CREDENTIAL-ACCEPTED",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:05.983019+07:00"
+    },
+    {
+      "id": "PASSWORD-NEW-SESSION-AFTER-UI-LOGOUT",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:06.031878+07:00"
+    },
+    {
+      "id": "PASSWORD-RELOGIN-AFTER-UI-LOGOUT",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:06.147493+07:00"
+    },
+    {
+      "id": "PASSWORD-NEW-PRIVATE-API",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:06.177850+07:00"
+    },
+    {
+      "id": "PASSWORD-PROFILE-SERVER-KEPT",
+      "expected": {
+        "id": 8,
+        "username": "s07_teacher_20261210",
+        "displayName": "STAB07 Teacher Updated"
+      },
+      "actual": {
+        "id": 8,
+        "username": "s07_teacher_20261210",
+        "displayName": "STAB07 Teacher Updated"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T02:41:06.179836+07:00"
+    }
+  ]
+}

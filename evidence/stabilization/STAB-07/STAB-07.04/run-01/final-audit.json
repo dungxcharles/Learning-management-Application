@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-10T03:21:13.048895+07:00",
+  "reportLocalLinksChecked": 49,
+  "missingLinks": 0,
+  "wordRelationshipLinksChecked": 35,
+  "newAndOriginalFixtureSecretScan": "PASS",
+  "frontendSourceFilesMatched": 102,
+  "actualChecksPassed": {
+    "browser": "120/120",
+    "apiAndIntegrity": "37/37",
+    "frontend": "69/69",
+    "build": "PASS"
+  },
+  "wordSha256": "f58e0cc6403570d52d072f46befa447e149c4ba5f9e36e9d7c9c1a15086e0e22",
+  "wordPagesInspected": 14,
+  "desktopWordUsed": false
+}

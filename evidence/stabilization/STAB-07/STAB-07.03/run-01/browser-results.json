@@ -1,0 +1,87 @@
+{
+  "checks": [
+    {
+      "id": "STUDENT-MENU-OPTIONS",
+      "expected": [
+        "View profile",
+        "Sign out"
+      ],
+      "actual": [
+        "View profile",
+        "Sign out"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:45.400Z"
+    },
+    {
+      "id": "STUDENT-MENU-EXPANDED",
+      "expected": "true",
+      "actual": "true",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:45.422Z"
+    },
+    {
+      "id": "STUDENT-ARROW-DOWN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:45.691Z"
+    },
+    {
+      "id": "STUDENT-ARROW-WRAP",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:45.776Z"
+    },
+    {
+      "id": "STUDENT-ESCAPE-FOCUS",
+      "expected": "Account menu",
+      "actual": "Account menu",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:45.992Z"
+    },
+    {
+      "id": "STUDENT-ESCAPE-CLOSE",
+      "expected": "false",
+      "actual": "false",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:46.025Z"
+    },
+    {
+      "id": "STUDENT-ARROW-UP-OPEN",
+      "expected": "Sign out",
+      "actual": "Sign out",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:46.198Z"
+    },
+    {
+      "id": "STUDENT-HOME",
+      "expected": "View profile",
+      "actual": "View profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:46.276Z"
+    },
+    {
+      "id": "STUDENT-PROFILE-ROUTE",
+      "expected": "http://localhost:15190/profile",
+      "actual": "http://localhost:15190/profile",
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:56.879Z"
+    },
+    {
+      "id": "STUDENT-PASSWORD-FORM",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-09T19:10:56.939Z"
+    },
+    {
+      "id": "STUDENT-PROFILE-SAVE-HEADER",
+      "expected": true,
+      "actual": false,
+      "result": "Không đạt",
+      "time": "2026-12-09T19:10:57.442Z"
+    }
+  ]
+}

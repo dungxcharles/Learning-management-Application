@@ -1,0 +1,28 @@
+{
+  "passed": 120,
+  "total": 120,
+  "viewports": [
+    768,
+    1105,
+    1920
+  ],
+  "roles": [
+    "Teacher8",
+    "Student9",
+    "Guest"
+  ],
+  "profileNameLengths": [
+    100,
+    100
+  ],
+  "profileNamesRestoredByAPI": true,
+  "codeChangedDuring04": false,
+  "qaLoggedOut": true,
+  "viewportReset": true,
+  "ownedGuestTabClosed": true,
+  "originalUserTabsUntouched": true,
+  "toolObservationNotes": [
+    "Object key-order comparator corrected without changing values",
+    "Empty Login DOM value verified; absent value attribute is not a nonempty input"
+  ]
+}

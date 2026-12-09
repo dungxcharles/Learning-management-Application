@@ -1,0 +1,30 @@
+{
+  "time": "2026-12-09T21:54:31.052634+07:00",
+  "runtime": {
+    "pid": 3888,
+    "port": 18090,
+    "db": "learnclass_stab06_legacy_final_20261209",
+    "log": "legacy-before-migration-runtime.log",
+    "ormValidate": true
+  },
+  "tables": {
+    "assignment": 2,
+    "class_member": 3,
+    "classes": 3,
+    "document": 1,
+    "question": 1,
+    "question_option": 4,
+    "quiz": 2,
+    "quiz_answer": 1,
+    "quiz_attempt": 1,
+    "submission": 2,
+    "users": 6
+  },
+  "files": {
+    "9b8db923-1f84-4f2f-be57-b2cc07a90e18": "14d18c0937392409970a43553e0548324e0fffbb7240d924764a0280a97570cf",
+    "11111111-1111-4111-8111-111111111111.txt": "225e9fb87ae41f13830a6c51d0848d29a876c3cbbd9c36c06cc040843f942843",
+    "22222222-2222-4222-8222-222222222222.txt": "89bf1ff9d9bd05c532b25ced41e2262a27c66c7b626cd3f344fae89e1af23069",
+    "33333333-3333-4333-8333-333333333333.txt": "e8d27b50283b5dbdff43518fa584d13f3167df6d2489780d139d91fc5cfb0e69"
+  },
+  "fixtureOrigin": "public historical legacy snapshot; new synthetic file bytes and freshly registered passwords; no user data copied"
+}

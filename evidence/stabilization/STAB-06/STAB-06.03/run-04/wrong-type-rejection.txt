@@ -1,0 +1,7 @@
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+ERROR:  V001 unexpected submission.score baseline type
+CONTEXT:  PL/pgSQL function inline_code_block line 17 at RAISE

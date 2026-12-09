@@ -1,0 +1,5 @@
+--- a/frontend/src/pages/ProfilePage.jsx
++++ b/frontend/src/pages/ProfilePage.jsx
+@@
+-  }, [currentUser])
++  }, [currentUser?.id, currentUser?.displayName])

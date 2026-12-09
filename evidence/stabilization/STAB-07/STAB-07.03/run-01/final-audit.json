@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-10T02:16:29.519507+07:00",
+  "wordHashMatchesInspectedCopy": true,
+  "wordPagesInspected": 6,
+  "reportLinksChecked": 20,
+  "newFixtureSecretScan": "PASS",
+  "sourceProfileUnchanged": true,
+  "profileFixNotApplied": true,
+  "gate03Passed": false,
+  "gate04Started": false,
+  "taskGatesPassed": 2,
+  "taskGatesTotal": 4
+}

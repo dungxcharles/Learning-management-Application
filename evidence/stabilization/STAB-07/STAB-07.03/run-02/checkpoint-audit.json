@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-10T02:29:37.065146+07:00",
+  "pagesInspected": 10,
+  "docxHashMatchesInspectedCopy": true,
+  "linksChecked": 32,
+  "missingLinks": 0,
+  "newFixtureSecretScan": "PASS",
+  "gate03Concluded": false,
+  "passwordChangeNotRun": true,
+  "STAB07GatesPassed": 2,
+  "STAB07GatesTotal": 4
+}

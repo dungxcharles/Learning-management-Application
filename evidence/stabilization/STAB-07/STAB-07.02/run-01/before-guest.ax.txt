@@ -1,0 +1,16 @@
+Browser tab: 10, Title: "Sign in — LearnClass", URL: "http://guest.localhost:15190/login".
+0 AXWebArea Sign in — LearnClass, URL: guest.localhost:15190/login
+	1 container
+		2 heading Sign in, Value: 2
+			3 text Sign in
+		4 text Username
+		5 text field (settable) Username
+		6 text Password
+		7 container
+			8 text field (settable) Password
+			9 checkbox Description: Show password, Value: 0
+		10 button Sign In
+		11 text Don't have an account?
+		12 link Description: Sign up, Value: guest.localhost:15190/register
+
+The focused UI element is 0 AXWebArea Sign in — LearnClass, URL: guest.localhost:15190/login

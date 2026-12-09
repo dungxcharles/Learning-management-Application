@@ -1,0 +1,18 @@
+Browser tab: 9, Title: "LearnClass", URL: "http://localhost:15190/home".
+1 AXWebArea LearnClass, URL: localhost:15190/home
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15190/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15190/notifications
+				7 link Description: Classes, Value: localhost:15190/classes
+				8 link Description: Quizzes, Value: localhost:15190/quizzes
+				9 link Description: Assignments, Value: localhost:15190/assignments
+		10 link Description: View profile, Value: localhost:15190/profile
+		11 container
+			12 heading Home, Value: 1
+				13 text Home
+			14 text Overview of recent activity and upcoming deadlines across your classes.
+			15 text Loading...
+
+The focused UI element is 1 AXWebArea LearnClass, URL: localhost:15190/home

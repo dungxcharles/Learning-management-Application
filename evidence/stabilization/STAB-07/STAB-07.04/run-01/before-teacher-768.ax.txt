@@ -1,0 +1,36 @@
+Browser tab: 9, Title: "STAB07 Shell Regression — LearnClass", URL: "http://localhost:15190/classes/5/documents".
+0 AXWebArea STAB07 Shell Regression — LearnClass, URL: localhost:15190/classes/5/documents
+	1 container root
+		2 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15190/notifications
+				6 link Description: Classes, Value: localhost:15190/classes
+				7 link Description: Quizzes, Value: localhost:15190/quizzes
+				8 link Description: Assignments, Value: localhost:15190/assignments
+		30 container
+			31 pop up button (expanded) Description: Account menu, Secondary Actions: Collapse
+				32 text STAB07 Teacher TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+				33 text Teacher
+			34 menu Description: Account actions, ID: account-actions
+				35 View profile
+				36 Sign out
+		12 container
+			13 button Go back
+			14 heading STAB07 Shell Regression, Value: 1
+				15 text STAB07 Shell Regression
+			16 text Join Code: J649XQ
+			17 button Copy code
+				18 image Copy code
+			19 button Edit Class
+			20 button Delete Class
+			21 tab group
+				22 tab (selectable, settable, boolean) Stream, Value: 0
+				23 tab (selected, settable, boolean) Documents, Value: 1
+				24 tab (selectable, settable, boolean) Quizzes, Value: 0
+				25 tab (selectable, settable, boolean) Assignments, Value: 0
+				26 tab (selectable, settable, boolean) Members, Value: 0
+				27 tab (selectable, settable, boolean) Progress, Value: 0
+			28 button Upload Document
+			29 text No documents shared in this class yet.
+
+The focused UI element is 35 View profile

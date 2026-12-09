@@ -208,6 +208,26 @@
   text-transform: capitalize;
 }
 
+.account-menu { position: relative; min-width: 0; max-width: 100%; }
+.account-menu-trigger { border: 0; background: transparent; font-family: inherit; text-align: left; cursor: pointer; max-width: 100%; }
+.account-menu-trigger .topbar-avatar { flex-shrink: 0; }
+.account-menu-trigger .topbar-user-info { min-width: 0; max-width: 240px; }
+.account-menu-trigger .topbar-user-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-menu-trigger:focus-visible, .account-menu-item:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.account-menu-popup {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 100;
+  width: 200px; max-width: calc(100vw - 32px); padding: var(--space-1);
+  background: var(--color-bg); border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-lg);
+}
+.account-menu-item {
+  display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 40px;
+  border: 0; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3);
+  background: transparent; color: var(--color-text); font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+}
+.account-menu-item:hover, .account-menu-item:focus-visible { background: var(--color-surface-subtle); }
+.account-menu-item:disabled { cursor: wait; opacity: 0.6; }
+
 .app-main-content {
   flex: 1;
   padding: var(--space-6);

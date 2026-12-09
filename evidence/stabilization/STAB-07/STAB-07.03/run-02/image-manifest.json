@@ -1,0 +1,82 @@
+[
+  {
+    "file": "before-teacher-profile.jpg",
+    "sha256": "4be828d22cdd3edf5932a85b3e8820a5cc5996fad1796d0e8c3a63182e1d9e63",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-teacher-profile.jpg",
+    "sha256": "888df8781bc88a069117ef94350a7942bd25e6ca4e0e35a210a0705109d53428",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "before-student-profile.jpg",
+    "sha256": "bb71ba48d0d898e80e78e93ead93103457dc7e236b8e78003fa809cca0664e04",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-student-profile.jpg",
+    "sha256": "41dd9b543df212fe7fc0d3b7bf1b6c058215471f98681912a2b8efbffc430b77",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-teacher-menu.jpg",
+    "sha256": "f648944e596aa5b6b75c91fbe199c49f065f57e0414b3f674b69003c79eae568",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-student-menu.jpg",
+    "sha256": "9329ec5ea425a43c13e4e853004a22b9495d79d4fb5b73c8695a1c622c7a6ba9",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-student-logout.jpg",
+    "sha256": "e7ca955646838674a1f3e9339d261bc6f29d619dfb97bbbe860bf573b9fecb3e",
+    "dimensions": [
+      1105,
+      840
+    ]
+  },
+  {
+    "file": "ready-password-form.jpg",
+    "sha256": "72936671d2a2e903fd6e1c159cc1c0ffd732b37495d698431fbf7b2283a0d08d",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-password-matched-view.jpg",
+    "sha256": "cb8ca9b301f7f38050df38ecb6a5667ecb6451248e1ba364caf663faf8aea04c",
+    "dimensions": [
+      1090,
+      829
+    ]
+  },
+  {
+    "file": "after-password-relogin.jpg",
+    "sha256": "72936671d2a2e903fd6e1c159cc1c0ffd732b37495d698431fbf7b2283a0d08d",
+    "dimensions": [
+      1090,
+      829
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-12-09T17:42:36.320Z",
+  "viewport": {
+    "width": 1105,
+    "height": 840
+  },
+  "fullPage": false,
+  "images": [
+    "before.jpg",
+    "after.jpg"
+  ],
+  "source": "Actual in-chat browser displaying real DB metadata and test JSON"
+}
