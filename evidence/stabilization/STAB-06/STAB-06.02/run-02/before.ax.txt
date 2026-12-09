@@ -1,0 +1,16 @@
+Browser tab: 3, Title: "approval-before", URL: "http://127.0.0.1:15187/approval-before.html".
+0 AXWebArea approval-before, URL: 127.0.0.1:15187/approval-before.html
+	1 text STAB-06.02 — TRƯỚC GHI NHẬN QUYẾT ĐỊNH
+
+Hồ sơ run-01 giữ trạng thái chờ duyệt tại18:37 ngày09/12.
+11mục thiết kế đã rà; thiếu quyết định4nhóm trong hồ sơ.
+
+1. Schema14bảng/SQL versioned.
+2. Cutoff bật một lần ở10, không backfill.
+3. Identity/transaction/class-first snapshot.
+4. API list/read/target vàredact khi mất quyền.
+
+Nguồn: API/ERD hiện tại và run-01/contract-review.json.
+Lượt mới sẽ ghi nhận lời duyệt trong chat; chưa migration.
+
+The focused UI element is 0 AXWebArea approval-before, URL: 127.0.0.1:15187/approval-before.html

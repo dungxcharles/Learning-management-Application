@@ -1,0 +1,19 @@
+Browser tab: 3, Title: "approval-after", URL: "http://127.0.0.1:15187/approval-after.html".
+1 AXWebArea approval-after, URL: 127.0.0.1:15187/approval-after.html
+	2 text STAB-06.02 — SAU GHI NHẬN QUYẾT ĐỊNH
+
+Nguồn: lời người giao việc trong chat:
+“Tôi duyệt cả 4 mục bạn tiếp tục đi”
+
+Đã ghi approval.json, thời điểm: 2026-12-09T18:44:08.191723+07:00
+1. Schema/SQL: ĐỒNG Ý.
+2. Cutoff bật tại10/không backfill: ĐỒNG Ý.
+3. Identity/transaction/snapshot: ĐỒNG Ý.
+4. API list/read/target/redact: ĐỒNG Ý.
+
+11mục review thiết kế giữ nguyên; không thay expected/Spec.
+API/ERD đã cập nhật trạng thái duyệt.
+Schema còn11bảng; chưa migrate/chưa producer/UI.
+Chỉ tiếp06.03 sau khi đủ Word và bàn giao06.02.
+
+The focused UI element is 1 AXWebArea approval-after, URL: 127.0.0.1:15187/approval-after.html

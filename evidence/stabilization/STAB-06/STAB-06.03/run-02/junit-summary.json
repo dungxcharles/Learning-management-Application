@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-09T19:12:15.326117+07:00",
+  "suites": [
+    {
+      "name": "com.learnclass.quiz.QuestionEntityMappingTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.learnclass.quiz.QuizEntityMappingTest",
+      "tests": "3",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0"
+    }
+  ],
+  "total": 6,
+  "result": "Đạt",
+  "scope": "2 existing entity-mapping suites, fresh SQL-init/ORM database; NOT full backend suite"
+}

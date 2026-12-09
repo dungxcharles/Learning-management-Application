@@ -1,0 +1,228 @@
+# LearnClass — ERD & Data Model (Spec.md §8.1, Baseline v2.0)
+
+Canonical DDL: `backend/src/main/resources/schema.sql` (11 tables, all UNIQUE constraints, JSONB `presentation_order`). This document is the design view.
+
+## Entity relationship diagram
+
+```mermaid
+erDiagram
+    users ||--o{ classes : "teaches (teacher_id)"
+    users ||--o{ class_member : "joins (student_id)"
+    classes ||--o{ class_member : has
+    classes ||--o{ document : has
+    classes ||--o{ quiz : has
+    classes ||--o{ assignment : has
+    quiz ||--o{ question : has
+    question ||--o{ question_option : has
+    quiz ||--o{ quiz_attempt : "UNIQUE(quiz_id,student_id)"
+    users ||--o{ quiz_attempt : "1 attempt max"
+    quiz_attempt ||--o{ quiz_answer : "UNIQUE(attempt_id,question_id)"
+    question ||--o{ quiz_answer : references
+    question_option ||--o{ quiz_answer : "selected_option_id"
+    assignment ||--o{ submission : "UNIQUE(assignment_id,student_id)"
+    users ||--o{ submission : "1 current submission"
+
+    users {
+        bigint id PK
+        varchar username UK "lowercase"
+        varchar password_hash "BCrypt, never via API"
+        varchar display_name
+        varchar role "TEACHER|STUDENT"
+        int token_version "default 1, U-12/U-20"
+        timestamptz created_at
+    }
+    classes {
+        bigint id PK
+        varchar name
+        varchar description
+        char join_code UK "^[A-Z0-9]{6}$"
+        bigint teacher_id FK
+        timestamptz created_at
+    }
+    class_member {
+        bigint id PK
+        bigint class_id FK
+        bigint student_id FK
+        timestamptz joined_at "eligible rule §5.5"
+        unique class_id_student_id
+    }
+    document {
+        bigint id PK
+        bigint class_id FK
+        varchar title
+        varchar description
+        varchar original_file_name
+        varchar stored_file_path "UUID on disk §5.3"
+        varchar content_type
+        bigint file_size "<=10485760"
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    quiz {
+        bigint id PK
+        bigint class_id FK
+        varchar title
+        varchar description
+        varchar status "DRAFT|PUBLISHED"
+        timestamptz deadline
+        int time_limit "1..180 min"
+        boolean shuffle_questions
+        boolean shuffle_options
+        timestamptz created_at
+    }
+    question {
+        bigint id PK
+        bigint quiz_id FK
+        varchar content
+        int order_index
+    }
+    question_option {
+        bigint id PK
+        bigint question_id FK
+        varchar content
+        boolean is_correct "exactly 1 per question at publish"
+    }
+    quiz_attempt {
+        bigint id PK
+        bigint quiz_id FK
+        bigint student_id FK
+        timestamptz start_time
+        timestamptz effective_end_time "min(deadline, start+limit)"
+        timestamptz submit_time
+        varchar status "IN_PROGRESS|SUBMITTED"
+        numeric score "NULL vs 0.00 §5.4"
+        jsonb presentation_order "fixed shuffle QZ-05"
+        unique quiz_id_student_id
+    }
+    quiz_answer {
+        bigint id PK
+        bigint attempt_id FK
+        bigint question_id FK
+        bigint selected_option_id FK
+        timestamptz updated_at
+        unique attempt_id_question_id
+    }
+    assignment {
+        bigint id PK
+        bigint class_id FK
+        varchar title
+        varchar instructions "required when PUBLISHED"
+        varchar status "DRAFT|PUBLISHED"
+        timestamptz deadline
+        varchar attachment_original_name "nullable"
+        varchar attachment_stored_path
+        bigint attachment_size
+        timestamptz created_at
+    }
+    submission {
+        bigint id PK
+        bigint assignment_id FK
+        bigint student_id FK
+        varchar original_file_name
+        varchar stored_file_path
+        varchar content_type
+        bigint file_size
+        timestamptz submitted_at
+        numeric score "NULL=ungraded"
+        varchar feedback
+        timestamptz graded_at
+        unique assignment_id_student_id
+    }
+```
+
+## Lifecycle rules (Spec §8.4)
+
+- `users`: no account deletion in MVP.
+- `classes`: hard delete only when empty — 0 members, 0 documents, 0 quizzes (incl. drafts), 0 assignments (CL-05). Never cascade.
+- `class_member`: hard delete on leave/remove when student has no attempt & no submission (CL-04).
+- `document`: delete physical file from disk right after the DB transaction commits (§5.3, U-16/17); same on atomic file replace.
+- `quiz` / `assignment`: hard delete only with 0 attempts / 0 submissions (QZ-11, AS-10); deleting an assignment also deletes its attachment file.
+
+
+## STAB-06.01 — Mô hình mục tiêu cho thời điểm Publish
+
+Thiết kế ngày09/12/2026 theo Spec STAB §5/7.3, chưa thay canonical schema11bảng hoặc ORM đang chạy. Hợp đồng API mục tiêu xem docs/api.md, mục STAB-06.01; phần migration chỉ thực hiện sau quyết định dùng chung ở STAB-06.02.
+
+| Bảng | Trường thêm | Kiểu/ràng buộc mục tiêu | Dữ liệu đang có |
+|---|---|---|---|
+| quiz | published_at | TIMESTAMPTZ NULL, không DEFAULT; giá trị chỉ thuộc bản Published | GiữNULL cho mọi hàng legacy |
+| assignment | published_at | TIMESTAMPTZ NULL, không DEFAULT; giá trị chỉ thuộc bản Published | GiữNULL cho mọi hàng legacy |
+
+```mermaid
+erDiagram
+    quiz {
+        bigint id PK
+        bigint class_id FK
+        varchar status
+        timestamptz deadline
+        timestamptz created_at
+        timestamptz published_at "nullable legacy; server on first publish"
+    }
+    assignment {
+        bigint id PK
+        bigint class_id FK
+        varchar status
+        timestamptz deadline
+        timestamptz created_at
+        timestamptz published_at "nullable legacy; server on first publish"
+    }
+```
+
+Ràng buộc dự kiến `published_at IS NULL OR status='PUBLISHED'` cho từng bảng: Draft không có giờ Publish, Published cũ được phép thiếu lịch sử. Không ràng buộc published_at=deadline, không cập nhật created_at/graded_at hoặc backfill giờ Publish khi migrate. Không thay PK/FK/unique/current file pointers. Chỉ đề xuất index `(class_id,status,published_at DESC,id DESC)` khi EXPLAIN/số đo cho thấy cần; baseline fan-out dùng API/index theo lớp hiện có.
+
+Đồng hồ ghi server UTC, độ chính xác microsecond, thời điểm bất biến sau lần Publish thành công đầu tiên. Bổ sung schema không tự tạo producer/writer: cần ánh xạ JPA/DTO và cập nhật transaction Publish trong phần code phụ thuộc trước nghiệm thu08/09. Migration sạch/legacy phải có snapshot trước–sau số hàng/quan hệ/file, ORM validate và xác nhận legacy published_at vẫnNULL. Chưa chạy các phép đó trong06.01.
+
+Projection Stream dùng `publishedAt ?? createdAt` và nhãn Created khi thiếu publishedAt; Document tiếp tục lấy created_at hiện hành. Deadline chỉ quyết định thời hạn/eligibility theo server. Sort tie-break rõ theo docs/api.md, không dùng tên hoặc Deadline thay giờ đăng/giao.
+
+## STAB-06.02 — ERD Notifications đã duyệt trước migration
+
+Nguồn AC-NOTI-01..06, API mục STAB-06.02. Người giao việc duyệt cả4mục trong chat ngày09/12/2026; xem evidence/stabilization/STAB-06/STAB-06.02/run-02/approval.json. **Schema/API chưa triển khai tại mốc duyệt**. Target14bảng =11baseline +3bảng dưới; thêm published_at nullable của06.01 và submission.grade_revision BIGINT NOT NULL DEFAULT0 CHECK>=0. Không thay PK/FK/file pointer/score cũ; không suy hoặc tạo lịch sử từ dữ liệu legacy.
+
+| Bảng | Trường và ràng buộc mục tiêu |
+|---|---|
+| notification_state | id SMALLINT PRIMARY KEY CHECK(id=1); activated_at TIMESTAMPTZ NULL. Migration tạo đúng singleton rowNULL; trigger cấm DELETE và cấm sửa id/activated_at sau khi đã bật (trừ update cùng giá trị). NULL→timestamp chỉ một lần bằng thao tác vận hành có kiểm soát ở STAB-10. |
+| notification_event | id UUID PK; source_type VARCHAR(16); source_id BIGINT>0; event_family VARCHAR(16); source_version BIGINT>=1; type VARCHAR(32); class_id BIGINT NULL FK classes ON DELETE SET NULL; actor_id BIGINT NOT NULL FK users; target_type VARCHAR(16); target_id BIGINT>0; title VARCHAR(255) NOT NULL; occurred_at TIMESTAMPTZ NOT NULL; score_before/score_after NUMERIC(4,2) NULL. UNIQUE(source_type,source_id,event_family,source_version). |
+| notification | id BIGINT GENERATED ALWAYS AS IDENTITY PK; event_id UUID NOT NULL FK notification_event; recipient_id BIGINT NOT NULL FK users; read_at TIMESTAMPTZ NULL; created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(). UNIQUE(event_id,recipient_id). |
+
+```mermaid
+erDiagram
+    users ||--o{ notification : receives
+    users ||--o{ notification_event : actor
+    classes o|--o{ notification_event : context
+    notification_event ||--o{ notification : delivered_to
+    notification_state {
+        smallint id PK "singleton 1"
+        timestamptz activated_at "NULL until enabled once"
+    }
+    notification_event {
+        uuid id PK
+        varchar source_type "business identity part 1"
+        bigint source_id "part 2"
+        varchar event_family "part 3"
+        bigint source_version "part 4"
+        timestamptz occurred_at
+    }
+    notification {
+        bigint id PK
+        uuid event_id FK
+        bigint recipient_id FK
+        timestamptz read_at "NULL unread"
+    }
+```
+
+### Constraint, index và lifecycle dự kiến
+
+- CHECK type/source/family/target khớp: DOCUMENT_UPLOADED↔DOCUMENT/CREATED/version1/targetDOCUMENT; QUIZ_PUBLISHED↔QUIZ/PUBLISHED/version1/targetQUIZ; ASSIGNMENT_PUBLISHED↔ASSIGNMENT/PUBLISHED/version1/targetASSIGNMENT; hai type điểm↔SUBMISSION/GRADE_CHANGED/revision>=1/targetASSIGNMENT. Với ba loại đầu target_id=source_id; điểm target_id là assignment của submission, cần kiểm trong service/transaction.
+- Điểm chỉ0..10; non-grade cả hai NULL. GRADED cần score_before NULL và score_after NOT NULL; UPDATED cần cả hai NOT NULL và khác nhau. Legacy có điểm/revision0 được UPDATED/revision1; không giả tạo event chấm lần đầu.
+- Không có FK đa hình source_id/target_id: nguồn có thể bị xóa hợp lệ, giữ lịch sử nhưng read/target luôn guard. class_id ON DELETE SET NULL không cản xóa lớp rỗng; không cascade event khi xóa Document/Quiz/Assignment. Không có account deletion trong MVP; không thêm endpoint purge. Thông tin snapshot không được trả nếu đã mất quyền.
+- Index notification(recipient_id,id DESC), notification(recipient_id,read_at) và notification_event(occurred_at DESC,id) phục vụ list/count; sort cuối dùng event.occurred_at,notification.id. Unique index identity/event-recipient là bắt buộc; xem EXPLAIN trước tối ưu thêm, không claim index đơn lẻ loại được mọi sort.
+- DB CHECK không chứng minh recipient là Student hoặc đúng lớp, cutoff hoặc snapshot nguyên tử liên bảng. Producer/service phải kiểm; harness06.04 chỉ thử constraint/transaction, API/producer10/12 phải kiểm các quyền này.
+- Cùng transaction giữ business write, revision, event và recipients; state row FOR SHARE phối hợp activation UPDATE; class→resource→submission/membership phối hợp event với join/leave. Nguồn hiện tại chưa có toàn bộ khóa này, cần sửa/test trong10, không coi schema là đã giải quyết race.
+
+### Quản lý migration đề xuất
+
+Không thêm Flyway/Liquibase hay dependency ở bước này. Sau duyệt06.02,06.03 tạo SQL versioned `backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql` và cập nhật canonical schema.sql cho DB sạch. Áp SQL một lần bằng psql ON_ERROR_STOP và single transaction trên DB riêng có snapshot; dùng transaction advisory lock và kiểm điều kiện baseline để lỗi/rollback rõ nếu DB không đúng, không nuốt lỗi bằng IF NOT EXISTS cho schema sai. Không tự migrate DB người dùng hoặc auto-DDL lúc app startup; ghi phiên bản/SHA/DB trong log vận hành, không thêm bảng migration thứ15 trong đề xuất này.
+
+Migration legacy: thêm published_at NULL không DEFAULT/backfill, grade_revision=0 cho row cũ; tạo3bảng trống trừ state singletonNULL. Không sinh event/recipient từ score/createdAt. Kiểm hai đường DBsạch/legacy UTF8, counts/FK/file SHA trước–sau, JPA validate baseline và read API; phần publishedAt writer/JPA mới phải được bổ sung cùng feature08/09. Nếu yêu cầu JPA validate phát hiện mapping bổ sung cần thiết, dừng báo đúng sai khác, không đổi guard/test.
+
+Kích hoạt Notifications chỉ ở10 khi producer/API đã sẵn sàng, bằng clock_timestamp() một lần; rollback transaction không để event giả; replay không mở rộng recipient. Bản ghi cutoff/readAt phải sống qua app restart và restart DB thử riêng. Không reset cutoff để chạy lại test trên DB đang dùng; tạo fixture/DB mới.

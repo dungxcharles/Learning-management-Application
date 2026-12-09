@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-09T19:04:21.345997+07:00",
+  "approver": "Người giao việc trong chat",
+  "quote": "Ok bạn làm các bước kiểm thử xử lí đó đi, nếu thành công sang làm luôn 6.4 theo quy trình",
+  "approvedScope": "Normalize CRLF/LF only in function-source comparator; rerun full06.03 on fresh DBs;06.04 only after gate/report/handoff06.03 pass",
+  "preserve": "run-01 vàDB/file lỗi giữ nguyên"
+}

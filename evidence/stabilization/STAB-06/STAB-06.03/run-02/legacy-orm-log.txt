@@ -1,0 +1,3 @@
+2026-12-09T19:06:57.533+07:00  INFO 24756 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09T19:07:04.018+07:00  INFO 24756 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18088 (http) with context path '/api/v1'
+2026-12-09T19:07:04.047+07:00  INFO 24756 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Started LearnClassApplication in 24.488 seconds (process running for 25.333)

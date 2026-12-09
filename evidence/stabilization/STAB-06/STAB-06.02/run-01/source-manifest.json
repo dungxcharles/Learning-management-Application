@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-09T18:26:49.824044+07:00",
+  "head": "8dd8d3c4c6b80268206fe89112532d7c76da7f72",
+  "files": {
+    "api-before.md": "ae0eddba3a05cdb418137dacf3aa1df5cdda37e6ba367c58009c45b283198066",
+    "api-after.md": "7b72dbf5a08ce3aed375f7a57416b6cf40500d2258619ece8a51c3b31b1d25c7",
+    "erd-before.md": "ec042f9ec0729e2f8310cd6ad8c9ff61428afac9010758f2225cb41c41cfe093",
+    "erd-after.md": "5716349988e5ba69808b9b2cc025ebfbd863aa867fc03b95d3ee7ce9b7b014e9",
+    "schema-before.txt": "0e0ec30a4debeaee94951d8551cdcb6096d7ea33e9564a89a3a168c3b38c27d5",
+    "schema-after.txt": "0e0ec30a4debeaee94951d8551cdcb6096d7ea33e9564a89a3a168c3b38c27d5",
+    "decision-proposal.md": "3df421d2f95b8d43a997a1ed6955c1f8810daa0de3d5df2ac5452efce47518e8",
+    "contract-review.json": "56e98830b7cdcdc91afaae91d2f41c1399581f704cc5912a1a97bc16014ce789",
+    "source.diff": "ae41d81608c977539ad499c4c408ac6b0f9895128f7017e291705e38d5b3cf76",
+    "before-notifications-design.jpg": "9816fbc5eec1f04c60e36ada0b9d35862b8e78fa48fbcff48a56abec548c9e21",
+    "after-notifications-design.jpg": "854f3de1382447e0bc5913c5798ce0ce44a16539ce16815649eec56113a187e5",
+    "before-notifications-design.ax.txt": "c258bf28d5340a8d4eaf3241233ea26e3c0539a9afce95f3bd2ca4cdd0051303",
+    "after-notifications-design.ax.txt": "5b7121985d0b3b1c09e41edceee3cde78ab324a9f1b0d6d67e689f29eca85885",
+    "before-viewport.json": "523e8e8efaea7281af5dc18c15d02c4aa4f22fe66f077c5841430c941bbecc9b",
+    "after-viewport.json": "523e8e8efaea7281af5dc18c15d02c4aa4f22fe66f077c5841430c941bbecc9b",
+    "image-manifest.json": "e3d808d4bd8d474b5bbe3cfb56e25b8a1041080cf059c55511df8e858f652081"
+  },
+  "app_diff_empty": true,
+  "deltaScope": "source.diff compares06.02 before/after only; docs/api.md and docs/erd.md in worktree include06.01+06.02"
+}

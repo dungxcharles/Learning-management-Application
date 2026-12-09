@@ -2,6 +2,8 @@
 
 Base path: `/api/v1` (backend context-path). Content type `application/json`, except uploads (`multipart/form-data`) and downloads (`application/octet-stream`).
 
+Thiết kế bổ sung STAB-06 nằm ở cuối tài liệu. Các phần được ghi **hợp đồng mục tiêu** chưa phải mô tả endpoint/trường đã triển khai; API baseline bên dưới vẫn là nguồn đối chiếu runtime hiện tại.
+
 ## Conventions (binding, Spec §10.2)
 
 - Success: `200 OK` / `201 Created`.
@@ -148,3 +150,104 @@ The statistics and Assignment progress endpoint below remain planned for LP-02/0
 | GET | `/classes/{id}/progress?type=assignment&id={assignmentId}` | LP-02 + LP-03/04 stats |
 
 Stats response: `{ eligible: N, completed: X, incomplete: Y, graded?: X, submitted?: Y, average, max, min }` — average/max/min are `null` when nothing scored (LP-04, §11 case 12 → UI shows "—").
+
+
+## STAB-06.01 — Hợp đồng mục tiêu cho nguồn dữ liệu và Publish
+
+Ngày09/12/2026; đối chiếu Spec STAB §4–5, §7.3, AC-STAB-08, AC-AS-GLOBAL-01, AC-STAB-11 và GATE-STAB-06-01. Đây là thiết kế cho các bước phụ thuộc, chưa đổi API đang chạy. Quyết định dùng chung và cách migration được trình ở STAB-06.02 trước khi viết schema phụ thuộc.
+
+### 1. Nguồn hiện hành, quyền và phần cần bổ sung
+
+| Nguồn REST hiện hành | DTO hiện có và dữ liệu cần dùng | Quyền được thực thi ở server | Bổ sung mục tiêu |
+|---|---|---|---|
+| GET /classes | id, name, teacherId; joinCode chỉ theo quyền hiện hành | Teacher: lớp sở hữu; Student: lớp đang tham gia | Dùng làm danh sách/filter lớp; không tải toàn bộ lớp hệ thống |
+| GET /classes/{classId}/quizzes | QuizResponse: id/classId/title/status/deadline/createdAt/serverTime; questionCount, timeLimit; attemptCount/isLocked của Teacher; studentStatus/attemptId/score/effectiveEndTime của Student | Owner thấy Draft/Published; Student member chỉ Published và EligibilityPolicy(joinedAt, currentDeadline) | publishedAt: timestamp UTC hoặc null, chỉ đọc |
+| GET /classes/{classId}/assignments | AssignmentResponse: id/classId/title/status/deadline/createdAt/serverTime/attachmentOriginalName/attachmentSize; studentStatus và ownSubmission | Owner thấy Draft/Published; Student member chỉ Published; bài không thuộc diện phải làm vẫn có thể đọc, studentStatus=null | publishedAt: timestamp UTC hoặc null, chỉ đọc |
+| GET /classes/{classId}/documents | id/classId/title/description/originalFileName/fileType/contentType/fileSize/createdAt/updatedAt | Owner hoặc Student member; ngoài lớp403 | Không cần trường Publish; ngày đăng là createdAt |
+
+Đối chứng nguồn: ClassService/ClassListItemResponse, QuizService.listByClass/QuizResponse, AssignmentService.listDrafts/studentResponse/AssignmentResponse, DocumentService/DocumentResponse và EligibilityPolicy. GET danh sách Quiz/Assignment có ngữ nghĩa khác nhau với Student vào muộn: không tự áp bộ lọc Quiz lên Assignment. Bằng chứng API thực trước thiết kế nằm ở evidence/STAB-06/step01: Student Snew không thấy Quiz đã đóng trước lúc join, vẫn thấy Assignment Published tương ứng với studentStatus=null; tài khoản ngoài lớp bị403.
+
+Giữ nguyên401/403/404, thời gian server và các endpoint chi tiết/file/đáp án hiện hành. Client không tải dữ liệu ngoài quyền rồi mới lọc; việc bỏ Draft khỏi Stream của Teacher là lựa chọn nội dung trên dữ liệu owner được quyền đọc, không thay kiểm quyền backend. Không thêm roster hoặc đáp án Quiz vào DTO global/Stream.
+
+### 2. publishedAt, legacy và đồng hồ
+
+- QuizResponse và AssignmentResponse mục tiêu thêm đúng một trường chỉ đọc `publishedAt: string | null`, ánh xạ quiz.published_at/assignment.published_at TIMESTAMPTZ nullable. Những trường hiện có giữ tên, ý nghĩa, null và cấu trúc; ownSubmission.score=0 vẫn là0, không bị coi chưa chấm.
+- Bản Draft có publishedAt=null. Lần DRAFT→PUBLISHED thành công đầu tiên lấy giờ server UTC sau kiểm điều kiện, cùng transaction/khóa bản ghi với chuyển trạng thái; chuẩn hóa tới microsecond trước save/response. Request không đặt/ghi đè publishedAt. Publish lỗi/rollback giữ nguyên; gửi lại Publish trả409 như hiện hành, không đổi thời điểm đã lưu.
+- Sửa Title/Description/Deadline, gia hạn hoặc sửa điểm không đổi publishedAt. Không lấy Deadline/updatedAt/gradedAt làm giờ giao bài. Bổ sung writer/JPA/DTO phải đi cùng test Publish trước khi nghiệm thu Stream; schema/harness STAB-06 tự nó chưa chứng nhận writer đã chạy.
+- Migration để toàn bộ dữ liệu cũ published_at=NULL, kể cả Published; không backfill từ createdAt hoặc Deadline, không đặt DEFAULT now(). Đây là thiếu lịch sử chính xác, không phải thời điểm Publish bằng ngày tạo.
+- Stream dùng `occurredAt = publishedAt ?? createdAt` cho Quiz/Assignment Published, `timeLabel = Published` khi có publishedAt, ngược lại `Created`. Document dùng createdAt và nhãn `Posted`. DTO nguồn giữ publishedAt=null cho legacy; fallback chỉ ở projection hiển thị và không làm thay đổi DB.
+
+### 3. Phương án đọc nhiều lớp và kiểm số request
+
+Chọn tái sử dụng API theo lớp ở STAB-08 thay vì tạo thêm endpoint aggregate trong đợt này. Backend tiếp tục kiểm quyền ở từng request. Chỉ qua src/services; không import mock để nghiệm thu. Projection phía service của mỗi item gồm `{kind,id,classId,className,title,deadline,status,studentStatus,serverTime,target}`; Quiz giữ attemptId/score/effectiveEndTime và Teacher flags, Assignment giữ ownSubmission. className lấy từ GET /classes theo classId trả bởi server, không suy từ text route.
+
+| Tình huống tải mới, C lớp được phép | Số GET danh sách nghiệp vụ | Giới hạn |
+|---|---:|---|
+| Quizzes toàn cục, All classes | 1+C | 1 GET /classes và C GET /classes/{id}/quizzes |
+| Assignments toàn cục, All classes | 1+C | 1 GET /classes và C GET /classes/{id}/assignments |
+| Một trang global, chọn một lớp | 2 cold; 1 khi class list của cùng account đã tải | Không gọi dữ liệu lớp khác khi chỉ cần lớp được chọn |
+| Một trang global, C=0 | 1 | Không fan-out thêm request |
+| Stream trong một lớp | 3, hoặc4 khi shell cần GET class detail | Documents+Quizzes+Assignments cùng classId; shell detail được đếm riêng |
+
+Mỗi trang global chỉ lấy loại tài nguyên đang xem, không 1+2C. Fan-out tối đa4 request đồng thời; ghi C/requestCount/duration và endpoint khi nghiệm thu STAB-08/09. Nếu số lớp lớn hoặc tải không đáp ứng, trình số đo trước khi đổi hợp đồng aggregate/phân trang; không tự thêm endpoint khi chưa có bằng chứng. Retry chỉ gọi lại phần lỗi, không nhân đôi danh sách đã có.
+
+Loading/Empty/Error phân biệt rõ: chỉ Empty khi mọi request cần cho bộ lọc hiện tại đã thành công và không có item. Lỗi một lớp không được giả thành lớp rỗng; giữ tên lớp lỗi và Retry, không trình danh sách một phần như đầy đủ. 401 đi qua dọn phiên,403 thể hiện mất quyền và đồng bộ lại class list. Không tiếp tục hiển thị dữ liệu cũ của lớp mất quyền. Dùng generation/request guard hoặc AbortController; response của account/filter cũ bị bỏ. Cache chỉ dùng trong phiên theo userId/role/classId/type, hủy/clear khi logout/401/đổi account; không dùng cache như bằng chứng membership còn hiệu lực sau F5.
+
+### 4. Thứ tự ổn định và đích mở nội dung
+
+- Global Quizzes/Assignments: Deadline tăng dần, null cuối; bằng Deadline thì classId tăng, cuối cùng id giảm. Filter không thay dữ liệu gốc hoặc quy tắc trạng thái theo giờ server. Thứ tự này là quy ước hiển thị, không đổi thứ tự API theo lớp.
+- Stream: chỉ Documents và Quiz/Assignment Published. Sắp occurredAt giảm; khi bằng nhau dùng kind theo thứ tự DOCUMENT, QUIZ, ASSIGNMENT; cùng kind dùng id giảm. Khóa item là kind:id; hai loại có cùng id không bị gộp. Tên lớp/tài nguyên không dùng làm identity.
+- Target cấu trúc: `{kind, classId, resourceId}`. Đường dẫn frontend mục tiêu: `/classes/{classId}/documents?documentId={id}`, `/classes/{classId}/quizzes?quizId={id}`, `/classes/{classId}/assignments?assignmentId={id}`. Đây là deep-link cần bổ sung/kiểm ở STAB-08/09; các tab hiện chưa tiêu thụ các query này nên không nhận đã triển khai.
+- Chỉ chọn item hiện hữu, không tự start Quiz Attempt, nộp bài, chấm điểm hoặc tải file do mở link. Teacher/Student dùng đúng view hiện có theo vai trò; Document mở metadata/Preview hiện hành, không mở rộng tính năng đọc file. Mọi API đọc chi tiết/tải file kiểm lại quyền hiện tại và đối chiếu resource.classId với classId;404/403 hoặc mất quyền hiển thị phù hợp, không hiện metadata cũ. Không chấp nhận arbitrary URL hoặc lọc quyền chỉ ở client.
+
+### 5. Đối chứng cần bàn giao cho các bước phụ thuộc
+
+STAB-06.03 chỉ chứng minh schema/migration/legacy. STAB-08/09 phải bổ sung và nghiệm thu DTO+writer Publish theo hợp đồng trước khi dùng giờ Publish thật; sau đó kiểm Teacher/Student/ngoài lớp, Student vào muộn, Draft/Published, điểm0/null, deep-link/F5, C=0/1/nhiều, request count, lỗi một lớp/401/403, filter/account đổi nhanh và tie-break cùng timestamp/id. Những mục này chưa có kết quả runtime trong STAB-06.01; không đánh dấu AC global/Stream Đạt từ tài liệu thiết kế.
+
+## STAB-06.02 — Hợp đồng Notifications đã duyệt
+
+Ngày 09/12/2026; đối chứng Spec STAB §6/7.3, AC-NOTI-01..06 và TC-STAB-NOTI-01..13. **Người giao việc đã duyệt cả4mục trong chat ngày09/12/2026; ghi nhận tại evidence/stabilization/STAB-06/STAB-06.02/run-02/approval.json. Đây là hợp đồng mục tiêu, chưa là API đang chạy. Migration chỉ thửDBriêng theo06.03, không tự ápDB người dùng.** Bản trình duyệt và điểm quyết định: [proposal](../evidence/stabilization/STAB-06/STAB-06.02/run-01/decision-proposal.md). Không sửa Spec hoặc thay expected của test bằng tài liệu này.
+
+### 1. Sự kiện, identity và ranh giới transaction
+
+| Thao tác thành công | type | Identity nghiệp vụ | Người nhận tại thời điểm sự kiện |
+|---|---|---|---|
+| Upload Document mới | DOCUMENT_UPLOADED | DOCUMENT/id/CREATED/1 | Student đang là thành viên và được đọc tài liệu |
+| Publish Quiz lần đầu | QUIZ_PUBLISHED | QUIZ/id/PUBLISHED/1 | Student thành viên, Published và EligibilityPolicy hiện hành |
+| Publish Assignment lần đầu | ASSIGNMENT_PUBLISHED | ASSIGNMENT/id/PUBLISHED/1 | Student thành viên có quyền đọc Assignment; không áp bộ lọc Quiz cho Student vào muộn |
+| Điểm Assignment null → số, kể cả 0 | ASSIGNMENT_GRADED | SUBMISSION/id/GRADE_CHANGED/gradeRevision | Chỉ chủ Submission nếu vẫn có quyền hiện hành |
+| Đổi điểm Assignment khác số cũ | ASSIGNMENT_GRADE_UPDATED | SUBMISSION/id/GRADE_CHANGED/gradeRevision | Chỉ chủ Submission nếu vẫn có quyền hiện hành |
+
+Không có sự kiện từ Draft, sửa/thay Document cũ, join, submit/replace, feedback-only, lưu cùng điểm hoặc thao tác lỗi/rollback; không có người nhận Teacher. So sánh điểm sau validation/chuẩn hóa bằng giá trị số (BigDecimal.compareTo), không so scale hoặc dùng truthiness. Mỗi thay đổi điểm thật tăng submission.grade_revision dưới cùng khóa chấm hiện hành. Null→0→8→0 tạo ba revision khác nhau; 0 và 0.00 là cùng điểm. Submission cũ giữ revision=0; lần sửa điểm cũ đầu tiên sau nâng cấp có thể là GRADE_UPDATED/revision1, không ép phải có lịch sử GRADED/revision1.
+
+eventId là UUID server tạo; uniqueness nghiệp vụ là (sourceType, sourceId, eventFamily, sourceVersion). Notification người nhận có id riêng và UNIQUE(eventId, recipientId). Không dedup bằng filename, score, thời gian hoặc title; hai tài nguyên độc lập cùng tên/điểm/timestamp vẫn là hai event. Replay identity đã commit trả lại event/recipient đã có, không đổi payload/occurredAt/readAt và **không quét lại thành viên để bổ sung người nhận mới**. Hai request Publish vẫn theo quy tắc409 hiện hành; unique là lớp bảo vệ bổ sung.
+
+Business write, tăng revision, event và toàn bộ recipient cùng một transaction PostgreSQL. Lỗi ghi event/recipient làm rollback cả thao tác; không nhận business thành công rồi bỏ qua lỗi notification. Không thêm queue/outbox/background job trong đợt này. Event có thể có 0 recipient để giữ identity/snapshot rỗng; không phát sinh Teacher notification.
+
+### 2. Cutoff và snapshot người nhận
+
+Một notification_state duy nhất có activated_at nullable và bền vững. Migration06 tạo row id=1, activated_at=NULL: **chưa bật Notifications**. Chỉ khi producer/API ở STAB-10 sẵn sàng mới bật một lần bằng giờ DB server; không dùng giờ deploy/migration06, giờ đọc trang, env tạm hoặc mỗi lần restart. Trigger bảo vệ không cho đổi/reset giá trị đã bật; không có API bật/reset công khai. Trước kích hoạt không ghi event/recipient; không backfill khi bật, xem, replay hoặc restart. Một lần sửa điểm mới sau cutoff vẫn tạo event cho bài cũ nếu đủ quyền.
+
+Producer giữ khóa shared trên row state trong transaction; kích hoạt cập nhật row đó và chờ các transaction đang giữ khóa. Giờ event/Publish và cutoff dùng clock_timestamp() PostgreSQL, UTC/microsecond, lấy tại điểm tuyến tính hóa sau khóa/validation, trước insert và commit; không dùng timestamp từ client hoặc giờ transaction bắt đầu trước khi chờ khóa. Khi state đã bật, yêu cầu occurredAt>=activatedAt. PublishedAt vẫn được ghi cho Publish mới khi Notifications chưa bật.
+
+Recipient là snapshot Student thành viên tại sự kiện, joinedAt<=occurredAt và đúng quyền từng loại; Draft tạo trước join nhưng Publish sau join xét thời điểm Publish. Không thêm recipient khi người khác join sau. Đề xuất **khóa class trước resource rồi submission/membership** cho các nhánh upload/Publish/chấm và join/leave/remove/delete liên quan; đọc parentId không khóa, sau đó lấy khóa và kiểm lại mọi quyền/state. Join mới ghi joinedAt bằng giờ server sau khóa class, không backdate theo transaction-start. Giữ guard fileVersion/pending/stale/deadline và không đổi quy tắc leave hiện hành. Đây là thay đổi đồng bộ dùng chung cần duyệt; source hiện tại join chưa khóa class. Phải kiểm cạnh tranh join/Publish, leave/event và lock order ở STAB-10/12; thiết kế chưa chứng minh runtime.
+
+### 3. API mục tiêu (tiền tố /api/v1)
+
+| API | Hợp đồng và quyền |
+|---|---|
+| GET /notifications?limit=20&cursor=... | JWT bắt buộc. Student chỉ đọc recipient hiện tại; limit1..100, keyset occurredAt DESC rồi notification.id DESC. Cursor opaque được parse/validate và luôn lọc lại recipient server, không cho cursor đổi account. Response {items,unreadCount,nextCursor,serverTime}. Teacher200 với items=[],unreadCount=0,nextCursor=null. |
+| PATCH /notifications/{id}/read | Chỉ chính recipient là Student. Body không nhận recipientId/readAt. Server set COALESCE(read_at,clock_timestamp()); gửi lại giữ timestamp lần đầu. Đọc một mục không đổi mục khác. ID không tồn tại404; ID người khác403; chưa login401; Teacher403. |
+| GET /notifications/{id}/target | Chỉ recipient; kiểm lại tồn tại, class hiện hành, membership/EligibilityPolicy và owner Submission nếu là điểm. Còn quyền200 với {kind,classId,resourceId}; bị xóa404, mất quyền403, thông báo generic không tiết lộ metadata. ID của recipient khác403. |
+
+Item có {id,type,occurredAt,readAt,read,targetState,title,className,target}; read=readAt!=null. Mục điểm có scoreBefore/scoreAfter chỉ khi còn quyền xem bài của mình. targetState=AVAILABLE hoặc UNAVAILABLE. List kiểm quyền hiện hành; khi mất quyền/xóa thì title generic "Content unavailable", className/target/score=null; không trả snapshot riêng tư, classId, file path, câu trả lời hoặc thông tin chủ bài khác. Generic row vẫn thuộc recipient, được đọc/mark-read và được tính unread; quyền sở hữu notification không tự cấp quyền đọc target. Teacher luôn empty, không lấy mock.
+
+Click UI gọi PATCH read cho đúng id rồi resolve GET target; read đã lưu không rollback chỉ vì target không còn. Nếu PATCH lỗi thì báo lỗi/Retry, không giả đã lưu. Target mapping theo STAB-06.01, chỉ mở đúng item; không tự start attempt/nộp/chấm/tải file. Client chỉ xây route từ kind enum và id hợp lệ server, không nhận redirect URL tùy ý. API chi tiết/download vẫn phải kiểm quyền sau resolve để chặn race mất quyền.
+
+401 dùng quy tắc dọn phiên hiện có;403 không logout nhầm. Frontend service/cache key gồm userId,role; logout/401/đổi account xóa dữ liệu/read-state và bỏ response cũ. Phân biệt Loading/Error/Retry với Empty; không realtime, email, push, mark-all hoặc Teacher events trong đợt này.
+
+### 4. Điểm nối và kiểm chứng còn lại
+
+- 06.03/04 chỉ schema/migration và harness, không thêm producer/API runtime hoặc nhận AC-NOTI Đạt. Schema định nghĩa trong ERD phải được duyệt trước.
+- STAB-08/09 thêm JPA/DTO/writer publishedAt và deep-link, test transaction Publish/legacy; STAB-10 thực hiện producer/revision/lock-order/cutoff và API list/read/target; STAB-11 UI; STAB-12 hồi quy trọn luồng.
+- TC-NOTI01/02/03/04/07/08/11: producer/quyền/0/null và snapshot ở10/12. TC05/06:06.04 chỉ DB rollback/unique/persist, producer/restart/business phải kiểm10/12. TC09/10/12/13: endpoint ở10 rồi browser/session/target/error ở11/12. Không tính review thiết kế là các TC đã chạy.

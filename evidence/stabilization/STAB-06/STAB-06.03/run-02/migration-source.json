@@ -1,0 +1,10 @@
+{
+  "canonicalSha256": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+  "migrationSha256": "e92ec0e92679109ab929b401bea36ff23c2a03e95c3a0919192531b5d53be8a7",
+  "databases": [
+    "learnclass_stab06_clean_20261209_r2",
+    "learnclass_stab06_legacy_20261209_r2",
+    "learnclass_stab06_guard_20261209_r2"
+  ],
+  "newProductAcPassed": 0
+}

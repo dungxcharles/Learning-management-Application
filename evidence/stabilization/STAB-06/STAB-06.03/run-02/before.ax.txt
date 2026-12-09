@@ -1,0 +1,17 @@
+Browser tab: 4, Title: "migration-r2-before", URL: "http://127.0.0.1:15187/migration-r2-before.html".
+0 AXWebArea migration-r2-before, URL: 127.0.0.1:15187/migration-r2-before.html
+	1 text STAB-06.03 / RUN-02 — TRƯỚC SỬA VÀ KIỂM LẠI
+
+Người giao việc đã cho phép sửa comparator newline và kiểm lại.
+Giữ nguyên run-01:15/16Đạt, lỗi so sánh CRLF/LF.
+Chưa sửa comparator trong lượt mới.
+
+DB mớiUTF8:clean_r2=0bảng;legacy_r2/guard_r2=11bảng.
+Legacy cùng fixture11bảng,0/null,Draft/Published,4file.
+Snapshot rows/file SHA đã lưu trước migration.
+App15186/18086 vàDBcũ giữ nguyên.
+
+Expected: chuẩn hóa CRLF/LF riêng mã hàm; mọi kiểm khác giữ.
+Nguồn: databases.json,legacy-before.json,files-before.json,authorization.json.
+
+The focused UI element is 0 AXWebArea migration-r2-before, URL: 127.0.0.1:15187/migration-r2-before.html

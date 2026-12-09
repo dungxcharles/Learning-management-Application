@@ -1,0 +1,13 @@
+{
+  "docs/api.md": "ae0eddba3a05cdb418137dacf3aa1df5cdda37e6ba367c58009c45b283198066",
+  "docs/erd.md": "ec042f9ec0729e2f8310cd6ad8c9ff61428afac9010758f2225cb41c41cfe093",
+  "backend/src/main/java/com/learnclass/common/EligibilityPolicy.java": "9c013c488ab902a543e3b08669013ce56082eb2976755e7410af07c26409a9ce",
+  "backend/src/main/java/com/learnclass/quiz/QuizService.java": "2cbb41771a4cf1a00aa2480a08a1f75e7b550704dde2d25f322cf82a987e06c8",
+  "backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java": "7728e757339d4644015201c1d559f634f822b686807d1d836545056f2faf4621",
+  "backend/src/main/java/com/learnclass/assignment/AssignmentService.java": "ac9c89226f9fc2a6460b99aa8cdec7c57aed9250ddf3fa3db372f48a5ffa4f27",
+  "backend/src/main/java/com/learnclass/assignment/AssignmentResponse.java": "440a4fd75d757c3057baa189d08a163bfc3c014540ea1d2dadd8e79178a4f9ab",
+  "backend/src/main/java/com/learnclass/document/DocumentResponse.java": "3897ba0408430da3cb65dd9cf83b7abe0c855aa0d021ddda0085317193d215ba",
+  "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+  "frontend/src/components/class/QuizzesTab.jsx": "18b499862887e2e27f065e2e9e27e2eaa7be7051611e9a0b6a15c9ea3f533b2d",
+  "frontend/src/components/class/AssignmentsTab.jsx": "049c6b62e38ae2d7d9278ad2f194c37584e3b0dd05a3a229e8338032232daa4a"
+}

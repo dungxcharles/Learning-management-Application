@@ -1,0 +1,22 @@
+Browser tab: 3, Title: "migration-failed", URL: "http://127.0.0.1:15187/migration-failed.html".
+1 AXWebArea migration-failed, URL: 127.0.0.1:15187/migration-failed.html
+	2 text STAB-06.03 — KẾT QUẢ: DỪNG CHỜ Ý KIẾN
+
+Đã áp schema clean và migration legacy trên DB riêng.
+Đạt 15/16 phép kiểm đã chạy;1phép so sánh Không đạt.
+
+Rows/quan hệ11bảng legacy vàSHA4file giữ nguyên.
+Cả2DB:14bảng, published_at legacyNULL, revision0.
+State singletonNULL,0event,0notification.
+
+Chênh lệch duy nhất: function protect_notification_state.
+Clean lưu xuống dòng CRLF; legacy lưu LF.
+Columns/types/constraints/indexes/triggers còn lại khớp.
+Đối chiếu đọc-only chuẩn hóa newline: toàn bộ khớp.
+Kết quả test gốc vẫn KHÔNG ĐẠT; chưa sửa/rerun.
+
+Chưa chạy ORM/API,guard/replay/late-rollback hoặc06.04.
+Nguồn: migration-results.json,schema-difference.json,diagnosis.json.
+Chờ duyệt sửa bộ so sánh newline rồi kiểm lại trên DB mới.
+
+The focused UI element is 1 AXWebArea migration-failed, URL: 127.0.0.1:15187/migration-failed.html

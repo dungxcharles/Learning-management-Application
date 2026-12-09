@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-09T18:54:40.859539+07:00",
+  "case": "SCHEMA-EQUIVALENCE",
+  "differences": [
+    {
+      "path": "/functions/0/1",
+      "clean": "\r\nBEGIN\r\n    IF TG_OP IN ('DELETE','TRUNCATE') THEN\r\n        RAISE EXCEPTION 'notification_state singleton cannot be removed' USING ERRCODE='23514';\r\n    END IF;\r\n    IF NEW.id IS DISTINCT FROM OLD.id OR\r\n       (OLD.activated_at IS NOT NULL AND NEW.activated_at IS DISTINCT FROM OLD.activated_at) THEN\r\n        RAISE EXCEPTION 'notification activation cutoff is write-once' USING ERRCODE='23514';\r\n    END IF;\r\n    RETURN NEW;\r\nEND;",
+      "legacy": "\nBEGIN\n    IF TG_OP IN ('DELETE','TRUNCATE') THEN\n        RAISE EXCEPTION 'notification_state singleton cannot be removed' USING ERRCODE='23514';\n    END IF;\n    IF NEW.id IS DISTINCT FROM OLD.id OR\n       (OLD.activated_at IS NOT NULL AND NEW.activated_at IS DISTINCT FROM OLD.activated_at) THEN\n        RAISE EXCEPTION 'notification activation cutoff is write-once' USING ERRCODE='23514';\n    END IF;\n    RETURN NEW;\nEND;"
+    }
+  ],
+  "readOnlyDiagnosis": true,
+  "changedSourceOrDb": false
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "Kind": "clean",
+    "Database": "learnclass_stab06_clean_20261209_r2",
+    "SqlInit": "never",
+    "Pid": 24700,
+    "Ddl": "validate",
+    "JarSha256": "D54C4FCBCE07747562DBABF18E09E0DEE0F0A069934847A71AF63BC6ECAEA881",
+    "Port": 18087
+  },
+  {
+    "Kind": "legacy",
+    "Database": "learnclass_stab06_legacy_20261209_r2",
+    "SqlInit": "never",
+    "Pid": 24756,
+    "Ddl": "validate",
+    "JarSha256": "D54C4FCBCE07747562DBABF18E09E0DEE0F0A069934847A71AF63BC6ECAEA881",
+    "Port": 18088
+  }
+]

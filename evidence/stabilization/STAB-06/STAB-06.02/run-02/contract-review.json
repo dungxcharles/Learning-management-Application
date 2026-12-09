@@ -1,0 +1,93 @@
+{
+  "time": "2026-12-09T18:44:08.284125+07:00",
+  "branch": "feat/stabilization-navigation",
+  "head": "8dd8d3c4c6b80268206fe89112532d7c76da7f72",
+  "kind": "manual design review with source-token/invariance checks; NOT runtime product tests",
+  "checks": [
+    {
+      "id": "IDENTITY",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Identity nghiệp vụ và unique event/recipient; không gộp timestamp/score/filename."
+    },
+    {
+      "id": "GRADE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Điểm số so sánh sau chuẩn hóa, legacy revision0; không giả event chấm lần đầu."
+    },
+    {
+      "id": "RECIPIENT",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Chỉ Student có quyền; không Teacher/backfill/replay fanout."
+    },
+    {
+      "id": "SNAPSHOT",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Đề xuất khóa class/giờ sau khóa, giữ policy và cần test cạnh tranh10/12."
+    },
+    {
+      "id": "CUTOFF",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Bật một lần10, state bền, chưa bật/migrate06."
+    },
+    {
+      "id": "TRANSACTION",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Business/revision/event/recipients nguyên tử."
+    },
+    {
+      "id": "READ",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Read từng mục, timestamp server/idempotent, owner/session guard."
+    },
+    {
+      "id": "TARGET",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Redact target khi mất quyền; guard API chi tiết lại."
+    },
+    {
+      "id": "MIGRATION",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "3bảng mới, SQL versioned, không dependency/DB người dùng/autoDDL."
+    },
+    {
+      "id": "TRACE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Phân bố13TC ở06/10/11/12, không nhận TC runtime Đạt."
+    },
+    {
+      "id": "SOURCE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Diff app/schema rỗng, DB11bảng và0field mới."
+    }
+  ],
+  "approval": {
+    "recordedAt": "2026-12-09T18:44:08.191723+07:00",
+    "source": "Lời duyệt trực tiếp trong chat hiện tại",
+    "approver": "Người giao việc (user)",
+    "quote": "Tôi duyệt cả 4 mục bạn tiếp tục đi",
+    "groups": [
+      {
+        "id": 1,
+        "decision": "Đồng ý"
+      },
+      {
+        "id": 2,
+        "decision": "Đồng ý"
+      },
+      {
+        "id": 3,
+        "decision": "Đồng ý"
+      },
+      {
+        "id": 4,
+        "decision": "Đồng ý"
+      }
+    ],
+    "scope": "4mục đúng decision-proposal.md/run-01; chỉ tiếpSTAB-06.03/04, không thêmproducer/UI hoặc tựmigrateDB người dùng",
+    "proposalSha256": "3df421d2f95b8d43a997a1ed6955c1f8810daa0de3d5df2ac5452efce47518e8"
+  },
+  "gate": "Đạt phần đối chiếu + quyết định; chờ ảnh/Word/bàn giao để chốt",
+  "db_migration_tests": "Chưa chạy",
+  "product_tc": "Chưa chạy",
+  "reviewSource": "run-01/contract-review.json; nội dung hợp đồng4nhóm giữ nguyên, chỉ cập nhật trạng thái duyệt"
+}

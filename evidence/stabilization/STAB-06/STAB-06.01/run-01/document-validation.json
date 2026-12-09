@@ -1,0 +1,43 @@
+{
+  "validatedAt": "2026-12-09T18:16:01.396116+07:00",
+  "gate": "GATE-STAB-06-01",
+  "result": "Đạt",
+  "docxSha256": "3ccc5b677a0d6000681a7f1d60a94928747bf7be56a59fa479a51bef68098e99",
+  "pdfSha256": "e661df6c02256d1efb8416a7766a697e05f9ec71c350e2a45eb96b8d255abc9e",
+  "pagesInspected": 4,
+  "pageCount": 4,
+  "dpi": 110,
+  "pageReview": [
+    {
+      "page": 1,
+      "result": "Đạt; đã xem toàn trang, không cắt/chồng/glyph mất; chữ/bảng/ảnh đọc được",
+      "sha256": "b25acb229169d75a5b21bdc277a464dc31d64963786e271526463147b8aa906c"
+    },
+    {
+      "page": 2,
+      "result": "Đạt; đã xem toàn trang, không cắt/chồng/glyph mất; chữ/bảng/ảnh đọc được",
+      "sha256": "5e48b47bcf58a364093c4d7bef79a2226ca05e1f45cf004aad8d5981241a18ed"
+    },
+    {
+      "page": 3,
+      "result": "Đạt; đã xem toàn trang, không cắt/chồng/glyph mất; chữ/bảng/ảnh đọc được",
+      "sha256": "722bbcc58d4ccd7a21ca3f7312287d5b6e94133e25769e75da6b609e08a852d0"
+    },
+    {
+      "page": 4,
+      "result": "Đạt; đã xem toàn trang, không cắt/chồng/glyph mất; chữ/bảng/ảnh đọc được",
+      "sha256": "a65231c9a290887119045c7e3f116750be2c97a2d31d719af609e466cd8a3a3f"
+    }
+  ],
+  "render": {
+    "conversion": "LibreOffice headless container, no network, report/fonts read-only; per project evidence-rules §1.1",
+    "imageDigest": "gotenberg/gotenberg@sha256:a38a3414a8b22b78eb8f912a6160907907a6c9fd66db0bd2c0295089b469d33a",
+    "imageSource": "https://gotenberg.dev/docs/getting-started/installation",
+    "rasterizer": "Bundled Poppler pdftoppm.exe; bundled render_docx.py needs Windows soffice so manual PDF→PNG path used",
+    "desktopAutomationUsed": false
+  },
+  "technicalChecks": "9/9 design review",
+  "baselineApiRequests": 41,
+  "measuredCompositionCases": 6,
+  "limitations": "Design/source feasibility only; no migration/new DTO/writer/global/Stream acceptance in this step"
+}

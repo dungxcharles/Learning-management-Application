@@ -1,0 +1,38 @@
+[
+  {
+    "phase": "before",
+    "file": "before-notifications-design.jpg",
+    "capturedAt": "2026-12-09T18:22:41.147361+07:00",
+    "bitmap": [
+      711,
+      647
+    ],
+    "viewport": {
+      "devicePixelRatio": 2,
+      "height": 660,
+      "width": 726
+    },
+    "sha256": "9816fbc5eec1f04c60e36ada0b9d35862b8e78fa48fbcff48a56abec548c9e21",
+    "kind": "actual in-chat-browser capture of source/schema output; NOT product UI",
+    "fixture": "learnclass_stab06_20261209 baseline11tables; no notification runtime",
+    "imageEdited": false
+  },
+  {
+    "phase": "after",
+    "file": "after-notifications-design.jpg",
+    "capturedAt": "2026-12-09T18:27:05.619310+07:00",
+    "bitmap": [
+      726,
+      660
+    ],
+    "viewport": {
+      "devicePixelRatio": 2,
+      "height": 660,
+      "width": 726
+    },
+    "sha256": "854f3de1382447e0bc5913c5798ce0ce44a16539ce16815649eec56113a187e5",
+    "kind": "actual in-chat-browser capture of source/schema output; NOT product UI",
+    "fixture": "learnclass_stab06_20261209 baseline11tables; no notification runtime",
+    "imageEdited": false
+  }
+]

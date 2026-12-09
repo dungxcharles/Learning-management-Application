@@ -1,0 +1,2 @@
+Offline Maven chưa có surefire-junit-platform: test chưa chạy; bổ sung từ MavenCentral qua đúng lệnh Maven hiện hành rồi chạy6/6Đạt. Không thêm dependency/project version.
+Helper đọc log lần đầu tìm nhầm LearnclassApplication thay vì LearnClassApplication: lỗi gõ tên trong probe mới, log gốc JPA/Started luôn đúng. Giữ orm-helper-initial.json; sửa probe theo đúng source, không đổi expectedORMvalidate, chạy lại21/21Đạt. Không thay schema/logic để qua kiểm.

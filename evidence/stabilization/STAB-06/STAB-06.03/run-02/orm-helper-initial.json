@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-09T19:08:22.121464+07:00",
+  "checks": [
+    {
+      "id": "clean-ORM-VALIDATE",
+      "expected": true,
+      "actual": false,
+      "result": "Không đạt"
+    }
+  ],
+  "requests": []
+}

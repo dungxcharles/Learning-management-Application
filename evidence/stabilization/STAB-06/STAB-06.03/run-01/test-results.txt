@@ -1,0 +1,5 @@
+GATE-STAB-06-03 KHÔNG ĐẠT.
+15/16 kiểm đã chạy Đạt; SCHEMA-EQUIVALENCE Không đạt vì function sourceCRLF/LF.
+Chẩn đoán đọc-only: chỉ khácnewline, normalized comparison khớp; kết quả gốc giữ nguyên.
+6testmigration còn lại,ORM/API và06.04 CHƯA CHẠY.
+Chưa sửa/rerun; chờ người giao việc duyệt normalization comparator.

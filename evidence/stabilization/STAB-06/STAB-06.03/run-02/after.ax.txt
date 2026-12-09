@@ -1,0 +1,17 @@
+Browser tab: 4, Title: "migration-r2-after", URL: "http://127.0.0.1:15187/migration-r2-after.html".
+1 AXWebArea migration-r2-after, URL: 127.0.0.1:15187/migration-r2-after.html
+	2 text STAB-06.03 / RUN-02 — SAU SỬA VÀ KIỂM LẠI
+
+Migration22/22Đạt trênDBmới; CRLF/LF normalize riêng mã hàm.
+Types/constraints/indexes/triggers/logic vẫn so sánh đầy đủ.
+Legacy11bảng giữ nguyên mọi giá trị/quan hệ vàSHA4file.
+Clean/legacy14bảng, publishedAt legacyNULL, revision0, cutoffNULL.
+
+ORMvalidate2/2backend thành công (18087/18088).
+API/file 21/21 kiểmĐạt:0khácNULL,Teacher/Student/ngoài lớp403.
+Tải4file quaAPI khớpSHA. RuntimeJava/DTO vẫnbaseline.
+
+Nguồn:migration-results.json,orm-api-results.json vàORMlog.
+Chưa nhậnACNotifications/producer/UI. Chờ đủWord/bàn giao trước06.04.
+
+The focused UI element is 1 AXWebArea migration-r2-after, URL: 127.0.0.1:15187/migration-r2-after.html

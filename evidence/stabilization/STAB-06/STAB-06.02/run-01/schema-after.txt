@@ -1,0 +1,19 @@
+   table_name    
+-----------------
+ assignment
+ class_member
+ classes
+ document
+ question
+ question_option
+ quiz
+ quiz_answer
+ quiz_attempt
+ submission
+ users
+(11 rows)
+
+ table_name | column_name 
+------------+-------------
+(0 rows)
+

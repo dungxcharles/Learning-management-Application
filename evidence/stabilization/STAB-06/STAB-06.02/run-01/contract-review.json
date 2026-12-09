@@ -1,0 +1,77 @@
+{
+  "time": "2026-12-09T18:26:49.824044+07:00",
+  "branch": "feat/stabilization-navigation",
+  "head": "8dd8d3c4c6b80268206fe89112532d7c76da7f72",
+  "kind": "manual design review with source-token/invariance checks; NOT runtime product tests",
+  "checks": [
+    {
+      "id": "IDENTITY",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Identity nghiệp vụ và unique event/recipient; không gộp timestamp/score/filename."
+    },
+    {
+      "id": "GRADE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Điểm số so sánh sau chuẩn hóa, legacy revision0; không giả event chấm lần đầu."
+    },
+    {
+      "id": "RECIPIENT",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Chỉ Student có quyền; không Teacher/backfill/replay fanout."
+    },
+    {
+      "id": "SNAPSHOT",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Đề xuất khóa class/giờ sau khóa, giữ policy và cần test cạnh tranh10/12."
+    },
+    {
+      "id": "CUTOFF",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Bật một lần10, state bền, chưa bật/migrate06."
+    },
+    {
+      "id": "TRANSACTION",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Business/revision/event/recipients nguyên tử."
+    },
+    {
+      "id": "READ",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Read từng mục, timestamp server/idempotent, owner/session guard."
+    },
+    {
+      "id": "TARGET",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Redact target khi mất quyền; guard API chi tiết lại."
+    },
+    {
+      "id": "MIGRATION",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "3bảng mới, SQL versioned, không dependency/DB người dùng/autoDDL."
+    },
+    {
+      "id": "TRACE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Phân bố13TC ở06/10/11/12, không nhận TC runtime Đạt."
+    },
+    {
+      "id": "SOURCE",
+      "result": "Đã đối chiếu thiết kế",
+      "actual": "Diff app/schema rỗng, DB11bảng và0field mới."
+    }
+  ],
+  "approval": {
+    "result": "Chưa có",
+    "approver": null,
+    "time": null,
+    "groups": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "gate": "Chưa hoàn tất — chờ quyết định",
+  "db_migration_tests": "Chưa chạy",
+  "product_tc": "Chưa chạy"
+}

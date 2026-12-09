@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-09T19:15:46.474290+07:00",
+  "links": "Đạt",
+  "all5WordHashes": "Đạt",
+  "fixturePasswordTokensAbsent": "Đạt",
+  "javaFrontendUnchanged": true,
+  "diffCheck": "Đạt",
+  "scope": "Through06.03;06.04 not started",
+  "excludedLocal": [
+    "evidence/project-status.md",
+    "docs/stabilization/~$ec-v1.1.docx",
+    "logs",
+    "backend/target",
+    "__pycache__"
+  ],
+  "stagedWhitespace": {
+    "codeDocs": "Đạt",
+    "rawEvidence": "Expected whitespace in preserved psql/Maven/AX/diff output; not stripped/rewritten",
+    "rawFiles": [
+      "evidence/stabilization/STAB-06/STAB-06.01/run-01/backend-package.txt",
+      "evidence/stabilization/STAB-06/STAB-06.01/run-01/source.diff",
+      "evidence/stabilization/STAB-06/STAB-06.02/run-01/before-notifications-design.ax.txt",
+      "evidence/stabilization/STAB-06/STAB-06.02/run-01/schema-after.txt",
+      "evidence/stabilization/STAB-06/STAB-06.02/run-01/schema-before.txt",
+      "evidence/stabilization/STAB-06/STAB-06.02/run-01/source.diff",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-01/legacy-apply.txt",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-01/source.diff",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-02/late-error-rollback.txt",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-02/legacy-apply.txt",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-02/maven-log-sanitized.txt",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-02/replay-rejection.txt",
+      "evidence/stabilization/STAB-06/STAB-06.03/run-02/wrong-type-rejection.txt"
+    ],
+    "currentReport": "Trimmed trailing space only before finalstage; DOCX unchanged"
+  }
+}

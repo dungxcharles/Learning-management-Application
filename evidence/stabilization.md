@@ -410,3 +410,48 @@
 - Commit/push trên nhánh hiện tại, không force push hoặc merge. Sau khi xuất bản, chờ người dùng test tay/chốt STAB-05 trước STAB-06.
 
 - Kết quả xuất bản: commit `a42e72a` (`fix: complete stabilization through STAB-05 with evidence`) đã push thành công; GitLab trả `1f1c4a9..a42e72a HEAD -> feat/stabilization-navigation`. Lần đầu bị lỗi DNS trong môi trường hạn chế, lần thử lại có quyền mạng thành công. Ghi chú này và CURRENT được lưu bằng commit bàn giao tiếp theo trên cùng nhánh.
+
+<a id="stab06-step01-20261209"></a>
+## 2026-12-09T18:16:01.396116+07:00 — STAB-06.01/run-01 Đạt,1/4 GATE
+
+- Người dùng xác nhận đã test thành công STAB-05, cho phép bắt đầu06 theo quy trình. Nhánhfeat/stabilization-navigation/HEAD8dd8d3c; giữ ghi chúlocal CURRENT/project-status và Wordkhóa, không commit/push.
+- [Report](stabilization/STAB-06/STAB-06.01/run-01/report.md), [Word4trang](stabilization/STAB-06/STAB-06.01/run-01/report.docx), [kiểm trang](stabilization/STAB-06/STAB-06.01/run-01/document-validation.json). Đủ ảnhtrước/sau tài liệu, nguồn/query thực và9mục review. API/ERD cópublishedAtnullable, serverUTC/transaction/legacyCreated, DTO/quyền/globalfan-out/requestcount/sort/target/race/cache. Đây là thiết kế, không chứng nhận runtimechứcpub mới.
+- 41request tạo/đối chứng trong DBriêng đúngexpected; 6phép đoC0/1/2 choQuiz/Assignment khớp1/2/3GET. SnewQuizẩn nhưngAssignmentđọc/nullstatus, ngoài lớp403; không đổi expected/Spec. Không thay backend/frontend/schema hoặc tăng ACđạt, fullBEtests không chạy.
+- Môi trường đã tự bật bằng CLI: Dockercontainercũ5434 giữvolume, backend18086/PID17596,frontend15186/PID21960,DBriênglearnclass_stab06_20261209 UTF8/11bảng; không ghi DBcũ. Viewer15187/PID21448 chỉ phục vụ snapshot công khai/khôngsecret choảnh. Baselinepackage skipTestsĐạt;41request vàloginTA qua browser thậtĐạt. Runtime/fixtures/log riêng trong logs/stab06-20261209/.
+- Wordrender headlesskhôngdesktop, imagepinnedLibreOffice-only chính thức sauimagecũ lỗiCDN; readonlyreport/font,khôngmạng lúcconvert. Bundledrender_docx.py cầnWindowssoffice không có; rasterizePDF thực bằngPopplerbundled110DPI, đãxem4/4trang, hashkèmreport. Không dựngảnh hoặc dùngPDFkhác thayDOCX.
+- CURRENT/results/index cậpnhật. Tiếp06.02 thiết kếNotifications, trìnhquyếtđịnhdùngchung đểngườidùngchốt trước06.03; chưa migration/producers/globalUI/Notifications.
+
+<a id="stab06-step02-pending-20261209"></a>
+## 2026-12-09 18:37 UTC+7 — STAB-06.02/run-01, đề xuất sẵn sàng, chờ duyệt
+
+- Nhánh `feat/stabilization-navigation`, HEAD `8dd8d3c`; giữ ghi chú local CURRENT/project-status, Word lock vàstash lịch sử. Người dùng xác nhận STAB-05 và giao STAB-06; không coi xác nhận đó là duyệt phương án dùng chung mới.
+- [Đề xuất4nhóm](stabilization/STAB-06/STAB-06.02/run-01/decision-proposal.md), [report.md](stabilization/STAB-06/STAB-06.02/run-01/report.md), [Word5trang](stabilization/STAB-06/STAB-06.02/run-01/report.docx), [kiểm5/5trang/hash](stabilization/STAB-06/STAB-06.02/run-01/document-validation.json), [audit](stabilization/STAB-06/STAB-06.02/run-01/final-audit.json). Word đủ6phần, nhúng2ảnh gốc, headless/no-network/readonly report-font; đã xem mọi trang, không mở desktop. DOCX cuối SHA8490bc446a455f69514ff3057f04876a098e8259950c35b8b7fd9b4f1e3f02e8.
+- API/ERD đề xuất3bảng mới, revision điểm, unique source/family/version vàevent/recipient, cutoffNULL ở06/bật một lần10, transaction nguyên tử, snapshot/thứ tự khóa class-first vàAPI list/read/target/redact. Có rủi ro chờ khóa/deadlock và lỗi notification rollback business; phải kiểm10/12. Không đổi Spec/expected/luật Deadline/fileVersion hoặc code/schema.
+- 11mục review thiết kế đã đối chiếu, không nhận11test runtime. DB riêng trước–sau11bảng,0field mới; appsource diff rỗng. Chưa chạy migration06.03, harness06.04 hoặcproducer/API/UI. STAB-06 vẫn1/4GATE; toàn đợt26/59kiểm,8/20ACgiữ nguyên. Kết quả02 chưaĐạt vì chưa có quyết định người phụ trách, không nhảy bước.
+- Bản thử15186/PID21960 vàbackend18086/PID17596 giữ chạy; Docker5434/volume/DBcũ vàWindowsPostgreSQL5432/PID7788 giữ nguyên. Viewer15187/PID21448 đã kiểm command line và dừng sau ảnh, tabviewer đóng. Mốc/query/viewport/bitmap/ảnh gốc/log/diff đúng06.02 được lưu; không dùng ảnh này chứng nhận UI Notifications đã chạy.
+- Audit link ban đầu kiểm khi validation chưa tạo ghi nhận thiếufile; sau render/xem thật mới tạo validation và audit lạiĐạt, không tạo file giữ chỗ. Truy vấn tiến trình quyền mặc định bị từ chối; kiểm lại bằng quyền local đã cho phép rồi chỉ dừng viewer riêng. Không sửa app hoặc bỏexpected để né lỗi công cụ.
+- **Next action:** gửiWord/ảnh và4nhóm quyết định cho người giao việc; chờ chốt schema/SQL, cutoff, identity/transaction/snapshot vàread/target trước06.03. Khi có quyết định ghi người/thời điểm/phạm vi, nghiệm thu/bàn giao06.02 rồi mới tiếp06.03. Không commit/push.
+
+<a id="stab06-step02-approved-20261209"></a>
+## 09/12/2026,18:48 UTC+7 — STAB-06.02/run-02 Đạt sau duyệt
+
+Người giao việc xác nhận trong chat: “Tôi duyệt cả 4 mục bạn tiếp tục đi”. Đã lưu [quyết định](stabilization/STAB-06/STAB-06.02/run-02/approval.json), giữrun-01nguyên lịch sử. API/ERD cập nhật trạng thái,11mục review giữ expected. [Word4trang](stabilization/STAB-06/STAB-06.02/run-02/report.docx) đã render/xem4/4; [report](stabilization/STAB-06/STAB-06.02/run-02/report.md), ảnh trước–sau vàhash kèm hồ sơ. STAB-06 đạt2/4,27/59toàn đợt,8/20AC không đổi; chưa migration/producer/UI. Bàn giao trước06.03; tiếpDBsạch/legacyriêng, giữapp15186/18086 vàDocker5434/DBcũ. Không commit/push.
+
+<a id="stab06-step03-stopped-20261209"></a>
+## 09/12/2026,18:59 UTC+7 — STAB-06.03/run-01 dừng Không đạt, chờ xử lýnewline
+
+- Nhánhfeat/stabilization-navigation,HEAD8dd8d3c; người giao việc duyệt4nhóm trongchat,06.02 đãchốt/bàngiao trước06.03. Phạmvi schema.sql,V001SQL, db_tools/verify_migration/README vàhồsơ; giữghi chúlocal CURRENT/project-status/Wordlock/stash, khôngcommit/push. Không sửaproducer/UI hoặcDBngườidùng.
+- TạoDBclean/legacy/guardUTF8riêng, legacyclone từDBthử06 chứkhôngDBngườidùng; bổsungfixturechođủ11bảng,0/null vàfile4mục, lưuảnh/query/rows/FK/fullrowhash/SHA trước thayđổi. Ápcanonicalclean vàV001legacy thànhcông, 2DB14bảng/inactiveNULL/0event/0noti; mọi giá trịlegacy/quan hệ/filegiữnguyên.
+- [Kếtquảgốc](stabilization/STAB-06/STAB-06.03/run-01/migration-results.json) có15/16kiểm đãchạyĐạt. SCHEMA-EQUIVALENCE Khôngđạt; [diffgốc](stabilization/STAB-06/STAB-06.03/run-01/schema-difference.json) chỉkhácfunctionsourceCRLF ởclean so vớiLF ởlegacy. [Chẩnđoánđọc-only](stabilization/STAB-06/STAB-06.03/run-01/diagnosis.json) cho thấy metadata khác vàlogic sau normalize newline khớp; khôngđổikếtquảtest hoặc chỉnhSQL/comparator/DB sau lỗi. Dừngđúnggate,6testguard/replay/latefailurecònlại,ORM/API và06.04Chưachạy.
+- [Report](stabilization/STAB-06/STAB-06.03/run-01/report.md), [Word4trang](stabilization/STAB-06/STAB-06.03/run-01/report.docx), [kiểm4/4trang/hash](stabilization/STAB-06/STAB-06.03/run-01/document-validation.json) đãhoànthành, ảnhtrước–sau/query/testgốcđủchoscopeđãchạy. WordSHA7841a9b21e1f11665b42b5a2a72520887e5a2708c0c775f384a0359ea0ee8cf7. Ảnhsauviewport726×660 so vớitrước1280×720 cóghi rõ, giữbitmapgốc; đây làDB/testkhôngphảiUI tínhnăng. Renderheadlesskhôngmạng/input-fontreadonly/khôngdesktop, xemtừngtrang.
+- Trạngtháicuối: STAB-06vẫn2/4,27/59toànđợt và8/20AC. App15186/PID21960,backend18086/PID17596,Docker5434 vàWindows5432/PID7788giữchạy;viewer15187/PID16608 đãxácminhvàdừng,tabđóng. DBclean/legacy/guard vàfilefixturegiữđểđối chứng; khôngresetDBlỗi.
+- **Next action:** hỏi người giao việc duyệt normalizeCRLF→LF chỉtrongcomparatorfunctionsource,giữkiểmcột/type/constraint/index/trigger. Sauchốt,giữrun-01, tạorun/DBmớiđểkiểmlạitoàn06.03; chỉqua06.04khi06.03Đạt/đủbàngiao. Khôngtựsửa hoặc bỏexpectedđểchoqua.
+
+<a id="stab06-step03-pass-20261209"></a>
+## 2026-12-09T19:15:12.418928+07:00 — STAB-06.03/run-02 Đạt, chốt mốc trướcGit
+
+- Người giao việc cho phép sửa comparatornewline vàkiểm lạitoàn06.03, sau đó yêu cầucommit/push thànhcôngmớilàm06.04. Nhánhfeat/stabilization-navigation/HEAD8dd8d3c,giữlocalnotes/Wordlock/stash;khôngproducer/UI hoặcDBngườidùng.
+- ChỉnormalizeCRLF→LF trongfunctionsource,giữcataloggốc vàmọikiểmcột/type/default/constraint/index/trigger/logic. Run-01/DB/filelỗigiữnguyên. Tạo3DBUTF8r2 vàfilecopyriêng,snapshot/ảnhbefoređúnglượt. 22/22migrationĐạt,ba nhánhnegative replay/wrongtype/lateDDLrollbackĐạt;giữmọigiátrị11bảng vàSHA4file,legacyPublishNULL/revision0/cutoffNULL.
+- Hai backend18087/PID24700 và18088/PID24756 dùngjarbaselineSHA D54C4FCB…881,JPAvalidate/SQLinitnever thànhcông;21/21ORM/API/fileĐạt,0/nullvà403đúng,tải4filekhớpSHA. FEtest15188/PID19848;browserStudentđọcđúng0.00/10/feedback/filevàlogout. 6/6mapping suites hiệncó trênDBSQL-initriêngĐạt,khôngfullsuiteBE/FE. CacheMavenoffline thiếuprovider chưa chạytest;Mavenonlinebổsungđúnggóivàrunsuccess. Probeđọclogđầugõsaihoathườngtênapp;đãđốichiếulog/source,sửaprobe,giữorm-helper-initial.json,khôngsửaexpectedORM/logic/schema.
+- [Report](stabilization/STAB-06/STAB-06.03/run-02/report.md), [Word5trang](stabilization/STAB-06/STAB-06.03/run-02/report.docx), [kiểm5/5trang/hash](stabilization/STAB-06/STAB-06.03/run-02/document-validation.json),ảnhtrước–sau vàUI/query/testlog đầyđủ. GATE06-03Đạt;STAB-06đạt3/4,28/59toànđợt,8/20ACkhôngđổi. Runtimefield/JPAwriterPublish/API/producerNotifications vẫnchờ08/09/10/12.
+- Nextaction: commit/push phạmviđến06.03trênnhánhhientại,theoquyềnGit đãlưu;khôngstageprivate/logs/target/Wordlock/localnoteproject-statuscũ. Pushthànhcôngmớibắtđầu06.04,harnessDBriêng/restartkhôngảnhhưởngDocker5434/app15186/18086.

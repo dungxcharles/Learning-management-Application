@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-09T18:49:18.353952+07:00",
+  "names": {
+    "clean": "learnclass_stab06_clean_20261209",
+    "legacy": "learnclass_stab06_legacy_20261209",
+    "guard": "learnclass_stab06_guard_20261209"
+  },
+  "originalDbUntouched": "learnclass_stab06_20261209",
+  "fileStorage": "F:\\SE Project\\learning-management-application\\logs\\stab06-20261209\\migration-uploads",
+  "baselineSchemaSha256": "76ce17f4d4348563ad059e7b333013d77343e9c3a600a8034d34e29c16f364cd"
+}

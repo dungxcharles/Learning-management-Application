@@ -1,0 +1,8 @@
+{
+  "schema_snapshot": "schema-before.txt",
+  "api_sha256": "ae0eddba3a05cdb418137dacf3aa1df5cdda37e6ba367c58009c45b283198066",
+  "erd_sha256": "ec042f9ec0729e2f8310cd6ad8c9ff61428afac9010758f2225cb41c41cfe093",
+  "schema_tables": 11,
+  "notifications_implemented": false,
+  "gate_state": "Waiting for concrete proposal and approval"
+}

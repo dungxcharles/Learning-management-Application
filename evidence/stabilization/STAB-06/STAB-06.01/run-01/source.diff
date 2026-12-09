@@ -1,0 +1,114 @@
+diff --git a/docs/api.md b/docs/api.md
+index 854f3d9..05dbb27 100644
+--- a/docs/api.md
++++ b/docs/api.md
+@@ -2,6 +2,8 @@
+ 
+ Base path: `/api/v1` (backend context-path). Content type `application/json`, except uploads (`multipart/form-data`) and downloads (`application/octet-stream`).
+ 
++Thiết kế bổ sung STAB-06 nằm ở cuối tài liệu. Các phần được ghi **hợp đồng mục tiêu** chưa phải mô tả endpoint/trường đã triển khai; API baseline bên dưới vẫn là nguồn đối chiếu runtime hiện tại.
++
+ ## Conventions (binding, Spec §10.2)
+ 
+ - Success: `200 OK` / `201 Created`.
+@@ -148,3 +150,56 @@ The statistics and Assignment progress endpoint below remain planned for LP-02/0
+ | GET | `/classes/{id}/progress?type=assignment&id={assignmentId}` | LP-02 + LP-03/04 stats |
+ 
+ Stats response: `{ eligible: N, completed: X, incomplete: Y, graded?: X, submitted?: Y, average, max, min }` — average/max/min are `null` when nothing scored (LP-04, §11 case 12 → UI shows "—").
++
++
++## STAB-06.01 — Hợp đồng mục tiêu cho nguồn dữ liệu và Publish
++
++Ngày09/12/2026; đối chiếu Spec STAB §4–5, §7.3, AC-STAB-08, AC-AS-GLOBAL-01, AC-STAB-11 và GATE-STAB-06-01. Đây là thiết kế cho các bước phụ thuộc, chưa đổi API đang chạy. Quyết định dùng chung và cách migration được trình ở STAB-06.02 trước khi viết schema phụ thuộc.
++
++### 1. Nguồn hiện hành, quyền và phần cần bổ sung
++
++| Nguồn REST hiện hành | DTO hiện có và dữ liệu cần dùng | Quyền được thực thi ở server | Bổ sung mục tiêu |
++|---|---|---|---|
++| GET /classes | id, name, teacherId; joinCode chỉ theo quyền hiện hành | Teacher: lớp sở hữu; Student: lớp đang tham gia | Dùng làm danh sách/filter lớp; không tải toàn bộ lớp hệ thống |
++| GET /classes/{classId}/quizzes | QuizResponse: id/classId/title/status/deadline/createdAt/serverTime; questionCount, timeLimit; attemptCount/isLocked của Teacher; studentStatus/attemptId/score/effectiveEndTime của Student | Owner thấy Draft/Published; Student member chỉ Published và EligibilityPolicy(joinedAt, currentDeadline) | publishedAt: timestamp UTC hoặc null, chỉ đọc |
++| GET /classes/{classId}/assignments | AssignmentResponse: id/classId/title/status/deadline/createdAt/serverTime/attachmentOriginalName/attachmentSize; studentStatus và ownSubmission | Owner thấy Draft/Published; Student member chỉ Published; bài không thuộc diện phải làm vẫn có thể đọc, studentStatus=null | publishedAt: timestamp UTC hoặc null, chỉ đọc |
++| GET /classes/{classId}/documents | id/classId/title/description/originalFileName/fileType/contentType/fileSize/createdAt/updatedAt | Owner hoặc Student member; ngoài lớp403 | Không cần trường Publish; ngày đăng là createdAt |
++
++Đối chứng nguồn: ClassService/ClassListItemResponse, QuizService.listByClass/QuizResponse, AssignmentService.listDrafts/studentResponse/AssignmentResponse, DocumentService/DocumentResponse và EligibilityPolicy. GET danh sách Quiz/Assignment có ngữ nghĩa khác nhau với Student vào muộn: không tự áp bộ lọc Quiz lên Assignment. Bằng chứng API thực trước thiết kế nằm ở evidence/STAB-06/step01: Student Snew không thấy Quiz đã đóng trước lúc join, vẫn thấy Assignment Published tương ứng với studentStatus=null; tài khoản ngoài lớp bị403.
++
++Giữ nguyên401/403/404, thời gian server và các endpoint chi tiết/file/đáp án hiện hành. Client không tải dữ liệu ngoài quyền rồi mới lọc; việc bỏ Draft khỏi Stream của Teacher là lựa chọn nội dung trên dữ liệu owner được quyền đọc, không thay kiểm quyền backend. Không thêm roster hoặc đáp án Quiz vào DTO global/Stream.
++
++### 2. publishedAt, legacy và đồng hồ
++
++- QuizResponse và AssignmentResponse mục tiêu thêm đúng một trường chỉ đọc `publishedAt: string | null`, ánh xạ quiz.published_at/assignment.published_at TIMESTAMPTZ nullable. Những trường hiện có giữ tên, ý nghĩa, null và cấu trúc; ownSubmission.score=0 vẫn là0, không bị coi chưa chấm.
++- Bản Draft có publishedAt=null. Lần DRAFT→PUBLISHED thành công đầu tiên lấy giờ server UTC sau kiểm điều kiện, cùng transaction/khóa bản ghi với chuyển trạng thái; chuẩn hóa tới microsecond trước save/response. Request không đặt/ghi đè publishedAt. Publish lỗi/rollback giữ nguyên; gửi lại Publish trả409 như hiện hành, không đổi thời điểm đã lưu.
++- Sửa Title/Description/Deadline, gia hạn hoặc sửa điểm không đổi publishedAt. Không lấy Deadline/updatedAt/gradedAt làm giờ giao bài. Bổ sung writer/JPA/DTO phải đi cùng test Publish trước khi nghiệm thu Stream; schema/harness STAB-06 tự nó chưa chứng nhận writer đã chạy.
++- Migration để toàn bộ dữ liệu cũ published_at=NULL, kể cả Published; không backfill từ createdAt hoặc Deadline, không đặt DEFAULT now(). Đây là thiếu lịch sử chính xác, không phải thời điểm Publish bằng ngày tạo.
++- Stream dùng `occurredAt = publishedAt ?? createdAt` cho Quiz/Assignment Published, `timeLabel = Published` khi có publishedAt, ngược lại `Created`. Document dùng createdAt và nhãn `Posted`. DTO nguồn giữ publishedAt=null cho legacy; fallback chỉ ở projection hiển thị và không làm thay đổi DB.
++
++### 3. Phương án đọc nhiều lớp và kiểm số request
++
++Chọn tái sử dụng API theo lớp ở STAB-08 thay vì tạo thêm endpoint aggregate trong đợt này. Backend tiếp tục kiểm quyền ở từng request. Chỉ qua src/services; không import mock để nghiệm thu. Projection phía service của mỗi item gồm `{kind,id,classId,className,title,deadline,status,studentStatus,serverTime,target}`; Quiz giữ attemptId/score/effectiveEndTime và Teacher flags, Assignment giữ ownSubmission. className lấy từ GET /classes theo classId trả bởi server, không suy từ text route.
++
++| Tình huống tải mới, C lớp được phép | Số GET danh sách nghiệp vụ | Giới hạn |
++|---|---:|---|
++| Quizzes toàn cục, All classes | 1+C | 1 GET /classes và C GET /classes/{id}/quizzes |
++| Assignments toàn cục, All classes | 1+C | 1 GET /classes và C GET /classes/{id}/assignments |
++| Một trang global, chọn một lớp | 2 cold; 1 khi class list của cùng account đã tải | Không gọi dữ liệu lớp khác khi chỉ cần lớp được chọn |
++| Một trang global, C=0 | 1 | Không fan-out thêm request |
++| Stream trong một lớp | 3, hoặc4 khi shell cần GET class detail | Documents+Quizzes+Assignments cùng classId; shell detail được đếm riêng |
++
++Mỗi trang global chỉ lấy loại tài nguyên đang xem, không 1+2C. Fan-out tối đa4 request đồng thời; ghi C/requestCount/duration và endpoint khi nghiệm thu STAB-08/09. Nếu số lớp lớn hoặc tải không đáp ứng, trình số đo trước khi đổi hợp đồng aggregate/phân trang; không tự thêm endpoint khi chưa có bằng chứng. Retry chỉ gọi lại phần lỗi, không nhân đôi danh sách đã có.
++
++Loading/Empty/Error phân biệt rõ: chỉ Empty khi mọi request cần cho bộ lọc hiện tại đã thành công và không có item. Lỗi một lớp không được giả thành lớp rỗng; giữ tên lớp lỗi và Retry, không trình danh sách một phần như đầy đủ. 401 đi qua dọn phiên,403 thể hiện mất quyền và đồng bộ lại class list. Không tiếp tục hiển thị dữ liệu cũ của lớp mất quyền. Dùng generation/request guard hoặc AbortController; response của account/filter cũ bị bỏ. Cache chỉ dùng trong phiên theo userId/role/classId/type, hủy/clear khi logout/401/đổi account; không dùng cache như bằng chứng membership còn hiệu lực sau F5.
++
++### 4. Thứ tự ổn định và đích mở nội dung
++
++- Global Quizzes/Assignments: Deadline tăng dần, null cuối; bằng Deadline thì classId tăng, cuối cùng id giảm. Filter không thay dữ liệu gốc hoặc quy tắc trạng thái theo giờ server. Thứ tự này là quy ước hiển thị, không đổi thứ tự API theo lớp.
++- Stream: chỉ Documents và Quiz/Assignment Published. Sắp occurredAt giảm; khi bằng nhau dùng kind theo thứ tự DOCUMENT, QUIZ, ASSIGNMENT; cùng kind dùng id giảm. Khóa item là kind:id; hai loại có cùng id không bị gộp. Tên lớp/tài nguyên không dùng làm identity.
++- Target cấu trúc: `{kind, classId, resourceId}`. Đường dẫn frontend mục tiêu: `/classes/{classId}/documents?documentId={id}`, `/classes/{classId}/quizzes?quizId={id}`, `/classes/{classId}/assignments?assignmentId={id}`. Đây là deep-link cần bổ sung/kiểm ở STAB-08/09; các tab hiện chưa tiêu thụ các query này nên không nhận đã triển khai.
++- Chỉ chọn item hiện hữu, không tự start Quiz Attempt, nộp bài, chấm điểm hoặc tải file do mở link. Teacher/Student dùng đúng view hiện có theo vai trò; Document mở metadata/Preview hiện hành, không mở rộng tính năng đọc file. Mọi API đọc chi tiết/tải file kiểm lại quyền hiện tại và đối chiếu resource.classId với classId;404/403 hoặc mất quyền hiển thị phù hợp, không hiện metadata cũ. Không chấp nhận arbitrary URL hoặc lọc quyền chỉ ở client.
++
++### 5. Đối chứng cần bàn giao cho các bước phụ thuộc
++
++STAB-06.03 chỉ chứng minh schema/migration/legacy. STAB-08/09 phải bổ sung và nghiệm thu DTO+writer Publish theo hợp đồng trước khi dùng giờ Publish thật; sau đó kiểm Teacher/Student/ngoài lớp, Student vào muộn, Draft/Published, điểm0/null, deep-link/F5, C=0/1/nhiều, request count, lỗi một lớp/401/403, filter/account đổi nhanh và tie-break cùng timestamp/id. Những mục này chưa có kết quả runtime trong STAB-06.01; không đánh dấu AC global/Stream Đạt từ tài liệu thiết kế.
+diff --git a/docs/erd.md b/docs/erd.md
+index 06ef5b7..816d798 100644
+--- a/docs/erd.md
++++ b/docs/erd.md
+@@ -137,3 +137,39 @@ erDiagram
+ - `class_member`: hard delete on leave/remove when student has no attempt & no submission (CL-04).
+ - `document`: delete physical file from disk right after the DB transaction commits (§5.3, U-16/17); same on atomic file replace.
+ - `quiz` / `assignment`: hard delete only with 0 attempts / 0 submissions (QZ-11, AS-10); deleting an assignment also deletes its attachment file.
++
++
++## STAB-06.01 — Mô hình mục tiêu cho thời điểm Publish
++
++Thiết kế ngày09/12/2026 theo Spec STAB §5/7.3, chưa thay canonical schema11bảng hoặc ORM đang chạy. Hợp đồng API mục tiêu xem docs/api.md, mục STAB-06.01; phần migration chỉ thực hiện sau quyết định dùng chung ở STAB-06.02.
++
++| Bảng | Trường thêm | Kiểu/ràng buộc mục tiêu | Dữ liệu đang có |
++|---|---|---|---|
++| quiz | published_at | TIMESTAMPTZ NULL, không DEFAULT; giá trị chỉ thuộc bản Published | GiữNULL cho mọi hàng legacy |
++| assignment | published_at | TIMESTAMPTZ NULL, không DEFAULT; giá trị chỉ thuộc bản Published | GiữNULL cho mọi hàng legacy |
++
++```mermaid
++erDiagram
++    quiz {
++        bigint id PK
++        bigint class_id FK
++        varchar status
++        timestamptz deadline
++        timestamptz created_at
++        timestamptz published_at "nullable legacy; server on first publish"
++    }
++    assignment {
++        bigint id PK
++        bigint class_id FK
++        varchar status
++        timestamptz deadline
++        timestamptz created_at
++        timestamptz published_at "nullable legacy; server on first publish"
++    }
++```
++
++Ràng buộc dự kiến `published_at IS NULL OR status='PUBLISHED'` cho từng bảng: Draft không có giờ Publish, Published cũ được phép thiếu lịch sử. Không ràng buộc published_at=deadline, không cập nhật created_at/graded_at hoặc backfill giờ Publish khi migrate. Không thay PK/FK/unique/current file pointers. Chỉ đề xuất index `(class_id,status,published_at DESC,id DESC)` khi EXPLAIN/số đo cho thấy cần; baseline fan-out dùng API/index theo lớp hiện có.
++
++Đồng hồ ghi server UTC, độ chính xác microsecond, thời điểm bất biến sau lần Publish thành công đầu tiên. Bổ sung schema không tự tạo producer/writer: cần ánh xạ JPA/DTO và cập nhật transaction Publish trong phần code phụ thuộc trước nghiệm thu08/09. Migration sạch/legacy phải có snapshot trước–sau số hàng/quan hệ/file, ORM validate và xác nhận legacy published_at vẫnNULL. Chưa chạy các phép đó trong06.01.
++
++Projection Stream dùng `publishedAt ?? createdAt` và nhãn Created khi thiếu publishedAt; Document tiếp tục lấy created_at hiện hành. Deadline chỉ quyết định thời hạn/eligibility theo server. Sort tie-break rõ theo docs/api.md, không dùng tên hoặc Deadline thay giờ đăng/giao.

@@ -1,0 +1,18 @@
+--- before.py
++++ after.py
+@@ -19,7 +19,14 @@
+  'indexes',(SELECT jsonb_agg(jsonb_build_array(tablename,indexname,indexdef) ORDER BY tablename,indexname) FROM pg_indexes WHERE schemaname='public'),
+  'triggers',(SELECT jsonb_agg(pg_get_triggerdef(oid) ORDER BY tgname) FROM pg_trigger WHERE NOT tgisinternal),
+  'functions',(SELECT jsonb_agg(jsonb_build_array(proname,prosrc) ORDER BY proname) FROM pg_proc WHERE pronamespace='public'::regnamespace));"""
+- return json.loads(sql(db,q))
++ result=json.loads(sql(db,q))
++ # Approved fix: normalize Windows/Unix line endings in function source only.
++ # Names, logic, columns, types, defaults, constraints, indexes and triggers
++ # remain exact comparisons; preserve the unnormalized catalog snapshot.
++ save(db+'-catalog-raw.json',result)
++ for function in result.get('functions') or []:
++  function[1]=function[1].replace('\r\n','\n')
++ return result
+ def apply_log(db,file,label):
+  r=apply(db,file);(D/(label+'.txt')).write_bytes(r.stdout+r.stderr);return r
+ canonical=ROOT/'backend/src/main/resources/schema.sql';migration=ROOT/'backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql'

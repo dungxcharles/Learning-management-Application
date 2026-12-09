@@ -1,0 +1,81 @@
+{
+  "accounts": {
+    "ta": {
+      "id": 1,
+      "username": "s06_ta",
+      "role": "TEACHER"
+    },
+    "tb": {
+      "id": 2,
+      "username": "s06_tb",
+      "role": "TEACHER"
+    },
+    "s1": {
+      "id": 3,
+      "username": "s06_s1",
+      "role": "STUDENT"
+    },
+    "snew": {
+      "id": 4,
+      "username": "s06_snew",
+      "role": "STUDENT"
+    },
+    "sx": {
+      "id": 5,
+      "username": "s06_sx",
+      "role": "STUDENT"
+    },
+    "s0": {
+      "id": 6,
+      "username": "s06_s0",
+      "role": "STUDENT"
+    }
+  },
+  "classes": {
+    "main": {
+      "id": 1,
+      "name": "STAB06 Source Contract",
+      "description": "Separate DB; API contract baseline",
+      "joinCode": "H2JRP1",
+      "teacherId": 1,
+      "createdAt": "2026-12-09T11:00:10.779734100Z"
+    },
+    "empty": {
+      "id": 2,
+      "name": "STAB06 Empty Class",
+      "description": "Separate DB; API contract baseline",
+      "joinCode": "3UP7W2",
+      "teacherId": 1,
+      "createdAt": "2026-12-09T11:00:10.821424Z"
+    },
+    "other": {
+      "id": 3,
+      "name": "STAB06 Outside Class",
+      "description": "Separate DB; API contract baseline",
+      "joinCode": "K9IRTW",
+      "teacherId": 2,
+      "createdAt": "2026-12-09T11:00:10.838900Z"
+    }
+  },
+  "document": {
+    "id": 1,
+    "classId": 1,
+    "title": "STAB06 Reading",
+    "description": "Actual document source",
+    "originalFileName": "stab06-source.txt",
+    "fileType": "TXT",
+    "contentType": "text/plain",
+    "fileSize": 20,
+    "createdAt": "2026-12-09T11:00:11.017910900Z",
+    "updatedAt": "2026-12-09T11:00:11.017910900Z"
+  },
+  "quiz_ids": {
+    "draft": 1,
+    "published": 2
+  },
+  "assignment_ids": {
+    "draft": 1,
+    "published": 2
+  },
+  "time_setup": "Only new isolated DB backdated for late-membership policy checks; no writes to any prior DB."
+}

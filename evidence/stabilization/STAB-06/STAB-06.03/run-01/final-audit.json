@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-09T19:00:12.115935+07:00",
+  "links": "Đạt trên4filehồsơđangdùng",
+  "wordHashes": "Đạt,2Wordbảncuốikhớpvalidation",
+  "diffCheck": "Đạt",
+  "javaFrontendUnchanged": true,
+  "originalFailurePreserved": true,
+  "testsNotRerun": true,
+  "migrationGate": "Không đạt/chờýkiến",
+  "next": "Chờ duyệt comparatornewline, không tiếp06.04",
+  "sourceFileHashes": {
+    "docs\\api.md": "8068be1d65b83e7c14f12aba8576e48d49abc05a7bf58fd74e6241ff4327565b",
+    "docs\\erd.md": "a94950c2dd6dc9e1725620019f3851f243dde8065c4b2e41a7a47fde9ff0bd73",
+    "docs\\tests\\stabilization\\results.md": "21a6b845d1fa4844d4cf28354a529f0245b18f8692665e4fd5590f27a2f61aa9",
+    "CURRENT.md": "27f3a6811f2a5a32940d621f30b4e94687ccbfe1e88b7ce1b8698ea29e8bdeb2"
+  }
+}

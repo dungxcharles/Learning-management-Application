@@ -1,0 +1,17 @@
+Browser tab: 3, Title: "migration-before", URL: "http://127.0.0.1:15187/migration-before.html".
+1 AXWebArea migration-before, URL: 127.0.0.1:15187/migration-before.html
+	2 text STAB-06.03 — TRƯỚC MIGRATION
+
+DB riêng: clean/legacy/guard_20261209, UTF8.
+Clean:0bảng; legacy:11bảng, guard:11bảng.
+Legacy counts: {"assignment": 2, "class_member": 3, "classes": 3, "document": 1, "question": 1, "question_option": 4, "quiz": 2, "quiz_answer": 1, "quiz_attempt": 1, "submission": 2, "users": 6}
+
+Có Published/Draft, membership, question/options, attempt/answer.
+Có Submission score0 vàNULL, file đề/bài nộp/tài liệu.
+Rows/relationships vàSHA file đã lưu trước thay đổi.
+Chưa published_at/grade_revision/Notifications.
+
+Nguồn: legacy-before.json,files-before.json vàSQL query thật.
+DB cũ/app15186/18086 được giữ nguyên; chưa sửa schema.sql.
+
+The focused UI element is 1 AXWebArea migration-before, URL: 127.0.0.1:15187/migration-before.html

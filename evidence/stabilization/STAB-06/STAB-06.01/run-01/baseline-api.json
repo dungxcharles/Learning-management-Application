@@ -1,0 +1,204 @@
+{
+  "checked_at_utc": "2026-12-09T11:00:11.825971+00:00",
+  "database": "learnclass_stab06_20261209",
+  "teacher_classes": [
+    {
+      "id": 1,
+      "name": "STAB06 Source Contract",
+      "description": "Separate DB; API contract baseline",
+      "joinCode": "H2JRP1",
+      "createdAt": "2026-12-05T11:00:11.653828Z"
+    },
+    {
+      "id": 2,
+      "name": "STAB06 Empty Class",
+      "description": "Separate DB; API contract baseline",
+      "joinCode": "3UP7W2",
+      "createdAt": "2026-12-05T11:00:11.653828Z"
+    }
+  ],
+  "student_classes": [
+    {
+      "id": 1,
+      "name": "STAB06 Source Contract",
+      "description": "Separate DB; API contract baseline",
+      "createdAt": "2026-12-05T11:00:11.653828Z",
+      "joinedAt": "2026-12-06T11:00:11.655608Z"
+    }
+  ],
+  "ta": {
+    "documents": [
+      {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB06 Reading",
+        "description": "Actual document source",
+        "originalFileName": "stab06-source.txt",
+        "fileType": "TXT",
+        "contentType": "text/plain",
+        "fileSize": 20,
+        "createdAt": "2026-12-07T11:00:11.658809Z",
+        "updatedAt": "2026-12-09T11:00:11.017911Z"
+      }
+    ],
+    "quizzes": [
+      {
+        "id": 2,
+        "classId": 1,
+        "title": "STAB06 Quiz published",
+        "description": "Publish timestamp baseline",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T10:59:11.664124Z",
+        "timeLimit": 10,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-09T11:00:11.969754600Z",
+        "createdAt": "2026-12-07T11:00:11.660381Z"
+      },
+      {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB06 Quiz draft",
+        "description": "Publish timestamp baseline",
+        "status": "DRAFT",
+        "deadline": "2026-12-11T11:00:10.925577Z",
+        "timeLimit": 10,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-09T11:00:11.969754600Z",
+        "createdAt": "2026-12-07T11:00:11.660381Z"
+      }
+    ],
+    "assignments": [
+      {
+        "id": 2,
+        "classId": 1,
+        "title": "STAB06 Assignment published",
+        "instructions": "Use the real API.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T10:59:11.665328Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-07T11:00:11.662214Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T11:00:12.003590100Z"
+      },
+      {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB06 Assignment draft",
+        "instructions": "Use the real API.",
+        "status": "DRAFT",
+        "deadline": "2026-12-11T11:00:10.925577Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-07T11:00:11.662214Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T11:00:12.003590100Z"
+      }
+    ]
+  },
+  "s1": {
+    "documents": [
+      {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB06 Reading",
+        "description": "Actual document source",
+        "originalFileName": "stab06-source.txt",
+        "fileType": "TXT",
+        "contentType": "text/plain",
+        "fileSize": 20,
+        "createdAt": "2026-12-07T11:00:11.658809Z",
+        "updatedAt": "2026-12-09T11:00:11.017911Z"
+      }
+    ],
+    "quizzes": [
+      {
+        "id": 2,
+        "classId": 1,
+        "title": "STAB06 Quiz published",
+        "description": "Publish timestamp baseline",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T10:59:11.664124Z",
+        "timeLimit": 10,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": "EXPIRED",
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-09T11:00:12.081693900Z",
+        "createdAt": "2026-12-07T11:00:11.660381Z"
+      }
+    ],
+    "assignments": [
+      {
+        "id": 2,
+        "classId": 1,
+        "title": "STAB06 Assignment published",
+        "instructions": "Use the real API.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T10:59:11.665328Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-07T11:00:11.662214Z",
+        "studentStatus": "MISSING",
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T11:00:12.118867700Z"
+      }
+    ]
+  },
+  "snew": {
+    "documents": [
+      {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB06 Reading",
+        "description": "Actual document source",
+        "originalFileName": "stab06-source.txt",
+        "fileType": "TXT",
+        "contentType": "text/plain",
+        "fileSize": 20,
+        "createdAt": "2026-12-07T11:00:11.658809Z",
+        "updatedAt": "2026-12-09T11:00:11.017911Z"
+      }
+    ],
+    "quizzes": [],
+    "assignments": [
+      {
+        "id": 2,
+        "classId": 1,
+        "title": "STAB06 Assignment published",
+        "instructions": "Use the real API.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T10:59:11.665328Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-07T11:00:11.662214Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T11:00:12.201817500Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+[
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role_fixture": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role_fixture": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role_fixture": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role_fixture": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role_fixture": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role_fixture": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role_fixture": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role_fixture": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/auth/register",
+    "role_fixture": null,
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/auth/login",
+    "role_fixture": null,
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes",
+    "role_fixture": "tb",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "role_fixture": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "role_fixture": "snew",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/join",
+    "role_fixture": "sx",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/documents",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "PUT",
+    "path": "/quizzes/2/questions",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/quizzes/2/publish",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/assignments",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/classes/1/assignments",
+    "role_fixture": "ta",
+    "expected": 201,
+    "actual": 201
+  },
+  {
+    "method": "POST",
+    "path": "/assignments/2/publish",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes",
+    "role_fixture": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/documents",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/assignments",
+    "role_fixture": "ta",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/documents",
+    "role_fixture": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/assignments",
+    "role_fixture": "s1",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/documents",
+    "role_fixture": "snew",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "snew",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/assignments",
+    "role_fixture": "snew",
+    "expected": 200,
+    "actual": 200
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/documents",
+    "role_fixture": "tb",
+    "expected": 403,
+    "actual": 403
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "tb",
+    "expected": 403,
+    "actual": 403
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/assignments",
+    "role_fixture": "tb",
+    "expected": 403,
+    "actual": 403
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/documents",
+    "role_fixture": "sx",
+    "expected": 403,
+    "actual": 403
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/quizzes",
+    "role_fixture": "sx",
+    "expected": 403,
+    "actual": 403
+  },
+  {
+    "method": "GET",
+    "path": "/classes/1/assignments",
+    "role_fixture": "sx",
+    "expected": 403,
+    "actual": 403
+  }
+]

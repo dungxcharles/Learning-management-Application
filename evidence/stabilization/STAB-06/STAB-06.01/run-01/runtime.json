@@ -1,0 +1,11 @@
+{
+  "BackendPid": 17596,
+  "FrontendPid": 21960,
+  "BackendPort": 18086,
+  "FrontendPort": 15186,
+  "Database": "learnclass_stab06_20261209",
+  "DockerPort": 5434,
+  "Storage": "logs/stab06-20261209/uploads",
+  "JarHash": "D54C4FCBCE07747562DBABF18E09E0DEE0F0A069934847A71AF63BC6ECAEA881",
+  "rendererImage": "gotenberg/gotenberg@sha256:a38a3414a8b22b78eb8f912a6160907907a6c9fd66db0bd2c0295089b469d33a"
+}

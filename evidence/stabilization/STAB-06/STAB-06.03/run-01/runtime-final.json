@@ -1,0 +1,45 @@
+{
+  "RecordedAt": "2026-12-09T18:58:35.8550052+07:00",
+  "AppPorts": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 17596
+    },
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 5434,
+      "OwningProcess": 7056
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5434,
+      "OwningProcess": 4372
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 15186,
+      "OwningProcess": 21960
+    },
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    }
+  ],
+  "SnapshotViewerStopped": true,
+  "SharedDockerAndWindowsPostgresPreserved": true,
+  "MigrationDbNames": [
+    "learnclass_stab06_clean_20261209",
+    "learnclass_stab06_legacy_20261209",
+    "learnclass_stab06_guard_20261209"
+  ],
+  "DatabaseUserSchemaUnchanged": true,
+  "Gate06_03": "Không đạt, chờ quyết định",
+  "Gate06_04": "Chưa chạy"
+}

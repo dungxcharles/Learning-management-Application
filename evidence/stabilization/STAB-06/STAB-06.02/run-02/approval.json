@@ -1,0 +1,26 @@
+{
+  "recordedAt": "2026-12-09T18:44:08.191723+07:00",
+  "source": "Lời duyệt trực tiếp trong chat hiện tại",
+  "approver": "Người giao việc (user)",
+  "quote": "Tôi duyệt cả 4 mục bạn tiếp tục đi",
+  "groups": [
+    {
+      "id": 1,
+      "decision": "Đồng ý"
+    },
+    {
+      "id": 2,
+      "decision": "Đồng ý"
+    },
+    {
+      "id": 3,
+      "decision": "Đồng ý"
+    },
+    {
+      "id": 4,
+      "decision": "Đồng ý"
+    }
+  ],
+  "scope": "4mục đúng decision-proposal.md/run-01; chỉ tiếpSTAB-06.03/04, không thêmproducer/UI hoặc tựmigrateDB người dùng",
+  "proposalSha256": "3df421d2f95b8d43a997a1ed6955c1f8810daa0de3d5df2ac5452efce47518e8"
+}

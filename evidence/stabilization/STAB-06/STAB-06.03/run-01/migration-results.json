@@ -1,0 +1,4077 @@
+{
+  "time": "2026-12-09T11:52:58.185021+00:00",
+  "checks": [
+    {
+      "id": "UTF8",
+      "expected": [
+        "UTF8",
+        "UTF8",
+        "UTF8"
+      ],
+      "actual": [
+        "UTF8",
+        "UTF8",
+        "UTF8"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-APPLY",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-APPLY",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-TABLES",
+      "expected": "14",
+      "actual": "14",
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-INACTIVE",
+      "expected": "1|t|0|0",
+      "actual": "1|t|0|0",
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-NULL-PUBLISH",
+      "expected": "0",
+      "actual": "0",
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-PUBLISH-NO-DEFAULT",
+      "expected": "2",
+      "actual": "2",
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-TABLES",
+      "expected": "14",
+      "actual": "14",
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-INACTIVE",
+      "expected": "1|t|0|0",
+      "actual": "1|t|0|0",
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-NULL-PUBLISH",
+      "expected": "0",
+      "actual": "0",
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-PUBLISH-NO-DEFAULT",
+      "expected": "2",
+      "actual": "2",
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-ROW-VALUES",
+      "expected": {
+        "assignment": [
+          {
+            "id": 1,
+            "title": "STAB06 Assignment draft",
+            "status": "DRAFT",
+            "class_id": 1,
+            "deadline": "2026-12-11T11:00:10.925577+00:00",
+            "created_at": "2026-12-07T11:00:11.662214+00:00",
+            "instructions": "Use the real API.",
+            "attachment_size": null,
+            "attachment_stored_path": null,
+            "attachment_original_name": null
+          },
+          {
+            "id": 2,
+            "title": "STAB06 Assignment published — Lớp học cũ",
+            "status": "PUBLISHED",
+            "class_id": 1,
+            "deadline": "2026-12-09T10:59:11.665328+00:00",
+            "created_at": "2026-12-07T11:00:11.662214+00:00",
+            "instructions": "Use the real API.",
+            "attachment_size": 35,
+            "attachment_stored_path": "11111111-1111-4111-8111-111111111111.txt",
+            "attachment_original_name": "Đề bài cũ.txt"
+          }
+        ],
+        "class_member": [
+          {
+            "id": 1,
+            "class_id": 1,
+            "joined_at": "2026-12-06T11:00:11.655608+00:00",
+            "student_id": 3
+          },
+          {
+            "id": 2,
+            "class_id": 1,
+            "joined_at": "2026-12-06T11:50:03.315135+00:00",
+            "student_id": 4
+          },
+          {
+            "id": 3,
+            "class_id": 3,
+            "joined_at": "2026-12-09T11:00:10.919032+00:00",
+            "student_id": 5
+          }
+        ],
+        "classes": [
+          {
+            "id": 1,
+            "name": "STAB06 Source Contract",
+            "join_code": "H2JRP1",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 1,
+            "description": "Separate DB; API contract baseline"
+          },
+          {
+            "id": 2,
+            "name": "STAB06 Empty Class",
+            "join_code": "3UP7W2",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 1,
+            "description": "Separate DB; API contract baseline"
+          },
+          {
+            "id": 3,
+            "name": "STAB06 Outside Class",
+            "join_code": "K9IRTW",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 2,
+            "description": "Separate DB; API contract baseline"
+          }
+        ],
+        "document": [
+          {
+            "id": 1,
+            "title": "STAB06 Reading",
+            "class_id": 1,
+            "file_size": 20,
+            "created_at": "2026-12-07T11:00:11.658809+00:00",
+            "updated_at": "2026-12-09T11:00:11.017911+00:00",
+            "description": "Actual document source",
+            "content_type": "text/plain",
+            "stored_file_path": "9b8db923-1f84-4f2f-be57-b2cc07a90e18",
+            "original_file_name": "stab06-source.txt"
+          }
+        ],
+        "question": [
+          {
+            "id": 1,
+            "content": "Select the first option.",
+            "quiz_id": 2,
+            "order_index": 0
+          }
+        ],
+        "question_option": [
+          {
+            "id": 1,
+            "content": "A",
+            "is_correct": true,
+            "question_id": 1
+          },
+          {
+            "id": 2,
+            "content": "B",
+            "is_correct": false,
+            "question_id": 1
+          },
+          {
+            "id": 3,
+            "content": "C",
+            "is_correct": false,
+            "question_id": 1
+          },
+          {
+            "id": 4,
+            "content": "D",
+            "is_correct": false,
+            "question_id": 1
+          }
+        ],
+        "quiz": [
+          {
+            "id": 1,
+            "title": "STAB06 Quiz draft",
+            "status": "DRAFT",
+            "class_id": 1,
+            "deadline": "2026-12-11T11:00:10.925577+00:00",
+            "created_at": "2026-12-07T11:00:11.660381+00:00",
+            "time_limit": 10,
+            "description": "Publish timestamp baseline",
+            "shuffle_options": false,
+            "shuffle_questions": false
+          },
+          {
+            "id": 2,
+            "title": "STAB06 Quiz published",
+            "status": "PUBLISHED",
+            "class_id": 1,
+            "deadline": "2026-12-09T10:59:11.664124+00:00",
+            "created_at": "2026-12-07T11:00:11.660381+00:00",
+            "time_limit": 10,
+            "description": "Publish timestamp baseline",
+            "shuffle_options": false,
+            "shuffle_questions": false
+          }
+        ],
+        "quiz_answer": [
+          {
+            "id": 1,
+            "attempt_id": 1,
+            "updated_at": "2026-12-09T11:49:15.631492+00:00",
+            "question_id": 1,
+            "selected_option_id": 1
+          }
+        ],
+        "quiz_attempt": [
+          {
+            "id": 1,
+            "score": 0.0,
+            "status": "SUBMITTED",
+            "quiz_id": 2,
+            "start_time": "2026-12-07T11:49:15.62702+00:00",
+            "student_id": 3,
+            "submit_time": "2026-12-07T11:54:15.62702+00:00",
+            "effective_end_time": "2026-12-07T11:59:15.62702+00:00",
+            "presentation_order": [
+              {
+                "optionIds": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "questionId": 1
+              }
+            ]
+          }
+        ],
+        "submission": [
+          {
+            "id": 1,
+            "score": 0.0,
+            "feedback": "Giữ điểm 0",
+            "file_size": 27,
+            "graded_at": "2026-12-09T11:49:15.620915+00:00",
+            "student_id": 3,
+            "content_type": "text/plain",
+            "submitted_at": "2026-12-08T11:49:15.620915+00:00",
+            "assignment_id": 2,
+            "stored_file_path": "22222222-2222-4222-8222-222222222222.txt",
+            "original_file_name": "Bài điểm không.txt"
+          },
+          {
+            "id": 2,
+            "score": null,
+            "feedback": null,
+            "file_size": 31,
+            "graded_at": null,
+            "student_id": 4,
+            "content_type": "text/plain",
+            "submitted_at": "2026-12-08T11:49:15.620915+00:00",
+            "assignment_id": 2,
+            "stored_file_path": "33333333-3333-4333-8333-333333333333.txt",
+            "original_file_name": "Chưa chấm.txt"
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "role": "TEACHER",
+            "username": "s06_ta",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 TA",
+            "token_version": 1
+          },
+          {
+            "id": 2,
+            "role": "TEACHER",
+            "username": "s06_tb",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 TB",
+            "token_version": 1
+          },
+          {
+            "id": 3,
+            "role": "STUDENT",
+            "username": "s06_s1",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 S1",
+            "token_version": 1
+          },
+          {
+            "id": 4,
+            "role": "STUDENT",
+            "username": "s06_snew",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 SNEW",
+            "token_version": 1
+          },
+          {
+            "id": 5,
+            "role": "STUDENT",
+            "username": "s06_sx",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 SX",
+            "token_version": 1
+          },
+          {
+            "id": 6,
+            "role": "STUDENT",
+            "username": "s06_s0",
+            "created_at": "2026-12-09T11:08:31.521632+00:00",
+            "display_name": "STAB06 No Class",
+            "token_version": 1
+          }
+        ]
+      },
+      "actual": {
+        "assignment": [
+          {
+            "id": 1,
+            "title": "STAB06 Assignment draft",
+            "status": "DRAFT",
+            "class_id": 1,
+            "deadline": "2026-12-11T11:00:10.925577+00:00",
+            "created_at": "2026-12-07T11:00:11.662214+00:00",
+            "instructions": "Use the real API.",
+            "attachment_size": null,
+            "attachment_stored_path": null,
+            "attachment_original_name": null
+          },
+          {
+            "id": 2,
+            "title": "STAB06 Assignment published — Lớp học cũ",
+            "status": "PUBLISHED",
+            "class_id": 1,
+            "deadline": "2026-12-09T10:59:11.665328+00:00",
+            "created_at": "2026-12-07T11:00:11.662214+00:00",
+            "instructions": "Use the real API.",
+            "attachment_size": 35,
+            "attachment_stored_path": "11111111-1111-4111-8111-111111111111.txt",
+            "attachment_original_name": "Đề bài cũ.txt"
+          }
+        ],
+        "class_member": [
+          {
+            "id": 1,
+            "class_id": 1,
+            "joined_at": "2026-12-06T11:00:11.655608+00:00",
+            "student_id": 3
+          },
+          {
+            "id": 2,
+            "class_id": 1,
+            "joined_at": "2026-12-06T11:50:03.315135+00:00",
+            "student_id": 4
+          },
+          {
+            "id": 3,
+            "class_id": 3,
+            "joined_at": "2026-12-09T11:00:10.919032+00:00",
+            "student_id": 5
+          }
+        ],
+        "classes": [
+          {
+            "id": 1,
+            "name": "STAB06 Source Contract",
+            "join_code": "H2JRP1",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 1,
+            "description": "Separate DB; API contract baseline"
+          },
+          {
+            "id": 2,
+            "name": "STAB06 Empty Class",
+            "join_code": "3UP7W2",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 1,
+            "description": "Separate DB; API contract baseline"
+          },
+          {
+            "id": 3,
+            "name": "STAB06 Outside Class",
+            "join_code": "K9IRTW",
+            "created_at": "2026-12-05T11:00:11.653828+00:00",
+            "teacher_id": 2,
+            "description": "Separate DB; API contract baseline"
+          }
+        ],
+        "document": [
+          {
+            "id": 1,
+            "title": "STAB06 Reading",
+            "class_id": 1,
+            "file_size": 20,
+            "created_at": "2026-12-07T11:00:11.658809+00:00",
+            "updated_at": "2026-12-09T11:00:11.017911+00:00",
+            "description": "Actual document source",
+            "content_type": "text/plain",
+            "stored_file_path": "9b8db923-1f84-4f2f-be57-b2cc07a90e18",
+            "original_file_name": "stab06-source.txt"
+          }
+        ],
+        "question": [
+          {
+            "id": 1,
+            "content": "Select the first option.",
+            "quiz_id": 2,
+            "order_index": 0
+          }
+        ],
+        "question_option": [
+          {
+            "id": 1,
+            "content": "A",
+            "is_correct": true,
+            "question_id": 1
+          },
+          {
+            "id": 2,
+            "content": "B",
+            "is_correct": false,
+            "question_id": 1
+          },
+          {
+            "id": 3,
+            "content": "C",
+            "is_correct": false,
+            "question_id": 1
+          },
+          {
+            "id": 4,
+            "content": "D",
+            "is_correct": false,
+            "question_id": 1
+          }
+        ],
+        "quiz": [
+          {
+            "id": 1,
+            "title": "STAB06 Quiz draft",
+            "status": "DRAFT",
+            "class_id": 1,
+            "deadline": "2026-12-11T11:00:10.925577+00:00",
+            "created_at": "2026-12-07T11:00:11.660381+00:00",
+            "time_limit": 10,
+            "description": "Publish timestamp baseline",
+            "shuffle_options": false,
+            "shuffle_questions": false
+          },
+          {
+            "id": 2,
+            "title": "STAB06 Quiz published",
+            "status": "PUBLISHED",
+            "class_id": 1,
+            "deadline": "2026-12-09T10:59:11.664124+00:00",
+            "created_at": "2026-12-07T11:00:11.660381+00:00",
+            "time_limit": 10,
+            "description": "Publish timestamp baseline",
+            "shuffle_options": false,
+            "shuffle_questions": false
+          }
+        ],
+        "quiz_answer": [
+          {
+            "id": 1,
+            "attempt_id": 1,
+            "updated_at": "2026-12-09T11:49:15.631492+00:00",
+            "question_id": 1,
+            "selected_option_id": 1
+          }
+        ],
+        "quiz_attempt": [
+          {
+            "id": 1,
+            "score": 0.0,
+            "status": "SUBMITTED",
+            "quiz_id": 2,
+            "start_time": "2026-12-07T11:49:15.62702+00:00",
+            "student_id": 3,
+            "submit_time": "2026-12-07T11:54:15.62702+00:00",
+            "effective_end_time": "2026-12-07T11:59:15.62702+00:00",
+            "presentation_order": [
+              {
+                "optionIds": [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                "questionId": 1
+              }
+            ]
+          }
+        ],
+        "submission": [
+          {
+            "id": 1,
+            "score": 0.0,
+            "feedback": "Giữ điểm 0",
+            "file_size": 27,
+            "graded_at": "2026-12-09T11:49:15.620915+00:00",
+            "student_id": 3,
+            "content_type": "text/plain",
+            "submitted_at": "2026-12-08T11:49:15.620915+00:00",
+            "assignment_id": 2,
+            "stored_file_path": "22222222-2222-4222-8222-222222222222.txt",
+            "original_file_name": "Bài điểm không.txt"
+          },
+          {
+            "id": 2,
+            "score": null,
+            "feedback": null,
+            "file_size": 31,
+            "graded_at": null,
+            "student_id": 4,
+            "content_type": "text/plain",
+            "submitted_at": "2026-12-08T11:49:15.620915+00:00",
+            "assignment_id": 2,
+            "stored_file_path": "33333333-3333-4333-8333-333333333333.txt",
+            "original_file_name": "Chưa chấm.txt"
+          }
+        ],
+        "users": [
+          {
+            "id": 1,
+            "role": "TEACHER",
+            "username": "s06_ta",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 TA",
+            "token_version": 1
+          },
+          {
+            "id": 2,
+            "role": "TEACHER",
+            "username": "s06_tb",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 TB",
+            "token_version": 1
+          },
+          {
+            "id": 3,
+            "role": "STUDENT",
+            "username": "s06_s1",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 S1",
+            "token_version": 1
+          },
+          {
+            "id": 4,
+            "role": "STUDENT",
+            "username": "s06_snew",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 SNEW",
+            "token_version": 1
+          },
+          {
+            "id": 5,
+            "role": "STUDENT",
+            "username": "s06_sx",
+            "created_at": "2026-12-04T11:00:11.650649+00:00",
+            "display_name": "STAB06 SX",
+            "token_version": 1
+          },
+          {
+            "id": 6,
+            "role": "STUDENT",
+            "username": "s06_s0",
+            "created_at": "2026-12-09T11:08:31.521632+00:00",
+            "display_name": "STAB06 No Class",
+            "token_version": 1
+          }
+        ]
+      },
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-ALL-COLUMNS",
+      "expected": {
+        "assignment": "5b79995ef8c0c041433af9a2d21cfd1a",
+        "class_member": "e368f7929fe78c2b3f3a3418caa18ac8",
+        "classes": "4ca415d8fdfd04aaadafc69fb7b6e733",
+        "document": "e4423c8dd599198adab1a254356116e7",
+        "question": "339bae8130d949ea4192fccb97533658",
+        "question_option": "6c41bcf9752d4469384f4dda13e0a36e",
+        "quiz": "ca3b5758f4a19a49f70e454f22f15f90",
+        "quiz_answer": "a7777406c14fc00587f8e6fe6493e120",
+        "quiz_attempt": "f01bb021dba87f6fd9d4b96609692e34",
+        "submission": "fa11386908e27f92756ea09b6a9f83aa",
+        "users": "5f3df260419ec396f539d0f7ba5096aa"
+      },
+      "actual": {
+        "assignment": "5b79995ef8c0c041433af9a2d21cfd1a",
+        "class_member": "e368f7929fe78c2b3f3a3418caa18ac8",
+        "classes": "4ca415d8fdfd04aaadafc69fb7b6e733",
+        "document": "e4423c8dd599198adab1a254356116e7",
+        "question": "339bae8130d949ea4192fccb97533658",
+        "question_option": "6c41bcf9752d4469384f4dda13e0a36e",
+        "quiz": "ca3b5758f4a19a49f70e454f22f15f90",
+        "quiz_answer": "a7777406c14fc00587f8e6fe6493e120",
+        "quiz_attempt": "f01bb021dba87f6fd9d4b96609692e34",
+        "submission": "fa11386908e27f92756ea09b6a9f83aa",
+        "users": "5f3df260419ec396f539d0f7ba5096aa"
+      },
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-FILES",
+      "expected": {
+        "11111111-1111-4111-8111-111111111111.txt": "53a8a25a59944a56391e7182b4b5dcfd47cdcf33beb5bdbf5b4815aae3ea6121",
+        "22222222-2222-4222-8222-222222222222.txt": "9802be1e215f800392ed9f0de6b2be8d503ff8d16729a3ab6acabe148f90397d",
+        "33333333-3333-4333-8333-333333333333.txt": "65281769e6d1a2308ffefee1c325df278fdf275eae6e5ab3e9625a1b6ef57d72",
+        "9b8db923-1f84-4f2f-be57-b2cc07a90e18": "3fd5780de4739b23c8a58e9c6a95380fa87470cb0c53ecc4fabcf740ec15c5b9"
+      },
+      "actual": {
+        "11111111-1111-4111-8111-111111111111.txt": "53a8a25a59944a56391e7182b4b5dcfd47cdcf33beb5bdbf5b4815aae3ea6121",
+        "22222222-2222-4222-8222-222222222222.txt": "9802be1e215f800392ed9f0de6b2be8d503ff8d16729a3ab6acabe148f90397d",
+        "33333333-3333-4333-8333-333333333333.txt": "65281769e6d1a2308ffefee1c325df278fdf275eae6e5ab3e9625a1b6ef57d72",
+        "9b8db923-1f84-4f2f-be57-b2cc07a90e18": "3fd5780de4739b23c8a58e9c6a95380fa87470cb0c53ecc4fabcf740ec15c5b9"
+      },
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-REVISIONS",
+      "expected": "2|0|0",
+      "actual": "2|0|0",
+      "result": "Đạt"
+    },
+    {
+      "id": "SCHEMA-EQUIVALENCE",
+      "expected": {
+        "columns": [
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "attachment_original_name",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "attachment_size",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "attachment_stored_path",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "deadline",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "instructions",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "published_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'DRAFT'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "class_member",
+            "column_name": "joined_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "classes",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "classes",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "classes",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character",
+            "table_name": "classes",
+            "column_name": "join_code",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 6
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "classes",
+            "column_name": "name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 150
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "classes",
+            "column_name": "teacher_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "content_type",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "document",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "file_size",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "original_file_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "stored_file_path",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "document",
+            "column_name": "updated_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "clock_timestamp()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "uuid",
+            "table_name": "notification",
+            "column_name": "event_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification",
+            "column_name": "read_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification",
+            "column_name": "recipient_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "actor_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "event_family",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "uuid",
+            "table_name": "notification_event",
+            "column_name": "id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification_event",
+            "column_name": "occurred_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "notification_event",
+            "column_name": "score_after",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "notification_event",
+            "column_name": "score_before",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "source_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "source_type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "source_version",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "target_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "target_type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 32
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification_state",
+            "column_name": "activated_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "smallint",
+            "table_name": "notification_state",
+            "column_name": "id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 16,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "question",
+            "column_name": "content",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 2000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "integer",
+            "table_name": "question",
+            "column_name": "order_index",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question",
+            "column_name": "quiz_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "question_option",
+            "column_name": "content",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 500
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question_option",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "question_option",
+            "column_name": "is_correct",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question_option",
+            "column_name": "question_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "deadline",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "published_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "quiz",
+            "column_name": "shuffle_options",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "false",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "quiz",
+            "column_name": "shuffle_questions",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "false",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'DRAFT'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "integer",
+            "table_name": "quiz",
+            "column_name": "time_limit",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "attempt_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "question_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "selected_option_id",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_answer",
+            "column_name": "updated_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "effective_end_time",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "jsonb",
+            "table_name": "quiz_attempt",
+            "column_name": "presentation_order",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "quiz_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "quiz_attempt",
+            "column_name": "score",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "start_time",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz_attempt",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'IN_PROGRESS'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 12
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "submit_time",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "assignment_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "content_type",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "feedback",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "file_size",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "grade_revision",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": "0",
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "submission",
+            "column_name": "graded_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "original_file_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "submission",
+            "column_name": "score",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "stored_file_path",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "submission",
+            "column_name": "submitted_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "users",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "display_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "users",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "password_hash",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 72
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "role",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "integer",
+            "table_name": "users",
+            "column_name": "token_version",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": "1",
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "username",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 30
+          }
+        ],
+        "indexes": [
+          [
+            "assignment",
+            "assignment_pkey",
+            "CREATE UNIQUE INDEX assignment_pkey ON public.assignment USING btree (id)"
+          ],
+          [
+            "assignment",
+            "idx_assignment_class",
+            "CREATE INDEX idx_assignment_class ON public.assignment USING btree (class_id)"
+          ],
+          [
+            "class_member",
+            "class_member_pkey",
+            "CREATE UNIQUE INDEX class_member_pkey ON public.class_member USING btree (id)"
+          ],
+          [
+            "class_member",
+            "idx_class_member_student",
+            "CREATE INDEX idx_class_member_student ON public.class_member USING btree (student_id)"
+          ],
+          [
+            "class_member",
+            "uq_class_member",
+            "CREATE UNIQUE INDEX uq_class_member ON public.class_member USING btree (class_id, student_id)"
+          ],
+          [
+            "classes",
+            "classes_pkey",
+            "CREATE UNIQUE INDEX classes_pkey ON public.classes USING btree (id)"
+          ],
+          [
+            "classes",
+            "uq_classes_join_code",
+            "CREATE UNIQUE INDEX uq_classes_join_code ON public.classes USING btree (join_code)"
+          ],
+          [
+            "document",
+            "document_pkey",
+            "CREATE UNIQUE INDEX document_pkey ON public.document USING btree (id)"
+          ],
+          [
+            "document",
+            "idx_document_class",
+            "CREATE INDEX idx_document_class ON public.document USING btree (class_id)"
+          ],
+          [
+            "notification",
+            "idx_notification_recipient_id",
+            "CREATE INDEX idx_notification_recipient_id ON public.notification USING btree (recipient_id, id DESC)"
+          ],
+          [
+            "notification",
+            "idx_notification_recipient_read",
+            "CREATE INDEX idx_notification_recipient_read ON public.notification USING btree (recipient_id, read_at)"
+          ],
+          [
+            "notification",
+            "notification_pkey",
+            "CREATE UNIQUE INDEX notification_pkey ON public.notification USING btree (id)"
+          ],
+          [
+            "notification",
+            "uq_notification_event_recipient",
+            "CREATE UNIQUE INDEX uq_notification_event_recipient ON public.notification USING btree (event_id, recipient_id)"
+          ],
+          [
+            "notification_event",
+            "idx_notification_event_occurred",
+            "CREATE INDEX idx_notification_event_occurred ON public.notification_event USING btree (occurred_at DESC, id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_pkey",
+            "CREATE UNIQUE INDEX notification_event_pkey ON public.notification_event USING btree (id)"
+          ],
+          [
+            "notification_event",
+            "uq_notification_event_source",
+            "CREATE UNIQUE INDEX uq_notification_event_source ON public.notification_event USING btree (source_type, source_id, event_family, source_version)"
+          ],
+          [
+            "notification_state",
+            "notification_state_pkey",
+            "CREATE UNIQUE INDEX notification_state_pkey ON public.notification_state USING btree (id)"
+          ],
+          [
+            "question",
+            "idx_question_quiz",
+            "CREATE INDEX idx_question_quiz ON public.question USING btree (quiz_id)"
+          ],
+          [
+            "question",
+            "question_pkey",
+            "CREATE UNIQUE INDEX question_pkey ON public.question USING btree (id)"
+          ],
+          [
+            "question_option",
+            "idx_option_question",
+            "CREATE INDEX idx_option_question ON public.question_option USING btree (question_id)"
+          ],
+          [
+            "question_option",
+            "question_option_pkey",
+            "CREATE UNIQUE INDEX question_option_pkey ON public.question_option USING btree (id)"
+          ],
+          [
+            "quiz",
+            "idx_quiz_class",
+            "CREATE INDEX idx_quiz_class ON public.quiz USING btree (class_id)"
+          ],
+          [
+            "quiz",
+            "quiz_pkey",
+            "CREATE UNIQUE INDEX quiz_pkey ON public.quiz USING btree (id)"
+          ],
+          [
+            "quiz_answer",
+            "idx_answer_attempt",
+            "CREATE INDEX idx_answer_attempt ON public.quiz_answer USING btree (attempt_id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_pkey",
+            "CREATE UNIQUE INDEX quiz_answer_pkey ON public.quiz_answer USING btree (id)"
+          ],
+          [
+            "quiz_answer",
+            "uq_quiz_answer",
+            "CREATE UNIQUE INDEX uq_quiz_answer ON public.quiz_answer USING btree (attempt_id, question_id)"
+          ],
+          [
+            "quiz_attempt",
+            "idx_attempt_student",
+            "CREATE INDEX idx_attempt_student ON public.quiz_attempt USING btree (student_id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_pkey",
+            "CREATE UNIQUE INDEX quiz_attempt_pkey ON public.quiz_attempt USING btree (id)"
+          ],
+          [
+            "quiz_attempt",
+            "uq_quiz_attempt",
+            "CREATE UNIQUE INDEX uq_quiz_attempt ON public.quiz_attempt USING btree (quiz_id, student_id)"
+          ],
+          [
+            "submission",
+            "idx_submission_assignment",
+            "CREATE INDEX idx_submission_assignment ON public.submission USING btree (assignment_id)"
+          ],
+          [
+            "submission",
+            "idx_submission_student",
+            "CREATE INDEX idx_submission_student ON public.submission USING btree (student_id)"
+          ],
+          [
+            "submission",
+            "submission_pkey",
+            "CREATE UNIQUE INDEX submission_pkey ON public.submission USING btree (id)"
+          ],
+          [
+            "submission",
+            "uq_submission",
+            "CREATE UNIQUE INDEX uq_submission ON public.submission USING btree (assignment_id, student_id)"
+          ],
+          [
+            "users",
+            "uq_users_username",
+            "CREATE UNIQUE INDEX uq_users_username ON public.users USING btree (username)"
+          ],
+          [
+            "users",
+            "users_pkey",
+            "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+          ]
+        ],
+        "triggers": [
+          "CREATE TRIGGER guard_notification_state_row BEFORE DELETE OR UPDATE ON public.notification_state FOR EACH ROW EXECUTE FUNCTION protect_notification_state()",
+          "CREATE TRIGGER guard_notification_state_truncate BEFORE TRUNCATE ON public.notification_state FOR EACH STATEMENT EXECUTE FUNCTION protect_notification_state()"
+        ],
+        "functions": [
+          [
+            "protect_notification_state",
+            "\r\nBEGIN\r\n    IF TG_OP IN ('DELETE','TRUNCATE') THEN\r\n        RAISE EXCEPTION 'notification_state singleton cannot be removed' USING ERRCODE='23514';\r\n    END IF;\r\n    IF NEW.id IS DISTINCT FROM OLD.id OR\r\n       (OLD.activated_at IS NOT NULL AND NEW.activated_at IS DISTINCT FROM OLD.activated_at) THEN\r\n        RAISE EXCEPTION 'notification activation cutoff is write-once' USING ERRCODE='23514';\r\n    END IF;\r\n    RETURN NEW;\r\nEND;"
+          ]
+        ],
+        "constraints": [
+          [
+            "assignment",
+            "assignment_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "assignment",
+            "assignment_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "assignment",
+            "assignment_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))"
+          ],
+          [
+            "assignment",
+            "ck_assignment_published_at",
+            "CHECK (((published_at IS NULL) OR ((status)::text = 'PUBLISHED'::text)))"
+          ],
+          [
+            "class_member",
+            "class_member_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "class_member",
+            "class_member_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "class_member",
+            "class_member_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "class_member",
+            "uq_class_member",
+            "UNIQUE (class_id, student_id)"
+          ],
+          [
+            "classes",
+            "classes_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "classes",
+            "classes_teacher_id_fkey",
+            "FOREIGN KEY (teacher_id) REFERENCES users(id)"
+          ],
+          [
+            "classes",
+            "uq_classes_join_code",
+            "UNIQUE (join_code)"
+          ],
+          [
+            "document",
+            "document_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "document",
+            "document_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification",
+            "notification_event_id_fkey",
+            "FOREIGN KEY (event_id) REFERENCES notification_event(id)"
+          ],
+          [
+            "notification",
+            "notification_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification",
+            "notification_recipient_id_fkey",
+            "FOREIGN KEY (recipient_id) REFERENCES users(id)"
+          ],
+          [
+            "notification",
+            "uq_notification_event_recipient",
+            "UNIQUE (event_id, recipient_id)"
+          ],
+          [
+            "notification_event",
+            "ck_notification_event_identity",
+            "CHECK (((((type)::text = 'DOCUMENT_UPLOADED'::text) AND ((source_type)::text = 'DOCUMENT'::text) AND ((event_family)::text = 'CREATED'::text) AND (source_version = 1) AND ((target_type)::text = 'DOCUMENT'::text) AND (target_id = source_id)) OR (((type)::text = 'QUIZ_PUBLISHED'::text) AND ((source_type)::text = 'QUIZ'::text) AND ((event_family)::text = 'PUBLISHED'::text) AND (source_version = 1) AND ((target_type)::text = 'QUIZ'::text) AND (target_id = source_id)) OR (((type)::text = 'ASSIGNMENT_PUBLISHED'::text) AND ((source_type)::text = 'ASSIGNMENT'::text) AND ((event_family)::text = 'PUBLISHED'::text) AND (source_version = 1) AND ((target_type)::text = 'ASSIGNMENT'::text) AND (target_id = source_id)) OR (((type)::text = ANY ((ARRAY['ASSIGNMENT_GRADED'::character varying, 'ASSIGNMENT_GRADE_UPDATED'::character varying])::text[])) AND ((source_type)::text = 'SUBMISSION'::text) AND ((event_family)::text = 'GRADE_CHANGED'::text) AND ((target_type)::text = 'ASSIGNMENT'::text))))"
+          ],
+          [
+            "notification_event",
+            "ck_notification_event_scores",
+            "CHECK (((((type)::text = ANY ((ARRAY['DOCUMENT_UPLOADED'::character varying, 'QUIZ_PUBLISHED'::character varying, 'ASSIGNMENT_PUBLISHED'::character varying])::text[])) AND (score_before IS NULL) AND (score_after IS NULL)) OR (((type)::text = 'ASSIGNMENT_GRADED'::text) AND (score_before IS NULL) AND (score_after IS NOT NULL) AND ((score_after >= (0)::numeric) AND (score_after <= (10)::numeric))) OR (((type)::text = 'ASSIGNMENT_GRADE_UPDATED'::text) AND (score_before IS NOT NULL) AND (score_after IS NOT NULL) AND ((score_before >= (0)::numeric) AND (score_before <= (10)::numeric)) AND ((score_after >= (0)::numeric) AND (score_after <= (10)::numeric)) AND (score_before <> score_after))))"
+          ],
+          [
+            "notification_event",
+            "notification_event_actor_id_fkey",
+            "FOREIGN KEY (actor_id) REFERENCES users(id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL"
+          ],
+          [
+            "notification_event",
+            "notification_event_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_source_id_check",
+            "CHECK ((source_id > 0))"
+          ],
+          [
+            "notification_event",
+            "notification_event_source_version_check",
+            "CHECK ((source_version >= 1))"
+          ],
+          [
+            "notification_event",
+            "notification_event_target_id_check",
+            "CHECK ((target_id > 0))"
+          ],
+          [
+            "notification_event",
+            "uq_notification_event_source",
+            "UNIQUE (source_type, source_id, event_family, source_version)"
+          ],
+          [
+            "notification_state",
+            "notification_state_id_check",
+            "CHECK ((id = 1))"
+          ],
+          [
+            "notification_state",
+            "notification_state_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question",
+            "question_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question",
+            "question_quiz_id_fkey",
+            "FOREIGN KEY (quiz_id) REFERENCES quiz(id) ON DELETE CASCADE"
+          ],
+          [
+            "question_option",
+            "question_option_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question_option",
+            "question_option_question_id_fkey",
+            "FOREIGN KEY (question_id) REFERENCES question(id) ON DELETE CASCADE"
+          ],
+          [
+            "quiz",
+            "ck_quiz_published_at",
+            "CHECK (((published_at IS NULL) OR ((status)::text = 'PUBLISHED'::text)))"
+          ],
+          [
+            "quiz",
+            "quiz_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "quiz",
+            "quiz_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz",
+            "quiz_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_attempt_id_fkey",
+            "FOREIGN KEY (attempt_id) REFERENCES quiz_attempt(id) ON DELETE CASCADE"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_question_id_fkey",
+            "FOREIGN KEY (question_id) REFERENCES question(id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_selected_option_id_fkey",
+            "FOREIGN KEY (selected_option_id) REFERENCES question_option(id)"
+          ],
+          [
+            "quiz_answer",
+            "uq_quiz_answer",
+            "UNIQUE (attempt_id, question_id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_quiz_id_fkey",
+            "FOREIGN KEY (quiz_id) REFERENCES quiz(id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'SUBMITTED'::character varying])::text[])))"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "quiz_attempt",
+            "uq_quiz_attempt",
+            "UNIQUE (quiz_id, student_id)"
+          ],
+          [
+            "submission",
+            "ck_submission_grade_revision",
+            "CHECK ((grade_revision >= 0))"
+          ],
+          [
+            "submission",
+            "submission_assignment_id_fkey",
+            "FOREIGN KEY (assignment_id) REFERENCES assignment(id)"
+          ],
+          [
+            "submission",
+            "submission_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "submission",
+            "submission_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "submission",
+            "uq_submission",
+            "UNIQUE (assignment_id, student_id)"
+          ],
+          [
+            "users",
+            "uq_users_username",
+            "UNIQUE (username)"
+          ],
+          [
+            "users",
+            "users_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "users",
+            "users_role_check",
+            "CHECK (((role)::text = ANY ((ARRAY['TEACHER'::character varying, 'STUDENT'::character varying])::text[])))"
+          ]
+        ]
+      },
+      "actual": {
+        "columns": [
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "attachment_original_name",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "attachment_size",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "attachment_stored_path",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "deadline",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "assignment",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "instructions",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "assignment",
+            "column_name": "published_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'DRAFT'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "assignment",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "class_member",
+            "column_name": "joined_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "class_member",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "classes",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "classes",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "classes",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character",
+            "table_name": "classes",
+            "column_name": "join_code",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 6
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "classes",
+            "column_name": "name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 150
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "classes",
+            "column_name": "teacher_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "content_type",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "document",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "file_size",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "document",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "original_file_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "stored_file_path",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "document",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "document",
+            "column_name": "updated_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "clock_timestamp()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "uuid",
+            "table_name": "notification",
+            "column_name": "event_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification",
+            "column_name": "read_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification",
+            "column_name": "recipient_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "actor_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "event_family",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "uuid",
+            "table_name": "notification_event",
+            "column_name": "id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification_event",
+            "column_name": "occurred_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "notification_event",
+            "column_name": "score_after",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "notification_event",
+            "column_name": "score_before",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "source_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "source_type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "source_version",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "notification_event",
+            "column_name": "target_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "target_type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 16
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "notification_event",
+            "column_name": "type",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 32
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "notification_state",
+            "column_name": "activated_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "smallint",
+            "table_name": "notification_state",
+            "column_name": "id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 16,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "question",
+            "column_name": "content",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 2000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "integer",
+            "table_name": "question",
+            "column_name": "order_index",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question",
+            "column_name": "quiz_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "question_option",
+            "column_name": "content",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 500
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question_option",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "question_option",
+            "column_name": "is_correct",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "question_option",
+            "column_name": "question_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz",
+            "column_name": "class_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "deadline",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "description",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz",
+            "column_name": "published_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "quiz",
+            "column_name": "shuffle_options",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "false",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "boolean",
+            "table_name": "quiz",
+            "column_name": "shuffle_questions",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "false",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'DRAFT'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "integer",
+            "table_name": "quiz",
+            "column_name": "time_limit",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz",
+            "column_name": "title",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 200
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "attempt_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "question_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_answer",
+            "column_name": "selected_option_id",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_answer",
+            "column_name": "updated_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "effective_end_time",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "jsonb",
+            "table_name": "quiz_attempt",
+            "column_name": "presentation_order",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "quiz_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "quiz_attempt",
+            "column_name": "score",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "start_time",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "quiz_attempt",
+            "column_name": "status",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "'IN_PROGRESS'::character varying",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 12
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "quiz_attempt",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "quiz_attempt",
+            "column_name": "submit_time",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "assignment_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "content_type",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "feedback",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 5000
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "file_size",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "grade_revision",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": "0",
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "submission",
+            "column_name": "graded_at",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "original_file_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "numeric",
+            "table_name": "submission",
+            "column_name": "score",
+            "is_identity": "NO",
+            "is_nullable": "YES",
+            "numeric_scale": 2,
+            "column_default": null,
+            "numeric_precision": 4,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "submission",
+            "column_name": "stored_file_path",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 255
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "submission",
+            "column_name": "student_id",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "submission",
+            "column_name": "submitted_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "timestamp with time zone",
+            "table_name": "users",
+            "column_name": "created_at",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": "now()",
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "display_name",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 100
+          },
+          {
+            "data_type": "bigint",
+            "table_name": "users",
+            "column_name": "id",
+            "is_identity": "YES",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": null,
+            "numeric_precision": 64,
+            "identity_generation": "ALWAYS",
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "password_hash",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 72
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "role",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 10
+          },
+          {
+            "data_type": "integer",
+            "table_name": "users",
+            "column_name": "token_version",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": 0,
+            "column_default": "1",
+            "numeric_precision": 32,
+            "identity_generation": null,
+            "character_maximum_length": null
+          },
+          {
+            "data_type": "character varying",
+            "table_name": "users",
+            "column_name": "username",
+            "is_identity": "NO",
+            "is_nullable": "NO",
+            "numeric_scale": null,
+            "column_default": null,
+            "numeric_precision": null,
+            "identity_generation": null,
+            "character_maximum_length": 30
+          }
+        ],
+        "indexes": [
+          [
+            "assignment",
+            "assignment_pkey",
+            "CREATE UNIQUE INDEX assignment_pkey ON public.assignment USING btree (id)"
+          ],
+          [
+            "assignment",
+            "idx_assignment_class",
+            "CREATE INDEX idx_assignment_class ON public.assignment USING btree (class_id)"
+          ],
+          [
+            "class_member",
+            "class_member_pkey",
+            "CREATE UNIQUE INDEX class_member_pkey ON public.class_member USING btree (id)"
+          ],
+          [
+            "class_member",
+            "idx_class_member_student",
+            "CREATE INDEX idx_class_member_student ON public.class_member USING btree (student_id)"
+          ],
+          [
+            "class_member",
+            "uq_class_member",
+            "CREATE UNIQUE INDEX uq_class_member ON public.class_member USING btree (class_id, student_id)"
+          ],
+          [
+            "classes",
+            "classes_pkey",
+            "CREATE UNIQUE INDEX classes_pkey ON public.classes USING btree (id)"
+          ],
+          [
+            "classes",
+            "uq_classes_join_code",
+            "CREATE UNIQUE INDEX uq_classes_join_code ON public.classes USING btree (join_code)"
+          ],
+          [
+            "document",
+            "document_pkey",
+            "CREATE UNIQUE INDEX document_pkey ON public.document USING btree (id)"
+          ],
+          [
+            "document",
+            "idx_document_class",
+            "CREATE INDEX idx_document_class ON public.document USING btree (class_id)"
+          ],
+          [
+            "notification",
+            "idx_notification_recipient_id",
+            "CREATE INDEX idx_notification_recipient_id ON public.notification USING btree (recipient_id, id DESC)"
+          ],
+          [
+            "notification",
+            "idx_notification_recipient_read",
+            "CREATE INDEX idx_notification_recipient_read ON public.notification USING btree (recipient_id, read_at)"
+          ],
+          [
+            "notification",
+            "notification_pkey",
+            "CREATE UNIQUE INDEX notification_pkey ON public.notification USING btree (id)"
+          ],
+          [
+            "notification",
+            "uq_notification_event_recipient",
+            "CREATE UNIQUE INDEX uq_notification_event_recipient ON public.notification USING btree (event_id, recipient_id)"
+          ],
+          [
+            "notification_event",
+            "idx_notification_event_occurred",
+            "CREATE INDEX idx_notification_event_occurred ON public.notification_event USING btree (occurred_at DESC, id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_pkey",
+            "CREATE UNIQUE INDEX notification_event_pkey ON public.notification_event USING btree (id)"
+          ],
+          [
+            "notification_event",
+            "uq_notification_event_source",
+            "CREATE UNIQUE INDEX uq_notification_event_source ON public.notification_event USING btree (source_type, source_id, event_family, source_version)"
+          ],
+          [
+            "notification_state",
+            "notification_state_pkey",
+            "CREATE UNIQUE INDEX notification_state_pkey ON public.notification_state USING btree (id)"
+          ],
+          [
+            "question",
+            "idx_question_quiz",
+            "CREATE INDEX idx_question_quiz ON public.question USING btree (quiz_id)"
+          ],
+          [
+            "question",
+            "question_pkey",
+            "CREATE UNIQUE INDEX question_pkey ON public.question USING btree (id)"
+          ],
+          [
+            "question_option",
+            "idx_option_question",
+            "CREATE INDEX idx_option_question ON public.question_option USING btree (question_id)"
+          ],
+          [
+            "question_option",
+            "question_option_pkey",
+            "CREATE UNIQUE INDEX question_option_pkey ON public.question_option USING btree (id)"
+          ],
+          [
+            "quiz",
+            "idx_quiz_class",
+            "CREATE INDEX idx_quiz_class ON public.quiz USING btree (class_id)"
+          ],
+          [
+            "quiz",
+            "quiz_pkey",
+            "CREATE UNIQUE INDEX quiz_pkey ON public.quiz USING btree (id)"
+          ],
+          [
+            "quiz_answer",
+            "idx_answer_attempt",
+            "CREATE INDEX idx_answer_attempt ON public.quiz_answer USING btree (attempt_id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_pkey",
+            "CREATE UNIQUE INDEX quiz_answer_pkey ON public.quiz_answer USING btree (id)"
+          ],
+          [
+            "quiz_answer",
+            "uq_quiz_answer",
+            "CREATE UNIQUE INDEX uq_quiz_answer ON public.quiz_answer USING btree (attempt_id, question_id)"
+          ],
+          [
+            "quiz_attempt",
+            "idx_attempt_student",
+            "CREATE INDEX idx_attempt_student ON public.quiz_attempt USING btree (student_id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_pkey",
+            "CREATE UNIQUE INDEX quiz_attempt_pkey ON public.quiz_attempt USING btree (id)"
+          ],
+          [
+            "quiz_attempt",
+            "uq_quiz_attempt",
+            "CREATE UNIQUE INDEX uq_quiz_attempt ON public.quiz_attempt USING btree (quiz_id, student_id)"
+          ],
+          [
+            "submission",
+            "idx_submission_assignment",
+            "CREATE INDEX idx_submission_assignment ON public.submission USING btree (assignment_id)"
+          ],
+          [
+            "submission",
+            "idx_submission_student",
+            "CREATE INDEX idx_submission_student ON public.submission USING btree (student_id)"
+          ],
+          [
+            "submission",
+            "submission_pkey",
+            "CREATE UNIQUE INDEX submission_pkey ON public.submission USING btree (id)"
+          ],
+          [
+            "submission",
+            "uq_submission",
+            "CREATE UNIQUE INDEX uq_submission ON public.submission USING btree (assignment_id, student_id)"
+          ],
+          [
+            "users",
+            "uq_users_username",
+            "CREATE UNIQUE INDEX uq_users_username ON public.users USING btree (username)"
+          ],
+          [
+            "users",
+            "users_pkey",
+            "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+          ]
+        ],
+        "triggers": [
+          "CREATE TRIGGER guard_notification_state_row BEFORE DELETE OR UPDATE ON public.notification_state FOR EACH ROW EXECUTE FUNCTION protect_notification_state()",
+          "CREATE TRIGGER guard_notification_state_truncate BEFORE TRUNCATE ON public.notification_state FOR EACH STATEMENT EXECUTE FUNCTION protect_notification_state()"
+        ],
+        "functions": [
+          [
+            "protect_notification_state",
+            "\nBEGIN\n    IF TG_OP IN ('DELETE','TRUNCATE') THEN\n        RAISE EXCEPTION 'notification_state singleton cannot be removed' USING ERRCODE='23514';\n    END IF;\n    IF NEW.id IS DISTINCT FROM OLD.id OR\n       (OLD.activated_at IS NOT NULL AND NEW.activated_at IS DISTINCT FROM OLD.activated_at) THEN\n        RAISE EXCEPTION 'notification activation cutoff is write-once' USING ERRCODE='23514';\n    END IF;\n    RETURN NEW;\nEND;"
+          ]
+        ],
+        "constraints": [
+          [
+            "assignment",
+            "assignment_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "assignment",
+            "assignment_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "assignment",
+            "assignment_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))"
+          ],
+          [
+            "assignment",
+            "ck_assignment_published_at",
+            "CHECK (((published_at IS NULL) OR ((status)::text = 'PUBLISHED'::text)))"
+          ],
+          [
+            "class_member",
+            "class_member_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "class_member",
+            "class_member_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "class_member",
+            "class_member_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "class_member",
+            "uq_class_member",
+            "UNIQUE (class_id, student_id)"
+          ],
+          [
+            "classes",
+            "classes_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "classes",
+            "classes_teacher_id_fkey",
+            "FOREIGN KEY (teacher_id) REFERENCES users(id)"
+          ],
+          [
+            "classes",
+            "uq_classes_join_code",
+            "UNIQUE (join_code)"
+          ],
+          [
+            "document",
+            "document_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "document",
+            "document_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification",
+            "notification_event_id_fkey",
+            "FOREIGN KEY (event_id) REFERENCES notification_event(id)"
+          ],
+          [
+            "notification",
+            "notification_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification",
+            "notification_recipient_id_fkey",
+            "FOREIGN KEY (recipient_id) REFERENCES users(id)"
+          ],
+          [
+            "notification",
+            "uq_notification_event_recipient",
+            "UNIQUE (event_id, recipient_id)"
+          ],
+          [
+            "notification_event",
+            "ck_notification_event_identity",
+            "CHECK (((((type)::text = 'DOCUMENT_UPLOADED'::text) AND ((source_type)::text = 'DOCUMENT'::text) AND ((event_family)::text = 'CREATED'::text) AND (source_version = 1) AND ((target_type)::text = 'DOCUMENT'::text) AND (target_id = source_id)) OR (((type)::text = 'QUIZ_PUBLISHED'::text) AND ((source_type)::text = 'QUIZ'::text) AND ((event_family)::text = 'PUBLISHED'::text) AND (source_version = 1) AND ((target_type)::text = 'QUIZ'::text) AND (target_id = source_id)) OR (((type)::text = 'ASSIGNMENT_PUBLISHED'::text) AND ((source_type)::text = 'ASSIGNMENT'::text) AND ((event_family)::text = 'PUBLISHED'::text) AND (source_version = 1) AND ((target_type)::text = 'ASSIGNMENT'::text) AND (target_id = source_id)) OR (((type)::text = ANY ((ARRAY['ASSIGNMENT_GRADED'::character varying, 'ASSIGNMENT_GRADE_UPDATED'::character varying])::text[])) AND ((source_type)::text = 'SUBMISSION'::text) AND ((event_family)::text = 'GRADE_CHANGED'::text) AND ((target_type)::text = 'ASSIGNMENT'::text))))"
+          ],
+          [
+            "notification_event",
+            "ck_notification_event_scores",
+            "CHECK (((((type)::text = ANY ((ARRAY['DOCUMENT_UPLOADED'::character varying, 'QUIZ_PUBLISHED'::character varying, 'ASSIGNMENT_PUBLISHED'::character varying])::text[])) AND (score_before IS NULL) AND (score_after IS NULL)) OR (((type)::text = 'ASSIGNMENT_GRADED'::text) AND (score_before IS NULL) AND (score_after IS NOT NULL) AND ((score_after >= (0)::numeric) AND (score_after <= (10)::numeric))) OR (((type)::text = 'ASSIGNMENT_GRADE_UPDATED'::text) AND (score_before IS NOT NULL) AND (score_after IS NOT NULL) AND ((score_before >= (0)::numeric) AND (score_before <= (10)::numeric)) AND ((score_after >= (0)::numeric) AND (score_after <= (10)::numeric)) AND (score_before <> score_after))))"
+          ],
+          [
+            "notification_event",
+            "notification_event_actor_id_fkey",
+            "FOREIGN KEY (actor_id) REFERENCES users(id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL"
+          ],
+          [
+            "notification_event",
+            "notification_event_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "notification_event",
+            "notification_event_source_id_check",
+            "CHECK ((source_id > 0))"
+          ],
+          [
+            "notification_event",
+            "notification_event_source_version_check",
+            "CHECK ((source_version >= 1))"
+          ],
+          [
+            "notification_event",
+            "notification_event_target_id_check",
+            "CHECK ((target_id > 0))"
+          ],
+          [
+            "notification_event",
+            "uq_notification_event_source",
+            "UNIQUE (source_type, source_id, event_family, source_version)"
+          ],
+          [
+            "notification_state",
+            "notification_state_id_check",
+            "CHECK ((id = 1))"
+          ],
+          [
+            "notification_state",
+            "notification_state_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question",
+            "question_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question",
+            "question_quiz_id_fkey",
+            "FOREIGN KEY (quiz_id) REFERENCES quiz(id) ON DELETE CASCADE"
+          ],
+          [
+            "question_option",
+            "question_option_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "question_option",
+            "question_option_question_id_fkey",
+            "FOREIGN KEY (question_id) REFERENCES question(id) ON DELETE CASCADE"
+          ],
+          [
+            "quiz",
+            "ck_quiz_published_at",
+            "CHECK (((published_at IS NULL) OR ((status)::text = 'PUBLISHED'::text)))"
+          ],
+          [
+            "quiz",
+            "quiz_class_id_fkey",
+            "FOREIGN KEY (class_id) REFERENCES classes(id)"
+          ],
+          [
+            "quiz",
+            "quiz_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz",
+            "quiz_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['DRAFT'::character varying, 'PUBLISHED'::character varying])::text[])))"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_attempt_id_fkey",
+            "FOREIGN KEY (attempt_id) REFERENCES quiz_attempt(id) ON DELETE CASCADE"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_question_id_fkey",
+            "FOREIGN KEY (question_id) REFERENCES question(id)"
+          ],
+          [
+            "quiz_answer",
+            "quiz_answer_selected_option_id_fkey",
+            "FOREIGN KEY (selected_option_id) REFERENCES question_option(id)"
+          ],
+          [
+            "quiz_answer",
+            "uq_quiz_answer",
+            "UNIQUE (attempt_id, question_id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_quiz_id_fkey",
+            "FOREIGN KEY (quiz_id) REFERENCES quiz(id)"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_status_check",
+            "CHECK (((status)::text = ANY ((ARRAY['IN_PROGRESS'::character varying, 'SUBMITTED'::character varying])::text[])))"
+          ],
+          [
+            "quiz_attempt",
+            "quiz_attempt_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "quiz_attempt",
+            "uq_quiz_attempt",
+            "UNIQUE (quiz_id, student_id)"
+          ],
+          [
+            "submission",
+            "ck_submission_grade_revision",
+            "CHECK ((grade_revision >= 0))"
+          ],
+          [
+            "submission",
+            "submission_assignment_id_fkey",
+            "FOREIGN KEY (assignment_id) REFERENCES assignment(id)"
+          ],
+          [
+            "submission",
+            "submission_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "submission",
+            "submission_student_id_fkey",
+            "FOREIGN KEY (student_id) REFERENCES users(id)"
+          ],
+          [
+            "submission",
+            "uq_submission",
+            "UNIQUE (assignment_id, student_id)"
+          ],
+          [
+            "users",
+            "uq_users_username",
+            "UNIQUE (username)"
+          ],
+          [
+            "users",
+            "users_pkey",
+            "PRIMARY KEY (id)"
+          ],
+          [
+            "users",
+            "users_role_check",
+            "CHECK (((role)::text = ANY ((ARRAY['TEACHER'::character varying, 'STUDENT'::character varying])::text[])))"
+          ]
+        ]
+      },
+      "result": "Không đạt"
+    }
+  ]
+}

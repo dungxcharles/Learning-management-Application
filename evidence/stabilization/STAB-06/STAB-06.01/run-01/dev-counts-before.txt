@@ -1,0 +1,6 @@
+users|2
+classes|1
+quiz|0
+assignment|0
+document|0
+submission|0

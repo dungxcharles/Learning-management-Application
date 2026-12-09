@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-09T18:54:40.859539+07:00",
+  "passed": 15,
+  "executed": 16,
+  "onlyDifference": "function protect_notification_state source line endings: clean CRLF, legacy LF",
+  "allOtherMetadataEqual": true,
+  "readOnlyNormalizedComparisonEqual": true,
+  "sourceOrDbModified": false,
+  "formalTestResultUnchanged": "Không đạt",
+  "proposedFix": "Normalize CRLF to LF for function source in shape comparison only; keep all type/constraint/index/trigger checks, preserve failed run and rerun on fresh DBs only after approval"
+}

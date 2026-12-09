@@ -1,0 +1,299 @@
+{
+  "time": "2026-12-09T19:09:17.885415+07:00",
+  "checks": [
+    {
+      "id": "clean-ORM-VALIDATE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "clean-AUTH-GUARD",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt"
+    },
+    {
+      "id": "legacy-ORM-VALIDATE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "legacy-AUTH-GUARD",
+      "expected": 401,
+      "actual": 401,
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-REGISTER",
+      "expected": 201,
+      "actual": 201,
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-LOGIN",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "CLEAN-CLASSES",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-LOGIN-ta",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-LOGIN-s1",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-LOGIN-snew",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-LOGIN-sx",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-TEACHER-CLASSES",
+      "expected": [
+        200,
+        2
+      ],
+      "actual": [
+        200,
+        2
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-STUDENT-ZERO",
+      "expected": [
+        200,
+        1,
+        0
+      ],
+      "actual": [
+        200,
+        1,
+        0.0
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-STUDENT-NULL",
+      "expected": [
+        200,
+        1,
+        null
+      ],
+      "actual": [
+        200,
+        1,
+        null
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-OUTSIDE-documents",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-OUTSIDE-quizzes",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-OUTSIDE-assignments",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-FILE-9b8db923-1f84-4f2f-be57-b2cc07a90e18",
+      "expected": [
+        200,
+        "3fd5780de4739b23c8a58e9c6a95380fa87470cb0c53ecc4fabcf740ec15c5b9"
+      ],
+      "actual": [
+        200,
+        "3fd5780de4739b23c8a58e9c6a95380fa87470cb0c53ecc4fabcf740ec15c5b9"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-FILE-11111111-1111-4111-8111-111111111111.txt",
+      "expected": [
+        200,
+        "53a8a25a59944a56391e7182b4b5dcfd47cdcf33beb5bdbf5b4815aae3ea6121"
+      ],
+      "actual": [
+        200,
+        "53a8a25a59944a56391e7182b4b5dcfd47cdcf33beb5bdbf5b4815aae3ea6121"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-FILE-22222222-2222-4222-8222-222222222222.txt",
+      "expected": [
+        200,
+        "9802be1e215f800392ed9f0de6b2be8d503ff8d16729a3ab6acabe148f90397d"
+      ],
+      "actual": [
+        200,
+        "9802be1e215f800392ed9f0de6b2be8d503ff8d16729a3ab6acabe148f90397d"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "LEGACY-FILE-33333333-3333-4333-8333-333333333333.txt",
+      "expected": [
+        200,
+        "65281769e6d1a2308ffefee1c325df278fdf275eae6e5ab3e9625a1b6ef57d72"
+      ],
+      "actual": [
+        200,
+        "65281769e6d1a2308ffefee1c325df278fdf275eae6e5ab3e9625a1b6ef57d72"
+      ],
+      "result": "Đạt"
+    }
+  ],
+  "requests": [
+    {
+      "port": 18087,
+      "method": "GET",
+      "path": "/users/me",
+      "status": 401
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/users/me",
+      "status": 401
+    },
+    {
+      "port": 18087,
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201
+    },
+    {
+      "port": 18087,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "port": 18087,
+      "method": "GET",
+      "path": "/classes",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes/1/documents",
+      "status": 403
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes/1/quizzes",
+      "status": 403
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 403
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/documents/1/download",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/assignments/2/attachment/download",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/submissions/1/download",
+      "status": 200
+    },
+    {
+      "port": 18088,
+      "method": "GET",
+      "path": "/submissions/2/download",
+      "status": 200
+    }
+  ]
+}

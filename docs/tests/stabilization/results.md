@@ -8,7 +8,7 @@ Các lượt thực hiện từ mốc duyệt 07/12/2026 còn phải đủ [ản
 
 Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../../evidence/stabilization.md#stab-evidence-standard-20261207); không tạo kết quả ứng dụng hoặc báo cáo step hồi tố.
 
-**Bàn giao test tay09/12/2026:** kết quả Đạt bên dưới là kiểm kỹ thuật đã ghi nhận. Theo yêu cầu người dùng, đang chờ họ tựtest vàchốtSTAB-05 trướcchuyểnSTAB-06;[bộ hồ sơ/hướngdẫn](../../../evidence/stabilization/handoffs/20261209-stub02-05-simple/report.md) cóchecklist chưađiền. Khônggán kết quả AI thànhxácnhận của người dùng.
+**Bàn giao test tay09/12/2026:** người dùng đã xác nhận test thành công STAB-05 và cho phép bắt đầu STAB-06 trong chat. Giữ [bộ hồ sơ/checklist lịch sử](../../../evidence/stabilization/handoffs/20261209-stub02-05-simple/report.md), không điền hồi tố từng ô test tay. STAB-06 chỉ nhận kết quả thực sự kiểm dưới đây.
 
 ## 1. Kết quả theo task
 
@@ -20,7 +20,7 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 | [STAB-03](02-sua-loi-co-ban/stab-03-man-cham-bai.md) | 4 | 4 | Đạt | GATE-STAB-03-01..04 và UI-07..09 Đạt, đủ hồ sơ: [step01](../../../evidence/stabilization/STAB-03/STAB-03.01/run-01/report.md), [step02](../../../evidence/stabilization/STAB-03/STAB-03.02/run-01/report.md), [step03](../../../evidence/stabilization/STAB-03/STAB-03.03/run-01/report.md), [step04](../../../evidence/stabilization/STAB-03/STAB-03.04/run-01/report.md). B13 được sửa trong nút tải; layout 768/1105/1920, chuột/Enter 6/6, bytes/version đúng; khóa chấm, 0→8/Student/Progress, quyền/validation và pending/stale/thiếu file Đạt. Hồi quy cuối frontend 64/64 (gồm 6 Progress), API 12/12 và build Đạt; [Word đã kiểm](../../../evidence/stabilization/STAB-03/STAB-03.04/run-01/document-validation.json). AC-STAB-13 Đạt. Backend/service không đổi; full suite BE không chạy lại. Dữ liệu test song song ngoài fixture đã được người dùng xác nhận và giữ nguyên. |
 | [STAB-04](02-sua-loi-co-ban/stab-04-nhan-form.md) | 4 | 4 | Đạt | GATE01..04/UI-01..03 Đạt, [hồ sơ4bước/5Word17trang](../../../evidence/stabilization/STAB-04/README.md). [Hồi quy cuối](../../../evidence/stabilization/STAB-04/STAB-04.04/run-01/report.md): browser15/15,API/dữ liệu27/27,FE64/64(gồm4Documents),build; tạo/validation/Student/quyền/bytes/empty/Deadline đúng. Run-01 bước03 giữ chưa đạt, run-02 kiểm lại Đạt sau sửa cách nhập công cụ; log tạm đã gỡ. AC-STAB-03/04/12 Đạt, service/backend không đổi. |
 | [STAB-05](02-sua-loi-co-ban/stab-05-menu-ten-lop.md) | 4 | 4 | Đạt | Đủ05.01..04 vàUI04..06; [hồ sơ](../../../evidence/stabilization/STAB-05/README.md). [05.04/run-02](../../../evidence/stabilization/STAB-05/STAB-05.04/run-02/report.md):menu24/24,6layout,4scroll,keyboard2vai trò,12list+12Enter/detail,API10/10 vàDocuments9/9/FE69/69/build dùng lại cùng mã;đã xóa đúngDoc20quaUI theo xác nhận,6/6nhóm sauxóa đạt,mọi dữliệu khác/24file giữ nguyên. [Word4/4trang](../../../evidence/stabilization/STAB-05/STAB-05.04/run-02/report.docx). AC05/06 Đạt;run-01 giữ lịch sử,API saiContent-Type500chưa sửa. |
-| [STAB-06](03-du-lieu-api/stab-06-hop-dong-va-migration.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
+| [STAB-06](03-du-lieu-api/stab-06-hop-dong-va-migration.md) | 4 | 3 | 06.03Đạt, chuẩn bịGit trước06.04 | 03run-02:22/22migration,21/21ORM/API,6/6mapping,1browserĐạt; [Word5trang](../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.docx), [report](../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.md). Giữrun-01lỗilịchsử;06.04chưachạy,khôngtăngACsảnphẩm. |
 | [STAB-07](04-dieu-huong/stab-07-sidebar-tai-khoan.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-08](05-toan-cuc-stream/stab-08-quizzes-assignments.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
 | [STAB-09](05-toan-cuc-stream/stab-09-stream.md) | 4 | 0 | Chưa chạy | Chưa triển khai/chạy task trên ứng dụng; cần được giao code và đạt điều kiện vào. |
@@ -30,7 +30,7 @@ Lượt cập nhật quy chuẩn được [kiểm ở mức tài liệu](../../.
 
 ## 2. Nghiệm thu 20 AC ứng dụng
 
-Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. STAB-02/03/04/05 đủ4/4GATE mỗi task vàhồi quy liên quan. **AC-STAB-01/02/03/04/05/06/12/13 Đạt (8/20AC); còn12AC chưa nghiệm thu.** Tổng25/59 phép kiểm đã chốt gồm tài liệu/setup, không phải tỷ lệ hoàn thành sản phẩm.
+Các kết quả tài liệu STAB-00 không phải PASS sản phẩm. STAB-02/03/04/05 đủ4/4GATE mỗi task vàhồi quy liên quan; STAB-06 có3/4GATE. **AC-STAB-01/02/03/04/05/06/12/13 Đạt (8/20AC); còn12AC chưa nghiệm thu.** Tổng28/59 phép kiểm đã chốt gồm tài liệu/setup, không phải tỷ lệ hoàn thành sản phẩm.
 
 | AC | Trạng thái | Bằng chứng / điều kiện |
 |---|---|---|

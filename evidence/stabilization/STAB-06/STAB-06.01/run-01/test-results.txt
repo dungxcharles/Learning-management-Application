@@ -1,0 +1,9 @@
+{
+  "gate": "GATE-STAB-06-01",
+  "technical_checks": "9/9 Đạt",
+  "API_baseline_requests": 41,
+  "source_composition_cases": 6,
+  "Word_review": "4/4 trang Đạt, đúnghashDOCX",
+  "formal_gate": "Đạt",
+  "migration_and_product_AC": "Chưa chạy"
+}

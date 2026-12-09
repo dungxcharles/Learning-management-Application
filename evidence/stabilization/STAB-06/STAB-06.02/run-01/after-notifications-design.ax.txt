@@ -1,0 +1,24 @@
+Browser tab: 2, Title: "STAB-06.02 đề xuất chờ duyệt", URL: "http://127.0.0.1:15187/after02.html".
+1 AXWebArea STAB-06.02 đề xuất chờ duyệt, URL: 127.0.0.1:15187/after02.html
+	2 text STAB-06.02 — SAU THIẾT KẾ, CHỜ DUYỆT
+
+Đề xuất đã viết trong API/ERD, chưa triển khai Notifications.
+
+1. Thêm publishedAt nullable, gradeRevision và3bảng.
+   Migration SQL versioned; giữ legacy/file, thử DB riêng.
+2. Cutoff chỉ bật một lần ở STAB-10.
+   Không backfill; restart không reset.
+3. Identity source/family/version + unique event/recipient.
+   null→0→8→0:3event; cùng điểm/feedback-only:0event.
+   Business/event/recipient cùng transaction; class-first lock.
+4. API list/read/target, recipient từ phiên server.
+   Mất quyền: Content unavailable, không lộ metadata.
+
+11mục review thiết kế đã đối chiếu.
+GATE06.02 CHƯA ĐẠT: còn thiếu quyết định4mục.
+DB sau vẫn11bảng;0field mới. Migration/producer/UI CHƯA CHẠY.
+Không chuyển06.03 trước khi được duyệt.
+
+Nguồn: docs/api.md, docs/erd.md, contract-review.json và schema-after.txt.
+
+The focused UI element is 1 AXWebArea STAB-06.02 đề xuất chờ duyệt, URL: 127.0.0.1:15187/after02.html

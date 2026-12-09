@@ -1,0 +1,30 @@
+Browser tab: 2, Title: "STAB-06.02 trước thiết kế", URL: "http://127.0.0.1:15187/before02.html".
+1 AXWebArea STAB-06.02 trước thiết kế, URL: 127.0.0.1:15187/before02.html
+	2 text STAB-06.02 — TRƯỚC THIẾT KẾ NOTIFICATIONS
+Ảnh kết quả truy vấn schema thật của DB thử riêng, không phải UI Notifications.
+
+   table_name    
+-----------------
+ assignment
+ class_member
+ classes
+ document
+ question
+ question_option
+ quiz
+ quiz_answer
+ quiz_attempt
+ submission
+ users
+(11 rows)
+
+ table_name | column_name 
+------------+-------------
+(0 rows)
+
+
+Nguồn: information_schema, DB learnclass_stab06_20261209.
+Chưa có bảng notification hoặc các trường published_at/grade_revision/activated_at/read_at.
+API baseline chưa có endpoint Notifications; hợp đồng dưới đây sẽ là đề xuất cần chốt trước migration.
+
+The focused UI element is 1 AXWebArea STAB-06.02 trước thiết kế, URL: 127.0.0.1:15187/before02.html

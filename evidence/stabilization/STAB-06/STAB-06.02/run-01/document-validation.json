@@ -1,0 +1,47 @@
+{
+  "validatedAt": "2026-12-09T18:36:26.107989+07:00",
+  "result": "Đạt chất lượng báo cáo; không thay kết quả GATE06.02 còn chờ quyết định",
+  "docxSha256": "8490bc446a455f69514ff3057f04876a098e8259950c35b8b7fd9b4f1e3f02e8",
+  "pdfSha256": "9a4262fed4827984ac5ac97bdd5dcb7e5856c5d82f7a70b25a07b318e0de9883",
+  "pageCount": 5,
+  "pagesInspected": 5,
+  "pageReview": [
+    {
+      "page": 1,
+      "result": "Đã xem bản cuối toàn trang; chữ/bảng/ảnh đọc được, không tràn/chồng hoặc glyph mất",
+      "sha256": "d85e52a0d2362e4c2d3cffd9bbcd73fdd63aa95995400c39872b4f8ef7710052"
+    },
+    {
+      "page": 2,
+      "result": "Đã xem bản cuối toàn trang; chữ/bảng/ảnh đọc được, không tràn/chồng hoặc glyph mất",
+      "sha256": "79b46fc29eec01cdc295052a850fff483b2c9511e6d2222e950913bfcd873f70"
+    },
+    {
+      "page": 3,
+      "result": "Đã xem bản cuối toàn trang; chữ/bảng/ảnh đọc được, không tràn/chồng hoặc glyph mất",
+      "sha256": "7909ab262fdb768196db1ca514252d9c82ea8461135f15f34bd169799cf602ef"
+    },
+    {
+      "page": 4,
+      "result": "Đã xem bản cuối toàn trang; chữ/bảng/ảnh đọc được, không tràn/chồng hoặc glyph mất",
+      "sha256": "633b26be51c3051b222fa6f6ef3a901fcccb20b697ba1e2c1dff5ffa3f1160ac"
+    },
+    {
+      "page": 5,
+      "result": "Đã xem bản cuối toàn trang; chữ/bảng/ảnh đọc được, không tràn/chồng hoặc glyph mất",
+      "sha256": "eb5c32db837153e25b7c8eb55e2f10ca250694b02afd1fa3f972c343d9288967"
+    }
+  ],
+  "sixNativeHeading1Sections": true,
+  "originalBeforeAfterEmbedded": true,
+  "dpi": 110,
+  "render": {
+    "conversion": "LibreOffice headless container per evidence-rules §1.1; no network, input/fonts readonly",
+    "imageDigest": "gotenberg/gotenberg@sha256:a38a3414a8b22b78eb8f912a6160907907a6c9fd66db0bd2c0295089b469d33a",
+    "imageSource": "https://gotenberg.dev/docs/getting-started/installation",
+    "rasterizer": "Bundled Poppler pdftoppm.exe",
+    "nativeDesktopUsed": false
+  },
+  "approval": "Chưa có; không qua06.03",
+  "limitations": "Chỉ thiết kế/tài liệu; migration/harness/producer/API/UI chưa chạy"
+}

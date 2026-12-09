@@ -1,0 +1,5 @@
+{
+  "time": "2026-12-09T17:52:41.284447+07:00",
+  "statement": "Người dùng xác nhận đã test thành công STAB-05 và cho phép bắt đầu STAB-06 đúng quy trình.",
+  "scope": "STAB-06, chốt thiết kế dùng chung trước migration; không commit/push hoặc mở desktop"
+}

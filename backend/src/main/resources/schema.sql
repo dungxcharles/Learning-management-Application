@@ -1,4 +1,6 @@
--- LearnClass database schema — derived 1:1 from Spec.md §8.1 (Baseline v2.0).
+-- LearnClass baseline schema plus approved STAB-06 additions (2026-12-09).
+-- Fresh databases only; upgrade existing 11-table databases explicitly with db/migration/V001.
+-- No automatic application-startup migration, no Publish/history/cutoff backfill.
 -- All timestamps are TIMESTAMPTZ stored in UTC (Spec §5.2); UI renders GMT+7.
 -- Score columns NUMERIC(4,2): thang 10, HALF_UP to 2 decimals (Spec §5.1, U-13).
 
@@ -58,7 +60,9 @@ CREATE TABLE IF NOT EXISTS quiz (
     time_limit        INT,                             -- minutes, 1..180 (QZ-01/U-10)
     shuffle_questions BOOLEAN      NOT NULL DEFAULT FALSE,
     shuffle_options   BOOLEAN      NOT NULL DEFAULT FALSE,
-    created_at        TIMESTAMPTZ  NOT NULL DEFAULT now()
+    created_at        TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ NULL,
+    CONSTRAINT ck_quiz_published_at CHECK (published_at IS NULL OR status='PUBLISHED')
 );
 
 CREATE TABLE IF NOT EXISTS question (
@@ -108,7 +112,9 @@ CREATE TABLE IF NOT EXISTS assignment (
     attachment_original_name VARCHAR(255),                -- nullable: no file đề is allowed
     attachment_stored_path   VARCHAR(255),
     attachment_size          BIGINT,
-    created_at               TIMESTAMPTZ  NOT NULL DEFAULT now()
+    created_at               TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    published_at TIMESTAMPTZ NULL,
+    CONSTRAINT ck_assignment_published_at CHECK (published_at IS NULL OR status='PUBLISHED')
 );
 
 CREATE TABLE IF NOT EXISTS submission (
@@ -123,7 +129,9 @@ CREATE TABLE IF NOT EXISTS submission (
     score              NUMERIC(4,2),                   -- NULL = not graded ("—"); 0.00 is valid (AS-08, §5.4)
     feedback           VARCHAR(5000),
     graded_at          TIMESTAMPTZ,
-    CONSTRAINT uq_submission UNIQUE (assignment_id, student_id)  -- one current submission per student
+    CONSTRAINT uq_submission UNIQUE (assignment_id, student_id), -- one current submission per student
+    grade_revision BIGINT NOT NULL DEFAULT 0,
+    CONSTRAINT ck_submission_grade_revision CHECK (grade_revision>=0)
 );
 
 -- ===== Supporting indexes (FK lookups, LP eligible query joined_at <= deadline) =====
@@ -137,3 +145,79 @@ CREATE INDEX IF NOT EXISTS idx_answer_attempt         ON quiz_answer(attempt_id)
 CREATE INDEX IF NOT EXISTS idx_assignment_class       ON assignment(class_id);
 CREATE INDEX IF NOT EXISTS idx_submission_assignment  ON submission(assignment_id);
 CREATE INDEX IF NOT EXISTS idx_submission_student     ON submission(student_id);
+
+
+-- BEGIN STAB06 NOTIFICATION DDL (same definitions as canonical schema.sql).
+CREATE TABLE IF NOT EXISTS notification_state (
+    id SMALLINT PRIMARY KEY CHECK (id=1),
+    activated_at TIMESTAMPTZ NULL
+);
+INSERT INTO notification_state(id,activated_at) VALUES(1,NULL) ON CONFLICT (id) DO NOTHING;
+
+-- Single-quoted function body also works with Spring ScriptUtils for fresh schema.
+CREATE OR REPLACE FUNCTION protect_notification_state() RETURNS trigger
+LANGUAGE plpgsql SET search_path=pg_catalog AS '
+BEGIN
+    IF TG_OP IN (''DELETE'',''TRUNCATE'') THEN
+        RAISE EXCEPTION ''notification_state singleton cannot be removed'' USING ERRCODE=''23514'';
+    END IF;
+    IF NEW.id IS DISTINCT FROM OLD.id OR
+       (OLD.activated_at IS NOT NULL AND NEW.activated_at IS DISTINCT FROM OLD.activated_at) THEN
+        RAISE EXCEPTION ''notification activation cutoff is write-once'' USING ERRCODE=''23514'';
+    END IF;
+    RETURN NEW;
+END;';
+DROP TRIGGER IF EXISTS guard_notification_state_row ON notification_state;
+CREATE TRIGGER guard_notification_state_row BEFORE UPDATE OR DELETE ON notification_state
+FOR EACH ROW EXECUTE FUNCTION protect_notification_state();
+DROP TRIGGER IF EXISTS guard_notification_state_truncate ON notification_state;
+CREATE TRIGGER guard_notification_state_truncate BEFORE TRUNCATE ON notification_state
+FOR EACH STATEMENT EXECUTE FUNCTION protect_notification_state();
+
+CREATE TABLE IF NOT EXISTS notification_event (
+    id UUID PRIMARY KEY,
+    source_type VARCHAR(16) NOT NULL,
+    source_id BIGINT NOT NULL CHECK(source_id>0),
+    event_family VARCHAR(16) NOT NULL,
+    source_version BIGINT NOT NULL CHECK(source_version>=1),
+    type VARCHAR(32) NOT NULL,
+    class_id BIGINT REFERENCES classes(id) ON DELETE SET NULL,
+    actor_id BIGINT NOT NULL REFERENCES users(id),
+    target_type VARCHAR(16) NOT NULL,
+    target_id BIGINT NOT NULL CHECK(target_id>0),
+    title VARCHAR(255) NOT NULL,
+    occurred_at TIMESTAMPTZ NOT NULL,
+    score_before NUMERIC(4,2),
+    score_after NUMERIC(4,2),
+    CONSTRAINT uq_notification_event_source UNIQUE(source_type,source_id,event_family,source_version),
+    CONSTRAINT ck_notification_event_identity CHECK (
+       (type='DOCUMENT_UPLOADED' AND source_type='DOCUMENT' AND event_family='CREATED'
+           AND source_version=1 AND target_type='DOCUMENT' AND target_id=source_id)
+       OR (type='QUIZ_PUBLISHED' AND source_type='QUIZ' AND event_family='PUBLISHED'
+           AND source_version=1 AND target_type='QUIZ' AND target_id=source_id)
+       OR (type='ASSIGNMENT_PUBLISHED' AND source_type='ASSIGNMENT' AND event_family='PUBLISHED'
+           AND source_version=1 AND target_type='ASSIGNMENT' AND target_id=source_id)
+       OR (type IN ('ASSIGNMENT_GRADED','ASSIGNMENT_GRADE_UPDATED') AND source_type='SUBMISSION'
+           AND event_family='GRADE_CHANGED' AND target_type='ASSIGNMENT')
+    ),
+    CONSTRAINT ck_notification_event_scores CHECK (
+       (type IN ('DOCUMENT_UPLOADED','QUIZ_PUBLISHED','ASSIGNMENT_PUBLISHED')
+           AND score_before IS NULL AND score_after IS NULL)
+       OR (type='ASSIGNMENT_GRADED' AND score_before IS NULL AND score_after IS NOT NULL
+           AND score_after BETWEEN 0 AND 10)
+       OR (type='ASSIGNMENT_GRADE_UPDATED' AND score_before IS NOT NULL AND score_after IS NOT NULL
+           AND score_before BETWEEN 0 AND 10 AND score_after BETWEEN 0 AND 10 AND score_before<>score_after)
+    )
+);
+CREATE TABLE IF NOT EXISTS notification (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    event_id UUID NOT NULL REFERENCES notification_event(id),
+    recipient_id BIGINT NOT NULL REFERENCES users(id),
+    read_at TIMESTAMPTZ NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    CONSTRAINT uq_notification_event_recipient UNIQUE(event_id,recipient_id)
+);
+CREATE INDEX IF NOT EXISTS idx_notification_recipient_id ON notification(recipient_id,id DESC);
+CREATE INDEX IF NOT EXISTS idx_notification_recipient_read ON notification(recipient_id,read_at);
+CREATE INDEX IF NOT EXISTS idx_notification_event_occurred ON notification_event(occurred_at DESC,id);
+-- END STAB06 NOTIFICATION DDL.

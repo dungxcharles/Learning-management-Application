@@ -1,0 +1,113 @@
+--- api-before.md
++++ api-after.md
+@@ -203,3 +203,51 @@
+ ### 5. Đối chứng cần bàn giao cho các bước phụ thuộc
+ 
+ STAB-06.03 chỉ chứng minh schema/migration/legacy. STAB-08/09 phải bổ sung và nghiệm thu DTO+writer Publish theo hợp đồng trước khi dùng giờ Publish thật; sau đó kiểm Teacher/Student/ngoài lớp, Student vào muộn, Draft/Published, điểm0/null, deep-link/F5, C=0/1/nhiều, request count, lỗi một lớp/401/403, filter/account đổi nhanh và tie-break cùng timestamp/id. Những mục này chưa có kết quả runtime trong STAB-06.01; không đánh dấu AC global/Stream Đạt từ tài liệu thiết kế.
++
++## STAB-06.02 — Đề xuất hợp đồng Notifications, chờ duyệt
++
++Ngày 09/12/2026; đối chứng Spec STAB §6/7.3, AC-NOTI-01..06 và TC-STAB-NOTI-01..13. **Đây là đề xuất, chưa là API đang chạy và chưa được phép áp dụng migration.** Bản trình duyệt và điểm quyết định: [proposal](../evidence/stabilization/STAB-06/STAB-06.02/run-01/decision-proposal.md). Không sửa Spec hoặc thay expected của test bằng tài liệu này.
++
++### 1. Sự kiện, identity và ranh giới transaction
++
++| Thao tác thành công | type | Identity nghiệp vụ | Người nhận tại thời điểm sự kiện |
++|---|---|---|---|
++| Upload Document mới | DOCUMENT_UPLOADED | DOCUMENT/id/CREATED/1 | Student đang là thành viên và được đọc tài liệu |
++| Publish Quiz lần đầu | QUIZ_PUBLISHED | QUIZ/id/PUBLISHED/1 | Student thành viên, Published và EligibilityPolicy hiện hành |
++| Publish Assignment lần đầu | ASSIGNMENT_PUBLISHED | ASSIGNMENT/id/PUBLISHED/1 | Student thành viên có quyền đọc Assignment; không áp bộ lọc Quiz cho Student vào muộn |
++| Điểm Assignment null → số, kể cả 0 | ASSIGNMENT_GRADED | SUBMISSION/id/GRADE_CHANGED/gradeRevision | Chỉ chủ Submission nếu vẫn có quyền hiện hành |
++| Đổi điểm Assignment khác số cũ | ASSIGNMENT_GRADE_UPDATED | SUBMISSION/id/GRADE_CHANGED/gradeRevision | Chỉ chủ Submission nếu vẫn có quyền hiện hành |
++
++Không có sự kiện từ Draft, sửa/thay Document cũ, join, submit/replace, feedback-only, lưu cùng điểm hoặc thao tác lỗi/rollback; không có người nhận Teacher. So sánh điểm sau validation/chuẩn hóa bằng giá trị số (BigDecimal.compareTo), không so scale hoặc dùng truthiness. Mỗi thay đổi điểm thật tăng submission.grade_revision dưới cùng khóa chấm hiện hành. Null→0→8→0 tạo ba revision khác nhau; 0 và 0.00 là cùng điểm. Submission cũ giữ revision=0; lần sửa điểm cũ đầu tiên sau nâng cấp có thể là GRADE_UPDATED/revision1, không ép phải có lịch sử GRADED/revision1.
++
++eventId là UUID server tạo; uniqueness nghiệp vụ là (sourceType, sourceId, eventFamily, sourceVersion). Notification người nhận có id riêng và UNIQUE(eventId, recipientId). Không dedup bằng filename, score, thời gian hoặc title; hai tài nguyên độc lập cùng tên/điểm/timestamp vẫn là hai event. Replay identity đã commit trả lại event/recipient đã có, không đổi payload/occurredAt/readAt và **không quét lại thành viên để bổ sung người nhận mới**. Hai request Publish vẫn theo quy tắc409 hiện hành; unique là lớp bảo vệ bổ sung.
++
++Business write, tăng revision, event và toàn bộ recipient cùng một transaction PostgreSQL. Lỗi ghi event/recipient làm rollback cả thao tác; không nhận business thành công rồi bỏ qua lỗi notification. Không thêm queue/outbox/background job trong đợt này. Event có thể có 0 recipient để giữ identity/snapshot rỗng; không phát sinh Teacher notification.
++
++### 2. Cutoff và snapshot người nhận
++
++Một notification_state duy nhất có activated_at nullable và bền vững. Migration06 tạo row id=1, activated_at=NULL: **chưa bật Notifications**. Chỉ khi producer/API ở STAB-10 sẵn sàng mới bật một lần bằng giờ DB server; không dùng giờ deploy/migration06, giờ đọc trang, env tạm hoặc mỗi lần restart. Trigger bảo vệ không cho đổi/reset giá trị đã bật; không có API bật/reset công khai. Trước kích hoạt không ghi event/recipient; không backfill khi bật, xem, replay hoặc restart. Một lần sửa điểm mới sau cutoff vẫn tạo event cho bài cũ nếu đủ quyền.
++
++Producer giữ khóa shared trên row state trong transaction; kích hoạt cập nhật row đó và chờ các transaction đang giữ khóa. Giờ event/Publish và cutoff dùng clock_timestamp() PostgreSQL, UTC/microsecond, lấy tại điểm tuyến tính hóa sau khóa/validation, trước insert và commit; không dùng timestamp từ client hoặc giờ transaction bắt đầu trước khi chờ khóa. Khi state đã bật, yêu cầu occurredAt>=activatedAt. PublishedAt vẫn được ghi cho Publish mới khi Notifications chưa bật.
++
++Recipient là snapshot Student thành viên tại sự kiện, joinedAt<=occurredAt và đúng quyền từng loại; Draft tạo trước join nhưng Publish sau join xét thời điểm Publish. Không thêm recipient khi người khác join sau. Đề xuất **khóa class trước resource rồi submission/membership** cho các nhánh upload/Publish/chấm và join/leave/remove/delete liên quan; đọc parentId không khóa, sau đó lấy khóa và kiểm lại mọi quyền/state. Join mới ghi joinedAt bằng giờ server sau khóa class, không backdate theo transaction-start. Giữ guard fileVersion/pending/stale/deadline và không đổi quy tắc leave hiện hành. Đây là thay đổi đồng bộ dùng chung cần duyệt; source hiện tại join chưa khóa class. Phải kiểm cạnh tranh join/Publish, leave/event và lock order ở STAB-10/12; thiết kế chưa chứng minh runtime.
++
++### 3. API mục tiêu (tiền tố /api/v1)
++
++| API | Hợp đồng và quyền |
++|---|---|
++| GET /notifications?limit=20&cursor=... | JWT bắt buộc. Student chỉ đọc recipient hiện tại; limit1..100, keyset occurredAt DESC rồi notification.id DESC. Cursor opaque được parse/validate và luôn lọc lại recipient server, không cho cursor đổi account. Response {items,unreadCount,nextCursor,serverTime}. Teacher200 với items=[],unreadCount=0,nextCursor=null. |
++| PATCH /notifications/{id}/read | Chỉ chính recipient là Student. Body không nhận recipientId/readAt. Server set COALESCE(read_at,clock_timestamp()); gửi lại giữ timestamp lần đầu. Đọc một mục không đổi mục khác. ID không tồn tại404; ID người khác403; chưa login401; Teacher403. |
++| GET /notifications/{id}/target | Chỉ recipient; kiểm lại tồn tại, class hiện hành, membership/EligibilityPolicy và owner Submission nếu là điểm. Còn quyền200 với {kind,classId,resourceId}; bị xóa404, mất quyền403, thông báo generic không tiết lộ metadata. ID của recipient khác403. |
++
++Item có {id,type,occurredAt,readAt,read,targetState,title,className,target}; read=readAt!=null. Mục điểm có scoreBefore/scoreAfter chỉ khi còn quyền xem bài của mình. targetState=AVAILABLE hoặc UNAVAILABLE. List kiểm quyền hiện hành; khi mất quyền/xóa thì title generic "Content unavailable", className/target/score=null; không trả snapshot riêng tư, classId, file path, câu trả lời hoặc thông tin chủ bài khác. Generic row vẫn thuộc recipient, được đọc/mark-read và được tính unread; quyền sở hữu notification không tự cấp quyền đọc target. Teacher luôn empty, không lấy mock.
++
++Click UI gọi PATCH read cho đúng id rồi resolve GET target; read đã lưu không rollback chỉ vì target không còn. Nếu PATCH lỗi thì báo lỗi/Retry, không giả đã lưu. Target mapping theo STAB-06.01, chỉ mở đúng item; không tự start attempt/nộp/chấm/tải file. Client chỉ xây route từ kind enum và id hợp lệ server, không nhận redirect URL tùy ý. API chi tiết/download vẫn phải kiểm quyền sau resolve để chặn race mất quyền.
++
++401 dùng quy tắc dọn phiên hiện có;403 không logout nhầm. Frontend service/cache key gồm userId,role; logout/401/đổi account xóa dữ liệu/read-state và bỏ response cũ. Phân biệt Loading/Error/Retry với Empty; không realtime, email, push, mark-all hoặc Teacher events trong đợt này.
++
++### 4. Điểm nối và kiểm chứng còn lại
++
++- 06.03/04 chỉ schema/migration và harness, không thêm producer/API runtime hoặc nhận AC-NOTI Đạt. Schema định nghĩa trong ERD phải được duyệt trước.
++- STAB-08/09 thêm JPA/DTO/writer publishedAt và deep-link, test transaction Publish/legacy; STAB-10 thực hiện producer/revision/lock-order/cutoff và API list/read/target; STAB-11 UI; STAB-12 hồi quy trọn luồng.
++- TC-NOTI01/02/03/04/07/08/11: producer/quyền/0/null và snapshot ở10/12. TC05/06:06.04 chỉ DB rollback/unique/persist, producer/restart/business phải kiểm10/12. TC09/10/12/13: endpoint ở10 rồi browser/session/target/error ở11/12. Không tính review thiết kế là các TC đã chạy.
+--- erd-before.md
++++ erd-after.md
+@@ -173,3 +173,56 @@
+ Đồng hồ ghi server UTC, độ chính xác microsecond, thời điểm bất biến sau lần Publish thành công đầu tiên. Bổ sung schema không tự tạo producer/writer: cần ánh xạ JPA/DTO và cập nhật transaction Publish trong phần code phụ thuộc trước nghiệm thu08/09. Migration sạch/legacy phải có snapshot trước–sau số hàng/quan hệ/file, ORM validate và xác nhận legacy published_at vẫnNULL. Chưa chạy các phép đó trong06.01.
+ 
+ Projection Stream dùng `publishedAt ?? createdAt` và nhãn Created khi thiếu publishedAt; Document tiếp tục lấy created_at hiện hành. Deadline chỉ quyết định thời hạn/eligibility theo server. Sort tie-break rõ theo docs/api.md, không dùng tên hoặc Deadline thay giờ đăng/giao.
++
++## STAB-06.02 — ERD Notifications đề xuất, chờ chốt trước migration
++
++Nguồn AC-NOTI-01..06, API mục STAB-06.02. **Chưa triển khai**. Target14bảng =11baseline +3bảng dưới; thêm published_at nullable của06.01 và submission.grade_revision BIGINT NOT NULL DEFAULT0 CHECK>=0. Không thay PK/FK/file pointer/score cũ; không suy hoặc tạo lịch sử từ dữ liệu legacy.
++
++| Bảng | Trường và ràng buộc mục tiêu |
++|---|---|
++| notification_state | id SMALLINT PRIMARY KEY CHECK(id=1); activated_at TIMESTAMPTZ NULL. Migration tạo đúng singleton rowNULL; trigger cấm DELETE và cấm sửa id/activated_at sau khi đã bật (trừ update cùng giá trị). NULL→timestamp chỉ một lần bằng thao tác vận hành có kiểm soát ở STAB-10. |
++| notification_event | id UUID PK; source_type VARCHAR(16); source_id BIGINT>0; event_family VARCHAR(16); source_version BIGINT>=1; type VARCHAR(32); class_id BIGINT NULL FK classes ON DELETE SET NULL; actor_id BIGINT NOT NULL FK users; target_type VARCHAR(16); target_id BIGINT>0; title VARCHAR(255) NOT NULL; occurred_at TIMESTAMPTZ NOT NULL; score_before/score_after NUMERIC(4,2) NULL. UNIQUE(source_type,source_id,event_family,source_version). |
++| notification | id BIGINT GENERATED ALWAYS AS IDENTITY PK; event_id UUID NOT NULL FK notification_event; recipient_id BIGINT NOT NULL FK users; read_at TIMESTAMPTZ NULL; created_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(). UNIQUE(event_id,recipient_id). |
++
++```mermaid
++erDiagram
++    users ||--o{ notification : receives
++    users ||--o{ notification_event : actor
++    classes o|--o{ notification_event : context
++    notification_event ||--o{ notification : delivered_to
++    notification_state {
++        smallint id PK "singleton 1"
++        timestamptz activated_at "NULL until enabled once"
++    }
++    notification_event {
++        uuid id PK
++        varchar source_type "business identity part 1"
++        bigint source_id "part 2"
++        varchar event_family "part 3"
++        bigint source_version "part 4"
++        timestamptz occurred_at
++    }
++    notification {
++        bigint id PK
++        uuid event_id FK
++        bigint recipient_id FK
++        timestamptz read_at "NULL unread"
++    }
++```
++
++### Constraint, index và lifecycle dự kiến
++
++- CHECK type/source/family/target khớp: DOCUMENT_UPLOADED↔DOCUMENT/CREATED/version1/targetDOCUMENT; QUIZ_PUBLISHED↔QUIZ/PUBLISHED/version1/targetQUIZ; ASSIGNMENT_PUBLISHED↔ASSIGNMENT/PUBLISHED/version1/targetASSIGNMENT; hai type điểm↔SUBMISSION/GRADE_CHANGED/revision>=1/targetASSIGNMENT. Với ba loại đầu target_id=source_id; điểm target_id là assignment của submission, cần kiểm trong service/transaction.
++- Điểm chỉ0..10; non-grade cả hai NULL. GRADED cần score_before NULL và score_after NOT NULL; UPDATED cần cả hai NOT NULL và khác nhau. Legacy có điểm/revision0 được UPDATED/revision1; không giả tạo event chấm lần đầu.
++- Không có FK đa hình source_id/target_id: nguồn có thể bị xóa hợp lệ, giữ lịch sử nhưng read/target luôn guard. class_id ON DELETE SET NULL không cản xóa lớp rỗng; không cascade event khi xóa Document/Quiz/Assignment. Không có account deletion trong MVP; không thêm endpoint purge. Thông tin snapshot không được trả nếu đã mất quyền.
++- Index notification(recipient_id,id DESC), notification(recipient_id,read_at) và notification_event(occurred_at DESC,id) phục vụ list/count; sort cuối dùng event.occurred_at,notification.id. Unique index identity/event-recipient là bắt buộc; xem EXPLAIN trước tối ưu thêm, không claim index đơn lẻ loại được mọi sort.
++- DB CHECK không chứng minh recipient là Student hoặc đúng lớp, cutoff hoặc snapshot nguyên tử liên bảng. Producer/service phải kiểm; harness06.04 chỉ thử constraint/transaction, API/producer10/12 phải kiểm các quyền này.
++- Cùng transaction giữ business write, revision, event và recipients; state row FOR SHARE phối hợp activation UPDATE; class→resource→submission/membership phối hợp event với join/leave. Nguồn hiện tại chưa có toàn bộ khóa này, cần sửa/test trong10, không coi schema là đã giải quyết race.
++
++### Quản lý migration đề xuất
++
++Không thêm Flyway/Liquibase hay dependency ở bước này. Sau duyệt06.02,06.03 tạo SQL versioned `backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql` và cập nhật canonical schema.sql cho DB sạch. Áp SQL một lần bằng psql ON_ERROR_STOP và single transaction trên DB riêng có snapshot; dùng transaction advisory lock và kiểm điều kiện baseline để lỗi/rollback rõ nếu DB không đúng, không nuốt lỗi bằng IF NOT EXISTS cho schema sai. Không tự migrate DB người dùng hoặc auto-DDL lúc app startup; ghi phiên bản/SHA/DB trong log vận hành, không thêm bảng migration thứ15 trong đề xuất này.
++
++Migration legacy: thêm published_at NULL không DEFAULT/backfill, grade_revision=0 cho row cũ; tạo3bảng trống trừ state singletonNULL. Không sinh event/recipient từ score/createdAt. Kiểm hai đường DBsạch/legacy UTF8, counts/FK/file SHA trước–sau, JPA validate baseline và read API; phần publishedAt writer/JPA mới phải được bổ sung cùng feature08/09. Nếu yêu cầu JPA validate phát hiện mapping bổ sung cần thiết, dừng báo đúng sai khác, không đổi guard/test.
++
++Kích hoạt Notifications chỉ ở10 khi producer/API đã sẵn sàng, bằng clock_timestamp() một lần; rollback transaction không để event giả; replay không mở rộng recipient. Bản ghi cutoff/readAt phải sống qua app restart và restart DB thử riêng. Không reset cutoff để chạy lại test trên DB đang dùng; tạo fixture/DB mới.

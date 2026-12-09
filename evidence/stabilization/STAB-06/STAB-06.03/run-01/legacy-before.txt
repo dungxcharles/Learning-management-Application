@@ -1,0 +1,12 @@
+learnclass_stab06_legacy_20261209|UTF8
+assignment
+class_member
+classes
+document
+question
+question_option
+quiz
+quiz_answer
+quiz_attempt
+submission
+users

@@ -1,0 +1,8 @@
+STAB-06.02
+11/11 mục review thiết kế đã đối chiếu; không phải11test runtime.
+Quyết định hợp đồng4mục: CHƯA CÓ. GATE06.02 CHƯA HOÀN TẤT.
+Backend/frontend/schema diff rỗng; DB11bảng,0field mới.
+Migration06.03/harness06.04/producer/API/UI: CHƯA CHẠY.
+Word: bản cuối5/5trang đã render/xem,6mục Heading1 và2ảnh gốc nhúng đúngSHA; chất lượng báo cáo Đạt. Không sửa DOCX sau kiểm.
+GATE06.02 vẫn CHƯA HOÀN TẤT vì chưa có quyết định4nhóm.
+Audit link lần đầu trước khi hoàn tất kiểm Word thấy document-validation.json chưa tạo; sau render/kiểm thật mới tạo file và chạy lại audit, không dùng file giữ chỗ.
