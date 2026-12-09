@@ -408,3 +408,5 @@
 - Phạm vi: mã frontend, test menu Documents, tài liệu kết quả/index, báo cáo và bằng chứng STAB-03/04/05, hồ sơ bàn giao Word 02–05.
 - Không chạy lại test/build/browser/API trong lượt Git này theo chỉ dẫn người dùng. Kết quả kỹ thuật trước đó được giữ nguyên tại từng report và `docs/tests/stabilization/results.md`; không tạo kết quả nghiệm thu mới.
 - Commit/push trên nhánh hiện tại, không force push hoặc merge. Sau khi xuất bản, chờ người dùng test tay/chốt STAB-05 trước STAB-06.
+
+- Kết quả xuất bản: commit `a42e72a` (`fix: complete stabilization through STAB-05 with evidence`) đã push thành công; GitLab trả `1f1c4a9..a42e72a HEAD -> feat/stabilization-navigation`. Lần đầu bị lỗi DNS trong môi trường hạn chế, lần thử lại có quyền mạng thành công. Ghi chú này và CURRENT được lưu bằng commit bàn giao tiếp theo trên cùng nhánh.
