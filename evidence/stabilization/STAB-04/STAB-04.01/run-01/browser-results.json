@@ -1,0 +1,75 @@
+{
+  "time": "2026-12-08T14:24:32.485Z",
+  "checks": [
+    {
+      "case": "heading-label-button",
+      "actual": {
+        "buttons": [
+          {
+            "text": "Cancel",
+            "type": "button"
+          },
+          {
+            "text": "Create Class",
+            "type": "submit"
+          }
+        ],
+        "capturedAt": "2026-12-08T14:24:02.772Z",
+        "focused": {
+          "id": "create-className",
+          "tag": "INPUT"
+        },
+        "heading": "Create Class",
+        "labels": [
+          {
+            "for": "create-className",
+            "target": "INPUT",
+            "text": "Class Name *"
+          },
+          {
+            "for": "create-classDesc",
+            "target": "TEXTAREA",
+            "text": "Description"
+          }
+        ],
+        "viewport": {
+          "height": 720,
+          "width": 1280
+        }
+      }
+    },
+    {
+      "case": "Tab Class Name to Description",
+      "actual": {
+        "id": "create-classDesc",
+        "tag": "TEXTAREA"
+      }
+    },
+    {
+      "case": "Tab Description to Cancel",
+      "actual": {
+        "tag": "BUTTON",
+        "text": "Cancel"
+      }
+    },
+    {
+      "case": "Tab Cancel to Create Class",
+      "actual": {
+        "tag": "BUTTON",
+        "text": "Create Class"
+      }
+    },
+    {
+      "case": "empty name",
+      "actual": true
+    },
+    {
+      "case": "keyboard create",
+      "actual": {
+        "successText": true,
+        "classLink": "/classes/4/stream",
+        "joinCode": "J7231D"
+      }
+    }
+  ]
+}

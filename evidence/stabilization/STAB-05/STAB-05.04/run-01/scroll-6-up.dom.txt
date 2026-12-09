@@ -1,0 +1,72 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB05 Menu One" [level=1]
+  - generic: "Join Code:"
+  - strong: T1DK4U
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Upload Document"
+  - table:
+    - rowgroup:
+      - row "Name Date posted Size Actions":
+        - columnheader "Name"
+        - columnheader "Date posted"
+        - columnheader "Size"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "STAB05 One Document 01 Menu fixture one, row01. STAB05_one_01.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 One Document 01 Menu fixture one, row01. STAB05_one_01.pdf · PDF":
+          - generic: STAB05 One Document 01
+          - generic: Menu fixture one, row01.
+          - button "STAB05_one_01.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options" [active]

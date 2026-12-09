@@ -1,0 +1,96 @@
+{
+  "validatedAt": "2026-12-09T10:21:43.961511+07:00",
+  "scope": "Document rendering, structure and source identification only; does not override product gate.",
+  "gate": "GATE-STAB-05-03",
+  "gateStatus": "Đạt",
+  "result": "Đạt",
+  "docxSha256": "345083d05ee4c7c8b34b9dfaee8c7be963cb524f3e8a3e1d8ecc469ab474e08c",
+  "pagesInspected": 12,
+  "pageCount": 12,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\report.docx",
+    "docxSha256": "345083d05ee4c7c8b34b9dfaee8c7be963cb524f3e8a3e1d8ecc469ab474e08c",
+    "pdf": "C:\\LMS-SE\\.tools\\stab05\\step03\\render-pdf\\report.pdf",
+    "pdfSha256": "cefbd5478d0a950ec85ea004d51c4883fe2b23add401883c873d8fd0cb68f182",
+    "pageCount": 12,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-1.png",
+        "sha256": "39ed931ba419337b84dc19f8e78ec87dacdd286f967d1308beeefb6078e893ce"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-2.png",
+        "sha256": "453be58982e4e4228fffd0a8671b0d84898d47d3a7745756d37e7940bbe38efe"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-3.png",
+        "sha256": "f99b582a7368979a5e014a35cab57f1b6c5b73ffb97c8c4a6258fc494a68bdb2"
+      },
+      {
+        "page": 4,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-4.png",
+        "sha256": "d56c7ffad8dadb90ea575960559ef23bd3eec8b6bceb415cef8603db49145919"
+      },
+      {
+        "page": 5,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-5.png",
+        "sha256": "bbae5111d6ae093ca6c5a9038967da842729cbd8cec85fff8e041f0dca26fb99"
+      },
+      {
+        "page": 6,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-6.png",
+        "sha256": "cba78614d7bfe105e35ff49e34acca199337c631cfc041eee1c1745e3fab39d8"
+      },
+      {
+        "page": 7,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-7.png",
+        "sha256": "db319da363b10a9dd18517463e6153a8079a81fb9b9298d849c97bac90e5d563"
+      },
+      {
+        "page": 8,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-8.png",
+        "sha256": "c55250645cc4f2339a9899cafd4e64e039583e7eb7b7c59ab1f4d2d229a612c3"
+      },
+      {
+        "page": 9,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-9.png",
+        "sha256": "acd7e5721aef9564172916934a57ee6c1e9e90a1bc6cdc44eb6a589269a830f8"
+      },
+      {
+        "page": 10,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-10.png",
+        "sha256": "217b499f026ab16e2483e91de21a71688628a0b0c65575332ea0a7191c374ca1"
+      },
+      {
+        "page": 11,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-11.png",
+        "sha256": "096a20aa92331236ee87f89c66f92006e2ef0ee2d7be2c09f2993302d196557e"
+      },
+      {
+        "page": 12,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step03\\render\\page-12.png",
+        "sha256": "2fc279a54f8488ebe9de4c7ed5fc067e2527d2f767e94566eed81f1a0c45750d"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sixSections": true,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 24,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, images, captions, table columns, footer and conclusion readable; no clipped text or overlap.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "linksVerified": 8
+}

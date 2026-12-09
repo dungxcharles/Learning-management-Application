@@ -1,0 +1,62 @@
+[
+  {
+    "case": "one-1105",
+    "choice": "Download",
+    "bytes": 1458,
+    "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "expectedSha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "documentId": 8,
+    "passed": true
+  },
+  {
+    "case": "one-1105",
+    "choice": "Preview",
+    "documentId": 8,
+    "passed": true,
+    "scope": "Existing metadata/prototype modal dispatch only"
+  },
+  {
+    "case": "one-1105",
+    "choice": "Edit",
+    "documentId": 8,
+    "title": "STAB05 One Document 01",
+    "passed": true
+  },
+  {
+    "case": "one-1105",
+    "choice": "Delete",
+    "documentId": 8,
+    "passed": true,
+    "scope": "Opened confirmation and cancelled; no permanent deletion"
+  },
+  {
+    "case": "two-1105",
+    "choice": "Download",
+    "bytes": 1458,
+    "sha256": "c60de76bbb8664e12079a04a66a6827fae08289f02dceb1b7cdc34d3e5edda3b",
+    "expectedSha256": "c60de76bbb8664e12079a04a66a6827fae08289f02dceb1b7cdc34d3e5edda3b",
+    "documentId": 10,
+    "passed": true
+  },
+  {
+    "case": "two-1105",
+    "choice": "Preview",
+    "documentId": 10,
+    "passed": true,
+    "scope": "Existing metadata/prototype modal dispatch only"
+  },
+  {
+    "case": "two-1105",
+    "choice": "Edit",
+    "documentId": 10,
+    "title": "STAB05 Two Document 02",
+    "passed": true
+  },
+  {
+    "case": "two-1105",
+    "choice": "Delete",
+    "documentId": 10,
+    "passed": true,
+    "scope": "Opened confirmation and cancelled; no permanent deletion"
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "time": "08/12/2026 17:24 UTC+07:00",
+  "step": "STAB-03.01",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": "0f78ff67dc457d5b3b8427635467c4daba8b8bd301b99d3f61c19b94b06291bc",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/index.css": "712b725978312ded52481e0e367b827e4ddb4103710bd67602f79234d9b8a448"
+  },
+  "build": "frontend/dist/assets/index-BLhDGlCD.js",
+  "buildSha256": "584efdc4de1ed5c805ffb6853d91b9c68abe95635ff5b4703e1655af9de63386",
+  "images": {
+    "after-1105.jpg": "517a38e90c84c46a68bfb06d4514212612e53346e0dd0024759628e6127603f4",
+    "after-1920.jpg": "a845fa9b4a344f5d5e3a499534f8685b890347e64aaf29eecada6ce099be0534",
+    "after-768.jpg": "f475c247887d060aff0a6df0bc2571d07b0bb37f83bdf4e529854a1dbacef246",
+    "before-1105.jpg": "d78c65c7061bdd857f7a53403fea069b303d47cd1275dc0d58cd5955a3d0b9ed",
+    "before-1920.jpg": "8220dbfba3baefeafcdf156e0ea1a32a2b8f5ad6b1059eea4fd3e652d9cf5dae",
+    "before-768.jpg": "b89c9686ed523e83eca8f98a6af6692da08f5b6f8e102318e1aa88bf0970a7eb"
+  },
+  "docxSha256": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d"
+}

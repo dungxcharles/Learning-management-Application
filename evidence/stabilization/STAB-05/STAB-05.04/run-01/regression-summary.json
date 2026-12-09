@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-09T10:43:28.208946+07:00",
+  "gate": "GATE-STAB-05-04",
+  "gateStatus": "Chưa chốt",
+  "pointerPassed": 24,
+  "pointerTotal": 24,
+  "menuLayoutsPassed": 6,
+  "menuLayoutsTotal": 6,
+  "scrollPassed": 4,
+  "scrollTotal": 4,
+  "keyboardRoleGroupsPassed": 2,
+  "keyboardRoleGroupsTotal": 2,
+  "apiGroupsPassed": 10,
+  "apiGroupsTotal": 10,
+  "frontendTestsReusedSameSourceBuild": 69,
+  "documentsTestsReusedSameSourceBuild": 9,
+  "buildReusedSameSourceBuild": "PASS",
+  "UI06ReusedSameSourceBuild": {
+    "listVariants": 12,
+    "detailVariants": 12,
+    "captureGroups": 18
+  },
+  "finalTeacherDelete": "Chưa chạy, chờ xác nhận tại thao tác cho Doc20/lớp9",
+  "additionalFinding": "Malformed JSON Content-Type on multipart PUT returns500 INTERNAL_ERROR; preserved diagnostic, backend unchanged, not counted as permission PASS. Valid multipart Student PUT/DELETE return403 and metadata/file unchanged.",
+  "testControlNotes": "Initial exact-label selectors mismatched current UI; corrected after DOM observation. Initial API permission harness used application/json against multipart endpoint; stopped, diagnosed and preserved500; valid multipart request tested separately. Diagnostic print failed Windows encoding after JSON artifact had already been saved."
+}

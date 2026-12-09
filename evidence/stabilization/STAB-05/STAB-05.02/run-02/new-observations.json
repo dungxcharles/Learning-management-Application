@@ -1,0 +1,58 @@
+[
+  {
+    "case": "student-enter-preview",
+    "time": "2026-12-08T17:13:21.008Z",
+    "documentId": 8,
+    "focusBeforeEnter": {
+      "expanded": null,
+      "label": null,
+      "role": "menuitem",
+      "tag": "BUTTON",
+      "text": "Preview"
+    },
+    "passed": true,
+    "closedByEscape": true,
+    "scope": "Existing metadata/prototype preview only; no full PDF rendering acceptance"
+  },
+  {
+    "case": "student-enter-download",
+    "time": "2026-12-08T17:14:08.205Z",
+    "documentId": 8,
+    "focusBeforeEnter": {
+      "expanded": null,
+      "label": null,
+      "role": "menuitem",
+      "tag": "BUTTON",
+      "text": "Download"
+    },
+    "bytes": 1458,
+    "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "expectedSha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "passed": true,
+    "method": "Real keyboard Return with concurrent browser download waiter"
+  },
+  {
+    "case": "student-empty-no-orphan",
+    "time": "2026-12-08T17:14:27.691Z",
+    "classId": 5,
+    "passed": true,
+    "counts": {
+      "loading": false,
+      "menu": 0,
+      "options": 0
+    },
+    "readiness": "Explicit Empty visible wait after SPA navigation and after reload"
+  },
+  {
+    "case": "teacher-empty-no-orphan",
+    "time": "2026-12-08T17:14:51.989Z",
+    "classId": 5,
+    "passed": true,
+    "counts": {
+      "loading": false,
+      "menu": 0,
+      "options": 0
+    },
+    "readiness": "Explicit Empty visible wait after SPA navigation and reload"
+  }
+]

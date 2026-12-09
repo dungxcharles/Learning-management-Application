@@ -1,0 +1,116 @@
+[
+  {
+    "case": "Upload",
+    "actual": {
+      "buttons": [
+        "Attach",
+        "Cancel",
+        "Upload Document"
+      ],
+      "heading": "Upload Document",
+      "labels": [
+        {
+          "for": "doc-title",
+          "target": "INPUT",
+          "text": "Title *"
+        },
+        {
+          "for": "doc-desc",
+          "target": "TEXTAREA",
+          "text": "Description"
+        },
+        {
+          "for": "doc-file",
+          "target": "INPUT",
+          "text": "Select file *"
+        }
+      ],
+      "time": "2026-12-08T14:32:46.852Z",
+      "viewport": {
+        "height": 840,
+        "width": 988
+      }
+    }
+  },
+  {
+    "case": "Edit",
+    "actual": {
+      "buttons": [
+        "Attach",
+        "",
+        "Cancel",
+        "Save"
+      ],
+      "description": "Original metadata before label fix.",
+      "heading": "Edit Document",
+      "labels": [
+        {
+          "for": "doc-title",
+          "target": "INPUT",
+          "text": "Title *"
+        },
+        {
+          "for": "doc-desc",
+          "target": "TEXTAREA",
+          "text": "Description"
+        },
+        {
+          "for": "doc-file",
+          "target": "INPUT",
+          "text": "Replace file (Optional)"
+        }
+      ],
+      "time": "2026-12-08T14:33:28.309Z",
+      "title": "STAB04 Edit Fixture",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  },
+  {
+    "case": "Upload matched viewport",
+    "actual": {
+      "buttons": [
+        "Attach",
+        "Cancel",
+        "Upload Document"
+      ],
+      "heading": "Upload Document",
+      "labels": [
+        {
+          "for": "doc-title",
+          "target": "INPUT",
+          "text": "Title *"
+        },
+        {
+          "for": "doc-desc",
+          "target": "TEXTAREA",
+          "text": "Description"
+        },
+        {
+          "for": "doc-file",
+          "target": "INPUT",
+          "text": "Select file *"
+        }
+      ],
+      "time": "2026-12-08T14:33:29.656Z",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  },
+  {
+    "case": "Title Tab Description",
+    "actual": "doc-desc"
+  },
+  {
+    "case": "Description Tab Attach",
+    "actual": "Attach"
+  },
+  {
+    "case": "F5 persisted",
+    "actual": true
+  }
+]

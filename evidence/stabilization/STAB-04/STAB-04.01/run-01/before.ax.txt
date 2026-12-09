@@ -1,0 +1,32 @@
+Browser tab: 4, Title: "Classes — LearnClass", URL: "http://localhost:15174/classes".
+0 AXWebArea Classes — LearnClass, URL: localhost:15174/classes
+	1 container root
+		2 container Sidebar navigation
+			3 link Description: LearnClass, Value: localhost:15174/home
+			4 container
+				5 link Description: Home, Value: localhost:15174/home
+				6 link Description: Classes, Value: localhost:15174/classes
+				7 link Description: Documents, Value: localhost:15174/documents
+				8 link Description: Quizzes, Value: localhost:15174/quizzes
+				9 link Description: Results, Value: localhost:15174/results
+			10 link Description: Profile, Value: localhost:15174/profile
+			11 button Sign out
+		12 container
+			13 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			14 link Description: View profile, Value: localhost:15174/profile
+		15 container
+			16 heading My Classes, Value: 1
+				17 text My Classes
+			18 button Create Class
+			19 link Description: SF STAB03 File Layout Created Dec 8, 2026 Code: Y5HNER Enter, Value: localhost:15174/classes/2/stream
+			20 container Create Class
+				21 heading Create Class, Value: 3, ID: create-class-title
+					22 text Create Class
+				23 container
+					24 text *
+					25 text field (settable) *, ID: create-className
+					26 text entry area (settable) create-classDesc
+					27 button Cancel
+					28 button
+
+The focused UI element is 25 text field (settable) *, ID: create-className

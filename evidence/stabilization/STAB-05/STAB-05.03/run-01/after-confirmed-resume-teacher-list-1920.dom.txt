@@ -1,0 +1,91 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - heading "My Classes" [level=1]
+  - button "Create Class"
+  - 'link "ST STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW Created Dec 9, 2026 Code: Y93D2D Enter"':
+    - /url: /classes/10/stream
+    - generic: ST
+    - generic: STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    - generic: Created Dec 9, 2026
+    - generic: "Code: Y93D2D"
+    - generic: Enter
+  - 'link "SL STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Created Dec 9, 2026 Code: UEXW3Q Enter"':
+    - /url: /classes/9/stream
+    - generic: SL
+    - generic: STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced
+    - generic: Created Dec 9, 2026
+    - generic: "Code: UEXW3Q"
+    - generic: Enter
+  - 'link "SM STAB05 Menu Many Created Dec 8, 2026 Code: LFLVJL Enter"':
+    - /url: /classes/8/stream
+    - generic: SM
+    - generic: STAB05 Menu Many
+    - generic: Created Dec 8, 2026
+    - generic: "Code: LFLVJL"
+    - generic: Enter
+  - 'link "SM STAB05 Menu Two Created Dec 8, 2026 Code: 012C3V Enter"':
+    - /url: /classes/7/stream
+    - generic: SM
+    - generic: STAB05 Menu Two
+    - generic: Created Dec 8, 2026
+    - generic: "Code: 012C3V"
+    - generic: Enter
+  - 'link "SM STAB05 Menu One Created Dec 8, 2026 Code: T1DK4U Enter"':
+    - /url: /classes/6/stream
+    - generic: SM
+    - generic: STAB05 Menu One
+    - generic: Created Dec 8, 2026
+    - generic: "Code: T1DK4U"
+    - generic: Enter
+  - 'link "SR STAB04 Regression Empty Created Dec 8, 2026 Code: XZYPK8 Enter"':
+    - /url: /classes/5/stream
+    - generic: SR
+    - generic: STAB04 Regression Empty
+    - generic: Created Dec 8, 2026
+    - generic: "Code: XZYPK8"
+    - generic: Enter
+  - 'link "SF STAB04 Form Labels Created Dec 8, 2026 Code: J7231D Enter"':
+    - /url: /classes/4/stream
+    - generic: SF
+    - generic: STAB04 Form Labels
+    - generic: Created Dec 8, 2026
+    - generic: "Code: J7231D"
+    - generic: Enter
+  - 'link "SF STAB03 File Layout Created Dec 8, 2026 Code: Y5HNER Enter"':
+    - /url: /classes/2/stream
+    - generic: SF
+    - generic: STAB03 File Layout
+    - generic: Created Dec 8, 2026
+    - generic: "Code: Y5HNER"
+    - generic: Enter

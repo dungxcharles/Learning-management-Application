@@ -1,0 +1,32 @@
+{
+  "time": "08/12/2026 18:08 UTC+07:00",
+  "step": "STAB-03.04",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": "0f78ff67dc457d5b3b8427635467c4daba8b8bd301b99d3f61c19b94b06291bc",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/index.css": "712b725978312ded52481e0e367b827e4ddb4103710bd67602f79234d9b8a448"
+  },
+  "build": "frontend/dist/assets/index-BLhDGlCD.js",
+  "buildSha256": "584efdc4de1ed5c805ffb6853d91b9c68abe95635ff5b4703e1655af9de63386",
+  "images": {
+    "after-regression-eight.jpg": "802e8e8256ce585e7d63494bdd44b9a06ce0d832e53b95d1cf92f70fd8f25c48",
+    "before-regression-submitted.jpg": "d878f48c98d609ea494afbdbaa083ff6988fdf409a9ee8abb0d09d4990094ed3",
+    "final-grade-zero.jpg": "40ecf1a8b74b51a28d9dba0129338672e652886570fabe31c7893ba5c0a23e9a",
+    "final-progress-eight.jpg": "e19ceaf8e35446ac96aca8a398f6e99d90de6dffab1aae90dbf0fd983072195c",
+    "final-progress-zero.jpg": "af647aa1e58f9b2aa0f93f80e316ef83d7dadebc81b953330e98a0de6bc4f574",
+    "final-student-eight.jpg": "a5ccf52612bd18333cb2bbc31fe0e1cc648797a8d332ca6b79f6f187763cf994",
+    "final-student-zero.jpg": "22a16b0ef63950ae1fc197749495d407e34eabc1773829508e6bf25427791862",
+    "handoff-current-screen.jpg": "ad138cf725d4b41b1976f4f2096f506744a636a1e5f2cabe5cfdb9ab49a0991b",
+    "layout-1105.jpg": "5d018975416ebe5cf18023e3c3c20a3bb92d64df5d48392cb2dad4bffddb54ab",
+    "layout-1920-confirmed.jpg": "1be248d82c1bb3c1e8a6f8ca50856c72cd6c7cd6ae95243951a4be34d5a348c4",
+    "layout-1920-settled.jpg": "8b496bce6cb325264be58b8799eb84f804295f084da71315f2b9b92ba735752a",
+    "layout-1920.jpg": "a93033694888e24f5e57675329b23b404d53c413b74337b6a3bf1500665529c2",
+    "layout-768.jpg": "3a2d8e9325319c0de7ec407ace1eac4f595268da338ab244dcd82121f1f5ad2d",
+    "legacy-grade-8_5.jpg": "d2751fa78f9f50f0d83592bf67941a3badd002f908c6a4cbaac9caed26a70082",
+    "legacy-invalid-10_5.jpg": "e1d10e0007d48f459c6f5f0b0b227328ddb1b192ba3ca68f1fd3ae8bade233c0",
+    "legacy-invalid-7_555.jpg": "dbe518577ade6fc260d94d5fa1d55d2e33f50f46fea2ad07f4490b7998ef3631"
+  },
+  "docxSha256": "5cdfbdffcf3b26ce878d4c4ada3914324a4d260396ef7fc45a9955c4eefd6659"
+}

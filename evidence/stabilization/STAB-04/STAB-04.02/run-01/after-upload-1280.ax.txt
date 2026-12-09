@@ -1,0 +1,16 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
++			65 container Upload Document
++				66 heading Upload Document, Value: 3, ID: doc-modal-title
++					67 text Upload Document
++				68 container
++					69 text Title  *
++					70 text field (settable) Title *, ID: doc-title
++					71 text Description
++					72 text entry area (settable) Description, ID: doc-desc
++					73 text Select file *
++					74 button Attach
++					75 text Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.
++					76 button Cancel
++					77 button Upload Document
+The focused UI element is 32 button Upload Document

@@ -1,0 +1,81 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB04 Form Labels" [level=1]
+  - generic: "Join Code:"
+  - strong: J7231D
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Upload Document" [active]
+  - table:
+    - rowgroup:
+      - row "Name Date posted Size Actions":
+        - columnheader "Name"
+        - columnheader "Date posted"
+        - columnheader "Size"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "STAB04 Edit Fixture Original metadata before label fix. STAB04_document.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB04 Edit Fixture Original metadata before label fix. STAB04_document.pdf · PDF":
+          - generic: STAB04 Edit Fixture
+          - generic: Original metadata before label fix.
+          - button "STAB04_document.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+  - dialog "Upload Document":
+    - heading "Upload Document" [level=3]
+    - generic: Title *
+    - textbox "Title *"
+    - generic: Description
+    - textbox "Description"
+    - generic: Select file *
+    - button "Attach":
+      - generic: Attach
+    - generic: "Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB."
+    - button "Cancel"
+    - button "Upload Document"

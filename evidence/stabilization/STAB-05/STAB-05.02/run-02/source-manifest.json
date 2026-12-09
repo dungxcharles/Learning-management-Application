@@ -1,0 +1,25 @@
+{
+  "time": "09/12/2026 00:17 UTC+07:00",
+  "step": "STAB-05.02",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd",
+  "images": {
+    "after-student-empty-1105.jpg": "1a69122bf74b6d7776798e09ac7f657aa3e9734e47372ccdedd2263bcf6e5555",
+    "after-student-preview-1105.jpg": "763e7da1d61203c2103bb8f6df846d2df20e8f63da68716ff926f38c2bc94467",
+    "after-teacher-empty-1105.jpg": "a7480b8b31f824169ae7603a4c0467bc74723b1e74bfef56dcf37d3b88bb83a9",
+    "before-student-download-1105.jpg": "01245011f811612a492c4702399638e8414e383ba6505e11ae2eb1f195a9fd4a",
+    "before-student-empty-1105.jpg": "1a69122bf74b6d7776798e09ac7f657aa3e9734e47372ccdedd2263bcf6e5555",
+    "before-student-preview-1105.jpg": "b51ddc7647f8b9112ac25773b8ab6ddaac5b568a1b4cecb928a38c34f75572e3",
+    "before-teacher-empty-1105.jpg": "a7480b8b31f824169ae7603a4c0467bc74723b1e74bfef56dcf37d3b88bb83a9"
+  },
+  "docxSha256": "c4034353cd26f6e77b74a63103918da5fad44c1f054ebb4cef56c13898cfd929"
+}

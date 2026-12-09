@@ -1,0 +1,18 @@
+[
+  {
+    "Path": "C:\\LMS-SE\\learning-management-application\\frontend\\src\\pages\\ClassListPage.jsx",
+    "Hash": "9F1D1DD19926F2E7F00ACD215CC1111E8B2E8E4CEA6A4D31C50B63DDC20B306C"
+  },
+  {
+    "Path": "C:\\LMS-SE\\learning-management-application\\frontend\\src\\components\\class\\DocumentsTab.jsx",
+    "Hash": "4FBA2CCED491283B9E50D21A23BE0878A6F72AE6A10FF555FFC5F53112F1D366"
+  },
+  {
+    "Path": "C:\\LMS-SE\\learning-management-application\\frontend\\src\\components\\class\\AssignmentsTab.jsx",
+    "Hash": "049C6B62E38AE2D7D9278AD2F194C37584E3B0DD05A3A229E8338032232DAA4A"
+  },
+  {
+    "Path": "C:\\LMS-SE\\learning-management-application\\frontend\\src\\constants\\strings.js",
+    "Hash": "270B3E830362B3D7DDA5A7F3D2B2FAA494EA4FD4535ABCB785F14A7F09F2F5D8"
+  }
+]

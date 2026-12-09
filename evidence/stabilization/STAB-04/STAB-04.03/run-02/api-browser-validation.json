@@ -1,0 +1,399 @@
+{
+  "time": "2026-12-08T22:15:10.472081+07:00",
+  "checks": [
+    {
+      "name": "published read",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "name": "changed instructions",
+      "expected": "Verified instructions update; original deadline retained.",
+      "actual": "Verified instructions update; original deadline retained.",
+      "result": "Đạt"
+    },
+    {
+      "name": "published exact API deadline preserved",
+      "expected": "2026-12-11T10:11:27.123456Z",
+      "actual": "2026-12-11T10:11:27.123456Z",
+      "result": "Đạt"
+    },
+    {
+      "name": "published DB exact instant preserved",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "new final deadline persisted",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "fill diagnostic consistent with missing state",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt"
+    },
+    {
+      "name": "keyboard diagnostic has correct instant",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "New labels explicit label/id",
+      "expected": [
+        [
+          "Deadline date",
+          "as-deadline-date"
+        ],
+        [
+          "Deadline time",
+          "as-deadline-time"
+        ]
+      ],
+      "actual": [
+        [
+          "Deadline date",
+          "as-deadline-date"
+        ],
+        [
+          "Deadline time",
+          "as-deadline-time"
+        ]
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "New labels GMT+7 description",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit labels and existing values explicit label/id",
+      "expected": [
+        [
+          "Deadline date",
+          "as-deadline-date"
+        ],
+        [
+          "Deadline time",
+          "as-deadline-time"
+        ]
+      ],
+      "actual": [
+        [
+          "Deadline date",
+          "as-deadline-date"
+        ],
+        [
+          "Deadline time",
+          "as-deadline-time"
+        ]
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit labels and existing values GMT+7 description",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "New Tab Date Time",
+      "expected": [
+        "as-deadline-date",
+        "as-deadline-time"
+      ],
+      "actual": [
+        "as-deadline-date",
+        "as-deadline-time"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit Tab Date Time",
+      "expected": [
+        "as-deadline-date",
+        "as-deadline-time"
+      ],
+      "actual": [
+        "as-deadline-date",
+        "as-deadline-time"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "F5 persists instructions and displayed date/time",
+      "expected": {
+        "instructions": "Verified instructions update; original deadline retained.",
+        "date": "2026-12-11",
+        "time": "17:11"
+      },
+      "actual": {
+        "date": "2026-12-11",
+        "instructions": "Verified instructions update; original deadline retained.",
+        "time": "17:11"
+      },
+      "result": "Đạt"
+    },
+    {
+      "name": "service unchanged after temporary diagnostic",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt"
+    },
+    {
+      "name": "diagnostic captured null and correct outgoing form",
+      "expected": [
+        null,
+        "2026-12-12T11:25:00.000Z"
+      ],
+      "actual": [
+        null,
+        "2026-12-12T11:25:00.000Z"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "temporary logs removed",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt"
+    },
+    {
+      "name": "final relevant source matches previous label change",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "final bundle matches original post-label build",
+      "expected": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+      "actual": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+      "result": "Đạt"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T22:15:09.930881+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:15:09.979033+07:00",
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Verified instructions update; original deadline retained.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T15:15:09.974078800Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:15:10.310909+07:00",
+      "method": "GET",
+      "path": "/classes/4/assignments",
+      "status": 200,
+      "response": [
+        {
+          "id": 11,
+          "classId": 4,
+          "title": "STAB04 Deadline Verified",
+          "instructions": "Final acceptance: native date/time input.",
+          "status": "DRAFT",
+          "deadline": "2026-12-12T11:25:00Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-08T15:12:56.920283Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-08T15:15:10.305440100Z"
+        },
+        {
+          "id": 10,
+          "classId": 4,
+          "title": "STAB04 Diagnostic Keyboard",
+          "instructions": "Diagnostic comparison: native keyboard events.",
+          "status": "DRAFT",
+          "deadline": "2026-12-12T11:25:00Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-08T15:11:22.972684Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-08T15:15:10.305440100Z"
+        },
+        {
+          "id": 9,
+          "classId": 4,
+          "title": "STAB04 Diagnostic Fill",
+          "instructions": "Diagnostic comparison: fill-only input method.",
+          "status": "DRAFT",
+          "deadline": null,
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-08T15:11:04.339166Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-08T15:15:10.305440100Z"
+        },
+        {
+          "id": 8,
+          "classId": 4,
+          "title": "STAB04 Deadline Draft",
+          "instructions": "Draft created via labeled date/time controls.",
+          "status": "DRAFT",
+          "deadline": null,
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-08T14:40:56.479604Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-08T15:15:10.305440100Z"
+        },
+        {
+          "id": 7,
+          "classId": 4,
+          "title": "STAB04 Deadline Exact",
+          "instructions": "Verified instructions update; original deadline retained.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-11T10:11:27.123456Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-08T14:38:14.004429Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-08T15:15:10.305440100Z"
+        }
+      ]
+    }
+  ],
+  "db": [
+    {
+      "id": 7,
+      "class_id": 4,
+      "title": "STAB04 Deadline Exact",
+      "instructions": "Verified instructions update; original deadline retained.",
+      "deadline": "2026-12-11T10:11:27.123456+00:00",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": 8,
+      "class_id": 4,
+      "title": "STAB04 Deadline Draft",
+      "instructions": "Draft created via labeled date/time controls.",
+      "deadline": null,
+      "status": "DRAFT"
+    },
+    {
+      "id": 9,
+      "class_id": 4,
+      "title": "STAB04 Diagnostic Fill",
+      "instructions": "Diagnostic comparison: fill-only input method.",
+      "deadline": null,
+      "status": "DRAFT"
+    },
+    {
+      "id": 10,
+      "class_id": 4,
+      "title": "STAB04 Diagnostic Keyboard",
+      "instructions": "Diagnostic comparison: native keyboard events.",
+      "deadline": "2026-12-12T11:25:00+00:00",
+      "status": "DRAFT"
+    },
+    {
+      "id": 11,
+      "class_id": 4,
+      "title": "STAB04 Deadline Verified",
+      "instructions": "Final acceptance: native date/time input.",
+      "deadline": "2026-12-12T11:25:00+00:00",
+      "status": "DRAFT"
+    }
+  ],
+  "verifiedDraft": {
+    "id": 11,
+    "classId": 4,
+    "title": "STAB04 Deadline Verified",
+    "instructions": "Final acceptance: native date/time input.",
+    "status": "DRAFT",
+    "deadline": "2026-12-12T11:25:00Z",
+    "attachmentOriginalName": null,
+    "attachmentSize": null,
+    "createdAt": "2026-12-08T15:12:56.920283Z",
+    "studentStatus": null,
+    "ownSubmission": null,
+    "serverTime": "2026-12-08T15:15:10.305440100Z"
+  },
+  "published": {
+    "id": 7,
+    "classId": 4,
+    "title": "STAB04 Deadline Exact",
+    "instructions": "Verified instructions update; original deadline retained.",
+    "status": "PUBLISHED",
+    "deadline": "2026-12-11T10:11:27.123456Z",
+    "attachmentOriginalName": null,
+    "attachmentSize": null,
+    "createdAt": "2026-12-08T14:38:14.004429Z",
+    "studentStatus": null,
+    "ownSubmission": null,
+    "serverTime": "2026-12-08T15:15:09.974078800Z"
+  },
+  "diagnosticFixtures": {
+    "fill": {
+      "id": 9,
+      "classId": 4,
+      "title": "STAB04 Diagnostic Fill",
+      "instructions": "Diagnostic comparison: fill-only input method.",
+      "status": "DRAFT",
+      "deadline": null,
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T15:11:04.339166Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:15:10.305440100Z"
+    },
+    "keyboard": {
+      "id": 10,
+      "classId": 4,
+      "title": "STAB04 Diagnostic Keyboard",
+      "instructions": "Diagnostic comparison: native keyboard events.",
+      "status": "DRAFT",
+      "deadline": "2026-12-12T11:25:00Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T15:11:22.972684Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:15:10.305440100Z"
+    }
+  },
+  "passed": 19,
+  "total": 19,
+  "result": "Đạt"
+}

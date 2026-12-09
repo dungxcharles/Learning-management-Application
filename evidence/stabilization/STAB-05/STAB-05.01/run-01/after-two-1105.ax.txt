@@ -1,0 +1,79 @@
+Browser tab: 5, Title: "STAB05 Menu Two — LearnClass", URL: "http://localhost:15174/classes/7/documents".
+1 AXWebArea STAB05 Menu Two — LearnClass, URL: localhost:15174/classes/7/documents
+	2 container
+		3 container root
+			4 container Sidebar navigation
+				5 link Description: LearnClass, Value: localhost:15174/home
+				6 container
+					7 link Description: Home, Value: localhost:15174/home
+					8 link Description: Classes, Value: localhost:15174/classes
+					9 link Description: Documents, Value: localhost:15174/documents
+					10 link Description: Quizzes, Value: localhost:15174/quizzes
+					11 link Description: Results, Value: localhost:15174/results
+				12 link Description: Profile, Value: localhost:15174/profile
+				13 button Sign out
+			14 container
+				15 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+				16 link Description: View profile, Value: localhost:15174/profile
+			17 container
+				18 button Go back
+				19 heading STAB05 Menu Two, Value: 1
+					20 text STAB05 Menu Two
+				21 text Join Code: 012C3V
+				22 button Copy code
+					23 image Copy code
+				24 button Edit Class
+				25 button Delete Class
+				26 tab group
+					27 tab (selectable, settable, boolean) Stream, Value: 0
+					28 tab (selected, settable, boolean) Documents, Value: 1
+					29 tab (selectable, settable, boolean) Quizzes, Value: 0
+					30 tab (selectable, settable, boolean) Assignments, Value: 0
+					31 tab (selectable, settable, boolean) Members, Value: 0
+					32 tab (selectable, settable, boolean) Progress, Value: 0
+				33 button Upload Document
+				34 table
+					35 row
+						36 cell
+							37 text Name
+						38 cell
+							39 text Date posted
+						40 cell
+							41 text Size
+						42 cell Actions
+							43 text Actions
+					44 row
+						45 cell
+							46 text STAB05 Two Document 02
+							47 text Menu fixture two, row02.
+							48 button STAB05_two_02.pdf · PDF, Help: STAB05_two_02.pdf
+								49 text STAB05_two_02.pdf
+								50 text  · 
+								51 text PDF
+						52 cell
+							53 text Dec 8, 2026
+						54 cell
+							55 text 1.4 KB
+						56 cell
+							57 pop up button (expanded) Description: Document options, Secondary Actions: Collapse
+					58 row
+						59 cell
+							60 text STAB05 Two Document 01
+							61 text Menu fixture two, row01.
+							62 button STAB05_two_01.pdf · PDF, Help: STAB05_two_01.pdf
+								63 text STAB05_two_01.pdf
+								64 text  · 
+								65 text PDF
+						66 cell
+							67 text Dec 8, 2026
+						68 cell
+							69 text 1.4 KB
+						70 cell
+							71 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+		72 menu Document actions
+			73 Download
+			74 Preview
+			75 Edit
+			76 Delete
+
+The focused UI element is 57 pop up button (expanded) Description: Document options, Secondary Actions: Collapse

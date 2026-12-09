@@ -1,0 +1,6 @@
+{
+  "time": "2026-12-08T16:40:34.703Z",
+  "case": "many-top-1105",
+  "method": "documented locator.downloadMedia",
+  "error": "Error: Error: Matched element does not expose a downloadable URL\nlocator.downloadMedia failed for selector internal:role=menuitem[name=\"Download\"s]\nLocator diagnostics: {\"kind\":\"action_failed\",\"action\":\"downloadMedia\",\"locator\":\"internal:role=menuitem[name=\\\"Download\\\"s]\",\"matchCount\":1,\"matches\":[{\"ariaLabel\":null,\"disabled\":false,\"role\":\"menuitem\",\"tag\":\"button\",\"text\":\"Download\",\"type\":\"button\",\"visible\":true}],\"visibleCount\":1,\"truncated\":false}"
+}

@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-09T03:09:52.626Z",
+  "groupsPassed": 18,
+  "groupsTotal": 18,
+  "listVariants": 12,
+  "detailEnterVariants": 12,
+  "screenshotMethod": "Same selected browser Tab.screenshot after stable DOM and networkidle; original delayed frames preserved",
+  "tabId": "2",
+  "roles": [
+    "teacher",
+    "student"
+  ],
+  "viewports": [
+    768,
+    1105,
+    1920
+  ]
+}

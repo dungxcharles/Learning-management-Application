@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-09T10:58:07.190407+07:00",
+  "result": "Đạt",
+  "gate": "GATE-STAB-05-04",
+  "gateStatus": "Đạt",
+  "taskGatesPassed": 4,
+  "taskGatesRequired": 4,
+  "acceptedAC": [
+    "AC-STAB-05",
+    "AC-STAB-06"
+  ],
+  "totalClosedChecks": 25,
+  "totalRequiredChecks": 59,
+  "totalAcceptedAC": 8,
+  "pagesInspected": 4,
+  "embeddedOriginalImages": 3,
+  "docxSha256": "35421f952ade4aa5e44c01f607bc857d7da4786c57d045825a53717d3331896f",
+  "linksChecked": 163,
+  "textArtifactsSecretChecked": 14,
+  "sourceBuildAssetsMatch": true,
+  "previousRunPreserved": true,
+  "newPostDeleteGroupsPassed": 6,
+  "otherDatabaseRecordsUnchanged": true,
+  "all24RemainingFilesUnchanged": true,
+  "additional500Unfixed": true,
+  "stagedChanges": false,
+  "desktopOpened": false
+}

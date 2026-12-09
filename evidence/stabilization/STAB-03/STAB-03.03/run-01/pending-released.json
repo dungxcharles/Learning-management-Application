@@ -1,0 +1,110 @@
+{
+  "time": "2026-12-08T17:43:42.341847+07:00",
+  "realPendingObserved": true,
+  "rowLockReleased": true,
+  "uploadCompletedStatus": 200,
+  "newFilename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+  "newSha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3",
+  "newVersion": "04bd925f827a2668dba3813204c6d773162c82495663d55e0efb020081f8a859",
+  "oldVersion": "5ff47de7e5546c45917f1f9bebecc6bec575ae2ed2cd2f1ac8be7f08a1dac792",
+  "scoreRemainsNull": true,
+  "rows": [
+    {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "joinedAt": "2026-12-08T10:15:19.151165Z",
+      "status": "SUBMITTED",
+      "submissionId": 4,
+      "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+      "submittedAt": "2026-12-08T10:41:15.224265Z",
+      "onTimeProcessing": false,
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T17:41:14.582237+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:41:14.705482+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 6,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:43:42.295490+07:00",
+      "method": "POST",
+      "path": "/assignments/5/submission",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+        "submittedAt": "2026-12-08T10:41:15.224265Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:43:42.319822+07:00",
+      "method": "GET",
+      "path": "/submissions/4/download",
+      "status": 200,
+      "bytes": 1426,
+      "sha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3",
+      "fileVersion": "04bd925f827a2668dba3813204c6d773162c82495663d55e0efb020081f8a859"
+    },
+    {
+      "time": "2026-12-08T17:43:42.341847+07:00",
+      "method": "GET",
+      "path": "/assignments/5/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "SUBMITTED",
+          "submissionId": 4,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+          "submittedAt": "2026-12-08T10:41:15.224265Z",
+          "onTimeProcessing": false,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    }
+  ],
+  "lockOutput": [
+    "BEGIN",
+    "5",
+    "STAB03_LOCK_READY"
+  ],
+  "lockProcessExitCode": 0
+}

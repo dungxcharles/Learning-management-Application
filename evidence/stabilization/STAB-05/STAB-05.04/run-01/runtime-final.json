@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-12-09T10:48:52.103509+07:00",
+  "http": [
+    {
+      "url": "http://localhost:15174/classes",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "url": "http://127.0.0.1:18080/api/v1/users/me",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "url": "http://localhost:15174/api/v1/users/me",
+      "status": 401,
+      "expected": 401
+    }
+  ],
+  "listeners": [
+    {
+      "LocalPort": 18080,
+      "OwningProcess": 18512
+    },
+    {
+      "LocalPort": 15174,
+      "OwningProcess": 8996
+    }
+  ],
+  "database": "learnclass_stab02_20261207",
+  "databaseEncoding": "UTF8",
+  "container": "learnclass-postgres",
+  "containerHealth": "healthy",
+  "browser": "QA localhost tab2 Teacher1, Confirm for Doc20/class9 pending; viewport reset, markHandoff; user127.0.0.1 tab untouched",
+  "mutationsThisStep": "Only upload one new QA PDF Doc20 then title-only edit; no Teacher DELETE, no server restart/schema/reset, no commit/push."
+}

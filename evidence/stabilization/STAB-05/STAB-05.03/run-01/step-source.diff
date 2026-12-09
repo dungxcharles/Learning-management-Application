@@ -1,0 +1,82 @@
+--- before/ClassListPage.jsx
++++ after/ClassListPage.jsx
+@@ -1,5 +1,6 @@
+ import { useState, useEffect } from 'react'
+ import { Link } from 'react-router-dom'
++import '../styles/classNames.css'
+ import { classService } from '../services/classService.js'
+ import { authService } from '../services/authService.js'
+ import EmptyState from '../components/EmptyState.jsx'
+@@ -181,7 +182,7 @@
+               <Link
+                 key={c.id}
+                 to={`/classes/${c.id}/stream`}
+-                className="list-row-card"
++                className="list-row-card class-list-card"
+               >
+                 <div className="list-row-left">
+                   <div className="list-row-avatar">
+--- before/ClassDetailPage.jsx
++++ after/ClassDetailPage.jsx
+@@ -1,5 +1,6 @@
+ import { useState, useEffect } from 'react'
+ import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
++import '../styles/classNames.css'
+ import { classService } from '../services/classService.js'
+ import AssetImage from '../components/AssetImage.jsx'
+ import Loading from '../components/Loading.jsx'
+@@ -160,6 +161,7 @@
+   return (
+     <PagePanel>
+       <PageHeader
++        className="class-detail-header"
+         title={cls.name}
+         backTo="/classes"
+         actions={
+--- /dev/null
++++ frontend/src/styles/classNames.css
+@@ -0,0 +1,44 @@
++/* Keep full class names readable without changing shared list/header layouts. */
++.class-list-card {
++  gap: var(--space-4);
++  min-width: 0;
++}
++
++.class-list-card .list-row-left {
++  flex: 1;
++  min-width: 0;
++  max-width: 100%;
++}
++
++.class-list-card .list-row-info {
++  flex: 1;
++  min-width: 0;
++}
++
++.class-list-card .list-row-title {
++  white-space: normal;
++  overflow-wrap: anywhere;
++  text-overflow: clip;
++  line-height: 1.4;
++}
++
++.class-list-card .list-row-right {
++  max-width: 100%;
++  flex-shrink: 0;
++}
++
++.class-detail-header .page-header-left {
++  max-width: 100%;
++}
++
++.class-detail-header .page-header-left > div {
++  min-width: 0;
++}
++
++.class-detail-header .page-header-back-btn {
++  flex-shrink: 0;
++}
++
++.class-detail-header .page-header-title {
++  overflow-wrap: anywhere;
++}

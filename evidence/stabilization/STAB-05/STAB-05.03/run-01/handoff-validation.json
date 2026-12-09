@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-09T10:21:46.723377+07:00",
+  "result": "Đạt",
+  "scope": "UI06 and report integrity only; final task regression05.04 pending.",
+  "gate": "GATE-STAB-05-03",
+  "gateStatus": "Đạt",
+  "taskGatesPassed": 3,
+  "taskGatesRequired": 4,
+  "pagesInspected": 12,
+  "embeddedImages": 24,
+  "docxSha256": "345083d05ee4c7c8b34b9dfaee8c7be963cb524f3e8a3e1d8ecc469ab474e08c",
+  "confirmedBrowserGroups": 18,
+  "listVariantsPassed": 12,
+  "detailEnterVariantsPassed": 12,
+  "sourceAndBuildAssetsMatch": true,
+  "originalFramesPreserved": true,
+  "linksChecked": 177,
+  "textArtifactsSecretChecked": 77,
+  "desktopAutomationUsed": false,
+  "stagedChanges": false
+}

@@ -1,0 +1,21 @@
+
+> learnclass-frontend@0.1.0 test:documents
+> node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js
+
+✔ invalid extension clears a previously selected file (2.7541ms)
+✔ oversized selection clears a previously selected file (0.2307ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (1.0319ms)
+✔ valid selection replaces the previous file and cancel keeps it (2.0821ms)
+✔ one-row menu can extend below the table while remaining inside the viewport (1.1254ms)
+✔ bottom-edge trigger opens the menu above itself (0.3037ms)
+✔ top-edge trigger opens below itself (1.4737ms)
+✔ menus stay within all viewport edges at narrow and desktop sizes (1.1497ms)
+✔ oversized overlays receive viewport limits and can scroll within those limits (0.2289ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 199.2794

@@ -1,0 +1,579 @@
+[
+  {
+    "case": "one-1105",
+    "button": {
+      "bottom": 403,
+      "height": 28,
+      "left": 1024,
+      "right": 1052,
+      "top": 375,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 435,
+      "height": 138,
+      "left": 289,
+      "right": 1056,
+      "top": 297,
+      "width": 767
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 445,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 412,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 478,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 445,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 520,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 487,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 553,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 520,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 558,
+      "height": 151,
+      "left": 912,
+      "right": 1052,
+      "top": 407,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "time": "2026-12-08T15:46:25.067Z",
+    "viewport": {
+      "height": 720,
+      "width": 1105
+    }
+  },
+  {
+    "case": "two-1105",
+    "button": {
+      "bottom": 403,
+      "height": 28,
+      "left": 1024,
+      "right": 1052,
+      "top": 375,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 528,
+      "height": 231,
+      "left": 289,
+      "right": 1056,
+      "top": 297,
+      "width": 767
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 445,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 412,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 478,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 445,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 520,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 487,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 553,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "top": 520,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 558,
+      "height": 151,
+      "left": 912,
+      "right": 1052,
+      "top": 407,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 0
+    },
+    "time": "2026-12-08T15:47:38.006Z",
+    "viewport": {
+      "height": 720,
+      "width": 1105
+    }
+  },
+  {
+    "case": "many-middle-1105",
+    "button": {
+      "bottom": 254,
+      "height": 28,
+      "left": 1009,
+      "right": 1037,
+      "top": 226,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 565,
+      "height": 789,
+      "left": 289,
+      "right": 1041,
+      "top": -224,
+      "width": 752
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 296,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 263,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 329,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 296,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 371,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 338,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 404,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 371,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 409,
+      "height": 151,
+      "left": 897,
+      "right": 1037,
+      "top": 258,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 521
+    },
+    "time": "2026-12-08T15:48:05.716Z",
+    "viewport": {
+      "height": 480,
+      "width": 1105
+    }
+  },
+  {
+    "case": "many-bottom-1105",
+    "button": {
+      "bottom": 399,
+      "height": 28,
+      "left": 1009,
+      "right": 1037,
+      "top": 371,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 431,
+      "height": 789,
+      "left": 289,
+      "right": 1041,
+      "top": -358,
+      "width": 752
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 254,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 221,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 287,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 254,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 329,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 296,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 362,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 329,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 367,
+      "height": 151,
+      "left": 897,
+      "right": 1037,
+      "top": 216,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 655
+    },
+    "time": "2026-12-08T15:48:06.734Z",
+    "viewport": {
+      "height": 480,
+      "width": 1105
+    }
+  },
+  {
+    "case": "one-768",
+    "button": {
+      "bottom": 465,
+      "height": 28,
+      "left": 688,
+      "right": 716,
+      "top": 437,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 497,
+      "height": 138,
+      "left": 33,
+      "right": 720,
+      "top": 359,
+      "width": 687
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 507,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "top": 474,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 540,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "top": 507,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 582,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "top": 549,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 615,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "top": 582,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 620,
+      "height": 151,
+      "left": 576,
+      "right": 716,
+      "top": 469,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 56
+    },
+    "time": "2026-12-08T15:48:08.561Z",
+    "viewport": {
+      "height": 720,
+      "width": 768
+    }
+  },
+  {
+    "case": "many-1920",
+    "button": {
+      "bottom": 639,
+      "height": 28,
+      "left": 1591.5,
+      "right": 1619.5,
+      "top": 611,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 671,
+      "height": 789,
+      "left": 521.5,
+      "right": 1623.5,
+      "top": -118,
+      "width": 1102
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 494,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "top": 461,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 527,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "top": 494,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 569,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "top": 536,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 602,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "top": 569,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 607,
+      "height": 151,
+      "left": 1479.5,
+      "right": 1619.5,
+      "top": 456,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 415
+    },
+    "time": "2026-12-08T15:48:11.260Z",
+    "viewport": {
+      "height": 720,
+      "width": 1920
+    }
+  },
+  {
+    "case": "many-top-1105",
+    "button": {
+      "bottom": 120,
+      "height": 28,
+      "left": 1009,
+      "right": 1037,
+      "top": 92,
+      "width": 28
+    },
+    "clipper": {
+      "bottom": 431,
+      "height": 789,
+      "left": 289,
+      "right": 1041,
+      "top": -358,
+      "width": 752
+    },
+    "items": [
+      {
+        "name": "Download",
+        "rect": {
+          "bottom": 162,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 129,
+          "width": 138
+        }
+      },
+      {
+        "name": "Preview",
+        "rect": {
+          "bottom": 195,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 162,
+          "width": 138
+        }
+      },
+      {
+        "name": "Edit",
+        "rect": {
+          "bottom": 237,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 204,
+          "width": 138
+        }
+      },
+      {
+        "name": "Delete",
+        "rect": {
+          "bottom": 270,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "top": 237,
+          "width": 138
+        }
+      }
+    ],
+    "menu": {
+      "bottom": 275,
+      "height": 151,
+      "left": 897,
+      "right": 1037,
+      "top": 124,
+      "width": 140
+    },
+    "menuParent": "DIV",
+    "scroll": {
+      "x": 0,
+      "y": 655
+    },
+    "time": "2026-12-08T15:48:53.325Z",
+    "viewport": {
+      "height": 480,
+      "width": 1105
+    }
+  }
+]

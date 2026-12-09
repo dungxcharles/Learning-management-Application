@@ -1,0 +1,30 @@
+Browser tab: 5, Title: "Classes — LearnClass", URL: "http://localhost:15174/classes".
+1 AXWebArea Classes — LearnClass, URL: localhost:15174/classes
+	2 container root
+		3 container Sidebar navigation
+			27 link Description: LearnClass, Value: localhost:15174/home
+			4 container
+				5 link Description: Home, Value: localhost:15174/home
+				6 link Description: Classes, Value: localhost:15174/classes
+				7 link Description: Documents, Value: localhost:15174/documents
+				8 link Description: Quizzes, Value: localhost:15174/quizzes
+				9 link Description: Results, Value: localhost:15174/results
+			10 link Description: Profile, Value: localhost:15174/profile
+			11 button Sign out
+		12 container
+			13 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			14 link Description: View profile, Value: localhost:15174/profile
+		15 container
+			16 heading My Classes, Value: 1
+				17 text My Classes
+			18 button Create Class
+			19 link Value: localhost:15174/classes/10/stream, Description: ST STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW Created Dec 9, 2026 Code: Y93D2D Enter
+			20 link Value: localhost:15174/classes/9/stream, Description: SL STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Created Dec 9, 2026 Code: UEXW3Q Enter
+			21 link Description: SM STAB05 Menu Many Created Dec 8, 2026 Code: LFLVJL Enter, Value: localhost:15174/classes/8/stream
+			22 link Description: SM STAB05 Menu Two Created Dec 8, 2026 Code: 012C3V Enter, Value: localhost:15174/classes/7/stream
+			23 link Description: SM STAB05 Menu One Created Dec 8, 2026 Code: T1DK4U Enter, Value: localhost:15174/classes/6/stream
+			24 link Description: SR STAB04 Regression Empty Created Dec 8, 2026 Code: XZYPK8 Enter, Value: localhost:15174/classes/5/stream
+			25 link Description: SF STAB04 Form Labels Created Dec 8, 2026 Code: J7231D Enter, Value: localhost:15174/classes/4/stream
+			26 link Description: SF STAB03 File Layout Created Dec 8, 2026 Code: Y5HNER Enter, Value: localhost:15174/classes/2/stream
+
+The focused UI element is 1 AXWebArea Classes — LearnClass, URL: localhost:15174/classes

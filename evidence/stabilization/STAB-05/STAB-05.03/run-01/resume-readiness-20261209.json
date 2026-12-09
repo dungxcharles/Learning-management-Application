@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-12-09T10:05:54.885746+07:00",
+  "userInstruction": "Bạn hãy tiếp tục phần việc dở đi",
+  "http": [
+    {
+      "url": "http://localhost:15174/classes",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18080/api/v1/users/me",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:15174/api/v1/users/me",
+      "status": 401
+    }
+  ],
+  "encoding": "UTF8",
+  "events": [
+    {
+      "time": "2026-12-09T10:05:50.402489+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 18,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T10:05:50.433343+07:00",
+      "method": "GET",
+      "path": "/classes/9",
+      "status": 200,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "UEXW3Q",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.489847Z"
+      }
+    },
+    {
+      "time": "2026-12-09T10:05:50.475306+07:00",
+      "method": "GET",
+      "path": "/classes/10",
+      "status": 200,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "Y93D2D",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.634322Z"
+      }
+    },
+    {
+      "time": "2026-12-09T10:05:50.665698+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T10:05:50.697976+07:00",
+      "method": "GET",
+      "path": "/classes/9",
+      "status": 200,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.489847Z"
+      }
+    },
+    {
+      "time": "2026-12-09T10:05:50.736507+07:00",
+      "method": "GET",
+      "path": "/classes/10",
+      "status": 200,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.634322Z"
+      }
+    }
+  ],
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "f17e3ada992af266424cae09d8f33c094734c5baec8d9dbb80d348466eef9f1a",
+    "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+    "frontend/src/styles/classNames.css": "fcb1039265bf30f570231f08a3d2f1e542f95db307b3ba597682a59c94bcaee0",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70"
+  },
+  "pageSourcesMatchSavedAfterSnapshots": true,
+  "fixtureNamesUnchanged": true,
+  "priorBlock": "Browser automatic approval review exhausted usage at previous attempt; retry-after03:07 has elapsed. No alternate browser/control mechanism used to bypass review.",
+  "resumeScope": "Continue unfinishedrun-01; preserve all original photos and logs. Capture after-state via same browser documented screenshot API after settled DOM/network, validate actual frames, finish Word.",
+  "gateStatus": "Chưa đủ điều kiện Đạt; browser checks18/18 but evidence review pending."
+}

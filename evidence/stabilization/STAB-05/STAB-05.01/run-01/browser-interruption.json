@@ -1,0 +1,30 @@
+{
+  "recordedAt": "2026-12-08T16:26:05.578Z",
+  "confirmedPointerActions": 8,
+  "attempts": [
+    {
+      "method": "download waiter and coordinate click",
+      "wallSeconds": 416.0705
+    },
+    {
+      "method": "rebound tab, download waiter and coordinate click",
+      "wallSeconds": 378.7064
+    },
+    {
+      "method": "same Playwright API waiter and menuitem click",
+      "wallSeconds": 805.7088
+    }
+  ],
+  "error": "unknown or expired node_repl continuation",
+  "lastUnconfirmedCase": "many-top-1105/Download",
+  "remainingCases": [
+    "many-top-1105",
+    "many-bottom-1105",
+    "one-768",
+    "many-1920"
+  ],
+  "scrollAcceptance": "Chưa chạy",
+  "gate": "Chưa đủ điều kiện Đạt",
+  "productFailureProven": false,
+  "recovery": "Read documented browser troubleshooting; reobtained same tab in same browser; did not switch browser or desktop."
+}

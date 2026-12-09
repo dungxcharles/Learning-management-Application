@@ -1,0 +1,29 @@
+{
+  "time": "08/12/2026 22:32 UTC+07:00",
+  "step": "STAB-04.04",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "9f1d1dd19926f2e7f00acd215cc1111e8b2e8e4cea6a4d31c50b63ddc20b306c",
+    "frontend/src/components/class/DocumentsTab.jsx": "4fba2cced491283b9e50d21a23be0878a6f72ae6a10ff555ffc5f53112f1d366",
+    "frontend/src/components/class/AssignmentsTab.jsx": "049c6b62e38ae2d7d9278ad2f194c37584e3b0dd05a3a229e8338032232daa4a",
+    "frontend/src/constants/strings.js": "270b3e830362b3d7dda5a7f3d2b2faa494ea4fd4535abcb785f14a7f09f2f5d8",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/services/documentService.js": "9593ae33f5a116b01278e3d7db617be0984412bb3b137fbd4a5da20d7dc38c51",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a"
+  },
+  "build": "frontend/dist/assets/index-B3HjvgUR.js",
+  "buildSha256": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+  "images": {
+    "after-regression.jpg": "88b66571fe86741a932c3f8a031d0ca037eb47a5e2eef948a0712d80d713f863",
+    "before-regression.jpg": "09411059a741abd5385d3702e62a8a0681c7ed6dfd46f887dd168a2ce9ccab6e",
+    "class-created.jpg": "9a42326806fd5c400ffd2d1f93bea336ae96a4fbb90c3910ada58a7978ffd944",
+    "deadline-partial.jpg": "76efadc792ebe5f56e1aff28f1db786c5c794493c9cc6dc0d3d2450951ebfff7",
+    "empty-documents.jpg": "7fe40839c3f84043f3b80855bff2f9aebab3d29b6365399edcbab234fee6c67c",
+    "invalid-11MB.jpg": "27831916b2345ad577c153ec2f2753702a7ea6e77d3e974d044799ca1a7ee624",
+    "invalid-exe.jpg": "6915827bc2c8665d8002c85e05a68962865dcffed60b59eb2bbbc52d28f74b48",
+    "student-after-regression.jpg": "392dcb7f4943d57bc2d8666a03832ff20eaf8d0af50b2fb8c4606e1508414ad2",
+    "student-documents.jpg": "392dcb7f4943d57bc2d8666a03832ff20eaf8d0af50b2fb8c4606e1508414ad2",
+    "valid-pdf-upload.jpg": "22424ab69126365824c9d3cd12c0737d1592ed97c67c6a08444e7f0a4d7c2aca"
+  },
+  "docxSha256": "43a51498c7ba70e50a09f83d4c7259f510e4049743e7b1beca6617d25bfb95aa"
+}

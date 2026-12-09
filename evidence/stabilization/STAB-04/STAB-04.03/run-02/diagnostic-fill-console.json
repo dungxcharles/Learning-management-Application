@@ -1,0 +1,14 @@
+[
+  {
+    "level": "info",
+    "message": "STAB04_DEADLINE_STATE {\"date\":\"\",\"time\":\"\",\"deadline\":null}",
+    "timestamp": "2026-12-08T15:11:04.185Z",
+    "url": "http://localhost:15174/src/components/class/AssignmentsTab.jsx?t=1796742607944"
+  },
+  {
+    "level": "info",
+    "message": "STAB04_DEADLINE_FORM {\"deadline\":null}",
+    "timestamp": "2026-12-08T15:11:04.186Z",
+    "url": "http://localhost:15174/src/services/assignmentService.js?t=1796742607944"
+  }
+]

@@ -1,0 +1,197 @@
+{
+  "time": "2026-12-08T22:20:31.795629+07:00",
+  "documents": [
+    {
+      "id": 5,
+      "classId": 4,
+      "title": "STAB04 Upload Check",
+      "description": "Uploaded through the real form after label fix.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:33:50.412583Z",
+      "updatedAt": "2026-12-08T14:33:50.412583Z"
+    },
+    {
+      "id": 4,
+      "classId": 4,
+      "title": "STAB04 Edit Fixture Updated",
+      "description": "Updated metadata; original PDF bytes retained.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:31:11.472523Z",
+      "updatedAt": "2026-12-08T14:34:10.476931Z"
+    }
+  ],
+  "document4Sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+  "assignments": [
+    {
+      "id": 7,
+      "classId": 4,
+      "title": "STAB04 Deadline Exact",
+      "instructions": "Verified instructions update; original deadline retained.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-11T10:11:27.123456Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T14:38:14.004429Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:20:31.559599500Z"
+    },
+    {
+      "id": 11,
+      "classId": 4,
+      "title": "STAB04 Deadline Verified",
+      "instructions": "Final acceptance: native date/time input.",
+      "status": "DRAFT",
+      "deadline": "2026-12-12T11:25:00Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T15:12:56.920283Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:20:31.609281500Z"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T22:20:31.202251+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:20:31.347771+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 8,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:20:31.414704+07:00",
+      "method": "GET",
+      "path": "/classes/4/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 5,
+          "classId": 4,
+          "title": "STAB04 Upload Check",
+          "description": "Uploaded through the real form after label fix.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:33:50.412583Z",
+          "updatedAt": "2026-12-08T14:33:50.412583Z"
+        },
+        {
+          "id": 4,
+          "classId": 4,
+          "title": "STAB04 Edit Fixture Updated",
+          "description": "Updated metadata; original PDF bytes retained.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:31:11.472523Z",
+          "updatedAt": "2026-12-08T14:34:10.476931Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T22:20:31.494745+07:00",
+      "method": "GET",
+      "path": "/documents/4/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    },
+    {
+      "time": "2026-12-08T22:20:31.573394+07:00",
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Verified instructions update; original deadline retained.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T15:20:31.559599500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:20:31.620993+07:00",
+      "method": "GET",
+      "path": "/assignments/11",
+      "status": 200,
+      "response": {
+        "id": 11,
+        "classId": 4,
+        "title": "STAB04 Deadline Verified",
+        "instructions": "Final acceptance: native date/time input.",
+        "status": "DRAFT",
+        "deadline": "2026-12-12T11:25:00Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T15:12:56.920283Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T15:20:31.609281500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:20:31.665370+07:00",
+      "method": "GET",
+      "path": "/classes/4/members",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T22:20:31.795629+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "name": "STAB04 Form Labels",
+        "description": "STAB-04.01 keyboard creation fixture.",
+        "joinCode": "J7231D",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T14:24:19.953346Z",
+        "joinedAt": "2026-12-08T15:20:31.767658100Z"
+      }
+    }
+  ],
+  "studentFixtureId": 4,
+  "classId": 4
+}

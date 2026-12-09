@@ -1,0 +1,65 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SS
+    - generic: STAB04 Student
+    - generic: Student
+- main:
+  - heading "My Classes" [level=1]
+  - button "Join Class"
+  - link "ST STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW Enter":
+    - /url: /classes/10/stream
+    - generic: ST
+    - generic: STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    - generic: Enter
+  - link "SL STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Enter":
+    - /url: /classes/9/stream
+    - generic: SL
+    - generic: STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced
+    - generic: Enter
+  - link "SM STAB05 Menu One Enter":
+    - /url: /classes/6/stream
+    - generic: SM
+    - generic: STAB05 Menu One
+    - generic: Enter
+  - link "SR STAB04 Regression Empty Enter":
+    - /url: /classes/5/stream
+    - generic: SR
+    - generic: STAB04 Regression Empty
+    - generic: Enter
+  - link "SF STAB04 Form Labels Enter":
+    - /url: /classes/4/stream
+    - generic: SF
+    - generic: STAB04 Form Labels
+    - generic: Enter
+  - link "SF STAB03 File Layout Enter":
+    - /url: /classes/2/stream
+    - generic: SF
+    - generic: STAB03 File Layout
+    - generic: Enter

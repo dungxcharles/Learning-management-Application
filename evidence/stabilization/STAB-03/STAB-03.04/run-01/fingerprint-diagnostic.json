@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-08T17:58:08.619563+07:00",
+  "expected": {
+    "existingClassFingerprint": "2d0b710b068c79ab20c850326ac0bfd7",
+    "nonFixtureUserFingerprint": "9c4588b87d0380451d288acc6d8f2cb3"
+  },
+  "actual": {
+    "existingClassFingerprint": "2d0b710b068c79ab20c850326ac0bfd7",
+    "nonFixtureUserFingerprint": "d55a65034f8e04a6512c8aac10acd9eb"
+  },
+  "matches": {
+    "existingClassFingerprint": true,
+    "nonFixtureUserFingerprint": false
+  },
+  "safeCurrentRows": "1|stab02_teacher_a|STAB02 Teacher A|TEACHER|14\n2|stab02_teacher_b_step02|STAB02 Teacher B step02|TEACHER|1\n3|thang1112|thang|STUDENT|3\n4|stab02_student_step04|STAB04 Student|STUDENT|8\n5|thang111223|thang|TEACHER|1\n1|STAB-02.02 permission fixture|2\n2|STAB03 File Layout|1\n3|Database|5\n6\nUTC",
+  "mutationPerformed": false,
+  "pendingGate": "GATE-STAB-03-04"
+}

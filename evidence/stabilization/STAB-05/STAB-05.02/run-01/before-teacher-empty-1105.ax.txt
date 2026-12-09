@@ -1,0 +1,36 @@
+Browser tab: 5, Title: "STAB04 Regression Empty — LearnClass", URL: "http://localhost:15174/classes/5/documents".
+1 AXWebArea STAB04 Regression Empty — LearnClass, URL: localhost:15174/classes/5/documents
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB04 Regression Empty, Value: 1
+				19 text STAB04 Regression Empty
+			20 text Join Code: XZYPK8
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selected, settable, boolean) Documents, Value: 1
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selectable, settable, boolean) Assignments, Value: 0
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 button Upload Document
+			33 text No documents shared in this class yet.
+
+The focused UI element is 27 tab (selected, settable, boolean) Documents, Value: 1

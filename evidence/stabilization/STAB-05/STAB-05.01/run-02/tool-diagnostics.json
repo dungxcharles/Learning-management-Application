@@ -1,0 +1,9 @@
+{
+  "productCodeChanged": false,
+  "fixtureCheck": "Create response nanoseconds differ from stored microseconds by<=0.5us; helper corrected precision comparison, all other metadata exact.",
+  "sandboxProbe": "One local HTTP diagnostic outside escalation timed out; approved readiness succeeded.",
+  "downloadMedia": "Documented method does not apply to JS button without downloadable URL; no click or product verdict.",
+  "splitDownloadListener": "Listener-only call timed out before subsequent click; not counted.",
+  "successfulDownloadMethod": "Promise.all of download waiter and native AX click using current snapshot, then actual file hash. Four Downloads completed.",
+  "hashHelper": "Two files were saved before a helper closure failed to resolve crypto import. Hashes then computed from those saved browser files; later helper imports crypto locally. No product change or unconfirmed action counted."
+}

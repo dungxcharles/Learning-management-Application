@@ -1,0 +1,66 @@
+{
+  "buttonOverflowsCell": false,
+  "downloadLabel": "Download STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+  "feedbackCell": {
+    "bottom": 630,
+    "height": 259.5,
+    "left": 1294.234375,
+    "right": 1498.296875,
+    "top": 370.5,
+    "width": 204.0625
+  },
+  "fileButton": {
+    "bottom": 614,
+    "height": 227,
+    "left": 840.890625,
+    "right": 1012.953125,
+    "top": 387,
+    "width": 172.0625
+  },
+  "fileCell": {
+    "bottom": 630,
+    "height": 259.5,
+    "left": 824.890625,
+    "right": 1028.953125,
+    "top": 370.5,
+    "width": 204.0625
+  },
+  "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+  "saveCell": {
+    "bottom": 630,
+    "height": 259.5,
+    "left": 1498.296875,
+    "right": 1631,
+    "top": 370.5,
+    "width": 132.703125
+  },
+  "scoreCell": {
+    "bottom": 630,
+    "height": 259.5,
+    "left": 1182,
+    "right": 1294.234375,
+    "top": 370.5,
+    "width": 112.234375
+  },
+  "submittedAt": {
+    "bottom": 630,
+    "height": 259.5,
+    "left": 1028.953125,
+    "right": 1182,
+    "top": 370.5,
+    "width": 153.046875
+  },
+  "table": {
+    "bottom": 630,
+    "height": 305,
+    "left": 529,
+    "right": 1631,
+    "top": 325,
+    "width": 1102
+  },
+  "time": "2026-12-08T10:17:47.211Z",
+  "viewport": {
+    "height": 1000,
+    "width": 1920
+  }
+}

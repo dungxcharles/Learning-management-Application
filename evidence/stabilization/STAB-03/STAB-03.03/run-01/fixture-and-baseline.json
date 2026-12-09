@@ -1,0 +1,174 @@
+{
+  "time": "2026-12-08T17:40:17.673547+07:00",
+  "gate": "GATE-STAB-03-03",
+  "fixture": {
+    "assignmentId": 5,
+    "submissionId": 4,
+    "deadline": "2026-12-08T10:43:16.923532+00:00",
+    "title": "STAB03 Pending and Stale",
+    "oldVersion": "5ff47de7e5546c45917f1f9bebecc6bec575ae2ed2cd2f1ac8be7f08a1dac792",
+    "oldSha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "newFilename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+    "newFileSha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3",
+    "emptyAssignmentId": 6
+  },
+  "events": [
+    {
+      "time": "2026-12-08T17:40:16.736743+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:40:16.922535+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 6,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:40:17.159927+07:00",
+      "method": "POST",
+      "path": "/classes/2/assignments",
+      "status": 201,
+      "response": {
+        "id": 5,
+        "classId": 2,
+        "title": "STAB03 Pending and Stale",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "DRAFT",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.104237300Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:40:17.151042100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:40:17.196157+07:00",
+      "method": "POST",
+      "path": "/assignments/5/publish",
+      "status": 200,
+      "response": {
+        "id": 5,
+        "classId": 2,
+        "title": "STAB03 Pending and Stale",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.104237Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:40:17.188164500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:40:17.307515+07:00",
+      "method": "POST",
+      "path": "/assignments/5/submission",
+      "status": 201,
+      "response": {
+        "id": 4,
+        "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+        "submittedAt": "2026-12-08T10:40:17.236038Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:40:17.456136+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:40:17.514388+07:00",
+      "method": "GET",
+      "path": "/submissions/4/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": "5ff47de7e5546c45917f1f9bebecc6bec575ae2ed2cd2f1ac8be7f08a1dac792"
+    },
+    {
+      "time": "2026-12-08T17:40:17.622991+07:00",
+      "method": "POST",
+      "path": "/classes/2/assignments",
+      "status": 201,
+      "response": {
+        "id": 6,
+        "classId": 2,
+        "title": "STAB03 No Submission",
+        "instructions": "No upload fixture for missing state.",
+        "status": "DRAFT",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.612886800Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:40:17.617565500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:40:17.670467+07:00",
+      "method": "POST",
+      "path": "/assignments/6/publish",
+      "status": 200,
+      "response": {
+        "id": 6,
+        "classId": 2,
+        "title": "STAB03 No Submission",
+        "instructions": "No upload fixture for missing state.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.612887Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:40:17.664991800Z"
+      }
+    }
+  ],
+  "pendingMethod": "Hold row lock on this new assignment only; send complete on-time replacement upload through real API so processing registry is genuine. Release lock after UI/API evidence; no mocked status/response.",
+  "selectedChecks": [
+    "Pending UI/API blocks grading after deadline",
+    "Stale file after download returns409 and clears opened version/form",
+    "Reload and download actual V2 bytes/version",
+    "Validation field message remains readable",
+    "NoSubmission UI blocks grading",
+    "Missing physical file download404/toast and no opened version; restore exact fixture file"
+  ]
+}

@@ -1,0 +1,1146 @@
+{
+  "createdAt": "2026-12-09T11:14:00.073590+07:00",
+  "sourceRoot": "C:\\LMS-SE\\learning-management-application",
+  "destination": "C:\\LearnClass_STUB_02-05_2026-12-09",
+  "reports": [
+    {
+      "source": "evidence/stabilization/STAB-02/STAB-02.01/run-01/report.docx",
+      "task": 2,
+      "step": 1,
+      "run": 1,
+      "sha256": "d28da33bbbaee9f062535c049353b1729e921acd1330a4a74c7b559f565e5464",
+      "pages": 4,
+      "validationKeys": [
+        "time",
+        "status",
+        "step",
+        "gate",
+        "branch",
+        "head",
+        "uncommittedChanges",
+        "scope",
+        "pageInspectionComplete",
+        "pagesInspected",
+        "pageCount",
+        "inspection",
+        "conversion",
+        "rasterizer",
+        "dpi",
+        "docxSha256",
+        "pdfSha256",
+        "renderDirectory",
+        "pageResults",
+        "structure",
+        "applicationEvidence",
+        "priorValidation",
+        "gateClosure",
+        "nextAction",
+        "handoffChecks"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 02-01.docx",
+      "target": "evidence/stabilization/STAB-02/STAB-02.01/run-01/stub 02-01.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-02/STAB-02.02/run-01/report.docx",
+      "task": 2,
+      "step": 2,
+      "run": 1,
+      "sha256": "f8fc35d35523ce148159454dcfe84938309c7126e3d9ddc8fd6e64d2357679c3",
+      "pages": 5,
+      "validationKeys": [
+        "time",
+        "status",
+        "step",
+        "gate",
+        "testCase",
+        "branch",
+        "head",
+        "uncommittedChanges",
+        "pageInspectionComplete",
+        "pagesInspected",
+        "pageCount",
+        "conversion",
+        "rasterizer",
+        "dpi",
+        "docxSha256",
+        "pdfSha256",
+        "renderDirectory",
+        "pageResults",
+        "structure",
+        "verification",
+        "limitations",
+        "taskProgress",
+        "nextAction",
+        "handoffChecks"
+      ],
+      "hashRecorded": true,
+      "images": 3,
+      "links": [],
+      "current": true,
+      "newName": "stub 02-02.docx",
+      "target": "evidence/stabilization/STAB-02/STAB-02.02/run-01/stub 02-02.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-02/STAB-02.03/run-01/report.docx",
+      "task": 2,
+      "step": 3,
+      "run": 1,
+      "sha256": "4e7e213bc1dd3939594e9c416ed7b4319de0b8e74310667054b86185c2a62519",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "document",
+        "docxSha256",
+        "render",
+        "pagesInspected",
+        "inspectionDpi",
+        "desktopAutomationUsed",
+        "pageReview",
+        "structure",
+        "sourceAndBuildHashesMatch",
+        "originalImageHashesMatch",
+        "technicalResults",
+        "limitations",
+        "docxUnchangedSinceRender"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 02-03.docx",
+      "target": "evidence/stabilization/STAB-02/STAB-02.03/run-01/stub 02-03.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-02/STAB-02.04/run-01/report.docx",
+      "task": 2,
+      "step": 4,
+      "run": 1,
+      "sha256": "ac694f179d3846f5ff92f9cf26e094632d771306b5c41ee90467cc316f4d581b",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "document",
+        "docxSha256",
+        "render",
+        "pagesInspected",
+        "inspectionDpi",
+        "desktopAutomationUsed",
+        "pageReview",
+        "structure",
+        "sourceAndBuildHashesMatch",
+        "originalImageHashesMatch",
+        "docxUnchangedSinceRender",
+        "technicalResults",
+        "limitations"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 02-04.docx",
+      "target": "evidence/stabilization/STAB-02/STAB-02.04/run-01/stub 02-04.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-03/STAB-03.01/run-01/report.docx",
+      "task": 3,
+      "step": 1,
+      "run": 1,
+      "sha256": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "limitations"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 03-01.docx",
+      "target": "evidence/stabilization/STAB-03/STAB-03.01/run-01/stub 03-01.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-03/STAB-03.02/run-01/report.docx",
+      "task": 3,
+      "step": 2,
+      "run": 1,
+      "sha256": "5beed909963206dd98f8eb7392a5ca421b65cb9078f1fce98f4f2649ba79a252",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "limitations"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 03-02.docx",
+      "target": "evidence/stabilization/STAB-03/STAB-03.02/run-01/stub 03-02.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-03/STAB-03.03/run-01/report.docx",
+      "task": 3,
+      "step": 3,
+      "run": 1,
+      "sha256": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "limitations"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 03-03.docx",
+      "target": "evidence/stabilization/STAB-03/STAB-03.03/run-01/stub 03-03.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-03/STAB-03.04/run-01/report.docx",
+      "task": 3,
+      "step": 4,
+      "run": 1,
+      "sha256": "5cdfbdffcf3b26ce878d4c4ada3914324a4d260396ef7fc45a9955c4eefd6659",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "limitations"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [],
+      "current": true,
+      "newName": "stub 03-04.docx",
+      "target": "evidence/stabilization/STAB-03/STAB-03.04/run-01/stub 03-04.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-04/STAB-04.01/run-01/report.docx",
+      "task": 4,
+      "step": 1,
+      "run": 1,
+      "sha256": "367949d5fef9c741a05beb6db38b9638176d52cf5cc9bc70c7a41246ab196228",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified",
+        "toolDiagnostics"
+      ],
+      "hashRecorded": true,
+      "images": 2,
+      "links": [
+        {
+          "target": "api-browser-validation.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\api-browser-validation.json",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "runtime-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\runtime-before.json",
+          "exists": true
+        },
+        {
+          "target": "source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\source.diff",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 04-01.docx",
+      "target": "evidence/stabilization/STAB-04/STAB-04.01/run-01/stub 04-01.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-04/STAB-04.02/run-01/report.docx",
+      "task": 4,
+      "step": 2,
+      "run": 1,
+      "sha256": "a0251b282bfc2d3f9315473aeefe9488d0fcbd313c2bbec249919af8cdc1479b",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "gate",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 4,
+      "links": [
+        {
+          "target": "api-browser-validation.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\api-browser-validation.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-prepare.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\fixture-prepare.json",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\source.diff",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 04-02.docx",
+      "target": "evidence/stabilization/STAB-04/STAB-04.02/run-01/stub 04-02.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-04/STAB-04.03/run-01/report.docx",
+      "task": 4,
+      "step": 3,
+      "run": 1,
+      "sha256": "6d2876b3b955d1e7c86174e1b0fd01e6449609540df20d8c13fe6fe5c2bdd768",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 4,
+      "links": [
+        {
+          "target": "deadline-diagnostic.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\deadline-diagnostic.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\fixture-before.json",
+          "exists": true
+        },
+        {
+          "target": "after-new.dom.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\after-new.dom.txt",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "new-save-observed.ax.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\new-save-observed.ax.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\source.diff",
+          "exists": true
+        }
+      ],
+      "current": false,
+      "newName": "stub 04-03 - run 01 - chua chot.docx",
+      "target": "evidence/stabilization/STAB-04/STAB-04.03/run-01/stub 04-03 - run 01 - chua chot.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-04/STAB-04.03/run-02/report.docx",
+      "task": 4,
+      "step": 3,
+      "run": 2,
+      "sha256": "c22fb443263f4650300dc44557d566104ba632980627c46bccf15a0c06a0d7bf",
+      "pages": 3,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 4,
+      "links": [
+        {
+          "target": "api-browser-validation.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\api-browser-validation.json",
+          "exists": true
+        },
+        {
+          "target": "browser-final-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\browser-final-results.json",
+          "exists": true
+        },
+        {
+          "target": "diagnostic-keyboard-console.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\diagnostic-keyboard-console.json",
+          "exists": true
+        },
+        {
+          "target": "diagnostic-source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\diagnostic-source.diff",
+          "exists": true
+        },
+        {
+          "target": "runtime-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\runtime-before.json",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-02\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "../run-01/report.md",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.03\\run-01\\report.md",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 04-03.docx",
+      "target": "evidence/stabilization/STAB-04/STAB-04.03/run-02/stub 04-03.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-04/STAB-04.04/run-01/report.docx",
+      "task": 4,
+      "step": 4,
+      "run": 1,
+      "sha256": "43a51498c7ba70e50a09f83d4c7259f510e4049743e7b1beca6617d25bfb95aa",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 3,
+      "links": [
+        {
+          "target": "api-final-regression.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\api-final-regression.json",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "test-selection-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\test-selection-before.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\fixture-before.json",
+          "exists": true
+        },
+        {
+          "target": "frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "runtime-final.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.04\\run-01\\runtime-final.json",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 04-04.docx",
+      "target": "evidence/stabilization/STAB-04/STAB-04.04/run-01/stub 04-04.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.01/run-01/report.docx",
+      "task": 5,
+      "step": 1,
+      "run": 1,
+      "sha256": "91f800d572285b87532fd7a75bb46046b57f330b6ab9eb79b4b8f2bb8752d2de",
+      "pages": 8,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 12,
+      "links": [
+        {
+          "target": "browser-interruption.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\browser-interruption.json",
+          "exists": true
+        },
+        {
+          "target": "pointer-actions.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\pointer-actions.json",
+          "exists": true
+        },
+        {
+          "target": "before-geometry.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\before-geometry.json",
+          "exists": true
+        },
+        {
+          "target": "after-geometry.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\after-geometry.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-prepare.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\fixture-prepare.json",
+          "exists": true
+        },
+        {
+          "target": "document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\source.diff",
+          "exists": true
+        },
+        {
+          "target": "../../../../../frontend/src/components/documentMenuPosition.js",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\frontend\\src\\components\\documentMenuPosition.js",
+          "exists": true
+        },
+        {
+          "target": "../../../../../frontend/test/documentMenuPosition.test.js",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\frontend\\test\\documentMenuPosition.test.js",
+          "exists": true
+        }
+      ],
+      "current": false,
+      "newName": "stub 05-01 - run 01 - chua chot.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.01/run-01/stub 05-01 - run 01 - chua chot.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.01/run-02/report.docx",
+      "task": 5,
+      "step": 1,
+      "run": 2,
+      "sha256": "6d09e762a1e973d6067f70bda6147e3d892cf566ea42f8964709dbc2899f0a45",
+      "pages": 8,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 12,
+      "links": [
+        {
+          "target": "resume-decision.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\resume-decision.json",
+          "exists": true
+        },
+        {
+          "target": "runtime-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\runtime-before.json",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-after.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\fixture-after.json",
+          "exists": true
+        },
+        {
+          "target": "reused-evidence.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\reused-evidence.json",
+          "exists": true
+        },
+        {
+          "target": "comparison-conditions.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\comparison-conditions.json",
+          "exists": true
+        },
+        {
+          "target": "tool-diagnostics.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\tool-diagnostics.json",
+          "exists": true
+        },
+        {
+          "target": "../run-01/document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "../run-01/frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "../run-01/frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-01\\frontend-build.txt",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 05-01.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.01/run-02/stub 05-01.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.02/run-01/report.docx",
+      "task": 5,
+      "step": 2,
+      "run": 1,
+      "sha256": "a8c0f5031e0290a4564388e994eb131dbfd2b696c600f95235532a4338572a0e",
+      "pages": 5,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 6,
+      "links": [
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "after-teacher-empty-1105.ax.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\after-teacher-empty-1105.ax.txt",
+          "exists": true
+        },
+        {
+          "target": "interruption-reason.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\interruption-reason.json",
+          "exists": true
+        },
+        {
+          "target": "resume-proposal.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\resume-proposal.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\fixture-before.json",
+          "exists": true
+        },
+        {
+          "target": "../../STAB-05.01/run-02/report.md",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.01\\run-02\\report.md",
+          "exists": true
+        }
+      ],
+      "current": false,
+      "newName": "stub 05-02 - run 01 - chua chot.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.02/run-01/stub 05-02 - run 01 - chua chot.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.02/run-02/report.docx",
+      "task": 5,
+      "step": 2,
+      "run": 2,
+      "sha256": "c4034353cd26f6e77b74a63103918da5fad44c1f054ebb4cef56c13898cfd929",
+      "pages": 5,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 4,
+      "links": [
+        {
+          "target": "resume-decision.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\resume-decision.json",
+          "exists": true
+        },
+        {
+          "target": "runtime-before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\runtime-before.json",
+          "exists": true
+        },
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "new-observations.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\new-observations.json",
+          "exists": true
+        },
+        {
+          "target": "fixture-after.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\fixture-after.json",
+          "exists": true
+        },
+        {
+          "target": "reused-evidence.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\reused-evidence.json",
+          "exists": true
+        },
+        {
+          "target": "student-enter-download.pdf",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-02\\student-enter-download.pdf",
+          "exists": true
+        },
+        {
+          "target": "../run-01/report.md",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.02\\run-01\\report.md",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 05-02.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.02/run-02/stub 05-02.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.03/run-01/report.docx",
+      "task": 5,
+      "step": 3,
+      "run": 1,
+      "sha256": "345083d05ee4c7c8b34b9dfaee8c7be963cb524f3e8a3e1d8ecc469ab474e08c",
+      "pages": 12,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 24,
+      "links": [
+        {
+          "target": "confirmed-resume-captures.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\confirmed-resume-captures.json",
+          "exists": true
+        },
+        {
+          "target": "api-after.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\api-after.json",
+          "exists": true
+        },
+        {
+          "target": "build-assets.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\build-assets.json",
+          "exists": true
+        },
+        {
+          "target": "step-source.diff",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\step-source.diff",
+          "exists": true
+        },
+        {
+          "target": "resume-20261209-frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "resume-20261209-document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "resume-20261209-frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-frontend-build.txt",
+          "exists": true
+        },
+        {
+          "target": "capture-review.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\capture-review.json",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 05-03.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.03/run-01/stub 05-03.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.04/run-01/report.docx",
+      "task": 5,
+      "step": 4,
+      "run": 1,
+      "sha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+      "pages": 8,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 13,
+      "links": [
+        {
+          "target": "browser-results.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\browser-results.json",
+          "exists": true
+        },
+        {
+          "target": "api-regression.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\api-regression.json",
+          "exists": true
+        },
+        {
+          "target": "api-harness-diagnostic.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\api-harness-diagnostic.json",
+          "exists": true
+        },
+        {
+          "target": "reuse-proof.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\reuse-proof.json",
+          "exists": true
+        },
+        {
+          "target": "../../STAB-05.03/run-01/resume-20261209-document-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-document-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "../../STAB-05.03/run-01/resume-20261209-frontend-tests.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-frontend-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "../../STAB-05.03/run-01/resume-20261209-frontend-build.txt",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.03\\run-01\\resume-20261209-frontend-build.txt",
+          "exists": true
+        }
+      ],
+      "current": false,
+      "newName": "stub 05-04 - run 01 - cho xac nhan xoa.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.04/run-01/stub 05-04 - run 01 - cho xac nhan xoa.docx"
+    },
+    {
+      "source": "evidence/stabilization/STAB-05/STAB-05.04/run-02/report.docx",
+      "task": 5,
+      "step": 4,
+      "run": 2,
+      "sha256": "35421f952ade4aa5e44c01f607bc857d7da4786c57d045825a53717d3331896f",
+      "pages": 4,
+      "validationKeys": [
+        "validatedAt",
+        "scope",
+        "gate",
+        "gateStatus",
+        "result",
+        "docxSha256",
+        "pagesInspected",
+        "pageCount",
+        "dpi",
+        "render",
+        "desktopAutomationUsed",
+        "structure",
+        "pageInspection",
+        "sourceAndBuildHashesMatch",
+        "docxUnchangedSinceRender",
+        "linksVerified"
+      ],
+      "hashRecorded": true,
+      "images": 3,
+      "links": [
+        {
+          "target": "authorization.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-02\\authorization.json",
+          "exists": true
+        },
+        {
+          "target": "before.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-02\\before.json",
+          "exists": true
+        },
+        {
+          "target": "browser-delete.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-02\\browser-delete.json",
+          "exists": true
+        },
+        {
+          "target": "after.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-02\\after.json",
+          "exists": true
+        },
+        {
+          "target": "reuse-proof.json",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-02\\reuse-proof.json",
+          "exists": true
+        },
+        {
+          "target": "../run-01/report.md",
+          "resolved": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\report.md",
+          "exists": true
+        }
+      ],
+      "current": true,
+      "newName": "stub 05-04.docx",
+      "target": "evidence/stabilization/STAB-05/STAB-05.04/run-02/stub 05-04.docx"
+    }
+  ],
+  "reportCount": 20,
+  "currentReports": 16,
+  "historicalReports": 4,
+  "copiedReportBytesUnchanged": true,
+  "priorVerifiedPages": 97,
+  "copiedMarkdownNavigationAdjusted": [
+    "evidence/stabilization/STAB-03/README.md",
+    "evidence/stabilization/STAB-04/README.md",
+    "evidence/stabilization/STAB-05/README.md",
+    "evidence/stabilization/STAB-02/STAB-02.01/run-01/report.md",
+    "evidence/stabilization/STAB-02/STAB-02.02/run-01/report.md",
+    "evidence/stabilization/STAB-02/STAB-02.03/run-01/report.md",
+    "evidence/stabilization/STAB-02/STAB-02.04/run-01/report.md",
+    "evidence/stabilization/STAB-03/STAB-03.01/run-01/report.md",
+    "evidence/stabilization/STAB-03/STAB-03.02/run-01/report.md",
+    "evidence/stabilization/STAB-03/STAB-03.03/run-01/report.md",
+    "evidence/stabilization/STAB-03/STAB-03.04/run-01/report.md",
+    "evidence/stabilization/STAB-04/STAB-04.01/run-01/report.md",
+    "evidence/stabilization/STAB-04/STAB-04.02/run-01/report.md",
+    "evidence/stabilization/STAB-04/STAB-04.03/run-01/report.md",
+    "evidence/stabilization/STAB-04/STAB-04.03/run-02/report.md",
+    "evidence/stabilization/STAB-04/STAB-04.04/run-01/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.01/run-01/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.01/run-02/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.02/run-01/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.02/run-02/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.03/run-01/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.04/run-01/report.md",
+    "evidence/stabilization/STAB-05/STAB-05.04/run-02/report.md"
+  ],
+  "note": "Word files are byte-identical renamed copies; original project files and prior runs remain untouched. Existing page checks reused by exact SHA256. New index/manual rendered separately."
+}

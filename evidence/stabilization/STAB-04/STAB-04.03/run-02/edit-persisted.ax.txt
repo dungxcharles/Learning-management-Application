@@ -1,0 +1,34 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 36, 42-50
+~			34 button Go back
++			32 heading Edit Assignment, Value: 1
++				33 text Edit Assignment
+~			35 container
++				36 text Assignment Title  *
+~			37 text field (settable) Assignment Title *, Value: STAB04 Deadline Exact, ID: as-title
+~			38 text Instructions
+~			39 text entry area (settable) Instructions, Value: Verified instructions update; original deadline retained., ID: as-instructions
+~			40 text Deadline
+~			41 container Deadline
++				42 text Deadline date
++				43 date field (settable) Deadline date, Value: 2026-12-11, ID: as-deadline-date
++					44 container
++						45 stepper
++						46 stepper
++						47 stepper
++					48 pop up button Show date picker Show date picker
++				49 text Deadline time
++				50 time field (settable) Deadline time, Value: 17:11, ID: as-deadline-time
++					51 container
++						52 stepper
++						53 stepper
++						54 stepper
++					55 pop up button Show time picker Show time picker
++				56 text Enter the deadline in GMT+7.
++			57 text Attachment
++			58 button Attach
++			59 text Supported formats: PDF, DOCX. Maximum size 10 MB.
++			60 button Cancel
++			61 button Save Changes
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/assignments

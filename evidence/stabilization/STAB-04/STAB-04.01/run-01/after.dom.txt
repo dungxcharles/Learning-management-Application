@@ -1,0 +1,52 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - heading "My Classes" [level=1]
+  - button "Create Class"
+  - 'link "SF STAB03 File Layout Created Dec 8, 2026 Code: Y5HNER Enter"':
+    - /url: /classes/2/stream
+    - generic: SF
+    - generic: STAB03 File Layout
+    - generic: Created Dec 8, 2026
+    - generic: "Code: Y5HNER"
+    - generic: Enter
+  - dialog "Create Class":
+    - heading "Create Class" [level=3]
+    - generic: Class Name *
+    - textbox "Class Name *" [active]:
+      - /placeholder: e.g. Advanced Web Development
+    - generic: Description
+    - textbox "Description":
+      - /placeholder: Brief overview of course topics...
+    - button "Cancel"
+    - button "Create Class"

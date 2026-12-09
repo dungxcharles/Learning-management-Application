@@ -1,0 +1,28 @@
+diff --git a/frontend/src/components/class/DocumentsTab.jsx b/frontend/src/components/class/DocumentsTab.jsx
+index e3dc666..42f4418 100644
+--- a/frontend/src/components/class/DocumentsTab.jsx
++++ b/frontend/src/components/class/DocumentsTab.jsx
+@@ -191,12 +191,12 @@ export default function DocumentsTab({ classId, isTeacher }) {
+             onClick={(e) => e.stopPropagation()}
+           >
+             <h3 id="doc-modal-title" className="modal-title">
+-              {editingDoc ? 'Edit Document' : STRINGS.documents.uploadModalTitle}
++              {editingDoc ? STRINGS.documents.editDocBtn : STRINGS.documents.uploadBtn}
+             </h3>
+             <form onSubmit={handleFormSubmit}>
+               <div className="form-group">
+                 <label htmlFor="doc-title" className="form-label">
+-                  {STRINGS.documents.titleLabel} *
++                  {STRINGS.documents.docTitleLabel} *
+                 </label>
+                 <input
+                   id="doc-title"
+@@ -211,7 +211,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
+ 
+               <div className="form-group">
+                 <label htmlFor="doc-desc" className="form-label">
+-                  {STRINGS.documents.descLabel}
++                  {STRINGS.documents.descriptionLabel}
+                 </label>
+                 <textarea
+                   id="doc-desc"

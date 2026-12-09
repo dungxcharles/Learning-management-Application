@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-08T17:45:44.949617+07:00",
+  "phase": "restore",
+  "reference": {
+    "submissionId": 2,
+    "assignmentId": 2,
+    "originalStoredPath": "0335920d-ee31-4bb6-bb8b-febb8fe52c0f",
+    "missingStoredPath": "f29904af-0048-4b33-9e43-309f8e185ded",
+    "originalFingerprint": "c59f6e2b070ad21160ece19c49da7bdb"
+  },
+  "events": [
+    {
+      "time": "2026-12-08T17:45:43.996112+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:45:44.629041+07:00",
+      "method": "GET",
+      "path": "/submissions/2/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": "97193f8c40245bb97dadb37b40fe3fc9562c5e35a0e95b1315ab131d8eb8a76d"
+    }
+  ],
+  "result": "Đạt",
+  "physicalFilesChanged": false,
+  "notes": [
+    "Only fixture submission2 stored_path is temporarily pointed to a unique nonexistent UUID to exercise a missing referenced file. Original physical bytes remain untouched.",
+    "Restore asserts exact previous pointer and entire row fingerprint; no other row, grade or file changes."
+  ]
+}

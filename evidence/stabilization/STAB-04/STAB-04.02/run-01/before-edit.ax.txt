@@ -1,0 +1,20 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 57-62
+~						56 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
++			57 container Edit Document
++				58 heading Edit Document, Value: 3, ID: doc-modal-title
++					59 text Edit Document
++				60 container
++					61 text *
++					62 text field (settable) *, Value: STAB04 Edit Fixture, ID: doc-title
++					63 text entry area (settable) Value: Original metadata before label fix., ID: doc-desc
++					64 text Replace file (Optional)
++					65 button Attach
++					66 text STAB04_document.pdf
++					67 button Description: Remove STAB04_document.pdf, Help: Remove
++						68 image Remove
++					69 text Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.
++					70 button Cancel
++					71 button Save
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/documents

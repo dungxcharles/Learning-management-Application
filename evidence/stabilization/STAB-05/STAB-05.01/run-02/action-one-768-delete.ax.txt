@@ -1,0 +1,63 @@
+Browser tab: 5, Title: "STAB05 Menu One — LearnClass", URL: "http://localhost:15174/classes/6/documents".
+1 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents
+	2 container root
+		3 container Sidebar navigation
+			4 container
+				5 link Description: Home, Value: localhost:15174/home
+				6 link Description: Classes, Value: localhost:15174/classes
+				7 link Description: Documents, Value: localhost:15174/documents
+				8 link Description: Quizzes, Value: localhost:15174/quizzes
+				9 link Description: Results, Value: localhost:15174/results
+			10 link Description: Profile, Value: localhost:15174/profile
+			11 button Sign out
+		12 container
+			13 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			14 link Description: View profile, Value: localhost:15174/profile
+		15 container
+			16 button Go back
+			17 heading STAB05 Menu One, Value: 1
+				18 text STAB05 Menu One
+			19 text Join Code: T1DK4U
+			20 button Copy code
+				21 image Copy code
+			22 button Edit Class
+			23 button Delete Class
+			24 tab group
+				25 tab (selectable, settable, boolean) Stream, Value: 0
+				26 tab (selected, settable, boolean) Documents, Value: 1
+				27 tab (selectable, settable, boolean) Quizzes, Value: 0
+				28 tab (selectable, settable, boolean) Assignments, Value: 0
+				29 tab (selectable, settable, boolean) Members, Value: 0
+				30 tab (selectable, settable, boolean) Progress, Value: 0
+			31 button Upload Document
+			32 table
+				33 row
+					34 cell
+						35 text Name
+					36 cell
+						37 text Date posted
+					38 cell
+						39 text Size
+					40 cell Actions
+						41 text Actions
+				42 row
+					43 cell
+						44 text STAB05 One Document 01
+						45 text Menu fixture one, row01.
+						46 button STAB05_one_01.pdf · PDF, Help: STAB05_one_01.pdf
+							47 text STAB05_one_01.pdf
+							48 text  · 
+							49 text PDF
+					50 cell
+						51 text Dec 8, 2026
+					52 cell
+						53 text 1.4 KB
+					54 cell
+						55 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+			56 container Confirm
+				57 heading Confirm, Value: 3, ID: modal-title
+					58 text Confirm
+				59 button Cancel
+				60 button Delete
+
+The focused UI element is 1 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents

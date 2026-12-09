@@ -1,0 +1,66 @@
+[
+  {
+    "case": "New",
+    "actual": {
+      "hint": "Enter the deadline in GMT+7.",
+      "inputs": [
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-date",
+          "type": "date",
+          "value": ""
+        },
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-time",
+          "type": "time",
+          "value": ""
+        }
+      ],
+      "labels": [
+        {
+          "for": "as-deadline-date",
+          "text": "Deadline date"
+        },
+        {
+          "for": "as-deadline-time",
+          "text": "Deadline time"
+        }
+      ],
+      "time": "2026-12-08T14:40:36.511Z",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  },
+  {
+    "case": "Tab New Instructions Date Time",
+    "actual": [
+      {
+        "id": "as-deadline-date",
+        "type": "date"
+      },
+      {
+        "id": "as-deadline-date",
+        "type": "date"
+      },
+      {
+        "id": "as-deadline-date",
+        "type": "date"
+      },
+      {
+        "id": "as-deadline-date",
+        "type": "date"
+      },
+      {
+        "id": "as-deadline-time",
+        "type": "time"
+      }
+    ]
+  },
+  {
+    "case": "New saved list",
+    "actual": "STAB04 Deadline Draft shows No deadline after date2026-12-12 and time18:25 were filled."
+  }
+]

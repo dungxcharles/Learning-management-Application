@@ -1,0 +1,30 @@
+{
+  "step": "STAB-05.03/run-01",
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "f17e3ada992af266424cae09d8f33c094734c5baec8d9dbb80d348466eef9f1a",
+    "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+    "frontend/src/styles/classNames.css": "fcb1039265bf30f570231f08a3d2f1e542f95db307b3ba597682a59c94bcaee0",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e"
+  },
+  "buildAssets": {
+    "frontend/dist/index.html": "c5ca3a0a4a032f8d4379ad9dd2fae8e368aaf8b611a79c2670b793dfbee0ad04",
+    "frontend/dist/assets/index-DL83YDnY.js": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+    "frontend/dist/assets/index-MHvOyhEy.css": "9e0731d66eff66018e1a23d3a071d4105449b7dda2da2055a970414bc34c5514"
+  },
+  "tests": "resume-20261209-document-tests.txt 9/9, frontend 69/69, build PASS",
+  "UI06": "18 fresh confirmed-resume capture groups on same source/build; 12 list variants and 12 detail variants",
+  "sourceEvidenceHashes": {
+    "source-manifest.json": "6f0c138ade5a102ee24428761cf144fa993761de789a7812a5408c9a54770a10",
+    "confirmed-resume-captures.json": "f43d0798f1df99510b9c24b8c2ce21efbd5feb4575716e08f2545546eb3b5735",
+    "confirmed-resume-summary.json": "73fab3ea999ff9ca12a3f7d3b42bcbd618cc45f8360154b432645e2261e0f926",
+    "resume-20261209-document-tests.txt": "6ecbf44f5ad7f3442044846be42759ba55b3efe20a68df771ee39693c7b520e7",
+    "resume-20261209-frontend-tests.txt": "2674866aa6fd0e5279146468dedb09ccf37e01e57b96f9737ad6393f5d92c351",
+    "resume-20261209-frontend-build.txt": "a8e9985bbc152018af4807e3a31831abd950639510d6084cc4089c25064c4fef",
+    "document-validation.json": "6c49b26ca602bcd9a1e28121bcc95e50157da43e53cca4b3e5aadbb72f6cd16b"
+  }
+}

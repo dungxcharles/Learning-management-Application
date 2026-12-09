@@ -1,0 +1,20 @@
+{
+  "time": "08/12/2026 21:44 UTC+07:00",
+  "step": "STAB-04.03",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentsTab.jsx": "049c6b62e38ae2d7d9278ad2f194c37584e3b0dd05a3a229e8338032232daa4a",
+    "frontend/src/constants/strings.js": "270b3e830362b3d7dda5a7f3d2b2faa494ea4fd4535abcb785f14a7f09f2f5d8",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a"
+  },
+  "build": "frontend/dist/assets/index-B3HjvgUR.js",
+  "buildSha256": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+  "images": {
+    "after-new.jpg": "8cc648df617d33e718b89d9eab2e8ef56d02da795c877b3b17f96d9b4f81658f",
+    "before-edit-loading.jpg": "dd4cad7b2996aadf4002be5c19e8cddf34b27d42448fb79183ff3f48ea492d47",
+    "before-edit.jpg": "6baab16c3f31dbd55eb36241841f64399c728f0a30305020850176befb4871a8",
+    "before-new.jpg": "703d99b56e933786ef4f55f189946467397048a32a5422e7fc7562c978b85be9",
+    "new-saved.jpg": "fd156342ad6a36da59ddc299a6b6ef33eb31cf4584ce8fbbae1999c54833f215"
+  },
+  "docxSha256": "6d2876b3b955d1e7c86174e1b0fd01e6449609540df20d8c13fe6fe5c2bdd768"
+}

@@ -1,0 +1,182 @@
+{
+  "time": "2026-12-08T21:25:26.087053+07:00",
+  "checks": [
+    {
+      "name": "read created class",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "name": "persisted metadata",
+      "expected": {
+        "name": "STAB04 Form Labels",
+        "description": "STAB-04.01 keyboard creation fixture.",
+        "teacherId": 1,
+        "joinCode": "J7231D"
+      },
+      "actual": {
+        "name": "STAB04 Form Labels",
+        "description": "STAB-04.01 keyboard creation fixture.",
+        "teacherId": 1,
+        "joinCode": "J7231D"
+      },
+      "result": "Đạt"
+    },
+    {
+      "name": "exactly one new class",
+      "expected": [
+        4
+      ],
+      "actual": [
+        4
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "existing class records preserved",
+      "expected": [
+        {
+          "id": 1,
+          "name": "STAB-02.02 permission fixture",
+          "description": "Isolated 401/403 acceptance fixture",
+          "teacher_id": 2,
+          "join_code": "ICJEJH",
+          "created_at": "2026-12-08T02:07:35.239002+00:00"
+        },
+        {
+          "id": 2,
+          "name": "STAB03 File Layout",
+          "description": "Isolated STAB03 assignment grading fixture.",
+          "teacher_id": 1,
+          "join_code": "Y5HNER",
+          "created_at": "2026-12-08T10:15:18.682643+00:00"
+        },
+        {
+          "id": 3,
+          "name": "Database",
+          "description": "",
+          "teacher_id": 5,
+          "join_code": "79612S",
+          "created_at": "2026-12-08T10:31:10.181621+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "name": "STAB-02.02 permission fixture",
+          "description": "Isolated 401/403 acceptance fixture",
+          "teacher_id": 2,
+          "join_code": "ICJEJH",
+          "created_at": "2026-12-08T02:07:35.239002+00:00"
+        },
+        {
+          "id": 2,
+          "name": "STAB03 File Layout",
+          "description": "Isolated STAB03 assignment grading fixture.",
+          "teacher_id": 1,
+          "join_code": "Y5HNER",
+          "created_at": "2026-12-08T10:15:18.682643+00:00"
+        },
+        {
+          "id": 3,
+          "name": "Database",
+          "description": "",
+          "teacher_id": 5,
+          "join_code": "79612S",
+          "created_at": "2026-12-08T10:31:10.181621+00:00"
+        }
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "labels point to correct control",
+      "expected": [
+        [
+          "Class Name *",
+          "create-className",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "create-classDesc",
+          "TEXTAREA"
+        ]
+      ],
+      "actual": [
+        [
+          "Class Name *",
+          "create-className",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "create-classDesc",
+          "TEXTAREA"
+        ]
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "keyboard order",
+      "expected": [
+        "create-classDesc",
+        "Cancel",
+        "Create Class"
+      ],
+      "actual": [
+        "create-classDesc",
+        "Cancel",
+        "Create Class"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "empty name rejected",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "keyboard creation success",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T21:25:25.767781+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T21:25:25.790031+07:00",
+      "method": "GET",
+      "path": "/classes/4",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "name": "STAB04 Form Labels",
+        "description": "STAB-04.01 keyboard creation fixture.",
+        "joinCode": "J7231D",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T14:24:19.953346Z"
+      }
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "result": "Đạt"
+}

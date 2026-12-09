@@ -1,0 +1,77 @@
+Browser tab: 5, Title: "STAB05 Menu One — LearnClass", URL: "http://localhost:15174/classes/6/documents".
+1 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB05 Menu One, Value: 1
+				19 text STAB05 Menu One
+			20 text Join Code: T1DK4U
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selected, settable, boolean) Documents, Value: 1
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selectable, settable, boolean) Assignments, Value: 0
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 button Upload Document
+			33 table
+				34 row
+					35 cell
+						36 text Name
+					37 cell
+						38 text Date posted
+					39 cell
+						40 text Size
+					41 cell Actions
+						42 text Actions
+				43 row
+					44 cell
+						45 text STAB05 One Document 01
+						46 text Menu fixture one, row01.
+						47 button STAB05_one_01.pdf · PDF, Help: STAB05_one_01.pdf
+							48 text STAB05_one_01.pdf
+							49 text  · 
+							50 text PDF
+					51 cell
+						52 text Dec 8, 2026
+					53 cell
+						54 text 1.4 KB
+					55 cell
+						56 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+			57 container STAB05_one_01.pdf
+				58 heading STAB05_one_01.pdf, Value: 3, ID: doc-preview-title
+					59 text STAB05_one_01.pdf
+				60 text 1.4 KB  •  12/8/2026
+				61 text Menu fixture one, row01.
+				62 text --- Document Preview: STAB05_one_01.pdf ---
+Type: PDF | Size: 1.4 KB
+Uploaded: 12/8/2026
+
+Description:
+Menu fixture one, row01.
+
+Sample Content:
+This is a sample preview of "STAB05 One Document 01". In this learning management application prototype, full document rendering is simulated.
+Course materials, lecture notes, and assignments are securely managed and accessible to enrolled members.
+				63 text Preview is a sample in this prototype.
+				64 button Close
+				65 button Open
+
+The focused UI element is 1 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents

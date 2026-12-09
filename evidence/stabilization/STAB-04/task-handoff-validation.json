@@ -1,0 +1,91 @@
+{
+  "validatedAt": "2026-12-08T22:36:42.005895+07:00",
+  "result": "Đạt",
+  "task": "STAB-04",
+  "gatesPassed": 4,
+  "gatesRequired": 4,
+  "documents": [
+    {
+      "run": "STAB-04.01/run-01",
+      "sha256": "367949d5fef9c741a05beb6db38b9638176d52cf5cc9bc70c7a41246ab196228",
+      "pagesInspected": 3,
+      "productGateStatus": "Đạt"
+    },
+    {
+      "run": "STAB-04.02/run-01",
+      "sha256": "a0251b282bfc2d3f9315473aeefe9488d0fcbd313c2bbec249919af8cdc1479b",
+      "pagesInspected": 4,
+      "productGateStatus": "Đạt"
+    },
+    {
+      "run": "STAB-04.03/run-01",
+      "sha256": "6d2876b3b955d1e7c86174e1b0fd01e6449609540df20d8c13fe6fe5c2bdd768",
+      "pagesInspected": 3,
+      "productGateStatus": "Không đạt; đang chờ quyết định"
+    },
+    {
+      "run": "STAB-04.03/run-02",
+      "sha256": "c22fb443263f4650300dc44557d566104ba632980627c46bccf15a0c06a0d7bf",
+      "pagesInspected": 3,
+      "productGateStatus": "Đạt"
+    },
+    {
+      "run": "STAB-04.04/run-01",
+      "sha256": "43a51498c7ba70e50a09f83d4c7259f510e4049743e7b1beca6617d25bfb95aa",
+      "pagesInspected": 4,
+      "productGateStatus": "Đạt"
+    }
+  ],
+  "pagesInspected": 17,
+  "localLinksCheckedExcludingThisFile": 97,
+  "textArtifactsSecretChecked": 120,
+  "sourceAndBundleMatchFinalRegression": true,
+  "serviceDiffEmpty": true,
+  "stagedChanges": false,
+  "branch": "feat/stabilization-navigation",
+  "backendFullSuiteRerun": false,
+  "desktopAutomationUsed": false,
+  "historyPreserved": "04.03/run-01 remains not passed; run-02 is a separate verified rerun after correcting native input automation.",
+  "runtime": {
+    "checkedAt": "2026-12-08T22:30:47.9610038+07:00",
+    "http": [
+      {
+        "url": "http://127.0.0.1:15174/login",
+        "status": 200
+      },
+      {
+        "url": "http://127.0.0.1:18080/api/v1/users/me",
+        "status": 401
+      },
+      {
+        "url": "http://localhost:15174/api/v1/users/me",
+        "status": 401
+      }
+    ],
+    "listeners": [
+      {
+        "executable": "C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe",
+        "port": 15174,
+        "pid": 21344,
+        "command": "\"C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe\" node_modules\\vite\\bin\\vite.js --host 127.0.0.1 --port 15174 --strictPort "
+      },
+      {
+        "executable": "C:\\LMS-SE\\.tools\\jdk-21.0.13.1+2\\bin\\java.exe",
+        "port": 18080,
+        "pid": 40512,
+        "command": "\"C:\\LMS-SE\\.tools\\jdk-21.0.13.1+2\\bin\\java.exe\" -jar target\\learnclass-backend-0.1.0-SNAPSHOT.jar "
+      }
+    ],
+    "docker": "/learnclass-postgres running healthy",
+    "db": [
+      "UTF8",
+      "users|5",
+      "classes|5",
+      "assignment|11",
+      "submission|5",
+      "quiz_attempt|0"
+    ],
+    "browser": "QA localhost tab closed; viewport reset. User127.0.0.1 tabs left untouched."
+  },
+  "gitPublication": "STAB-02 pushed1f1c4a9; STAB-03/04 remain local, no commit or push in this task."
+}

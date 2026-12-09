@@ -1,0 +1,24 @@
+{
+  "gate": "GATE-STAB-03-02",
+  "result": "Đạt",
+  "checks": [
+    "Before deadline UI/API locked",
+    "After deadline download still required",
+    "Current file unlocks score/feedback/save",
+    "Teacher grade0",
+    "Progress0",
+    "Student0",
+    "UI -1 rejected",
+    "UI10.01 rejected",
+    "UI7.125 rejected",
+    "Teacher grade8",
+    "Progress8",
+    "Student8"
+  ],
+  "passed": 12,
+  "total": 12,
+  "apiChecksPassed": 5,
+  "sourceBuildUnchangedSinceStep01": true,
+  "progressBuildReusedByHash": true,
+  "passwordsOrTokensLogged": false
+}

@@ -1,0 +1,76 @@
+{
+  "validatedAt": "2026-12-09T10:48:27.328030+07:00",
+  "scope": "Document rendering, structure and source identification only; does not override product gate.",
+  "gate": "GATE-STAB-05-04",
+  "gateStatus": "Chưa chốt",
+  "result": "Đạt",
+  "docxSha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+  "pagesInspected": 8,
+  "pageCount": 8,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-05\\STAB-05.04\\run-01\\report.docx",
+    "docxSha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+    "pdf": "C:\\LMS-SE\\.tools\\stab05\\step04\\render-pdf\\report.pdf",
+    "pdfSha256": "9198986cd91fec7912af5ac0f03f9d95fcc02feb9dd3e606800e713b6a14d6b3",
+    "pageCount": 8,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1208.11412\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-1.png",
+        "sha256": "72060b41dbfb206b4c7823b27c1b95e8521664d6baca9cd19133ce2e4908a32d"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-2.png",
+        "sha256": "41c705727b2b938329d69c47260ec82b8d8db2d03a3c092415a6ff141b1326f2"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-3.png",
+        "sha256": "c9e50841294dd78c084c6c2e9407ee8bc7c5a50c845d62be1c7e07c08d490d8b"
+      },
+      {
+        "page": 4,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-4.png",
+        "sha256": "e761a95ff18fa6a4403598e117c98c1322707f28752071cfc8c81b9f931d5422"
+      },
+      {
+        "page": 5,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-5.png",
+        "sha256": "6ae7a3db093773de83db9148a24d6697cf6c98b0e3e02e624a7d66de26557610"
+      },
+      {
+        "page": 6,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-6.png",
+        "sha256": "8c9d9504bf99a5481a5ddeddf126ff3a606149c87241d838958f217aa83ac2ab"
+      },
+      {
+        "page": 7,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-7.png",
+        "sha256": "783e3c394867b03b4eddc0e99441425425e218bad42704917175fe165df3619f"
+      },
+      {
+        "page": 8,
+        "path": "C:\\LMS-SE\\.tools\\stab05\\step04\\render\\page-8.png",
+        "sha256": "a85872a0cb2ceb0c29cca66565b21dde9ee6f2541580c3c0c6fd3af5035792ea"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sixSections": true,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 13,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, images, captions, table columns, footer and conclusion readable; no clipped text or overlap.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "linksVerified": 7
+}

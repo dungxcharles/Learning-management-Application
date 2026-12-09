@@ -1,0 +1,64 @@
+{
+  "validatedAt": "2026-12-08T18:12:54.812297+07:00",
+  "task": "STAB-03",
+  "result": "Đạt",
+  "gatesPassed": 4,
+  "gatesTotal": 4,
+  "acceptedAC": "AC-STAB-13",
+  "totalAcceptedACs": 3,
+  "allACs": 20,
+  "overallChecksClosed": 17,
+  "overallChecksTotal": 59,
+  "documents": [
+    {
+      "step": "STAB-03.01",
+      "docxSha256": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d",
+      "pagesInspected": 3
+    },
+    {
+      "step": "STAB-03.02",
+      "docxSha256": "5beed909963206dd98f8eb7392a5ca421b65cb9078f1fce98f4f2649ba79a252",
+      "pagesInspected": 3
+    },
+    {
+      "step": "STAB-03.03",
+      "docxSha256": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5",
+      "pagesInspected": 4
+    },
+    {
+      "step": "STAB-03.04",
+      "docxSha256": "5cdfbdffcf3b26ce878d4c4ada3914324a4d260396ef7fc45a9955c4eefd6659",
+      "pagesInspected": 3
+    }
+  ],
+  "totalDocumentPagesInspected": 13,
+  "allDocxHashesMatchInspectedRender": true,
+  "sourceAndBuildHashesMatch": true,
+  "frontendTestsPassed": 64,
+  "progressTestsPassed": 6,
+  "progressIsSubsetOfFrontend": true,
+  "build": "Đạt",
+  "apiChecksPassed": 12,
+  "linksChecked": 168,
+  "journalRunLocalLinksRepaired": 23,
+  "allNewTaskLinksExist": true,
+  "credentialAndJWTScan": "Đạt",
+  "nextActionHeadings": 1,
+  "gitDiffCheck": "Đạt",
+  "backendUnchanged": true,
+  "backendFullSuiteRerun": false,
+  "STAB02PublishedCommit": "1f1c4a9b87b557e615ab1412bfd4b2098b35ab16",
+  "STAB03CommittedOrPushed": false,
+  "desktopAutomationUsedForDocuments": false,
+  "userConcurrentChangesConfirmed": true,
+  "runtimeCountsAtRecordedTime": {
+    "database": "learnclass_stab02_20261207",
+    "users": 5,
+    "classes": 3,
+    "assignments": 6,
+    "submissions": 4,
+    "attempts": 0,
+    "pendingFixtureConnections": 0
+  },
+  "nextAction": "STAB-04.01, not started"
+}

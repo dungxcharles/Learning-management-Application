@@ -1,0 +1,56 @@
+[
+  {
+    "mode": "mouse",
+    "width": 768,
+    "time": "2026-12-08T10:18:52.107Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+    "expectedFileMatch": true
+  },
+  {
+    "mode": "keyboard",
+    "width": 768,
+    "time": "2026-12-08T10:19:01.886Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1 (1).pdf",
+    "expectedFileMatch": true
+  },
+  {
+    "mode": "mouse",
+    "width": 1105,
+    "time": "2026-12-08T10:19:50.785Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1 (2).pdf",
+    "expectedFileMatch": true
+  },
+  {
+    "mode": "keyboard",
+    "width": 1105,
+    "time": "2026-12-08T10:19:52.412Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1 (3).pdf",
+    "expectedFileMatch": true
+  },
+  {
+    "mode": "mouse",
+    "width": 1920,
+    "time": "2026-12-08T10:20:03.249Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1 (4).pdf",
+    "expectedFileMatch": true
+  },
+  {
+    "mode": "keyboard",
+    "width": 1920,
+    "time": "2026-12-08T10:20:48.067Z",
+    "bytes": 1428,
+    "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "sourcePath": "C:\\Users\\loq\\Downloads\\STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1 (5).pdf",
+    "expectedFileMatch": true
+  }
+]

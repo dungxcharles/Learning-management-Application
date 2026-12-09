@@ -1,0 +1,209 @@
+{
+  "time": "2026-12-08T17:35:30.012692+07:00",
+  "gate": "GATE-STAB-03-02",
+  "passed": 5,
+  "total": 5,
+  "checks": [
+    {
+      "scoreSent": -1,
+      "status": 400,
+      "field": "score",
+      "result": "Đạt"
+    },
+    {
+      "scoreSent": 10.01,
+      "status": 400,
+      "field": "score",
+      "result": "Đạt"
+    },
+    {
+      "scoreSent": 7.125,
+      "status": 400,
+      "field": "score",
+      "result": "Đạt"
+    },
+    {
+      "case": "outside_teacher",
+      "status": 403,
+      "result": "Đạt"
+    },
+    {
+      "case": "teacher_student_same_score_feedback",
+      "score": 8,
+      "feedback": "STAB03 updated to8",
+      "result": "Đạt"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T17:35:29.499040+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:35:29.682989+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 6,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:35:29.823447+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 2,
+        "username": "stab02_teacher_b_step02",
+        "displayName": "STAB02 Teacher B step02",
+        "role": "TEACHER",
+        "tokenVersion": 1,
+        "createdAt": "2026-12-08T02:07:30.388809Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:35:29.850634+07:00",
+      "method": "GET",
+      "path": "/submissions/3/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": "4ef1aa50cc5b13ded8bab057a96a87fa46fb68915ce9ebcab8aff11bfdf93bf3"
+    },
+    {
+      "time": "2026-12-08T17:35:29.866941+07:00",
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T10:35:29.863490400Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T17:35:29.894861+07:00",
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T10:35:29.891841300Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T17:35:29.905889+07:00",
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T10:35:29.903615100Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T17:35:29.937211+07:00",
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T10:35:29.934896800Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher chủ lớp mới có quyền này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:35:29.970864+07:00",
+      "method": "GET",
+      "path": "/assignments/3/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "GRADED",
+          "submissionId": 3,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+          "submittedAt": "2026-12-08T10:29:40.028266Z",
+          "onTimeProcessing": false,
+          "score": 8.0,
+          "feedback": "STAB03 updated to8",
+          "gradedAt": "2026-12-08T10:34:38.423432Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T17:35:30.012692+07:00",
+      "method": "GET",
+      "path": "/assignments/3",
+      "status": 200,
+      "response": {
+        "id": 3,
+        "classId": 2,
+        "title": "STAB03 Grading Rules Checked",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:31:39.894283Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:29:39.951057Z",
+        "studentStatus": "GRADED",
+        "ownSubmission": {
+          "id": 3,
+          "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+          "submittedAt": "2026-12-08T10:29:40.028266Z",
+          "score": 8.0,
+          "feedback": "STAB03 updated to8",
+          "gradedAt": "2026-12-08T10:34:38.423432Z"
+        },
+        "serverTime": "2026-12-08T10:35:30.009825400Z"
+      }
+    }
+  ],
+  "fileVersion": "4ef1aa50cc5b13ded8bab057a96a87fa46fb68915ce9ebcab8aff11bfdf93bf3",
+  "downloadBytes": 1428,
+  "downloadSha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+  "noInvalidGradeMutation": true,
+  "teacherStudentSameCurrentResult": true,
+  "notes": [
+    "Zero then8 were saved through actual browser UI; this API phase independently checks current values and rejected invalid/unauthorized grades.",
+    "TeacherB fixture uses its previously documented fixture credential. No new user or password change."
+  ]
+}

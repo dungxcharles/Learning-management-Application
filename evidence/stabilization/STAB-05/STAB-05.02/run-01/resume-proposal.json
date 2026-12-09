@@ -1,0 +1,21 @@
+{
+  "reason": "Teacher empty assertion sampled Loading AX before request settled; later screenshot in same action already shows Empty. Product defect not proven.",
+  "proposedReadiness": "await tab.playwright.getByText(\"No documents shared in this class yet.\", {exact:true}).waitFor({state:\"visible\",timeout:10000}); then capture AX, count menu/options and screenshot.",
+  "nextRun": "run-02",
+  "repeat": [
+    "Teacher empty/no-orphan after settled state"
+  ],
+  "complete": [
+    "Student Enter Preview",
+    "Student Enter Download with actual file/hash",
+    "Student empty/no-orphan after settled state"
+  ],
+  "preserve": [
+    "run-01 raw failed assertion and report",
+    "STAB-05.01 passed report",
+    "app source/build",
+    "user data/session"
+  ],
+  "gateNotWaived": true,
+  "approvalRequiredBy": "plans/stabilization/execution-rules.md section3; required test not passed"
+}

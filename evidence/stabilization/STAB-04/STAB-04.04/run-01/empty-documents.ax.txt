@@ -1,0 +1,8 @@
+Browser tab: 4, Title: "STAB04 Regression Empty — LearnClass", URL: "http://localhost:15174/classes/5/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~1 AXWebArea STAB04 Regression Empty — LearnClass, URL: localhost:15174/classes/5/documents
+~				26 tab (selectable, settable, boolean) Stream, Value: 0
+~				27 tab (selected, settable, boolean) Documents, Value: 1
+~			32 button Upload Document
++			33 text No documents shared in this class yet.
+The focused UI element is 27 tab (selected, settable, boolean) Documents, Value: 1

@@ -1,0 +1,24 @@
+{
+  "time": "08/12/2026 21:35 UTC+07:00",
+  "step": "STAB-04.02",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/DocumentsTab.jsx": "4fba2cced491283b9e50d21a23be0878a6f72ae6a10ff555ffc5f53112f1d366",
+    "frontend/src/pages/ClassListPage.jsx": "9f1d1dd19926f2e7f00acd215cc1111e8b2e8e4cea6a4d31c50b63ddc20b306c",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/src/services/documentService.js": "9593ae33f5a116b01278e3d7db617be0984412bb3b137fbd4a5da20d7dc38c51",
+    "frontend/src/components/AttachButton.jsx": "0007f7d25b14321a6c834df9447e256bc8510ae5e4bb2c70343967307a4bcb72"
+  },
+  "build": "frontend/dist/assets/index-CDnWxVMf.js",
+  "buildSha256": "68318e873a2064e29a0feb7230481009689eaa6eb46ed3e401520b7677aa5baa",
+  "images": {
+    "after-edit.jpg": "9aee8d9a0d05e0bae6dbe5371a44d9418b3d634e67d44fd54767e99517ed558d",
+    "after-upload-natural-size.jpg": "5fc9e158a72af329287c61d9f55db7b3c091e00b8b76b1853f3707472b11dd75",
+    "after-upload.jpg": "ba732dae4baa30e1fef3bdd1bd335db72e302e1651c63e37fe631f4aa7f4a14a",
+    "before-edit.jpg": "4046f683e962793cd15069f6b0e0ad91a724d55c975b42df976fd2ff16ccee50",
+    "before-upload.jpg": "225a9881f9bebdb36d8e7db7471293a888b433e63afdd12d2c48b5e5025aefeb",
+    "edit-success.jpg": "d96bb3b5ac43aec43530545b7d3d717eb9d73d001c7de02ccd256e9455b672d5",
+    "upload-success.jpg": "7651cd5ff6e06fffa61950d10332683bdf35c786330cc46445245b8c48d89f66"
+  },
+  "docxSha256": "a0251b282bfc2d3f9315473aeefe9488d0fcbd313c2bbec249919af8cdc1479b"
+}

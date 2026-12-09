@@ -1,0 +1,68 @@
+{
+  "time": "2026-12-08T21:31:11.531128+07:00",
+  "document": {
+    "id": 4,
+    "classId": 4,
+    "title": "STAB04 Edit Fixture",
+    "description": "Original metadata before label fix.",
+    "originalFileName": "STAB04_document.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1428,
+    "createdAt": "2026-12-08T14:31:11.472523300Z",
+    "updatedAt": "2026-12-08T14:31:11.472523300Z"
+  },
+  "contentSha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+  "contentBytes": 1428,
+  "events": [
+    {
+      "time": "2026-12-08T21:31:11.334897+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T21:31:11.371657+07:00",
+      "method": "GET",
+      "path": "/classes/4/documents",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T21:31:11.500265+07:00",
+      "method": "POST",
+      "path": "/classes/4/documents",
+      "status": 201,
+      "response": {
+        "id": 4,
+        "classId": 4,
+        "title": "STAB04 Edit Fixture",
+        "description": "Original metadata before label fix.",
+        "originalFileName": "STAB04_document.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1428,
+        "createdAt": "2026-12-08T14:31:11.472523300Z",
+        "updatedAt": "2026-12-08T14:31:11.472523300Z"
+      }
+    },
+    {
+      "time": "2026-12-08T21:31:11.528688+07:00",
+      "method": "GET",
+      "path": "/documents/4/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    }
+  ]
+}

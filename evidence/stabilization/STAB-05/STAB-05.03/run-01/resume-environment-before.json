@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-09T10:02:11.6687805+07:00",
+  "containerId": "04e1b2defcec6c2e39cb9b57ed077073062f59d7d1707c2188d628cf8746b03c",
+  "container": "/learnclass-postgres",
+  "stateBefore": "exited",
+  "hostPort": "5433",
+  "mounts": [
+    {
+      "Type": "volume",
+      "Name": "learning-management-application_pgdata",
+      "Destination": "/var/lib/postgresql/data"
+    }
+  ],
+  "storage": "C:\\LMS-SE\\learning-management-application\\logs\\stab-02-20261207\\uploads",
+  "storageFiles": 23,
+  "frontendListening": false,
+  "backendListening": false
+}

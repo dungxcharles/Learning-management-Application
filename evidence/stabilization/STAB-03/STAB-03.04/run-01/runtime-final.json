@@ -1,0 +1,8 @@
+{
+  "timeUtc": "2026-12-08T11:05:21.6529484Z",
+  "frontend": 200,
+  "proxyMeUnauthenticated": 401,
+  "backendMeUnauthenticated": 401,
+  "dockerHealth": "healthy",
+  "database": "{\"database\" : \"learnclass_stab02_20261207\", \"users\" : 5, \"classes\" : 3, \"assignments\" : 6, \"submissions\" : 4, \"attempts\" : 0, \"pendingFixtureConnections\" : 0}"
+}

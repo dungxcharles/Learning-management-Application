@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-08T17:45:26.497355+07:00",
+  "phase": "hide",
+  "reference": {
+    "submissionId": 2,
+    "assignmentId": 2,
+    "originalStoredPath": "0335920d-ee31-4bb6-bb8b-febb8fe52c0f",
+    "missingStoredPath": "f29904af-0048-4b33-9e43-309f8e185ded",
+    "originalFingerprint": "c59f6e2b070ad21160ece19c49da7bdb"
+  },
+  "events": [
+    {
+      "time": "2026-12-08T17:45:25.757962+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:45:26.497355+07:00",
+      "method": "GET",
+      "path": "/submissions/2/download",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-08T10:45:26.495004200Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy file bài nộp",
+        "fieldErrors": null
+      }
+    }
+  ],
+  "result": "Đạt",
+  "physicalFilesChanged": false,
+  "notes": [
+    "Only fixture submission2 stored_path is temporarily pointed to a unique nonexistent UUID to exercise a missing referenced file. Original physical bytes remain untouched.",
+    "Restore asserts exact previous pointer and entire row fingerprint; no other row, grade or file changes."
+  ]
+}

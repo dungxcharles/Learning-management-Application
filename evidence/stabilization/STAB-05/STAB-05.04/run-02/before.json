@@ -1,0 +1,264 @@
+{
+  "checkedAt": "2026-12-09T10:52:02.139710+07:00",
+  "target": {
+    "id": 20,
+    "classId": 9,
+    "title": "STAB05 Regression Edited Temporary Document",
+    "description": "Isolated STAB05.04 QA document; preserve all pre-existing documents.",
+    "originalFileName": "STAB05_regression_fixture.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1516,
+    "createdAt": "2026-12-09T03:32:05.849544Z",
+    "updatedAt": "2026-12-09T03:32:22.950244Z"
+  },
+  "targetStoredRelativePath": "03d8f7bc-cade-44b0-9813-0932b2455eb0",
+  "class9Documents": [
+    {
+      "id": 20,
+      "classId": 9,
+      "title": "STAB05 Regression Edited Temporary Document",
+      "description": "Isolated STAB05.04 QA document; preserve all pre-existing documents.",
+      "originalFileName": "STAB05_regression_fixture.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1516,
+      "createdAt": "2026-12-09T03:32:05.849544Z",
+      "updatedAt": "2026-12-09T03:32:22.950244Z"
+    }
+  ],
+  "databaseExcludingAuthorizedTarget": {
+    "assignment": {
+      "rows": 11,
+      "md5": "e9e67db2cacabecab7da7bd85d13e1fb"
+    },
+    "class_member": {
+      "rows": 7,
+      "md5": "dddc381bbde2222658a5dcb1440f2a70"
+    },
+    "classes": {
+      "rows": 11,
+      "md5": "eec8b010b82fd58e664a12ae4f8c4875"
+    },
+    "document": {
+      "rows": 18,
+      "md5": "8056d889c2b6ca6b85e305c63c580301"
+    },
+    "question": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "question_option": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "quiz": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "quiz_answer": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "quiz_attempt": {
+      "rows": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    "submission": {
+      "rows": 5,
+      "md5": "8ab5ad82abf7e9c0bf20eac7f2e18c0d"
+    },
+    "users": {
+      "rows": 5,
+      "md5": "c61313b72e5e5f99ede188d5096a479f"
+    }
+  },
+  "storage": {
+    "0335920d-ee31-4bb6-bb8b-febb8fe52c0f": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "03d8f7bc-cade-44b0-9813-0932b2455eb0": {
+      "bytes": 1516,
+      "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b"
+    },
+    "167904ac-d639-4c8d-8f7b-84a652059174": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "1d43dce8-5593-4983-ab49-2dc27353103f": {
+      "bytes": 1458,
+      "sha256": "c60de76bbb8664e12079a04a66a6827fae08289f02dceb1b7cdc34d3e5edda3b"
+    },
+    "2d43c3cf-f0cd-4463-aaca-c0ae74e51c90": {
+      "bytes": 763537,
+      "sha256": "298bc38b165d8da66b8809561f1f290f98fb97fca9d16352a3b21dd5722e5db5"
+    },
+    "529a062b-9386-4014-b014-d2885b2a9564": {
+      "bytes": 1153863,
+      "sha256": "543f46db04236f403287e248eef89bac8072d6e91a50d9ef4e94a4bca36ee55c"
+    },
+    "53db4844-a483-4353-b27c-b4a06fc7e80e": {
+      "bytes": 1459,
+      "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4"
+    },
+    "5a150ee9-e2c8-4dff-9891-092dc453cc77": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "5ca17fd9-1491-497a-9443-16c0a13b0ced": {
+      "bytes": 1459,
+      "sha256": "735edc9aa46658fcf405b65400b353076225815851809c18ff57f88742da3403"
+    },
+    "644019cb-5a40-40f7-87ad-efe83d95a9cd": {
+      "bytes": 112591,
+      "sha256": "f484efbf10d99707a67d91b4d9439ad6c0dc981876640b06a4178c4bd3aca277"
+    },
+    "65020d23-ab75-4fa8-91fa-13c1e86b6d43": {
+      "bytes": 1153863,
+      "sha256": "543f46db04236f403287e248eef89bac8072d6e91a50d9ef4e94a4bca36ee55c"
+    },
+    "690be700-1501-4296-87db-571277a5914c": {
+      "bytes": 3250287,
+      "sha256": "69ea23553a87761c143545d92028e3d43feadb118e93c3e98a4c2d6451dcd768"
+    },
+    "84a799c3-fb3f-40ec-a6c4-11e0762004b2": {
+      "bytes": 1458,
+      "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26"
+    },
+    "8be54d0a-7cee-4431-ada7-d694881bbff6": {
+      "bytes": 1459,
+      "sha256": "80887147e49bf86f9f2a70a5581a6b2e17e47fbeb1cd20d098c73efff8a3de87"
+    },
+    "932c36ab-8420-4810-b761-474f95d26451": {
+      "bytes": 1459,
+      "sha256": "78fa85544657e45bd3bbbb43ac07ec9802597dde542bb5127f83357a8b2edd90"
+    },
+    "98523a63-4ed8-4626-9b60-f2d967a7ef8d": {
+      "bytes": 1459,
+      "sha256": "585e9b6f561bcabdcbdd60c98b1aeca3bc0ec8e41b334324153435ef4c16a403"
+    },
+    "a0750e31-e985-4dc8-9a72-6edf111ecf18": {
+      "bytes": 1426,
+      "sha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3"
+    },
+    "a34d7311-8c81-4de0-82b5-ebdaa8c997ba": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "b8aaa8ea-3e95-457a-9555-18fe4fd83df7": {
+      "bytes": 1459,
+      "sha256": "fe8fe844e608a40bebdc6ba2b2d82634cf21b8eb4d0127c7dafb243b61f75cb4"
+    },
+    "b9765b61-6142-4f33-9782-45ffd2b9c77a": {
+      "bytes": 1459,
+      "sha256": "06330bbcfe16efd252325d1712e2ffe21391173862de59a375f79feab1e3b8ca"
+    },
+    "d153069a-7100-4188-8267-33195cb06c15": {
+      "bytes": 1458,
+      "sha256": "7daa19233cda462f14b022afe14e7a31b3f33b1bc8cc2529436b9683203f0b1c"
+    },
+    "d27c65ef-f9d3-4f28-a681-f324ad3b6dd0": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "e4663127-a9ff-411a-9e50-24c2be833690": {
+      "bytes": 1153863,
+      "sha256": "543f46db04236f403287e248eef89bac8072d6e91a50d9ef4e94a4bca36ee55c"
+    },
+    "e7745178-3feb-4de2-a75a-5af2d3db733e": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    },
+    "f21f77a7-a513-4878-a10b-f602d86946f4": {
+      "bytes": 1459,
+      "sha256": "cd2eaf49ba3c966b7c755625c077e64fc08a245da4503daeb5b158f9994f3f84"
+    }
+  },
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "f17e3ada992af266424cae09d8f33c094734c5baec8d9dbb80d348466eef9f1a",
+    "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+    "frontend/src/styles/classNames.css": "fcb1039265bf30f570231f08a3d2f1e542f95db307b3ba597682a59c94bcaee0",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e"
+  },
+  "buildAssets": {
+    "frontend/dist/index.html": "c5ca3a0a4a032f8d4379ad9dd2fae8e368aaf8b611a79c2670b793dfbee0ad04",
+    "frontend/dist/assets/index-DL83YDnY.js": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+    "frontend/dist/assets/index-MHvOyhEy.css": "9e0731d66eff66018e1a23d3a071d4105449b7dda2da2055a970414bc34c5514"
+  },
+  "events": [
+    {
+      "time": "2026-12-09T10:52:01.592823+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 20,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T10:52:01.747557+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T10:52:01.776708+07:00",
+      "method": "GET",
+      "path": "/classes/9/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 20,
+          "classId": 9,
+          "title": "STAB05 Regression Edited Temporary Document",
+          "description": "Isolated STAB05.04 QA document; preserve all pre-existing documents.",
+          "originalFileName": "STAB05_regression_fixture.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1516,
+          "createdAt": "2026-12-09T03:32:05.849544Z",
+          "updatedAt": "2026-12-09T03:32:22.950244Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-09T10:52:02.101587+07:00",
+      "method": "GET",
+      "path": "/documents/20/download",
+      "status": 200,
+      "bytes": 1516,
+      "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+      "fileVersion": null
+    },
+    {
+      "time": "2026-12-09T10:52:02.139710+07:00",
+      "method": "GET",
+      "path": "/documents/20/download",
+      "status": 200,
+      "bytes": 1516,
+      "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+      "fileVersion": null
+    }
+  ]
+}

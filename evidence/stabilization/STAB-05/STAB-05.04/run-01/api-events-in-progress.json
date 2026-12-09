@@ -1,0 +1,111 @@
+[
+  {
+    "time": "2026-12-09T10:40:49.801955+07:00",
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "user": {
+      "id": 1,
+      "username": "stab02_teacher_a",
+      "displayName": "STAB02 Teacher A",
+      "role": "TEACHER",
+      "tokenVersion": 20,
+      "createdAt": "2026-12-07T15:01:56.765605Z"
+    },
+    "tokenOmitted": true
+  },
+  {
+    "time": "2026-12-09T10:40:49.969589+07:00",
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "user": {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "role": "STUDENT",
+      "tokenVersion": 13,
+      "createdAt": "2026-12-08T03:14:21.364410Z"
+    },
+    "tokenOmitted": true
+  },
+  {
+    "time": "2026-12-09T10:40:50.161948+07:00",
+    "method": "POST",
+    "path": "/auth/login",
+    "status": 200,
+    "user": {
+      "id": 2,
+      "username": "stab02_teacher_b_step02",
+      "displayName": "STAB02 Teacher B step02",
+      "role": "TEACHER",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-08T02:07:30.388809Z"
+    },
+    "tokenOmitted": true
+  },
+  {
+    "time": "2026-12-09T10:40:50.198344+07:00",
+    "method": "GET",
+    "path": "/classes/9/documents",
+    "status": 200,
+    "response": [
+      {
+        "id": 20,
+        "classId": 9,
+        "title": "STAB05 Regression Edited Temporary Document",
+        "description": "Isolated STAB05.04 QA document; preserve all pre-existing documents.",
+        "originalFileName": "STAB05_regression_fixture.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1516,
+        "createdAt": "2026-12-09T03:32:05.849544Z",
+        "updatedAt": "2026-12-09T03:32:22.950244Z"
+      }
+    ]
+  },
+  {
+    "time": "2026-12-09T10:40:50.246870+07:00",
+    "method": "GET",
+    "path": "/documents/20/download",
+    "status": 200,
+    "bytes": 1516,
+    "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+    "fileVersion": null
+  },
+  {
+    "time": "2026-12-09T10:40:50.280567+07:00",
+    "method": "GET",
+    "path": "/documents/20/download",
+    "status": 200,
+    "bytes": 1516,
+    "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+    "fileVersion": null
+  },
+  {
+    "time": "2026-12-09T10:40:50.340398+07:00",
+    "method": "PUT",
+    "path": "/documents/20",
+    "status": 403,
+    "response": {
+      "timestamp": "2026-12-09T03:40:50.337504400Z",
+      "status": 403,
+      "errorCode": "FORBIDDEN",
+      "message": "Chỉ Teacher chủ lớp mới có quyền này",
+      "fieldErrors": null
+    }
+  },
+  {
+    "time": "2026-12-09T10:40:50.409632+07:00",
+    "method": "DELETE",
+    "path": "/documents/20",
+    "status": 403,
+    "response": {
+      "timestamp": "2026-12-09T03:40:50.407082600Z",
+      "status": 403,
+      "errorCode": "FORBIDDEN",
+      "message": "Chỉ Teacher chủ lớp mới có quyền này",
+      "fieldErrors": null
+    }
+  }
+]

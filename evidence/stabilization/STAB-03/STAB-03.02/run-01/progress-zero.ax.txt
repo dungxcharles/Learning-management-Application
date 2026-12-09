@@ -1,0 +1,74 @@
+Browser tab: 1, Title: "STAB03 File Layout — LearnClass", URL: "http://127.0.0.1:15174/classes/2/progress".
+0 AXWebArea STAB03 File Layout — LearnClass, URL: 127.0.0.1:15174/classes/2/progress
+	1 container root
+		2 container Sidebar navigation
+			65 link Description: LearnClass, Value: 127.0.0.1:15174/home
+			3 container
+				4 link Description: Home, Value: 127.0.0.1:15174/home
+				5 link Description: Classes, Value: 127.0.0.1:15174/classes
+				6 link Description: Documents, Value: 127.0.0.1:15174/documents
+				7 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				8 link Description: Results, Value: 127.0.0.1:15174/results
+			9 link Description: Profile, Value: 127.0.0.1:15174/profile
+			10 button Sign out
+		11 container
+			12 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			13 link Description: View profile, Value: 127.0.0.1:15174/profile
+		14 container
+			15 button Go back
+			16 heading STAB03 File Layout, Value: 1
+				17 text STAB03 File Layout
+			18 text Join Code: Y5HNER
+			19 button Copy code
+				20 image Copy code
+			21 button Edit Class
+			22 button Delete Class
+			23 tab group
+				24 tab (selectable, settable, boolean) Stream, Value: 0
+				25 tab (selectable, settable, boolean) Documents, Value: 0
+				26 tab (selectable, settable, boolean) Quizzes, Value: 0
+				27 tab (selectable, settable, boolean) Assignments, Value: 0
+				28 tab (selectable, settable, boolean) Members, Value: 0
+				29 tab (selected, settable, boolean) Progress, Value: 1
+			66 heading Learning Progress, Value: 1
+				67 text Learning Progress
+			68 text Track class performance, submission completion, and student scores.
+			69 tab group
+				70 tab (selectable, settable, boolean) Quizzes (0), Value: 0
+				71 tab (selected, settable, boolean) Assignments (3), Value: 1
+			72 text Select  Assignment :
+			73 pop up button (collapsed, settable) Select Assignment:, Value: STAB03 Grading Rules Checked, ID: progress-item-select, Secondary Actions: Expand
+				74 menu
+					75 (selected) STAB03 Grading Rules Checked
+					76 STAB03 Grading Rules
+					77 STAB03 Long Filename
+			78 text TO COMPLETE 1 COMPLETED 1 Graded: 1 / Submitted: 1 NOT COMPLETED 0 AVERAGE 0.00 HIGHEST 0.00 LOWEST 0.00
+			79 table
+				80 row
+					81 cell
+						82 text Student
+					83 cell
+						84 text Username
+					85 cell
+						86 text Status
+					87 cell
+						88 text Score
+					89 cell
+						90 text Feedback
+					91 cell
+						92 text Submitted At (GMT+7)
+				93 row
+					94 cell
+						95 text SS STAB04 Student
+					96 cell
+						97 text stab02_student_step04
+					98 cell
+						99 text Graded
+					100 cell
+						101 text 0.00
+					102 cell
+						103 text STAB03 zero
+					104 cell
+						105 text 08/12/2026 17:29
+
+The focused UI element is 29 tab (selected, settable, boolean) Progress, Value: 1

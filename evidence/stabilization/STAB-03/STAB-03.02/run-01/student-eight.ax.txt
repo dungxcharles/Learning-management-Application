@@ -1,0 +1,40 @@
+Browser tab: 1, Title: "STAB03 File Layout — LearnClass", URL: "http://127.0.0.1:15174/classes/2/assignments".
+1 AXWebArea STAB03 File Layout — LearnClass, URL: 127.0.0.1:15174/classes/2/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15174/home
+			5 container
+				6 link Description: Home, Value: 127.0.0.1:15174/home
+				7 link Description: Classes, Value: 127.0.0.1:15174/classes
+				8 link Description: Documents, Value: 127.0.0.1:15174/documents
+				9 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				10 link Description: Results, Value: 127.0.0.1:15174/results
+			11 link Description: Profile, Value: 127.0.0.1:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: 127.0.0.1:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB03 File Layout, Value: 1
+				19 text STAB03 File Layout
+			20 button Leave Class
+			21 tab group
+				22 tab (selectable, settable, boolean) Stream, Value: 0
+				23 tab (selectable, settable, boolean) Documents, Value: 0
+				24 tab (selectable, settable, boolean) Quizzes, Value: 0
+				25 tab (selected, settable, boolean) Assignments, Value: 1
+			26 button Go back
+			27 heading STAB03 Grading Rules Checked, Value: 1
+				28 text STAB03 Grading Rules Checked
+			29 text Graded Deadline :  08/12/2026 17:31 GMT+7
+			30 heading Instructions, Value: 3
+				31 text Instructions
+			32 text Isolated real API grading regression fixture. Score (0–10) :  8.00  / 10 Feedback :  STAB03 updated to8
+			33 heading My Submission, Value: 3
+				34 text My Submission
+			35 text STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf
+			36 button Help: Download, Description: Download STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf
+			37 text Submitted at :  08/12/2026 17:29 GMT+7 Grade received :  8
+
+The focused UI element is 1 AXWebArea STAB03 File Layout — LearnClass, URL: 127.0.0.1:15174/classes/2/assignments

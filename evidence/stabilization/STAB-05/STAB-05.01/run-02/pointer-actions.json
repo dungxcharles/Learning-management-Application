@@ -1,0 +1,135 @@
+[
+  {
+    "case": "many-top-1105",
+    "choice": "Download",
+    "documentId": 14,
+    "path": "C:\\Users\\loq\\Downloads\\STAB05_many_04.pdf",
+    "bytes": 1459,
+    "sha256": "fe8fe844e608a40bebdc6ba2b2d82634cf21b8eb4d0127c7dafb243b61f75cb4",
+    "expectedSha256": "fe8fe844e608a40bebdc6ba2b2d82634cf21b8eb4d0127c7dafb243b61f75cb4",
+    "passed": true
+  },
+  {
+    "case": "many-top-1105",
+    "choice": "Preview",
+    "documentId": 14,
+    "passed": true,
+    "scope": "Existing metadata/prototype preview only"
+  },
+  {
+    "case": "many-top-1105",
+    "choice": "Edit",
+    "documentId": 14,
+    "passed": true,
+    "scope": "Opened correct form; cancelled without changes"
+  },
+  {
+    "case": "many-top-1105",
+    "choice": "Delete",
+    "documentId": 14,
+    "passed": true,
+    "scope": "Opened confirmation and Cancel; no permanent deletion"
+  },
+  {
+    "case": "many-bottom-1105",
+    "choice": "Download",
+    "documentId": 11,
+    "bytes": 1459,
+    "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+    "expectedSha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+    "passed": true,
+    "method": "Browser download waiter and native AX click; helper hash import corrected after file saved"
+  },
+  {
+    "case": "many-bottom-1105",
+    "choice": "Preview",
+    "documentId": 11,
+    "time": "2026-12-08T16:46:44.039Z",
+    "passed": true,
+    "scope": "Metadata/prototype only"
+  },
+  {
+    "case": "many-bottom-1105",
+    "choice": "Edit",
+    "documentId": 11,
+    "time": "2026-12-08T16:46:45.928Z",
+    "passed": true,
+    "scope": "Correct form then Cancel"
+  },
+  {
+    "case": "many-bottom-1105",
+    "choice": "Delete",
+    "documentId": 11,
+    "time": "2026-12-08T16:46:47.492Z",
+    "passed": true,
+    "scope": "Confirmation then Cancel; no permanent deletion"
+  },
+  {
+    "case": "one-768",
+    "choice": "Download",
+    "documentId": 8,
+    "bytes": 1458,
+    "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "expectedSha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+    "passed": true,
+    "method": "Browser waiter/native AX click; hash completed outside old helper closure"
+  },
+  {
+    "case": "one-768",
+    "choice": "Preview",
+    "documentId": 8,
+    "time": "2026-12-08T16:48:24.090Z",
+    "passed": true,
+    "scope": "Metadata/prototype only"
+  },
+  {
+    "case": "one-768",
+    "choice": "Edit",
+    "documentId": 8,
+    "time": "2026-12-08T16:48:25.945Z",
+    "passed": true,
+    "scope": "Correct form then Cancel"
+  },
+  {
+    "case": "one-768",
+    "choice": "Delete",
+    "documentId": 8,
+    "time": "2026-12-08T16:48:27.031Z",
+    "passed": true,
+    "scope": "Confirmation then Cancel; no permanent deletion"
+  },
+  {
+    "case": "many-1920",
+    "choice": "Download",
+    "documentId": 11,
+    "time": "2026-12-08T16:49:09.998Z",
+    "bytes": 1459,
+    "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+    "expectedSha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+    "passed": true
+  },
+  {
+    "case": "many-1920",
+    "choice": "Preview",
+    "documentId": 11,
+    "time": "2026-12-08T16:49:16.274Z",
+    "passed": true,
+    "scope": "Metadata/prototype only"
+  },
+  {
+    "case": "many-1920",
+    "choice": "Edit",
+    "documentId": 11,
+    "time": "2026-12-08T16:49:17.825Z",
+    "passed": true,
+    "scope": "Correct form then Cancel"
+  },
+  {
+    "case": "many-1920",
+    "choice": "Delete",
+    "documentId": 11,
+    "time": "2026-12-08T16:49:20.028Z",
+    "passed": true,
+    "scope": "Confirmation then Cancel; no permanent deletion"
+  }
+]

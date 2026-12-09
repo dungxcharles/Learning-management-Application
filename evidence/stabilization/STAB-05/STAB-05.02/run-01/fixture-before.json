@@ -1,0 +1,243 @@
+{
+  "preparedAt": "2026-12-09T00:01:16.383536+07:00",
+  "step": "STAB-05.02",
+  "teacher": {
+    "id": 1,
+    "username": "stab02_teacher_a",
+    "displayName": "STAB02 Teacher A",
+    "role": "TEACHER",
+    "tokenVersion": 16,
+    "createdAt": "2026-12-07T15:01:56.765605Z"
+  },
+  "student": {
+    "id": 4,
+    "username": "stab02_student_step04",
+    "displayName": "STAB04 Student",
+    "role": "STUDENT",
+    "tokenVersion": 10,
+    "createdAt": "2026-12-08T03:14:21.364410Z"
+  },
+  "classes": [
+    {
+      "class": {
+        "id": 5,
+        "name": "STAB04 Regression Empty",
+        "description": "Regression fixture; empty Documents state.",
+        "joinCode": "XZYPK8",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T15:21:02.184433Z"
+      },
+      "documents": []
+    },
+    {
+      "class": {
+        "id": 6,
+        "name": "STAB05 Menu One",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "T1DK4U",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T15:45:15.812062Z"
+      },
+      "documents": [
+        {
+          "id": 8,
+          "classId": 6,
+          "title": "STAB05 One Document 01",
+          "description": "Menu fixture one, row01.",
+          "originalFileName": "STAB05_one_01.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1458,
+          "createdAt": "2026-12-08T15:45:15.949445Z",
+          "updatedAt": "2026-12-08T15:45:15.949445Z"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-09T00:01:11.815554+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 16,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T00:01:11.941247+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 10,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T00:01:11.952960+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 16,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:11.976998+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "status": 200,
+      "response": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 10,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:11.989984+07:00",
+      "method": "GET",
+      "path": "/classes/5",
+      "status": 200,
+      "response": {
+        "id": 5,
+        "name": "STAB04 Regression Empty",
+        "description": "Regression fixture; empty Documents state.",
+        "joinCode": "XZYPK8",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T15:21:02.184433Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.023198+07:00",
+      "method": "GET",
+      "path": "/classes/5/documents",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T17:01:12.020577200Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem tài liệu của lớp này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.086303+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 5,
+        "name": "STAB04 Regression Empty",
+        "description": "Regression fixture; empty Documents state.",
+        "joinCode": "XZYPK8",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:21:02.184433Z",
+        "joinedAt": "2026-12-08T17:01:12.042697600Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.104719+07:00",
+      "method": "GET",
+      "path": "/classes/5/documents",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-09T00:01:12.115225+07:00",
+      "method": "GET",
+      "path": "/classes/6",
+      "status": 200,
+      "response": {
+        "id": 6,
+        "name": "STAB05 Menu One",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "T1DK4U",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T15:45:15.812062Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.129373+07:00",
+      "method": "GET",
+      "path": "/classes/6/documents",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T17:01:12.128264600Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem tài liệu của lớp này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.147224+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 6,
+        "name": "STAB05 Menu One",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "T1DK4U",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:15.812062Z",
+        "joinedAt": "2026-12-08T17:01:12.140195Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:01:12.167537+07:00",
+      "method": "GET",
+      "path": "/classes/6/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 8,
+          "classId": 6,
+          "title": "STAB05 One Document 01",
+          "description": "Menu fixture one, row01.",
+          "originalFileName": "STAB05_one_01.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1458,
+          "createdAt": "2026-12-08T15:45:15.949445Z",
+          "updatedAt": "2026-12-08T15:45:15.949445Z"
+        }
+      ]
+    }
+  ],
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd",
+  "scope": "Fixture5 empty and6 with Document8 only; join Student4 to those QA classes if not already member. No user-owned data/session changed."
+}

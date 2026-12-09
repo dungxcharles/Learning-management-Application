@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-09T10:58:07.190407+07:00",
+  "http": [
+    {
+      "url": "http://localhost:15174/classes",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18080/api/v1/users/me",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:15174/api/v1/users/me",
+      "status": 401
+    }
+  ],
+  "listeners": [
+    {
+      "LocalPort": 18080,
+      "OwningProcess": 18512
+    },
+    {
+      "LocalPort": 15174,
+      "OwningProcess": 8996
+    }
+  ],
+  "container": "learnclass-postgres",
+  "health": "healthy",
+  "database": "learnclass_stab02_20261207",
+  "encoding": "UTF8",
+  "browser": "QA localhost tab2 closed after completed delete/reload capture; viewport had been reset. User127.0.0.1 tab untouched.",
+  "mutations": "Only approved Doc20 and its exact storage file deleted. No app code/schema/dependency/server changes, no stage/commit/push."
+}

@@ -1,0 +1,36 @@
+{
+  "originalAttempt": "verify_step04.py stopped at first Student PUT assertion before Student DELETE; no original event file saved. This diagnostic repeats that malformed request once.",
+  "repeatedStatus": 500,
+  "events": [
+    {
+      "time": "2026-12-09T10:40:22.465854+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 13,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T10:40:22.502514+07:00",
+      "method": "PUT",
+      "path": "/documents/20",
+      "status": 500,
+      "response": {
+        "timestamp": "2026-12-09T03:40:22.500626900Z",
+        "status": 500,
+        "errorCode": "INTERNAL_ERROR",
+        "message": "Lỗi hệ thống",
+        "fieldErrors": null
+      }
+    }
+  ],
+  "contract": "DocumentController.java line53 consumes multipart/form-data; harness incorrectly sent application/json. Application UI uses multipart.",
+  "acceptance": "Malformed request does not execute a valid permission test; preserve this diagnostic, correct harness only, then run genuine test. No product code changed."
+}

@@ -1,0 +1,56 @@
+Browser tab: 5, Title: "STAB05 Menu One — LearnClass", URL: "http://localhost:15174/classes/6/documents".
+1 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents
+	2 container
+		3 container root
+			4 container Sidebar navigation
+				5 link Description: LearnClass, Value: localhost:15174/home
+				6 container
+					7 link Description: Home, Value: localhost:15174/home
+					8 link Description: Classes, Value: localhost:15174/classes
+					9 link Description: Documents, Value: localhost:15174/documents
+					10 link Description: Quizzes, Value: localhost:15174/quizzes
+					11 link Description: Results, Value: localhost:15174/results
+				12 link Description: Profile, Value: localhost:15174/profile
+				13 button Sign out
+			14 container
+				15 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+				16 link Description: View profile, Value: localhost:15174/profile
+			17 container
+				18 button Go back
+				19 heading STAB05 Menu One, Value: 1
+					20 text STAB05 Menu One
+				21 button Leave Class
+				22 tab group
+					23 tab (selectable, settable, boolean) Stream, Value: 0
+					24 tab (selected, settable, boolean) Documents, Value: 1
+					25 tab (selectable, settable, boolean) Quizzes, Value: 0
+					26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 table
+					28 row
+						29 cell
+							30 text Name
+						31 cell
+							32 text Date posted
+						33 cell
+							34 text Size
+						35 cell Actions
+							36 text Actions
+					37 row
+						38 cell
+							39 text STAB05 One Document 01
+							40 text Menu fixture one, row01.
+							41 button STAB05_one_01.pdf · PDF, Help: STAB05_one_01.pdf
+								42 text STAB05_one_01.pdf
+								43 text  · 
+								44 text PDF
+						45 cell
+							46 text Dec 8, 2026
+						47 cell
+							48 text 1.4 KB
+						49 cell
+							50 pop up button (expanded) Description: Document options, Secondary Actions: Collapse
+		51 menu Document actions
+			52 Download
+			53 Preview
+
+The focused UI element is 53 Preview

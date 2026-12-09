@@ -1,0 +1,50 @@
+{
+  "validatedAt": "2026-12-08T21:29:04.700231+07:00",
+  "gate": "GATE-STAB-04-01",
+  "result": "Đạt",
+  "docxSha256": "367949d5fef9c741a05beb6db38b9638176d52cf5cc9bc70c7a41246ab196228",
+  "pagesInspected": 3,
+  "pageCount": 3,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.01\\run-01\\report.docx",
+    "docxSha256": "367949d5fef9c741a05beb6db38b9638176d52cf5cc9bc70c7a41246ab196228",
+    "pdf": "C:\\LMS-SE\\.tools\\stab04\\step01\\render-pdf\\report.pdf",
+    "pdfSha256": "4d296c5f09085a307a3ea9eedf5ae02d097432e568e10d26b728816ac8306471",
+    "pageCount": 3,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step01\\render\\page-1.png",
+        "sha256": "5d16ddf692b43be6e3d12d899f9bf0976d8220cddaece0a825fda31fabf20c80"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step01\\render\\page-2.png",
+        "sha256": "87bccb0b5f8069664b1b36174eb754fb8a81239e60f9b7fce533b9bbb69e94c7"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step01\\render\\page-3.png",
+        "sha256": "253097e9130a48a715110e877f67a65a52bc35f69dcb2c5e35bd1cb491cc7928"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sixSections": true,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 2,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, images, captions, table columns, footer and conclusion readable; no clipped text or overlap.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "linksVerified": 6,
+  "toolDiagnostics": "Initial rasterizer adapter returned a string instead of the expected tuple; corrected the adapter and rasterized the already-converted final DOCX/PDF successfully. No product test failure or desktop use."
+}

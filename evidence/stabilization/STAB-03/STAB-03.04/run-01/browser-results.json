@@ -1,0 +1,22 @@
+{
+  "gate": "GATE-STAB-03-04",
+  "result": "Đạt",
+  "legacyFEAS02Cases": {
+    "01": "Before deadline locked, reused step02 by exact source/build hash",
+    "02": "10.5/7.555 rejected,8.5 saves from Submitted toGraded, fresh browser",
+    "03": "Graded8.5 to0.00 saves, fresh browser"
+  },
+  "UI07": "Fresh geometry3/3 and EnterV2 bytes; complete mouse/Enter6/6 retained step01, identical service/source",
+  "UI08": "Fresh0to8 Teacher/Student/Progress; fresh invalid400 and Student/otherTeacher403; before-deadline retained step02 same hash",
+  "UI09": "Real pending/stale/missing/validation step03 retained on exact same source/build; fresh stale409 and restored file200 at final API",
+  "reusedStepSourceBuildMatch": {
+    "STAB-03.01": true,
+    "STAB-03.02": true,
+    "STAB-03.03": true
+  },
+  "currentV2BytesMatch": true,
+  "allViewportOverridesReset": true,
+  "browserFinalState": "TeacherA, class2, Submissions assignment5; current grade8, download-first gate after remount",
+  "captureLimitation": "Initial rapid1920 request remained1105; raw layout-1920 and layout-1920-settled preserved but excluded from acceptance. Explicit viewport reapply and layout-1920-confirmed prove actual1920.",
+  "externalChanges": "User confirmed own concurrent app testing; new User/Class/Assignment and User3 tokenVersion2to3 preserved, original identity/password/data match after session-only comparison."
+}

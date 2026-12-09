@@ -1,0 +1,247 @@
+{
+  "gate": "GATE-STAB-05-02",
+  "result": "Đạt",
+  "passed": 13,
+  "total": 13,
+  "newPassed": 4,
+  "reusedPassed": 9,
+  "observations": [
+    {
+      "case": "teacher-tab-trigger",
+      "passed": true,
+      "tabs": 23,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "teacher-enter-open",
+      "passed": true
+    },
+    {
+      "case": "teacher-arrow-wrap",
+      "actual": [
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Delete"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        }
+      ],
+      "expected": [
+        "Download",
+        "Preview",
+        "Download",
+        "Delete",
+        "Download"
+      ],
+      "passed": true
+    },
+    {
+      "case": "teacher-escape-focus",
+      "passed": true,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "teacher-enter-preview",
+      "passed": true,
+      "scope": "Prototype metadata only"
+    },
+    {
+      "case": "student-tab-trigger",
+      "passed": true,
+      "tabs": 18,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "student-enter-open-rights",
+      "passed": true,
+      "items": "Download\nPreview",
+      "uploadControls": 0,
+      "studentId": 4
+    },
+    {
+      "case": "student-arrow-wrap",
+      "actual": [
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        }
+      ],
+      "expected": [
+        "Download",
+        "Preview",
+        "Download",
+        "Preview"
+      ],
+      "passed": true
+    },
+    {
+      "case": "student-escape-focus",
+      "passed": true,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "student-enter-preview",
+      "time": "2026-12-08T17:13:21.008Z",
+      "documentId": 8,
+      "focusBeforeEnter": {
+        "expanded": null,
+        "label": null,
+        "role": "menuitem",
+        "tag": "BUTTON",
+        "text": "Preview"
+      },
+      "passed": true,
+      "closedByEscape": true,
+      "scope": "Existing metadata/prototype preview only; no full PDF rendering acceptance"
+    },
+    {
+      "case": "student-enter-download",
+      "time": "2026-12-08T17:14:08.205Z",
+      "documentId": 8,
+      "focusBeforeEnter": {
+        "expanded": null,
+        "label": null,
+        "role": "menuitem",
+        "tag": "BUTTON",
+        "text": "Download"
+      },
+      "bytes": 1458,
+      "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+      "expectedSha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+      "passed": true,
+      "method": "Real keyboard Return with concurrent browser download waiter"
+    },
+    {
+      "case": "student-empty-no-orphan",
+      "time": "2026-12-08T17:14:27.691Z",
+      "classId": 5,
+      "passed": true,
+      "counts": {
+        "loading": false,
+        "menu": 0,
+        "options": 0
+      },
+      "readiness": "Explicit Empty visible wait after SPA navigation and after reload"
+    },
+    {
+      "case": "teacher-empty-no-orphan",
+      "time": "2026-12-08T17:14:51.989Z",
+      "classId": 5,
+      "passed": true,
+      "counts": {
+        "loading": false,
+        "menu": 0,
+        "options": 0
+      },
+      "readiness": "Explicit Empty visible wait after SPA navigation and reload"
+    }
+  ],
+  "oldFailedAssertionPreserved": "../run-01/browser-results.json",
+  "sourceBuildUnchanged": true,
+  "fixtureUnchanged": true,
+  "scope": "UI05 keyboard/menu rights/Empty only; full task regression05.04 still pending."
+}

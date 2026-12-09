@@ -1,0 +1,641 @@
+{
+  "classes": {
+    "one": {
+      "class": {
+        "id": 6,
+        "name": "STAB05 Menu One",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "T1DK4U",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:15.812061700Z"
+      },
+      "documents": [
+        {
+          "document": {
+            "id": 8,
+            "classId": 6,
+            "title": "STAB05 One Document 01",
+            "description": "Menu fixture one, row01.",
+            "originalFileName": "STAB05_one_01.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1458,
+            "createdAt": "2026-12-08T15:45:15.949445Z",
+            "updatedAt": "2026-12-08T15:45:15.949445Z"
+          },
+          "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+          "bytes": 1458,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_one_01.pdf"
+        }
+      ]
+    },
+    "two": {
+      "class": {
+        "id": 7,
+        "name": "STAB05 Menu Two",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "012C3V",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:15.987585500Z"
+      },
+      "documents": [
+        {
+          "document": {
+            "id": 9,
+            "classId": 7,
+            "title": "STAB05 Two Document 01",
+            "description": "Menu fixture two, row01.",
+            "originalFileName": "STAB05_two_01.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1458,
+            "createdAt": "2026-12-08T15:45:16.120751100Z",
+            "updatedAt": "2026-12-08T15:45:16.120751100Z"
+          },
+          "sha256": "7daa19233cda462f14b022afe14e7a31b3f33b1bc8cc2529436b9683203f0b1c",
+          "bytes": 1458,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_two_01.pdf"
+        },
+        {
+          "document": {
+            "id": 10,
+            "classId": 7,
+            "title": "STAB05 Two Document 02",
+            "description": "Menu fixture two, row02.",
+            "originalFileName": "STAB05_two_02.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1458,
+            "createdAt": "2026-12-08T15:45:16.261617900Z",
+            "updatedAt": "2026-12-08T15:45:16.261617900Z"
+          },
+          "sha256": "c60de76bbb8664e12079a04a66a6827fae08289f02dceb1b7cdc34d3e5edda3b",
+          "bytes": 1458,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_two_02.pdf"
+        }
+      ]
+    },
+    "many": {
+      "class": {
+        "id": 8,
+        "name": "STAB05 Menu Many",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "LFLVJL",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:16.319390300Z"
+      },
+      "documents": [
+        {
+          "document": {
+            "id": 11,
+            "classId": 8,
+            "title": "STAB05 Many Document 01",
+            "description": "Menu fixture many, row01.",
+            "originalFileName": "STAB05_many_01.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:16.437594200Z",
+            "updatedAt": "2026-12-08T15:45:16.437594200Z"
+          },
+          "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_01.pdf"
+        },
+        {
+          "document": {
+            "id": 12,
+            "classId": 8,
+            "title": "STAB05 Many Document 02",
+            "description": "Menu fixture many, row02.",
+            "originalFileName": "STAB05_many_02.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:16.577116600Z",
+            "updatedAt": "2026-12-08T15:45:16.577116600Z"
+          },
+          "sha256": "78fa85544657e45bd3bbbb43ac07ec9802597dde542bb5127f83357a8b2edd90",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_02.pdf"
+        },
+        {
+          "document": {
+            "id": 13,
+            "classId": 8,
+            "title": "STAB05 Many Document 03",
+            "description": "Menu fixture many, row03.",
+            "originalFileName": "STAB05_many_03.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:16.703742100Z",
+            "updatedAt": "2026-12-08T15:45:16.703742100Z"
+          },
+          "sha256": "80887147e49bf86f9f2a70a5581a6b2e17e47fbeb1cd20d098c73efff8a3de87",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_03.pdf"
+        },
+        {
+          "document": {
+            "id": 14,
+            "classId": 8,
+            "title": "STAB05 Many Document 04",
+            "description": "Menu fixture many, row04.",
+            "originalFileName": "STAB05_many_04.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:16.814384300Z",
+            "updatedAt": "2026-12-08T15:45:16.814384300Z"
+          },
+          "sha256": "fe8fe844e608a40bebdc6ba2b2d82634cf21b8eb4d0127c7dafb243b61f75cb4",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_04.pdf"
+        },
+        {
+          "document": {
+            "id": 15,
+            "classId": 8,
+            "title": "STAB05 Many Document 05",
+            "description": "Menu fixture many, row05.",
+            "originalFileName": "STAB05_many_05.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:16.950984500Z",
+            "updatedAt": "2026-12-08T15:45:16.950984500Z"
+          },
+          "sha256": "06330bbcfe16efd252325d1712e2ffe21391173862de59a375f79feab1e3b8ca",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_05.pdf"
+        },
+        {
+          "document": {
+            "id": 16,
+            "classId": 8,
+            "title": "STAB05 Many Document 06",
+            "description": "Menu fixture many, row06.",
+            "originalFileName": "STAB05_many_06.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:17.068556300Z",
+            "updatedAt": "2026-12-08T15:45:17.068556300Z"
+          },
+          "sha256": "735edc9aa46658fcf405b65400b353076225815851809c18ff57f88742da3403",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_06.pdf"
+        },
+        {
+          "document": {
+            "id": 17,
+            "classId": 8,
+            "title": "STAB05 Many Document 07",
+            "description": "Menu fixture many, row07.",
+            "originalFileName": "STAB05_many_07.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:17.198850900Z",
+            "updatedAt": "2026-12-08T15:45:17.198850900Z"
+          },
+          "sha256": "cd2eaf49ba3c966b7c755625c077e64fc08a245da4503daeb5b158f9994f3f84",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_07.pdf"
+        },
+        {
+          "document": {
+            "id": 18,
+            "classId": 8,
+            "title": "STAB05 Many Document 08",
+            "description": "Menu fixture many, row08.",
+            "originalFileName": "STAB05_many_08.pdf",
+            "fileType": "PDF",
+            "contentType": "application/pdf",
+            "fileSize": 1459,
+            "createdAt": "2026-12-08T15:45:17.328710800Z",
+            "updatedAt": "2026-12-08T15:45:17.328710800Z"
+          },
+          "sha256": "585e9b6f561bcabdcbdd60c98b1aeca3bc0ec8e41b334324153435ef4c16a403",
+          "bytes": 1459,
+          "filePath": "C:\\LMS-SE\\.tools\\stab05\\STAB05_many_08.pdf"
+        }
+      ]
+    }
+  },
+  "events": [
+    {
+      "time": "2026-12-08T22:45:15.790126+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 16,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:45:15.826443+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 6,
+        "name": "STAB05 Menu One",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "T1DK4U",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:15.812061700Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:15.957137+07:00",
+      "method": "POST",
+      "path": "/classes/6/documents",
+      "status": 201,
+      "response": {
+        "id": 8,
+        "classId": 6,
+        "title": "STAB05 One Document 01",
+        "description": "Menu fixture one, row01.",
+        "originalFileName": "STAB05_one_01.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1458,
+        "createdAt": "2026-12-08T15:45:15.949445Z",
+        "updatedAt": "2026-12-08T15:45:15.949445Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:15.976073+07:00",
+      "method": "GET",
+      "path": "/classes/6/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 8,
+          "classId": 6,
+          "title": "STAB05 One Document 01",
+          "description": "Menu fixture one, row01.",
+          "originalFileName": "STAB05_one_01.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1458,
+          "createdAt": "2026-12-08T15:45:15.949445Z",
+          "updatedAt": "2026-12-08T15:45:15.949445Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T22:45:15.999838+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 7,
+        "name": "STAB05 Menu Two",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "012C3V",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:15.987585500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.136479+07:00",
+      "method": "POST",
+      "path": "/classes/7/documents",
+      "status": 201,
+      "response": {
+        "id": 9,
+        "classId": 7,
+        "title": "STAB05 Two Document 01",
+        "description": "Menu fixture two, row01.",
+        "originalFileName": "STAB05_two_01.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1458,
+        "createdAt": "2026-12-08T15:45:16.120751100Z",
+        "updatedAt": "2026-12-08T15:45:16.120751100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.274886+07:00",
+      "method": "POST",
+      "path": "/classes/7/documents",
+      "status": 201,
+      "response": {
+        "id": 10,
+        "classId": 7,
+        "title": "STAB05 Two Document 02",
+        "description": "Menu fixture two, row02.",
+        "originalFileName": "STAB05_two_02.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1458,
+        "createdAt": "2026-12-08T15:45:16.261617900Z",
+        "updatedAt": "2026-12-08T15:45:16.261617900Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.302381+07:00",
+      "method": "GET",
+      "path": "/classes/7/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 10,
+          "classId": 7,
+          "title": "STAB05 Two Document 02",
+          "description": "Menu fixture two, row02.",
+          "originalFileName": "STAB05_two_02.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1458,
+          "createdAt": "2026-12-08T15:45:16.261618Z",
+          "updatedAt": "2026-12-08T15:45:16.261618Z"
+        },
+        {
+          "id": 9,
+          "classId": 7,
+          "title": "STAB05 Two Document 01",
+          "description": "Menu fixture two, row01.",
+          "originalFileName": "STAB05_two_01.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1458,
+          "createdAt": "2026-12-08T15:45:16.120751Z",
+          "updatedAt": "2026-12-08T15:45:16.120751Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T22:45:16.327527+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 8,
+        "name": "STAB05 Menu Many",
+        "description": "Isolated menu layout fixture, STAB-05.01.",
+        "joinCode": "LFLVJL",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T15:45:16.319390300Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.452318+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 11,
+        "classId": 8,
+        "title": "STAB05 Many Document 01",
+        "description": "Menu fixture many, row01.",
+        "originalFileName": "STAB05_many_01.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:16.437594200Z",
+        "updatedAt": "2026-12-08T15:45:16.437594200Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.596156+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 12,
+        "classId": 8,
+        "title": "STAB05 Many Document 02",
+        "description": "Menu fixture many, row02.",
+        "originalFileName": "STAB05_many_02.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:16.577116600Z",
+        "updatedAt": "2026-12-08T15:45:16.577116600Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.716756+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 13,
+        "classId": 8,
+        "title": "STAB05 Many Document 03",
+        "description": "Menu fixture many, row03.",
+        "originalFileName": "STAB05_many_03.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:16.703742100Z",
+        "updatedAt": "2026-12-08T15:45:16.703742100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.830472+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 14,
+        "classId": 8,
+        "title": "STAB05 Many Document 04",
+        "description": "Menu fixture many, row04.",
+        "originalFileName": "STAB05_many_04.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:16.814384300Z",
+        "updatedAt": "2026-12-08T15:45:16.814384300Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:16.965531+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 15,
+        "classId": 8,
+        "title": "STAB05 Many Document 05",
+        "description": "Menu fixture many, row05.",
+        "originalFileName": "STAB05_many_05.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:16.950984500Z",
+        "updatedAt": "2026-12-08T15:45:16.950984500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:17.082573+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 16,
+        "classId": 8,
+        "title": "STAB05 Many Document 06",
+        "description": "Menu fixture many, row06.",
+        "originalFileName": "STAB05_many_06.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:17.068556300Z",
+        "updatedAt": "2026-12-08T15:45:17.068556300Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:17.217459+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 17,
+        "classId": 8,
+        "title": "STAB05 Many Document 07",
+        "description": "Menu fixture many, row07.",
+        "originalFileName": "STAB05_many_07.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:17.198850900Z",
+        "updatedAt": "2026-12-08T15:45:17.198850900Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:17.337362+07:00",
+      "method": "POST",
+      "path": "/classes/8/documents",
+      "status": 201,
+      "response": {
+        "id": 18,
+        "classId": 8,
+        "title": "STAB05 Many Document 08",
+        "description": "Menu fixture many, row08.",
+        "originalFileName": "STAB05_many_08.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1459,
+        "createdAt": "2026-12-08T15:45:17.328710800Z",
+        "updatedAt": "2026-12-08T15:45:17.328710800Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:45:17.360172+07:00",
+      "method": "GET",
+      "path": "/classes/8/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 18,
+          "classId": 8,
+          "title": "STAB05 Many Document 08",
+          "description": "Menu fixture many, row08.",
+          "originalFileName": "STAB05_many_08.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:17.328711Z",
+          "updatedAt": "2026-12-08T15:45:17.328711Z"
+        },
+        {
+          "id": 17,
+          "classId": 8,
+          "title": "STAB05 Many Document 07",
+          "description": "Menu fixture many, row07.",
+          "originalFileName": "STAB05_many_07.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:17.198851Z",
+          "updatedAt": "2026-12-08T15:45:17.198851Z"
+        },
+        {
+          "id": 16,
+          "classId": 8,
+          "title": "STAB05 Many Document 06",
+          "description": "Menu fixture many, row06.",
+          "originalFileName": "STAB05_many_06.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:17.068556Z",
+          "updatedAt": "2026-12-08T15:45:17.068556Z"
+        },
+        {
+          "id": 15,
+          "classId": 8,
+          "title": "STAB05 Many Document 05",
+          "description": "Menu fixture many, row05.",
+          "originalFileName": "STAB05_many_05.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:16.950985Z",
+          "updatedAt": "2026-12-08T15:45:16.950985Z"
+        },
+        {
+          "id": 14,
+          "classId": 8,
+          "title": "STAB05 Many Document 04",
+          "description": "Menu fixture many, row04.",
+          "originalFileName": "STAB05_many_04.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:16.814384Z",
+          "updatedAt": "2026-12-08T15:45:16.814384Z"
+        },
+        {
+          "id": 13,
+          "classId": 8,
+          "title": "STAB05 Many Document 03",
+          "description": "Menu fixture many, row03.",
+          "originalFileName": "STAB05_many_03.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:16.703742Z",
+          "updatedAt": "2026-12-08T15:45:16.703742Z"
+        },
+        {
+          "id": 12,
+          "classId": 8,
+          "title": "STAB05 Many Document 02",
+          "description": "Menu fixture many, row02.",
+          "originalFileName": "STAB05_many_02.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:16.577117Z",
+          "updatedAt": "2026-12-08T15:45:16.577117Z"
+        },
+        {
+          "id": 11,
+          "classId": 8,
+          "title": "STAB05 Many Document 01",
+          "description": "Menu fixture many, row01.",
+          "originalFileName": "STAB05_many_01.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1459,
+          "createdAt": "2026-12-08T15:45:16.437594Z",
+          "updatedAt": "2026-12-08T15:45:16.437594Z"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-08T22:45:17.360172+07:00"
+}

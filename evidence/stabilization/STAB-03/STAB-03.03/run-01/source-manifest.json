@@ -1,0 +1,26 @@
+{
+  "time": "08/12/2026 17:48 UTC+07:00",
+  "step": "STAB-03.03",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": "0f78ff67dc457d5b3b8427635467c4daba8b8bd301b99d3f61c19b94b06291bc",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/index.css": "712b725978312ded52481e0e367b827e4ddb4103710bd67602f79234d9b8a448"
+  },
+  "build": "frontend/dist/assets/index-BLhDGlCD.js",
+  "buildSha256": "584efdc4de1ed5c805ffb6853d91b9c68abe95635ff5b4703e1655af9de63386",
+  "images": {
+    "after-stale-blocked.jpg": "75989df0d093fb391bfb441a8f013f83c0324519c133048abfcfa6866ee50761",
+    "after-v2-download.jpg": "e32070aaf516cc8a6a2a3148e7645a967e6471fdb2938bf88c77ac48b87106dd",
+    "before-missing-file.jpg": "8b268656519938d30a7a5c3314ddfd79c146012803d605d2faa22b841e565f0e",
+    "before-v1-opened.jpg": "d67ab88244ec50bd1acb95d347c0086a969f8bd787c5a046db32c9a5241c8872",
+    "missing-file-error.jpg": "c577a0eeaf9b525bb956881322ad24fc2b4afa02e28c5d413d614e154dd28843",
+    "missing-file-restored.jpg": "3c243181be6e72deb2a2393bcf237a2c1703ec712144622f41696d9b0b5595a8",
+    "no-submission-blocked.jpg": "6fd8121c6085e11dfe1e1f1bb885a0ee24d0a57b65bf484854f08ef3eff121c8",
+    "pending-after-deadline.jpg": "bb4b8399964d8f9fa64cba3d2f10dd490f808be78c2a413787b629b47529282a",
+    "pending-before-deadline.jpg": "bb4b8399964d8f9fa64cba3d2f10dd490f808be78c2a413787b629b47529282a",
+    "validation-readable.jpg": "503ea960d44f875b43ddc20914c6bcfd3658b943b05b7515c7134e85fb9af7e7"
+  },
+  "docxSha256": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5"
+}

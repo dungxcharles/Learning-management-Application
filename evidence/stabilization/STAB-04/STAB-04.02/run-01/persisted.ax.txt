@@ -1,0 +1,12 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 39-55, 63-89, 93-95
++			4 link Description: LearnClass, Value: localhost:15174/home
+~						36 button
+~						38 pop up button (collapsed) Secondary Actions: Expand
++				39 row
++					40 cell
++						41 button
++					42 cell
++						43 pop up button (collapsed) Secondary Actions: Expand
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/documents

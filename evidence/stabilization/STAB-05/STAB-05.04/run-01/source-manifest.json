@@ -1,0 +1,53 @@
+{
+  "time": "09/12/2026 10:46 UTC+07:00",
+  "step": "STAB-05.04",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "f17e3ada992af266424cae09d8f33c094734c5baec8d9dbb80d348466eef9f1a",
+    "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+    "frontend/src/styles/classNames.css": "fcb1039265bf30f570231f08a3d2f1e542f95db307b3ba597682a59c94bcaee0",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e"
+  },
+  "build": "frontend/dist/assets/index-DL83YDnY.js",
+  "buildSha256": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+  "images": {
+    "many-1920-menu.jpg": "ba70979f684389165b116a982fc6e16caf9cb1b77c96552fd63b78b8e9555ce4",
+    "many-bottom-1105-menu.jpg": "9bdf906b4b89584a5643224faa6ed21987da43d4b06948acf8ebd9f3007156d3",
+    "many-top-1105-menu.jpg": "9e3bd5f8debe55a51cdf2dc50701cb87f434f67247111f48e13821ff38ba36fc",
+    "one-1105-menu.jpg": "8dfae857bb15347aafa58c2f568a435e28945e8208f942065b033ccf35103e7f",
+    "one-768-menu.jpg": "3fd67aee369bf4da02fe5299414cbeeba1fc429d1744395532051b55f1338b53",
+    "scroll-6-up.jpg": "f5d168e96c49aa0cd765871397280b01aba241978103c855d8ab9fcaf7bbc0d6",
+    "scroll-7-up.jpg": "fde16f86a07e66241bc55400519023e48e915bd13e2cec9e0ca3b8adb83c9182",
+    "scroll-8-down.jpg": "ffe5ed34c73024afadc1253952d2715aa46ed69ee9228be3baaf7ead317a5cff",
+    "scroll-8-up.jpg": "528383f068f16bd7fd7897d1122297ef4c2ea52c2e89d1af06ff2ca3798d3e20",
+    "student-empty-after-reload.jpg": "a7e66fc130a5da991b0da090fcda482d42cecf6785859f08755d382b80ca5f96",
+    "student-empty-before.jpg": "a7e66fc130a5da991b0da090fcda482d42cecf6785859f08755d382b80ca5f96",
+    "student-keyboard-preview.jpg": "d2a38d81d3d54fbd63549e30851ee87b643b14d63098e79688318a91bcad7448",
+    "student-new-document-after-reload.jpg": "c99f4dcacf54f39bd8288a6e2053878ec85e6756ae25359430ae7096fa219873",
+    "student-new-document-menu.jpg": "24a1661368013d61041eed9576534327d13539c1faa9424ff4c1e6fd53be0960",
+    "teacher-before-upload.jpg": "2681e91d2a6dac4ee549928ed4d29a72ea41a05a9bfdd6609ffd2e4551f268ed",
+    "teacher-delete-confirm-pending.jpg": "685cf5c8febc406b37c43c79ed7aa52bad21f7a39a9ce68df23c04b02e1d2c67",
+    "teacher-edited-after-reload.jpg": "131773d20db22a6b021a38b85b4794d2d58f8f5e032a0c498df75c888e8a9181",
+    "teacher-empty-final.jpg": "35d55462da4220e9970281565ade7fef732a3e6f2ec2e88a6380373301a75fda",
+    "teacher-invalid-extension-after-valid.jpg": "85341d8277077c52d382fb501634a7ff551d91577bf3c942041fee753becd821",
+    "teacher-invalid-extension.jpg": "cbb165eda9342f93df071a9e1fcc2c4ddd93ab2373f0cbaff6867c7370c93789",
+    "teacher-invalid-size-after-valid.jpg": "0722b628390ba30521fd79de627af8590ce431560830dee3eb1405a993b4039a",
+    "teacher-invalid-size.jpg": "91206cb24f3b8cf74927c3d3eb8d247f510f5a8c6b06e728991ab6ac8f0b36b1",
+    "teacher-keyboard-preview.jpg": "d3358437195cf5cb766a7721c4d7ac1d3b8e9a1ae9d5aea814844a3b42d603d2",
+    "teacher-menu-before-edit.jpg": "45ed3fe526fb4ce270a7bdd22ae9edd5b45d8e9c05d0913999865211deed25a4",
+    "teacher-preview.jpg": "9318d41c3edeeeadbc860b91a6a28a7c87e334c608b5ae488288c7ce148d6620",
+    "teacher-valid-upload.jpg": "0d99f0e6ef5215d991c6a64419fcee2f790fd681be9ec04479560fbdc686cde9",
+    "two-1105-menu.jpg": "6249db1d525e879ca57bf333f399538ef930aa8aa926f79781eb46436c34784d"
+  },
+  "docxSha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+  "buildAssets": {
+    "frontend/dist/index.html": "c5ca3a0a4a032f8d4379ad9dd2fae8e368aaf8b611a79c2670b793dfbee0ad04",
+    "frontend/dist/assets/index-DL83YDnY.js": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+    "frontend/dist/assets/index-MHvOyhEy.css": "9e0731d66eff66018e1a23d3a071d4105449b7dda2da2055a970414bc34c5514"
+  }
+}

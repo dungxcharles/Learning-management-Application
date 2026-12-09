@@ -1,0 +1,46 @@
+{
+  "gate": "GATE-STAB-03-04",
+  "sourceMatchesSteps01to03": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": true,
+    "frontend/src/services/assignmentService.js": true,
+    "frontend/src/styles/app.css": true,
+    "frontend/src/index.css": true
+  },
+  "selectedChecks": [
+    "Fresh progress6 and all frontend64 tests",
+    "Fresh build",
+    "Browser current-file download,grade0then8,Student/Progress",
+    "Browser geometry768/1105/1920",
+    "Reuse UI-08 deadline/invalid/rights and UI-09 realpending/stale/missing from steps02/03 only with unchanged source/build evidence",
+    "Final API/DB/resource integrity and reports hash/link/secret checks"
+  ],
+  "reuseReason": "Steps02/03 were executed minutes earlier against exactly these component/service/CSS hashes; no source changes after step01.",
+  "selectedLegacyFECaseValues": {
+    "TC-FE-AS-02-02": {
+      "invalid": [
+        10.5,
+        7.555
+      ],
+      "valid": 8.5,
+      "fixture": "assignment5/submission4 previously Submitted"
+    },
+    "TC-FE-AS-02-03": {
+      "gradedToZero": 0
+    },
+    "UI-08": {
+      "zeroThenEight": [
+        0,
+        8
+      ],
+      "apiInvalid": [
+        -1,
+        10.01,
+        7.125
+      ],
+      "unauthorizedRoles": [
+        "STUDENT",
+        "otherTEACHER"
+      ]
+    }
+  }
+}

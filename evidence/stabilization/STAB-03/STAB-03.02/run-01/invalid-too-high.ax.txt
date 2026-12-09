@@ -1,0 +1,69 @@
+Browser tab: 1, Title: "STAB03 File Layout — LearnClass", URL: "http://127.0.0.1:15174/classes/2/assignments".
+1 AXWebArea STAB03 File Layout — LearnClass, URL: 127.0.0.1:15174/classes/2/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15174/home
+			5 container
+				6 link Description: Home, Value: 127.0.0.1:15174/home
+				7 link Description: Classes, Value: 127.0.0.1:15174/classes
+				8 link Description: Documents, Value: 127.0.0.1:15174/documents
+				9 link Description: Quizzes, Value: 127.0.0.1:15174/quizzes
+				10 link Description: Results, Value: 127.0.0.1:15174/results
+			11 link Description: Profile, Value: 127.0.0.1:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: 127.0.0.1:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB03 File Layout, Value: 1
+				19 text STAB03 File Layout
+			20 text Join Code: Y5HNER
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selectable, settable, boolean) Documents, Value: 0
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selected, settable, boolean) Assignments, Value: 1
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 button Go back
+			33 heading Submissions: STAB03 Grading Rules Checked, Value: 1
+				34 text Submissions: STAB03 Grading Rules Checked
+			35 text Deadline: 08/12/2026, 17:31 GMT+7
+			36 table
+				37 row
+					38 cell
+						39 text Student
+					40 cell
+						41 text Status
+					42 cell
+						43 text File
+					44 cell
+						45 text Submitted at
+					46 cell
+						47 text Score (0–10)
+					48 cell
+						49 text Feedback
+				50 row
+					51 cell
+						52 text STAB04 Student
+						53 text stab02_student_step04
+					54 cell
+						55 text Graded
+					56 cell
+						57 button Download STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf
+					58 cell
+						59 text 08/12/2026, 17:29 GMT+7
+					60 cell
+						61 text field (settable) Description: Score (0–10) STAB04 Student, Value: 10.01
+					62 cell
+						63 text entry area (settable) Description: Feedback STAB04 Student, Value: STAB03 zero
+					64 cell
+						65 button Save Grade
+						66 text Enter a score from 0 to 10 with at most two decimal places.
+
+The focused UI element is 65 button Save Grade

@@ -1,0 +1,32 @@
+{
+  "time": "08/12/2026 23:32 UTC+07:00",
+  "step": "STAB-05.01",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd",
+  "images": {
+    "after-many-1920.jpg": "3822a8707c632547062bc5df13e227cef6a3b8996751c2f9b1012929f1a14c75",
+    "after-many-bottom-1105.jpg": "28ed36cf45945d1e32ce14ebd43e8bbdd54589e252d96ee4e95c854d1b69d74d",
+    "after-many-top-1105.jpg": "8cd34dd9fe022454dc27a333335450c07511af6d700f95c33eb4a93a1871e3fb",
+    "after-one-1105.jpg": "cfb804daa72ba397d993373fa96aeb716d5720c268e46cbd2e6e9271d011aef0",
+    "after-one-768.jpg": "3fd67aee369bf4da02fe5299414cbeeba1fc429d1744395532051b55f1338b53",
+    "after-two-1105.jpg": "18ecd9439c472319200f6dfca64a9557b462ea44b97aeac9c3bc707093b10e86",
+    "before-many-1920.jpg": "1ff163abc8b7a75901e54fc59f78385585bf3bc9f1cdfd5c803cee2627cd67f2",
+    "before-many-bottom-1105.jpg": "c4f4d8c3ab1ddc51dfcd9ffde59ad63acc0106bdfe04af969e2b358c94010580",
+    "before-many-middle-1105.jpg": "d6a0d8f29ca66478e19445072ef0261b3518ac93449b379fdb5b165874075900",
+    "before-many-top-1105.jpg": "37fc8bce5221ebd3cbce6ee1a140ad8d3d6757a4961442b66895cd1e35793ce6",
+    "before-one-1105.jpg": "11bd0c47ca6abd19c140b84ca3eb4e531ee94f46f102a5f0b79d1cb8e682a696",
+    "before-one-768.jpg": "a8ce7f2302153b3c50fe2c3231e18541182b9eb3dd1092431870a3227d623243",
+    "before-two-1105.jpg": "361e399b868533300ecaf485d7e5782bd8e0e8813c924a1283c5afbcbeae80b7",
+    "interruption-current.jpg": "5795f88afd78f8598fecca7e946e924b31f1ed3d92a347d71905e232bb23030a"
+  },
+  "docxSha256": "91f800d572285b87532fd7a75bb46046b57f330b6ab9eb79b4b8f2bb8752d2de"
+}

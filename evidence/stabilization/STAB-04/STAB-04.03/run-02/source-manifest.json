@@ -1,0 +1,24 @@
+{
+  "time": "08/12/2026 22:16 UTC+07:00",
+  "step": "STAB-04.03",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentsTab.jsx": "049c6b62e38ae2d7d9278ad2f194c37584e3b0dd05a3a229e8338032232daa4a",
+    "frontend/src/constants/strings.js": "270b3e830362b3d7dda5a7f3d2b2faa494ea4fd4535abcb785f14a7f09f2f5d8",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a"
+  },
+  "build": "frontend/dist/assets/index-B3HjvgUR.js",
+  "buildSha256": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+  "images": {
+    "after-edit-final.jpg": "108fddeb12d43f744c984baef859988a20c201faaca9e9cc6512c717bfc8da02",
+    "after-new-final.jpg": "be469321dd4578f1ef25754319cdbe438f85a9918b6d56a317c0398d302f90be",
+    "before-edit-original.jpg": "6baab16c3f31dbd55eb36241841f64399c728f0a30305020850176befb4871a8",
+    "before-new-original.jpg": "703d99b56e933786ef4f55f189946467397048a32a5422e7fc7562c978b85be9",
+    "diagnostic-fill-input.jpg": "9c88ce3e1610de51df0f8bf44b3ee13be6fb9054ffcf55dbf65d77b16209d134",
+    "diagnostic-keyboard-input.jpg": "af97959f389764348c68b71bd727c78f92b8e175a97a4478d11dbdd3d9d53efe",
+    "diagnostic-keyboard-saved.jpg": "e22957f41d1f55973a554ebb01c1e312785b7f8c3ebedf28c3f40d53a05fb9d7",
+    "edit-final-saved.jpg": "db18498aae947058e8307c043851e81e7b20c39b0c8a89087b11f9a3c0c2589c",
+    "new-final-saved.jpg": "92cdcb76b490ec435472d5d0471b9482d0661e3e7d3ab9f0f117ebf5fddb9158"
+  },
+  "docxSha256": "c22fb443263f4650300dc44557d566104ba632980627c46bccf15a0c06a0d7bf"
+}

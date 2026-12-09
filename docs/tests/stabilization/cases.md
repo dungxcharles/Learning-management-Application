@@ -2,7 +2,7 @@
 
 [Ma trận AC](README.md) · [Nguồn kết quả mong đợi](../../stabilization/spec.md) · [Task](../../../plans/stabilization/README.md).
 
-**43 TC bên dưới là kịch bản kiểm thử; trạng thái hiện hành xem [results](results.md).** TC-STAB-BASE-01 Đạt setup/khảo sát; AUTH-01..05 đã hồi quy Đạt ở STAB-02.04 trên cùng source/build. STAB-02 hoàn tất 4/4 GATE và đủ hồ sơ, AC-STAB-01/02 Đạt (2/20 AC). Các TC tính năng khác và 18 AC còn lại chưa nghiệm thu. Cột mong đợi là tiêu chí cần kiểm, không phải actual/PASS. API/migration mới được thiết kế ở STAB-06; dùng contract đã đối chiếu trước khi chuyển thành test code.
+**43 TC bên dưới là kịch bản kiểm thử; trạng thái hiện hành xem [results](results.md).** BASE-01 Đạt setup; AUTH-01..05/STAB-02, UI-07..09/STAB-03 và UI-01..03/STAB-04 Đạt, mỗi task4/4GATE và đủ hồ sơ. AC-STAB-01/02/03/04/12/13 Đạt (6/20AC); TC/AC còn lại chưa nghiệm thu. Expected được giữ nguyên.
 
 ## 1. Baseline và dữ liệu
 

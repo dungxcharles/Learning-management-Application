@@ -1,0 +1,41 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 4
+~			33 table
++				34 row
++					35 cell
++						36 text Name
++					37 cell
++						38 text Date posted
++					39 cell
++						40 text Size
++					41 cell Actions
++						42 text Actions
++				43 row
++					44 cell
++						45 text STAB04 Edit Fixture
++						46 text Original metadata before label fix.
++						47 button STAB04_document.pdf · PDF, Help: STAB04_document.pdf
++							48 text STAB04_document.pdf
++							49 text  · 
++							50 text PDF
++					51 cell
++						52 text Dec 8, 2026
++					53 cell
++						54 text 1.4 KB
++					55 cell
++						56 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
++			57 container Upload Document
++				58 heading Upload Document, Value: 3, ID: doc-modal-title
++					59 text Upload Document
++				60 container
++					61 text Title  *
++					62 text field (settable) Title *, ID: doc-title
++					63 text Description
++					64 text entry area (settable) Description, ID: doc-desc
++					65 text Select file *
++					66 button Attach
++					67 text Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.
++					68 button Cancel
++					69 button Upload Document
+The focused UI element is 32 button Upload Document

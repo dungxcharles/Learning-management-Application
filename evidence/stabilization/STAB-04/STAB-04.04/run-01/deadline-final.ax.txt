@@ -1,0 +1,23 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 88-89, 107-126
++			32 heading Assignments, Value: 1
++				33 text Assignments
++			34 button Create Assignment
++			35 text STAB04 Deadline Verified Draft Deadline :  12/12/2026 18:25 GMT+7
++			36 button Open draft
++			37 button Delete Assignment: STAB04 Deadline Verified
++			38 text STAB04 Diagnostic Keyboard Draft Deadline :  12/12/2026 18:25 GMT+7
++			39 button Open draft
++			40 button Delete Assignment: STAB04 Diagnostic Keyboard
++			41 text STAB04 Diagnostic Fill Draft Deadline :  No deadline
++			42 button Open draft
++			43 button Delete Assignment: STAB04 Diagnostic Fill
++			44 text STAB04 Deadline Draft Draft Deadline :  No deadline
++			45 button Open draft
++			46 button Delete Assignment: STAB04 Deadline Draft
++			47 text STAB04 Deadline Exact Published Deadline :  11/12/2026 17:11 GMT+7
++			48 button View Submissions
++			49 button Edit Assignment
++			50 button Delete Assignment: STAB04 Deadline Exact
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/assignments

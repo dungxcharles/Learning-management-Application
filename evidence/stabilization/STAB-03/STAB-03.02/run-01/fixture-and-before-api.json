@@ -1,0 +1,147 @@
+{
+  "time": "2026-12-08T17:29:40.469932+07:00",
+  "gate": "GATE-STAB-03-02",
+  "fixture": {
+    "assignmentId": 3,
+    "submissionId": 3,
+    "deadline": "2026-12-08T10:31:39.894283+00:00",
+    "title": "STAB03 Grading Rules Checked",
+    "initialFileVersion": "4ef1aa50cc5b13ded8bab057a96a87fa46fb68915ce9ebcab8aff11bfdf93bf3"
+  },
+  "beforeDeadlineGradeStatus": 400,
+  "beforeDeadlineGradeError": {
+    "timestamp": "2026-12-08T10:29:40.465934600Z",
+    "status": 400,
+    "errorCode": "GRADING_NOT_OPEN",
+    "message": "Chỉ được chấm sau hạn nộp",
+    "fieldErrors": null
+  },
+  "events": [
+    {
+      "time": "2026-12-08T17:29:39.647158+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 10,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:29:39.894283+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 4,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:29:39.967020+07:00",
+      "method": "POST",
+      "path": "/classes/2/assignments",
+      "status": 201,
+      "response": {
+        "id": 3,
+        "classId": 2,
+        "title": "STAB03 Grading Rules Checked",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "DRAFT",
+        "deadline": "2026-12-08T10:31:39.894283Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:29:39.951057200Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:29:39.962683700Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:29:39.991415+07:00",
+      "method": "POST",
+      "path": "/assignments/3/publish",
+      "status": 200,
+      "response": {
+        "id": 3,
+        "classId": 2,
+        "title": "STAB03 Grading Rules Checked",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:31:39.894283Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:29:39.951057Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:29:39.985294400Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:29:40.064643+07:00",
+      "method": "POST",
+      "path": "/assignments/3/submission",
+      "status": 201,
+      "response": {
+        "id": 3,
+        "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+        "submittedAt": "2026-12-08T10:29:40.028266Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:29:40.211842+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 10,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:29:40.264044+07:00",
+      "method": "GET",
+      "path": "/submissions/3/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": "4ef1aa50cc5b13ded8bab057a96a87fa46fb68915ce9ebcab8aff11bfdf93bf3"
+    },
+    {
+      "time": "2026-12-08T17:29:40.468940+07:00",
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T10:29:40.465934600Z",
+        "status": 400,
+        "errorCode": "GRADING_NOT_OPEN",
+        "message": "Chỉ được chấm sau hạn nộp",
+        "fieldErrors": null
+      }
+    }
+  ],
+  "partialSetupRetained": "2|STAB03 Grading Rules|2026-12-08 10:30:23.982312+00",
+  "notes": [
+    "No deadline edits; real clock will pass the120second deadline. Before-deadlineAPI and browser must stay locked.",
+    "Initial setup created the GradingRules fixture but a harness dictionary lost HTTP header case-insensitivity; corrected to the real case-insensitive header mapping. That fixture is retained ungraded, not an acceptance result or product failure."
+  ]
+}

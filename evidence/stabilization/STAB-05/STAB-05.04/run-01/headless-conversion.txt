@@ -1,0 +1,2 @@
+convert /in/report.docx as a Writer document -> /out/report.pdf using filter : writer_pdf_Export
+Overwriting: /out/report.pdf

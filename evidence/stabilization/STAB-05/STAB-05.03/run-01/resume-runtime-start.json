@@ -1,0 +1,17 @@
+{
+  "startedAt": "2026-12-09T10:02:20.4762095+07:00",
+  "backendPid": 18512,
+  "backendPort": 18080,
+  "frontendPid": 8996,
+  "frontendPort": 15174,
+  "database": "learnclass_stab02_20261207",
+  "dbPort": 5433,
+  "storage": "C:\\LMS-SE\\learning-management-application\\logs\\stab-02-20261207\\uploads",
+  "logs": "C:\\LMS-SE\\learning-management-application\\logs\\stab-05-resume-20261209-100211",
+  "containerId": "04e1b2defcec6c2e39cb9b57ed077073062f59d7d1707c2188d628cf8746b03c",
+  "databaseRecreated": false,
+  "schemaChanged": false,
+  "priorProcessesStopped": false,
+  "oldRuntimeSigningKeyUnavailableAfterShutdown": true,
+  "newSigningKeyKeptInIgnoredPrivateRuntimeFile": true
+}

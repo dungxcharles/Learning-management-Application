@@ -1,0 +1,22 @@
+{
+  "reason": "Same hashes for all relevant source files and build; run01 results not overwritten.",
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd",
+  "files": {
+    "../run-01/pointer-actions.json": "15158c86c15818e2965f4d610c4576860c12850d03bf0353ac8582c93c16d1db",
+    "../run-01/document-tests.txt": "72d330d14f56ad136e55a8d7051b0ea49b69271333d8dc10f162b465b8cfcf9d",
+    "../run-01/frontend-tests.txt": "a4e0167711ec6433d6a09c841934ca602874e05e2714fa19af5ad5687d8f3e26",
+    "../run-01/frontend-build.txt": "73719c6474738d1447300fb6c06c859e74f84a95bf9ffa8c1baa64276754bc9a",
+    "../run-01/source-manifest.json": "17a3abaea623edc860d59835ef2c35892350eff3ff728d096a5f582ecff35320",
+    "../run-01/before-geometry.json": "cbd96daa19d1d8ba7e1edcedfbc7cd5aee0b16d639fa8f14b6fce65c2ee10679",
+    "../run-01/after-geometry.json": "7364f3308eb6aa7752ce2f2668e989f00b82e09bf73b7c3cc67f367d91907bdb"
+  }
+}

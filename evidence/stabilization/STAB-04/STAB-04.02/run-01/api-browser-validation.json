@@ -1,0 +1,271 @@
+{
+  "time": "2026-12-08T21:35:18.045794+07:00",
+  "checks": [
+    {
+      "name": "list status",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "name": "two fixture documents",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt"
+    },
+    {
+      "name": "edited metadata",
+      "expected": [
+        "STAB04 Edit Fixture Updated",
+        "Updated metadata; original PDF bytes retained."
+      ],
+      "actual": [
+        "STAB04 Edit Fixture Updated",
+        "Updated metadata; original PDF bytes retained."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "uploaded metadata",
+      "expected": [
+        "STAB04 Upload Check",
+        "Uploaded through the real form after label fix."
+      ],
+      "actual": [
+        "STAB04 Upload Check",
+        "Uploaded through the real form after label fix."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "edit download status",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "name": "edit exact bytes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "upload download status",
+      "expected": 200,
+      "actual": 200,
+      "result": "Đạt"
+    },
+    {
+      "name": "upload exact bytes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit heading",
+      "expected": "Edit Document",
+      "actual": "Edit Document",
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit labels",
+      "expected": [
+        [
+          "Title *",
+          "doc-title",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "doc-desc",
+          "TEXTAREA"
+        ]
+      ],
+      "actual": [
+        [
+          "Title *",
+          "doc-title",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "doc-desc",
+          "TEXTAREA"
+        ]
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Edit viewport",
+      "expected": {
+        "width": 1280,
+        "height": 720
+      },
+      "actual": {
+        "height": 720,
+        "width": 1280
+      },
+      "result": "Đạt"
+    },
+    {
+      "name": "Upload matched viewport heading",
+      "expected": "Upload Document",
+      "actual": "Upload Document",
+      "result": "Đạt"
+    },
+    {
+      "name": "Upload matched viewport labels",
+      "expected": [
+        [
+          "Title *",
+          "doc-title",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "doc-desc",
+          "TEXTAREA"
+        ]
+      ],
+      "actual": [
+        [
+          "Title *",
+          "doc-title",
+          "INPUT"
+        ],
+        [
+          "Description",
+          "doc-desc",
+          "TEXTAREA"
+        ]
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Upload matched viewport viewport",
+      "expected": {
+        "width": 1280,
+        "height": 720
+      },
+      "actual": {
+        "height": 720,
+        "width": 1280
+      },
+      "result": "Đạt"
+    },
+    {
+      "name": "title Tab description",
+      "expected": "doc-desc",
+      "actual": "doc-desc",
+      "result": "Đạt"
+    },
+    {
+      "name": "description Tab Attach",
+      "expected": "Attach",
+      "actual": "Attach",
+      "result": "Đạt"
+    },
+    {
+      "name": "F5 persist",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T21:35:17.971600+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T21:35:17.990099+07:00",
+      "method": "GET",
+      "path": "/classes/4/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 5,
+          "classId": 4,
+          "title": "STAB04 Upload Check",
+          "description": "Uploaded through the real form after label fix.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:33:50.412583Z",
+          "updatedAt": "2026-12-08T14:33:50.412583Z"
+        },
+        {
+          "id": 4,
+          "classId": 4,
+          "title": "STAB04 Edit Fixture Updated",
+          "description": "Updated metadata; original PDF bytes retained.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:31:11.472523Z",
+          "updatedAt": "2026-12-08T14:34:10.476931Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T21:35:18.005814+07:00",
+      "method": "GET",
+      "path": "/documents/4/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    },
+    {
+      "time": "2026-12-08T21:35:18.025202+07:00",
+      "method": "GET",
+      "path": "/documents/5/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    }
+  ],
+  "documents": [
+    {
+      "id": 5,
+      "classId": 4,
+      "title": "STAB04 Upload Check",
+      "description": "Uploaded through the real form after label fix.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:33:50.412583Z",
+      "updatedAt": "2026-12-08T14:33:50.412583Z"
+    },
+    {
+      "id": 4,
+      "classId": 4,
+      "title": "STAB04 Edit Fixture Updated",
+      "description": "Updated metadata; original PDF bytes retained.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:31:11.472523Z",
+      "updatedAt": "2026-12-08T14:34:10.476931Z"
+    }
+  ],
+  "passed": 17,
+  "total": 17,
+  "result": "Đạt"
+}

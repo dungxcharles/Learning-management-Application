@@ -1,0 +1,64 @@
+{
+  "differences": [
+    {
+      "length": 2,
+      "status": 400,
+      "differences": {
+        "timestamp": {
+          "before": "2026-12-08T17:21:59.781494200Z",
+          "after": "2026-12-09T03:15:49.633284200Z"
+        }
+      }
+    },
+    {
+      "length": 151,
+      "status": 400,
+      "differences": {
+        "timestamp": {
+          "before": "2026-12-08T17:21:59.793276300Z",
+          "after": "2026-12-09T03:15:49.651407600Z"
+        }
+      }
+    }
+  ],
+  "before": [
+    {
+      "timestamp": "2026-12-08T17:21:59.781494200Z",
+      "status": 400,
+      "errorCode": "VALIDATION_ERROR",
+      "message": "Dữ liệu đầu vào không hợp lệ",
+      "fieldErrors": {
+        "name": "Tên lớp phải từ 3 đến 150 ký tự"
+      }
+    },
+    {
+      "timestamp": "2026-12-08T17:21:59.793276300Z",
+      "status": 400,
+      "errorCode": "VALIDATION_ERROR",
+      "message": "Dữ liệu đầu vào không hợp lệ",
+      "fieldErrors": {
+        "name": "Tên lớp phải từ 3 đến 150 ký tự"
+      }
+    }
+  ],
+  "after": [
+    {
+      "timestamp": "2026-12-09T03:15:49.633284200Z",
+      "status": 400,
+      "errorCode": "VALIDATION_ERROR",
+      "message": "Dữ liệu đầu vào không hợp lệ",
+      "fieldErrors": {
+        "name": "Tên lớp phải từ 3 đến 150 ký tự"
+      }
+    },
+    {
+      "timestamp": "2026-12-09T03:15:49.651407600Z",
+      "status": 400,
+      "errorCode": "VALIDATION_ERROR",
+      "message": "Dữ liệu đầu vào không hợp lệ",
+      "fieldErrors": {
+        "name": "Tên lớp phải từ 3 đến 150 ký tự"
+      }
+    }
+  ]
+}

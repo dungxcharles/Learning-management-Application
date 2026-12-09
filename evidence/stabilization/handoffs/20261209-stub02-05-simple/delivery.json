@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "root": "C:\\LearnClass_STUB_02-05_2026-12-09",
+  "backup": "C:\\LearnClass_STUB_02-05_2026-12-09_bo-day-du",
+  "folders": {
+    "stub05": 7,
+    "stub02": 4,
+    "stub03": 4,
+    "stub04": 5
+  },
+  "reports": 20,
+  "pagesReviewed": 97,
+  "allCopiedReportHashesMatch": true,
+  "rootContainsOnlyFourFolders": true,
+  "onlyWordInsideSubfolders": true,
+  "otherFilesPreserved": 975,
+  "preservedOtherFileHashesMatch": true,
+  "desktopOpened": false
+}

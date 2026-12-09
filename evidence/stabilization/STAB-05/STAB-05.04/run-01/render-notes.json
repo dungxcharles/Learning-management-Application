@@ -1,0 +1,18 @@
+{
+  "finalPages": 8,
+  "inspectedPages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "embeddedOriginalImages": 13,
+  "finalDocxSha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+  "desktopOpened": false,
+  "conversion": "Pinned LO headless Docker, no network",
+  "rendererPathRecovery": "Initial rasterizer import failed because cached documents26.1205.12249 path disappeared during app/plugin update. PDF conversion succeeded. rg discovered packaged renderer26.1208.11412; re-read skill and verify_render guide, corrected ignored helper path only. No native Word/desktop used. Reflowed two draft layouts before final8-page render; all final pages viewed."
+}

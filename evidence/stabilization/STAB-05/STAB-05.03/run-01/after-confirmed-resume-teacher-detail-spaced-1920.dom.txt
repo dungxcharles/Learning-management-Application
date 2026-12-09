@@ -1,0 +1,56 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced" [level=1]
+  - generic: "Join Code:"
+  - strong: UEXW3Q
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream" [selected]:
+      - generic: Stream
+    - tab "Documents":
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - status:
+    - paragraph: No posts yet.

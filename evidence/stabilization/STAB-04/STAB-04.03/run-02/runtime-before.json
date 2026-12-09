@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-08T22:08:43.4961644+07:00",
+  "http": [
+    {
+      "status": 200,
+      "url": "http://127.0.0.1:15174/login"
+    },
+    {
+      "status": 200,
+      "url": "http://localhost:15174/login"
+    },
+    {
+      "status": 401,
+      "url": "http://127.0.0.1:18080/api/v1/users/me"
+    },
+    {
+      "status": 401,
+      "url": "http://localhost:15174/api/v1/users/me"
+    }
+  ],
+  "docker": "/learnclass-postgres running healthy",
+  "fixtures": [
+    "7|4|STAB04 Deadline Exact|PUBLISHED|2026-12-11 10:11:27.123456+00",
+    "8|4|STAB04 Deadline Draft|DRAFT|"
+  ]
+}

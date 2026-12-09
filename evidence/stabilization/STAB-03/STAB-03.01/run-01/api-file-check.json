@@ -1,0 +1,44 @@
+{
+  "time": "2026-12-08T17:22:49.146712+07:00",
+  "gate": "GATE-STAB-03-01",
+  "downloadStatus": 200,
+  "currentFileVersion": "225ec145306df35dfc595813c6c9766c46589507ef72adc21a32d41267032687",
+  "bytes": 1428,
+  "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+  "fixtureBytesMatch": true,
+  "teacherRows": [
+    {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "joinedAt": "2026-12-08T10:15:19.151165Z",
+      "status": "SUBMITTED",
+      "submissionId": 1,
+      "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+      "submittedAt": "2026-12-08T10:15:21.278674Z",
+      "onTimeProcessing": false,
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  ],
+  "assignment": {
+    "id": 1,
+    "classId": 2,
+    "title": "STAB03 Long Filename",
+    "instructions": "Submit the PDF fixture for layout and grading regression.",
+    "status": "PUBLISHED",
+    "deadline": "2026-12-08T12:15:19.282222Z",
+    "attachmentOriginalName": null,
+    "attachmentSize": null,
+    "createdAt": "2026-12-08T10:15:20.930797Z",
+    "studentStatus": null,
+    "ownSubmission": null,
+    "serverTime": "2026-12-08T10:22:49.143117800Z"
+  },
+  "serviceSha256": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a",
+  "notes": [
+    "Six real browser downloads all match this current file by bytes/SHA256. Submission metadata and service remain unchanged.",
+    "No grade/profile/password update in step01; score remains null."
+  ]
+}

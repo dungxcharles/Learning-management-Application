@@ -1,0 +1,44 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SS
+    - generic: STAB04 Student
+    - generic: Student
+- main:
+  - button "Go back"
+  - heading "STAB04 Regression Empty" [level=1]
+  - button "Leave Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [active] [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+  - status:
+    - paragraph: No documents shared in this class yet.

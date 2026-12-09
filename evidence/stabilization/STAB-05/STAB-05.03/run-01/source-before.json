@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-09T00:21:58.656444+07:00",
+  "sources": {
+    "frontend/src/pages/ClassListPage.jsx": "9f1d1dd19926f2e7f00acd215cc1111e8b2e8e4cea6a4d31c50b63ddc20b306c",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/pages/ClassDetailPage.jsx": "55927e0202fea9f45f18a28e726ffe9f697e1ae97b1d726d617fd9191f6a04e9",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e"
+  },
+  "dbBefore": [
+    "classes|8",
+    "users|5"
+  ]
+}

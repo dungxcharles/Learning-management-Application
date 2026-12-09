@@ -412,32 +412,43 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             </div>
 
             <div className="form-horizontal-row">
-              <label className="form-horizontal-label">{published ? STRINGS.assignments.deadlineDisplay : STRINGS.assignments.deadlineOptional}</label>
-              <div className="form-horizontal-control">
+              <div id="as-deadline-label" className="form-horizontal-label">{published ? STRINGS.assignments.deadlineDisplay : STRINGS.assignments.deadlineOptional}</div>
+              <div className="form-horizontal-control" role="group" aria-labelledby="as-deadline-label" aria-describedby="as-deadline-zone">
                 <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                  <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                    <label htmlFor="as-deadline-date" className="form-label">{STRINGS.assignments.deadlineDateLabel}</label>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <AssetImage slot="ui-calendar" width={18} height={18} alt="" />
                     <input
+                      id="as-deadline-date"
                       type="date"
+                      aria-describedby="as-deadline-zone"
                       className="form-input"
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineDate}
                       onChange={(e) => { setDeadlineDate(e.target.value); setDeadlineTouched(true) }}
                       disabled={deadlineLocked || formLoading}
                     />
+                    </div>
                   </div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+                  <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
+                    <label htmlFor="as-deadline-time" className="form-label">{STRINGS.assignments.deadlineTimeLabel}</label>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--space-2)' }}>
                     <AssetImage slot="ui-clock" width={18} height={18} alt="" />
                     <input
+                      id="as-deadline-time"
                       type="time"
+                      aria-describedby="as-deadline-zone"
                       className="form-input"
                       style={{ height: 'var(--control-height, 40px)' }}
                       value={deadlineTime}
                       onChange={(e) => { setDeadlineTime(e.target.value); setDeadlineTouched(true) }}
                       disabled={deadlineLocked || formLoading}
                     />
+                    </div>
                   </div>
                 </div>
+                <p id="as-deadline-zone" className="form-helper-text">{STRINGS.assignments.deadlineTimezoneHint}</p>
                 {deadlineLocked && <p className="form-helper-text">{STRINGS.assignments.deadlineGradedLocked}</p>}
                 {published && editHasSubmission && !deadlineLocked &&
                   <p className="form-helper-text">{STRINGS.assignments.deadlineExtendOnly}</p>}

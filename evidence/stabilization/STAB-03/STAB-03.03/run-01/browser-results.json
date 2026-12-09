@@ -1,0 +1,18 @@
+{
+  "gate": "GATE-STAB-03-03",
+  "result": "Đạt",
+  "passed": 6,
+  "total": 6,
+  "groups": [
+    "Real pending blocks UI/API after deadline",
+    "Stale oldVersion blocks and clears form/cache",
+    "CurrentV2 download matches bytes/version and unlocks",
+    "Validation readable and grade remains null",
+    "NoSubmission blocks grading",
+    "Missing referenced file404/toast; exact pointer/row restore200"
+  ],
+  "sourceUnchangedSinceStep01": true,
+  "pendingWorkerExited": true,
+  "missingReferenceRestored": true,
+  "viewportReset": true
+}

@@ -1,0 +1,26 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 85-101
+~						45 text STAB04 Final Upload
+~						46 text Final regression PDF upload.
+~						59 text STAB04 Upload Check
+~						60 text Uploaded through the real form after label fix.
++						70 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
++				71 row
++					72 cell
++						73 text STAB04 Final Metadata
++						74 text Updated metadata; original PDF bytes retained.
++						75 button STAB04_document.pdf · PDF, Help: STAB04_document.pdf
++							76 text STAB04_document.pdf
++							77 text  · 
++							78 text PDF
++					79 cell
++						80 text Dec 8, 2026
++					81 cell
++						82 text 1.4 KB
++					83 cell
++						84 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
++		85 container
++			86 text SUCCESS Document updated successfully.
++			87 button Close
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/documents

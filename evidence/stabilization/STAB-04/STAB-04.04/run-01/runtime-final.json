@@ -1,0 +1,41 @@
+{
+  "checkedAt": "2026-12-08T22:30:47.9610038+07:00",
+  "http": [
+    {
+      "url": "http://127.0.0.1:15174/login",
+      "status": 200
+    },
+    {
+      "url": "http://127.0.0.1:18080/api/v1/users/me",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:15174/api/v1/users/me",
+      "status": 401
+    }
+  ],
+  "listeners": [
+    {
+      "executable": "C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe",
+      "port": 15174,
+      "pid": 21344,
+      "command": "\"C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe\" node_modules\\vite\\bin\\vite.js --host 127.0.0.1 --port 15174 --strictPort "
+    },
+    {
+      "executable": "C:\\LMS-SE\\.tools\\jdk-21.0.13.1+2\\bin\\java.exe",
+      "port": 18080,
+      "pid": 40512,
+      "command": "\"C:\\LMS-SE\\.tools\\jdk-21.0.13.1+2\\bin\\java.exe\" -jar target\\learnclass-backend-0.1.0-SNAPSHOT.jar "
+    }
+  ],
+  "docker": "/learnclass-postgres running healthy",
+  "db": [
+    "UTF8",
+    "users|5",
+    "classes|5",
+    "assignment|11",
+    "submission|5",
+    "quiz_attempt|0"
+  ],
+  "browser": "QA localhost tab closed; viewport reset. User127.0.0.1 tabs left untouched."
+}

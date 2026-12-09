@@ -1,0 +1,44 @@
+/* Keep full class names readable without changing shared list/header layouts. */
+.class-list-card {
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.class-list-card .list-row-left {
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.class-list-card .list-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.class-list-card .list-row-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.4;
+}
+
+.class-list-card .list-row-right {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.class-detail-header .page-header-left {
+  max-width: 100%;
+}
+
+.class-detail-header .page-header-left > div {
+  min-width: 0;
+}
+
+.class-detail-header .page-header-back-btn {
+  flex-shrink: 0;
+}
+
+.class-detail-header .page-header-title {
+  overflow-wrap: anywhere;
+}

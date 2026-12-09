@@ -1,0 +1,163 @@
+Browser tab: 5, Title: "STAB05 Menu Many — LearnClass", URL: "http://localhost:15174/classes/8/documents".
+1 AXWebArea STAB05 Menu Many — LearnClass, URL: localhost:15174/classes/8/documents
+	2 container
+		3 container root
+			4 container Sidebar navigation
+				5 link Description: LearnClass, Value: localhost:15174/home
+				6 container
+					7 link Description: Home, Value: localhost:15174/home
+					8 link Description: Classes, Value: localhost:15174/classes
+					9 link Description: Documents, Value: localhost:15174/documents
+					10 link Description: Quizzes, Value: localhost:15174/quizzes
+					11 link Description: Results, Value: localhost:15174/results
+				12 link Description: Profile, Value: localhost:15174/profile
+				13 button Sign out
+			14 container
+				15 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+				16 link Description: View profile, Value: localhost:15174/profile
+			17 container
+				18 button Go back
+				19 heading STAB05 Menu Many, Value: 1
+					20 text STAB05 Menu Many
+				21 text Join Code: LFLVJL
+				22 button Copy code
+					23 image Copy code
+				24 button Edit Class
+				25 button Delete Class
+				26 tab group
+					27 tab (selectable, settable, boolean) Stream, Value: 0
+					28 tab (selected, settable, boolean) Documents, Value: 1
+					29 tab (selectable, settable, boolean) Quizzes, Value: 0
+					30 tab (selectable, settable, boolean) Assignments, Value: 0
+					31 tab (selectable, settable, boolean) Members, Value: 0
+					32 tab (selectable, settable, boolean) Progress, Value: 0
+				33 button Upload Document
+				34 table
+					35 row
+						36 cell
+							37 text Name
+						38 cell
+							39 text Date posted
+						40 cell
+							41 text Size
+						42 cell Actions
+							43 text Actions
+					44 row
+						45 cell
+							46 text STAB05 Many Document 08
+							47 text Menu fixture many, row08.
+							48 button STAB05_many_08.pdf · PDF, Help: STAB05_many_08.pdf
+								49 text STAB05_many_08.pdf
+								50 text  · 
+								51 text PDF
+						52 cell
+							53 text Dec 8, 2026
+						54 cell
+							55 text 1.4 KB
+						56 cell
+							57 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					58 row
+						59 cell
+							60 text STAB05 Many Document 07
+							61 text Menu fixture many, row07.
+							62 button STAB05_many_07.pdf · PDF, Help: STAB05_many_07.pdf
+								63 text STAB05_many_07.pdf
+								64 text  · 
+								65 text PDF
+						66 cell
+							67 text Dec 8, 2026
+						68 cell
+							69 text 1.4 KB
+						70 cell
+							71 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					72 row
+						73 cell
+							74 text STAB05 Many Document 06
+							75 text Menu fixture many, row06.
+							76 button STAB05_many_06.pdf · PDF, Help: STAB05_many_06.pdf
+								77 text STAB05_many_06.pdf
+								78 text  · 
+								79 text PDF
+						80 cell
+							81 text Dec 8, 2026
+						82 cell
+							83 text 1.4 KB
+						84 cell
+							85 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					86 row
+						87 cell
+							88 text STAB05 Many Document 05
+							89 text Menu fixture many, row05.
+							90 button STAB05_many_05.pdf · PDF, Help: STAB05_many_05.pdf
+								91 text STAB05_many_05.pdf
+								92 text  · 
+								93 text PDF
+						94 cell
+							95 text Dec 8, 2026
+						96 cell
+							97 text 1.4 KB
+						98 cell
+							99 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					100 row
+						101 cell
+							102 text STAB05 Many Document 04
+							103 text Menu fixture many, row04.
+							104 button STAB05_many_04.pdf · PDF, Help: STAB05_many_04.pdf
+								105 text STAB05_many_04.pdf
+								106 text  · 
+								107 text PDF
+						108 cell
+							109 text Dec 8, 2026
+						110 cell
+							111 text 1.4 KB
+						112 cell
+							113 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					114 row
+						115 cell
+							116 text STAB05 Many Document 03
+							117 text Menu fixture many, row03.
+							118 button STAB05_many_03.pdf · PDF, Help: STAB05_many_03.pdf
+								119 text STAB05_many_03.pdf
+								120 text  · 
+								121 text PDF
+						122 cell
+							123 text Dec 8, 2026
+						124 cell
+							125 text 1.4 KB
+						126 cell
+							127 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					128 row
+						129 cell
+							130 text STAB05 Many Document 02
+							131 text Menu fixture many, row02.
+							132 button STAB05_many_02.pdf · PDF, Help: STAB05_many_02.pdf
+								133 text STAB05_many_02.pdf
+								134 text  · 
+								135 text PDF
+						136 cell
+							137 text Dec 8, 2026
+						138 cell
+							139 text 1.4 KB
+						140 cell
+							141 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+					142 row
+						143 cell
+							144 text STAB05 Many Document 01
+							145 text Menu fixture many, row01.
+							146 button STAB05_many_01.pdf · PDF, Help: STAB05_many_01.pdf
+								147 text STAB05_many_01.pdf
+								148 text  · 
+								149 text PDF
+						150 cell
+							151 text Dec 8, 2026
+						152 cell
+							153 text 1.4 KB
+						154 cell
+							155 pop up button (expanded) Description: Document options, Secondary Actions: Collapse
+		156 menu Document actions
+			157 Download
+			158 Preview
+			159 Edit
+			160 Delete
+
+The focused UI element is 155 pop up button (expanded) Description: Document options, Secondary Actions: Collapse

@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "case": "one-1105",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": null,
+      "scrollAfter": 0,
+      "scrollValueRecordedBefore": false,
+      "passed": true
+    },
+    {
+      "case": "two-1105",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": 0,
+      "scrollAfter": 0,
+      "scrollValueRecordedBefore": true,
+      "passed": true
+    },
+    {
+      "case": "many-top-1105",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": 655,
+      "scrollAfter": 655,
+      "scrollValueRecordedBefore": true,
+      "passed": true
+    },
+    {
+      "case": "many-bottom-1105",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": 655,
+      "scrollAfter": 655,
+      "scrollValueRecordedBefore": true,
+      "passed": true
+    },
+    {
+      "case": "one-768",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": 56,
+      "scrollAfter": 56,
+      "scrollValueRecordedBefore": true,
+      "passed": true
+    },
+    {
+      "case": "many-1920",
+      "sameViewport": true,
+      "sameButtonRect": true,
+      "scrollBefore": 415,
+      "scrollAfter": 415,
+      "scrollValueRecordedBefore": true,
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "one1105Note": "Original before log omitted scroll; button/table placement and full screenshot retained. Do not manufacture a numeric before scroll value.",
+  "extraCapture": "Original run02 after-one-768 scrollY0 retained as extra state. after-one-768-aligned scrollY56 matches original before button bounds exactly."
+}

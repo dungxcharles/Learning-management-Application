@@ -1,0 +1,44 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB04 Form Labels, Value: 1
+				19 text STAB04 Form Labels
+			20 text Join Code: J7231D
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selectable, settable, boolean) Documents, Value: 0
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selected, settable, boolean) Assignments, Value: 1
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 heading Assignments, Value: 1
+				33 text Assignments
+			34 button Create Assignment
+			35 text STAB04 Deadline Draft Draft Deadline :  No deadline
+			36 button Open draft
+			37 button Delete Assignment: STAB04 Deadline Draft
+			38 text STAB04 Deadline Exact Published Deadline :  11/12/2026 17:11 GMT+7
+			39 button View Submissions
+			40 button Edit Assignment
+			41 button Delete Assignment: STAB04 Deadline Exact
+
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/assignments

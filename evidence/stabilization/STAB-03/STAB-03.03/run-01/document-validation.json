@@ -1,0 +1,62 @@
+{
+  "validatedAt": "2026-12-08T17:49:21.714408+07:00",
+  "gate": "GATE-STAB-03-03",
+  "result": "Đạt",
+  "docxSha256": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5",
+  "pagesInspected": 4,
+  "pageCount": 4,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-03\\STAB-03.03\\run-01\\report.docx",
+    "docxSha256": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5",
+    "pdf": "C:\\LMS-SE\\.tools\\stab03\\step03\\render-pdf\\report.pdf",
+    "pdfSha256": "6a79ca529b7779f57707d188c5b63564d9420a762438e73702f07744d7600529",
+    "pageCount": 4,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned Gotenberg/LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step03\\render\\page-1.png",
+        "sha256": "9356d124354d249f8ea27b89d9d11590c85cb740ec90b0f566fd0512139c1273"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step03\\render\\page-2.png",
+        "sha256": "4ca7263a656908a64274e452b26ca22d7ab80ff5b188ff04364d19faa53db19c"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step03\\render\\page-3.png",
+        "sha256": "13bf94d3c32bec13d7f8ba49231dcb0050789f980914a975fda3d52e8d48979d"
+      },
+      {
+        "page": 4,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step03\\render\\page-4.png",
+        "sha256": "5408dfcab9257315f99838b8ac4b1f15ee62495bdb71a1d7faafb3c0c6c6e2e2"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "tableColumns": 4,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 2,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, image captions, table columns, page numbers and conclusion readable; no clipping/overlap. Original JPEG pixels unchanged.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "limitations": "Không sửa backend/service/source ở bước03; Progress6/6 và build bước01 vẫn khớp hash, chưa chạy lại trong bước này. Probe sau hạn ban đầu được gọi khi đồng hồ chưa qua hạn nên guard chưa chạy nghiệm thu; đã chờ hạn thật và lưu pending-api-after.json Đạt. Thiếu file được dựng bằng pointer test tạm, không xóa file vật lý. Hồi quy toàn task còn ởSTAB-03.04."
+}

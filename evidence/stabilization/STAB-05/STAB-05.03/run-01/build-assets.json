@@ -1,0 +1,17 @@
+{
+  "assets": {
+    "frontend/dist/index.html": "c5ca3a0a4a032f8d4379ad9dd2fae8e368aaf8b611a79c2670b793dfbee0ad04",
+    "frontend/dist/assets/index-DL83YDnY.js": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+    "frontend/dist/assets/index-MHvOyhEy.css": "9e0731d66eff66018e1a23d3a071d4105449b7dda2da2055a970414bc34c5514"
+  },
+  "sourceFiles": [
+    "frontend/src/pages/ClassListPage.jsx",
+    "frontend/src/pages/ClassDetailPage.jsx",
+    "frontend/src/styles/classNames.css"
+  ],
+  "freshLogs": [
+    "resume-20261209-document-tests.txt",
+    "resume-20261209-frontend-tests.txt",
+    "resume-20261209-frontend-build.txt"
+  ]
+}

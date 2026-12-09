@@ -1,0 +1,251 @@
+{
+  "fixture": {
+    "classes": {
+      "spaced": {
+        "class": {
+          "id": 9,
+          "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+          "description": "STAB05.03 isolated long-name layout fixture.",
+          "joinCode": "UEXW3Q",
+          "teacherId": 1,
+          "teacherName": "STAB02 Teacher A",
+          "createdAt": "2026-12-08T17:21:59.489847Z"
+        },
+        "studentClass": {
+          "id": 9,
+          "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+          "description": "STAB05.03 isolated long-name layout fixture.",
+          "teacherName": "STAB02 Teacher A",
+          "createdAt": "2026-12-08T17:21:59.489847Z"
+        }
+      },
+      "unbroken": {
+        "class": {
+          "id": 10,
+          "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "description": "STAB05.03 isolated long-name layout fixture.",
+          "joinCode": "Y93D2D",
+          "teacherId": 1,
+          "teacherName": "STAB02 Teacher A",
+          "createdAt": "2026-12-08T17:21:59.634322Z"
+        },
+        "studentClass": {
+          "id": 10,
+          "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+          "description": "STAB05.03 isolated long-name layout fixture.",
+          "teacherName": "STAB02 Teacher A",
+          "createdAt": "2026-12-08T17:21:59.634322Z"
+        }
+      }
+    },
+    "createdAt": "2026-12-09T00:21:58.656444+07:00",
+    "preparedAt": "2026-12-09T00:21:58.656444+07:00"
+  },
+  "events": [
+    {
+      "time": "2026-12-09T00:21:58.951685+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 17,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T00:21:59.145844+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 11,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-09T00:21:59.504257+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "UEXW3Q",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T17:21:59.489846800Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.532303+07:00",
+      "method": "GET",
+      "path": "/classes/9",
+      "status": 200,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "UEXW3Q",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.489847Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.558863+07:00",
+      "method": "GET",
+      "path": "/classes/9",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T17:21:59.555937600Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem lớp học này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.590737+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "UEXW3Q",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T17:21:59.489847Z",
+        "joinedAt": "2026-12-08T17:21:59.578854Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.615751+07:00",
+      "method": "GET",
+      "path": "/classes/9",
+      "status": 200,
+      "response": {
+        "id": 9,
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.489847Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.646531+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "Y93D2D",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T17:21:59.634322300Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.672794+07:00",
+      "method": "GET",
+      "path": "/classes/10",
+      "status": 200,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "Y93D2D",
+        "teacherId": 1,
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.634322Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.716885+07:00",
+      "method": "GET",
+      "path": "/classes/10",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T17:21:59.714460Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem lớp học này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.742451+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "joinCode": "Y93D2D",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T17:21:59.634322Z",
+        "joinedAt": "2026-12-08T17:21:59.731556400Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.763057+07:00",
+      "method": "GET",
+      "path": "/classes/10",
+      "status": 200,
+      "response": {
+        "id": 10,
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "description": "STAB05.03 isolated long-name layout fixture.",
+        "teacherName": "STAB02 Teacher A",
+        "createdAt": "2026-12-08T17:21:59.634322Z"
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.784461+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T17:21:59.781494200Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "name": "Tên lớp phải từ 3 đến 150 ký tự"
+        }
+      }
+    },
+    {
+      "time": "2026-12-09T00:21:59.794980+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T17:21:59.793276300Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "name": "Tên lớp phải từ 3 đến 150 ký tự"
+        }
+      }
+    }
+  ],
+  "encoding": "UTF8",
+  "countsAfter": [
+    "classes|10",
+    "users|5"
+  ]
+}

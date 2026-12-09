@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-08T17:41:15.423151+07:00",
+  "assignmentId": 5,
+  "submissionId": 4,
+  "deadline": "2026-12-08T10:43:16.923532+00:00",
+  "realPendingObserved": true,
+  "rows": [
+    {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "joinedAt": "2026-12-08T10:15:19.151165Z",
+      "status": "SUBMITTED",
+      "submissionId": 4,
+      "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+      "submittedAt": "2026-12-08T10:40:17.236038Z",
+      "onTimeProcessing": true,
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  ],
+  "rowLockHeld": true,
+  "releaseFlag": "C:\\LMS-SE\\.tools\\stab03\\release-pending.flag"
+}

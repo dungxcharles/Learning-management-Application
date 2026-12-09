@@ -1,0 +1,124 @@
+{
+  "time": "2026-12-08T21:42:57.704470+07:00",
+  "scope": "Read-only diagnostic after unexpected New Save Draft result; no further product acceptance or mutation.",
+  "expectedNewDeadline": "2026-12-12T11:25:00Z",
+  "actualNewDeadline": null,
+  "newSaveCheck": "Không đạt; nguyên nhân chưa xác định",
+  "editRoundTripCheck": "Chưa chạy",
+  "editPostChangeLabelsCheck": "Chưa chạy",
+  "originalPublishedDeadlinePreservedWithoutEdit": true,
+  "api": [
+    {
+      "id": 7,
+      "status": 200,
+      "assignment": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Original instructions; preserve exact persisted deadline.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:42:57.406500600Z"
+      }
+    },
+    {
+      "id": 8,
+      "status": 200,
+      "assignment": {
+        "id": 8,
+        "classId": 4,
+        "title": "STAB04 Deadline Draft",
+        "instructions": "Draft created via labeled date/time controls.",
+        "status": "DRAFT",
+        "deadline": null,
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:40:56.479604Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:42:57.442475100Z"
+      }
+    }
+  ],
+  "db": [
+    {
+      "id": 7,
+      "class_id": 4,
+      "title": "STAB04 Deadline Exact",
+      "instructions": "Original instructions; preserve exact persisted deadline.",
+      "deadline": "2026-12-11T10:11:27.123456+00:00",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": 8,
+      "class_id": 4,
+      "title": "STAB04 Deadline Draft",
+      "instructions": "Draft created via labeled date/time controls.",
+      "deadline": null,
+      "status": "DRAFT"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T21:42:57.394122+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T21:42:57.410197+07:00",
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Original instructions; preserve exact persisted deadline.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:42:57.406500600Z"
+      }
+    },
+    {
+      "time": "2026-12-08T21:42:57.446048+07:00",
+      "method": "GET",
+      "path": "/assignments/8",
+      "status": 200,
+      "response": {
+        "id": 8,
+        "classId": 4,
+        "title": "STAB04 Deadline Draft",
+        "instructions": "Draft created via labeled date/time controls.",
+        "status": "DRAFT",
+        "deadline": null,
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:40:56.479604Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:42:57.442475100Z"
+      }
+    }
+  ],
+  "limitations": "Browser request payload was not captured. DOM field values and resulting DB/API discrepancy do not establish whether the input automation or application save path caused the null deadline."
+}

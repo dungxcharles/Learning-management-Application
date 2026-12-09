@@ -1,0 +1,7 @@
+{
+  "provenance":"Transcribed from the actual CUA getAXState output in the New Assignment fill-and-save call on2026-12-08. Not a captured browser request payload.",
+  "observedBeforeSave":{"assignmentTitle":"STAB04 Deadline Draft","instructions":"Draft created via labeled date/time controls.","dateField":{"accessibleName":"Deadline date","id":"as-deadline-date","value":"2026-12-12"},"timeField":{"accessibleName":"Deadline time","id":"as-deadline-time","value":"18:25"}},
+  "expectedDeadline":"2026-12-12T11:25:00Z",
+  "actualAfterSave":{"assignmentId":8,"status":"DRAFT","deadline":null},
+  "limitation":"Native control values in AX do not prove React state or multipart request contents. Root cause remains unconfirmed."
+}

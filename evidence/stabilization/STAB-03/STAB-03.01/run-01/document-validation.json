@@ -1,0 +1,57 @@
+{
+  "validatedAt": "2026-12-08T17:27:49.588402+07:00",
+  "gate": "GATE-STAB-03-01",
+  "result": "Đạt",
+  "docxSha256": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d",
+  "pagesInspected": 3,
+  "pageCount": 3,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-03\\STAB-03.01\\run-01\\report.docx",
+    "docxSha256": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d",
+    "pdf": "C:\\LMS-SE\\.tools\\stab03\\step01\\render-pdf\\report.pdf",
+    "pdfSha256": "3c2d2e8b1ea5ca14fab2e9521b4e8dfe1752978465a2e93573263ace812cef7b",
+    "pageCount": 3,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned Gotenberg/LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step01\\render\\page-1.png",
+        "sha256": "52d0552d3b9f98260aa02d03ed68b4489f3112ab13310bcfce1d6219282fa4e9"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step01\\render\\page-2.png",
+        "sha256": "9a70dea45562b3076a8a8531889d3716e1835bed6ee38a8dfd15b0ad732cf7a5"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab03\\step01\\render\\page-3.png",
+        "sha256": "e67a7d9c18ba30757becafdd1eba73d74ba054004cccc14689644edcbb7323fc"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "tableColumns": 4,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 2,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, image captions, table columns, page numbers and conclusion readable; no clipping/overlap. Original JPEG pixels unchanged.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "limitations": "Không chạy full backend suite vì không sửa backend/service; điểm/quyền/pending/stale và hồi quy đầy đủ còn kiểm ởSTAB-03.02..04. Không thêm test chỉ so inline CSS; dùng geometry thật, browser/bytes và test hiện có. Không nhận kết quả STAB-02 thành test mới cho bước này."
+}

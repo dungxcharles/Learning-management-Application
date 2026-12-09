@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-09T00:19:51.136447+07:00",
+  "scope": "Completed UI05 and report integrity; not full STAB05 task acceptance.",
+  "result": "Đạt",
+  "gate": "GATE-STAB-05-02",
+  "gateStatus": "Đạt",
+  "taskGatesPassed": 2,
+  "taskGatesRequired": 4,
+  "observationsPassed": 13,
+  "observationsTotal": 13,
+  "newObservations": 4,
+  "pagesInspected": 5,
+  "embeddedImages": 6,
+  "docxSha256": "c4034353cd26f6e77b74a63103918da5fad44c1f054ebb4cef56c13898cfd929",
+  "oldRunPreserved": true,
+  "sourceBuildAndImagesMatch": true,
+  "linksChecked": 155,
+  "textArtifactsSecretChecked": 17,
+  "desktopAutomationUsed": false,
+  "stagedChanges": false
+}

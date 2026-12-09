@@ -1,0 +1,6 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			93 text field (settable) Assignment Title *, Value: STAB04 Incomplete Deadline, ID: as-title
+~				99 date field (settable) Deadline date, Value: 2026-12-12, ID: as-deadline-date
++			118 text Enter both a date and time for the deadline.
+The focused UI element is 117 button Save Draft

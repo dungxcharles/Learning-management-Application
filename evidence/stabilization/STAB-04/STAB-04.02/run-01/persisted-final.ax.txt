@@ -1,0 +1,73 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/documents".
+1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/documents
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB04 Form Labels, Value: 1
+				19 text STAB04 Form Labels
+			20 text Join Code: J7231D
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selected, settable, boolean) Documents, Value: 1
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selectable, settable, boolean) Assignments, Value: 0
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 button Upload Document
+			33 table
+				44 row
+					45 cell
+						46 text Name
+					47 cell
+						48 text Date posted
+					49 cell
+						50 text Size
+					51 cell Actions
+						52 text Actions
+				34 row
+					35 cell
+						53 text STAB04 Upload Check
+						54 text Uploaded through the real form after label fix.
+						36 button STAB04_document.pdf · PDF, Help: STAB04_document.pdf
+							55 text STAB04_document.pdf
+							56 text  · 
+							57 text PDF
+					58 cell
+						59 text Dec 8, 2026
+					60 cell
+						61 text 1.4 KB
+					37 cell
+						38 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+				39 row
+					40 cell
+						62 text STAB04 Edit Fixture Updated
+						63 text Updated metadata; original PDF bytes retained.
+						41 button STAB04_document.pdf · PDF, Help: STAB04_document.pdf
+							64 text STAB04_document.pdf
+							65 text  · 
+							66 text PDF
+					67 cell
+						68 text Dec 8, 2026
+					69 cell
+						70 text 1.4 KB
+					42 cell
+						43 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/documents

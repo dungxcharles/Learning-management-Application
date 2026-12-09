@@ -1,0 +1,341 @@
+{
+  "time": "2026-12-08T18:02:26.633105+07:00",
+  "gate": "GATE-STAB-03-04",
+  "passed": 12,
+  "total": 12,
+  "waiting": 0,
+  "checks": [
+    {
+      "case": "currentV2_download",
+      "actual": {
+        "status": 200,
+        "bytes": 1426,
+        "sha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3",
+        "fileVersion": "04bd925f827a2668dba3813204c6d773162c82495663d55e0efb020081f8a859"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "teacher_student_current_result",
+      "actual": {
+        "score": 8,
+        "feedback": "STAB03 final eight",
+        "status": "GRADED"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "invalid_-1",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "invalid_10.01",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "invalid_7.125",
+      "actual": {
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "student_cannot_grade",
+      "actual": {
+        "status": 403
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "outside_teacher_cannot_grade",
+      "actual": {
+        "status": 403
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "oldV1_still_rejected",
+      "actual": {
+        "status": 409,
+        "code": "SUBMISSION_CHANGED"
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "missing_reference_fully_restored",
+      "actual": {
+        "download": 200,
+        "rowFingerprintMatch": true
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "no_submission_stays_missing",
+      "actual": {
+        "score": null,
+        "submissionId": null
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "only_expected_fixture_grades",
+      "actual": {
+        "submission3": 8,
+        "submission4": 8
+      },
+      "result": "Đạt"
+    },
+    {
+      "case": "existing_data_and_resources_preserved",
+      "actual": {
+        "existingClassFingerprintMatch": true,
+        "originalUserIdentityPasswordDataMatch": true,
+        "user3SessionVersionChangedByConfirmedUserActivity": true,
+        "newRowsOutsideFixturePreserved": true,
+        "pendingLockConnections": 0
+      },
+      "result": "Đạt"
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T18:02:22.693915+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T18:02:22.860258+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 8,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T18:02:23.004195+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 2,
+        "username": "stab02_teacher_b_step02",
+        "displayName": "STAB02 Teacher B step02",
+        "role": "TEACHER",
+        "tokenVersion": 1,
+        "createdAt": "2026-12-08T02:07:30.388809Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T18:02:23.037622+07:00",
+      "method": "GET",
+      "path": "/submissions/4/download",
+      "status": 200,
+      "bytes": 1426,
+      "sha256": "099d0bcfcddc36d26ca3ba4c736261ca1003f1c78c095ad5d4cc9b8bc55e31b3",
+      "fileVersion": "04bd925f827a2668dba3813204c6d773162c82495663d55e0efb020081f8a859"
+    },
+    {
+      "time": "2026-12-08T18:02:23.063495+07:00",
+      "method": "GET",
+      "path": "/assignments/5/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "GRADED",
+          "submissionId": 4,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+          "submittedAt": "2026-12-08T10:41:15.224265Z",
+          "onTimeProcessing": false,
+          "score": 8.0,
+          "feedback": "STAB03 final eight",
+          "gradedAt": "2026-12-08T10:52:52.986466Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T18:02:23.091784+07:00",
+      "method": "GET",
+      "path": "/assignments/5",
+      "status": 200,
+      "response": {
+        "id": 5,
+        "classId": 2,
+        "title": "STAB03 Pending and Stale",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.104237Z",
+        "studentStatus": "GRADED",
+        "ownSubmission": {
+          "id": 4,
+          "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+          "submittedAt": "2026-12-08T10:41:15.224265Z",
+          "score": 8.0,
+          "feedback": "STAB03 final eight",
+          "gradedAt": "2026-12-08T10:52:52.986466Z"
+        },
+        "serverTime": "2026-12-08T11:02:23.088393100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.127512+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.125004600Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.140602+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.138435Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.151937+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.149996200Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.201205+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.199755400Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher chủ lớp mới có quyền này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.222292+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.220962Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher chủ lớp mới có quyền này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.256665+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 409,
+      "response": {
+        "timestamp": "2026-12-08T11:02:23.254664600Z",
+        "status": 409,
+        "errorCode": "SUBMISSION_CHANGED",
+        "message": "File bài nộp đã thay đổi; hãy tải lại",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T18:02:23.593597+07:00",
+      "method": "GET",
+      "path": "/submissions/2/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": "97193f8c40245bb97dadb37b40fe3fc9562c5e35a0e95b1315ab131d8eb8a76d"
+    },
+    {
+      "time": "2026-12-08T18:02:23.636572+07:00",
+      "method": "GET",
+      "path": "/assignments/6/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "MISSING",
+          "submissionId": null,
+          "filename": null,
+          "submittedAt": null,
+          "onTimeProcessing": false,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "users": 5,
+    "classes": 3,
+    "assignment": 6,
+    "submission": 4,
+    "quiz_attempt": 0
+  },
+  "existingClassFingerprint": "2d0b710b068c79ab20c850326ac0bfd7",
+  "nonFixtureUserFingerprint": "d55a65034f8e04a6512c8aac10acd9eb",
+  "backendChanged": false,
+  "fullBackendSuiteRerun": false,
+  "sourceChanges": "Presentation only in AssignmentSubmissionsView; API/service/grade rules unchanged."
+}

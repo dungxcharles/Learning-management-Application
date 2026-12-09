@@ -1,0 +1,19 @@
+{
+  "time": "08/12/2026 21:27 UTC+07:00",
+  "step": "STAB-04.01",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "9f1d1dd19926f2e7f00acd215cc1111e8b2e8e4cea6a4d31c50b63ddc20b306c",
+    "frontend/src/constants/strings.js": "2826e1263e96ec5da5188775acbabbc33e732b0967ea4e589e3dda52a631e34b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70"
+  },
+  "build": "frontend/dist/assets/index-Bd4EUe5X.js",
+  "buildSha256": "379cb195f59578433df1a3bd37260d75f2c614facfb9d40b3c0b66f284c1fa1f",
+  "images": {
+    "after-create-class.jpg": "4f5758d3363fef0795f491e0b9bc3a5df9616d0081fbec10e69bdf52eb59d618",
+    "before-create-class.jpg": "2b0a91a765173973431eb5bf4e7fcb828d3215488094732745f8dc010afd97f3",
+    "created.jpg": "d7e696104c14447fe00111df6b05a62bcc4c35a8a6cdb9cdd05155b20d1ef1fc",
+    "empty-name.jpg": "27781fea35bfdf7080dacf6e6a31e1bd6be86d8257f4437af6c8d9343139322e"
+  },
+  "docxSha256": "367949d5fef9c741a05beb6db38b9638176d52cf5cc9bc70c7a41246ab196228"
+}

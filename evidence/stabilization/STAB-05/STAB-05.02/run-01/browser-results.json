@@ -1,0 +1,193 @@
+{
+  "results": [
+    {
+      "case": "teacher-tab-trigger",
+      "passed": true,
+      "tabs": 23,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "teacher-enter-open",
+      "passed": true
+    },
+    {
+      "case": "teacher-arrow-wrap",
+      "actual": [
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Delete"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        }
+      ],
+      "expected": [
+        "Download",
+        "Preview",
+        "Download",
+        "Delete",
+        "Download"
+      ],
+      "passed": true
+    },
+    {
+      "case": "teacher-escape-focus",
+      "passed": true,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "teacher-enter-preview",
+      "passed": true,
+      "scope": "Prototype metadata only"
+    },
+    {
+      "case": "teacher-empty-no-orphan",
+      "classId": 5,
+      "passed": false,
+      "counts": {
+        "menu": 0,
+        "options": 0
+      },
+      "scope": "SPA transition from open menu followed by empty Documents and reload"
+    },
+    {
+      "case": "student-tab-trigger",
+      "passed": true,
+      "tabs": 18,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    },
+    {
+      "case": "student-enter-open-rights",
+      "passed": true,
+      "items": "Download\nPreview",
+      "uploadControls": 0,
+      "studentId": 4
+    },
+    {
+      "case": "student-arrow-wrap",
+      "actual": [
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        },
+        {
+          "key": "Down",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Download"
+          }
+        },
+        {
+          "key": "Up",
+          "focus": {
+            "expanded": null,
+            "label": null,
+            "role": "menuitem",
+            "tag": "BUTTON",
+            "text": "Preview"
+          }
+        }
+      ],
+      "expected": [
+        "Download",
+        "Preview",
+        "Download",
+        "Preview"
+      ],
+      "passed": true
+    },
+    {
+      "case": "student-escape-focus",
+      "passed": true,
+      "focus": {
+        "expanded": "false",
+        "label": "Document options",
+        "role": null,
+        "tag": "BUTTON",
+        "text": ""
+      }
+    }
+  ],
+  "passed": 9,
+  "total": 10
+}

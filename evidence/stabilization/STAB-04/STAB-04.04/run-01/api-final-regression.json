@@ -1,0 +1,814 @@
+{
+  "time": "2026-12-08T22:28:51.965656+07:00",
+  "checks": [
+    {
+      "name": "exactly one new class",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "existing class rows preserved",
+      "expected": [
+        {
+          "id": 1,
+          "name": "STAB-02.02 permission fixture",
+          "description": "Isolated 401/403 acceptance fixture",
+          "teacher_id": 2,
+          "join_code": "ICJEJH",
+          "created_at": "2026-12-08T02:07:35.239002+00:00"
+        },
+        {
+          "id": 2,
+          "name": "STAB03 File Layout",
+          "description": "Isolated STAB03 assignment grading fixture.",
+          "teacher_id": 1,
+          "join_code": "Y5HNER",
+          "created_at": "2026-12-08T10:15:18.682643+00:00"
+        },
+        {
+          "id": 3,
+          "name": "Database",
+          "description": "",
+          "teacher_id": 5,
+          "join_code": "79612S",
+          "created_at": "2026-12-08T10:31:10.181621+00:00"
+        },
+        {
+          "id": 4,
+          "name": "STAB04 Form Labels",
+          "description": "STAB-04.01 keyboard creation fixture.",
+          "teacher_id": 1,
+          "join_code": "J7231D",
+          "created_at": "2026-12-08T14:24:19.953346+00:00"
+        }
+      ],
+      "actual": [
+        {
+          "id": 1,
+          "name": "STAB-02.02 permission fixture",
+          "description": "Isolated 401/403 acceptance fixture",
+          "teacher_id": 2,
+          "join_code": "ICJEJH",
+          "created_at": "2026-12-08T02:07:35.239002+00:00"
+        },
+        {
+          "id": 2,
+          "name": "STAB03 File Layout",
+          "description": "Isolated STAB03 assignment grading fixture.",
+          "teacher_id": 1,
+          "join_code": "Y5HNER",
+          "created_at": "2026-12-08T10:15:18.682643+00:00"
+        },
+        {
+          "id": 3,
+          "name": "Database",
+          "description": "",
+          "teacher_id": 5,
+          "join_code": "79612S",
+          "created_at": "2026-12-08T10:31:10.181621+00:00"
+        },
+        {
+          "id": 4,
+          "name": "STAB04 Form Labels",
+          "description": "STAB-04.01 keyboard creation fixture.",
+          "teacher_id": 1,
+          "join_code": "J7231D",
+          "created_at": "2026-12-08T14:24:19.953346+00:00"
+        }
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "created class metadata",
+      "expected": [
+        "STAB04 Regression Empty",
+        "Regression fixture; empty Documents state.",
+        1
+      ],
+      "actual": [
+        "STAB04 Regression Empty",
+        "Regression fixture; empty Documents state.",
+        1
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "class code six characters",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "empty class Documents",
+      "expected": [
+        200,
+        []
+      ],
+      "actual": [
+        200,
+        []
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "only one new PDF document",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt"
+    },
+    {
+      "name": "document IDs preserve originals plus one",
+      "expected": [
+        4,
+        5,
+        6
+      ],
+      "actual": [
+        4,
+        5,
+        6
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Title-only edit preserves Description",
+      "expected": [
+        "STAB04 Final Metadata",
+        "Updated metadata; original PDF bytes retained."
+      ],
+      "actual": [
+        "STAB04 Final Metadata",
+        "Updated metadata; original PDF bytes retained."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "PDF upload metadata",
+      "expected": [
+        "STAB04 Final Upload",
+        "Final regression PDF upload."
+      ],
+      "actual": [
+        "STAB04 Final Upload",
+        "Final regression PDF upload."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Teacher edited file returns exact bytes",
+      "expected": [
+        200,
+        true
+      ],
+      "actual": [
+        200,
+        true
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Student uploaded file returns exact bytes",
+      "expected": [
+        200,
+        true
+      ],
+      "actual": [
+        200,
+        true
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "Student browser download exact bytes",
+      "expected": {
+        "bytes": 1428,
+        "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+      },
+      "actual": {
+        "bytes": 1428,
+        "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+      },
+      "result": "Đạt"
+    },
+    {
+      "name": "Student cannot create class",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "name": "Student cannot upload document",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "name": "outside Teacher cannot edit",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "name": "outside Teacher cannot download",
+      "expected": 403,
+      "actual": 403,
+      "result": "Đạt"
+    },
+    {
+      "name": "invalid document Title rejected",
+      "expected": 400,
+      "actual": 400,
+      "result": "Đạt"
+    },
+    {
+      "name": "blank class name API rejected",
+      "expected": 400,
+      "actual": 400,
+      "result": "Đạt"
+    },
+    {
+      "name": "assignment7 exact round-trip",
+      "expected": [
+        200,
+        "2026-12-11T10:11:27.123456Z",
+        "Final regression published instructions."
+      ],
+      "actual": [
+        200,
+        "2026-12-11T10:11:27.123456Z",
+        "Final regression published instructions."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "assignment11 exact round-trip",
+      "expected": [
+        200,
+        "2026-12-12T11:25:00Z",
+        "Final regression draft instructions."
+      ],
+      "actual": [
+        200,
+        "2026-12-12T11:25:00Z",
+        "Final regression draft instructions."
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "partial deadline did not create assignment",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt"
+    },
+    {
+      "name": "both DB deadlines match API",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "rejected requests created no document",
+      "expected": [
+        4,
+        5,
+        6
+      ],
+      "actual": [
+        4,
+        5,
+        6
+      ],
+      "result": "Đạt"
+    },
+    {
+      "name": "rejected outside edit preserved metadata",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "application source unchanged during regression",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "name": "bundle unchanged since step03",
+      "expected": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+      "actual": "42a33159d923c4fb364340fd60f297919c12e0a6796333baad52f924f51703b3",
+      "result": "Đạt"
+    },
+    {
+      "name": "browser variants all passed",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    }
+  ],
+  "browserChecks": [
+    {
+      "case": "TC-FE-CLS-01-01 empty",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-CLS-01-01 valid",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-04 empty",
+      "passed": true
+    },
+    {
+      "case": "Document missing file",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-01 PDF",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-01 exe",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-01 11MB",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-03 title only",
+      "passed": true
+    },
+    {
+      "case": "Deadline partial",
+      "passed": true
+    },
+    {
+      "case": "UI-03 published round-trip",
+      "passed": true
+    },
+    {
+      "case": "UI-03 draft round-trip",
+      "passed": true
+    },
+    {
+      "case": "TC-FE-DOC-01-02 Student controls",
+      "passed": true
+    },
+    {
+      "case": "Student menu permissions",
+      "passed": true
+    },
+    {
+      "case": "Student real download",
+      "passed": true
+    },
+    {
+      "case": "Teacher F5 final",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T22:28:50.431082+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 15,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:28:50.633192+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 9,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:28:50.855104+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 2,
+        "username": "stab02_teacher_b_step02",
+        "displayName": "STAB02 Teacher B step02",
+        "role": "TEACHER",
+        "tokenVersion": 1,
+        "createdAt": "2026-12-08T02:07:30.388809Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T22:28:51.186390+07:00",
+      "method": "GET",
+      "path": "/classes/5/documents",
+      "status": 200,
+      "response": []
+    },
+    {
+      "time": "2026-12-08T22:28:51.229728+07:00",
+      "method": "GET",
+      "path": "/classes/4/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 6,
+          "classId": 4,
+          "title": "STAB04 Final Upload",
+          "description": "Final regression PDF upload.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T15:22:01.542188Z",
+          "updatedAt": "2026-12-08T15:22:01.542188Z"
+        },
+        {
+          "id": 5,
+          "classId": 4,
+          "title": "STAB04 Upload Check",
+          "description": "Uploaded through the real form after label fix.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:33:50.412583Z",
+          "updatedAt": "2026-12-08T14:33:50.412583Z"
+        },
+        {
+          "id": 4,
+          "classId": 4,
+          "title": "STAB04 Final Metadata",
+          "description": "Updated metadata; original PDF bytes retained.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:31:11.472523Z",
+          "updatedAt": "2026-12-08T15:23:22.716683Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T22:28:51.252243+07:00",
+      "method": "GET",
+      "path": "/documents/4/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    },
+    {
+      "time": "2026-12-08T22:28:51.277612+07:00",
+      "method": "GET",
+      "path": "/documents/6/download",
+      "status": 200,
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+      "fileVersion": null
+    },
+    {
+      "time": "2026-12-08T22:28:51.339323+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.334387400Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher mới được tạo lớp",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.432648+07:00",
+      "method": "POST",
+      "path": "/classes/4/documents",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.428209Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher chủ lớp mới có quyền này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.490065+07:00",
+      "method": "PUT",
+      "path": "/documents/4",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.488350800Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Chỉ Teacher chủ lớp mới có quyền này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.512850+07:00",
+      "method": "GET",
+      "path": "/documents/4/download",
+      "status": 403,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.510567500Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền tải tài liệu này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.553016+07:00",
+      "method": "POST",
+      "path": "/classes/4/documents",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.549308700Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "title": "Tiêu đề phải từ 3 đến 200 ký tự"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.566395+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T15:28:51.563620600Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "name": "Tên lớp không được để trống"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.586297+07:00",
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Final regression published instructions.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T15:28:51.582966500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.616311+07:00",
+      "method": "GET",
+      "path": "/assignments/11",
+      "status": 200,
+      "response": {
+        "id": 11,
+        "classId": 4,
+        "title": "STAB04 Deadline Verified",
+        "instructions": "Final regression draft instructions.",
+        "status": "DRAFT",
+        "deadline": "2026-12-12T11:25:00Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T15:12:56.920283Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T15:28:51.611976700Z"
+      }
+    },
+    {
+      "time": "2026-12-08T22:28:51.930704+07:00",
+      "method": "GET",
+      "path": "/classes/4/documents",
+      "status": 200,
+      "response": [
+        {
+          "id": 6,
+          "classId": 4,
+          "title": "STAB04 Final Upload",
+          "description": "Final regression PDF upload.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T15:22:01.542188Z",
+          "updatedAt": "2026-12-08T15:22:01.542188Z"
+        },
+        {
+          "id": 5,
+          "classId": 4,
+          "title": "STAB04 Upload Check",
+          "description": "Uploaded through the real form after label fix.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:33:50.412583Z",
+          "updatedAt": "2026-12-08T14:33:50.412583Z"
+        },
+        {
+          "id": 4,
+          "classId": 4,
+          "title": "STAB04 Final Metadata",
+          "description": "Updated metadata; original PDF bytes retained.",
+          "originalFileName": "STAB04_document.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1428,
+          "createdAt": "2026-12-08T14:31:11.472523Z",
+          "updatedAt": "2026-12-08T15:23:22.716683Z"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "name": "STAB-02.02 permission fixture",
+      "description": "Isolated 401/403 acceptance fixture",
+      "teacher_id": 2,
+      "join_code": "ICJEJH",
+      "created_at": "2026-12-08T02:07:35.239002+00:00"
+    },
+    {
+      "id": 2,
+      "name": "STAB03 File Layout",
+      "description": "Isolated STAB03 assignment grading fixture.",
+      "teacher_id": 1,
+      "join_code": "Y5HNER",
+      "created_at": "2026-12-08T10:15:18.682643+00:00"
+    },
+    {
+      "id": 3,
+      "name": "Database",
+      "description": "",
+      "teacher_id": 5,
+      "join_code": "79612S",
+      "created_at": "2026-12-08T10:31:10.181621+00:00"
+    },
+    {
+      "id": 4,
+      "name": "STAB04 Form Labels",
+      "description": "STAB-04.01 keyboard creation fixture.",
+      "teacher_id": 1,
+      "join_code": "J7231D",
+      "created_at": "2026-12-08T14:24:19.953346+00:00"
+    },
+    {
+      "id": 5,
+      "name": "STAB04 Regression Empty",
+      "description": "Regression fixture; empty Documents state.",
+      "teacher_id": 1,
+      "join_code": "XZYPK8",
+      "created_at": "2026-12-08T15:21:02.184433+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "id": 6,
+      "classId": 4,
+      "title": "STAB04 Final Upload",
+      "description": "Final regression PDF upload.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T15:22:01.542188Z",
+      "updatedAt": "2026-12-08T15:22:01.542188Z"
+    },
+    {
+      "id": 5,
+      "classId": 4,
+      "title": "STAB04 Upload Check",
+      "description": "Uploaded through the real form after label fix.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:33:50.412583Z",
+      "updatedAt": "2026-12-08T14:33:50.412583Z"
+    },
+    {
+      "id": 4,
+      "classId": 4,
+      "title": "STAB04 Final Metadata",
+      "description": "Updated metadata; original PDF bytes retained.",
+      "originalFileName": "STAB04_document.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1428,
+      "createdAt": "2026-12-08T14:31:11.472523Z",
+      "updatedAt": "2026-12-08T15:23:22.716683Z"
+    }
+  ],
+  "assignments": [
+    {
+      "id": 7,
+      "classId": 4,
+      "title": "STAB04 Deadline Exact",
+      "instructions": "Final regression published instructions.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-11T10:11:27.123456Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T14:38:14.004429Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:28:51.582966500Z"
+    },
+    {
+      "id": 11,
+      "classId": 4,
+      "title": "STAB04 Deadline Verified",
+      "instructions": "Final regression draft instructions.",
+      "status": "DRAFT",
+      "deadline": "2026-12-12T11:25:00Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-08T15:12:56.920283Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-08T15:28:51.611976700Z"
+    }
+  ],
+  "dbAssignments": [
+    {
+      "id": 7,
+      "class_id": 4,
+      "title": "STAB04 Deadline Exact",
+      "instructions": "Final regression published instructions.",
+      "deadline": "2026-12-11T10:11:27.123456+00:00",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": 8,
+      "class_id": 4,
+      "title": "STAB04 Deadline Draft",
+      "instructions": "Draft created via labeled date/time controls.",
+      "deadline": null,
+      "status": "DRAFT"
+    },
+    {
+      "id": 9,
+      "class_id": 4,
+      "title": "STAB04 Diagnostic Fill",
+      "instructions": "Diagnostic comparison: fill-only input method.",
+      "deadline": null,
+      "status": "DRAFT"
+    },
+    {
+      "id": 10,
+      "class_id": 4,
+      "title": "STAB04 Diagnostic Keyboard",
+      "instructions": "Diagnostic comparison: native keyboard events.",
+      "deadline": "2026-12-12T11:25:00+00:00",
+      "status": "DRAFT"
+    },
+    {
+      "id": 11,
+      "class_id": 4,
+      "title": "STAB04 Deadline Verified",
+      "instructions": "Final regression draft instructions.",
+      "deadline": "2026-12-12T11:25:00+00:00",
+      "status": "DRAFT"
+    }
+  ],
+  "passed": 27,
+  "total": 27,
+  "browserPassed": 15,
+  "browserTotal": 15,
+  "result": "Đạt"
+}

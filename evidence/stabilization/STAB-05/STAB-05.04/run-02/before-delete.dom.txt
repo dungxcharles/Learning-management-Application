@@ -1,0 +1,73 @@
+- complementary "Sidebar navigation":
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced" [level=1]
+  - generic: "Join Code:"
+  - strong: UEXW3Q
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Upload Document"
+  - table:
+    - rowgroup:
+      - row "Name Date posted Size Actions":
+        - columnheader "Name"
+        - columnheader "Date posted"
+        - columnheader "Size"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "STAB05 Regression Edited Temporary Document Isolated STAB05.04 QA document; preserve all pre-existing documents. STAB05_regression_fixture.pdf · PDF Dec 9, 2026 1.5 KB Document options":
+        - cell "STAB05 Regression Edited Temporary Document Isolated STAB05.04 QA document; preserve all pre-existing documents. STAB05_regression_fixture.pdf · PDF":
+          - generic: STAB05 Regression Edited Temporary Document
+          - generic: Isolated STAB05.04 QA document; preserve all pre-existing documents.
+          - button "STAB05_regression_fixture.pdf · PDF"
+        - cell "Dec 9, 2026"
+        - cell "1.5 KB"
+        - cell "Document options":
+          - button "Document options"
+  - dialog "Confirm":
+    - heading "Confirm" [level=3]
+    - button "Cancel"
+    - button "Delete"

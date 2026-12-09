@@ -1,0 +1,33 @@
+{
+  "time": "08/12/2026 23:58 UTC+07:00",
+  "step": "STAB-05.01",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd",
+  "images": {
+    "after-many-1920.jpg": "67df87c3a8578600ef0b7737ee463b23cb347c2e2c36879857d3454e9926358a",
+    "after-many-bottom-1105.jpg": "98eef1674fb212c47132245900ddcc750a89dc0fcf66cb3c1ed83883466e9843",
+    "after-many-top-1105.jpg": "6942c57781a36cb045df6aae9dee2d04b597b48e401848d9f794a3ba7f88844e",
+    "after-one-768-aligned.jpg": "3fd67aee369bf4da02fe5299414cbeeba1fc429d1744395532051b55f1338b53",
+    "after-one-768.jpg": "f1912eefb2106d889741a7fdb8bb85d957899ee05f875c872c0e7961b5f1155a",
+    "after-scroll-many-down.jpg": "a099b802952e6fbc8b90d3b442aa0955b03864cdb3e676230d695390bf19e31f",
+    "after-scroll-many-up.jpg": "9aad070f36f0b0c7a2556cfc43293e556e72639ac0edf9ef7e3e7b4d2921f539",
+    "after-scroll-one-up.jpg": "07573162803967edeaa5a9f989a8c8ce02d11aeb08b38f75f47fae261a38a84f",
+    "after-scroll-two-up.jpg": "6127afd99178e74a244d713143be36540f02aa7a7990cc39e29660817a9d95f2",
+    "before-many-top-1105.jpg": "6942c57781a36cb045df6aae9dee2d04b597b48e401848d9f794a3ba7f88844e",
+    "before-scroll-many-down.jpg": "0c2906d79ddce11a3bdf8bd0446beac212cf6c43fa2c91d0653bdd468bed2dde",
+    "before-scroll-many-up.jpg": "97e30489a3dde6b7481ea4ac02cf0e50d6d66e86891598149d4cb0bf64fe7d5f",
+    "before-scroll-one-up.jpg": "3a94f73105bd1e75f5ab8eed662136e576e7fd9f437090d55e970ceac69e9aec",
+    "before-scroll-two-up.jpg": "d98c7165e2866bda42b8d0a470b6af57b120c055799f29b8abe984f0f84bac7a",
+    "resume-many-top.jpg": "a73936b089308c5b9affc0770b74a98a10f258ab6047b6fa2cf47d63668f3d10"
+  },
+  "docxSha256": "6d09e762a1e973d6067f70bda6147e3d892cf566ea42f8964709dbc2899f0a45"
+}

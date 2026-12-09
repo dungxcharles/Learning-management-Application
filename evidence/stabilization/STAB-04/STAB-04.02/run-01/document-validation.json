@@ -1,0 +1,54 @@
+{
+  "validatedAt": "2026-12-08T21:36:20.461227+07:00",
+  "gate": "GATE-STAB-04-02",
+  "result": "Đạt",
+  "docxSha256": "a0251b282bfc2d3f9315473aeefe9488d0fcbd313c2bbec249919af8cdc1479b",
+  "pagesInspected": 4,
+  "pageCount": 4,
+  "dpi": 100,
+  "render": {
+    "document": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-04\\STAB-04.02\\run-01\\report.docx",
+    "docxSha256": "a0251b282bfc2d3f9315473aeefe9488d0fcbd313c2bbec249919af8cdc1479b",
+    "pdf": "C:\\LMS-SE\\.tools\\stab04\\step02\\render-pdf\\report.pdf",
+    "pdfSha256": "7a033eff8ac4f4491e08043a50ed4c1197b8390b36c0bcec7490e1aa8652ab6f",
+    "pageCount": 4,
+    "dpi": 100,
+    "rasterizer": "C:\\Users\\loq\\.codex\\plugins\\cache\\openai-primary-runtime\\documents\\26.1205.12249\\skills\\documents\\render_docx.py",
+    "conversion": "Pinned LibreOffice headless container; no network, readonly report/fonts",
+    "imageDigest": "sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+    "desktopAutomationUsed": false,
+    "pages": [
+      {
+        "page": 1,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step02\\render\\page-1.png",
+        "sha256": "5c655e381095f1160e940db0ef73cb42e69409646b4c8937b5d3272b788a2d28"
+      },
+      {
+        "page": 2,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step02\\render\\page-2.png",
+        "sha256": "2f8b3deefd0ff400a0d2db729fce13f5faeecb12992d76a85d58a7c4593aec89"
+      },
+      {
+        "page": 3,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step02\\render\\page-3.png",
+        "sha256": "2144a7987ff1d4ed8dc01012975dc7af0e725c034644156b93b83d1b08dc66e2"
+      },
+      {
+        "page": 4,
+        "path": "C:\\LMS-SE\\.tools\\stab04\\step02\\render\\page-4.png",
+        "sha256": "217b8cde53bfc598e31885af0ff11f99d474e631cb8120ab01125e3b21ca8566"
+      }
+    ]
+  },
+  "desktopAutomationUsed": false,
+  "structure": {
+    "sixSections": true,
+    "embeddedImagesMatchOriginals": true,
+    "embeddedImages": 4,
+    "nativeWordDisplayCroppingOnly": true
+  },
+  "pageInspection": "Every final page viewed at100DPI; Vietnamese glyphs, images, captions, table columns, footer and conclusion readable; no clipped text or overlap.",
+  "sourceAndBuildHashesMatch": true,
+  "docxUnchangedSinceRender": true,
+  "linksVerified": 6
+}

@@ -1,0 +1,141 @@
+- complementary "Sidebar navigation":
+  - link "LearnClass":
+    - /url: /home
+    - img "LearnClass"
+  - navigation:
+    - link "Home":
+      - /url: /home
+      - generic: Home
+    - link "Classes":
+      - /url: /classes
+      - generic: Classes
+    - link "Documents":
+      - /url: /documents
+      - generic: Documents
+    - link "Quizzes":
+      - /url: /quizzes
+      - generic: Quizzes
+    - link "Results":
+      - /url: /results
+      - generic: Results
+  - link "Profile":
+    - /url: /profile
+    - generic: Profile
+  - button "Sign out":
+    - generic: Sign out
+- banner:
+  - button "Notifications"
+  - link "View profile":
+    - /url: /profile
+    - generic: SA
+    - generic: STAB02 Teacher A
+    - generic: Teacher
+- main:
+  - button "Go back"
+  - heading "STAB05 Menu Many" [level=1]
+  - generic: "Join Code:"
+  - strong: LFLVJL
+  - button "Copy code":
+    - img "Copy code"
+  - button "Edit Class"
+  - button "Delete Class"
+  - tablist:
+    - tab "Stream":
+      - generic: Stream
+    - tab "Documents" [selected]:
+      - generic: Documents
+    - tab "Quizzes":
+      - generic: Quizzes
+    - tab "Assignments":
+      - generic: Assignments
+    - tab "Members":
+      - generic: Members
+    - tab "Progress":
+      - generic: Progress
+  - button "Upload Document"
+  - table:
+    - rowgroup:
+      - row "Name Date posted Size Actions":
+        - columnheader "Name"
+        - columnheader "Date posted"
+        - columnheader "Size"
+        - columnheader "Actions"
+    - rowgroup:
+      - row "STAB05 Many Document 08 Menu fixture many, row08. STAB05_many_08.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 08 Menu fixture many, row08. STAB05_many_08.pdf · PDF":
+          - generic: STAB05 Many Document 08
+          - generic: Menu fixture many, row08.
+          - button "STAB05_many_08.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 07 Menu fixture many, row07. STAB05_many_07.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 07 Menu fixture many, row07. STAB05_many_07.pdf · PDF":
+          - generic: STAB05 Many Document 07
+          - generic: Menu fixture many, row07.
+          - button "STAB05_many_07.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 06 Menu fixture many, row06. STAB05_many_06.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 06 Menu fixture many, row06. STAB05_many_06.pdf · PDF":
+          - generic: STAB05 Many Document 06
+          - generic: Menu fixture many, row06.
+          - button "STAB05_many_06.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 05 Menu fixture many, row05. STAB05_many_05.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 05 Menu fixture many, row05. STAB05_many_05.pdf · PDF":
+          - generic: STAB05 Many Document 05
+          - generic: Menu fixture many, row05.
+          - button "STAB05_many_05.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 04 Menu fixture many, row04. STAB05_many_04.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 04 Menu fixture many, row04. STAB05_many_04.pdf · PDF":
+          - generic: STAB05 Many Document 04
+          - generic: Menu fixture many, row04.
+          - button "STAB05_many_04.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 03 Menu fixture many, row03. STAB05_many_03.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 03 Menu fixture many, row03. STAB05_many_03.pdf · PDF":
+          - generic: STAB05 Many Document 03
+          - generic: Menu fixture many, row03.
+          - button "STAB05_many_03.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 02 Menu fixture many, row02. STAB05_many_02.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 02 Menu fixture many, row02. STAB05_many_02.pdf · PDF":
+          - generic: STAB05 Many Document 02
+          - generic: Menu fixture many, row02.
+          - button "STAB05_many_02.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options"
+      - row "STAB05 Many Document 01 Menu fixture many, row01. STAB05_many_01.pdf · PDF Dec 8, 2026 1.4 KB Document options":
+        - cell "STAB05 Many Document 01 Menu fixture many, row01. STAB05_many_01.pdf · PDF":
+          - generic: STAB05 Many Document 01
+          - generic: Menu fixture many, row01.
+          - button "STAB05_many_01.pdf · PDF"
+        - cell "Dec 8, 2026"
+        - cell "1.4 KB"
+        - cell "Document options":
+          - button "Document options" [expanded] [active]
+- menu "Document actions":
+  - menuitem "Download"
+  - menuitem "Preview"
+  - separator
+  - menuitem "Edit"
+  - menuitem "Delete"

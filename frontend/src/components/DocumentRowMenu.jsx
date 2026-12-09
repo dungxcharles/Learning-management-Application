@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import AssetImage from './AssetImage.jsx'
 import { STRINGS } from '../constants/strings.js'
+import { getDocumentMenuPosition } from './documentMenuPosition.js'
 
 /**
  * DocumentRowMenu — FE-PL-05, INDEX.md
@@ -19,23 +21,29 @@ export default function DocumentRowMenu({
 }) {
   const buttonRef = useRef(null)
   const menuRef = useRef(null)
-  // FE-PL fix: menu bị .table-card (overflow:hidden, bo góc bảng) cắt når dòng
-  // cuối — không đủ chỗ phía dưới thì lật menu lên trên (flip up).
-  const [flipUp, setFlipUp] = useState(false)
+  const [position, setPosition] = useState(null)
 
   useLayoutEffect(() => {
     if (!isOpen || !buttonRef.current || !menuRef.current) return
-    const btn = buttonRef.current.getBoundingClientRect()
-    // Tổ tiên gần nhất có khả năng cắt (overflow:hidden) — đo theo nó, fallback viewport
-    const clipper = buttonRef.current.closest('.table-card, .content-card, .page-panel')
-    const clip = clipper ? clipper.getBoundingClientRect() : null
-    const limitBottom = clip ? Math.min(clip.bottom, window.innerHeight) : window.innerHeight
-    const limitTop = clip ? Math.max(clip.top, 0) : 0
-    const menuH = menuRef.current.offsetHeight
-    const spaceBelow = limitBottom - btn.bottom
-    const spaceAbove = btn.top - limitTop
-    setFlipUp(spaceBelow < menuH + 8 && spaceAbove > menuH + 8)
-  }, [isOpen])
+    const updatePosition = () => {
+      setPosition(getDocumentMenuPosition(
+        buttonRef.current.getBoundingClientRect(),
+        menuRef.current.getBoundingClientRect(),
+        { width: document.documentElement.clientWidth, height: window.innerHeight },
+      ))
+    }
+    const handleScroll = (event) => {
+      if (event.target instanceof Node && menuRef.current?.contains(event.target)) return
+      onClose()
+    }
+    updatePosition()
+    window.addEventListener('resize', updatePosition)
+    window.addEventListener('scroll', handleScroll, true)
+    return () => {
+      window.removeEventListener('resize', updatePosition)
+      window.removeEventListener('scroll', handleScroll, true)
+    }
+  }, [isOpen, onClose])
 
   useEffect(() => {
     if (!isOpen) return
@@ -106,21 +114,26 @@ export default function DocumentRowMenu({
         <AssetImage slot="ui-more" alt="" width={16} height={16} />
       </button>
 
-      {isOpen && (
+      {isOpen && createPortal(
         <div
           ref={menuRef}
           role="menu"
           aria-label="Document actions"
           style={{
-            position: 'absolute',
-            right: 0,
-            ...(flipUp ? { bottom: 'calc(100% + 4px)' } : { top: 'calc(100% + 4px)' }),
+            position: 'fixed',
+            top: position?.top ?? 0,
+            left: position?.left ?? 0,
+            visibility: position ? 'visible' : 'hidden',
             backgroundColor: 'var(--color-bg)',
             border: '1px solid var(--color-border)',
             borderRadius: 'var(--radius-md)',
             boxShadow: 'var(--shadow-md)',
-            minWidth: '140px',
-            zIndex: 100,
+            width: '140px',
+            maxWidth: position?.maxWidth ?? 'calc(100vw - 16px)',
+            maxHeight: position?.maxHeight ?? 'calc(100vh - 16px)',
+            boxSizing: 'border-box',
+            overflowY: 'auto',
+            zIndex: 1000,
             padding: '4px 0',
           }}
           onClick={(e) => e.stopPropagation()}
@@ -182,7 +195,8 @@ export default function DocumentRowMenu({
               </button>
             </>
           )}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   )

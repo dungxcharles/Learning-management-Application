@@ -1,0 +1,7 @@
+{
+  "resumedAt": "2026-12-08T22:08:36.2903813+07:00",
+  "source": "User chat: Bạn hãy tiếp tục phần việc dở khi nãy",
+  "scope": "Resume STAB-04.03 diagnosis of date/time input and save, then re-test. No permission inferred for changing backend contract or user data.",
+  "previousRun": "run-01",
+  "previousResult": "Unexpected New Save Draft null deadline; Edit round-trip not run. Word from run-01 inspected3/3pages upon resume."
+}

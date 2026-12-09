@@ -1,0 +1,41 @@
+{
+  "validatedAt": "2026-12-09T11:23:03.584373+07:00",
+  "result": "Đạt",
+  "reportCount": 20,
+  "currentReports": 16,
+  "historicalReports": 4,
+  "reportCopiesByteIdentical": true,
+  "historicalVerifiedPagesReusedByExactHash": 97,
+  "newDocuments": [
+    {
+      "file": "00 - Muc luc ho so.docx",
+      "sha256": "58a45ed81a41fba40830b699fec9420372e51a2b9bc2b3cfbfaa2f0e33ff207b",
+      "pageCount": 2,
+      "pagesInspected": 2
+    },
+    {
+      "file": "01 - Huong dan test thu cong.docx",
+      "sha256": "eab2a8000c3120b4ab93777d32a9aa01b48cd1834345d53efcfcb7d549a0c729",
+      "pageCount": 12,
+      "pagesInspected": 12
+    }
+  ],
+  "newFinalPagesInspected": 14,
+  "manualStepCoverage": 16,
+  "humanResultRowsLeftUnrun": 16,
+  "localWordLinksChecked": 135,
+  "missingWordLinks": [],
+  "outsideBundleLinks": [],
+  "testFiles": 8,
+  "testPdfPagesInspected": 4,
+  "testNamesExactly150": true,
+  "submissionVersionMarkersAndHashesDiffer": true,
+  "largeFileBytes": 11534336,
+  "textArtifactsSecretChecked": 678,
+  "credentialsExported": false,
+  "loginHTTP": 200,
+  "appCodeOrDatabaseChanged": false,
+  "desktopOrNativeWordUsed": false,
+  "humanSignoff": "Chờ người dùng test và xác nhận STAB-05 trước STAB-06",
+  "additionalIssue": "Wrong Content-Type API500 remains documented and unfixed."
+}

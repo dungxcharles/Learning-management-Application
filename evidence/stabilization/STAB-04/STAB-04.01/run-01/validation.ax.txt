@@ -1,0 +1,5 @@
+Browser tab: 4, Title: "Classes — LearnClass", URL: "http://localhost:15174/classes".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 27
++					31 text Class name is required. Description
+The focused UI element is 30 button Create Class

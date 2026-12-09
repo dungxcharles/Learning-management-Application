@@ -1,0 +1,31 @@
+diff --git a/frontend/src/pages/ClassListPage.jsx b/frontend/src/pages/ClassListPage.jsx
+index c1c3b68..3e73166 100644
+--- a/frontend/src/pages/ClassListPage.jsx
++++ b/frontend/src/pages/ClassListPage.jsx
+@@ -276,7 +276,7 @@ export default function ClassListPage() {
+             <form onSubmit={handleCreateSubmit}>
+               <div className="form-group">
+                 <label htmlFor="create-className" className="form-label">
+-                  {STRINGS.classes.nameLabel} *
++                  {STRINGS.classes.classNameLabel} *
+                 </label>
+                 <input
+                   id="create-className"
+@@ -293,7 +293,7 @@ export default function ClassListPage() {
+ 
+               <div className="form-group">
+                 <label htmlFor="create-classDesc" className="form-label">
+-                  {STRINGS.classes.descLabel}
++                  {STRINGS.classes.descriptionLabel}
+                 </label>
+                 <textarea
+                   id="create-classDesc"
+@@ -323,7 +323,7 @@ export default function ClassListPage() {
+                   {createLoading ? (
+                     <Loading size={16} label={STRINGS.common.saving} />
+                   ) : (
+-                    STRINGS.common.create
++                    STRINGS.classes.createClassBtn
+                   )}
+                 </button>
+               </div>

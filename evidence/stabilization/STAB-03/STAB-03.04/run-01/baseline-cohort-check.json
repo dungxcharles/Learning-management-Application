@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-08T17:59:04.580160+07:00",
+  "baselineNonFixtureUserIds": [
+    2,
+    3
+  ],
+  "baselineFingerprint": "9c4588b87d0380451d288acc6d8f2cb3",
+  "currentBaselineCohortFingerprint": "02475c7b4be68175c2cbab8578d2fee0",
+  "baselineRowsUnchanged": false,
+  "newUserIdsRoles": "5|TEACHER",
+  "newClassIdsOwners": "3|5",
+  "assignmentsOutsideFixtureClass": "4|3",
+  "explanation": "The initial all-nonfixture aggregate included newly created user rows; compare exactly the existing cohort to test preservation. New user/class/assignment data is kept and never edited by the fixture scripts.",
+  "mutationPerformed": false
+}

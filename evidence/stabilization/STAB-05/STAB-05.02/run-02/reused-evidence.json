@@ -1,0 +1,21 @@
+{
+  "reason": "All relevant source and build hashes match run01; reuse9 passed observations only; retain failed raw assertion.",
+  "files": {
+    "../run-01/browser-results.json": "f06002610a8a55fcbb3913c221f097215156b1ccf07eea7ee6b7373fba4f6a16",
+    "../run-01/fixture-before.json": "766ef220a11cfe1b8fc72656ff780e0e171e7d88619c2e280bfe7c04518cd7b8",
+    "../run-01/report.md": "2b3a40ffbd62577b18fd5b0d2597d3e66fac652634ebddbfe03ed959a509ceed",
+    "../run-01/report.docx": "a8c0f5031e0290a4564388e994eb131dbfd2b696c600f95235532a4338572a0e",
+    "../run-01/document-validation.json": "793c0accee25b6b4c2dc4a69b7dc5494cd1973bcc3c6c18b1251de0376d468c7",
+    "../run-01/source-manifest.json": "401a0cd2590d431da03ee4ac699bc95ef0fd1582473c91693c1278b994a76e9b"
+  },
+  "sourceHashes": {
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/test/documentMenuPosition.test.js": "5a806529e6fdc685e11bbad37a9edd19e7bb3226eb942b056c9096e09f6e6284",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e",
+    "frontend/src/components/DocumentList.jsx": "8a52d7860327af1009803098d10def81c1da12b04f50d9f8a42baa6abce6b2e7",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e"
+  },
+  "build": "frontend/dist/assets/index-D5aUYBGM.js",
+  "buildSha256": "f3ec278b591f4de9d4cc4203715444380fbd517fd4012235cceec5c8217a5cdd"
+}

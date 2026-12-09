@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
+import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
@@ -160,6 +161,7 @@ export default function ClassDetailPage() {
   return (
     <PagePanel>
       <PageHeader
+        className="class-detail-header"
         title={cls.name}
         backTo="/classes"
         actions={

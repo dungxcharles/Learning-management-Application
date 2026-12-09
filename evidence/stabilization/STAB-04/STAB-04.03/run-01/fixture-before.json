@@ -1,0 +1,102 @@
+{
+  "time": "2026-12-08T21:38:14.288291+07:00",
+  "assignment": {
+    "id": 7,
+    "classId": 4,
+    "title": "STAB04 Deadline Exact",
+    "instructions": "Original instructions; preserve exact persisted deadline.",
+    "status": "PUBLISHED",
+    "deadline": "2026-12-11T10:11:27.123456Z",
+    "attachmentOriginalName": null,
+    "attachmentSize": null,
+    "createdAt": "2026-12-08T14:38:14.004429Z",
+    "studentStatus": null,
+    "ownSubmission": null,
+    "serverTime": "2026-12-08T14:38:14.053647200Z"
+  },
+  "db": {
+    "id": 7,
+    "class_id": 4,
+    "title": "STAB04 Deadline Exact",
+    "instructions": "Original instructions; preserve exact persisted deadline.",
+    "deadline": "2026-12-11T10:11:27.123456+00:00",
+    "status": "PUBLISHED"
+  },
+  "events": [
+    {
+      "time": "2026-12-08T21:38:13.919052+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 14,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T21:38:14.021318+07:00",
+      "method": "POST",
+      "path": "/classes/4/assignments",
+      "status": 201,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Original instructions; preserve exact persisted deadline.",
+        "status": "DRAFT",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429100Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:38:14.017055100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T21:38:14.043853+07:00",
+      "method": "POST",
+      "path": "/assignments/7/publish",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Original instructions; preserve exact persisted deadline.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:38:14.037778500Z"
+      }
+    },
+    {
+      "time": "2026-12-08T21:38:14.057133+07:00",
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 200,
+      "response": {
+        "id": 7,
+        "classId": 4,
+        "title": "STAB04 Deadline Exact",
+        "instructions": "Original instructions; preserve exact persisted deadline.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T10:11:27.123456Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T14:38:14.004429Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T14:38:14.053647200Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "buttons": [
+    {
+      "text": "Cancel",
+      "type": "button"
+    },
+    {
+      "text": "Create Class",
+      "type": "submit"
+    }
+  ],
+  "capturedAt": "2026-12-08T14:24:02.772Z",
+  "focused": {
+    "id": "create-className",
+    "tag": "INPUT"
+  },
+  "heading": "Create Class",
+  "labels": [
+    {
+      "for": "create-className",
+      "target": "INPUT",
+      "text": "Class Name *"
+    },
+    {
+      "for": "create-classDesc",
+      "target": "TEXTAREA",
+      "text": "Description"
+    }
+  ],
+  "viewport": {
+    "height": 720,
+    "width": 1280
+  }
+}

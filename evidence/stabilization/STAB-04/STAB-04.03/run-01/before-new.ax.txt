@@ -1,0 +1,30 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 36
+~			34 button Go back
++			32 heading New assignment, Value: 1
++				33 text New assignment
+~			35 container
++				36 text Assignment Title  *
+~			37 text field (settable) Assignment Title *, ID: as-title
+~			38 text Instructions
++			39 text entry area (settable) Instructions, ID: as-instructions
++			40 text Deadline (optional)
++			41 date field (settable)
++				42 container
++					43 stepper
++					44 stepper
++					45 stepper
++				46 pop up button Show date picker
++			47 time field (settable)
++				48 container
++					49 stepper
++					50 stepper
++					51 stepper
++				52 pop up button Show time picker
++			53 text Attachment
++			54 button Attach
++			55 text Supported formats: PDF, DOCX. Maximum size 10 MB.
++			56 button Cancel
++			57 button Save Draft
+The focused UI element is 1 AXWebArea STAB04 Form Labels — LearnClass, URL: localhost:15174/classes/4/assignments

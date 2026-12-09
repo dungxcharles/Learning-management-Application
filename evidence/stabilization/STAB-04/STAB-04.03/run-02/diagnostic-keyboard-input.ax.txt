@@ -1,0 +1,4 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~				49 time field (settable) Deadline time, Value: 18:25, ID: as-deadline-time
+The focused UI element is 51 stepper

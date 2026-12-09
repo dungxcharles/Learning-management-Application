@@ -1,0 +1,16 @@
+{
+  "gate": "GATE-STAB-03-03",
+  "result": "Đạt",
+  "taskGatesPassed": 3,
+  "taskGatesTotal": 4,
+  "pagesInspected": 4,
+  "reportLinksChecked": 27,
+  "reportLinksExist": true,
+  "sourceBuildImagesAndDocxHashesMatch": true,
+  "secretScan": "Đạt",
+  "nextActionHeadings": 1,
+  "diffCheck": "Đạt",
+  "desktopAutomationUsed": false,
+  "STAB02Pushed": "1f1c4a9",
+  "STAB03Pushed": false
+}

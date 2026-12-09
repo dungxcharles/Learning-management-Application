@@ -365,3 +365,90 @@ Tìm thấy trong browser acceptance TC-FE-DOC-01-01, do người duyệt chạy
 
 - Browser trong chat 14/14 biến thể Đạt: AUTH-01..05, Teacher/Student login/logout/login/Profile, Teacher F5, 401/403 và cache/Sign out. Không sửa thêm UI; source/bundle trùng step03. [Actual và ảnh trước–sau](stabilization/STAB-02/STAB-02.04/run-01/report.md), [Word 4 trang đã kiểm bằng nền](stabilization/STAB-02/STAB-02.04/run-01/report.docx), [kiểm hash/trang](stabilization/STAB-02/STAB-02.04/run-01/document-validation.json).
 - STAB-02 hoàn tất 4/4 GATE; AC-STAB-01/02 Đạt. API 12/12, frontend 64/64 gồm 9 auth, build Đạt; backend không đổi/full suite BE không chạy lại. Profile chỉ xem/reload, không đổi password/dữ liệu. Không mở Word/desktop; giữ tab Login và DB 4 User/1 Class/0 Attempt. Tiếp theo STAB-03.01; shell điều hướng còn ở STAB-07.
+
+## STAB-03.01 — Tên file và nút tải (2026-12-08)
+
+- Đã sửa B13: tên file dài xuống dòng trong cột File, không đè các cột chấm bài. Ba kích thước và sáu lượt tải chuột/Enter đều đạt; Progress6/6 và build Đạt. [Actual và ảnh trước–sau](stabilization/STAB-03/STAB-03.01/run-01/report.md), [Word đã kiểm3trang bằng nền](stabilization/STAB-03/STAB-03.01/run-01/report.docx).
+- GATE-STAB-03-01 Đạt; task1/4GATE. Không chạy full backend suite vì không sửa backend/service; điểm/quyền/pending/stale và hồi quy đầy đủ còn kiểm ởSTAB-03.02..04. Không thêm test chỉ so inline CSS; dùng geometry thật, browser/bytes và test hiện có. Không nhận kết quả STAB-02 thành test mới cho bước này. Không mở Word/desktop; giữ dữ liệu/server.
+
+## STAB-03.02 — Khóa chấm và điểm 0→8 (2026-12-08)
+
+- Khóa trước hạn, yêu cầu tải file trước chấm và điểm0→8 đều Đạt. Teacher/Student/Progress hiển thị cùng điểm/feedback; ba điểm sai400, Teacher ngoài quyền403. Không sửa thêm source ở bước này. [Actual và ảnh trước–sau](stabilization/STAB-03/STAB-03.02/run-01/report.md), [Word đã kiểm3trang bằng nền](stabilization/STAB-03/STAB-03.02/run-01/report.docx).
+- GATE-STAB-03-02 Đạt; task2/4GATE. Không sửa backend/service hoặc logic chấm; không chạy full backend suite. Source/bundle không đổi trong bước02 nên dùng lại log Progress/build bước01 theo hash. Pending/stale/thiếu file và hồi quy toàn bộ còn ởSTAB-03.03..04. Fixture đầu lỗi harness giữ riêng chưa chấm; không dùng để vượt kiểm trước hạn. Không mở Word/desktop; giữ dữ liệu/server.
+
+## STAB-03.03 — Pending, stale và thiếu file (2026-12-08)
+
+- Pending/stale chặn chấm đúng; form và thông báo đọc được. Tải lại đúngV2; validation, thiếu bài và thiếu file tham chiếu đều Đạt. File/row fixture đã khôi phục, khóa test tạm đã đóng; không sửa thêm source. [Actual và ảnh trước–sau](stabilization/STAB-03/STAB-03.03/run-01/report.md), [Word đã kiểm4trang bằng nền](stabilization/STAB-03/STAB-03.03/run-01/report.docx).
+- GATE-STAB-03-03 Đạt; task3/4GATE. Không sửa backend/service/source ở bước03; Progress6/6 và build bước01 vẫn khớp hash, chưa chạy lại trong bước này. Probe sau hạn ban đầu được gọi khi đồng hồ chưa qua hạn nên guard chưa chạy nghiệm thu; đã chờ hạn thật và lưu pending-api-after.json Đạt. Thiếu file được dựng bằng pointer test tạm, không xóa file vật lý. Hồi quy toàn task còn ởSTAB-03.04. Không mở Word/desktop; giữ dữ liệu/server.
+
+## STAB-03.04 — Hồi quy và chốt màn chấm (2026-12-08)
+
+- Hồi quy Đạt: frontend64/64, Progress6/6, build và API12/12; browser chấm8.5→0→8, Student/Progress và layout3cỡ đúng. Source/bundle giữ nguyên sau bước01, đủ UI-07..09; dữ liệu thử riêng của người dùng đã được xác nhận và giữ nguyên. [Actual và ảnh trước–sau](stabilization/STAB-03/STAB-03.04/run-01/report.md), [Word đã kiểm3trang bằng nền](stabilization/STAB-03/STAB-03.04/run-01/report.docx).
+- GATE-STAB-03-04 Đạt; task4/4GATE. Không sửa backend/service, không chạy lại full backend suite. Reuse kết quả bước02/03 dựa hash, không nhận là lượt chạy mới. Fingerprint toàn bộ nonfixture ban đầu không khớp do dữ liệu mới và phiên ngoài fixture; đã giữ chặn đến khi người dùng xác nhận, không rollback hoặc sửa dữ liệu đó. Các capture sai kích thước được lưu và không dùng chứng nhận1920. Báo cáo không đồng nghĩa hoàn tất toàn đợt STAB. Không mở Word/desktop; giữ dữ liệu/server.
+
+## STAB-04.01 — Create Class, 08/12/2026
+
+- Đủ Class Name/Description/Create Class và accessible name; Tab đúng thứ tự, validation trống, Enter tạo một lớp thật và F5 Đạt. Chỉ đổi ba tham chiếu chuỗi tại ClassListPage. [Report và ảnh trước–sau](stabilization/STAB-04/STAB-04.01/run-01/report.md), [Word3/3trang đã kiểm nền](stabilization/STAB-04/STAB-04.01/run-01/report.docx).
+- GATE-STAB-04-01 Đạt; task1/4GATE, AC-STAB-03 Đạt. API/DB8/8,FE64/64 và build Đạt. Không sửa backend/service hoặc dùng desktop. QA localhost riêng, giữ phiên127.0.0.1 và dữ liệu người dùng.
+
+## STAB-04.02 — Upload/Edit Document, 08/12/2026
+
+- Hai modal đủ heading, Title/Description và accessible name; keyboard đúng. Upload PDF qua form thật, sửa metadata không thay file, F5 và bytes1428 giữ nguyên. API/browser17/17,Documents4/4,build Đạt. [Report/ảnh](stabilization/STAB-04/STAB-04.02/run-01/report.md), [Word4trang đã kiểm nền](stabilization/STAB-04/STAB-04.02/run-01/report.docx).
+- GATE-STAB-04-02/AC-STAB-04 Đạt, task2/4GATE. Không sửa service/backend/AttachButton; chưa nghiệm thu Actions (STAB-05). QA localhost riêng và dữ liệu người dùng giữ nguyên.
+
+## STAB-04.03/run-01 — Nhãn Deadline, chưa nghiệm thu
+
+- New có nhãn ngày/giờ và helperGMT+7, keyboard và build Đạt; Save Draft bài8 ngoài dự kiến lưuNULL. Chưa xác định nguyên nhân, chưa chạy Edit/round-trip hoặc04.04. [Report](stabilization/STAB-04/STAB-04.03/run-01/report.md), [Word3trang đã kiểm bằng nền](stabilization/STAB-04/STAB-04.03/run-01/report.docx). Không chốt AC-STAB-12; giữ task2/4. Người dùng yêu cầu tiếp tục: mở run-02 để xác minh, không ghi đè run-01.
+
+## STAB-04.03/run-02 — Nhãn ngày/giờ và GMT+7 Đạt, 08/12/2026
+
+- New/Edit có nhãn và aria-describedby rõ; keyboard đúng. New lưuUTC đúng, Edit trường khác/F5 giữ microsecond của Deadline. Đối chiếu19/19 và build Đạt; log tạm đã gỡ, service/backend không đổi. [Report/ảnh](stabilization/STAB-04/STAB-04.03/run-02/report.md), [Word3/3trang kiểm nền](stabilization/STAB-04/STAB-04.03/run-02/report.docx).
+- GATE-STAB-04-03/AC-STAB-12 Đạt, task3/4. Run-01 giữ chưa đạt, nguyên nhân fill-only của công cụ đã chứng minh bằng state/FormData. Chưa chốt toàn task trước hồi quy04.04.
+
+## STAB-04.04 — Hồi quy và chốt nhãn form, 08/12/2026
+
+- GATE-STAB-04-04 và toàn STAB-04 Đạt4/4GATE; AC-STAB-03/04/12 Đạt. Browser15/15,API/dữ liệu27/27,frontend64/64(gồm4Documents),build Đạt. Create/validation, Upload/Edit/empty/Student/file/quyền và Deadline đều đúng. [Hồ sơ4bước](stabilization/STAB-04/README.md), [report/ảnh cuối](stabilization/STAB-04/STAB-04.04/run-01/report.md), [Word4trang đã kiểm nền](stabilization/STAB-04/STAB-04.04/run-01/report.docx).
+- Source/bundle giữ nguyên trong hồi quy, backend/service không đổi. Run-01 bước03 giữ chưa đạt; run-02 sau sửa cách nhập công cụ Đạt. Năm Word17/17trang được xem bằng nền, không điều khiển desktop. QAlocalhost logout/đóng tab/reset viewport; giữ dịch vụ và dữ liệu/phiên người dùng. Tiếp theo STAB-05.01, chưa triển khai.
+
+## STAB-05.01/run-01 — Menu Document, 08/12/2026, chưa nghiệm thu
+
+- Sửa menu bị bảng cắt bằng portal/body và fixed theo viewport; hiển thị6/6 cấu hình tại768/1105/1920 Đạt, cùng TeacherA/fixture/vị trí nút trước–sau. Documents9/9,frontend69/69 gồm9Documents,build Đạt. [Report/12ảnh](stabilization/STAB-05/STAB-05.01/run-01/report.md), [Word xử lý nền](stabilization/STAB-05/STAB-05.01/run-01/report.docx).
+- Chuột8/24 Đạt ở bảng1/2 dòng; Preview metadata/Edit/Confirm rồi Cancel,hai Download đúng hash.16 thao tác còn thiếu và scroll chưa chạy do công cụ Download ngắt3 lần trênmany-top. Giữ GATE05-01 chưa Đạt/task0/4, chưa qua05.02; không kết luận lỗi sản phẩm. Chờ quyết định theo quy tắc, không tự đổi tập kiểm hoặc dùng API thay browser. Giữ QA localhost và phiên/dữ liệu127.0.0.1 người dùng; không mở Word/desktop.
+
+## STAB-05.01/run-02 — Vị trí/container menu Đạt, 09/12/2026
+
+- [Report](stabilization/STAB-05/STAB-05.01/run-02/report.md),[Word8/8trang](stabilization/STAB-05/STAB-05.01/run-02/report.docx):24/24 thao tác,scroll4/4,layout6/6 ở768/1105/1920.16 thao tác bổ sung bằng browser và4 Download thật/hash đúng;8 thao tác/log test dùng lại có chứng minh source/build. Metadata giữ nguyên,không thêm quyền hay dependency.
+- Task1/4GATE,AC05 chưa chốt trước05.02;run-01 giữ chưa nghiệm thu. Word nền không mạng/không desktop. Giữ dữ liệu/phiên người dùng;QA localhost/viewport reset,không stage/commit/push.
+
+## STAB-05.02/run-01 — Keyboard/quyền đạt một phần, 09/12/2026
+
+- Teacher/Student Tab/Enter mởmenu,Arrowvòng4/2mục vàEscape trảfocus Đạt;StudentkhôngEdit/Delete/Upload.TeacherEnterPreviewđúngmetadata.[Report](stabilization/STAB-05/STAB-05.02/run-01/report.md),[Word5/5trang](stabilization/STAB-05/STAB-05.02/run-01/report.docx).
+- Raw9/10:Teacherempty assertionfalse vìAX saureloadcònLoading dùảnhngaysauđãEmpty,chưakếtluậnlỗiapp.StudentEnterPreview/Download/empty chưa chạy.GiữGATE05-02 chưaĐạt,task1/4,AC05chưachốt;chờquyếtđịnhchạylại cówait,không qua05.03.Khôngsửamã/source/build,khôngmởWord/desktop,khôngcommit/push.
+
+## STAB-05.02/run-02 — Bàn phím/quyền/lớp trống Đạt, 09/12/2026
+
+- UI-05/GATE05-02 Đạt13/13 gồm4 mới+9 đượcchứngminhcùngsource/build:StudentEnterPreview/Downloadđúngfilehash;Emptyhai vai trò sauwait/reload khôngmenu/options/loading. Teacher/StudentArrow/Escape/focus vàquyềnmenu đúng.[Report](stabilization/STAB-05/STAB-05.02/run-02/report.md),[Word5/5trang](stabilization/STAB-05/STAB-05.02/run-02/report.docx).
+- Khôngsửa ứngdụng/source/build;run-01giữnguyên.Task2/4,AC05chờhồiquy05.04.Tiếp05.03tênlớpdài;giữdịchvụ vàphiên/dữliệu người dùng,khôngmởWord/desktop,khôngcommit/push.
+
+## STAB-05.03 — Tên150ký tự hiểnthị đủ, 09/12/2026
+
+- UI-06/GATE05-03 Đạt:12list+12Enter/detail,têncó/khôngkhoảngtrắng,Teacher/Student tại768/1105/1920. ClassListPage vàClassDetailPage dùngCSSriêng đểwrap tên,giữEnter/Code/action rõ;khôngsửaPageHeader/app.css/service chung.[Report](stabilization/STAB-05/STAB-05.03/run-01/report.md),[Word12/12trang/24ảnh](stabilization/STAB-05/STAB-05.03/run-01/report.docx).
+- FE69/69(gồm9Documents),build,validation/names giữnguyên. Framechậm đượcgiữ riêng,ảnhsau xácnhận mới đủ18nhóm cùngbrowser. Task3/4,AC05/06chờ05.04;runtimecũphục hồi khôngresetdata,QAStudent4/viewportreset,khôngmởWord/desktop/commit/push.
+
+<a id="stab05-step04-pending-20261209"></a>
+## STAB-05.04 — Menu, keyboard và Document trên mã cuối, 09/12/2026 10:48 UTC+07:00
+
+- Không sửa code. UI04 kiểm mới6/6layout ở768/1105/1920,bảng1/2/8doc,24/24lựa chọn vàscroll4/4. UI05 cảTeacher/Student Tab/Enter/Arrow/Escape/focus đúng,Student chỉDownload/Preview,Empty khôngmenu. UI06 dùng lại12list+12Enter/detail của05.03 trênsource/toànasset cùnghash. Documents9/9,FE69/69/build09/12 dùng lại cùng mã;không cộng tậpcon9thành78.
+- UploadPDFQA1516byte tạo đúngDoc20/lớp9; .exe/11MB bị chặn,khôngthêmrecord. SửaTitle-only giữfile;Teacher/Studentdownload byte/hashkhớp. API/dữliệu10/10nhóm:multipartStudentPUT/DELETE403,Teacherngoàilớp403,6lớp/11filecũgiữnguyên. RequestQAđầu gửi saiContent-TypeJSON vàoendpointmultipart trả500INTERNAL_ERROR:đãgiữchẩnđoán,khôngtính500làPASSquyền/chưa sửabackend;requestđúngmultipartkiểm riêngđạt403.
+- [Report](stabilization/STAB-05/STAB-05.04/run-01/report.md),[Word8trang/13ảnh](stabilization/STAB-05/STAB-05.04/run-01/report.docx),[kiểm8/8trang](stabilization/STAB-05/STAB-05.04/run-01/document-validation.json),[actual](stabilization/STAB-05/STAB-05.04/run-01/regression-summary.json),[bàn giao](stabilization/STAB-05/STAB-05.04/run-01/handoff-validation.json). Renderheadless containerkhôngmạng,khôngmởWord/desktop;cacheđổiversionnênđãcậpnhậtđúngrendererđónggói,mọitrangcuốiđãxem.
+- **Chưa chốtGATE05-04/task:**TeacherDeletevĩnhviễnDoc20chưachạy,Confirmđangmởvàchờngườidùngxácnhận tại thao tác theo chính sáchbrowser. KhôngxóaDoccótrước/khôngnébằngAPI. Task3/4,tổng24/59,6/20AC,AC05/06chờ. Sauđồngý phải kiểm lại đúngDoc20/source/build,lậplượtbằngchứngtiếpvàxácminhrecord/file/dữliệu trướcchốt. Khôngsang06 đểnéđiềukiệnchờ.
+- Runtimecuối15174/18080 trả200/401/proxy401,Docker5433healthy/DBUTF8;giữserver/file-store vàdữliệungườidùng. QA localhosttab2Teacher1/viewportreset/markHandoff;tab127.0.0.1ngườidùngkhôngthao tác. Khôngstage/commit/push.
+
+<a id="stab05-complete-20261209"></a>
+## STAB-05 hoàn tất4/4GATE, 09/12/2026 10:58 UTC+07:00
+
+- Người dùng xác nhận “tôi cho phép” cho duy nhấtDoc20/lớp9. Run-02 giữ nguyênrun-01,kiểm đúngDTO/file/hash/source/assets rồi xóa quaUI;success/Empty vàreloadđúng. API Teacher/Studentdownload404;DBrecord20 vàđúngfileđích đượcxóa.6/6nhóm kiểm sauxóa đạt;fingerprintmọi bản ghi khác trong11bảng vàbyte/hash24file còn lại giữ nguyên.
+- Hồi quy dùng lại trênsource/build khớp:menu24/24lựa chọn,6layout,4scroll,keyboard2vai trò;UI06có12list+12Enter/detail;upload/validation/sửaTitle/file/Empty/quyền/API10/10nhóm. Documents9/9,FE69/69(gồm9Documents),build09/12 làkết quả dùng lại,không nói đãchạy mới. Bổ sungđối chiếuhashDocumentsTab/strings/service từSTAB04 đểxác minh mãform/dữliệu giữ nguyên.
+- [Report](stabilization/STAB-05/STAB-05.04/run-02/report.md),[Word4trang/3ảnh](stabilization/STAB-05/STAB-05.04/run-02/report.docx),[kiểm4/4trang](stabilization/STAB-05/STAB-05.04/run-02/document-validation.json),[DB/file6/6](stabilization/STAB-05/STAB-05.04/run-02/after.json),[bàn giao](stabilization/STAB-05/STAB-05.04/run-02/handoff-validation.json). Word xử lý containerheadlesskhôngmạng,mọitrang cuối đãxem,khôngmởWord/desktop.
+- ChốtGATE05-04/task4/4 vàAC05/06; tổng25/59kiểm gồm tài liệu/setup,8/20AC sản phẩm. LỗiAPI500 khi request saiContent-Type làphát hiện thêm ởrun-01,chưa sửa backend;khôngtính500làPASSquyền. Preview chỉmodalmetadata,không chạyfullsuiteBE.
+- Runtime15174/18080/5433 vàDBUTF8 giữ chạy,khôngrestart/reset/schema. QA localhosttab2đãđóng sauảnhreload,viewportđãreset;tab127.0.0.1củangườidùngkhôngđụng. Khôngstage/commit/push. NextactionSTAB-06.01đốichiếuAPI/metadataPublish/DTO/danh sáchtoàncục;hợpđồngchungcầnchốt trướccode phụthuộc.

@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-08T22:19:45.9453492+07:00",
+  "selectedTests": [
+    "TC-FE-CLS-01-01",
+    "TC-FE-DOC-01-01",
+    "TC-FE-DOC-01-02",
+    "TC-FE-DOC-01-03",
+    "TC-FE-DOC-01-04",
+    "TC-STAB-UI-01",
+    "TC-STAB-UI-02",
+    "TC-STAB-UI-03"
+  ],
+  "deadlineVariants": [
+    "partial validation",
+    "draft minute precision round-trip",
+    "published microsecond precision round-trip"
+  ],
+  "commands": [
+    "npm run test:documents",
+    "node --test test/*.test.js",
+    "npm run build"
+  ],
+  "scope": "Final regression on unchanged final source from04.03/run-02. Browser UI plus real API/DB; no backend fullsuite."
+}

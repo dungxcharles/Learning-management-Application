@@ -1,0 +1,65 @@
+{
+  "checkedAt": "2026-12-09T10:55:01.778526+07:00",
+  "reusedRun": "STAB-05.04/run-01",
+  "reusedActual": {
+    "checkedAt": "2026-12-09T10:43:28.208946+07:00",
+    "gate": "GATE-STAB-05-04",
+    "gateStatus": "Chưa chốt",
+    "pointerPassed": 24,
+    "pointerTotal": 24,
+    "menuLayoutsPassed": 6,
+    "menuLayoutsTotal": 6,
+    "scrollPassed": 4,
+    "scrollTotal": 4,
+    "keyboardRoleGroupsPassed": 2,
+    "keyboardRoleGroupsTotal": 2,
+    "apiGroupsPassed": 10,
+    "apiGroupsTotal": 10,
+    "frontendTestsReusedSameSourceBuild": 69,
+    "documentsTestsReusedSameSourceBuild": 9,
+    "buildReusedSameSourceBuild": "PASS",
+    "UI06ReusedSameSourceBuild": {
+      "listVariants": 12,
+      "detailVariants": 12,
+      "captureGroups": 18
+    },
+    "finalTeacherDelete": "Chưa chạy, chờ xác nhận tại thao tác cho Doc20/lớp9",
+    "additionalFinding": "Malformed JSON Content-Type on multipart PUT returns500 INTERNAL_ERROR; preserved diagnostic, backend unchanged, not counted as permission PASS. Valid multipart Student PUT/DELETE return403 and metadata/file unchanged.",
+    "testControlNotes": "Initial exact-label selectors mismatched current UI; corrected after DOM observation. Initial API permission harness used application/json against multipart endpoint; stopped, diagnosed and preserved500; valid multipart request tested separately. Diagnostic print failed Windows encoding after JSON artifact had already been saved."
+  },
+  "sourceHashes": {
+    "frontend/src/pages/ClassListPage.jsx": "f17e3ada992af266424cae09d8f33c094734c5baec8d9dbb80d348466eef9f1a",
+    "frontend/src/pages/ClassDetailPage.jsx": "e651533dc7412407c5a772c647af786d2b52e587277f7e20e3fdef3537048257",
+    "frontend/src/styles/classNames.css": "fcb1039265bf30f570231f08a3d2f1e542f95db307b3ba597682a59c94bcaee0",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/components/PageHeader.jsx": "c93ec7e806a3b1b6f30d240f303dcf38c2bf3ba62cb2515e8ae6862ce910810b",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/components/DocumentRowMenu.jsx": "0631a5c197fc5e102081a5938cd46d18773e0b800777557f76d8a46c0609fa4e",
+    "frontend/src/components/documentMenuPosition.js": "a3ae41c5ac481f05767318e96aa6a5437cde9610e7c3dc9bdfec283274f971f7",
+    "frontend/package.json": "d5a31793b78726e183e8fdd1fb0ba0dcef0a66d1fc70648d0b0543067a01202e"
+  },
+  "additionalDocumentFormServiceHashesFromSTAB04": {
+    "frontend/src/components/class/DocumentsTab.jsx": "4fba2cced491283b9e50d21a23be0878a6f72ae6a10ff555ffc5f53112f1d366",
+    "frontend/src/components/class/AssignmentsTab.jsx": "049c6b62e38ae2d7d9278ad2f194c37584e3b0dd05a3a229e8338032232daa4a",
+    "frontend/src/constants/strings.js": "270b3e830362b3d7dda5a7f3d2b2faa494ea4fd4535abcb785f14a7f09f2f5d8",
+    "frontend/src/services/classService.js": "4e1733ad55d97deae68cb8a8dc60b7cdf2f67f6360e03a9a212cc74ef609de70",
+    "frontend/src/services/documentService.js": "9593ae33f5a116b01278e3d7db617be0984412bb3b137fbd4a5da20d7dc38c51",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a"
+  },
+  "buildAssets": {
+    "frontend/dist/index.html": "c5ca3a0a4a032f8d4379ad9dd2fae8e368aaf8b611a79c2670b793dfbee0ad04",
+    "frontend/dist/assets/index-DL83YDnY.js": "6362e3d68a5bd4839d830685b4c6f57ea0069de22fbd6471a9a2780c62d5bffc",
+    "frontend/dist/assets/index-MHvOyhEy.css": "9e0731d66eff66018e1a23d3a071d4105449b7dda2da2055a970414bc34c5514"
+  },
+  "reusedEvidenceHashes": {
+    "regression-summary.json": "1525b206e43e446e3f39ca37b43329127436c44201633def3f3c46f23756b0d2",
+    "api-regression.json": "421f431df473a39887a788f5100a34781f740c7851aba92f8bc09dd6ecd8584d",
+    "browser-results.json": "940bfe4700b1c55b29afe4e49526c87e06c51c255a1896b1fa05ec4e3aba0bf1",
+    "reuse-proof.json": "8b9a4b9c721cfa26dc2e12eb657dd85a9f07b3de8bd472ecb30dfe92497776cb",
+    "report.docx": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+    "document-validation.json": "d87efb7d8076f9187cb02c94ad631d4a30ca0c6ec315faf4dad35d7115f7a860",
+    "handoff-validation.json": "ee460d5e64be853398927d5b057812fd69cc87b82baa8c016f117cd639d4cb14"
+  },
+  "newChecks": "UI delete exactDoc20 after explicit user permission; reload empty; six DB/file/download checks",
+  "scope": "Reuse accepted in-scope checks only, same source/build. Existing malformed Content-Type500 remains an additional unfixed finding, not counted as permission PASS."
+}

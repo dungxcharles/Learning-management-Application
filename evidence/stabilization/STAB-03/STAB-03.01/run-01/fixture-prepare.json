@@ -1,0 +1,179 @@
+{
+  "time": "2026-12-08T17:15:22.685036+07:00",
+  "gate": "GATE-STAB-03-01",
+  "branch": "feat/stabilization-navigation",
+  "head": "1f1c4a9",
+  "publishedSTAB02": "1f1c4a9b87b557e615ab1412bfd4b2098b35ab16",
+  "database": "learnclass_stab02_20261207 UTF8",
+  "frontendPort": 15174,
+  "backendPort": 18080,
+  "dockerPort": 5433,
+  "before": {
+    "users": 4,
+    "classes": 1,
+    "assignments": 0,
+    "submissions": 0,
+    "existingClassFingerprint": "2d0b710b068c79ab20c850326ac0bfd7",
+    "nonFixtureUserFingerprint": "9c4588b87d0380451d288acc6d8f2cb3"
+  },
+  "afterSetup": {
+    "users": 4,
+    "classes": 2,
+    "assignments": 1,
+    "submissions": 1
+  },
+  "fixture": {
+    "classId": 2,
+    "assignmentId": 1,
+    "submissionId": 1,
+    "studentId": 4,
+    "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+    "filenameLength": 140,
+    "fileSha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14",
+    "bytes": 1428,
+    "deadline": "2026-12-08T12:15:19.282222+00:00"
+  },
+  "events": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 10,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 4,
+        "username": "stab02_student_step04",
+        "displayName": "STAB04 Student",
+        "role": "STUDENT",
+        "tokenVersion": 4,
+        "createdAt": "2026-12-08T03:14:21.364410Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "response": {
+        "id": 2,
+        "name": "STAB03 File Layout",
+        "description": "Isolated STAB03 assignment grading fixture.",
+        "joinCode": "Y5HNER",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T10:15:18.682643300Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "response": {
+        "id": 2,
+        "name": "STAB03 File Layout",
+        "description": "Isolated STAB03 assignment grading fixture.",
+        "joinCode": "Y5HNER",
+        "teacherId": 1,
+        "createdAt": "2026-12-08T10:15:18.682643Z",
+        "joinedAt": "2026-12-08T10:15:19.151165400Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/classes/2/assignments",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "classId": 2,
+        "title": "STAB03 Long Filename",
+        "instructions": "Submit the PDF fixture for layout and grading regression.",
+        "status": "DRAFT",
+        "deadline": "2026-12-08T12:15:19.282222Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:15:20.930796900Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:15:20.958651400Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/assignments/1/publish",
+      "status": 200,
+      "response": {
+        "id": 1,
+        "classId": 2,
+        "title": "STAB03 Long Filename",
+        "instructions": "Submit the PDF fixture for layout and grading regression.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T12:15:19.282222Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:15:20.930797Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:15:21.085544900Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/assignments/1/submission",
+      "status": 201,
+      "response": {
+        "id": 1,
+        "originalFileName": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+        "submittedAt": "2026-12-08T10:15:21.278674Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assignments/1/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "SUBMITTED",
+          "submissionId": 1,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+          "submittedAt": "2026-12-08T10:15:21.278674Z",
+          "onTimeProcessing": false,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    }
+  ],
+  "sourceBefore": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": "08a6c6fa2887528fe1f94ee9ecfbb80c11cfd96475c5062b554341e1bc615e1e"
+  },
+  "selectedChecks": [
+    "Browser768/1105/1920 before/after; no overlap with SubmittedAt/Score/Feedback/Save",
+    "Full filename visible/accessible",
+    "Mouse and Enter downloads: matching bytes and current file version",
+    "Existing progress tests and frontend build; no behavior/backend changes planned"
+  ],
+  "notes": [
+    "Real API fixture only; no production data reset or existing class changes.",
+    "TeacherA and StudentStep04 reused; credentials kept only in ignored .tools, no JWT persisted.",
+    "Deadline initially2hours ahead; grading gate checked separately in step02."
+  ]
+}

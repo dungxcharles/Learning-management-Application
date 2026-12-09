@@ -1,0 +1,74 @@
+[
+  {
+    "case": "one-up",
+    "classId": 6,
+    "docId": 8,
+    "direction": "up",
+    "time": "2026-12-08T16:50:05.728Z",
+    "before": {
+      "height": 360,
+      "scrollHeight": 484,
+      "y": 124
+    },
+    "after": {
+      "expanded": 0,
+      "menuCount": 0,
+      "y": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "two-up",
+    "classId": 7,
+    "docId": 9,
+    "direction": "up",
+    "time": "2026-12-08T16:50:08.348Z",
+    "before": {
+      "height": 360,
+      "scrollHeight": 577,
+      "y": 217
+    },
+    "after": {
+      "expanded": 0,
+      "menuCount": 0,
+      "y": 0
+    },
+    "passed": true
+  },
+  {
+    "case": "many-up",
+    "classId": 8,
+    "docId": 11,
+    "direction": "up",
+    "time": "2026-12-08T16:50:16.343Z",
+    "before": {
+      "height": 360,
+      "scrollHeight": 1135,
+      "y": 775
+    },
+    "after": {
+      "expanded": 0,
+      "menuCount": 0,
+      "y": 355
+    },
+    "passed": true
+  },
+  {
+    "case": "many-down",
+    "classId": 8,
+    "docId": 18,
+    "direction": "down",
+    "time": "2026-12-08T16:50:18.030Z",
+    "before": {
+      "height": 360,
+      "scrollHeight": 1135,
+      "y": 209
+    },
+    "after": {
+      "expanded": 0,
+      "menuCount": 0,
+      "y": 629
+    },
+    "passed": true
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "time": "08/12/2026 17:36 UTC+07:00",
+  "step": "STAB-03.02",
+  "head": "1f1c4a9",
+  "sourceHashes": {
+    "frontend/src/components/class/AssignmentSubmissionsView.jsx": "0f78ff67dc457d5b3b8427635467c4daba8b8bd301b99d3f61c19b94b06291bc",
+    "frontend/src/services/assignmentService.js": "8380c219f42d55420cd3dac845fa173e8e856077937c5ce37a870f1ab41c526a",
+    "frontend/src/styles/app.css": "3444bfa2c505b4ea8caba0f66752af4c1e5b0d304d7465c57f7527313af33c2e",
+    "frontend/src/index.css": "712b725978312ded52481e0e367b827e4ddb4103710bd67602f79234d9b8a448"
+  },
+  "build": "frontend/dist/assets/index-BLhDGlCD.js",
+  "buildSha256": "584efdc4de1ed5c805ffb6853d91b9c68abe95635ff5b4703e1655af9de63386",
+  "images": {
+    "after-deadline-download-required.jpg": "3a364bed3b778b9bc4c9a6bd4642077bb5ecdc1d1bc5da64de3768a810f2ef78",
+    "after-grade-eight.jpg": "a41575e6523f1305ada557954c6524b60aff2d27decb5f667afe7b30f065ce10",
+    "before-deadline-locked.jpg": "8102c3af280c4ec1ca4c9501f8e581c62683a86cd98999c46be6295ca40f9515",
+    "invalid-minus-one.jpg": "321fe82f304ee385bb88a7b0367cb3a291702eca6ca09938fd092cd51b43f07d",
+    "invalid-too-high.jpg": "ed130ef4916021d61131ccb43ddf032b00d046b29590f651cd692a0b0e23c01f",
+    "invalid-too-precise.jpg": "c05e32eeb66aaef3cb8548bf93494e09ae8c619f6decab776f4b320afe463731",
+    "progress-eight.jpg": "6fe572b6790b0be8430be3df7acbfe1a2fa35d426ac3cabd0d02cb2f0ba0f308",
+    "progress-zero.jpg": "b2daeec22fc68b6a70b4dbd11f6e4e1e20d9f5849f766c2fd7262c68dda335fb",
+    "student-eight.jpg": "6ecab19d36340b5eb4e4c90912745b051f9ab34c719b3a844d4a70de38019999",
+    "student-zero.jpg": "1c0dd2292f25f7bb33d112cbf447e81bec111bff7cbae98cebfa35a809d1a946",
+    "teacher-grade-zero.jpg": "41996a0e685d4b616bf4736945c4ceb91dbdb998d2260ca350fda133d02074cb"
+  },
+  "docxSha256": "5beed909963206dd98f8eb7392a5ca421b65cb9078f1fce98f4f2649ba79a252"
+}

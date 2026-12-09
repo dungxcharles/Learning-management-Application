@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-09T00:00:16.408072+07:00",
+  "scope": "Report integrity and completed UI04 checks; not whole-task/AC acceptance.",
+  "result": "Đạt",
+  "gate": "GATE-STAB-05-01",
+  "gateStatus": "Đạt",
+  "taskGatesPassed": 1,
+  "taskGatesRequired": 4,
+  "pagesInspected": 8,
+  "embeddedImages": 12,
+  "pointerPassed": 24,
+  "scrollPassed": 4,
+  "comparisonConditionsPassed": 6,
+  "localLinksChecked": 154,
+  "textArtifactsSecretChecked": 44,
+  "sourceBuildAndImageHashesMatch": true,
+  "oldRunPreserved": true,
+  "stagedChanges": false,
+  "desktopAutomationUsed": false,
+  "docxSha256": "6d09e762a1e973d6067f70bda6147e3d892cf566ea42f8964709dbc2899f0a45"
+}

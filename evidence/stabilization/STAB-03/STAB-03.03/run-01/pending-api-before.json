@@ -1,0 +1,96 @@
+{
+  "time": "2026-12-08T17:42:10.793820+07:00",
+  "stage": "before",
+  "remainingSeconds": 66.546656,
+  "pendingGradeStatus": 409,
+  "pendingGradeCode": "SUBMISSION_PROCESSING",
+  "scoreRemainsNull": true,
+  "rows": [
+    {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "joinedAt": "2026-12-08T10:15:19.151165Z",
+      "status": "SUBMITTED",
+      "submissionId": 4,
+      "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+      "submittedAt": "2026-12-08T10:40:17.236038Z",
+      "onTimeProcessing": true,
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  ],
+  "events": [
+    {
+      "time": "2026-12-08T17:42:10.238030+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:42:10.376876+07:00",
+      "method": "GET",
+      "path": "/assignments/5",
+      "status": 200,
+      "response": {
+        "id": 5,
+        "classId": 2,
+        "title": "STAB03 Pending and Stale",
+        "instructions": "Isolated real API grading regression fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-08T10:43:16.923532Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-08T10:40:17.104237Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-08T10:42:10.330606100Z"
+      }
+    },
+    {
+      "time": "2026-12-08T17:42:10.628756+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 409,
+      "response": {
+        "timestamp": "2026-12-08T10:42:10.626233Z",
+        "status": 409,
+        "errorCode": "SUBMISSION_PROCESSING",
+        "message": "Bài nộp đúng hạn đang được xử lý",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:42:10.793820+07:00",
+      "method": "GET",
+      "path": "/assignments/5/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "SUBMITTED",
+          "submissionId": 4,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v1.pdf",
+          "submittedAt": "2026-12-08T10:40:17.236038Z",
+          "onTimeProcessing": true,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    }
+  ]
+}

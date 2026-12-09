@@ -1,0 +1,52 @@
+Browser tab: 5, Title: "STAB05 Menu One — LearnClass", URL: "http://localhost:15174/classes/6/documents".
+0 AXWebArea STAB05 Menu One — LearnClass, URL: localhost:15174/classes/6/documents
+	1 container root
+		2 container Sidebar navigation
+			48 link Description: LearnClass, Value: localhost:15174/home
+			3 container
+				4 link Description: Home, Value: localhost:15174/home
+				5 link Description: Classes, Value: localhost:15174/classes
+				6 link Description: Documents, Value: localhost:15174/documents
+				7 link Description: Quizzes, Value: localhost:15174/quizzes
+				8 link Description: Results, Value: localhost:15174/results
+			9 link Description: Profile, Value: localhost:15174/profile
+			10 button Sign out
+		11 container
+			12 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			13 link Description: View profile, Value: localhost:15174/profile
+		14 container
+			15 button Go back
+			16 heading STAB05 Menu One, Value: 1
+				17 text STAB05 Menu One
+			18 button Leave Class
+			19 tab group
+				20 tab (selectable, settable, boolean) Stream, Value: 0
+				21 tab (selected, settable, boolean) Documents, Value: 1
+				22 tab (selectable, settable, boolean) Quizzes, Value: 0
+				23 tab (selectable, settable, boolean) Assignments, Value: 0
+			24 table
+				25 row
+					26 cell
+						27 text Name
+					28 cell
+						29 text Date posted
+					30 cell
+						31 text Size
+					32 cell Actions
+						33 text Actions
+				34 row
+					35 cell
+						36 text STAB05 One Document 01
+						37 text Menu fixture one, row01.
+						38 button STAB05_one_01.pdf · PDF, Help: STAB05_one_01.pdf
+							39 text STAB05_one_01.pdf
+							40 text  · 
+							41 text PDF
+					42 cell
+						43 text Dec 8, 2026
+					44 cell
+						45 text 1.4 KB
+					46 cell
+						47 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+
+The focused UI element is 47 pop up button (collapsed) Description: Document options, Secondary Actions: Expand

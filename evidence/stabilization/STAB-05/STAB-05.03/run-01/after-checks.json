@@ -1,0 +1,1040 @@
+[
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 768,
+    "kind": "list",
+    "time": "2026-12-08T17:29:17.276Z",
+    "cards": [
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 561.734375,
+          "height": 19.5,
+          "left": 54,
+          "right": 699,
+          "top": 542.234375,
+          "width": 645,
+          "x": 54,
+          "y": 542.234375
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 578.734375,
+          "height": 132.671875,
+          "left": 33,
+          "right": 720,
+          "top": 446.0625,
+          "width": 687,
+          "x": 33,
+          "y": 446.0625
+        },
+        "title": {
+          "bottom": 530.234375,
+          "height": 67.171875,
+          "left": 114,
+          "right": 699,
+          "top": 463.0625,
+          "width": 585,
+          "x": 114,
+          "y": 463.0625
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 585,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 585,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 417.0625,
+          "height": 19.5,
+          "left": 54,
+          "right": 699,
+          "top": 397.5625,
+          "width": 645,
+          "x": 54,
+          "y": 397.5625
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 434.0625,
+          "height": 155.0625,
+          "left": 33,
+          "right": 720,
+          "top": 279,
+          "width": 687,
+          "x": 33,
+          "y": 279
+        },
+        "title": {
+          "bottom": 385.5625,
+          "height": 89.5625,
+          "left": 114,
+          "right": 699,
+          "top": 296,
+          "width": 585,
+          "x": 114,
+          "y": 296
+        },
+        "titleClientHeight": 90,
+        "titleClientWidth": 585,
+        "titleScrollHeight": 90,
+        "titleScrollWidth": 585,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 0,
+    "viewport": {
+      "height": 720,
+      "width": 768
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 768,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:29:17.749Z",
+    "actions": {
+      "bottom": 259,
+      "height": 31,
+      "left": 33,
+      "right": 720,
+      "top": 228,
+      "width": 687,
+      "x": 33,
+      "y": 228
+    },
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 56,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 212,
+      "height": 99,
+      "left": 81,
+      "right": 720,
+      "top": 113,
+      "width": 639,
+      "x": 81,
+      "y": 113
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 768,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:29:18.829Z",
+    "actions": {
+      "bottom": 381,
+      "height": 31,
+      "left": 33,
+      "right": 720,
+      "top": 350,
+      "width": 687,
+      "x": 33,
+      "y": 350
+    },
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 334,
+      "height": 165,
+      "left": 81,
+      "right": 720,
+      "top": 169,
+      "width": 639,
+      "x": 81,
+      "y": 169
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1105,
+    "kind": "list",
+    "time": "2026-12-08T17:29:49.121Z",
+    "cards": [
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 369.890625,
+          "height": 19.5,
+          "left": 989.34375,
+          "right": 1020,
+          "top": 350.390625,
+          "width": 30.65625,
+          "x": 989.34375,
+          "y": 350.390625
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 410.734375,
+          "height": 101.171875,
+          "left": 289,
+          "right": 1041,
+          "top": 309.5625,
+          "width": 752,
+          "x": 289,
+          "y": 309.5625
+        },
+        "title": {
+          "bottom": 393.734375,
+          "height": 67.171875,
+          "left": 370,
+          "right": 973.34375,
+          "top": 326.5625,
+          "width": 603.34375,
+          "x": 370,
+          "y": 326.5625
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 603,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 603,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 245.53125,
+          "height": 19.5,
+          "left": 989.34375,
+          "right": 1020,
+          "top": 226.03125,
+          "width": 30.65625,
+          "x": 989.34375,
+          "y": 226.03125
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 297.5625,
+          "height": 123.5625,
+          "left": 289,
+          "right": 1041,
+          "top": 174,
+          "width": 752,
+          "x": 289,
+          "y": 174
+        },
+        "title": {
+          "bottom": 280.5625,
+          "height": 89.5625,
+          "left": 370,
+          "right": 973.34375,
+          "top": 191,
+          "width": 603.34375,
+          "x": 370,
+          "y": 191
+        },
+        "titleClientHeight": 90,
+        "titleClientWidth": 603,
+        "titleScrollHeight": 90,
+        "titleScrollWidth": 603,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 1090,
+    "scrollWidth": 1090,
+    "scrollY": 0,
+    "viewport": {
+      "height": 720,
+      "width": 1105
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1105,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:29:49.544Z",
+    "actions": {
+      "bottom": 259,
+      "height": 31,
+      "left": 289,
+      "right": 381.5,
+      "top": 228,
+      "width": 92.5,
+      "x": 289,
+      "y": 228
+    },
+    "clientWidth": 1105,
+    "scrollWidth": 1105,
+    "scrollY": 0,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 212,
+      "height": 99,
+      "left": 337,
+      "right": 1056,
+      "top": 113,
+      "width": 719,
+      "x": 337,
+      "y": 113
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1105,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:29:50.455Z",
+    "actions": {
+      "bottom": 325,
+      "height": 31,
+      "left": 289,
+      "right": 381.5,
+      "top": 294,
+      "width": 92.5,
+      "x": 289,
+      "y": 294
+    },
+    "clientWidth": 1090,
+    "scrollWidth": 1090,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 278,
+      "height": 165,
+      "left": 337,
+      "right": 1041,
+      "top": 113,
+      "width": 704,
+      "x": 337,
+      "y": 113
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1920,
+    "kind": "list",
+    "time": "2026-12-08T17:29:51.734Z",
+    "cards": [
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 336.3125,
+          "height": 19.5,
+          "left": 1571.84375,
+          "right": 1602.5,
+          "top": 316.8125,
+          "width": 30.65625,
+          "x": 1571.84375,
+          "y": 316.8125
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 365.953125,
+          "height": 78.78125,
+          "left": 521.5,
+          "right": 1623.5,
+          "top": 287.171875,
+          "width": 1102,
+          "x": 521.5,
+          "y": 287.171875
+        },
+        "title": {
+          "bottom": 348.953125,
+          "height": 44.78125,
+          "left": 602.5,
+          "right": 1555.84375,
+          "top": 304.171875,
+          "width": 953.34375,
+          "x": 602.5,
+          "y": 304.171875
+        },
+        "titleClientHeight": 45,
+        "titleClientWidth": 953,
+        "titleScrollHeight": 45,
+        "titleScrollWidth": 953,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Enter",
+        "actions": {
+          "bottom": 234.328125,
+          "height": 19.5,
+          "left": 1571.84375,
+          "right": 1602.5,
+          "top": 214.828125,
+          "width": 30.65625,
+          "x": 1571.84375,
+          "y": 214.828125
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 275.171875,
+          "height": 101.171875,
+          "left": 521.5,
+          "right": 1623.5,
+          "top": 174,
+          "width": 1102,
+          "x": 521.5,
+          "y": 174
+        },
+        "title": {
+          "bottom": 258.171875,
+          "height": 67.171875,
+          "left": 602.5,
+          "right": 1555.84375,
+          "top": 191,
+          "width": 953.34375,
+          "x": 602.5,
+          "y": 191
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 953,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 953,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 1905,
+    "scrollWidth": 1905,
+    "scrollY": 0,
+    "viewport": {
+      "height": 720,
+      "width": 1920
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1920,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:29:52.188Z",
+    "actions": {
+      "bottom": 226,
+      "height": 31,
+      "left": 529,
+      "right": 621.5,
+      "top": 195,
+      "width": 92.5,
+      "x": 529,
+      "y": 195
+    },
+    "clientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollY": 0,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 179,
+      "height": 66,
+      "left": 577,
+      "right": 1631,
+      "top": 113,
+      "width": 1054,
+      "x": 577,
+      "y": 113
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "student",
+    "width": 1920,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:29:58.115Z",
+    "actions": {
+      "bottom": 259,
+      "height": 31,
+      "left": 529,
+      "right": 621.5,
+      "top": 228,
+      "width": 92.5,
+      "x": 529,
+      "y": 228
+    },
+    "clientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 212,
+      "height": 99,
+      "left": 577,
+      "right": 1631,
+      "top": 113,
+      "width": 1054,
+      "x": 577,
+      "y": 113
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 768,
+    "kind": "list",
+    "time": "2026-12-08T17:30:02.390Z",
+    "cards": [
+      {
+        "actionText": "Code: UEXW3QEnter",
+        "actions": {
+          "bottom": 625.734375,
+          "height": 28,
+          "left": 54,
+          "right": 699,
+          "top": 597.734375,
+          "width": 645,
+          "x": 54,
+          "y": 597.734375
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 642.734375,
+          "height": 164.671875,
+          "left": 33,
+          "right": 720,
+          "top": 478.0625,
+          "width": 687,
+          "x": 33,
+          "y": 478.0625
+        },
+        "title": {
+          "bottom": 562.234375,
+          "height": 67.171875,
+          "left": 114,
+          "right": 699,
+          "top": 495.0625,
+          "width": 585,
+          "x": 114,
+          "y": 495.0625
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 585,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 585,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Code: Y93D2DEnter",
+        "actions": {
+          "bottom": 449.0625,
+          "height": 28,
+          "left": 54,
+          "right": 699,
+          "top": 421.0625,
+          "width": 645,
+          "x": 54,
+          "y": 421.0625
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 466.0625,
+          "height": 187.0625,
+          "left": 33,
+          "right": 720,
+          "top": 279,
+          "width": 687,
+          "x": 33,
+          "y": 279
+        },
+        "title": {
+          "bottom": 385.5625,
+          "height": 89.5625,
+          "left": 114,
+          "right": 699,
+          "top": 296,
+          "width": 585,
+          "x": 114,
+          "y": 296
+        },
+        "titleClientHeight": 90,
+        "titleClientWidth": 585,
+        "titleScrollHeight": 90,
+        "titleScrollWidth": 585,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 0,
+    "viewport": {
+      "height": 720,
+      "width": 768
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 768,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:30:02.899Z",
+    "actions": {
+      "bottom": 315,
+      "height": 31,
+      "left": 33,
+      "right": 720,
+      "top": 284,
+      "width": 687,
+      "x": 33,
+      "y": 284
+    },
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 0,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 268,
+      "height": 99,
+      "left": 81,
+      "right": 720,
+      "top": 169,
+      "width": 639,
+      "x": 81,
+      "y": 169
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 768,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:30:04.186Z",
+    "actions": {
+      "bottom": 381,
+      "height": 31,
+      "left": 33,
+      "right": 720,
+      "top": 350,
+      "width": 687,
+      "x": 33,
+      "y": 350
+    },
+    "clientWidth": 753,
+    "scrollWidth": 753,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 334,
+      "height": 165,
+      "left": 81,
+      "right": 720,
+      "top": 169,
+      "width": 639,
+      "x": 81,
+      "y": 169
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1105,
+    "kind": "list",
+    "time": "2026-12-08T17:30:21.604Z",
+    "cards": [
+      {
+        "actionText": "Code: UEXW3QEnter",
+        "actions": {
+          "bottom": 430.78125,
+          "height": 28,
+          "left": 876.15625,
+          "right": 1020,
+          "top": 402.78125,
+          "width": 143.84375,
+          "x": 876.15625,
+          "y": 402.78125
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 479.125,
+          "height": 124.671875,
+          "left": 289,
+          "right": 1041,
+          "top": 354.453125,
+          "width": 752,
+          "x": 289,
+          "y": 354.453125
+        },
+        "title": {
+          "bottom": 438.625,
+          "height": 67.171875,
+          "left": 370,
+          "right": 860.15625,
+          "top": 371.453125,
+          "width": 490.15625,
+          "x": 370,
+          "y": 371.453125
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 490,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 490,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Code: Y93D2DEnter",
+        "actions": {
+          "bottom": 271.71875,
+          "height": 28,
+          "left": 876.15625,
+          "right": 1020,
+          "top": 243.71875,
+          "width": 143.84375,
+          "x": 876.15625,
+          "y": 243.71875
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 342.453125,
+          "height": 169.453125,
+          "left": 289,
+          "right": 1041,
+          "top": 173,
+          "width": 752,
+          "x": 289,
+          "y": 173
+        },
+        "title": {
+          "bottom": 301.953125,
+          "height": 111.953125,
+          "left": 370,
+          "right": 860.15625,
+          "top": 190,
+          "width": 490.15625,
+          "x": 370,
+          "y": 190
+        },
+        "titleClientHeight": 112,
+        "titleClientWidth": 490,
+        "titleScrollHeight": 112,
+        "titleScrollWidth": 490,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 1090,
+    "scrollWidth": 1090,
+    "scrollY": 1,
+    "viewport": {
+      "height": 720,
+      "width": 1105
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1105,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:30:22.072Z",
+    "actions": {
+      "bottom": 259,
+      "height": 31,
+      "left": 289,
+      "right": 689.96875,
+      "top": 228,
+      "width": 400.96875,
+      "x": 289,
+      "y": 228
+    },
+    "clientWidth": 1105,
+    "scrollWidth": 1105,
+    "scrollY": 0,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 212,
+      "height": 99,
+      "left": 337,
+      "right": 1056,
+      "top": 113,
+      "width": 719,
+      "x": 337,
+      "y": 113
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1105,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:30:23.525Z",
+    "actions": {
+      "bottom": 325,
+      "height": 31,
+      "left": 289,
+      "right": 689.96875,
+      "top": 294,
+      "width": 400.96875,
+      "x": 289,
+      "y": 294
+    },
+    "clientWidth": 1105,
+    "scrollWidth": 1105,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 278,
+      "height": 165,
+      "left": 337,
+      "right": 1056,
+      "top": 113,
+      "width": 719,
+      "x": 337,
+      "y": 113
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1920,
+    "kind": "list",
+    "time": "2026-12-08T17:30:24.689Z",
+    "cards": [
+      {
+        "actionText": "Code: UEXW3QEnter",
+        "actions": {
+          "bottom": 375.8125,
+          "height": 28,
+          "left": 1458.65625,
+          "right": 1602.5,
+          "top": 347.8125,
+          "width": 143.84375,
+          "x": 1458.65625,
+          "y": 347.8125
+        },
+        "id": 9,
+        "kind": "spaced",
+        "name": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 412.953125,
+          "height": 102.28125,
+          "left": 521.5,
+          "right": 1623.5,
+          "top": 310.671875,
+          "width": 1102,
+          "x": 521.5,
+          "y": 310.671875
+        },
+        "title": {
+          "bottom": 372.453125,
+          "height": 44.78125,
+          "left": 602.5,
+          "right": 1442.65625,
+          "top": 327.671875,
+          "width": 840.15625,
+          "x": 602.5,
+          "y": 327.671875
+        },
+        "titleClientHeight": 45,
+        "titleClientWidth": 840,
+        "titleScrollHeight": 45,
+        "titleScrollWidth": 840,
+        "titleText": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+        "whiteSpace": "normal"
+      },
+      {
+        "actionText": "Code: Y93D2DEnter",
+        "actions": {
+          "bottom": 250.328125,
+          "height": 28,
+          "left": 1458.65625,
+          "right": 1602.5,
+          "top": 222.328125,
+          "width": 143.84375,
+          "x": 1458.65625,
+          "y": 222.328125
+        },
+        "id": 10,
+        "kind": "unbroken",
+        "name": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "overflowWrap": "anywhere",
+        "row": {
+          "bottom": 298.671875,
+          "height": 124.671875,
+          "left": 521.5,
+          "right": 1623.5,
+          "top": 174,
+          "width": 1102,
+          "x": 521.5,
+          "y": 174
+        },
+        "title": {
+          "bottom": 258.171875,
+          "height": 67.171875,
+          "left": 602.5,
+          "right": 1442.65625,
+          "top": 191,
+          "width": 840.15625,
+          "x": 602.5,
+          "y": 191
+        },
+        "titleClientHeight": 67,
+        "titleClientWidth": 840,
+        "titleScrollHeight": 67,
+        "titleScrollWidth": 840,
+        "titleText": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+        "whiteSpace": "normal"
+      }
+    ],
+    "clientWidth": 1905,
+    "scrollWidth": 1905,
+    "scrollY": 0,
+    "viewport": {
+      "height": 720,
+      "width": 1920
+    },
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1920,
+    "kind": "detail",
+    "nameKind": "spaced",
+    "id": 9,
+    "time": "2026-12-08T17:30:25.217Z",
+    "actions": {
+      "bottom": 226,
+      "height": 31,
+      "left": 529,
+      "right": 929.96875,
+      "top": 195,
+      "width": 400.96875,
+      "x": 529,
+      "y": 195
+    },
+    "clientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollY": 0,
+    "text": "STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced",
+    "title": {
+      "bottom": 179,
+      "height": 66,
+      "left": 577,
+      "right": 1631,
+      "top": 113,
+      "width": 1054,
+      "x": 577,
+      "y": 113
+    },
+    "url": "/classes/9/stream",
+    "passed": true
+  },
+  {
+    "phase": "after",
+    "role": "teacher",
+    "width": 1920,
+    "kind": "detail",
+    "nameKind": "unbroken",
+    "id": 10,
+    "time": "2026-12-08T17:30:26.667Z",
+    "actions": {
+      "bottom": 259,
+      "height": 31,
+      "left": 529,
+      "right": 929.96875,
+      "top": 228,
+      "width": 400.96875,
+      "x": 529,
+      "y": 228
+    },
+    "clientWidth": 1920,
+    "scrollWidth": 1920,
+    "scrollY": 0,
+    "text": "STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW",
+    "title": {
+      "bottom": 212,
+      "height": 99,
+      "left": 577,
+      "right": 1631,
+      "top": 113,
+      "width": 1054,
+      "x": 577,
+      "y": 113
+    },
+    "url": "/classes/10/stream",
+    "passed": true
+  }
+]

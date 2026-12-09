@@ -1,0 +1,89 @@
+Browser tab: 5, Title: "STAB05 Menu Two — LearnClass", URL: "http://localhost:15174/classes/7/documents".
+1 AXWebArea STAB05 Menu Two — LearnClass, URL: localhost:15174/classes/7/documents
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 button Go back
+			18 heading STAB05 Menu Two, Value: 1
+				19 text STAB05 Menu Two
+			20 text Join Code: 012C3V
+			21 button Copy code
+				22 image Copy code
+			23 button Edit Class
+			24 button Delete Class
+			25 tab group
+				26 tab (selectable, settable, boolean) Stream, Value: 0
+				27 tab (selected, settable, boolean) Documents, Value: 1
+				28 tab (selectable, settable, boolean) Quizzes, Value: 0
+				29 tab (selectable, settable, boolean) Assignments, Value: 0
+				30 tab (selectable, settable, boolean) Members, Value: 0
+				31 tab (selectable, settable, boolean) Progress, Value: 0
+			32 button Upload Document
+			33 table
+				34 row
+					35 cell
+						36 text Name
+					37 cell
+						38 text Date posted
+					39 cell
+						40 text Size
+					41 cell Actions
+						42 text Actions
+				43 row
+					44 cell
+						45 text STAB05 Two Document 02
+						46 text Menu fixture two, row02.
+						47 button STAB05_two_02.pdf · PDF, Help: STAB05_two_02.pdf
+							48 text STAB05_two_02.pdf
+							49 text  · 
+							50 text PDF
+					51 cell
+						52 text Dec 8, 2026
+					53 cell
+						54 text 1.4 KB
+					55 cell
+						56 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+				57 row
+					58 cell
+						59 text STAB05 Two Document 01
+						60 text Menu fixture two, row01.
+						61 button STAB05_two_01.pdf · PDF, Help: STAB05_two_01.pdf
+							62 text STAB05_two_01.pdf
+							63 text  · 
+							64 text PDF
+					65 cell
+						66 text Dec 8, 2026
+					67 cell
+						68 text 1.4 KB
+					69 cell
+						70 pop up button (collapsed) Description: Document options, Secondary Actions: Expand
+			71 container Edit Document
+				72 heading Edit Document, Value: 3, ID: doc-modal-title
+					73 text Edit Document
+				74 container
+					75 text Title  *
+					76 text field (settable) Title *, Value: STAB05 Two Document 02, ID: doc-title
+					77 text Description
+					78 text entry area (settable) Description, Value: Menu fixture two, row02., ID: doc-desc
+					79 text Replace file (Optional)
+					80 button Attach
+					81 text STAB05_two_02.pdf
+					82 button Description: Remove STAB05_two_02.pdf, Help: Remove
+						83 image Remove
+					84 text Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.
+					85 button Cancel
+					86 button Save
+
+The focused UI element is 1 AXWebArea STAB05 Menu Two — LearnClass, URL: localhost:15174/classes/7/documents

@@ -1,0 +1,12 @@
+{
+  "recordedAt": "2026-12-09T10:52:05.504446+07:00",
+  "userReply": "tôi cho phép",
+  "inReplyTo": "Bạn cho phép xóa vĩnh viễn duy nhất tài liệu thử #20, “STAB05 Regression Edited Temporary Document”, trong lớp #9 để hoàn tất kiểm thử không?",
+  "authorizedTarget": {
+    "documentId": 20,
+    "classId": 9,
+    "title": "STAB05 Regression Edited Temporary Document",
+    "originalFileName": "STAB05_regression_fixture.pdf"
+  },
+  "scope": "One exact QA document only; keep all other documents/classes/data, no additional permanent deletion."
+}

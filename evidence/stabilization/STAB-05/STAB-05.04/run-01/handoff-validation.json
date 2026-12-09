@@ -1,0 +1,18 @@
+{
+  "checkedAt": "2026-12-09T10:48:52.103509+07:00",
+  "handoffIntegrity": "Đạt",
+  "gate": "GATE-STAB-05-04",
+  "gateStatus": "Chưa chốt",
+  "reason": "Final Teacher permanent delete of exact new QA20 requires action-time user confirmation",
+  "taskGatesPassed": 3,
+  "taskGatesRequired": 4,
+  "pagesInspected": 8,
+  "embeddedOriginalImages": 13,
+  "docxSha256": "341c74e17a0fedac5f13c9699d8f7b9fd38c99faf705bff212ab2470c39ed7d6",
+  "linksChecked": 171,
+  "textArtifactsSecretChecked": 58,
+  "sourceBuildAssetsMatch": true,
+  "additional500DiagnosticPreserved": true,
+  "stagedChanges": false,
+  "desktopOpened": false
+}

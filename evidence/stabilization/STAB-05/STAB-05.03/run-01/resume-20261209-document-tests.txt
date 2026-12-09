@@ -1,0 +1,17 @@
+✔ invalid extension clears a previously selected file (3.0223ms)
+✔ oversized selection clears a previously selected file (0.5565ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (2.3733ms)
+✔ valid selection replaces the previous file and cancel keeps it (2.1865ms)
+✔ one-row menu can extend below the table while remaining inside the viewport (1.7229ms)
+✔ bottom-edge trigger opens the menu above itself (0.5438ms)
+✔ top-edge trigger opens below itself (2.7061ms)
+✔ menus stay within all viewport edges at narrow and desktop sizes (2.3191ms)
+✔ oversized overlays receive viewport limits and can scroll within those limits (1.2143ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 268.566

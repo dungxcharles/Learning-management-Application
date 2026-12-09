@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-08T18:00:08.158851+07:00",
+  "baselineFingerprint": "9c4588b87d0380451d288acc6d8f2cb3",
+  "matchedPriorUser3TokenVersion": [
+    2
+  ],
+  "currentUser3TokenVersion": 3,
+  "onlyUser3TokenVersionDiffersInBaselineCohort": true,
+  "method": "Read-only hash comparison of existing cohort IDs2/3, replacing only token_version in JSON text. No credential/hash/row data printed and no update performed.",
+  "mutationPerformed": false
+}

@@ -1,0 +1,28 @@
+Browser tab: 5, Title: "Classes — LearnClass", URL: "http://localhost:15174/classes".
+1 AXWebArea Classes — LearnClass, URL: localhost:15174/classes
+	2 container root
+		3 container Sidebar navigation
+			26 link Description: LearnClass, Value: localhost:15174/home
+			5 container
+				6 link Description: Home, Value: localhost:15174/home
+				7 link Description: Classes, Value: localhost:15174/classes
+				8 link Description: Documents, Value: localhost:15174/documents
+				9 link Description: Quizzes, Value: localhost:15174/quizzes
+				10 link Description: Results, Value: localhost:15174/results
+			11 link Description: Profile, Value: localhost:15174/profile
+			12 button Sign out
+		13 container
+			14 pop up button (collapsed) Description: Notifications, Secondary Actions: Expand
+			15 link Description: View profile, Value: localhost:15174/profile
+		16 container
+			17 heading My Classes, Value: 1
+				18 text My Classes
+			19 button Join Class
+			20 link Value: localhost:15174/classes/10/stream, Description: ST STAB05NoSpacesWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW Enter
+			21 link Value: localhost:15174/classes/9/stream, Description: SL STAB05 Long Name Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Database Design Advanced Enter
+			22 link Description: SM STAB05 Menu One Enter, Value: localhost:15174/classes/6/stream
+			23 link Description: SR STAB04 Regression Empty Enter, Value: localhost:15174/classes/5/stream
+			24 link Description: SF STAB04 Form Labels Enter, Value: localhost:15174/classes/4/stream
+			25 link Description: SF STAB03 File Layout Enter, Value: localhost:15174/classes/2/stream
+
+The focused UI element is 1 AXWebArea Classes — LearnClass, URL: localhost:15174/classes

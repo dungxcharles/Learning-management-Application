@@ -1,0 +1,40 @@
+{
+  "validatedAt": "2026-12-09T11:35:38.995626+07:00",
+  "result": "Đạt",
+  "folderCounts": {
+    "stub02": 4,
+    "stub03": 4,
+    "stub04": 5,
+    "stub05": 7
+  },
+  "reportFiles": 20,
+  "currentReports": 16,
+  "historicalReports": 4,
+  "pagesRenderedAndVisuallyInspected": 97,
+  "reportBodyImagesResultsUnchanged": true,
+  "localHyperlinksVerified": 90,
+  "onlyLinkTargetsAdaptedToOriginalEvidence": true,
+  "desktopOpened": false,
+  "files": {
+    "stub02/stub 02-01.docx": "d28da33bbbaee9f062535c049353b1729e921acd1330a4a74c7b559f565e5464",
+    "stub02/stub 02-02.docx": "f8fc35d35523ce148159454dcfe84938309c7126e3d9ddc8fd6e64d2357679c3",
+    "stub02/stub 02-03.docx": "4e7e213bc1dd3939594e9c416ed7b4319de0b8e74310667054b86185c2a62519",
+    "stub02/stub 02-04.docx": "ac694f179d3846f5ff92f9cf26e094632d771306b5c41ee90467cc316f4d581b",
+    "stub03/stub 03-01.docx": "5ecae537112700e6590c402db555d7531e0a50843fa56c723a2d41d1fc5b372d",
+    "stub03/stub 03-02.docx": "5beed909963206dd98f8eb7392a5ca421b65cb9078f1fce98f4f2649ba79a252",
+    "stub03/stub 03-03.docx": "f8da27e13d2cb1f8eb0c088a558258a9bcdf1e5d7a47766f6afff4ece326e7a5",
+    "stub03/stub 03-04.docx": "5cdfbdffcf3b26ce878d4c4ada3914324a4d260396ef7fc45a9955c4eefd6659",
+    "stub04/stub 04-01.docx": "0cec7f976cd031bcbe883667836d0f4ae58e7061c3d2f7b5e7a8ed890378de3d",
+    "stub04/stub 04-02.docx": "3c6ad51990c655ea830b89930413f4927bba217405c1cbd0e1b8ad93c7492b58",
+    "stub04/stub 04-03 - run 01 - chua chot.docx": "983530231824e83c5da7f4adf05465fda9d6f12b9d17f79b06f41c4cfe0fc4eb",
+    "stub04/stub 04-03.docx": "d9965032886638a700713d3e59d3d0ff946a7c56b823bf83c2327cad5b78a02b",
+    "stub04/stub 04-04.docx": "506e6efd3981191c32aa0f3626ed8d7d4695ac714ff7f0ba94e212ff4c9727ff",
+    "stub05/stub 05-01 - run 01 - chua chot.docx": "86ccb94f8388e04f6a1acb746072f88d6ccac910570bd96af00a42071be35bc1",
+    "stub05/stub 05-01.docx": "2616601cae56396c5ba066658fcc0e36e20e248813eb57d913aadc93ff074652",
+    "stub05/stub 05-02 - run 01 - chua chot.docx": "5f48a5b6452cf91db5079339e757896024557cc531be70c63b69c857a6e6de17",
+    "stub05/stub 05-02.docx": "4b72d442db83812c2433b85321b472ce5e9e1efc0e0aad8ce675c4123be00906",
+    "stub05/stub 05-03.docx": "542876cdce637d2f9c17ec599698d3fb5cd817d6f3b09f063eb0cff4a148a2e5",
+    "stub05/stub 05-04 - run 01 - cho xac nhan xoa.docx": "75478a485e714eb1ba4e2df86aee2a07f91dcfa2be50bda2ba72127d401978c9",
+    "stub05/stub 05-04.docx": "8ca03c4fb28ac560999701c89a6e0d83f24e59311cbe68250573b39090a0593d"
+  }
+}

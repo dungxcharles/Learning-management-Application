@@ -1,0 +1,20 @@
+{
+  "validatedAt": "2026-12-09T00:09:57.119369+07:00",
+  "scope": "Report/source/link integrity only; does not override incomplete product gate.",
+  "result": "Đạt",
+  "gate": "GATE-STAB-05-02",
+  "gateStatus": "Chưa đủ điều kiện Đạt",
+  "taskGatesPassed": 1,
+  "taskGatesRequired": 4,
+  "rawPassed": 9,
+  "rawTotal": 10,
+  "pagesInspected": 5,
+  "embeddedImages": 6,
+  "docxSha256": "a8c0f5031e0290a4564388e994eb131dbfd2b696c600f95235532a4338572a0e",
+  "sourceBuildAndImagesMatch": true,
+  "linksChecked": 153,
+  "textArtifactsSecretChecked": 17,
+  "stagedChanges": false,
+  "desktopAutomationUsed": false,
+  "nextCondition": "Wait user decision for new run with explicit Empty wait and missing Student variants."
+}

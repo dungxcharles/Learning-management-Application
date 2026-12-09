@@ -1,0 +1,10 @@
+Browser tab: 5, Title: "STAB05 Menu Many — LearnClass", URL: "http://localhost:15174/classes/8/documents".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~						154 container
++							155 pop up button (expanded) Description: Document options, Secondary Actions: Collapse
++							156 menu Document actions
++								157 Download
++								158 Preview
++								159 Edit
++								160 Delete
+The focused UI element is 155 pop up button (expanded) Description: Document options, Secondary Actions: Collapse

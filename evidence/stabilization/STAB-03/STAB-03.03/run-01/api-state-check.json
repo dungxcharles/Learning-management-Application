@@ -1,0 +1,118 @@
+{
+  "time": "2026-12-08T17:46:46.963530+07:00",
+  "gate": "GATE-STAB-03-03",
+  "staleGradeStatus": 409,
+  "staleGradeCode": "SUBMISSION_CHANGED",
+  "invalidGradeStatus": 400,
+  "pendingAfterDeadline": 409,
+  "currentSubmissionScoreNull": true,
+  "noSubmissionRows": [
+    {
+      "id": 4,
+      "username": "stab02_student_step04",
+      "displayName": "STAB04 Student",
+      "joinedAt": "2026-12-08T10:15:19.151165Z",
+      "status": "MISSING",
+      "submissionId": null,
+      "filename": null,
+      "submittedAt": null,
+      "onTimeProcessing": false,
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  ],
+  "otherGradedFixtureStill8": true,
+  "pendingLockConnectionsRemaining": 0,
+  "missingReferenceRestored": true,
+  "events": [
+    {
+      "time": "2026-12-08T17:46:46.000113+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "user": {
+        "id": 1,
+        "username": "stab02_teacher_a",
+        "displayName": "STAB02 Teacher A",
+        "role": "TEACHER",
+        "tokenVersion": 12,
+        "createdAt": "2026-12-07T15:01:56.765605Z"
+      },
+      "tokenOmitted": true
+    },
+    {
+      "time": "2026-12-08T17:46:46.061663+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 409,
+      "response": {
+        "timestamp": "2026-12-08T10:46:46.059511Z",
+        "status": 409,
+        "errorCode": "SUBMISSION_CHANGED",
+        "message": "File bài nộp đã thay đổi; hãy tải lại",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-08T17:46:46.079851+07:00",
+      "method": "PUT",
+      "path": "/submissions/4/grade",
+      "status": 400,
+      "response": {
+        "timestamp": "2026-12-08T10:46:46.075853700Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "score": "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân"
+        }
+      }
+    },
+    {
+      "time": "2026-12-08T17:46:46.117685+07:00",
+      "method": "GET",
+      "path": "/assignments/5/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "SUBMITTED",
+          "submissionId": 4,
+          "filename": "STAB03_submission_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_long_filename_without_spaces_v2.pdf",
+          "submittedAt": "2026-12-08T10:41:15.224265Z",
+          "onTimeProcessing": false,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-08T17:46:46.178728+07:00",
+      "method": "GET",
+      "path": "/assignments/6/submissions",
+      "status": 200,
+      "response": [
+        {
+          "id": 4,
+          "username": "stab02_student_step04",
+          "displayName": "STAB04 Student",
+          "joinedAt": "2026-12-08T10:15:19.151165Z",
+          "status": "MISSING",
+          "submissionId": null,
+          "filename": null,
+          "submittedAt": null,
+          "onTimeProcessing": false,
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        }
+      ]
+    }
+  ],
+  "sourceChangedInStep": false
+}

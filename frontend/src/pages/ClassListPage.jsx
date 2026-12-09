@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
 import { authService } from '../services/authService.js'
 import EmptyState from '../components/EmptyState.jsx'
@@ -181,7 +182,7 @@ export default function ClassListPage() {
               <Link
                 key={c.id}
                 to={`/classes/${c.id}/stream`}
-                className="list-row-card"
+                className="list-row-card class-list-card"
               >
                 <div className="list-row-left">
                   <div className="list-row-avatar">
@@ -276,7 +277,7 @@ export default function ClassListPage() {
             <form onSubmit={handleCreateSubmit}>
               <div className="form-group">
                 <label htmlFor="create-className" className="form-label">
-                  {STRINGS.classes.nameLabel} *
+                  {STRINGS.classes.classNameLabel} *
                 </label>
                 <input
                   id="create-className"
@@ -293,7 +294,7 @@ export default function ClassListPage() {
 
               <div className="form-group">
                 <label htmlFor="create-classDesc" className="form-label">
-                  {STRINGS.classes.descLabel}
+                  {STRINGS.classes.descriptionLabel}
                 </label>
                 <textarea
                   id="create-classDesc"
@@ -323,7 +324,7 @@ export default function ClassListPage() {
                   {createLoading ? (
                     <Loading size={16} label={STRINGS.common.saving} />
                   ) : (
-                    STRINGS.common.create
+                    STRINGS.classes.createClassBtn
                   )}
                 </button>
               </div>

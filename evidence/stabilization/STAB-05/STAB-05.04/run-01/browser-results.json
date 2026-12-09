@@ -1,0 +1,1279 @@
+[
+  {
+    "name": "student-empty-before",
+    "at": "2026-12-09T03:31:03.947Z",
+    "url": "http://localhost:15174/classes/5/documents",
+    "empty": true,
+    "uploadVisible": 0
+  },
+  {
+    "name": "student-empty-after-reload",
+    "at": "2026-12-09T03:31:06.703Z",
+    "url": "http://localhost:15174/classes/5/documents",
+    "empty": true
+  },
+  {
+    "name": "teacher-before-upload",
+    "at": "2026-12-09T03:31:26.470Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "classId": 9,
+    "empty": true
+  },
+  {
+    "name": "teacher-invalid-extension",
+    "at": "2026-12-09T03:31:45.347Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "teacher-invalid-size",
+    "at": "2026-12-09T03:31:54.513Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "teacher-valid-upload",
+    "at": "2026-12-09T03:32:06.033Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "teacher-menu-before-edit",
+    "at": "2026-12-09T03:32:10.429Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "items": [
+      "Download",
+      "Preview",
+      "Edit",
+      "Delete"
+    ]
+  },
+  {
+    "name": "teacher-edited-after-reload",
+    "at": "2026-12-09T03:32:23.485Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "titleOnly": true
+  },
+  {
+    "name": "teacher-download",
+    "bytes": 1516,
+    "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+    "pass": true
+  },
+  {
+    "name": "teacher-preview",
+    "at": "2026-12-09T03:32:43.758Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "one-1105-menu",
+    "at": "2026-12-09T03:33:50.370Z",
+    "url": "http://localhost:15174/classes/6/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 445,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Download",
+          "top": 412,
+          "width": 138
+        },
+        {
+          "bottom": 478,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Preview",
+          "top": 445,
+          "width": 138
+        },
+        {
+          "bottom": 520,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Edit",
+          "top": 487,
+          "width": 138
+        },
+        {
+          "bottom": 553,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Delete",
+          "top": 520,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 558,
+        "height": 151,
+        "left": 912,
+        "right": 1052,
+        "top": 407,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 0,
+      "trigger": {
+        "bottom": 403,
+        "height": 28,
+        "left": 1024,
+        "right": 1052,
+        "top": 375,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "one-1105-pointer",
+    "id": 8,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "two-1105-menu",
+    "at": "2026-12-09T03:35:20.676Z",
+    "url": "http://localhost:15174/classes/7/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 445,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Download",
+          "top": 412,
+          "width": 138
+        },
+        {
+          "bottom": 478,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Preview",
+          "top": 445,
+          "width": 138
+        },
+        {
+          "bottom": 520,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Edit",
+          "top": 487,
+          "width": 138
+        },
+        {
+          "bottom": 553,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Delete",
+          "top": 520,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 558,
+        "height": 151,
+        "left": 912,
+        "right": 1052,
+        "top": 407,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 0,
+      "trigger": {
+        "bottom": 403,
+        "height": 28,
+        "left": 1024,
+        "right": 1052,
+        "top": 375,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "two-1105-pointer",
+    "id": 10,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "c60de76bbb8664e12079a04a66a6827fae08289f02dceb1b7cdc34d3e5edda3b",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "many-top-1105-menu",
+    "at": "2026-12-09T03:35:40.428Z",
+    "url": "http://localhost:15174/classes/8/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 162,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 129,
+          "width": 138
+        },
+        {
+          "bottom": 195,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 162,
+          "width": 138
+        },
+        {
+          "bottom": 237,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 204,
+          "width": 138
+        },
+        {
+          "bottom": 270,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 237,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 275,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 124,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 655,
+      "trigger": {
+        "bottom": 120,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 92,
+        "width": 28
+      },
+      "viewport": {
+        "height": 480,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "many-top-1105-pointer",
+    "id": 14,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "fe8fe844e608a40bebdc6ba2b2d82634cf21b8eb4d0127c7dafb243b61f75cb4",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "many-bottom-1105-menu",
+    "at": "2026-12-09T03:35:49.651Z",
+    "url": "http://localhost:15174/classes/8/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 254,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 221,
+          "width": 138
+        },
+        {
+          "bottom": 287,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 254,
+          "width": 138
+        },
+        {
+          "bottom": 329,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 296,
+          "width": 138
+        },
+        {
+          "bottom": 362,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 329,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 367,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 216,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 655,
+      "trigger": {
+        "bottom": 399,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 371,
+        "width": 28
+      },
+      "viewport": {
+        "height": 480,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "many-bottom-1105-pointer",
+    "id": 11,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "one-768-menu",
+    "at": "2026-12-09T03:36:22.702Z",
+    "url": "http://localhost:15174/classes/6/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 507,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "text": "Download",
+          "top": 474,
+          "width": 138
+        },
+        {
+          "bottom": 540,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "text": "Preview",
+          "top": 507,
+          "width": 138
+        },
+        {
+          "bottom": 582,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "text": "Edit",
+          "top": 549,
+          "width": 138
+        },
+        {
+          "bottom": 615,
+          "height": 33,
+          "left": 577,
+          "right": 715,
+          "text": "Delete",
+          "top": 582,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 620,
+        "height": 151,
+        "left": 576,
+        "right": 716,
+        "top": 469,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 56,
+      "trigger": {
+        "bottom": 465,
+        "height": 28,
+        "left": 688,
+        "right": 716,
+        "top": 437,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 768
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "one-768-pointer",
+    "id": 8,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "548aeeb7205c6e68a1fb43c306e531cc2eb17148db8a292f4dc1e99d258e6b26",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "many-1920-menu",
+    "at": "2026-12-09T03:37:04.669Z",
+    "url": "http://localhost:15174/classes/8/documents",
+    "geometry": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 494,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "text": "Download",
+          "top": 461,
+          "width": 138
+        },
+        {
+          "bottom": 527,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "text": "Preview",
+          "top": 494,
+          "width": 138
+        },
+        {
+          "bottom": 569,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "text": "Edit",
+          "top": 536,
+          "width": 138
+        },
+        {
+          "bottom": 602,
+          "height": 33,
+          "left": 1480.5,
+          "right": 1618.5,
+          "text": "Delete",
+          "top": 569,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 607,
+        "height": 151,
+        "left": 1479.5,
+        "right": 1619.5,
+        "top": 456,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 415,
+      "trigger": {
+        "bottom": 639,
+        "height": 28,
+        "left": 1591.5,
+        "right": 1619.5,
+        "top": 611,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 1920
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "many-1920-pointer",
+    "id": 11,
+    "pass": true,
+    "actions": [
+      {
+        "choice": "Download",
+        "sha256": "257101dd336a3feeb5443d016897a363019ccc9de44b9a227d24de93cf4ac2e4",
+        "pass": true
+      },
+      {
+        "choice": "Preview",
+        "pass": true,
+        "scope": "Existing prototype metadata only"
+      },
+      {
+        "choice": "Edit",
+        "pass": true,
+        "scope": "Open correct form and Cancel"
+      },
+      {
+        "choice": "Delete",
+        "pass": true,
+        "scope": "Open confirmation and Cancel only"
+      }
+    ]
+  },
+  {
+    "name": "scroll-6-up",
+    "at": "2026-12-09T03:37:22.405Z",
+    "url": "http://localhost:15174/classes/6/documents",
+    "before": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 134,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 101,
+          "width": 138
+        },
+        {
+          "bottom": 167,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 134,
+          "width": 138
+        },
+        {
+          "bottom": 209,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 176,
+          "width": 138
+        },
+        {
+          "bottom": 242,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 209,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 247,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 96,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 124,
+      "trigger": {
+        "bottom": 279,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 251,
+        "width": 28
+      },
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "after": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 0,
+      "trigger": null,
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "scroll-7-up",
+    "at": "2026-12-09T03:37:24.497Z",
+    "url": "http://localhost:15174/classes/7/documents",
+    "before": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 134,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 101,
+          "width": 138
+        },
+        {
+          "bottom": 167,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 134,
+          "width": 138
+        },
+        {
+          "bottom": 209,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 176,
+          "width": 138
+        },
+        {
+          "bottom": 242,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 209,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 247,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 96,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 217,
+      "trigger": {
+        "bottom": 279,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 251,
+        "width": 28
+      },
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "after": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 0,
+      "trigger": null,
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "scroll-8-up",
+    "at": "2026-12-09T03:37:40.609Z",
+    "url": "http://localhost:15174/classes/8/documents",
+    "before": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 134,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 101,
+          "width": 138
+        },
+        {
+          "bottom": 167,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 134,
+          "width": 138
+        },
+        {
+          "bottom": 209,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 176,
+          "width": 138
+        },
+        {
+          "bottom": 242,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 209,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 247,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 96,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 775,
+      "trigger": {
+        "bottom": 279,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 251,
+        "width": 28
+      },
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "after": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 280,
+      "trigger": null,
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "scroll-8-down",
+    "at": "2026-12-09T03:37:42.912Z",
+    "url": "http://localhost:15174/classes/8/documents",
+    "before": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 236,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Download",
+          "top": 203,
+          "width": 138
+        },
+        {
+          "bottom": 269,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Preview",
+          "top": 236,
+          "width": 138
+        },
+        {
+          "bottom": 311,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Edit",
+          "top": 278,
+          "width": 138
+        },
+        {
+          "bottom": 344,
+          "height": 33,
+          "left": 898,
+          "right": 1036,
+          "text": "Delete",
+          "top": 311,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 349,
+        "height": 151,
+        "left": 897,
+        "right": 1037,
+        "top": 198,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 209,
+      "trigger": {
+        "bottom": 194,
+        "height": 28,
+        "left": 1009,
+        "right": 1037,
+        "top": 166,
+        "width": 28
+      },
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "after": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 704,
+      "trigger": null,
+      "viewport": {
+        "height": 360,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "teacher-keyboard-preview",
+    "at": "2026-12-09T03:37:47.258Z",
+    "url": "http://localhost:15174/classes/6/documents",
+    "tabs": 23,
+    "opened": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 445,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Download",
+          "top": 412,
+          "width": 138
+        },
+        {
+          "bottom": 478,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Preview",
+          "top": 445,
+          "width": 138
+        },
+        {
+          "bottom": 520,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Edit",
+          "top": 487,
+          "width": 138
+        },
+        {
+          "bottom": 553,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Delete",
+          "top": 520,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 558,
+        "height": 151,
+        "left": 912,
+        "right": 1052,
+        "top": 407,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 0,
+      "trigger": {
+        "bottom": 403,
+        "height": 28,
+        "left": 1024,
+        "right": 1052,
+        "top": 375,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "steps": [
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      },
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Preview"
+        }
+      },
+      {
+        "key": "Up",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      },
+      {
+        "key": "Up",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Delete"
+        }
+      },
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      }
+    ],
+    "escape": {
+      "expanded": "false",
+      "label": "Document options",
+      "role": null,
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "closed": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 0,
+      "trigger": null,
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "teacher-invalid-extension-after-valid",
+    "at": "2026-12-09T03:38:19.442Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "teacher-invalid-size-after-valid",
+    "at": "2026-12-09T03:38:21.557Z",
+    "url": "http://localhost:15174/classes/9/documents"
+  },
+  {
+    "name": "teacher-empty-final",
+    "at": "2026-12-09T03:38:24.602Z",
+    "url": "http://localhost:15174/classes/5/documents",
+    "menuCount": 0,
+    "optionsCount": 0
+  },
+  {
+    "name": "student-keyboard-preview",
+    "at": "2026-12-09T03:38:43.934Z",
+    "url": "http://localhost:15174/classes/6/documents",
+    "tabs": 18,
+    "opened": {
+      "expanded": 1,
+      "items": [
+        {
+          "bottom": 392,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Download",
+          "top": 359,
+          "width": 138
+        },
+        {
+          "bottom": 425,
+          "height": 33,
+          "left": 913,
+          "right": 1051,
+          "text": "Preview",
+          "top": 392,
+          "width": 138
+        }
+      ],
+      "menu": {
+        "bottom": 430,
+        "height": 76,
+        "left": 912,
+        "right": 1052,
+        "top": 354,
+        "width": 140
+      },
+      "menuCount": 1,
+      "scrollY": 0,
+      "trigger": {
+        "bottom": 350,
+        "height": 28,
+        "left": 1024,
+        "right": 1052,
+        "top": 322,
+        "width": 28
+      },
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "steps": [
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      },
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Preview"
+        }
+      },
+      {
+        "key": "Up",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      },
+      {
+        "key": "Up",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Preview"
+        }
+      },
+      {
+        "key": "Down",
+        "focus": {
+          "expanded": null,
+          "label": null,
+          "role": "menuitem",
+          "tag": "BUTTON",
+          "text": "Download"
+        }
+      }
+    ],
+    "escape": {
+      "expanded": "false",
+      "label": "Document options",
+      "role": null,
+      "tag": "BUTTON",
+      "text": ""
+    },
+    "closed": {
+      "expanded": 0,
+      "items": [],
+      "menu": null,
+      "menuCount": 0,
+      "scrollY": 0,
+      "trigger": null,
+      "viewport": {
+        "height": 720,
+        "width": 1105
+      }
+    },
+    "pass": true
+  },
+  {
+    "name": "student-new-document-menu",
+    "at": "2026-12-09T03:38:46.073Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "items": [
+      "Download",
+      "Preview"
+    ],
+    "noUpload": true,
+    "pass": true
+  },
+  {
+    "name": "student-download",
+    "bytes": 1516,
+    "sha256": "5064c4e74bfc6d7c09f432752e4a065427be623bfc50a4521334adc0b2bdc21b",
+    "pass": true
+  },
+  {
+    "name": "student-new-document-after-reload",
+    "at": "2026-12-09T03:38:49.508Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "title": "STAB05 Regression Edited Temporary Document"
+  },
+  {
+    "name": "teacher-delete-confirm-pending",
+    "at": "2026-12-09T03:41:20.583Z",
+    "url": "http://localhost:15174/classes/9/documents",
+    "documentId": 20,
+    "classId": 9,
+    "title": "STAB05 Regression Edited Temporary Document",
+    "finalDeleteClicked": false,
+    "status": "Await action-time user confirmation"
+  }
+]

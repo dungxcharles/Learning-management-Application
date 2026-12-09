@@ -1,0 +1,100 @@
+[
+  {
+    "case": "TC-FE-CLS-01-01 empty",
+    "actual": true
+  },
+  {
+    "case": "TC-FE-CLS-01-01 valid",
+    "actual": {
+      "success": true,
+      "link": "/classes/5/stream"
+    }
+  },
+  {
+    "case": "TC-FE-DOC-01-04 empty",
+    "actual": true
+  },
+  {
+    "case": "Document missing file",
+    "actual": true
+  },
+  {
+    "case": "TC-FE-DOC-01-01 PDF",
+    "actual": true
+  },
+  {
+    "case": "TC-FE-DOC-01-01 exe",
+    "actual": {
+      "errorVisible": true,
+      "modalStillOpen": true
+    }
+  },
+  {
+    "case": "TC-FE-DOC-01-01 11MB",
+    "actual": {
+      "errorVisible": true,
+      "modalStillOpen": true
+    }
+  },
+  {
+    "case": "TC-FE-DOC-01-03 title only",
+    "actual": {
+      "success": true,
+      "descriptionBefore": "Updated metadata; original PDF bytes retained."
+    }
+  },
+  {
+    "case": "Deadline partial",
+    "actual": true
+  },
+  {
+    "case": "UI-03 published round-trip",
+    "actual": {
+      "date": "2026-12-11",
+      "hint": "Enter the deadline in GMT+7.",
+      "time": "17:11"
+    }
+  },
+  {
+    "case": "UI-03 draft round-trip",
+    "actual": {
+      "date": "2026-12-12",
+      "hint": "Enter the deadline in GMT+7.",
+      "time": "18:25"
+    }
+  },
+  {
+    "case": "TC-FE-DOC-01-02 Student controls",
+    "actual": {
+      "uploadCount": 0,
+      "editCount": 0,
+      "deleteCount": 0
+    }
+  },
+  {
+    "case": "Student menu permissions",
+    "actual": {
+      "menuText": "Download\nPreview",
+      "editCount": 0,
+      "deleteCount": 0
+    }
+  },
+  {
+    "case": "Student real download",
+    "actual": {
+      "bytes": 1428,
+      "sha256": "6fbf546d511e6645f008c3c17ba8562d4e49f267fb57a01d6d76f76e82067a14"
+    }
+  },
+  {
+    "case": "Teacher F5 final",
+    "actual": {
+      "upload": true,
+      "metadata": true,
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  }
+]

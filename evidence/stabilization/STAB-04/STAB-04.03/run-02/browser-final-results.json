@@ -1,0 +1,107 @@
+[
+  {
+    "case": "New labels",
+    "actual": {
+      "hint": "Enter the deadline in GMT+7.",
+      "inputs": [
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-date",
+          "type": "date",
+          "value": ""
+        },
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-time",
+          "type": "time",
+          "value": ""
+        }
+      ],
+      "labels": [
+        {
+          "for": "as-deadline-date",
+          "text": "Deadline date"
+        },
+        {
+          "for": "as-deadline-time",
+          "text": "Deadline time"
+        }
+      ],
+      "time": "2026-12-08T15:12:56.171Z",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  },
+  {
+    "case": "New input before save",
+    "actual": {
+      "date": "2026-12-12",
+      "time": "18:25"
+    }
+  },
+  {
+    "case": "Edit labels and existing values",
+    "actual": {
+      "hint": "Enter the deadline in GMT+7.",
+      "inputs": [
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-date",
+          "type": "date",
+          "value": "2026-12-11"
+        },
+        {
+          "describedBy": "as-deadline-zone",
+          "id": "as-deadline-time",
+          "type": "time",
+          "value": "17:11"
+        }
+      ],
+      "labels": [
+        {
+          "for": "as-deadline-date",
+          "text": "Deadline date"
+        },
+        {
+          "for": "as-deadline-time",
+          "text": "Deadline time"
+        }
+      ],
+      "time": "2026-12-08T15:13:31.205Z",
+      "viewport": {
+        "height": 720,
+        "width": 1280
+      }
+    }
+  },
+  {
+    "case": "Edit Tab Date Time",
+    "actual": [
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-time"
+    ]
+  },
+  {
+    "case": "Edit persisted after F5",
+    "actual": {
+      "date": "2026-12-11",
+      "instructions": "Verified instructions update; original deadline retained.",
+      "time": "17:11"
+    }
+  },
+  {
+    "case": "New Tab Date Time",
+    "actual": [
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-date",
+      "as-deadline-time"
+    ]
+  }
+]

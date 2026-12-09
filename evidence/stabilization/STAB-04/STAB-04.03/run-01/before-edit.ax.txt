@@ -1,0 +1,3 @@
+Browser tab: 4, Title: "STAB04 Form Labels — LearnClass", URL: "http://localhost:15174/classes/4/assignments".
+There has been no change in the accessibility tree.
+The focused UI element is 37 button Edit Assignment

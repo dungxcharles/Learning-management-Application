@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-08T17:05:39.405Z",
+  "step": "STAB-05.02",
+  "gate": "GATE-STAB-05-02",
+  "rawResults": {
+    "passed": 9,
+    "total": 10
+  },
+  "failedCase": "teacher-empty-no-orphan",
+  "expected": "After reload settles, empty Documents text and no menu/options",
+  "actual": "Captured AX contains Loading...; menu0/options0. The assertion sampled before the async request settled.",
+  "productFailureProven": false,
+  "sourceChanged": false,
+  "remaining": [
+    "Repeat Teacher empty after readiness",
+    "Student Enter action",
+    "Student empty/no-orphan"
+  ],
+  "decisionNeeded": "Allow new run with explicit wait for settled Empty state and complete missing Student variants",
+  "oldRunMustRemain": true
+}
