@@ -1,0 +1,14 @@
+[
+  {
+    "sql": "BEGIN; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('607ca86e-1e8a-421b-908b-44a83680c79b','DOCUMENT',3,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'DOCUMENT',3,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('607ca86e-1e8a-421b-908b-44a83680c79b',2); COMMIT;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "BEGIN; INSERT INTO notification_event(id,source_type,source_id,event_family,source_version,type,class_id,actor_id,target_type,target_id,title,occurred_at,score_before,score_after) VALUES('e8af3d87-4710-49ca-b1d3-8cb057eefa6e','DOCUMENT',3,'CREATED',1,'DOCUMENT_UPLOADED',1,1,'DOCUMENT',3,'Harness event',(SELECT activated_at+interval '1 second' FROM notification_state WHERE id=1),NULL,NULL);INSERT INTO notification(event_id,recipient_id) VALUES('e8af3d87-4710-49ca-b1d3-8cb057eefa6e',2); COMMIT;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"uq_notification_event_source\"\nDETAIL:  Key (source_type, source_id, event_family, source_version)=(DOCUMENT, 3, CREATED, 1) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  uq_notification_event_source\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n"
+  }
+]

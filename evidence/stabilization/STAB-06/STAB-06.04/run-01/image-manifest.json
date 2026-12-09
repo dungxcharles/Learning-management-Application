@@ -1,0 +1,36 @@
+[
+  {
+    "phase": "before",
+    "file": "before.jpg",
+    "capturedAt": "2026-12-09T19:20:29.103469+07:00",
+    "bitmap": [
+      1280,
+      720
+    ],
+    "viewport": {
+      "dpr": 2,
+      "height": 720,
+      "width": 1280
+    },
+    "sha256": "d5bc3d2d42f2f2affd7e55ed187afdf098f7a0f7ce87b493773da5c2b73d678d",
+    "edited": false,
+    "scope": "In-chat browser displaying actual SQL/test outputs, not product UI"
+  },
+  {
+    "phase": "after",
+    "file": "after.jpg",
+    "capturedAt": "2026-12-09T19:33:14.654788+07:00",
+    "bitmap": [
+      1280,
+      720
+    ],
+    "viewport": {
+      "dpr": 2,
+      "height": 720,
+      "width": 1280
+    },
+    "sha256": "6a54d9e81b969efcc447713a1bcc61879d0b5b10e4fda52893546b1fbbfaa219",
+    "edited": false,
+    "scope": "In-chat browser displaying actual SQL/test outputs, not product UI"
+  }
+]

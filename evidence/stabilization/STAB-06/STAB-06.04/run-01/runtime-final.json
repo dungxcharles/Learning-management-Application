@@ -1,0 +1,41 @@
+{
+  "RecordedAt": "2026-12-09T19:34:29.6997107+07:00",
+  "Ports": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 18086,
+      "OwningProcess": 17596
+    },
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 5434,
+      "OwningProcess": 7056
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5434,
+      "OwningProcess": 4372
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 15186,
+      "OwningProcess": 21960
+    },
+    {
+      "LocalAddress": "0.0.0.0",
+      "LocalPort": 5432,
+      "OwningProcess": 7788
+    }
+  ],
+  "HarnessContainer": "Stopped; data/volume retained",
+  "ViewerStopped": true,
+  "TestBackendsStopped": true,
+  "OriginalAppPreserved": true,
+  "GitLabThrough03": "7e8fccf",
+  "Changes04": "local only"
+}

@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-09T19:36:04.410098+07:00",
+  "head": "7e8fccf6a5a36ea12f0f71edf1a8e5cd9d5a2ef2",
+  "files": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "e92ec0e92679109ab929b401bea36ff23c2a03e95c3a0919192531b5d53be8a7",
+    "docs/tests/stabilization/harness/stab06/verify_constraints.py": "d50b5b893c250b1ab1cfc0834ccc5a663678dd99e77a988384908feb3fa0c838"
+  },
+  "runtimeJar": "d54c4fcbce07747562dbabf18e09e0dee0f0a069934847a71af63bc6ecaea881",
+  "sourceApplicationUnchanged": true,
+  "current04Uncommitted": true,
+  "newProductAcPassed": 0
+}

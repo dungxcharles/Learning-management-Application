@@ -1,0 +1,21 @@
+Browser tab: 4, Title: "harness-after", URL: "http://127.0.0.1:15187/harness-after.html".
+1 AXWebArea harness-after, URL: 127.0.0.1:15187/harness-after.html
+	2 text STAB-06.04 — SAU KIỂM:60/60 ĐẠT
+
+SQL47/47;restartapp/DB9/9;persistencerecheck4/4.
+RollbackPublish/grade khôngđểevent/recipient;unique/replayđúng.
+0→8→0 có3revision;hai nguồn cùngscore/time vàcùngfilename khônggộp.
+2connectioncùngidentity:1commit,1unique-reject,1recipient.
+
+Trước/saukhởilại:9event,11recipient,1read;toànbộsnapshotkhớp.
+Cutoff: 2026-12-09T12:23:28.762605+00:00
+readAt: 2026-12-09T12:24:36.198127+00:00
+AppPIDs: [27740, 6380, 39376]
+DBpostmastertime đãđổi,cutoff/readAt khôngreset.
+
+8mụcauthorizationreviewĐạtthiếtkế;runtime10/11/12chưachạy.
+Đây làharnessDB,khôngproducer/API/UINotifications.
+06.03đãpush7e8fccf trước06.04;chưađẩythayđổi06.04.
+Nguồn:harness-results/restart-results/persistence-results.json.
+
+The focused UI element is 1 AXWebArea harness-after, URL: 127.0.0.1:15187/harness-after.html

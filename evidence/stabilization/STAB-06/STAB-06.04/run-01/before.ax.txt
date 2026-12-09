@@ -1,0 +1,18 @@
+Browser tab: 4, Title: "harness-before", URL: "http://127.0.0.1:15187/harness-before.html".
+1 AXWebArea harness-before, URL: 127.0.0.1:15187/harness-before.html
+	2 text STAB-06.04 — TRƯỚC HARNESS
+
+06.03đãĐạt vàpushGitLab7e8fccf trước bước này.
+ContainerDBriêng:learnclass-stab06-harness-20261209.
+Chỉbind127.0.0.1:15434; khôngrestartDocker5434 của app.
+
+learnclass_stab06_harness_20261209|UTF8
+14|0|0|t
+
+14bảng;cutoffNULL,0event,0notification.
+Fixture:Teacher1,S1/S2,2Document cùng tên,2Submissionchưa điểm.
+Sắp kiểmtransaction/identity/readAt/cutoff/restart bằngSQLthật.
+Đây làharnessDB, khôngproducer/API/UI đãtriểnkhai.
+Nguồn:before-query.txt,runtime-before.json.
+
+The focused UI element is 1 AXWebArea harness-before, URL: 127.0.0.1:15187/harness-before.html

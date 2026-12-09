@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-09T19:31:20.766687+07:00",
+  "applicationPids": [
+    27740,
+    6380,
+    39376
+  ],
+  "dbPostmasterBefore": "2026-12-09 12:19:11.571078+00",
+  "dbPostmasterAfter": "2026-12-09 12:29:47.663834+00",
+  "container": "learnclass-stab06-harness-20261209",
+  "database": "learnclass_stab06_harness_20261209",
+  "onlyOwnedServicesRestarted": true,
+  "originalUserAppPorts": [
+    15186,
+    18086
+  ],
+  "originalDbPort": 5434,
+  "jarSha256": "d54c4fcbce07747562dbabf18e09e0dee0f0a069934847a71af63bc6ecaea881"
+}

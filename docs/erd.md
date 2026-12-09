@@ -235,3 +235,8 @@ Canonical schema vàV001 đã được viết theo hợp đồng; chỉ áp trê
 ### Kết quả kiểm lại06.03/run-02 ngày09/12/2026
 
 Người giao việc đã duyệt normalizeCRLF/LF trongcomparator vàkiểmlạitoàn06.03. Đã dùngDBmới,giữrun-01:22/22migration,21/21ORM/API,6/6mapping vàbrowserStudent0.00/10Đạt;Word5trangđãxemđủ. Khôngđổischema/V001đểnénewline;giữmọikiểmcấutrúc/cột/logic. [Report](../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.md). GATE06-03Đạt;chưa06.04/producer/API/UI mới. DBcũgiữnguyên,cutofftrênDBmigratevẫnNULL,khôngbackfill. Người giao việc yêu cầucommit/pushmốcnàytrước06.04.
+
+
+### Nghiệm thu06.04 ngày09/12/2026 — chỉ dữ liệu/harness
+
+Sau khi06.03Đạt vàcommit/push7e8fccf,06.04dùngcontainer/DBUTF8riêng15434:47/47SQLconstraint/rollback/unique/readAt/cutoff,9/9app-DBrestart và4/4persistencerecheckĐạt. Snapshot9event/11recipient/1read giữnguyên qua3lầnkhởiđộngapp và1DBrestart;cutoffwriteoncevẫnngănreset,canonicalreapplykhôngresetdata. Đây làfixtureSQL,khôngproducer/endpoint/UIruntime. [Report/Word](../evidence/stabilization/STAB-06/STAB-06.04/run-01/report.md), [authorizationreview/matrix13TC](../evidence/stabilization/STAB-06/STAB-06.04/run-01/authorization-review.md). STAB-06Đạt4/4GATE,khôngnhậnDATA-02trọnluồng hoặcACNotificationsĐạt;nghiệpvụ/quyền/target/cache/failureUIphảikiểm10/11/12. CutofftrênDBharnessđượcbậtchỉđểkiểm,tínhnăngbảnngườidùngchưabật/migrate;containerthửdừngvàgiữvolume.

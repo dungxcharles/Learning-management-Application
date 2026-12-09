@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-09T19:31:21.190048+07:00",
+  "stage": "test-app-stopped",
+  "activeAppPid": null,
+  "appPort": 18089,
+  "jar": "F:\\SE Project\\learning-management-application\\logs\\stab06-20261209\\orm-baseline.jar",
+  "database": "learnclass_stab06_harness_20261209",
+  "container": "learnclass-stab06-harness-20261209",
+  "persistenceBeforeSha256": "8bbd75f7dfb069c548c285a46f1222f9e2bac8594de06c3bafbd61fde98fbe28"
+}

@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-09T19:19:19.271773+07:00",
+  "head": "7e8fccf6a5a36ea12f0f71edf1a8e5cd9d5a2ef2",
+  "container": "learnclass-stab06-harness-20261209",
+  "database": "learnclass_stab06_harness_20261209",
+  "loopbackPort": 15434,
+  "schemaSha256": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+  "initialCutoff": null,
+  "events": 0,
+  "notifications": 0,
+  "source": "DB-only fixture; not producer/API",
+  "priorPush": "7e8fccf6a5a36ea12f0f71edf1a8e5cd9d5a2ef2; confirmed GitLab acknowledged before04"
+}

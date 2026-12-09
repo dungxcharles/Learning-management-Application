@@ -1,0 +1,22 @@
+{
+  "cutoff": "2026-12-09 12:23:28.762605+00",
+  "eventIds": {
+    "grade0": "1cfcedf8-5414-4de9-84db-3a0bb930b80d",
+    "grade8": "78affe6a-1c7e-460b-98f5-a326a600f28a",
+    "grade0again": "783b53e1-2045-4e75-85a0-75ce4b092272",
+    "s2grade0": "ed8e1f9c-925f-48ee-b67e-8fd03600e481",
+    "doc1": "eba206ad-e00a-49ba-b799-9cccc8d068e1",
+    "doc2": "70288f3e-8bc6-4f79-ad30-8cbf3e1be99c",
+    "legacyUpdate": "a20c8e74-c433-498c-89cd-4e492fe05691",
+    "rollbackPublish": "8b2fd54c-69ff-4783-8ba9-ff761442a7b3",
+    "rollbackGrade": "15acbd21-0d30-455f-ab07-270c4e5fbf99",
+    "lifecycle": "62156a9d-25e3-43ad-a959-2b8c083f34d3",
+    "raceA": "607ca86e-1e8a-421b-908b-44a83680c79b",
+    "raceB": "e8af3d87-4710-49ca-b1d3-8cb057eefa6e"
+  },
+  "readAt": "2026-12-09 12:24:36.198127+00",
+  "database": "learnclass_stab06_harness_20261209",
+  "container": "learnclass-stab06-harness-20261209",
+  "cases": 47,
+  "boundary": "SQL fixture only; recipient/target API authorization and producer eligibility/concurrency remain10/12"
+}

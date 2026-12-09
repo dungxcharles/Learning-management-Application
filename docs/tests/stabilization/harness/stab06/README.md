@@ -4,7 +4,7 @@ Nguồn: [plan06](../../../../../plans/stabilization/03-du-lieu-api/stab-06-hop-
 
 ## Trạng thái hiện tại
 
-06.03/run-02Đạt sau khi người giao việc duyệt normalizeCRLF→LF riêngfunctionsource trong comparator; vẫnso logic/cột/type/default/constraint/index/trigger. Giữcataloggốc vàrun-01lỗi. Migration22/22,ORM/API21/21,mapping6/6,browser1/1Đạt trênDBmới. [Report](../../../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.md), [Word5trang](../../../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.docx). Tiếpcommit/push trước06.04 theo user;06.04 chưa chạy.
+06.03/run-02Đạt sau khi người giao việc duyệt normalizeCRLF→LF riêngfunctionsource trong comparator; vẫnso logic/cột/type/default/constraint/index/trigger. Giữcataloggốc vàrun-01lỗi. Migration22/22,ORM/API21/21,mapping6/6,browser1/1Đạt trênDBmới. [Report](../../../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.md), [Word5trang](../../../../../evidence/stabilization/STAB-06/STAB-06.03/run-02/report.docx). 03đãcommit/push7e8fccf trước06.04 theo user. 04đạt60/60kiểm(47SQL+9restart+4persist); [Word4trang](../../../../../evidence/stabilization/STAB-06/STAB-06.04/run-01/report.docx)/[report](../../../../../evidence/stabilization/STAB-06/STAB-06.04/run-01/report.md),8reviewdesign/matrix13TCruntimechờ10/11/12. Phần04hiệnlocalchưacommit/push.
 
 ## Phạm vi và cách vận hành
 
@@ -25,3 +25,28 @@ python docs/tests/stabilization/harness/stab06/verify_migration.py `
 ```
 
 DB/harnesskhácphiên phải đặt suffixmới, lưuđủbefore/after. Không lấy kết quảDBđãmigrate để giảbefore. Nếu testkhôngđạt, dừng vàhỏi; giữ kết quảgốc.
+
+## Harness06.04 trên database/container riêng
+
+`verify_constraints.py` chỉ nhận DBprefix`learnclass_stab06_harness_` vàcontainerprefix`learnclass-stab06-harness-`; không tựrestart dịchvụ hoặc auto tạofixture. Chuẩn bịcanonical14bảng,stateNULL/0event/0noti vàfixtureTeacher1,Student2/3,class1/2,Document1/2cùngtên,Quiz1Draft,Assignment1Published,Submission1/2chưachấm. Fixtureharness làSQLthử, khôngproducer/API đangchạy; khôngdùng tài khoản/dữliệungườidùng.
+
+Lượt09/12dùngcontainer`learnclass-stab06-harness-20261209` cólabel`learnclass.task=STAB-06.04`, DB`learnclass_stab06_harness_20261209`, PostgreSQL16bindriêng127.0.0.1:15434. Appharness18089dùngjarbaseline,JPAvalidate/SQLinitnever. Restart chỉđúng dịchvụthuộclượt này; giữDocker5434 vàapp15186/18086.
+
+```powershell
+python -B docs/tests/stabilization/harness/stab06/verify_constraints.py `
+  --db learnclass_stab06_harness_20261209 `
+  --container learnclass-stab06-harness-20261209 `
+  --phase cases --evidence <new-run-directory>
+
+# Sau cases Đạt, lưucheckpoint/PID/cấu hình, xác minh ownership rồi
+# restart app/container thử riêng; không reset/drop/recreate database.
+
+python -B docs/tests/stabilization/harness/stab06/verify_constraints.py `
+  --db learnclass_stab06_harness_20261209 `
+  --container learnclass-stab06-harness-20261209 `
+  --phase persistence --evidence <same-run-directory>
+```
+
+Cases kiểm47mụcSQL:activationrollback/writeonce,grade0→8→0 vàlegacyrevision1,uniquePK/businessidentity/event-recipient,cùngfilename/timestamp/scorekhônggộpsựkiệnđộclập,2connectioncạnhtranhidentity,rollbackPublish/grade,typedtarget/score/revision/FK,persistreadAtmộtmục vàSQL-initreapplykhôngreset. Pha persistence đối chiếu nguyênsnapshotcutoff/event/recipient/readAttrướcvàsaukhởilại. LưuSQLgốc/SQLSTATE/counter/vàJSONcủamỗikiểm, giữnegativeexpectedrejectionriêngvớitestKhôngđạt.
+
+Authorization runtime chưađượcnghiệmthu từSQL. Ownerfilter/readAt/targetredaction/Teacherempty/recipienteligibility vàbusinessjoin/Publishrace phải kiểm10/11/12; [review/matrix13TC](../../../../../evidence/stabilization/STAB-06/STAB-06.04/run-01/authorization-review.md) phânrõphầnDBvàphầnchưachạy. KhôngmarkDATA-02trọnluồng hoặcACNotificationsĐạt chỉtừschema/harness.
