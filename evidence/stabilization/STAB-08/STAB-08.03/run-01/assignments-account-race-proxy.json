@@ -1,0 +1,292 @@
+[
+  {
+    "at": "2026-12-10T00:27:04.377Z",
+    "requestId": 82,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:04.402Z",
+    "requestId": 82,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 26
+  },
+  {
+    "at": "2026-12-10T00:27:04.403Z",
+    "requestId": 82,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:27:04.428Z",
+    "requestId": 83,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:04.432Z",
+    "requestId": 84,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:04.470Z",
+    "requestId": 84,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1014,
+    "durationMs": 40
+  },
+  {
+    "at": "2026-12-10T00:27:04.472Z",
+    "requestId": 84,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1014,
+    "durationMs": 42
+  },
+  {
+    "at": "2026-12-10T00:27:04.485Z",
+    "requestId": 83,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1799,
+    "durationMs": 59
+  },
+  {
+    "at": "2026-12-10T00:27:04.486Z",
+    "requestId": 83,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "response-held",
+    "ruleId": "assignments-account-race-1796862423774"
+  },
+  {
+    "at": "2026-12-10T00:27:05.224Z",
+    "requestId": 85,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:05.255Z",
+    "requestId": 85,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:27:05.256Z",
+    "requestId": 85,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 35
+  },
+  {
+    "at": "2026-12-10T00:27:05.696Z",
+    "requestId": 86,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:05.847Z",
+    "requestId": 86,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 404,
+    "durationMs": 153
+  },
+  {
+    "at": "2026-12-10T00:27:05.847Z",
+    "requestId": 86,
+    "tag": "assignments-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 404,
+    "durationMs": 153
+  },
+  {
+    "at": "2026-12-10T00:27:05.883Z",
+    "requestId": 87,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:05.959Z",
+    "requestId": 87,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 78
+  },
+  {
+    "at": "2026-12-10T00:27:05.959Z",
+    "requestId": 87,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 78
+  },
+  {
+    "at": "2026-12-10T00:27:05.993Z",
+    "requestId": 88,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:06.055Z",
+    "requestId": 88,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 82
+  },
+  {
+    "at": "2026-12-10T00:27:06.056Z",
+    "requestId": 88,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 83
+  },
+  {
+    "at": "2026-12-10T00:27:07.542Z",
+    "requestId": 89,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:07.618Z",
+    "requestId": 89,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 77
+  },
+  {
+    "at": "2026-12-10T00:27:07.619Z",
+    "requestId": 89,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 152,
+    "durationMs": 78
+  },
+  {
+    "at": "2026-12-10T00:27:07.649Z",
+    "requestId": 90,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:07.708Z",
+    "requestId": 90,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 367,
+    "durationMs": 61
+  },
+  {
+    "at": "2026-12-10T00:27:07.709Z",
+    "requestId": 90,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 367,
+    "durationMs": 62
+  },
+  {
+    "at": "2026-12-10T00:27:07.985Z",
+    "requestId": 83,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 3559
+  },
+  {
+    "at": "2026-12-10T00:27:07.986Z",
+    "requestId": 83,
+    "tag": "assignments-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1799,
+    "durationMs": 3560
+  }
+]

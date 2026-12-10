@@ -1,0 +1,238 @@
+[
+  {
+    "name": "student-filter-f5",
+    "expected": [
+      "STAB08 Biology",
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra live quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:46:22.752Z"
+  },
+  {
+    "name": "student-exact-quiz",
+    "expected": [
+      "Biology live quiz",
+      "Not Started",
+      "Start Quiz",
+      "quizId=4"
+    ],
+    "absent": [
+      "Choose the number two.",
+      "isCorrect"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:46:23.398Z"
+  },
+  {
+    "name": "student-exact-f5",
+    "expected": [
+      "Biology live quiz",
+      "Not Started",
+      "quizId=4"
+    ],
+    "absent": [
+      "Choose the number two."
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:46:24.407Z"
+  },
+  {
+    "name": "student-locked-result",
+    "expected": [
+      "Results: Algebra live quiz",
+      "0 / 10",
+      "Detailed answers will be revealed",
+      "Review answers"
+    ],
+    "absent": [
+      "Choose the number two."
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:04.951Z"
+  },
+  {
+    "name": "wrong-class-target",
+    "expected": [
+      "This quiz is not available in this class."
+    ],
+    "absent": [
+      "Biology live quiz",
+      "Start Quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:05.911Z"
+  },
+  {
+    "name": "late-student-list",
+    "expected": [
+      "Algebra live quiz",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "Algebra closed quiz",
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:10.124Z"
+  },
+  {
+    "name": "late-student-direct-denied",
+    "expected": [
+      "This quiz is not available."
+    ],
+    "absent": [
+      "Algebra closed quiz",
+      "Start Quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:25.632Z"
+  },
+  {
+    "name": "teacher-a-list",
+    "expected": [
+      "Algebra draft",
+      "Algebra live quiz",
+      "Algebra closed quiz",
+      "Biology live quiz",
+      "Draft",
+      "Published"
+    ],
+    "absent": [
+      "Other owner quiz",
+      "Score"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:29.816Z"
+  },
+  {
+    "name": "teacher-a-filter",
+    "expected": [
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:30.218Z"
+  },
+  {
+    "name": "teacher-a-filter-f5",
+    "expected": [
+      "Open Biology live quiz",
+      "STAB08 Biology"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:30.980Z"
+  },
+  {
+    "name": "teacher-exact-quiz",
+    "expected": [
+      "Biology live quiz",
+      "Published",
+      "Edit Quiz",
+      "Results",
+      "quizId=4"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:32.385Z"
+  },
+  {
+    "name": "teacher-exact-f5",
+    "expected": [
+      "Biology live quiz",
+      "Edit Quiz",
+      "quizId=4"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:33.738Z"
+  },
+  {
+    "name": "teacher-draft-target",
+    "expected": [
+      "Algebra draft",
+      "Draft",
+      "Edit Quiz",
+      "quizId=1"
+    ],
+    "absent": [
+      "Start Quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:43.915Z"
+  },
+  {
+    "name": "after-teacher",
+    "expected": [
+      "Algebra draft",
+      "Biology live quiz",
+      "Draft",
+      "Published"
+    ],
+    "absent": [
+      "Other owner quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:45.088Z"
+  },
+  {
+    "name": "teacher-b-list",
+    "expected": [
+      "Other owner quiz",
+      "Published"
+    ],
+    "absent": [
+      "Algebra live quiz",
+      "Algebra draft",
+      "Biology live quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:47:59.438Z"
+  },
+  {
+    "name": "teacher-b-exact-f5",
+    "expected": [
+      "Other owner quiz",
+      "quizId=5",
+      "Edit Quiz"
+    ],
+    "absent": [
+      "Algebra live quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:48:00.130Z"
+  },
+  {
+    "name": "teacher-b-filter",
+    "expected": [
+      "Other owner quiz"
+    ],
+    "absent": [
+      "Algebra live quiz",
+      "Biology live quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:48:22.833Z"
+  },
+  {
+    "name": "student-1105",
+    "expected": [
+      "Submitted",
+      "0/10",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "Algebra draft"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:48:50.927Z"
+  }
+]

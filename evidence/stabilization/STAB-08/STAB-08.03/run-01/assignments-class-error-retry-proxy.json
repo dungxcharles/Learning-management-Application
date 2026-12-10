@@ -1,0 +1,120 @@
+[
+  {
+    "at": "2026-12-10T00:25:04.391Z",
+    "requestId": 48,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:04.392Z",
+    "requestId": 48,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "controlled-network-failure",
+    "status": 503
+  },
+  {
+    "at": "2026-12-10T00:25:04.393Z",
+    "requestId": 48,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 503,
+    "bytes": 118,
+    "durationMs": 3
+  },
+  {
+    "at": "2026-12-10T00:25:04.760Z",
+    "requestId": 49,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:04.777Z",
+    "requestId": 49,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-10T00:25:04.777Z",
+    "requestId": 49,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-10T00:25:04.797Z",
+    "requestId": 50,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:04.800Z",
+    "requestId": 51,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:04.822Z",
+    "requestId": 50,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 736,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:25:04.823Z",
+    "requestId": 50,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 736,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-10T00:25:04.824Z",
+    "requestId": 51,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-10T00:25:04.825Z",
+    "requestId": 51,
+    "tag": "assignments-class-error-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 26
+  }
+]

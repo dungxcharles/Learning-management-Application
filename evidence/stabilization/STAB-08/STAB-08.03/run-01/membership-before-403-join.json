@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-10T00:18:22.394546+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [],
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes/join",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "STAB08 Algebra",
+        "description": "Isolated STAB-08 acceptance fixture",
+        "joinCode": "6D6439",
+        "teacherId": 1,
+        "createdAt": "2026-12-09T23:37:10.568388Z",
+        "joinedAt": "2026-12-10T00:18:22.355483300Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-10T00:18:22.355483Z"
+        }
+      ],
+      "fileVersion": null
+    }
+  ]
+}

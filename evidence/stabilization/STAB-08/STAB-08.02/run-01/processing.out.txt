@@ -1,0 +1,2 @@
+Real upload pending; server reports PROCESSING. Waiting for browser capture/release.
+Actual upload completed201; server now SUBMITTED.

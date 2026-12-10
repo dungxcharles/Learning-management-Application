@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-10T00:24:20.736Z",
+    "requestId": 30,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:20.762Z",
+    "requestId": 30,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:24:20.763Z",
+    "requestId": 30,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-10T00:24:20.787Z",
+    "requestId": 31,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:20.792Z",
+    "requestId": 32,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:20.809Z",
+    "requestId": 31,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-10T00:24:20.810Z",
+    "requestId": 31,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-10T00:24:20.816Z",
+    "requestId": 32,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 26
+  },
+  {
+    "at": "2026-12-10T00:24:20.820Z",
+    "requestId": 32,
+    "tag": "assignments-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 30
+  }
+]

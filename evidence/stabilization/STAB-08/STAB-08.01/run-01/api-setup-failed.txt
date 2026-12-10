@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "F:\SE Project\learning-management-application\logs\stab08-20261210\verify_quizzes.py", line 25, in <module>
+    attempt=call('POST',f"/quizzes/{q['live']['id']}/attempts",{},expected=201)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SE Project\learning-management-application\logs\stab08-20261210\verify_quizzes.py", line 16, in call
+    assert status==expected,(path,status,expected,result)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('/quizzes/2/attempts', 200, 201, {'id': 1, 'quizId': 2, 'studentId': 3, 'quizTitle': 'Algebra live quiz', 'status': 'IN_PROGRESS', 'startTime': '2026-12-09T23:43:31.963085Z', 'effectiveEndTime': '2026-12-10T00:03:31.963085Z', 'submitTime': None, 'serverTime': '2026-12-09T23:43:31.963085Z', 'score': None, 'questions': [{'id': 1, 'content': 'Choose the number two.', 'options': [{'id': 1, 'content': '1'}, {'id': 2, 'content': '2'}, {'id': 3, 'content': '3'}, {'id': 4, 'content': '4'}]}], 'savedAnswers': {}})

@@ -1,0 +1,82 @@
+[
+  {
+    "at": "2026-12-10T00:25:37.634Z",
+    "requestId": 56,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:37.668Z",
+    "requestId": 56,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 36
+  },
+  {
+    "at": "2026-12-10T00:25:37.669Z",
+    "requestId": 56,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "response-held",
+    "ruleId": "quizzes-filter-race-1796862337588"
+  },
+  {
+    "at": "2026-12-10T00:25:57.156Z",
+    "requestId": 57,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:57.184Z",
+    "requestId": 57,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 30
+  },
+  {
+    "at": "2026-12-10T00:25:57.185Z",
+    "requestId": 57,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 31
+  },
+  {
+    "at": "2026-12-10T00:25:57.513Z",
+    "requestId": 56,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 19881
+  },
+  {
+    "at": "2026-12-10T00:25:57.514Z",
+    "requestId": 56,
+    "tag": "quizzes-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 19882
+  }
+]

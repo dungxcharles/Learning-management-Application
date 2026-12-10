@@ -1,0 +1,75 @@
+{
+  "photos": [
+    {
+      "file": "before.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "0079f9d2ffa147aa6af0984f45890592d3877859e72452420b76a7d3795abc28"
+    },
+    {
+      "file": "after.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "3a5f910f7c74e29d50b056c55eec72582c2f4a8a66299bc58728caa86072ffeb"
+    },
+    {
+      "file": "assignments-partial-error.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "3dc041e966a0cb35994423bd395d185c926388ad767a722db4f94c77ed7089c5"
+    },
+    {
+      "file": "assignments-retry-recovered.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "32a8a75a43bf6e642199f0c0112824af66da06bc930f3e80676872cff5d3814c"
+    },
+    {
+      "file": "quizzes-loading.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "a65c3936ee016832013aa34596a12a12210db255cddcbe9345df296a5cc2590e"
+    },
+    {
+      "file": "assignments-filter-race-safe.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "0e02fd9e5d8a93020974bd9a76ebb65acf72d30c279fcefaad9fac426f8b90b9"
+    },
+    {
+      "file": "quizzes-new-account-safe.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "607bed6847cc7c7b24e6939cf82115fa01f512d8124199ba83ec8584c9e7bce0"
+    },
+    {
+      "file": "assignments-new-account-safe.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "74e7b20688204a5bd4f06998ec1ed960b0a3b22f31cf440734454077baa3633f"
+    },
+    {
+      "file": "before-revoked.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "50453b51228a00e90c48b02610ca437c58c3bdbb12d605e903fe5817580ff582"
+    },
+    {
+      "file": "after-revoked.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "a0d123540199dd36f12f67e4e016a76670931c3283f5320b9eedd9c6ccaa5786"
+    },
+    {
+      "file": "quizzes-seven-classes.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "fe7cfe325b3232943ba91676e063b2016d1e1e3d79f5f48aa91b6261d8d23491"
+    }
+  ],
+  "requestedViewport": {
+    "width": 1105,
+    "height": 800
+  },
+  "note": "Original bitmaps preserved. The direct-runtime smoke used default viewport after reset; no responsive acceptance claimed here."
+}

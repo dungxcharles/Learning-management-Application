@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-10T00:24:05.568Z",
+    "requestId": 28,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:05.593Z",
+    "requestId": 28,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:24:05.594Z",
+    "requestId": 28,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-10T00:24:05.613Z",
+    "requestId": 29,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:05.646Z",
+    "requestId": 29,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:24:05.647Z",
+    "requestId": 29,
+    "tag": "quizzes-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 35
+  }
+]

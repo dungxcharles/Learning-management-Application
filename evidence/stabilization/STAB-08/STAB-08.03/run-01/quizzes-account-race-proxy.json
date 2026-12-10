@@ -1,0 +1,262 @@
+[
+  {
+    "at": "2026-12-10T00:26:43.433Z",
+    "requestId": 68,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:43.461Z",
+    "requestId": 68,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 30
+  },
+  {
+    "at": "2026-12-10T00:26:43.462Z",
+    "requestId": 68,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 31
+  },
+  {
+    "at": "2026-12-10T00:26:43.487Z",
+    "requestId": 69,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:43.491Z",
+    "requestId": 70,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:43.524Z",
+    "requestId": 70,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 439,
+    "durationMs": 35
+  },
+  {
+    "at": "2026-12-10T00:26:43.525Z",
+    "requestId": 70,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 439,
+    "durationMs": 36
+  },
+  {
+    "at": "2026-12-10T00:26:43.540Z",
+    "requestId": 69,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 895,
+    "durationMs": 55
+  },
+  {
+    "at": "2026-12-10T00:26:43.541Z",
+    "requestId": 69,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "response-held",
+    "ruleId": "quizzes-account-race-1796862402881"
+  },
+  {
+    "at": "2026-12-10T00:26:44.294Z",
+    "requestId": 71,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:44.325Z",
+    "requestId": 71,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 33
+  },
+  {
+    "at": "2026-12-10T00:26:44.326Z",
+    "requestId": 71,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:26:44.769Z",
+    "requestId": 72,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:44.916Z",
+    "requestId": 72,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 418,
+    "durationMs": 149
+  },
+  {
+    "at": "2026-12-10T00:26:44.917Z",
+    "requestId": 72,
+    "tag": "quizzes-account-race",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 418,
+    "durationMs": 150
+  },
+  {
+    "at": "2026-12-10T00:26:44.953Z",
+    "requestId": 73,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:44.974Z",
+    "requestId": 73,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:26:44.975Z",
+    "requestId": 73,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-10T00:26:44.985Z",
+    "requestId": 74,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:45.002Z",
+    "requestId": 74,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:26:45.003Z",
+    "requestId": 74,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:26:45.737Z",
+    "requestId": 75,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:26:45.775Z",
+    "requestId": 75,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 40
+  },
+  {
+    "at": "2026-12-10T00:26:45.776Z",
+    "requestId": 75,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 41
+  },
+  {
+    "at": "2026-12-10T00:26:46.272Z",
+    "requestId": 69,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 2787
+  },
+  {
+    "at": "2026-12-10T00:26:46.273Z",
+    "requestId": 69,
+    "tag": "quizzes-account-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 895,
+    "durationMs": 2788
+  }
+]

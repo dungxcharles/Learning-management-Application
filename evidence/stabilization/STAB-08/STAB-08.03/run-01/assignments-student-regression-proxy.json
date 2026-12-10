@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-10T00:31:06.127Z",
+    "requestId": 128,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:06.178Z",
+    "requestId": 128,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 53
+  },
+  {
+    "at": "2026-12-10T00:31:06.178Z",
+    "requestId": 128,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 53
+  },
+  {
+    "at": "2026-12-10T00:31:06.205Z",
+    "requestId": 129,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:06.207Z",
+    "requestId": 130,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:06.286Z",
+    "requestId": 130,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1014,
+    "durationMs": 80
+  },
+  {
+    "at": "2026-12-10T00:31:06.287Z",
+    "requestId": 130,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1014,
+    "durationMs": 81
+  },
+  {
+    "at": "2026-12-10T00:31:06.341Z",
+    "requestId": 129,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1796,
+    "durationMs": 138
+  },
+  {
+    "at": "2026-12-10T00:31:06.343Z",
+    "requestId": 129,
+    "tag": "assignments-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1796,
+    "durationMs": 140
+  }
+]

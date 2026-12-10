@@ -1,0 +1,116 @@
+{
+  "at": "2026-12-09T23:58:13.058191+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "status": 201,
+      "body": {
+        "id": 8,
+        "classId": 1,
+        "title": "Algebra graded after deadline",
+        "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+        "status": "DRAFT",
+        "deadline": "2026-12-09T23:58:12.940339Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T23:57:52.966611700Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T23:57:52.971469400Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/assignments/8/publish",
+      "status": 200,
+      "body": {
+        "id": 8,
+        "classId": 1,
+        "title": "Algebra graded after deadline",
+        "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-09T23:58:12.940339Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T23:57:52.966612Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-09T23:57:53.023076400Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/assignments/8/submission",
+      "status": 201,
+      "body": {
+        "id": 3,
+        "originalFileName": "stab08-answer.pdf",
+        "submittedAt": "2026-12-09T23:57:53.086432Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/submissions/3/download",
+      "status": 200,
+      "body": {
+        "bytes": 473172,
+        "sha256": "5875f433cfc2ad45740a62599893834d47e35ed923149885a0c145ac1a7f04b1"
+      },
+      "fileVersion": "e8d5cc54c78480177b128f1f8a8bac4ab85efc4943915f2ac47d007ec66837e6"
+    },
+    {
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 200,
+      "body": {
+        "submissionId": 3,
+        "score": 0,
+        "feedback": "STAB08 zero grade after deadline",
+        "gradedAt": "2026-12-09T23:58:13.042180800Z"
+      },
+      "fileVersion": null
+    }
+  ]
+}

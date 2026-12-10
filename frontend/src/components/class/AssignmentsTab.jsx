@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { assignmentService } from '../../services/assignmentService.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
@@ -39,6 +40,11 @@ function studentStatusLabel(status) {
  * AssignmentsTab — ui-spec §6.7, FE-VIS-03 (mockup 03, 04, 06)
  */
 export default function AssignmentsTab({ classId, isTeacher }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedAssignmentId = searchParams.get('assignmentId')
+  const linkedKey = `${classId}:${linkedAssignmentId}`
+  const [linkedState, setLinkedState] = useState(null)
+  const [linkedRetry, setLinkedRetry] = useState(0)
   const { showToast } = useToast()
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
@@ -74,6 +80,51 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [submitLoading, setSubmitLoading] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [showReplaceConfirm, setShowReplaceConfirm] = useState(false)
+
+  const backToList = () => {
+    editorRequests.current.invalidate()
+    const next = new URLSearchParams(searchParams)
+    next.delete('assignmentId')
+    setSearchParams(next)
+    setView('list')
+  }
+
+  useEffect(() => {
+    if (!linkedAssignmentId) { setLinkedState(null); setView('list'); return }
+    let current = true
+    setLinkedState({ key: linkedKey, loading: true })
+    setView('list')
+    if (!/^[1-9]\d*$/.test(linkedAssignmentId)) {
+      setLinkedState({ key: linkedKey, error: 'This assignment is not available.' })
+      return
+    }
+    const requestId = editorRequests.current.next()
+    assignmentService.readAssignment(linkedAssignmentId).then(async (assignment) => {
+      if (!current) return
+      if (String(assignment.classId) !== String(classId)) {
+        setLinkedState({ key: linkedKey, error: 'This assignment is not available in this class.' })
+        return
+      }
+      if (isTeacher && assignment.status === 'DRAFT') {
+        if (!await loadEditor(assignment.id, requestId) || !current) return
+        setFormError('')
+        setView('editor')
+      } else if (isTeacher) {
+        setSelectedAsId(assignment.id)
+        setView('grading')
+      } else {
+        setSelectedAs(assignment)
+        setSubmissionFile(null)
+        setSubmitError('')
+        setShowReplaceConfirm(false)
+        setView('student-detail')
+      }
+      setLinkedState({ key: linkedKey })
+    }).catch((error) => {
+      if (current) setLinkedState({ key: linkedKey, error: [403, 404].includes(error.status) ? 'This assignment is not available.' : 'Unable to load this assignment.', retry: ![403, 404].includes(error.status) })
+    })
+    return () => { current = false; editorRequests.current.invalidate() }
+  }, [classId, linkedAssignmentId, isTeacher, linkedRetry])
 
   const loadAssignments = async () => {
     try {
@@ -129,7 +180,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   const closeEditor = () => {
     editorRequests.current.invalidate()
-    setView('list')
+    backToList()
   }
 
   const loadEditor = async (id, requestId) => {
@@ -347,12 +398,15 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }
 
   // 1. TEACHER GRADING VIEW (mockup 06)
+  if (linkedAssignmentId && (linkedState?.key !== linkedKey || linkedState.loading)) return <p role="status">Loading assignment...</p>
+  if (linkedAssignmentId && linkedState?.error) return <div><PageHeader title="Assignment unavailable" onBack={backToList} /><p role="alert">{linkedState.error}</p>{linkedState.retry && <button className="btn btn-secondary" onClick={() => setLinkedRetry((n) => n + 1)}>Retry</button>}</div>
+
   if (view === 'grading' && selectedAsId) {
     return (
       <AssignmentSubmissionsView
         assignmentId={selectedAsId}
         onBack={() => {
-          setView('list')
+          backToList()
           setSelectedAsId(null)
           loadAssignments()
         }}
@@ -539,7 +593,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         <PageHeader
           title={selectedAs.title}
           onBack={() => {
-            setView('list')
+            backToList()
             setSelectedAs(null)
           }}
           actions={<StatusBadge status={statusLabel} />}

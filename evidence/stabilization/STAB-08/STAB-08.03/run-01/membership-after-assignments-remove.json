@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-10T00:30:19.742487+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-10T00:30:03.353205Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "DELETE",
+      "path": "/classes/1/members/5",
+      "status": 200,
+      "body": {
+        "message": "Đã xóa thành viên khỏi lớp"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [],
+      "fileVersion": null
+    }
+  ]
+}

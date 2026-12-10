@@ -1,0 +1,25 @@
+Browser tab: 3, Title: "Assignments — LearnClass", URL: "http://127.0.0.1:15191/assignments".
+1 AXWebArea Assignments — LearnClass, URL: 127.0.0.1:15191/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 S1
+			12 text Student
+		13 container
+			14 heading Assignments, Value: 1
+				15 text Assignments
+			16 text Assignments across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-assignments-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 STAB08 Algebra
+					21 STAB08 Biology
+			22 text Loading  assignments ...
+
+The focused UI element is 1 AXWebArea Assignments — LearnClass, URL: 127.0.0.1:15191/assignments

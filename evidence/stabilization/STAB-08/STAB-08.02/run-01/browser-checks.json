@@ -1,0 +1,350 @@
+[
+  {
+    "name": "student-score0-list",
+    "expected": [
+      "Not Submitted",
+      "Submitted",
+      "Graded",
+      "Missing",
+      "0/10",
+      "Algebra graded after deadline"
+    ],
+    "absent": [
+      "Algebra draft assignment",
+      "Other owner assignment"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:09.607Z"
+  },
+  {
+    "name": "student-filter",
+    "expected": [
+      "Biology submitted work",
+      "Biology processing upload"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:19.676Z"
+  },
+  {
+    "name": "student-filter-f5",
+    "expected": [
+      "Biology submitted work",
+      "STAB08 Biology"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:20.513Z"
+  },
+  {
+    "name": "student-exact-submitted",
+    "expected": [
+      "Biology submitted work",
+      "assignmentId=4",
+      "My Submission",
+      "stab08-answer.pdf",
+      "Grade received"
+    ],
+    "absent": [
+      "Algebra to submit"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:39.789Z"
+  },
+  {
+    "name": "student-exact-f5",
+    "expected": [
+      "Biology submitted work",
+      "assignmentId=4",
+      "My Submission"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:40.713Z"
+  },
+  {
+    "name": "wrong-class-assignment",
+    "expected": [
+      "This assignment is not available in this class."
+    ],
+    "absent": [
+      "My Submission",
+      "Biology submitted work"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:41.507Z"
+  },
+  {
+    "name": "student-grade0-detail",
+    "expected": [
+      "Algebra graded after deadline",
+      "0.00",
+      "My Submission",
+      "Grade received"
+    ],
+    "absent": [
+      "Replace File"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:01:58.818Z"
+  },
+  {
+    "name": "student-processing",
+    "expected": [
+      "Biology processing upload",
+      "Processing",
+      "0/10"
+    ],
+    "absent": [
+      "Algebra draft assignment"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:02:37.805Z"
+  },
+  {
+    "name": "student-score8-f5",
+    "expected": [
+      "8/10",
+      "Graded",
+      "Biology processing upload",
+      "Submitted"
+    ],
+    "absent": [
+      "0/10",
+      "Processing"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:00.790Z"
+  },
+  {
+    "name": "student-grade8-detail",
+    "expected": [
+      "8.00",
+      "My Submission",
+      "Algebra graded after deadline"
+    ],
+    "absent": [
+      "0.00",
+      "Replace File"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:01.859Z"
+  },
+  {
+    "name": "student-back-clears-target",
+    "expected": [
+      "Algebra to submit"
+    ],
+    "absent": [
+      "assignmentId=8",
+      "My Submission"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:02.334Z"
+  },
+  {
+    "name": "teacher-a-list",
+    "expected": [
+      "Algebra draft assignment",
+      "Biology submitted work",
+      "Draft",
+      "Published"
+    ],
+    "absent": [
+      "Other owner assignment",
+      "Score"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:25.112Z"
+  },
+  {
+    "name": "teacher-filter",
+    "expected": [
+      "Biology submitted work",
+      "Biology processing upload"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:39.299Z"
+  },
+  {
+    "name": "teacher-filter-f5",
+    "expected": [
+      "Biology submitted work",
+      "STAB08 Biology"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:39.782Z"
+  },
+  {
+    "name": "teacher-published-target",
+    "expected": [
+      "Submissions: Biology submitted work",
+      "assignmentId=4",
+      "stab08-answer.pdf",
+      "STAB08 S1"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:40.913Z"
+  },
+  {
+    "name": "teacher-published-f5",
+    "expected": [
+      "Submissions: Biology submitted work",
+      "assignmentId=4",
+      "stab08-answer.pdf"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-10T00:04:41.369Z"
+  },
+  {
+    "name": "teacher-draft-target",
+    "expected": [
+      "Edit Assignment",
+      "Algebra draft assignment",
+      "assignmentId=1",
+      "Save Draft"
+    ],
+    "absent": [],
+    "result": "FAIL",
+    "at": "2026-12-10T00:04:55.334Z"
+  },
+  {
+    "name": "teacher-draft-target",
+    "expected": [
+      "Edit Assignment",
+      "Algebra draft assignment",
+      "assignmentId=1",
+      "Save Changes"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:27.609Z"
+  },
+  {
+    "name": "teacher-draft-f5",
+    "expected": [
+      "Algebra draft assignment",
+      "assignmentId=1",
+      "Save Changes"
+    ],
+    "absent": [],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:28.557Z"
+  },
+  {
+    "name": "teacher-b-list",
+    "expected": [
+      "Other owner assignment",
+      "Published"
+    ],
+    "absent": [
+      "Algebra to submit",
+      "Biology submitted work",
+      "Algebra draft assignment"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:30.337Z"
+  },
+  {
+    "name": "teacher-b-target",
+    "expected": [
+      "Submissions: Other owner assignment",
+      "assignmentId=7"
+    ],
+    "absent": [
+      "STAB08 S1"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:30.903Z"
+  },
+  {
+    "name": "teacher-b-target-f5",
+    "expected": [
+      "Submissions: Other owner assignment",
+      "assignmentId=7"
+    ],
+    "absent": [
+      "Algebra to submit"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:53.400Z"
+  },
+  {
+    "name": "late-student-list",
+    "expected": [
+      "Algebra missing work",
+      "Not required"
+    ],
+    "absent": [
+      "Algebra draft assignment",
+      "Other owner assignment",
+      "8/10",
+      "0/10"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:55.665Z"
+  },
+  {
+    "name": "late-student-readable-target",
+    "expected": [
+      "Algebra missing work",
+      "Instructions",
+      "assignmentId=6"
+    ],
+    "absent": [
+      "Assignment unavailable",
+      "8.00"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:05:56.415Z"
+  },
+  {
+    "name": "quiz-regression-teacher",
+    "expected": [
+      "Other owner quiz",
+      "Published"
+    ],
+    "absent": [
+      "Algebra live quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:07:53.182Z"
+  },
+  {
+    "name": "quiz-regression-student",
+    "expected": [
+      "Submitted",
+      "0/10",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:07:54.949Z"
+  },
+  {
+    "name": "quiz-regression-filter-f5",
+    "expected": [
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "result": "PASS",
+    "at": "2026-12-10T00:07:56.709Z"
+  }
+]

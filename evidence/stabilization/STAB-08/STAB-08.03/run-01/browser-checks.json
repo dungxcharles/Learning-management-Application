@@ -1,0 +1,544 @@
+[
+  {
+    "name": "quizzes-cold-all",
+    "at": "2026-12-10T00:24:04.564Z",
+    "expected": [
+      "Algebra draft",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "Other owner quiz"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-cached-filter",
+    "at": "2026-12-10T00:24:04.955Z",
+    "expected": [
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-cold-selected",
+    "at": "2026-12-10T00:24:05.907Z",
+    "expected": [
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-cold-all",
+    "at": "2026-12-10T00:24:21.015Z",
+    "expected": [
+      "Algebra draft assignment",
+      "Biology submitted work"
+    ],
+    "absent": [
+      "Other owner assignment"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-cached-filter",
+    "at": "2026-12-10T00:24:21.397Z",
+    "expected": [
+      "Open Biology submitted work"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-cold-selected",
+    "at": "2026-12-10T00:24:22.217Z",
+    "expected": [
+      "Open Biology submitted work"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-partial-error",
+    "at": "2026-12-10T00:24:22.795Z",
+    "expected": [
+      "Partial results.",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "No quizzes found",
+      "Open Algebra"
+    ],
+    "extra": {
+      "failedClassNamed": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-retry-only-failed",
+    "at": "2026-12-10T00:24:44.880Z",
+    "expected": [
+      "Algebra draft",
+      "Biology live quiz"
+    ],
+    "absent": [],
+    "extra": {
+      "noAlert": true,
+      "uniqueRows": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-partial-error",
+    "at": "2026-12-10T00:24:46.040Z",
+    "expected": [
+      "Partial results.",
+      "Biology submitted work"
+    ],
+    "absent": [
+      "No assignments found",
+      "Open Algebra"
+    ],
+    "extra": {
+      "failedClassNamed": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-retry-only-failed",
+    "at": "2026-12-10T00:25:02.600Z",
+    "expected": [
+      "Algebra draft assignment",
+      "Biology submitted work"
+    ],
+    "absent": [],
+    "extra": {
+      "noAlert": true,
+      "uniqueRows": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-class-list-error",
+    "at": "2026-12-10T00:25:03.396Z",
+    "expected": [
+      "Unable to load quizzes.",
+      "Retry"
+    ],
+    "absent": [
+      "No quizzes found",
+      "You have no classes yet.",
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-class-list-retry",
+    "at": "2026-12-10T00:25:03.844Z",
+    "expected": [
+      "Algebra draft",
+      "Biology live quiz"
+    ],
+    "absent": [],
+    "extra": {
+      "noAlert": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-class-list-error",
+    "at": "2026-12-10T00:25:04.637Z",
+    "expected": [
+      "Unable to load assignments.",
+      "Retry"
+    ],
+    "absent": [
+      "No assignments found",
+      "You have no classes yet.",
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-class-list-retry",
+    "at": "2026-12-10T00:25:05.090Z",
+    "expected": [
+      "Algebra draft assignment",
+      "Biology submitted work"
+    ],
+    "absent": [],
+    "extra": {
+      "noAlert": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-loading-distinct",
+    "at": "2026-12-10T00:25:37.987Z",
+    "expected": [
+      "Loading"
+    ],
+    "absent": [
+      "Open Algebra",
+      "Open Biology",
+      "No quizzes found"
+    ],
+    "extra": {
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-filter-b-before-release",
+    "at": "2026-12-10T00:25:57.496Z",
+    "expected": [
+      "Open Biology live quiz",
+      "STAB08 Biology"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-old-response-ignored",
+    "at": "2026-12-10T00:25:57.692Z",
+    "expected": [
+      "Open Biology live quiz",
+      "STAB08 Biology"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-loading-distinct",
+    "at": "2026-12-10T00:25:58.497Z",
+    "expected": [
+      "Loading"
+    ],
+    "absent": [
+      "Open Algebra",
+      "Open Biology",
+      "No assignments found"
+    ],
+    "extra": {
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-filter-b-before-release",
+    "at": "2026-12-10T00:25:58.841Z",
+    "expected": [
+      "Open Biology submitted work"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-old-response-ignored",
+    "at": "2026-12-10T00:25:59.043Z",
+    "expected": [
+      "Open Biology submitted work"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-account-loading",
+    "at": "2026-12-10T00:26:43.793Z",
+    "expected": [
+      "STAB08 S1",
+      "Loading"
+    ],
+    "absent": [
+      "Open Algebra",
+      "0/10"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-new-account-before-release",
+    "at": "2026-12-10T00:26:46.195Z",
+    "expected": [
+      "STAB08 EMPTY",
+      "You have no classes yet."
+    ],
+    "absent": [
+      "STAB08 S1",
+      "Open Algebra",
+      "0/10"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-old-account-response-ignored",
+    "at": "2026-12-10T00:26:46.526Z",
+    "expected": [
+      "STAB08 EMPTY",
+      "You have no classes yet."
+    ],
+    "absent": [
+      "STAB08 S1",
+      "Open Algebra",
+      "0/10"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-zero-classes",
+    "at": "2026-12-10T00:26:47.582Z",
+    "expected": [
+      "You have no classes yet."
+    ],
+    "absent": [
+      "Unable to load",
+      "Open Algebra",
+      "0/10"
+    ],
+    "extra": {
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-zero-classes",
+    "at": "2026-12-10T00:27:02.191Z",
+    "expected": [
+      "You have no classes yet.",
+      "STAB08 EMPTY"
+    ],
+    "absent": [
+      "Unable to load",
+      "Open Algebra",
+      "8/10"
+    ],
+    "extra": {
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-account-loading",
+    "at": "2026-12-10T00:27:04.711Z",
+    "expected": [
+      "STAB08 S1",
+      "Loading"
+    ],
+    "absent": [
+      "Open Algebra",
+      "8/10"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-new-account-before-release",
+    "at": "2026-12-10T00:27:07.946Z",
+    "expected": [
+      "STAB08 TB",
+      "Other owner assignment"
+    ],
+    "absent": [
+      "Open Algebra",
+      "STAB08 S1",
+      "8/10"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-old-account-response-ignored",
+    "at": "2026-12-10T00:27:08.183Z",
+    "expected": [
+      "STAB08 TB",
+      "Other owner assignment"
+    ],
+    "absent": [
+      "Open Algebra",
+      "STAB08 S1",
+      "8/10"
+    ],
+    "extra": {
+      "oneRow": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-seven-classes",
+    "at": "2026-12-10T00:28:02.929Z",
+    "expected": [
+      "STAB08 PERF",
+      "No quizzes found for this selection."
+    ],
+    "absent": [
+      "Unable to load",
+      "You have no classes yet."
+    ],
+    "extra": {
+      "sevenClasses": true,
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-seven-classes",
+    "at": "2026-12-10T00:28:16.615Z",
+    "expected": [
+      "STAB08 PERF",
+      "No assignments found for this selection."
+    ],
+    "absent": [
+      "Unable to load",
+      "You have no classes yet."
+    ],
+    "extra": {
+      "sevenClasses": true,
+      "noError": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-revocation-loading",
+    "at": "2026-12-10T00:29:14.394Z",
+    "expected": [
+      "STAB08 EMPTY",
+      "Loading"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-revoked-resynchronized",
+    "at": "2026-12-10T00:29:32.501Z",
+    "expected": [
+      "Your class access has changed.",
+      "You have no classes yet."
+    ],
+    "absent": [
+      "STAB08 Algebra",
+      "Open Algebra"
+    ],
+    "extra": {
+      "noError": true,
+      "onlyAllClasses": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-revocation-loading",
+    "at": "2026-12-10T00:30:09.994Z",
+    "expected": [
+      "STAB08 EMPTY",
+      "Loading",
+      "classId=1"
+    ],
+    "absent": [
+      "Open Algebra"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-revoked-resynchronized",
+    "at": "2026-12-10T00:30:28.991Z",
+    "expected": [
+      "Your class access has changed.",
+      "You have no classes yet."
+    ],
+    "absent": [
+      "STAB08 Algebra",
+      "Open Algebra",
+      "classId=1"
+    ],
+    "extra": {
+      "noError": true,
+      "onlyAllClasses": true
+    },
+    "result": "PASS"
+  },
+  {
+    "name": "quizzes-student-regression",
+    "at": "2026-12-10T00:31:05.614Z",
+    "expected": [
+      "STAB08 S1",
+      "Submitted",
+      "0/10",
+      "Biology live quiz"
+    ],
+    "absent": [
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "assignments-student-regression",
+    "at": "2026-12-10T00:31:06.779Z",
+    "expected": [
+      "STAB08 S1",
+      "8/10",
+      "Graded",
+      "Submitted",
+      "Missing"
+    ],
+    "absent": [
+      "Algebra draft assignment",
+      "Other owner assignment"
+    ],
+    "extra": {},
+    "result": "PASS"
+  },
+  {
+    "name": "final-direct-runtime",
+    "at": "2026-12-10T00:39:15.299Z",
+    "expected": [
+      "STAB08 S1",
+      "8/10",
+      "Graded",
+      "Submitted"
+    ],
+    "absent": [
+      "Other owner assignment",
+      "Algebra draft assignment"
+    ],
+    "extra": {
+      "noError": true
+    },
+    "result": "PASS"
+  }
+]

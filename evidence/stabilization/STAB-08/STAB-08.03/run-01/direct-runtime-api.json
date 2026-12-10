@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-10T00:42:45.386727+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    }
+  ]
+}

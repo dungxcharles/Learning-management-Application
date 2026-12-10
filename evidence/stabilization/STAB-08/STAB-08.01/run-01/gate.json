@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-10T06:52:20.780981+07:00",
+  "gate": "GATE-STAB-08-01",
+  "status": "Đạt",
+  "browser": "18/18",
+  "api": "17/17",
+  "unit": "4/4",
+  "build": "PASS",
+  "document": "10/10 pages inspected",
+  "next": "STAB-08.02",
+  "approval": "approval.json"
+}

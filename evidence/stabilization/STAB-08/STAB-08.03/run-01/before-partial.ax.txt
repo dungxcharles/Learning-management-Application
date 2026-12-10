@@ -1,0 +1,45 @@
+Browser tab: 3, Title: "Quizzes — LearnClass", URL: "http://127.0.0.1:15191/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: 127.0.0.1:15191/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 TA
+			12 text Teacher
+		13 container
+			14 heading Quizzes, Value: 1
+				15 text Quizzes
+			16 text Quizzes across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 STAB08 Biology
+					21 STAB08 Algebra
+			22 text Partial results. Some classes could not be loaded.
+			23 button Retry
+			24 table
+				25 row
+					26 cell
+						27 text Title
+					28 cell
+						29 text Class
+					30 cell
+						31 text Deadline (GMT+7)
+					32 cell
+						33 text Status
+				34 row
+					35 cell
+						36 link Description: Open Biology live quiz in STAB08 Biology, Value: 127.0.0.1:15191/classes/2/quizzes?quizId=4
+					37 cell
+						38 text STAB08 Biology
+					39 cell
+						40 text 13/12/2026 06:37
+					41 cell
+						42 text Published
+
+The focused UI element is 1 AXWebArea Quizzes — LearnClass, URL: 127.0.0.1:15191/quizzes

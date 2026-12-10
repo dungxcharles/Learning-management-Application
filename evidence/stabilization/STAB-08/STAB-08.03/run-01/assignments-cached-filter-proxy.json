@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-10T00:24:21.068Z",
+    "requestId": 33,
+    "tag": "assignments-cached-filter",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:21.085Z",
+    "requestId": 33,
+    "tag": "assignments-cached-filter",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-10T00:24:21.086Z",
+    "requestId": 33,
+    "tag": "assignments-cached-filter",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 20
+  }
+]

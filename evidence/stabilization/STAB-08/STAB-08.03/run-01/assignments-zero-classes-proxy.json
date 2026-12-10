@@ -1,0 +1,32 @@
+[
+  {
+    "at": "2026-12-10T00:27:01.942Z",
+    "requestId": 77,
+    "tag": "assignments-zero-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:27:01.959Z",
+    "requestId": 77,
+    "tag": "assignments-zero-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-10T00:27:01.960Z",
+    "requestId": 77,
+    "tag": "assignments-zero-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  }
+]

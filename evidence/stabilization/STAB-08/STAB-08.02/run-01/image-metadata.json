@@ -1,0 +1,69 @@
+{
+  "photos": [
+    {
+      "file": "before-teacher.jpg",
+      "width": 937,
+      "height": 800,
+      "sha256": "57fe4503d3adf259009cc7323ac5cc7809981dc340b243da6222de1693e05286"
+    },
+    {
+      "file": "after-teacher.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "e390f0819c4398a2cddff96237185d8d4b37fdae992920c692717dc379aad41b"
+    },
+    {
+      "file": "before.jpg",
+      "width": 937,
+      "height": 800,
+      "sha256": "57fe4503d3adf259009cc7323ac5cc7809981dc340b243da6222de1693e05286"
+    },
+    {
+      "file": "student-score0-list.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "14c02be89e7e8678bc82152a426d011496b7d852abc206a7d6cc7f6b432b9f52"
+    },
+    {
+      "file": "student-processing.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "a802ea79378092ba2c864e8fce0192fa87992b76dd15c081599a950b47393a71"
+    },
+    {
+      "file": "after.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "a775b6f73f503161d19dba37c209892043061931a1b0a6c9c027733323b26bca"
+    },
+    {
+      "file": "student-grade0-detail.jpg",
+      "width": 1090,
+      "height": 789,
+      "sha256": "6a5105cc9dd29bfc51c60116491fd1024de648af0aef144715298e29f81e2f06"
+    },
+    {
+      "file": "teacher-published-target.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "b687e40915f61098071fcbbce11c4171629b1af5824875fdd732af62838d0ca9"
+    },
+    {
+      "file": "teacher-b-list.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "6af4f81eda666491c87950b10946ef74362f40e57ad11971598cfd6a7399b0f1"
+    },
+    {
+      "file": "late-student-list.jpg",
+      "width": 1105,
+      "height": 800,
+      "sha256": "515f6da29b2b30666c2f7eaddebeb4688d17f15cccb7e15119d6b15a9c4ac82d"
+    }
+  ],
+  "requestedViewport": {
+    "width": 1105,
+    "height": 800
+  },
+  "note": "Original bitmap sizes may differ from viewport; preserve originals without cropping or synthetic images."
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "at": "2026-12-10T00:25:58.158Z",
+    "requestId": 62,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:58.178Z",
+    "requestId": 62,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-10T00:25:58.178Z",
+    "requestId": 62,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "response-held",
+    "ruleId": "assignments-filter-race-1796862358112"
+  },
+  {
+    "at": "2026-12-10T00:25:58.539Z",
+    "requestId": 63,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:25:58.559Z",
+    "requestId": 63,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 736,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-10T00:25:58.560Z",
+    "requestId": 63,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 736,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:25:58.905Z",
+    "requestId": 62,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 748
+  },
+  {
+    "at": "2026-12-10T00:25:58.906Z",
+    "requestId": 62,
+    "tag": "assignments-filter-race",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1830,
+    "durationMs": 749
+  }
+]

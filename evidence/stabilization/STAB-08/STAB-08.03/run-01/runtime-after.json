@@ -1,0 +1,12 @@
+{
+  "StartedAt": "2026-12-10T06:36:32.7147424+07:00",
+  "BackendPort": 18091,
+  "FrontendPid": 19912,
+  "DbPort": 5434,
+  "FrontendPort": 15191,
+  "DbName": "learnclass_stab08_20261210",
+  "BackendPid": 8792,
+  "ProxyPid": 21628,
+  "ProxyPort": 19091,
+  "ApiTarget": "http://127.0.0.1:19091"
+}

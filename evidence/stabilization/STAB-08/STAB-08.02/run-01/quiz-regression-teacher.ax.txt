@@ -1,0 +1,42 @@
+Browser tab: 3, Title: "Quizzes — LearnClass", URL: "http://127.0.0.1:15191/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: 127.0.0.1:15191/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 TB
+			12 text Teacher
+		13 container
+			14 heading Quizzes, Value: 1
+				15 text Quizzes
+			16 text Quizzes across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 STAB08 Other owner
+			21 table
+				22 row
+					23 cell
+						24 text Title
+					25 cell
+						26 text Class
+					27 cell
+						28 text Deadline (GMT+7)
+					29 cell
+						30 text Status
+				31 row
+					32 cell
+						33 link Description: Open Other owner quiz in STAB08 Other owner, Value: 127.0.0.1:15191/classes/3/quizzes?quizId=5
+					34 cell
+						35 text STAB08 Other owner
+					36 cell
+						37 text 13/12/2026 06:37
+					38 cell
+						39 text Published
+
+The focused UI element is 8 link Description: Quizzes, URL: 127.0.0.1:15191/quizzes

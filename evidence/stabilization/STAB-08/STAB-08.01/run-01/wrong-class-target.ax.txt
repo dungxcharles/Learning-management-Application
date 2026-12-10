@@ -1,0 +1,29 @@
+Browser tab: 3, Title: "STAB08 Algebra — LearnClass", URL: "http://127.0.0.1:15191/classes/1/quizzes?quizId=4".
+1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/quizzes?quizId=4
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading STAB08 Algebra, Value: 1
+				16 text STAB08 Algebra
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selected, settable, boolean) Quizzes, Value: 1
+				22 tab (selectable, settable, boolean) Assignments, Value: 0
+			23 button Go back
+			24 heading Quiz unavailable, Value: 1
+				25 text Quiz unavailable
+			26 text This quiz is not available in this class.
+
+The focused UI element is 1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/quizzes?quizId=4

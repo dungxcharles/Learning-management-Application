@@ -553,3 +553,32 @@ Người dùng yêu cầu tạo nhánh mới và push. Đã tạo feat/stab07-co
 ## 2026-12-10T03:27:42.469292+07:00 — Đã push nhánh bàn giao STAB-07
 
 GitLab xác nhận nhánh mới origin/feat/stab07-complete đã nhận commit4848f7c (Complete STAB-07 navigation and account menu with verified evidence), upstream đã thiết lập. Gói gồm456 file mã nguồn/tài liệu/evidence, đã quét nội dung text/Word không có secret thử/JWT và đối chiếu102 file nguồn cùng hash bốn Word cuối. Git diff check mã nguồn/tài liệu Đạt; log TXT, snapshot BEFORE và diff gốc giữ nguyên whitespace để bảo toàn bằng chứng. Chỉ ba đường dẫn file tạm còn untracked (Python cache và hai Word lock); không stage/xóa chúng. Không force push hoặc merge; không đổi source/test hay bắt đầu08. Lượt này chỉ cập nhật thông tin bàn giao và được lưu trong commit tài liệu tiếp theo; xác minh hash remote sau push cuối trước trả tên nhánh.
+
+<a id="stab08-step01-20261210"></a>
+## STAB-08.01 — Quizzes toàn cục, 10/12/2026 06:53 GMT+7
+
+- Nhánh codex/stab08-global từ523d42f; người giao việc cho triển khai STAB-08. Phạm vi code: global Quiz/service dùng chung, bộ lọc và deep-link metadata; không sửa backend.
+- Runtime riêng DB learnclass_stab08_20261210 trên Docker5434; backend18091/PID8792, frontend15191/PID3376. Giữ server test tay15190/18090, DB cũ và thay đổi bàn giao local.
+- Kết quả GATE-STAB-08-01 Đạt: 18/18 browser TeacherA/B/Student/late,17/17 API (20 request),4/4 unit mới/build/diff-check. Word10/10 trang đã xem bản cuối. Đủ GLOBAL-01/02 trong phạm vi bước01; chưa nhận AC toàn cục hoặc full NAV01.
+- [Báo cáo](stabilization/STAB-08/STAB-08.01/run-01/report.md), [Word](stabilization/STAB-08/STAB-08.01/run-01/report.docx), [kiểm trang/hash](stabilization/STAB-08/STAB-08.01/run-01/document-validation.json). Có source SHA/snapshot, raw API/AX và ảnh trước–sau.
+- Lỗi setup expected201/API200 đã dừng hỏi, người giao việc đồng ý sửa script và tiếp tục khi kiểm lại đạt. Giữ api-setup-failed.txt/approval.json. Hai quan sát browser lúc Loading/AX diff giữ riêng và kiểm lại sau tải bằng AX đầy đủ; không phải lỗi ứng dụng được chứng minh.
+- Tổng34/59 GATE,10/20AC. Next action: gửi báo cáo/ảnh08.01 rồi thực hiện08.02. Không commit/push.
+
+<a id="stab08-step02-20261210"></a>
+## STAB-08.02 — Assignments toàn cục, 10/12/2026 07:12 GMT+7
+
+- Nhánh codex/stab08-global, nền523d42f; nối Assignments và query assignmentId, giữ backend/quyền/Deadline/fileVersion. Runtime riêng15191/18091 và DB learnclass_stab08_20261210; giữ app test tay15190/18090.
+- GATE-STAB-08-02 Đạt: 26/26 browser cuối (gồm3 hồi quy Quiz),16/16 API điểm0 +16/16 điểm8,5/5 unit/build cuối. Processing tạo từ upload thật chờ đúng row trong DB thử; ảnh đã chụp, giải phóng xong upload201→Submitted. Không sửa submittedAt hoặc giả trạng thái.
+- [Báo cáo](stabilization/STAB-08/STAB-08.02/run-01/report.md), [Word12trang](stabilization/STAB-08/STAB-08.02/run-01/report.docx), [kiểm trang/hash](stabilization/STAB-08/STAB-08.02/run-01/document-validation.json). Có snapshot source/setup, raw API/AX và ảnh trước–sau.
+- Giữ lỗi setup chấm sớm400/rút ngắn hạn409. Người giao việc duyệt tạo bài mới hạn ngắn từ đầu; đã nộp trước hạn và chấm sau hạn thực. Một probe phụ nhầm Save Draft ở form sửa giữ trong lịch sử; form đúng Save Changes, kiểm target/title/F5 cuối đạt, không sửa UI/AC theo probe.
+- Tổng35/59 GATE,10/20AC. Next action: bàn giao Word/ảnh rồi kiểm08.03. Không commit/push.
+
+<a id="stab08-step03-20261210"></a>
+## STAB-08.03 — Lỗi tải, race và request, 10/12/2026 07:47 GMT+7
+
+- Nhánh codex/stab08-global từ523d42f. Hoàn tất bước08.03 theo GLOBAL-05; người giao việc yêu cầu push rồi dừng, không làm08.04.
+- Sửa tên lớp lỗi/Retry,403 đồng bộ classes và bỏ filter mất quyền, từ chối payload sai class; service global chỉ API thật, mock của prototype cũ tách riêng. Backend/dependency/schema không đổi.
+- GATE Đạt: 37/37 browser,20/20 phép đo (62 GET nghiệp vụ),7/7 overview +9/9 Auth/build/diff-check. Kiểm0/2/7lớp, lỗi classes/lỗi một lớp, Retry đúng phần lỗi, response thật giữ rồi đổi filter/account,403 từ join/remove thực và dữ liệu Student0/8 sau thay service. C7 quan sát max4 request tài nguyên đồng thời; không nhận QA-02 từ lớp rỗng/local proxy.
+- [Báo cáo](stabilization/STAB-08/STAB-08.03/run-01/report.md), [Word14trang](stabilization/STAB-08/STAB-08.03/run-01/report.docx), [kiểm trang/hash](stabilization/STAB-08/STAB-08.03/run-01/document-validation.json). Có đủ ảnh/AX trước–sau, log gốc, ma trận request và source ZIP/SHA/Git blob.
+- Tắt proxy19091/PID21628, frontend15191/PID2488 về18091/PID8792; browser vàHTTP/API trực tiếp đạt. Giữ test tay15190/PID18256,18090/PID15084 và Docker5434/dữ liệu hiện có. Không còn response giữ/worker khóa dữ liệu.
+- Tổng36/59 GATE,10/20AC, STAB-08 đạt3/4. Next action: gửi report/Word/ảnh, commit/push và xác minh GitLab rồi dừng. 08.04 chưa chạy; AC toàn task và NAV01 toàn luồng chưa chốt. Khi được giao04, đọc lại source/evidence03 và kiểm route/F5/luồng trong lớp, quyền/Deadline/đáp án và Quiz/Progress/build/responsive theo plan.

@@ -1,0 +1,112 @@
+[
+  {
+    "at": "2026-12-10T00:30:09.748Z",
+    "requestId": 118,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:30:09.770Z",
+    "requestId": 118,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:30:09.771Z",
+    "requestId": 118,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-10T00:30:09.794Z",
+    "requestId": 119,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:30:09.794Z",
+    "requestId": 119,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "request-held",
+    "ruleId": "assignments-revoked-after-1796862609216"
+  },
+  {
+    "at": "2026-12-10T00:30:28.517Z",
+    "requestId": 119,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "request-held",
+    "clientClosed": false,
+    "durationMs": 18725
+  },
+  {
+    "at": "2026-12-10T00:30:28.542Z",
+    "requestId": 119,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 171,
+    "durationMs": 18750
+  },
+  {
+    "at": "2026-12-10T00:30:28.544Z",
+    "requestId": 119,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 403,
+    "bytes": 171,
+    "durationMs": 18752
+  },
+  {
+    "at": "2026-12-10T00:30:28.576Z",
+    "requestId": 120,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:30:28.595Z",
+    "requestId": 120,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-10T00:30:28.596Z",
+    "requestId": 120,
+    "tag": "assignments-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  }
+]

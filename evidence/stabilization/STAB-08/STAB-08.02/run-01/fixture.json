@@ -1,0 +1,134 @@
+{
+  "assignments": {
+    "draft": {
+      "id": 1,
+      "classId": 1,
+      "title": "Algebra draft assignment",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "DRAFT",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.413388100Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.430179900Z"
+    },
+    "todo": {
+      "id": 2,
+      "classId": 1,
+      "title": "Algebra to submit",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.502303Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.565791600Z"
+    },
+    "processing": {
+      "id": 3,
+      "classId": 2,
+      "title": "Biology processing upload",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.623684Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.660904900Z"
+    },
+    "submitted": {
+      "id": 4,
+      "classId": 2,
+      "title": "Biology submitted work",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.700687Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.737223500Z"
+    },
+    "graded": {
+      "id": 5,
+      "classId": 1,
+      "title": "Algebra graded work",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.796245Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.839573400Z"
+    },
+    "missing": {
+      "id": 6,
+      "classId": 1,
+      "title": "Algebra missing work",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.885444Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:37.918005700Z"
+    },
+    "other": {
+      "id": 7,
+      "classId": 3,
+      "title": "Other owner assignment",
+      "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:54:37.317098Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:54:37.961439Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:54:38.028163400Z"
+    },
+    "graded_short": {
+      "id": 8,
+      "classId": 1,
+      "title": "Algebra graded after deadline",
+      "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-09T23:58:12.940339Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T23:57:52.966612Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-09T23:57:53.023076400Z"
+    }
+  },
+  "submissions": {
+    "graded_short": {
+      "id": 3,
+      "originalFileName": "stab08-answer.pdf",
+      "submittedAt": "2026-12-09T23:57:53.086432Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  },
+  "grade": {
+    "submissionId": 3,
+    "score": 0,
+    "feedback": "STAB08 zero grade after deadline",
+    "gradedAt": "2026-12-09T23:58:13.042180800Z"
+  },
+  "controlledSql": "UPDATE assignment SET deadline=now()-interval '1 day' WHERE id=6;",
+  "note": "User approved new short-deadline fixture; existing assignments untouched. New submission via API before deadline; grade after actual deadline. No submission timestamps changed."
+}

@@ -1,0 +1,533 @@
+{
+  "at": "2026-12-10T00:03:04.031072+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/submissions/3/download",
+      "status": 200,
+      "body": {
+        "bytes": 473172,
+        "sha256": "5875f433cfc2ad45740a62599893834d47e35ed923149885a0c145ac1a7f04b1"
+      },
+      "fileVersion": "e8d5cc54c78480177b128f1f8a8bac4ab85efc4943915f2ac47d007ec66837e6"
+    },
+    {
+      "method": "PUT",
+      "path": "/submissions/3/grade",
+      "status": 200,
+      "body": {
+        "submissionId": 3,
+        "score": 8,
+        "feedback": "STAB08 grade update",
+        "gradedAt": "2026-12-10T00:03:03.577207800Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "K1KKR5",
+          "createdAt": "2026-12-09T23:37:10.749464Z"
+        },
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "6D6439",
+          "createdAt": "2026-12-09T23:37:10.568388Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology submitted work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.700687Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.644364200Z"
+        },
+        {
+          "id": 3,
+          "classId": 2,
+          "title": "Biology processing upload",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.623684Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.644364200Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 8,
+          "classId": 1,
+          "title": "Algebra graded after deadline",
+          "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-09T23:58:12.940339Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:57:52.966612Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.659494400Z"
+        },
+        {
+          "id": 6,
+          "classId": 1,
+          "title": "Algebra missing work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-08T23:58:13.304259Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.885444Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.659494400Z"
+        },
+        {
+          "id": 5,
+          "classId": 1,
+          "title": "Algebra graded work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.796245Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.659494400Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra to submit",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.502303Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.659494400Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "Algebra draft assignment",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "DRAFT",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.413388Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.659494400Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "name": "STAB08 Other owner",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "JFRSJG",
+          "createdAt": "2026-12-09T23:37:10.880983Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/3/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 7,
+          "classId": 3,
+          "title": "Other owner assignment",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.961439Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.722794100Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-06T23:37:12.693256Z"
+        },
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.749464Z",
+          "joinedAt": "2026-12-06T23:37:12.693256Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 8,
+          "classId": 1,
+          "title": "Algebra graded after deadline",
+          "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-09T23:58:12.940339Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:57:52.966612Z",
+          "studentStatus": "GRADED",
+          "ownSubmission": {
+            "id": 3,
+            "originalFileName": "stab08-answer.pdf",
+            "submittedAt": "2026-12-09T23:57:53.086432Z",
+            "score": 8.0,
+            "feedback": "STAB08 grade update",
+            "gradedAt": "2026-12-10T00:03:03.577208Z"
+          },
+          "serverTime": "2026-12-10T00:03:03.788602800Z"
+        },
+        {
+          "id": 6,
+          "classId": 1,
+          "title": "Algebra missing work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-08T23:58:13.304259Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.885444Z",
+          "studentStatus": "MISSING",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.792003800Z"
+        },
+        {
+          "id": 5,
+          "classId": 1,
+          "title": "Algebra graded work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.796245Z",
+          "studentStatus": "SUBMITTED",
+          "ownSubmission": {
+            "id": 2,
+            "originalFileName": "stab08-answer.pdf",
+            "submittedAt": "2026-12-09T23:54:38.203666Z",
+            "score": null,
+            "feedback": null,
+            "gradedAt": null
+          },
+          "serverTime": "2026-12-10T00:03:03.795476200Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra to submit",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.502303Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.799010500Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology submitted work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.700687Z",
+          "studentStatus": "SUBMITTED",
+          "ownSubmission": {
+            "id": 1,
+            "originalFileName": "stab08-answer.pdf",
+            "submittedAt": "2026-12-09T23:54:38.092507Z",
+            "score": null,
+            "feedback": null,
+            "gradedAt": null
+          },
+          "serverTime": "2026-12-10T00:03:03.837339200Z"
+        },
+        {
+          "id": 3,
+          "classId": 2,
+          "title": "Biology processing upload",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.623684Z",
+          "studentStatus": "SUBMITTED",
+          "ownSubmission": {
+            "id": 4,
+            "originalFileName": "stab08-answer.pdf",
+            "submittedAt": "2026-12-10T00:02:25.188402Z",
+            "score": null,
+            "feedback": null,
+            "gradedAt": null
+          },
+          "serverTime": "2026-12-10T00:03:03.841392800Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.749464Z",
+          "joinedAt": "2026-12-09T23:37:10.830057Z"
+        },
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-09T23:37:10.715494Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology submitted work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.700687Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.913469700Z"
+        },
+        {
+          "id": 3,
+          "classId": 2,
+          "title": "Biology processing upload",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.623684Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.916895600Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "status": 200,
+      "body": [
+        {
+          "id": 8,
+          "classId": 1,
+          "title": "Algebra graded after deadline",
+          "instructions": "Upload your PDF answer. STAB08 short deadline fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-09T23:58:12.940339Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:57:52.966612Z",
+          "studentStatus": "MISSING",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.954998200Z"
+        },
+        {
+          "id": 6,
+          "classId": 1,
+          "title": "Algebra missing work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-08T23:58:13.304259Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.885444Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.958262600Z"
+        },
+        {
+          "id": 5,
+          "classId": 1,
+          "title": "Algebra graded work",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.796245Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.960400500Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra to submit",
+          "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:54:37.317098Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-09T23:54:37.502303Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T00:03:03.963159500Z"
+        }
+      ],
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/assignments/1",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-10T00:03:03.999257900Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy bài tập",
+        "fieldErrors": null
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/assignments/7",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T00:03:04.029932700Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem bài tập này",
+        "fieldErrors": null
+      },
+      "fileVersion": null
+    }
+  ]
+}

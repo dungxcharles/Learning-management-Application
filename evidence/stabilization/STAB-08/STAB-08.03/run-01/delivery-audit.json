@@ -1,0 +1,8 @@
+{
+  "candidateFiles": 277,
+  "archiveMembersInspected": 136,
+  "privateCredentialValuesFound": 0,
+  "hitPaths": [],
+  "sourceFingerprintMatch": true,
+  "note": "Checks intended Git changes including DOCX/ZIP members against known private fixture passwords/tokens and JWT patterns; reports no credential values."
+}

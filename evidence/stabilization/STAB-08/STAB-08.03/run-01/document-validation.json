@@ -1,0 +1,83 @@
+{
+  "validatedAt": "2026-12-10T07:48:28.567595+07:00",
+  "docxSha256": "04ec69c575e1248bb83a155ecbd9330a9ccb974da805b0dde1411d86030031f4",
+  "pdfSha256": "1cf0568bea0b79da962b3421da65c8429ac0f7464a38df6805061a9abc73de22",
+  "pageCount": 14,
+  "pagesInspected": 14,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "1391d86e1b7c4a19c4d78c721ca54105ae79fafcdaa4af76d918cd3717d17870",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 2,
+      "sha256": "f513ff2bb95a63ec6c8581e821b0fe8f0faf043d00f0bd22b1db877019b0b4fc",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 3,
+      "sha256": "454e21783df324fd232696745782b802cced0d2cb88ab8c72883b3c97487adaf",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 4,
+      "sha256": "a4ae2be43341c2e9a61426f1294b90822b09305d6ddee6f07a9fc5d24b6a6a7f",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 5,
+      "sha256": "5f5f3a7f187e90182ce838b00d4bbfc897d19378bf78579049e3dfe37cef0b7b",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 6,
+      "sha256": "2d702a5f2225f8e45de28802602f348b55f81b0e54053e1f10da6258f72b4fc6",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 7,
+      "sha256": "b8b08452265efede7aa0ab21f1b42ae2855bc39006284b0952ea24b12106b049",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 8,
+      "sha256": "81f1e6b04feb5372a54fb79aa95564219b85c344f72466ccf4208fc0a6b8e249",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 9,
+      "sha256": "8642c415c3fe7bb1c612d35b396af9c0f9d1f3404decb74a2b5a36465060c813",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 10,
+      "sha256": "78cf4b8f993e90b2fb02b54256b885c7f4cdf33efc9e9cae0c263080b2285023",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 11,
+      "sha256": "46920f18a02f27e7a5d492f532d10bd0ca77389b7c03ddd3397df957bdf257eb",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 12,
+      "sha256": "d1775d05e11506cab646e9e8e6aac77cfcfdc87ebb291fcd59ff8d68009df23a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 13,
+      "sha256": "43b4009cce0f724bc0c2ca0911250fb58938ea5724c039aeaf738db174fe74c3",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    },
+    {
+      "page": 14,
+      "sha256": "1758c6c26e6a45c2e083c6493c2d5c50f93984cc928f470b217acd40b5754038",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được, không tràn/chồng/mất glyph"
+    }
+  ],
+  "renderer": "LibreOffice headless image pinned a38a3414a8b22b78eb8f912a6160907907a6c9fd66db0bd2c0295089b469d33a; no network/read-only input/fonts, Poppler bundled110DPI",
+  "nativeDesktop": false,
+  "originalPhotosEmbedded": true,
+  "result": "Đạt chất lượng báo cáo; kết quả GATE theo report.md"
+}

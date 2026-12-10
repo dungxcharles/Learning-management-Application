@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-10T00:02:44.292950+00:00",
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/assignments/3",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 2,
+        "title": "Biology processing upload",
+        "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-12T23:54:37.317098Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T23:54:37.623684Z",
+        "studentStatus": "PROCESSING",
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T00:02:25.209943200Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "GET",
+      "path": "/assignments/3",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 2,
+        "title": "Biology processing upload",
+        "instructions": "Upload your PDF answer. STAB08 acceptance fixture.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-12T23:54:37.317098Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T23:54:37.623684Z",
+        "studentStatus": "SUBMITTED",
+        "ownSubmission": {
+          "id": 4,
+          "originalFileName": "stab08-answer.pdf",
+          "submittedAt": "2026-12-10T00:02:25.188402Z",
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        },
+        "serverTime": "2026-12-10T00:02:44.288835700Z"
+      },
+      "fileVersion": null
+    }
+  ]
+}

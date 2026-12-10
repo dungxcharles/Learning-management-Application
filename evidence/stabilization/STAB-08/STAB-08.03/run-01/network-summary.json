@@ -1,0 +1,51 @@
+{
+  "cases": 20,
+  "passed": 20,
+  "totalMeasuredBusinessGets": 62,
+  "pendingHeldResponses": 0,
+  "performance": [
+    {
+      "tag": "quizzes-seven-classes",
+      "classes": 7,
+      "condition": "Cold All classes:1+C=8;empty only after7 successful calls",
+      "expected": 8,
+      "actual": 8,
+      "paths": [
+        "/api/v1/classes",
+        "/api/v1/classes/10/quizzes",
+        "/api/v1/classes/9/quizzes",
+        "/api/v1/classes/8/quizzes",
+        "/api/v1/classes/7/quizzes",
+        "/api/v1/classes/6/quizzes",
+        "/api/v1/classes/5/quizzes",
+        "/api/v1/classes/4/quizzes"
+      ],
+      "result": "PASS",
+      "observedPeakResourceRequests": 4,
+      "firstReceived": "2026-12-10T00:28:02.515Z",
+      "lastCompleted": "2026-12-10T00:28:02.639Z"
+    },
+    {
+      "tag": "assignments-seven-classes",
+      "classes": 7,
+      "condition": "Cold All classes:1+C=8",
+      "expected": 8,
+      "actual": 8,
+      "paths": [
+        "/api/v1/classes",
+        "/api/v1/classes/10/assignments",
+        "/api/v1/classes/9/assignments",
+        "/api/v1/classes/8/assignments",
+        "/api/v1/classes/7/assignments",
+        "/api/v1/classes/6/assignments",
+        "/api/v1/classes/5/assignments",
+        "/api/v1/classes/4/assignments"
+      ],
+      "result": "PASS",
+      "observedPeakResourceRequests": 4,
+      "firstReceived": "2026-12-10T00:28:15.930Z",
+      "lastCompleted": "2026-12-10T00:28:16.151Z"
+    }
+  ],
+  "note": "Counts are business GETs observed at isolated proxy; excludes auth/bootstrap. Not QA-02 certification or browser paint timing."
+}

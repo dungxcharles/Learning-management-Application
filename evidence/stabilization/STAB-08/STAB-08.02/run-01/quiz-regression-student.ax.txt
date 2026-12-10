@@ -1,0 +1,69 @@
+Browser tab: 3, Title: "Quizzes — LearnClass", URL: "http://127.0.0.1:15191/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: 127.0.0.1:15191/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 S1
+			12 text Student
+		13 container
+			14 heading Quizzes, Value: 1
+				15 text Quizzes
+			16 text Quizzes across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 STAB08 Algebra
+					21 STAB08 Biology
+			22 table
+				23 row
+					24 cell
+						25 text Title
+					26 cell
+						27 text Class
+					28 cell
+						29 text Deadline (GMT+7)
+					30 cell
+						31 text Status
+					32 cell
+						33 text Score
+				34 row
+					35 cell
+						36 link Description: Open Algebra closed quiz in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/quizzes?quizId=3
+					37 cell
+						38 text STAB08 Algebra
+					39 cell
+						40 text 09/12/2026 06:37
+					41 cell
+						42 text Expired
+					43 cell
+						44 text —
+				45 row
+					46 cell
+						47 link Description: Open Algebra live quiz in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/quizzes?quizId=2
+					48 cell
+						49 text STAB08 Algebra
+					50 cell
+						51 text 13/12/2026 06:37
+					52 cell
+						53 text Submitted
+					54 cell
+						55 text 0/10
+				56 row
+					57 cell
+						58 link Description: Open Biology live quiz in STAB08 Biology, Value: 127.0.0.1:15191/classes/2/quizzes?quizId=4
+					59 cell
+						60 text STAB08 Biology
+					61 cell
+						62 text 13/12/2026 06:37
+					63 cell
+						64 text Not Started
+					65 cell
+						66 text —
+
+The focused UI element is 8 link Description: Quizzes, URL: 127.0.0.1:15191/quizzes

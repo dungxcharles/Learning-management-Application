@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-10T00:02:44.234070+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/assignments/3/submission",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "originalFileName": "stab08-answer.pdf",
+        "submittedAt": "2026-12-10T00:02:25.188402Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      },
+      "fileVersion": null
+    }
+  ]
+}

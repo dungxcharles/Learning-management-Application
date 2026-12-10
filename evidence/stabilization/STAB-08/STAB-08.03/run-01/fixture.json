@@ -1,0 +1,77 @@
+{
+  "performanceAccount": {
+    "id": 6,
+    "username": "stab08_perf_1210",
+    "displayName": "STAB08 PERF",
+    "role": "TEACHER",
+    "tokenVersion": 1,
+    "createdAt": "2026-12-10T00:15:35.955201Z"
+  },
+  "classes": [
+    {
+      "id": 4,
+      "name": "STAB08 Performance 1",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "3A6D91",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.297803200Z"
+    },
+    {
+      "id": 5,
+      "name": "STAB08 Performance 2",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "76TX5X",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.354679200Z"
+    },
+    {
+      "id": 6,
+      "name": "STAB08 Performance 3",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "ZX0G3S",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.407968Z"
+    },
+    {
+      "id": 7,
+      "name": "STAB08 Performance 4",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "SXWM0R",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.444601300Z"
+    },
+    {
+      "id": 8,
+      "name": "STAB08 Performance 5",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "1GRSVI",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.476225500Z"
+    },
+    {
+      "id": 9,
+      "name": "STAB08 Performance 6",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "7VGKMV",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.500492Z"
+    },
+    {
+      "id": 10,
+      "name": "STAB08 Performance 7",
+      "description": "Isolated request/concurrency acceptance fixture",
+      "joinCode": "XQ3MJ7",
+      "teacherId": 6,
+      "createdAt": "2026-12-10T00:15:36.543374500Z"
+    }
+  ],
+  "zeroClassAccount": {
+    "id": 5,
+    "username": "stab08_empty_1210",
+    "displayName": "STAB08 EMPTY",
+    "role": "STUDENT",
+    "tokenVersion": 1,
+    "createdAt": "2026-12-09T23:37:10.247849Z"
+  },
+  "note": "New synthetic Teacher owns7 empty classes; existing A/B/Student fixtures unchanged."
+}

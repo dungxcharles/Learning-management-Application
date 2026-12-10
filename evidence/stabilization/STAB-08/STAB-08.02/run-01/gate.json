@@ -1,0 +1,12 @@
+{
+  "at": "2026-12-10T07:11:17.177445+07:00",
+  "gate": "GATE-STAB-08-02",
+  "status": "Đạt",
+  "browser": "26/26 final; original probe history preserved",
+  "api": "16/16 grade0 + 16/16 grade8",
+  "processing": "Actual upload PROCESSING→SUBMITTED",
+  "unit": "5/5",
+  "build": "PASS",
+  "document": "12/12 pages inspected",
+  "next": "STAB-08.03"
+}

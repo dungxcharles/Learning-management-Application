@@ -1,0 +1,124 @@
+{
+  "at": "2026-12-10T00:15:36.551597+00:00",
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "status": 201,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "status": 200,
+      "body": null,
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "name": "STAB08 Performance 1",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "3A6D91",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.297803200Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 5,
+        "name": "STAB08 Performance 2",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "76TX5X",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.354679200Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "name": "STAB08 Performance 3",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "ZX0G3S",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.407968Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "name": "STAB08 Performance 4",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "SXWM0R",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.444601300Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 8,
+        "name": "STAB08 Performance 5",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "1GRSVI",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.476225500Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 9,
+        "name": "STAB08 Performance 6",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "7VGKMV",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.500492Z"
+      },
+      "fileVersion": null
+    },
+    {
+      "method": "POST",
+      "path": "/classes",
+      "status": 201,
+      "body": {
+        "id": 10,
+        "name": "STAB08 Performance 7",
+        "description": "Isolated request/concurrency acceptance fixture",
+        "joinCode": "XQ3MJ7",
+        "teacherId": 6,
+        "createdAt": "2026-12-10T00:15:36.543374500Z"
+      },
+      "fileVersion": null
+    }
+  ]
+}

@@ -1,0 +1,570 @@
+{
+  "at": "2026-12-10T06:44:49.619330+07:00",
+  "checks": [
+    {
+      "name": "ta authorized classes",
+      "result": "PASS"
+    },
+    {
+      "name": "ta exact resource set",
+      "result": "PASS"
+    },
+    {
+      "name": "tb authorized classes",
+      "result": "PASS"
+    },
+    {
+      "name": "tb exact resource set",
+      "result": "PASS"
+    },
+    {
+      "name": "s1 authorized classes",
+      "result": "PASS"
+    },
+    {
+      "name": "s1 exact resource set",
+      "result": "PASS"
+    },
+    {
+      "name": "s1 no answer metadata",
+      "result": "PASS"
+    },
+    {
+      "name": "s1 no Draft",
+      "result": "PASS"
+    },
+    {
+      "name": "late authorized classes",
+      "result": "PASS"
+    },
+    {
+      "name": "late exact resource set",
+      "result": "PASS"
+    },
+    {
+      "name": "late no answer metadata",
+      "result": "PASS"
+    },
+    {
+      "name": "late no Draft",
+      "result": "PASS"
+    },
+    {
+      "name": "empty authorized classes",
+      "result": "PASS"
+    },
+    {
+      "name": "empty exact resource set",
+      "result": "PASS"
+    },
+    {
+      "name": "submitted zero distinct null",
+      "result": "PASS"
+    },
+    {
+      "name": "answer details remain locked",
+      "result": "PASS"
+    },
+    {
+      "name": "forbidden direct targets rejected",
+      "result": "PASS"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/quizzes/2",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "Algebra live quiz",
+        "description": "STAB08 real API fixture",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-12T23:37:10.891980Z",
+        "timeLimit": 20,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": "IN_PROGRESS",
+        "attemptId": 1,
+        "score": null,
+        "effectiveEndTime": "2026-12-10T00:03:31.963085Z",
+        "serverTime": "2026-12-09T23:44:48.485023300Z",
+        "createdAt": "2026-12-09T23:37:11.031823Z"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/quizzes/2/attempts",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "quizId": 2,
+        "studentId": 3,
+        "quizTitle": "Algebra live quiz",
+        "status": "IN_PROGRESS",
+        "startTime": "2026-12-09T23:43:31.963085Z",
+        "effectiveEndTime": "2026-12-10T00:03:31.963085Z",
+        "submitTime": null,
+        "serverTime": "2026-12-09T23:44:48.538108Z",
+        "score": null,
+        "questions": [
+          {
+            "id": 1,
+            "content": "Choose the number two.",
+            "options": [
+              {
+                "id": 1,
+                "content": "1"
+              },
+              {
+                "id": 2,
+                "content": "2"
+              },
+              {
+                "id": 3,
+                "content": "3"
+              },
+              {
+                "id": 4,
+                "content": "4"
+              }
+            ]
+          }
+        ],
+        "savedAnswers": {}
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/attempts/1/submit",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 2,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-09T23:44:48.621813Z",
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "score": 0.0
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "K1KKR5",
+          "createdAt": "2026-12-09T23:37:10.749464Z"
+        },
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "6D6439",
+          "createdAt": "2026-12-09T23:37:10.568388Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": null,
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:48.749432200Z",
+          "createdAt": "2026-12-09T23:37:11.522442Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "classId": 1,
+          "title": "Algebra closed quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-08T23:37:12.702337Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": null,
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:48.819457300Z",
+          "createdAt": "2026-12-09T23:37:11.303501Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 1,
+          "isLocked": true,
+          "studentStatus": null,
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:48.819457300Z",
+          "createdAt": "2026-12-09T23:37:11.031823Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "Algebra draft",
+          "description": "STAB08 real API fixture",
+          "status": "DRAFT",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 0,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": null,
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:48.819457300Z",
+          "createdAt": "2026-12-09T23:37:10.967083Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "name": "STAB08 Other owner",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "joinCode": "JFRSJG",
+          "createdAt": "2026-12-09T23:37:10.880983Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/3/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 5,
+          "classId": 3,
+          "title": "Other owner quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": null,
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:48.904415Z",
+          "createdAt": "2026-12-09T23:37:12.048611Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-06T23:37:12.693256Z"
+        },
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.749464Z",
+          "joinedAt": "2026-12-06T23:37:12.693256Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "classId": 1,
+          "title": "Algebra closed quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-08T23:37:12.702337Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": "EXPIRED",
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:49.025244100Z",
+          "createdAt": "2026-12-09T23:37:11.303501Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": "SUBMITTED",
+          "attemptId": 1,
+          "score": 0.0,
+          "effectiveEndTime": "2026-12-10T00:03:31.963085Z",
+          "serverTime": "2026-12-09T23:44:49.025244100Z",
+          "createdAt": "2026-12-09T23:37:11.031823Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": "NOT_STARTED",
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:49.083260300Z",
+          "createdAt": "2026-12-09T23:37:11.522442Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "name": "STAB08 Biology",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.749464Z",
+          "joinedAt": "2026-12-09T23:37:10.830057Z"
+        },
+        {
+          "id": 1,
+          "name": "STAB08 Algebra",
+          "description": "Isolated STAB-08 acceptance fixture",
+          "createdAt": "2026-12-09T23:37:10.568388Z",
+          "joinedAt": "2026-12-09T23:37:10.715494Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/2/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 2,
+          "title": "Biology live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": "NOT_STARTED",
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:49.195300100Z",
+          "createdAt": "2026-12-09T23:37:11.522442Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes/1/quizzes",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "Algebra live quiz",
+          "description": "STAB08 real API fixture",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-12T23:37:10.891980Z",
+          "timeLimit": 20,
+          "shuffleQuestions": false,
+          "shuffleOptions": false,
+          "questionCount": 1,
+          "attemptCount": 0,
+          "isLocked": false,
+          "studentStatus": "NOT_STARTED",
+          "attemptId": null,
+          "score": null,
+          "effectiveEndTime": null,
+          "serverTime": "2026-12-09T23:44:49.262477600Z",
+          "createdAt": "2026-12-09T23:37:11.031823Z"
+        }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/classes",
+      "status": 200,
+      "body": []
+    },
+    {
+      "method": "GET",
+      "path": "/quizzes/2",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "Algebra live quiz",
+        "description": "STAB08 real API fixture",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-12T23:37:10.891980Z",
+        "timeLimit": 20,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": "SUBMITTED",
+        "attemptId": 1,
+        "score": 0.0,
+        "effectiveEndTime": "2026-12-10T00:03:31.963085Z",
+        "serverTime": "2026-12-09T23:44:49.351978100Z",
+        "createdAt": "2026-12-09T23:37:11.031823Z"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/attempts/1",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 2,
+        "quizTitle": "Algebra live quiz",
+        "studentId": 3,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-09T23:43:31.963085Z",
+        "submitTime": "2026-12-09T23:44:48.621813Z",
+        "deadline": "2026-12-12T23:37:10.891980Z",
+        "unlockTime": "2026-12-12T23:37:15.891980Z",
+        "serverTime": "2026-12-09T23:44:49.426876Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": false
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/quizzes/1",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-09T23:44:49.527596200Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy Quiz",
+        "fieldErrors": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/quizzes/3",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-09T23:44:49.588756100Z",
+        "status": 403,
+        "errorCode": "QUIZ_NOT_ELIGIBLE",
+        "message": "Bạn tham gia lớp sau hạn nộp của Quiz này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/classes/3/quizzes",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-09T23:44:49.616631500Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem danh sách Quiz của lớp này",
+        "fieldErrors": null
+      }
+    }
+  ]
+}

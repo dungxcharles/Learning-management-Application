@@ -1,0 +1,1 @@
+New short-deadline fixture: real publish/upload before deadline, grade0 after deadline; existing rows preserved.

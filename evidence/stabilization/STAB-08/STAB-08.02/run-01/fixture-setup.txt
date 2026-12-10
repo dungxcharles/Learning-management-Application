@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "F:\SE Project\learning-management-application\logs\stab08-20261210\finish_assignment_fixture.py", line 25, in <module>
+    item,_=call('PUT',f"/assignments/{item['id']}",{'title':item['title'],'instructions':item['instructions'],'deadline':deadline.isoformat()},multipart=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\SE Project\learning-management-application\logs\stab08-20261210\finish_assignment_fixture.py", line 15, in call
+    assert status==expected,(path,status,result)
+           ^^^^^^^^^^^^^^^^
+AssertionError: ('/assignments/5', 409, {'timestamp': '2026-12-09T23:55:57.858642900Z', 'status': 409, 'errorCode': 'ASSIGNMENT_DEADLINE_SHORTENED', 'message': 'Không thể rút ngắn hạn khi đã có bài nộp', 'fieldErrors': None})

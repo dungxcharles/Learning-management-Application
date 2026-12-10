@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-10T07:09:44.373614+07:00",
+  "branch": "codex/stab08-global",
+  "base": "523d42f",
+  "files": {
+    "frontend/src/routes.jsx": "58e8be3d7eb5a9df7a3140f67879094c892a7824cd3a43baecc6f97b6faf4808",
+    "frontend/src/components/GlobalResourcesPage.jsx": "62b551b02a34828cb9a52f0c32bf44b281915a22c5d1f58113684ac6b36d6121",
+    "frontend/src/services/overviewData.js": "8854542c303be1638e6b8dcfdafc4ff71fccae619927e195b41db9d28ad77a8d",
+    "frontend/src/components/class/AssignmentsTab.jsx": "79dec7632fb7b579249321bd74a90a327b24529b0ff8420fbbc28547cb559d43",
+    "frontend/src/pages/OverviewAssignmentsPage.jsx": "365e4758c2222adc46b22c273b7c6c8deadbc1e19d28c028fb1bee627f83a3d0",
+    "frontend/test/overviewData.test.js": "2a5b7667cee32359c27d7dce4a0dd2c8605b564428739b5a0f29cfff85e8eea4",
+    "docs/tests/stabilization/harness/stab08/api_client.py": "97d8908d6223fdbd74293a62803bc3bf125633d2ef30ebfee3c3f0290a87badb",
+    "docs/tests/stabilization/harness/stab08/verify_assignments.py": "66660622282c2c80f8032208fdb6d3fa551cddfd3a690261342b334c37f0e741",
+    "docs/tests/stabilization/harness/stab08/processing_fixture.py": "5050bc1bd689d74f6b3383173367b1ff8e8a5c9a0eed4298ebc5e10e86c8038c"
+  }
+}

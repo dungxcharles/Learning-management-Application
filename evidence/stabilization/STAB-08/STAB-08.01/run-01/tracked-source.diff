@@ -1,0 +1,329 @@
+diff --git a/frontend/package.json b/frontend/package.json
+index 1d7ddf8..a9e7500 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -7,6 +7,7 @@
+     "dev": "vite",
+     "build": "vite build",
+     "test:auth": "node --test test/authErrorHandling.test.js",
++    "test:overview": "node --test test/overviewData.test.js",
+     "test:documents": "node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js",
+     "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js test/quizEditPolicy.test.js",
+     "test:progress": "node --test test/assignmentProgress.test.js test/quizProgress.test.js",
+diff --git a/frontend/src/components/class/QuizzesTab.jsx b/frontend/src/components/class/QuizzesTab.jsx
+index e697032..883d92d 100644
+--- a/frontend/src/components/class/QuizzesTab.jsx
++++ b/frontend/src/components/class/QuizzesTab.jsx
+@@ -1,4 +1,6 @@
+ import { useState, useEffect, useRef } from 'react'
++import { useSearchParams } from 'react-router-dom'
++import QuizLinkedView from './QuizLinkedView.jsx'
+ import { quizService } from '../../services/quizService.js'
+ import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
+ import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
+@@ -18,6 +20,8 @@ import { useToast } from '../../context/ToastContext.jsx'
+  * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
+  */
+ export default function QuizzesTab({ classId, isTeacher }) {
++  const [searchParams, setSearchParams] = useSearchParams()
++  const linkedQuizId = searchParams.get('quizId')
+   const { showToast } = useToast()
+   const [quizzes, setQuizzes] = useState([])
+   const [loading, setLoading] = useState(true)
+@@ -395,6 +399,14 @@ export default function QuizzesTab({ classId, isTeacher }) {
+     }
+   }
+ 
++  if (linkedQuizId && activeView === 'list') {
++    return <QuizLinkedView key={`${classId}:${linkedQuizId}`} quizId={linkedQuizId} classId={classId} isTeacher={isTeacher}
++      onBack={() => { const next = new URLSearchParams(searchParams); next.delete('quizId'); setSearchParams(next); loadQuizzes() }}
++      onEdit={openEditEditor}
++      onTake={(quiz) => { setSelectedQuizId(quiz.id); setActiveView('take') }}
++      onResult={(quiz) => { setSelectedQuizId(quiz.id); setSelectedAttemptId(quiz.attemptId ?? null); setActiveView('result') }} />
++  }
++
+   // 1. QUIZ TAKE VIEW
+   if (activeView === 'take' && selectedQuizId) {
+     return (
+diff --git a/frontend/src/pages/OverviewQuizzesPage.jsx b/frontend/src/pages/OverviewQuizzesPage.jsx
+index 9e2628c..6deec5c 100644
+--- a/frontend/src/pages/OverviewQuizzesPage.jsx
++++ b/frontend/src/pages/OverviewQuizzesPage.jsx
+@@ -1,218 +1,5 @@
+-import { useState, useEffect } from 'react'
+-import { useNavigate, Link } from 'react-router-dom'
+-import PagePanel from '../components/PagePanel.jsx'
+-import PageHeader from '../components/PageHeader.jsx'
+-import StatusBadge from '../components/StatusBadge.jsx'
+-import Loading from '../components/Loading.jsx'
+-import EmptyState from '../components/EmptyState.jsx'
+-import { overviewService } from '../services/overviewService.js'
+-import { authService } from '../services/authService.js'
+-import { getScoreTone, scoreToneVars } from '../utils/scoreTone.js'
+-import { STRINGS } from '../constants/strings.js'
++import GlobalResourcesPage from '../components/GlobalResourcesPage.jsx'
+ 
+-function formatDate(isoStr) {
+-  if (!isoStr) return '—'
+-  return new Date(isoStr).toLocaleDateString('en-US', {
+-    month: 'short',
+-    day: 'numeric',
+-    year: 'numeric',
+-    hour: '2-digit',
+-    minute: '2-digit',
+-  })
+-}
+-
+-/**
+- * OverviewQuizzesPage — FE-PL-09, FE-D-12
+- * Global aggregate table of quizzes across user classes with class filter dropdown.
+- */
+ export default function OverviewQuizzesPage() {
+-  const navigate = useNavigate()
+-  const currentUser = authService.getCurrentUser()
+-  const isStudent = currentUser?.role === 'STUDENT'
+-
+-  const [classes, setClasses] = useState([])
+-  const [selectedClassId, setSelectedClassId] = useState('')
+-  const [quizzes, setQuizzes] = useState([])
+-  const [loading, setLoading] = useState(true)
+-  const [loadError, setLoadError] = useState(null)
+-  const [retryCounter, setRetryCounter] = useState(0)
+-
+-  // Load user classes once
+-  useEffect(() => {
+-    let cancelled = false
+-    const loadClasses = async () => {
+-      try {
+-        const clsList = await overviewService.getUserClasses()
+-        if (!cancelled) {
+-          setClasses(clsList)
+-        }
+-      } catch (err) {
+-        // Handled silently
+-      }
+-    }
+-    loadClasses()
+-    return () => {
+-      cancelled = true
+-    }
+-  }, [])
+-
+-  // Load quizzes
+-  useEffect(() => {
+-    let cancelled = false
+-    const loadData = async () => {
+-      try {
+-        setLoading(true)
+-        setLoadError(null)
+-        const data = await overviewService.getAllQuizzes({
+-          classId: selectedClassId || undefined,
+-        })
+-        if (!cancelled) {
+-          setQuizzes(data)
+-        }
+-      } catch (err) {
+-        if (!cancelled) {
+-          setLoadError(err.message || 'Failed to load quizzes.')
+-        }
+-      } finally {
+-        if (!cancelled) {
+-          setLoading(false)
+-        }
+-      }
+-    }
+-    loadData()
+-    return () => {
+-      cancelled = true
+-    }
+-  }, [selectedClassId, retryCounter])
+-
+-  const classFilterSelect = (
+-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+-      <label htmlFor="overview-quiz-class-filter" className="visually-hidden">
+-        Filter by class
+-      </label>
+-      <select
+-        id="overview-quiz-class-filter"
+-        className="form-input"
+-        value={selectedClassId}
+-        onChange={(e) => setSelectedClassId(e.target.value)}
+-        style={{ minWidth: '180px', height: 'var(--control-height)' }}
+-      >
+-        <option value="">{STRINGS.overview?.quizzes?.allClasses || 'All classes'}</option>
+-        {classes.map((c) => (
+-          <option key={c.id} value={c.id}>
+-            {c.name}
+-          </option>
+-        ))}
+-      </select>
+-    </div>
+-  )
+-
+-  return (
+-    <PagePanel>
+-      <PageHeader
+-        title={STRINGS.overview?.quizzes?.title || 'Quizzes'}
+-        subtitle="Quizzes across all your classes."
+-        actions={classFilterSelect}
+-      />
+-
+-      {loading ? (
+-        <div style={{ textAlign: 'center', padding: '60px 0' }}>
+-          <Loading label={STRINGS.common?.loading || 'Loading...'} />
+-        </div>
+-      ) : loadError ? (
+-        <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
+-          <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
+-            {loadError}
+-          </p>
+-          <button
+-            type="button"
+-            className="btn btn-secondary"
+-            onClick={() => setRetryCounter((c) => c + 1)}
+-          >
+-            Retry
+-          </button>
+-        </div>
+-      ) : quizzes.length === 0 ? (
+-        <EmptyState
+-          variant="hero"
+-          message={STRINGS.overview?.quizzes?.noQuizzes || 'No quizzes found across your classes.'}
+-          slot="empty-quizzes"
+-          action={
+-            <Link to="/classes" className="btn btn-secondary">
+-              Go to Classes
+-            </Link>
+-          }
+-        />
+-      ) : (
+-        <div className="table-card">
+-          <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
+-            <thead>
+-              <tr>
+-                <th style={{ textAlign: 'left' }}>
+-                  {STRINGS.overview?.quizzes?.columns?.title || 'Title'}
+-                </th>
+-                <th style={{ width: '160px', textAlign: 'left' }}>
+-                  {STRINGS.overview?.quizzes?.columns?.class || 'Class'}
+-                </th>
+-                <th style={{ width: '180px', textAlign: 'left' }}>
+-                  {STRINGS.overview?.quizzes?.columns?.deadline || 'Deadline'}
+-                </th>
+-                <th style={{ width: '130px', textAlign: 'left' }}>
+-                  {STRINGS.overview?.quizzes?.columns?.status || 'Status'}
+-                </th>
+-                {isStudent && (
+-                  <th style={{ width: '100px', textAlign: 'right' }}>
+-                    {STRINGS.overview?.quizzes?.columns?.score || 'Score'}
+-                  </th>
+-                )}
+-              </tr>
+-            </thead>
+-            <tbody>
+-              {quizzes.map((quiz) => {
+-                const tone = isStudent ? getScoreTone(quiz.numericScore) : 'neutral'
+-                const toneStyle = isStudent ? scoreToneVars(tone) : {}
+-
+-                return (
+-                  <tr
+-                    key={quiz.id}
+-                    onClick={() => navigate(quiz.targetPath)}
+-                    style={{ cursor: 'pointer', transition: 'background-color var(--dur-fast)' }}
+-                  >
+-                    <td>
+-                      <div
+-                        style={{
+-                          fontWeight: 600,
+-                          fontSize: '14px',
+-                          color: 'var(--color-text)',
+-                          overflow: 'hidden',
+-                          textOverflow: 'ellipsis',
+-                          whiteSpace: 'nowrap',
+-                        }}
+-                      >
+-                        {quiz.title}
+-                      </div>
+-                    </td>
+-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+-                      {quiz.className}
+-                    </td>
+-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+-                      {formatDate(quiz.deadline)}
+-                    </td>
+-                    <td>
+-                      <StatusBadge status={quiz.status} />
+-                    </td>
+-                    {isStudent && (
+-                      <td style={{ textAlign: 'right', fontWeight: 600, fontSize: '14px', ...toneStyle }}>
+-                        {quiz.score !== null ? quiz.score : '—'}
+-                      </td>
+-                    )}
+-                  </tr>
+-                )
+-              })}
+-            </tbody>
+-          </table>
+-        </div>
+-      )}
+-    </PagePanel>
+-  )
++  return <GlobalResourcesPage kind="quizzes" title="Quizzes" />
+ }
+diff --git a/frontend/src/routes.jsx b/frontend/src/routes.jsx
+index 39ec228..b86d048 100644
+--- a/frontend/src/routes.jsx
++++ b/frontend/src/routes.jsx
+@@ -10,6 +10,7 @@ import ProfilePage from './pages/ProfilePage.jsx'
+ import ClassListPage from './pages/ClassListPage.jsx'
+ import ClassDetailPage from './pages/ClassDetailPage.jsx'
+ import PendingFeaturePage from './pages/PendingFeaturePage.jsx'
++import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
+ import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
+ import ForbiddenPage from './pages/ForbiddenPage.jsx'
+ import NotFoundPage from './pages/NotFoundPage.jsx'
+@@ -72,7 +73,7 @@ export default function AppRoutes() {
+         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
+         <Route path="/documents" element={<Navigate to="/classes" replace />} />
+         <Route path="/notifications" element={<PendingFeaturePage title="Notifications" />} />
+-        <Route path="/quizzes" element={<PendingFeaturePage title="Quizzes" />} />
++        <Route path="/quizzes" element={<OverviewQuizzesPage />} />
+         <Route path="/assignments" element={<PendingFeaturePage title="Assignments" />} />
+         <Route path="/results" element={<Navigate to="/classes" replace />} />
+         <Route path="/profile" element={<ProfilePage />} />
+diff --git a/frontend/src/services/overviewService.js b/frontend/src/services/overviewService.js
+index 48d3e32..7013b50 100644
+--- a/frontend/src/services/overviewService.js
++++ b/frontend/src/services/overviewService.js
+@@ -1,6 +1,8 @@
+ import { mockDb } from '../mock/db.js'
+ import { authService } from './authService.js'
+ import { buildClassEvents } from './streamService.js'
++import api from '../api/axios.js'
++import { collectResources } from './overviewData.js'
+ 
+ function delay(ms = 350) {
+   return new Promise((resolve) => setTimeout(resolve, ms))
+@@ -20,11 +22,17 @@ export const overviewService = {
+   /**
+    * Returns list of classes accessible by current user.
+    */
+-  async getUserClasses() {
+-    await delay(100)
+-    const currentUser = authService.getCurrentUser()
+-    const db = mockDb.get()
+-    return getUserClassesFromDb(db, currentUser)
++  async getUserClasses(options = {}) {
++    const response = await api.get('/classes', options)
++    return response.data
++  },
++
++  async getResources(kind, classes, signal) {
++    if (!['quizzes', 'assignments'].includes(kind)) throw new Error('Invalid resource type')
++    return collectResources(classes, async (id) => {
++      const response = await api.get(`/classes/${id}/${kind}`, { signal })
++      return response.data
++    }, signal)
+   },
+ 
+   /**

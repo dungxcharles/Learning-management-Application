@@ -1,0 +1,62 @@
+Browser tab: 3, Title: "STAB08 Algebra — LearnClass", URL: "http://127.0.0.1:15191/classes/1/assignments?assignmentId=1".
+1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments?assignmentId=1
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading STAB08 Algebra, Value: 1
+				16 text STAB08 Algebra
+			17 text Join Code: 6D6439
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selected, settable, boolean) Assignments, Value: 1
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 button Go back
+			30 heading Edit Assignment, Value: 1
+				31 text Edit Assignment
+			32 container
+				33 text Assignment Title  *
+			34 text field (settable) Assignment Title *, Value: Algebra draft assignment, ID: as-title
+			35 text Instructions
+			36 text entry area (settable) Instructions, Value: Upload your PDF answer. STAB08 acceptance fixture., ID: as-instructions
+			37 text Deadline (optional)
+			38 container Deadline (optional)
+				39 text Deadline date
+				40 date field (settable) Deadline date, Value: 2026-12-13, ID: as-deadline-date
+					41 container
+						42 stepper
+						43 stepper
+						44 stepper
+					45 pop up button Show date picker Show date picker
+				46 text Deadline time
+				47 time field (settable) Deadline time, Value: 06:54, ID: as-deadline-time
+					48 container
+						49 stepper
+						50 stepper
+						51 stepper
+					52 pop up button Show time picker Show time picker
+				53 text Enter the deadline in GMT+7.
+			54 text Attachment
+			55 button Attach
+			56 text Supported formats: PDF, DOCX. Maximum size 10 MB.
+			57 button Cancel
+			58 button Save Changes
+			59 button Publish Assignment
+
+The focused UI element is 1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments?assignmentId=1

@@ -1,0 +1,59 @@
+[
+  {
+    "name": "after-student",
+    "expected": [
+      "Algebra live quiz",
+      "Biology live quiz",
+      "Algebra closed quiz",
+      "Submitted",
+      "0/10"
+    ],
+    "absent": [
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "result": "FAIL",
+    "at": "2026-12-09T23:45:38.780Z"
+  },
+  {
+    "name": "after-student",
+    "expected": [
+      "Algebra live quiz",
+      "Biology live quiz",
+      "Algebra closed quiz",
+      "Submitted",
+      "0/10"
+    ],
+    "absent": [
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:45:57.035Z"
+  },
+  {
+    "name": "student-filter",
+    "expected": [
+      "Biology live quiz",
+      "Not Started"
+    ],
+    "absent": [
+      "Open Algebra live quiz",
+      "Open Algebra closed quiz"
+    ],
+    "result": "PASS",
+    "at": "2026-12-09T23:45:57.535Z"
+  },
+  {
+    "name": "student-filter-f5",
+    "expected": [
+      "Value: STAB08 Biology",
+      "Open Biology live quiz"
+    ],
+    "absent": [
+      "Open Algebra live quiz"
+    ],
+    "result": "FAIL",
+    "at": "2026-12-09T23:46:08.808Z"
+  }
+]

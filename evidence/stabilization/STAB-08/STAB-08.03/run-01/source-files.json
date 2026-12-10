@@ -1,0 +1,118 @@
+{
+  "at": "2026-12-10T07:45:06.356874+07:00",
+  "branch": "codex/stab08-global",
+  "base": "523d42f29e15f9ba6d8d620a8a1854caaea077c1",
+  "hashMode": "SHA256 of exact working files (also in ZIP); gitBlobSha1 accounts for Git text normalization.",
+  "files": {
+    "frontend/src/components/GlobalResourcesPage.jsx": {
+      "sha256": "c21142ce5325414b19071b4703902f2ead5f242bb0fec85b72acd9d43994db91",
+      "gitBlobSha1": "3b3d7595e2dafc4c5477c9b65b6f3becbade3fc2"
+    },
+    "frontend/src/services/overviewService.js": {
+      "sha256": "3fd52f5c74f134f61d724c17a0d0a334ee050a8517807329037dbf329a82d223",
+      "gitBlobSha1": "fc0faa39498c47291532ef70f31480596054590b"
+    },
+    "frontend/src/services/overviewData.js": {
+      "sha256": "b2407ea0ca8caae65a1d6065ef07de4ced0ec3bdcea1bcb6df43ad313d7ebaa8",
+      "gitBlobSha1": "3c3018717fbb868499977321ee1ab39e3f536f09"
+    },
+    "frontend/src/services/legacyOverviewService.js": {
+      "sha256": "286baefddaae9b89a232c1d01efecb873f0e94fbf9ff68bd498ebb7991cb7d1b",
+      "gitBlobSha1": "d1da16f87e744b9f27a22a3b26caefe051435b1e"
+    },
+    "frontend/src/pages/HomePage.jsx": {
+      "sha256": "cc9194229bc164fc67fa9baf8fe111d15fcff0ee078c8a1f343d5c962483641f",
+      "gitBlobSha1": "5b1ae4db939b46eff17e2640f0e4270831e7690e"
+    },
+    "frontend/src/pages/OverviewDocumentsPage.jsx": {
+      "sha256": "76f094e00c121e23c93b7310abecc3aed72406dd46e163ba6c9088315d013e36",
+      "gitBlobSha1": "37170df14289cdfd721b8a13f35c3e68207594d2"
+    },
+    "frontend/src/pages/ResultsPage.jsx": {
+      "sha256": "5a3fb5307cbc6ecf637a02155ed0b9e860ef1818f90f559ae5e502cb791dbfe0",
+      "gitBlobSha1": "aa65c3bd96c22ab035bb425355bae34ab1b724f9"
+    },
+    "frontend/src/pages/OverviewQuizzesPage.jsx": {
+      "sha256": "437c03cf5791adae2fde80007cef1092d8cd8c3251993394c90f39d0288f8244",
+      "gitBlobSha1": "6deec5ccd2656f6ff66aa9ffe97abfdc0be58b5d"
+    },
+    "frontend/src/pages/OverviewAssignmentsPage.jsx": {
+      "sha256": "365e4758c2222adc46b22c273b7c6c8deadbc1e19d28c028fb1bee627f83a3d0",
+      "gitBlobSha1": "65db15e08b81281d6ec4015a392cc59c2ec88f67"
+    },
+    "frontend/src/components/class/QuizLinkedView.jsx": {
+      "sha256": "355bfcb71bc170175b7c309168884b4bf38f7d9d501c19604b51adbbc9116745",
+      "gitBlobSha1": "b80e05c6385d1b0decfa600a0f257f063bc9b593"
+    },
+    "frontend/src/components/class/QuizzesTab.jsx": {
+      "sha256": "fb05581efa82c6a414f7ed892187dbd16366195df154681b74b3b66e3ad89b47",
+      "gitBlobSha1": "883d92de6c5131c33737a78009c5186ebed40346"
+    },
+    "frontend/src/components/class/AssignmentsTab.jsx": {
+      "sha256": "79dec7632fb7b579249321bd74a90a327b24529b0ff8420fbbc28547cb559d43",
+      "gitBlobSha1": "252181bfded388ca7f0e987cf841b0a92a0c9a00"
+    },
+    "frontend/src/routes.jsx": {
+      "sha256": "58e8be3d7eb5a9df7a3140f67879094c892a7824cd3a43baecc6f97b6faf4808",
+      "gitBlobSha1": "cf6e5d70864561a5eb7b8c53f77ccac14a414a1b"
+    },
+    "frontend/src/styles/globalResources.css": {
+      "sha256": "241c728d13dce9712622ed6ab70a596547bf800b3c9e4904c4bccd7037fcf392",
+      "gitBlobSha1": "640c567c356e06a586df254154ee85d9b3d22c44"
+    },
+    "frontend/src/api/axios.js": {
+      "sha256": "b4a227be4b1dd170fdcaf819f6287950ca99e57d93b557887b5440d3313239f5",
+      "gitBlobSha1": "20f0fd553fd31ace09b3444a27c28adbb823647f"
+    },
+    "frontend/src/services/authService.js": {
+      "sha256": "71e5e423f4573d62eaf3884f51c93c4984f7fcb392da3f066a662280148d1061",
+      "gitBlobSha1": "e97cbb250d0efe33a106a3f38ac82ee0269c6f16"
+    },
+    "frontend/src/services/sessionStorage.js": {
+      "sha256": "a625ce68878ef2fb7852865ae3f22bb445bc944d7de5772a4aa946c631064835",
+      "gitBlobSha1": "c48ee2d665a2a21bd2a112d069a38cef6cb3a99a"
+    },
+    "frontend/package.json": {
+      "sha256": "1a431743e47572322f4f0fe3a4ff8f2f38129b802a48dd8d03f13f8c020a3fd2",
+      "gitBlobSha1": "a9e75006816f154cd5b4ef49b1f4f30106765e88"
+    },
+    "frontend/test/overviewData.test.js": {
+      "sha256": "48a96bf91f60f2074934a1eb107e897fb0d16dd8379cb5050e2dd708b8380982",
+      "gitBlobSha1": "788adad09f540c5f663d82458af123a6bbc4787b"
+    },
+    "docs/tests/stabilization/harness/stab08/api_client.py": {
+      "sha256": "89e9a7817e27664377be783a111d8486f436da351efde8609ab63626105fb162",
+      "gitBlobSha1": "7d280a03700eef6eef642d20b7d7fb2e6f07ef35"
+    },
+    "docs/tests/stabilization/harness/stab08/membership_fixture.py": {
+      "sha256": "5d50ad843875a94740226ca61fe9843e3cf02ae2a47040e040929d81e2cb6a68",
+      "gitBlobSha1": "44a8fb00d1f6ab727fb1ee08be590555e1e49cfa"
+    },
+    "docs/tests/stabilization/harness/stab08/network_proxy.mjs": {
+      "sha256": "8477c056870f195d8fef0a385fabf6184d6754b753cfaa99620cf337176bd842",
+      "gitBlobSha1": "719efb5d099c3ad29b2349fa31ab60c065cb9107"
+    },
+    "docs/tests/stabilization/harness/stab08/processing_fixture.py": {
+      "sha256": "5050bc1bd689d74f6b3383173367b1ff8e8a5c9a0eed4298ebc5e10e86c8038c",
+      "gitBlobSha1": "ccfa872ce7c5e5cbb00e16bf569d85631dc80160"
+    },
+    "docs/tests/stabilization/harness/stab08/proxy_control.py": {
+      "sha256": "42ed9c9ca40281dcacef973c58d5f9849d842010176c280c40b5085559950b8e",
+      "gitBlobSha1": "a41951d3816f2c2699e5108100fe68ac1ba6b566"
+    },
+    "docs/tests/stabilization/harness/stab08/README.md": {
+      "sha256": "7bd799a40044941e7c33169d6c317dc5ef33d736965c5a9d1db3445c533a636e",
+      "gitBlobSha1": "3c4b416e734afd80187d641926d69546cdd7979c"
+    },
+    "docs/tests/stabilization/harness/stab08/verify_assignments.py": {
+      "sha256": "66660622282c2c80f8032208fdb6d3fa551cddfd3a690261342b334c37f0e741",
+      "gitBlobSha1": "0aac55b5e560b2d0d0b6e7edbd34f7bf6c2f6666"
+    },
+    "docs/tests/stabilization/harness/stab08/verify_quizzes.py": {
+      "sha256": "2cf4986cfd788232d5e7c4a9780a4f7a4f68c247bb66f971205543415a735a9a",
+      "gitBlobSha1": "c9411728efd5993ba8f065804614a5d7b612a8d1"
+    }
+  },
+  "backendJarSha256": "d54c4fcbce07747562dbabf18e09e0dee0f0a069934847a71af63bc6ecaea881",
+  "backendChanged": false
+}

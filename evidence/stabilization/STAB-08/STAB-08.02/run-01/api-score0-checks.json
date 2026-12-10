@@ -1,0 +1,66 @@
+[
+  {
+    "name": "ta exact authorized list",
+    "result": "PASS"
+  },
+  {
+    "name": "ta server title/deadline/status shape",
+    "result": "PASS"
+  },
+  {
+    "name": "tb exact authorized list",
+    "result": "PASS"
+  },
+  {
+    "name": "tb server title/deadline/status shape",
+    "result": "PASS"
+  },
+  {
+    "name": "s1 exact authorized list",
+    "result": "PASS"
+  },
+  {
+    "name": "s1 server title/deadline/status shape",
+    "result": "PASS"
+  },
+  {
+    "name": "s1 no Draft or storage path",
+    "result": "PASS"
+  },
+  {
+    "name": "student expected status variants",
+    "result": "PASS"
+  },
+  {
+    "name": "student own score exact including zero",
+    "result": "PASS"
+  },
+  {
+    "name": "submitted without grade remains null",
+    "result": "PASS"
+  },
+  {
+    "name": "late exact authorized list",
+    "result": "PASS"
+  },
+  {
+    "name": "late server title/deadline/status shape",
+    "result": "PASS"
+  },
+  {
+    "name": "late no Draft or storage path",
+    "result": "PASS"
+  },
+  {
+    "name": "late join assignment readable but not required",
+    "result": "PASS"
+  },
+  {
+    "name": "other student never receives owner submission",
+    "result": "PASS"
+  },
+  {
+    "name": "forbidden and Draft details rejected",
+    "result": "PASS"
+  }
+]

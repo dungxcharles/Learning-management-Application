@@ -1,0 +1,37 @@
+Browser tab: 3, Title: "STAB08 Algebra — LearnClass", URL: "http://127.0.0.1:15191/classes/1/assignments?assignmentId=8".
+1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments?assignmentId=8
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading STAB08 Algebra, Value: 1
+				16 text STAB08 Algebra
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selectable, settable, boolean) Quizzes, Value: 0
+				22 tab (selected, settable, boolean) Assignments, Value: 1
+			23 button Go back
+			24 heading Algebra graded after deadline, Value: 1
+				25 text Algebra graded after deadline
+			26 text Graded Deadline :  10/12/2026 06:58 GMT+7
+			27 heading Instructions, Value: 3
+				28 text Instructions
+			29 text Upload your PDF answer. STAB08 short deadline fixture. Score (0–10) :  0.00  / 10 Feedback :  STAB08 zero grade after deadline
+			30 heading My Submission, Value: 3
+				31 text My Submission
+			32 text stab08-answer.pdf
+			33 button Description: Download stab08-answer.pdf, Help: Download
+			34 text Submitted at :  10/12/2026 06:57 GMT+7 Grade received :  0
+
+The focused UI element is 1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments?assignmentId=8

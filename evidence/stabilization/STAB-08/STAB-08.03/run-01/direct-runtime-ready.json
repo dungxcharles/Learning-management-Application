@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-10T00:42:45.438744+00:00",
+  "checks": [
+    {
+      "url": "http://127.0.0.1:15191/",
+      "status": 200,
+      "expected": 200,
+      "result": "PASS"
+    },
+    {
+      "url": "http://127.0.0.1:18091/api/v1/classes",
+      "status": 401,
+      "expected": 401,
+      "result": "PASS"
+    },
+    {
+      "url": "http://127.0.0.1:15191/api/v1/classes",
+      "status": 200,
+      "expected": 200,
+      "result": "PASS",
+      "classIds": [
+        1,
+        2
+      ]
+    }
+  ],
+  "apiTarget": "http://127.0.0.1:18091",
+  "faultProxyStopped": true
+}

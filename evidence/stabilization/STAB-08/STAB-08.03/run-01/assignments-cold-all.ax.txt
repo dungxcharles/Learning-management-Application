@@ -1,0 +1,97 @@
+Browser tab: 3, Title: "Assignments — LearnClass", URL: "http://127.0.0.1:15191/assignments".
+1 AXWebArea Assignments — LearnClass, URL: 127.0.0.1:15191/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 TA
+			12 text Teacher
+		13 container
+			14 heading Assignments, Value: 1
+				15 text Assignments
+			16 text Assignments across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-assignments-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 STAB08 Biology
+					21 STAB08 Algebra
+			22 table
+				23 row
+					24 cell
+						25 text Title
+					26 cell
+						27 text Class
+					28 cell
+						29 text Deadline (GMT+7)
+					30 cell
+						31 text Status
+				32 row
+					33 cell
+						34 link Description: Open Algebra missing work in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/assignments?assignmentId=6
+					35 cell
+						36 text STAB08 Algebra
+					37 cell
+						38 text 09/12/2026 06:58
+					39 cell
+						40 text Published
+				41 row
+					42 cell
+						43 link Description: Open Algebra graded after deadline in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/assignments?assignmentId=8
+					44 cell
+						45 text STAB08 Algebra
+					46 cell
+						47 text 10/12/2026 06:58
+					48 cell
+						49 text Published
+				50 row
+					51 cell
+						52 link Description: Open Algebra graded work in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/assignments?assignmentId=5
+					53 cell
+						54 text STAB08 Algebra
+					55 cell
+						56 text 13/12/2026 06:54
+					57 cell
+						58 text Published
+				59 row
+					60 cell
+						61 link Description: Open Algebra to submit in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/assignments?assignmentId=2
+					62 cell
+						63 text STAB08 Algebra
+					64 cell
+						65 text 13/12/2026 06:54
+					66 cell
+						67 text Published
+				68 row
+					69 cell
+						70 link Description: Open Algebra draft assignment in STAB08 Algebra, Value: 127.0.0.1:15191/classes/1/assignments?assignmentId=1
+					71 cell
+						72 text STAB08 Algebra
+					73 cell
+						74 text 13/12/2026 06:54
+					75 cell
+						76 text Draft
+				77 row
+					78 cell
+						79 link Description: Open Biology submitted work in STAB08 Biology, Value: 127.0.0.1:15191/classes/2/assignments?assignmentId=4
+					80 cell
+						81 text STAB08 Biology
+					82 cell
+						83 text 13/12/2026 06:54
+					84 cell
+						85 text Published
+				86 row
+					87 cell
+						88 link Description: Open Biology processing upload in STAB08 Biology, Value: 127.0.0.1:15191/classes/2/assignments?assignmentId=3
+					89 cell
+						90 text STAB08 Biology
+					91 cell
+						92 text 13/12/2026 06:54
+					93 cell
+						94 text Published
+
+The focused UI element is 1 AXWebArea Assignments — LearnClass, URL: 127.0.0.1:15191/assignments

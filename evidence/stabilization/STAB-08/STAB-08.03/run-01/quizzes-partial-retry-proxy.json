@@ -1,0 +1,120 @@
+[
+  {
+    "at": "2026-12-10T00:24:22.560Z",
+    "requestId": 36,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:22.571Z",
+    "requestId": 36,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-10T00:24:22.572Z",
+    "requestId": 36,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-10T00:24:22.581Z",
+    "requestId": 37,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:22.583Z",
+    "requestId": 38,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:22.583Z",
+    "requestId": 38,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "controlled-network-failure",
+    "status": 503
+  },
+  {
+    "at": "2026-12-10T00:24:22.584Z",
+    "requestId": 38,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 503,
+    "bytes": 118,
+    "durationMs": 2
+  },
+  {
+    "at": "2026-12-10T00:24:22.598Z",
+    "requestId": 37,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-10T00:24:22.599Z",
+    "requestId": 37,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-10T00:24:44.498Z",
+    "requestId": 39,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:44.532Z",
+    "requestId": 39,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 37
+  },
+  {
+    "at": "2026-12-10T00:24:44.533Z",
+    "requestId": 39,
+    "tag": "quizzes-partial-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 38
+  }
+]

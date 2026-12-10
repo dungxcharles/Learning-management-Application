@@ -1,0 +1,35 @@
+Browser tab: 3, Title: "STAB08 Algebra — LearnClass", URL: "http://127.0.0.1:15191/classes/1/assignments".
+1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading STAB08 Algebra, Value: 1
+				16 text STAB08 Algebra
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selectable, settable, boolean) Quizzes, Value: 0
+				22 tab (selected, settable, boolean) Assignments, Value: 1
+			24 heading Assignments, Value: 1
+				25 text Assignments
+			26 text Algebra graded after deadline Graded Deadline :  10/12/2026 06:58 GMT+7
+			27 button View Details
+			28 text Algebra missing work Missing Deadline :  09/12/2026 06:58 GMT+7
+			29 button View Details
+			30 text Algebra graded work Submitted Deadline :  13/12/2026 06:54 GMT+7
+			31 button View Details
+			32 text Algebra to submit Not Submitted Deadline :  13/12/2026 06:54 GMT+7
+			33 button View Details
+
+The focused UI element is 1 AXWebArea STAB08 Algebra — LearnClass, URL: 127.0.0.1:15191/classes/1/assignments

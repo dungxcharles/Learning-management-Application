@@ -1,0 +1,242 @@
+[
+  {
+    "at": "2026-12-10T00:28:02.515Z",
+    "requestId": 95,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.537Z",
+    "requestId": 95,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1157,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-10T00:28:02.538Z",
+    "requestId": 95,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1157,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-10T00:28:02.563Z",
+    "requestId": 96,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/10/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.566Z",
+    "requestId": 97,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/9/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.569Z",
+    "requestId": 98,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/8/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.573Z",
+    "requestId": 99,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/7/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.588Z",
+    "requestId": 96,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/10/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:28:02.589Z",
+    "requestId": 96,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/10/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-10T00:28:02.590Z",
+    "requestId": 98,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/8/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:28:02.590Z",
+    "requestId": 98,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/8/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:28:02.602Z",
+    "requestId": 97,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/9/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 37
+  },
+  {
+    "at": "2026-12-10T00:28:02.603Z",
+    "requestId": 97,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/9/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 38
+  },
+  {
+    "at": "2026-12-10T00:28:02.604Z",
+    "requestId": 99,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/7/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 33
+  },
+  {
+    "at": "2026-12-10T00:28:02.605Z",
+    "requestId": 99,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/7/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:28:02.609Z",
+    "requestId": 100,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/6/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.615Z",
+    "requestId": 101,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.620Z",
+    "requestId": 102,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/4/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:28:02.634Z",
+    "requestId": 100,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/6/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:28:02.634Z",
+    "requestId": 100,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/6/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-10T00:28:02.635Z",
+    "requestId": 101,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:28:02.636Z",
+    "requestId": 101,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:28:02.638Z",
+    "requestId": 102,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/4/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-10T00:28:02.639Z",
+    "requestId": 102,
+    "tag": "quizzes-seven-classes",
+    "method": "GET",
+    "path": "/api/v1/classes/4/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  }
+]

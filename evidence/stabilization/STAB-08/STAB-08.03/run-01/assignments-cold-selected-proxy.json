@@ -1,0 +1,62 @@
+[
+  {
+    "at": "2026-12-10T00:24:21.877Z",
+    "requestId": 34,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:21.909Z",
+    "requestId": 34,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:24:21.910Z",
+    "requestId": 34,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 35
+  },
+  {
+    "at": "2026-12-10T00:24:21.933Z",
+    "requestId": 35,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:21.954Z",
+    "requestId": 35,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:24:21.955Z",
+    "requestId": 35,
+    "tag": "assignments-cold-selected",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 730,
+    "durationMs": 24
+  }
+]

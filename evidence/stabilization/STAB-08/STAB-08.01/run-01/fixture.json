@@ -1,0 +1,177 @@
+{
+  "db": "learnclass_stab08_20261210",
+  "frontend": 15191,
+  "backend": 18091,
+  "accounts": {
+    "ta": {
+      "id": 1,
+      "username": "stab08_ta_1210",
+      "displayName": "STAB08 TA",
+      "role": "TEACHER",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-09T23:37:08.539262Z"
+    },
+    "tb": {
+      "id": 2,
+      "username": "stab08_tb_1210",
+      "displayName": "STAB08 TB",
+      "role": "TEACHER",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-09T23:37:09.221864Z"
+    },
+    "s1": {
+      "id": 3,
+      "username": "stab08_s1_1210",
+      "displayName": "STAB08 S1",
+      "role": "STUDENT",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-09T23:37:09.577645Z"
+    },
+    "late": {
+      "id": 4,
+      "username": "stab08_late_1210",
+      "displayName": "STAB08 LATE",
+      "role": "STUDENT",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-09T23:37:09.914498Z"
+    },
+    "empty": {
+      "id": 5,
+      "username": "stab08_empty_1210",
+      "displayName": "STAB08 EMPTY",
+      "role": "STUDENT",
+      "tokenVersion": 1,
+      "createdAt": "2026-12-09T23:37:10.247849Z"
+    }
+  },
+  "classes": {
+    "a": {
+      "id": 1,
+      "name": "STAB08 Algebra",
+      "description": "Isolated STAB-08 acceptance fixture",
+      "joinCode": "6D6439",
+      "teacherId": 1,
+      "createdAt": "2026-12-09T23:37:10.568387600Z"
+    },
+    "b": {
+      "id": 2,
+      "name": "STAB08 Biology",
+      "description": "Isolated STAB-08 acceptance fixture",
+      "joinCode": "K1KKR5",
+      "teacherId": 1,
+      "createdAt": "2026-12-09T23:37:10.749464100Z"
+    },
+    "foreign": {
+      "id": 3,
+      "name": "STAB08 Other owner",
+      "description": "Isolated STAB-08 acceptance fixture",
+      "joinCode": "JFRSJG",
+      "teacherId": 2,
+      "createdAt": "2026-12-09T23:37:10.880983300Z"
+    }
+  },
+  "quizzes": {
+    "draft": {
+      "id": 1,
+      "classId": 1,
+      "title": "Algebra draft",
+      "description": "STAB08 real API fixture",
+      "status": "DRAFT",
+      "deadline": "2026-12-12T23:37:10.891980Z",
+      "timeLimit": 20,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 0,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-09T23:37:10.978777900Z",
+      "createdAt": "2026-12-09T23:37:10.967083Z"
+    },
+    "live": {
+      "id": 2,
+      "classId": 1,
+      "title": "Algebra live quiz",
+      "description": "STAB08 real API fixture",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:37:10.891980Z",
+      "timeLimit": 20,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-09T23:37:11.255150600Z",
+      "createdAt": "2026-12-09T23:37:11.031823Z"
+    },
+    "closed": {
+      "id": 3,
+      "classId": 1,
+      "title": "Algebra closed quiz",
+      "description": "STAB08 real API fixture",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:37:10.891980Z",
+      "timeLimit": 20,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-09T23:37:11.475937300Z",
+      "createdAt": "2026-12-09T23:37:11.303501Z"
+    },
+    "biology": {
+      "id": 4,
+      "classId": 2,
+      "title": "Biology live quiz",
+      "description": "STAB08 real API fixture",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:37:10.891980Z",
+      "timeLimit": 20,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-09T23:37:11.922219900Z",
+      "createdAt": "2026-12-09T23:37:11.522442Z"
+    },
+    "other": {
+      "id": 5,
+      "classId": 3,
+      "title": "Other owner quiz",
+      "description": "STAB08 real API fixture",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-12T23:37:10.891980Z",
+      "timeLimit": 20,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-09T23:37:12.440493900Z",
+      "createdAt": "2026-12-09T23:37:12.048611Z"
+    }
+  },
+  "controlledSql": "UPDATE class_member SET joined_at=now()-interval '3 days' WHERE student_id=3; UPDATE quiz SET deadline=now()-interval '1 day' WHERE id=3;",
+  "note": "Only this new acceptance DB was modified. No user fixture copied."
+}

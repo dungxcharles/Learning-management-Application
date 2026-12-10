@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import QuizLinkedView from './QuizLinkedView.jsx'
 import { quizService } from '../../services/quizService.js'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
 import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
@@ -18,6 +20,8 @@ import { useToast } from '../../context/ToastContext.jsx'
  * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
  */
 export default function QuizzesTab({ classId, isTeacher }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const linkedQuizId = searchParams.get('quizId')
   const { showToast } = useToast()
   const [quizzes, setQuizzes] = useState([])
   const [loading, setLoading] = useState(true)
@@ -393,6 +397,14 @@ export default function QuizzesTab({ classId, isTeacher }) {
     } finally {
       setDeleteLoading(false)
     }
+  }
+
+  if (linkedQuizId && activeView === 'list') {
+    return <QuizLinkedView key={`${classId}:${linkedQuizId}`} quizId={linkedQuizId} classId={classId} isTeacher={isTeacher}
+      onBack={() => { const next = new URLSearchParams(searchParams); next.delete('quizId'); setSearchParams(next); loadQuizzes() }}
+      onEdit={openEditEditor}
+      onTake={(quiz) => { setSelectedQuizId(quiz.id); setActiveView('take') }}
+      onResult={(quiz) => { setSelectedQuizId(quiz.id); setSelectedAttemptId(quiz.attemptId ?? null); setActiveView('result') }} />
   }
 
   // 1. QUIZ TAKE VIEW

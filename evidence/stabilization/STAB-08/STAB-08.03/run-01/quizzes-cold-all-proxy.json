@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-10T00:24:04.297Z",
+    "requestId": 24,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:04.317Z",
+    "requestId": 24,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-10T00:24:04.318Z",
+    "requestId": 24,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 295,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-10T00:24:04.339Z",
+    "requestId": 25,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:04.344Z",
+    "requestId": 26,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:24:04.369Z",
+    "requestId": 25,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 32
+  },
+  {
+    "at": "2026-12-10T00:24:04.370Z",
+    "requestId": 25,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 430,
+    "durationMs": 33
+  },
+  {
+    "at": "2026-12-10T00:24:04.371Z",
+    "requestId": 26,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 29
+  },
+  {
+    "at": "2026-12-10T00:24:04.371Z",
+    "requestId": 26,
+    "tag": "quizzes-cold-all",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1281,
+    "durationMs": 29
+  }
+]

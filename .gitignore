@@ -95,6 +95,11 @@ coverage/
 test-results/
 playwright-report/
 
+# Local Python harness caches and Office lock files
+__pycache__/
+*.pyc
+~$*
+
 # ==========================================
 # Docker / Local Overrides
 # ==========================================

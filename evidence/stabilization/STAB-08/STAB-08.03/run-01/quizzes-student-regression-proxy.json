@@ -1,0 +1,92 @@
+[
+  {
+    "at": "2026-12-10T00:31:05.349Z",
+    "requestId": 125,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:05.375Z",
+    "requestId": 125,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-10T00:31:05.376Z",
+    "requestId": 125,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 337,
+    "durationMs": 29
+  },
+  {
+    "at": "2026-12-10T00:31:05.393Z",
+    "requestId": 126,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:05.396Z",
+    "requestId": 127,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:31:05.430Z",
+    "requestId": 127,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 439,
+    "durationMs": 36
+  },
+  {
+    "at": "2026-12-10T00:31:05.431Z",
+    "requestId": 127,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 439,
+    "durationMs": 37
+  },
+  {
+    "at": "2026-12-10T00:31:05.443Z",
+    "requestId": 126,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 895,
+    "durationMs": 51
+  },
+  {
+    "at": "2026-12-10T00:31:05.444Z",
+    "requestId": 126,
+    "tag": "quizzes-student-regression",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 895,
+    "durationMs": 52
+  }
+]

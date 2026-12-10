@@ -1,0 +1,112 @@
+[
+  {
+    "at": "2026-12-10T00:29:14.174Z",
+    "requestId": 115,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:29:14.186Z",
+    "requestId": 115,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-10T00:29:14.186Z",
+    "requestId": 115,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-10T00:29:14.195Z",
+    "requestId": 116,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:29:14.195Z",
+    "requestId": 116,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "request-held",
+    "ruleId": "quizzes-revoked-after-1796862553943"
+  },
+  {
+    "at": "2026-12-10T00:29:32.376Z",
+    "requestId": 116,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "request-held",
+    "clientClosed": false,
+    "durationMs": 18182
+  },
+  {
+    "at": "2026-12-10T00:29:32.394Z",
+    "requestId": 116,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 176,
+    "durationMs": 18200
+  },
+  {
+    "at": "2026-12-10T00:29:32.395Z",
+    "requestId": 116,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 403,
+    "bytes": 176,
+    "durationMs": 18201
+  },
+  {
+    "at": "2026-12-10T00:29:32.415Z",
+    "requestId": 117,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:29:32.428Z",
+    "requestId": 117,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-10T00:29:32.429Z",
+    "requestId": 117,
+    "tag": "quizzes-revoked-after",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  }
+]

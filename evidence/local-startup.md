@@ -14,3 +14,15 @@
 - **Kết quả / giới hạn:** phần cấu hình/build/startup/HTTP của TC-SET-03-01 PASS. Browser walkthrough và các phép kiểm chức năng **Chưa chạy**, dành cho người dùng kiểm tra bug như yêu cầu; không chốt lại toàn case SET-03 hay các case nghiệp vụ. Không chạy backend suite trong phiên này. `git diff --check` PASS trước bàn giao; không commit/push.
 - **Log:** `logs/frontend-20261206.log`, `logs/frontend-20261206-error.log`, `logs/backend-20261206-5434.log`, `logs/backend-20261206-5434-error.log`. Log lần backend thất bại: `logs/backend-20261206.log`. Các log được gitignore.
 - **Điều kiện tiếp tục / chạy lại:** giữ dịch vụ đang chạy cho người dùng test. Trước khởi động lại, kiểm PID/cổng thực tế để tránh chạy trùng. Trong PowerShell ở root, đặt `$env:DB_PORT='5434'` trước `docker compose up -d postgres`; trước chạy backend đặt thêm `$env:DB_HOST='127.0.0.1'`. Biến môi trường chỉ được đặt trong tiến trình khởi chạy phiên này, không sửa cấu hình mặc định của repo. Frontend dùng `npm.cmd run dev -- --host localhost --strictPort` ở `frontend`. Nếu cần dừng, xác minh PID/cmdline hiện tại rồi dừng đúng hai tiến trình của dự án; không dừng PostgreSQL Windows. Việc triển khai tiếp theo vẫn là AS-08.01 khi được giao.
+
+
+<a id="manual-stab07-20261210"></a>
+## 2026-12-10T06:17:25.169277+07:00 — Mở bản STAB-07 để người dùng test tay
+
+- User yêu cầu mởserver/gửilocalhost trước bước mới. Branchfeat/stab07-complete/HEAD523d42f;khôngsửamãứngdụng/Spec/test hoặctriểnkhai08,khôngcommit/push.
+- Trước: khôngbackend/frontendchạy,DockerEnginetắt,WindowsPostgreSQL5432/PID7664giữnguyên. C:/LMS-SE/.tools/stab07vàDB15436tronghandoffnguồnkhôngcótrênmáynày. BậtDockerDesktopbằngCLI,containerlearnclass-postgrescóvolume5434giữnguyên;khôngdùng5432củaWindows.
+- TạoDBUTF8copyriênglearnclass_manual_stab07_20261210từDBfixturelearnclass_stab06_legacy_20261209_r2,copy4filevàothưmụcmanualignored. Khôngthaydata/schemaDBgốc;khôngchạymigration/autoDDL. JAR D54C4FCB…881cóJavađồngnhấtsourceHEAD(backendJava khôngđổitừ8dd),sqlinitnever/Hibernatevalidate;frontendViteđọcmãmới07.
+- Giữchạybackend18090/PID15084vàfrontend15190/PID18256,chỉnghe127.0.0.1. Khởiđầuđãđiềuchỉnhhostbindingvàrestartchính2processvừa tạo trước bàn giao,khôngđụngprocessngườidùng. URL http://localhost:15190/.
+- Kiểm mới:frontend200,unauthbackend401;loginTeacherTA/StudentS1vàclasslistquaAPIproxyđều200,Teacher2lớp/Student1lớp. BrowsertrongchatđãloginTeacher,thấy4navNotifications/Classes/Quizzes/Assignmentsvà2lớp;giữtabClassesđểusertest. Logs/setup/runtime/ready/ảnhAX tronglogs/manual-stab07-20261210/ignored. Tệptàikhoảnthửchỉởlocalignored,khôngđưamậtkhẩu/JWTvàobáocáo.
+- Chưachạyfullsuite/buildmới/hồiquySTAB;đây làstartuprequest,khôngnghiệmthuGATEmới. Các trangglobal/Notificationscònlàtrangchờđúngphạmvi07;08chưa triểnkhai. UsercóthểtestProfile/navigation/lớpvànghiệpvụhiệnhành;giữmọifile/recordhọtạothêm,khôngresetDBcopy.
+- Bàn giao:CURRENTđãcậpnhậtruntimehiệnhành/điềukiệnchờ;giữserver/DB/tabchouser,khôngmởdesktop/FullAccess. Nextaction:chờtesttayvàchỉdẫntiếp,khôngtựlàm08.

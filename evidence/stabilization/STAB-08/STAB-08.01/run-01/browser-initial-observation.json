@@ -1,0 +1,18 @@
+[
+  {
+    "name": "after-student",
+    "expected": [
+      "Algebra live quiz",
+      "Biology live quiz",
+      "Algebra closed quiz",
+      "Submitted",
+      "0/10"
+    ],
+    "absent": [
+      "Algebra draft",
+      "Other owner quiz"
+    ],
+    "result": "FAIL",
+    "at": "2026-12-09T23:45:38.780Z"
+  }
+]

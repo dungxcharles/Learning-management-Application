@@ -126,3 +126,19 @@ STAB-05.04/run-02 hoàn tất09/12/2026:đã xóa đúngQA20quaUI sau xác nhậ
 | Theo dõi user cache cho header | `services/authService.js` | `authService.subscribe` | `listener`, trả unsubscribe | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
 
 STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/stabilization/STAB-07/README.md). Hồi quy120/120 browser,37/37 API/dữ liệu,69/69 frontend/build Đạt; names100 ký tự ở768/1105/1920, F5/tab/quyền/đổi account đúng. Header không mount NotificationBell mock. PendingFeaturePage chỉ nhận shell, nội dung thật thuộc08/11; Stream thuộc09; chưa nhận TC-NAV-01/04 toàn luồng.
+
+## STAB-08 — Quizzes và Assignments toàn cục
+
+Đã triển khai và kiểm các bước08.01..03; 08.04 chưa chạy theo yêu cầu dừng sau08.03. [Hồ sơ từng bước/Word](../evidence/stabilization/STAB-08/README.md).
+
+| Chức năng | Nguồn | Dữ liệu / hành vi |
+|---|---|---|
+| Quizzes toàn cục | `pages/OverviewQuizzesPage.jsx` | API thật theo lớp, filter/Deadline GMT+7/status/score cá nhân |
+| Assignments toàn cục | `pages/OverviewAssignmentsPage.jsx` | ownSubmission/status/grade0 khác null; không có Results toàn cục của Teacher |
+| Danh sách, lỗi/Retry và hủy phản hồi cũ | `components/GlobalResourcesPage.jsx` | Phân biệt Loading/Empty/Error, Retry chỉ lớp lỗi,403 tải lại class list, scope theo phiên/filter |
+| Tổng hợp qua service | `services/overviewService.js`, `services/overviewData.js` | GET classes rồi fan-out đúng loại tài nguyên, tối đa4; không fallback mock |
+| Mở đúng Quiz | `components/class/QuizLinkedView.jsx`, `QuizzesTab.jsx` | query quizId, kiểm classId/quyền, đọc metadata trước hành động làm bài |
+| Mở đúng Assignment | `components/class/AssignmentsTab.jsx` | query assignmentId, Student chi tiết/Teacher Draft editor/Published Submissions, F5 đúng mục |
+| Prototype cũ không có route | `services/legacyOverviewService.js` | Chỉ Home/OverviewDocuments/Results cũ; các URL này vẫn redirect Classes nhưSTAB-07 |
+
+Notifications vẫn dùng PendingFeaturePage; Stream và producer/publishedAt còn theo các task sau. Chưa nhận AC-NAV-01 toàn luồng hoặc hoàn tất STAB-08 trước hồi quy08.04.

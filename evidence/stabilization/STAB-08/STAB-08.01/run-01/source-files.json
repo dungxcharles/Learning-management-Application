@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-10T06:50:57.572273+07:00",
+  "branch": "codex/stab08-global",
+  "base": "523d42f29e15f9ba6d8d620a8a1854caaea077c1",
+  "files": {
+    "frontend/src/routes.jsx": "f02524d1240af5073766ab876f57c18cb84cd2a5ca4b047d6a09cffc44ff1863",
+    "frontend/src/pages/OverviewQuizzesPage.jsx": "437c03cf5791adae2fde80007cef1092d8cd8c3251993394c90f39d0288f8244",
+    "frontend/src/components/GlobalResourcesPage.jsx": "0b27bff0c652ef7b834ac55b8cfeada77be20e875aeacf1466e6ab7faafd0198",
+    "frontend/src/components/class/QuizLinkedView.jsx": "355bfcb71bc170175b7c309168884b4bf38f7d9d501c19604b51adbbc9116745",
+    "frontend/src/components/class/QuizzesTab.jsx": "fb05581efa82c6a414f7ed892187dbd16366195df154681b74b3b66e3ad89b47",
+    "frontend/src/services/overviewService.js": "8da0ee7d48f08051d3c6ea73e19169b2cd42fc67d6426a197fea14cbaef6b8bf",
+    "frontend/src/services/overviewData.js": "dd2d8e6d8fbed0258c8b41bb854758302dbf22eeed2f3e22153aecbfe4174a0b",
+    "frontend/src/styles/globalResources.css": "241c728d13dce9712622ed6ab70a596547bf800b3c9e4904c4bccd7037fcf392",
+    "frontend/test/overviewData.test.js": "917a1ba55ba91980be8a20490a6faadd0a4e987eeb42fd6a94a46dd931cf9862",
+    "frontend/package.json": "1a431743e47572322f4f0fe3a4ff8f2f38129b802a48dd8d03f13f8c020a3fd2"
+  }
+}

@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import DocumentList from '../components/DocumentList.jsx'
 import Loading from '../components/Loading.jsx'
 import EmptyState from '../components/EmptyState.jsx'
-import { overviewService } from '../services/overviewService.js'
+import { legacyOverviewService as overviewService } from '../services/legacyOverviewService.js'
 import { STRINGS } from '../constants/strings.js'
 
 /**

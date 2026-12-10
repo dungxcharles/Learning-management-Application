@@ -1,0 +1,16 @@
+{
+  "assignmentId": 3,
+  "before": "PROCESSING",
+  "after": "SUBMITTED",
+  "submission": {
+    "id": 4,
+    "originalFileName": "stab08-answer.pdf",
+    "submittedAt": "2026-12-10T00:02:25.188402Z",
+    "score": null,
+    "feedback": null,
+    "gradedAt": null
+  },
+  "realUpload": true,
+  "mock": false,
+  "lockScope": "Only isolated STAB08 assignment row; cancelled fixture sleep to release transaction"
+}

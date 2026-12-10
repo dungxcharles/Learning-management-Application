@@ -1,0 +1,324 @@
+[
+  {
+    "tag": "quizzes-cold-all",
+    "classes": 2,
+    "condition": "Cold All classes:1+C",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:24:04.297Z",
+    "lastCompleted": "2026-12-10T00:24:04.371Z"
+  },
+  {
+    "tag": "quizzes-cached-filter",
+    "classes": 2,
+    "condition": "Class list cached; one selected class",
+    "expected": 1,
+    "actual": 1,
+    "paths": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:24:04.621Z",
+    "lastCompleted": "2026-12-10T00:24:04.647Z"
+  },
+  {
+    "tag": "quizzes-cold-selected",
+    "classes": 2,
+    "condition": "F5 selected class:1classes+1resource",
+    "expected": 2,
+    "actual": 2,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:24:05.568Z",
+    "lastCompleted": "2026-12-10T00:24:05.647Z"
+  },
+  {
+    "tag": "assignments-cold-all",
+    "classes": 2,
+    "condition": "Cold All classes:1+C",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:24:20.736Z",
+    "lastCompleted": "2026-12-10T00:24:20.820Z"
+  },
+  {
+    "tag": "assignments-cached-filter",
+    "classes": 2,
+    "condition": "Cached class list; selected class only",
+    "expected": 1,
+    "actual": 1,
+    "paths": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:24:21.068Z",
+    "lastCompleted": "2026-12-10T00:24:21.086Z"
+  },
+  {
+    "tag": "assignments-cold-selected",
+    "classes": 2,
+    "condition": "F5 selected class",
+    "expected": 2,
+    "actual": 2,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:24:21.877Z",
+    "lastCompleted": "2026-12-10T00:24:21.955Z"
+  },
+  {
+    "tag": "quizzes-partial-retry",
+    "classes": 2,
+    "condition": "Cold1+C then Retry only failed class:3+1",
+    "expected": 4,
+    "actual": 4,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:24:22.560Z",
+    "lastCompleted": "2026-12-10T00:24:44.533Z"
+  },
+  {
+    "tag": "assignments-partial-retry",
+    "classes": 2,
+    "condition": "Cold1+C then one failed class retry",
+    "expected": 4,
+    "actual": 4,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:24:45.576Z",
+    "lastCompleted": "2026-12-10T00:25:02.319Z"
+  },
+  {
+    "tag": "quizzes-class-error-retry",
+    "classes": 2,
+    "condition": "Class list failure1,Retry classes+2resources3",
+    "expected": 4,
+    "actual": 4,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:25:03.140Z",
+    "lastCompleted": "2026-12-10T00:25:03.610Z"
+  },
+  {
+    "tag": "assignments-class-error-retry",
+    "classes": 2,
+    "condition": "Class list failure+successful real Retry",
+    "expected": 4,
+    "actual": 4,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:25:04.391Z",
+    "lastCompleted": "2026-12-10T00:25:04.825Z"
+  },
+  {
+    "tag": "quizzes-filter-race",
+    "classes": 2,
+    "condition": "Hold real A response,change B,release A; cached class list",
+    "expected": 2,
+    "actual": 2,
+    "paths": [
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:25:37.634Z",
+    "lastCompleted": "2026-12-10T00:25:57.514Z"
+  },
+  {
+    "tag": "assignments-filter-race",
+    "classes": 2,
+    "condition": "Hold real A,change B,release A; cached class list",
+    "expected": 2,
+    "actual": 2,
+    "paths": [
+      "/api/v1/classes/1/assignments",
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:25:58.158Z",
+    "lastCompleted": "2026-12-10T00:25:58.906Z"
+  },
+  {
+    "tag": "quizzes-zero-classes",
+    "classes": 0,
+    "condition": "No classes:one classes GET,no fanout",
+    "expected": 1,
+    "actual": 1,
+    "paths": [
+      "/api/v1/classes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 0,
+    "firstReceived": "2026-12-10T00:26:47.240Z",
+    "lastCompleted": "2026-12-10T00:26:47.257Z"
+  },
+  {
+    "tag": "assignments-zero-classes",
+    "classes": 0,
+    "condition": "No classes:no assignment requests",
+    "expected": 1,
+    "actual": 1,
+    "paths": [
+      "/api/v1/classes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 0,
+    "firstReceived": "2026-12-10T00:27:01.942Z",
+    "lastCompleted": "2026-12-10T00:27:01.960Z"
+  },
+  {
+    "tag": "quizzes-seven-classes",
+    "classes": 7,
+    "condition": "Cold All classes:1+C=8;empty only after7 successful calls",
+    "expected": 8,
+    "actual": 8,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/10/quizzes",
+      "/api/v1/classes/9/quizzes",
+      "/api/v1/classes/8/quizzes",
+      "/api/v1/classes/7/quizzes",
+      "/api/v1/classes/6/quizzes",
+      "/api/v1/classes/5/quizzes",
+      "/api/v1/classes/4/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 4,
+    "firstReceived": "2026-12-10T00:28:02.515Z",
+    "lastCompleted": "2026-12-10T00:28:02.639Z"
+  },
+  {
+    "tag": "assignments-seven-classes",
+    "classes": 7,
+    "condition": "Cold All classes:1+C=8",
+    "expected": 8,
+    "actual": 8,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/10/assignments",
+      "/api/v1/classes/9/assignments",
+      "/api/v1/classes/8/assignments",
+      "/api/v1/classes/7/assignments",
+      "/api/v1/classes/6/assignments",
+      "/api/v1/classes/5/assignments",
+      "/api/v1/classes/4/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 4,
+    "firstReceived": "2026-12-10T00:28:15.930Z",
+    "lastCompleted": "2026-12-10T00:28:16.151Z"
+  },
+  {
+    "tag": "quizzes-revoked-after",
+    "classes": 1,
+    "condition": "Initial classes+resource403+classes refresh to0;no unauthorized items",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:29:14.174Z",
+    "lastCompleted": "2026-12-10T00:29:32.429Z"
+  },
+  {
+    "tag": "assignments-revoked-after",
+    "classes": 1,
+    "condition": "Selected class revoked:classes+403+classes refresh;filter cleared",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/assignments",
+      "/api/v1/classes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 1,
+    "firstReceived": "2026-12-10T00:30:09.748Z",
+    "lastCompleted": "2026-12-10T00:30:28.596Z"
+  },
+  {
+    "tag": "quizzes-student-regression",
+    "classes": 2,
+    "condition": "Student real data after shared-service changes",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:31:05.349Z",
+    "lastCompleted": "2026-12-10T00:31:05.444Z"
+  },
+  {
+    "tag": "assignments-student-regression",
+    "classes": 2,
+    "condition": "Student own score8/status preserved after shared-service changes",
+    "expected": 3,
+    "actual": 3,
+    "paths": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/assignments",
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "PASS",
+    "observedPeakResourceRequests": 2,
+    "firstReceived": "2026-12-10T00:31:06.127Z",
+    "lastCompleted": "2026-12-10T00:31:06.343Z"
+  }
+]

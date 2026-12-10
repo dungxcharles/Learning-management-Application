@@ -1,0 +1,82 @@
+[
+  {
+    "at": "2026-12-10T00:18:32.779Z",
+    "requestId": 15,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:18:32.809Z",
+    "requestId": 15,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 33
+  },
+  {
+    "at": "2026-12-10T00:18:32.810Z",
+    "requestId": 15,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 169,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-10T00:18:32.829Z",
+    "requestId": 16,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-10T00:18:32.829Z",
+    "requestId": 16,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "request-held",
+    "ruleId": "before-revoked-1796861912228"
+  },
+  {
+    "at": "2026-12-10T00:18:56.285Z",
+    "requestId": 16,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "request-held",
+    "clientClosed": false,
+    "durationMs": 23458
+  },
+  {
+    "at": "2026-12-10T00:18:56.349Z",
+    "requestId": 16,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 176,
+    "durationMs": 23522
+  },
+  {
+    "at": "2026-12-10T00:18:56.350Z",
+    "requestId": 16,
+    "tag": "before-revoked",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 403,
+    "bytes": 176,
+    "durationMs": 23523
+  }
+]

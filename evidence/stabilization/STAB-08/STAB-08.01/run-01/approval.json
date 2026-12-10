@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-10T06:50:57.570535+07:00",
+  "source": "User reply in this chat",
+  "question": "Sửa harness expected 201 thành 200 theo API, hoàn tất fixture đã nộp, kiểm lại và tiếp tục khi đạt?",
+  "answer": "Đồng ý sửa script và tiếp tục khi kiểm lại đạt",
+  "scope": "Test harness correction only; keep original failed setup log."
+}

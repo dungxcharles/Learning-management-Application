@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-10T07:48:28.598168+07:00",
+  "gate": "GATE-STAB-08-03",
+  "status": "Đạt",
+  "browser": "37/37",
+  "requestMatrix": "20/20;62 business GETs",
+  "overviewUnit": "7/7",
+  "authUnit": "9/9",
+  "build": "PASS",
+  "document": "14/14 pages inspected;all11 original photos embedded",
+  "runtime": "15191 direct to18091;fault proxy stopped;manual15190/18090 preserved",
+  "next": "Commit/push then stop;08.04 not started by user instruction"
+}

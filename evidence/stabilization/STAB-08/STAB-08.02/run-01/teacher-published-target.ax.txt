@@ -1,0 +1,83 @@
+Browser tab: 3, Title: "STAB08 Biology — LearnClass", URL: "http://127.0.0.1:15191/classes/2/assignments?assignmentId=4".
+1 AXWebArea STAB08 Biology — LearnClass, URL: 127.0.0.1:15191/classes/2/assignments?assignmentId=4
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: 127.0.0.1:15191/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: 127.0.0.1:15191/notifications
+				7 link Description: Classes, Value: 127.0.0.1:15191/classes
+				8 link Description: Quizzes, Value: 127.0.0.1:15191/quizzes
+				9 link Description: Assignments, Value: 127.0.0.1:15191/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text STAB08 TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading STAB08 Biology, Value: 1
+				16 text STAB08 Biology
+			17 text Join Code: K1KKR5
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selected, settable, boolean) Assignments, Value: 1
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 button Go back
+			30 heading Submissions: Biology submitted work, Value: 1
+				31 text Submissions: Biology submitted work
+			32 text Deadline: 13/12/2026, 06:54 GMT+7
+			33 table
+				34 row
+					35 cell
+						36 text Student
+					37 cell
+						38 text Status
+					39 cell
+						40 text File
+					41 cell
+						42 text Submitted at
+					43 cell
+						44 text Score (0–10)
+					45 cell
+						46 text Feedback
+				47 row
+					48 cell
+						49 text STAB08 S1
+						50 text stab08_s1_1210
+					51 cell
+						52 text Submitted
+					53 cell
+						54 button Download stab08-answer.pdf
+					55 cell
+						56 text 10/12/2026, 06:54 GMT+7
+					57 cell
+						58 text field (disabled) Score (0–10) STAB08 S1
+					59 cell
+						60 text entry area (disabled) Feedback STAB08 S1
+					61 cell
+						62 button (disabled) Save Grade
+						63 text Grading opens after the assignment deadline has passed.
+				64 row
+					65 cell
+						66 text STAB08 LATE
+						67 text stab08_late_1210
+					68 cell
+						69 text Not Submitted
+					70 cell
+						71 text No file
+					72 cell
+						73 text —
+					74 cell
+						75 text field (disabled) Score (0–10) STAB08 LATE
+					76 cell
+						77 text entry area (disabled) Feedback STAB08 LATE
+					78 cell
+						79 button (disabled) Save Grade
+						80 text No submission to grade.
+
+The focused UI element is 1 AXWebArea STAB08 Biology — LearnClass, URL: 127.0.0.1:15191/classes/2/assignments?assignmentId=4
