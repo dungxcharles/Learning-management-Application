@@ -1,0 +1,42 @@
+Browser tab: 2, Title: "Assignments — LearnClass", URL: "http://localhost:15192/assignments?classId=2".
+1 AXWebArea Assignments — LearnClass, URL: localhost:15192/assignments?classId=2
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15192/notifications
+				6 link Description: Classes, Value: localhost:15192/classes
+				7 link Description: Quizzes, Value: localhost:15192/quizzes
+				8 link Description: Assignments, Value: localhost:15192/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S08 Recheck TA
+			11 text Teacher
+		12 container
+			13 heading Assignments, Value: 1
+				14 text Assignments
+			15 text Assignments across your classes. Filter by class
+			16 pop up button (collapsed, settable) Filter by class, Value: S08R2 Class A Two, ID: global-assignments-class, Secondary Actions: Expand
+				17 menu
+					18 All classes
+					19 (selected) S08R2 Class A Two
+					20 S08R2 Class A One
+			21 table
+				22 row
+					23 cell
+						24 text Title
+					25 cell
+						26 text Class
+					27 cell
+						28 text Deadline (GMT+7)
+					29 cell
+						30 text Status
+				31 row
+					32 cell
+						33 link Description: Open S08R2 B Assignment in S08R2 Class A Two, Value: localhost:15192/classes/2/assignments?assignmentId=7
+					34 cell
+						35 text S08R2 Class A Two
+					36 cell
+						37 text 10/12/2026 20:46
+					38 cell
+						39 text Published
+
+The focused UI element is 1 AXWebArea Assignments — LearnClass, URL: localhost:15192/assignments?classId=2

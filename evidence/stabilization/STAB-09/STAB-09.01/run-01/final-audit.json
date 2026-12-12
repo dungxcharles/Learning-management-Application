@@ -1,0 +1,13 @@
+{
+  "time": "2026-12-11T20:01:14.995234+07:00",
+  "wordPagesInspected": 7,
+  "wordSha256": "ce2ee5da35c3d2dc55996f86a807d18f77fbe51ffa2177fc623a31905b947fb7",
+  "linksChecked": 28,
+  "filesSecretScanned": 51,
+  "newFixtureSecretAndJwtScan": "PASS",
+  "frameworkPasswordsRedacted": 8,
+  "mainSourceChanged": 5,
+  "newIntegrationTestClass": 1,
+  "schemaChanged": false,
+  "uiStreamAccepted": false
+}

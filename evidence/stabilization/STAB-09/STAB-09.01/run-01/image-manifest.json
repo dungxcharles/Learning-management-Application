@@ -1,0 +1,29 @@
+[
+  {
+    "file": "before-metadata.jpg",
+    "pixels": [
+      919,
+      754
+    ],
+    "sha256": "c8d22c7a044247d00b1fe75ee2e02e23cbe21b10266f38943e8d48cad2ce2b2f",
+    "capturedAt": "2026-12-11T19:39:14.418623+07:00"
+  },
+  {
+    "file": "after-metadata.jpg",
+    "pixels": [
+      919,
+      755
+    ],
+    "sha256": "0b3d689b7b1346ef3fac63d429f7f051bedfd2e5bd0ef84cf40e08180942c716",
+    "capturedAt": "2026-12-11T19:53:17.260077+07:00"
+  },
+  {
+    "file": "backend-tests.jpg",
+    "pixels": [
+      919,
+      754
+    ],
+    "sha256": "9a5b511c879aa4d329d495afbc80f88d73178532ebadf11a71e894337dc7feba",
+    "capturedAt": "2026-12-11T19:53:33.553325+07:00"
+  }
+]

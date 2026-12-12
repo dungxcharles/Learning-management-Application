@@ -1,0 +1,35 @@
+Browser tab: 4, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15196/classes/1/stream".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15196/classes/1/stream
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15196/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15196/notifications
+				7 link Description: Classes, Value: localhost:15196/classes
+				8 link Description: Quizzes, Value: localhost:15196/quizzes
+				9 link Description: Assignments, Value: localhost:15196/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S09 S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading S09 A Stream, Value: 1
+				16 text S09 A Stream
+			17 button Leave Class
+			18 tab group
+				19 tab (selected, settable, boolean) Stream, Value: 1
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selectable, settable, boolean) Quizzes, Value: 0
+				22 tab (selectable, settable, boolean) Assignments, Value: 0
+			23 container Class stream
+				24 content list Stream content
+					25 link Description: Open Quiz: S09 A Closed before Late join, Value: localhost:15196/classes/1/quizzes?quizId=5
+					26 link Description: Open Assignment: S09 short Deadline grade immutability, Value: localhost:15196/classes/1/assignments?assignmentId=4
+					27 link Description: Open Assignment: S09 new Assignment edited, Value: localhost:15196/classes/1/assignments?assignmentId=2
+					28 link Description: Open Quiz: S09 new Quiz edited, Value: localhost:15196/classes/1/quizzes?quizId=2
+					29 link Description: Open Document: S09 new Document before Publish, Value: localhost:15196/classes/1/documents?documentId=2
+					30 link Description: Open Document: S09 document after old drafts, Value: localhost:15196/classes/1/documents?documentId=1
+					31 link Description: Open Quiz: S09 legacy old Draft Quiz, Value: localhost:15196/classes/1/quizzes?quizId=1
+					32 link Description: Open Assignment: S09 legacy old Draft Assignment, Value: localhost:15196/classes/1/assignments?assignmentId=1
+
+The focused UI element is 19 tab (selected, settable, boolean) Stream, Value: 1

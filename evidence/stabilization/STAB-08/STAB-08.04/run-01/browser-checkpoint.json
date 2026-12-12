@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-10T10:42:35.146Z",
+  "passed": 170,
+  "total": 171,
+  "failed": [
+    {
+      "id": "LONG-CLASS-ERROR-LABEL-READABLE-WITHOUT-OVERFLOW",
+      "expected": true,
+      "actual": false,
+      "result": "Không đạt",
+      "time": "2026-12-10T10:39:31.329Z"
+    }
+  ],
+  "phase": "Paused on real NFR long class error-label overflow; no source fix applied",
+  "tabId": "2",
+  "role": "ta",
+  "pendingGate": "GATE-STAB-08-04"
+}

@@ -1,0 +1,65 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-11T23:47:08.287396+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T23:47:08.314676+07:00",
+      "method": "GET",
+      "path": "/classes/1/documents",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "classId": 1,
+          "title": "S09 disposable deleted-target check",
+          "description": "New isolated QA09 target only; remove after opening; original PDF retained outside uploads.",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T16:46:32.234994Z",
+          "updatedAt": "2026-12-11T16:46:32.234994Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "S09 new Document before Publish",
+          "description": "Real upload before Quiz and Assignment Publish",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T12:49:56.130646Z",
+          "updatedAt": "2026-12-11T12:49:56.130646Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "S09 document after old drafts",
+          "description": "Synthetic metadata baseline",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T12:38:43.183791Z",
+          "updatedAt": "2026-12-11T12:38:43.183791Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-11T23:47:08.481245+07:00",
+      "method": "DELETE",
+      "path": "/documents/4",
+      "account": "ta",
+      "status": 200,
+      "body": null
+    }
+  ]
+}

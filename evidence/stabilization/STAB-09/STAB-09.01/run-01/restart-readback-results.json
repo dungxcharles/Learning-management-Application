@@ -1,0 +1,66 @@
+{
+  "checks": [
+    {
+      "name": "quizzes persisted Publish after backend restart",
+      "expected": "2026-12-11T12:49:56.193346Z",
+      "actual": "2026-12-11T12:49:56.193346Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.663394+07:00"
+    },
+    {
+      "name": "quizzes Student sees same time after restart",
+      "expected": "2026-12-11T12:49:56.193346Z",
+      "actual": "2026-12-11T12:49:56.193346Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.730732+07:00"
+    },
+    {
+      "name": "quizzes legacy null survives restart",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.774225+07:00"
+    },
+    {
+      "name": "assignments persisted Publish after backend restart",
+      "expected": "2026-12-11T12:49:57.486350Z",
+      "actual": "2026-12-11T12:49:57.486350Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.820051+07:00"
+    },
+    {
+      "name": "assignments Student sees same time after restart",
+      "expected": "2026-12-11T12:49:57.486350Z",
+      "actual": "2026-12-11T12:49:57.486350Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.874433+07:00"
+    },
+    {
+      "name": "assignments legacy null survives restart",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.905961+07:00"
+    },
+    {
+      "name": "Grade8 and original Publish survive restart",
+      "expected": [
+        8,
+        "2026-12-11T12:51:18.198413Z"
+      ],
+      "actual": [
+        8.0,
+        "2026-12-11T12:51:18.198413Z"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:33.986908+07:00"
+    },
+    {
+      "name": "No Quiz attempts started by metadata reads",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-11T19:52:36.699244+07:00"
+    }
+  ]
+}

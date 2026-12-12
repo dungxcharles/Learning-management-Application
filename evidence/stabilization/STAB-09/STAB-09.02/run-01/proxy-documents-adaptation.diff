@@ -1,0 +1,11 @@
+--- QA09 proxy before
++++ QA09 proxy with Documents fault scope
+@@ -12,7 +12,7 @@
+ const consumed = new Map()
+ const control = () => { try { return JSON.parse(fs.readFileSync(controlPath, 'utf8')) } catch { return { tag: 'unconfigured', rules: [] } } }
+ const log = (entry) => fs.appendFileSync(logPath, JSON.stringify({ at: new Date().toISOString(), ...entry }) + '\n')
+-const allowedFault = /^\/api\/v1\/classes(?:\/\d+\/(?:quizzes|assignments))?$/
++const allowedFault = /^\/api\/v1\/classes(?:\/\d+\/(?:documents|quizzes|assignments))?$/
+ const server = http.createServer((req, res) => {
+   const start = Date.now(), id = ++sequence, configuration = control(), tag = configuration.tag
+   const info = { requestId: id, tag, method: req.method, path: req.url }

@@ -1,0 +1,132 @@
+{
+  "checks": [
+    {
+      "id": "Production-cold-exact-four",
+      "expected": [
+        "GET /api/v1/classes/1",
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/1",
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "Production-authorized-eight-items",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "Production-warm-exact-three",
+      "expected": [
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "Production-Student-cold-exact-four",
+      "expected": [
+        "GET /api/v1/classes/1",
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/1",
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "result": "Đạt"
+    },
+    {
+      "id": "Production-Student-authorized-eight",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt"
+    }
+  ],
+  "teacherColdRequests": [
+    {
+      "at": "2026-12-11T17:00:02.180Z",
+      "requestId": 630,
+      "tag": "s09-02r2-production-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T17:00:02.226Z",
+      "requestId": 631,
+      "tag": "s09-02r2-production-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/documents",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T17:00:02.228Z",
+      "requestId": 632,
+      "tag": "s09-02r2-production-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/quizzes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T17:00:02.231Z",
+      "requestId": 633,
+      "tag": "s09-02r2-production-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/assignments",
+      "event": "received"
+    }
+  ]
+}

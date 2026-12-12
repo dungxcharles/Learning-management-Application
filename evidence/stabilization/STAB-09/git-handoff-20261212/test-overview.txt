@@ -1,0 +1,19 @@
+
+> learnclass-frontend@0.1.0 test:overview
+> node --test test/overviewData.test.js
+
+✔ global order: deadline first, null last, class ascending and resource descending (5.6633ms)
+✔ status and exact link preserve server state without client eligibility calculations (4.3921ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (65.422ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (1.9825ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (0.7811ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (1.4059ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (2.7979ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 586.7239

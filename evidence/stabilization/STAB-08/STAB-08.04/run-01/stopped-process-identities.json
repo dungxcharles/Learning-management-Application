@@ -1,0 +1,10 @@
+[
+  {
+    "ProcessId": 25360,
+    "CommandLine": "C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe C:\\LMS-SE\\learning-management-application\\frontend\\node_modules\\vite\\bin\\vite.js --host localhost --port 15192 --strictPort"
+  },
+  {
+    "ProcessId": 19436,
+    "CommandLine": "C:\\LMS-SE\\.tools\\node-v24.22.3-win-x64\\node.exe C:\\LMS-SE\\.tools\\stab08-recheck-20261210\\network_proxy.mjs"
+  }
+]

@@ -1,0 +1,82 @@
+Browser tab: 3, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15194/classes/1/assignments?assignmentId=2".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/assignments?assignmentId=2
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15194/notifications
+				6 link Description: Classes, Value: localhost:15194/classes
+				7 link Description: Quizzes, Value: localhost:15194/quizzes
+				8 link Description: Assignments, Value: localhost:15194/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 TA
+			11 text Teacher
+		12 container
+			13 button Go back
+			14 heading S09 A Stream, Value: 1
+				15 text S09 A Stream
+			16 text Join Code: THES8Q
+			17 button Copy code
+				18 image Copy code
+			19 button Edit Class
+			20 button Delete Class
+			21 tab group
+				22 tab (selectable, settable, boolean) Stream, Value: 0
+				23 tab (selectable, settable, boolean) Documents, Value: 0
+				24 tab (selectable, settable, boolean) Quizzes, Value: 0
+				25 tab (selected, settable, boolean) Assignments, Value: 1
+				26 tab (selectable, settable, boolean) Members, Value: 0
+				27 tab (selectable, settable, boolean) Progress, Value: 0
+			28 button Go back
+			29 heading Submissions: S09 new Assignment edited, Value: 1
+				30 text Submissions: S09 new Assignment edited
+			31 text Deadline: 14/12/2026, 19:49 GMT+7
+			32 table
+				33 row
+					34 cell
+						35 text Student
+					36 cell
+						37 text Status
+					38 cell
+						39 text File
+					40 cell
+						41 text Submitted at
+					42 cell
+						43 text Score (0–10)
+					44 cell
+						45 text Feedback
+				46 row
+					47 cell
+						48 text S09 S1
+						49 text s09_s1
+					50 cell
+						51 text Submitted
+					52 cell
+						53 button Download s08-recheck.pdf
+					54 cell
+						55 text 11/12/2026, 19:49 GMT+7
+					56 cell
+						57 text field (disabled) Score (0–10) S09 S1
+					58 cell
+						59 text entry area (disabled) Feedback S09 S1
+					60 cell
+						61 button (disabled) Save Grade
+						62 text Grading opens after the assignment deadline has passed.
+				63 row
+					64 cell
+						65 text S09 LATE
+						66 text s09_late
+					67 cell
+						68 text Not Submitted
+					69 cell
+						70 text No file
+					71 cell
+						72 text —
+					73 cell
+						74 text field (disabled) Score (0–10) S09 LATE
+					75 cell
+						76 text entry area (disabled) Feedback S09 LATE
+					77 cell
+						78 button (disabled) Save Grade
+						79 text No submission to grade.
+
+The focused UI element is 1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/assignments?assignmentId=2

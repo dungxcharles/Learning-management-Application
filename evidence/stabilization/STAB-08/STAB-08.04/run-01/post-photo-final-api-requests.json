@@ -1,0 +1,76 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T18:15:57.980779+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T18:15:58.223785+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T18:15:58.277380+07:00",
+      "method": "GET",
+      "path": "/assignments/4",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S08R2 A Graded",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.608469Z",
+        "studentStatus": "GRADED",
+        "ownSubmission": {
+          "id": 2,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-10T09:46:03.689777Z",
+          "score": 8.0,
+          "feedback": "STAB08 UI regression grade eight",
+          "gradedAt": "2026-12-10T10:37:31.509949Z"
+        },
+        "serverTime": "2026-12-10T11:15:58.272720600Z"
+      }
+    },
+    {
+      "time": "2026-12-10T18:15:58.336484+07:00",
+      "method": "GET",
+      "path": "/assignments/3",
+      "account": "late",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Processing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.512323Z",
+        "studentStatus": "SUBMITTED",
+        "ownSubmission": {
+          "id": 4,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-10T11:13:29.253276Z",
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        },
+        "serverTime": "2026-12-10T11:15:58.331247600Z"
+      }
+    }
+  ]
+}

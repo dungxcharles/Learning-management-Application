@@ -1,0 +1,38 @@
+[
+  {
+    "href": "/classes/5/assignments?assignmentId=7",
+    "label": "Published: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:50.023619Z",
+    "title": "S09 tie Assignment 2"
+  },
+  {
+    "href": "/classes/5/quizzes?quizId=7",
+    "label": "Published: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:49.933677Z",
+    "title": "S09 tie Quiz 2"
+  },
+  {
+    "href": "/classes/5/documents?documentId=7",
+    "label": "Posted: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:49.823961Z",
+    "title": "S09 tie Document 2"
+  },
+  {
+    "href": "/classes/5/assignments?assignmentId=6",
+    "label": "Published: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:49.778066Z",
+    "title": "S09 tie Assignment 1"
+  },
+  {
+    "href": "/classes/5/quizzes?quizId=6",
+    "label": "Published: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:49.680770Z",
+    "title": "S09 tie Quiz 1"
+  },
+  {
+    "href": "/classes/5/documents?documentId=6",
+    "label": "Posted: 12/12/2026 00:03 GMT+7",
+    "time": "2026-12-11T17:03:49.516738Z",
+    "title": "S09 tie Document 1"
+  }
+]

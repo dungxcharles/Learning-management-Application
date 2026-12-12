@@ -32,7 +32,8 @@ public record QuizResponse(
         BigDecimal score,
         Instant effectiveEndTime,
         Instant serverTime,
-        Instant createdAt
+        Instant createdAt,
+        Instant publishedAt
 ) {
     public static QuizResponse from(Quiz q) {
         return from(q, 0L);
@@ -61,7 +62,8 @@ public record QuizResponse(
                 null,
                 null,
                 serverTime,
-                q.getCreatedAt()
+                q.getCreatedAt(),
+                q.getPublishedAt()
         );
     }
 
@@ -104,7 +106,8 @@ public record QuizResponse(
                 score,
                 effectiveEndTime,
                 serverTime,
-                q.getCreatedAt()
+                q.getCreatedAt(),
+                q.getPublishedAt()
         );
     }
 }

@@ -8,6 +8,7 @@
     "build": "vite build",
     "test:auth": "node --test test/authErrorHandling.test.js",
     "test:overview": "node --test test/overviewData.test.js",
+    "test:stream": "node --test test/streamData.test.js",
     "test:documents": "node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js",
     "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js test/quizEditPolicy.test.js",
     "test:progress": "node --test test/assignmentProgress.test.js test/quizProgress.test.js",

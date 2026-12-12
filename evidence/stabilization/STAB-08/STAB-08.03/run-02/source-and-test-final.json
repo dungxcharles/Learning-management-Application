@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-10T16:58:56.776942+07:00",
+  "sourceFilesMatched": 243,
+  "applicationSourceChanges": [],
+  "browserObservationsPassed": 41,
+  "browserObservationsTotal": 41,
+  "requestMeasurementsPassed": 22,
+  "requestMeasurementsTotal": 22,
+  "combinedChecksPassed": 63,
+  "combinedChecksTotal": 63,
+  "overviewUnitTests": 7,
+  "authUnitTests": 9,
+  "build": "PASS",
+  "fullFrontendSuite": "Will run in08.04; not claimed here",
+  "database": "learnclass_stab08_recheck_20261210",
+  "userDatabaseWritten": false,
+  "oldReportsOverwritten": false
+}

@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-10T18:20:00.341892+07:00",
+  "secretAndJwtScan": "PASS",
+  "filesScanned": 238,
+  "wordPagesInspected": 35,
+  "wordSha256": "25e77a1d0d1ceffee00d352e73c97815ab0606ee505b7fc0643e53f377f66a10",
+  "wordOriginalFigures": 36,
+  "imageAxPairs": 153,
+  "sourceChanged": [
+    "frontend/src/styles/globalResources.css"
+  ],
+  "historicalFailurePreserved": true,
+  "historical03WordUnchanged": true
+}

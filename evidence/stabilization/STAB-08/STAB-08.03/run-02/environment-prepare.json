@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-10T16:44:20.273386+07:00",
+  "container": "learnclass-stab06-harness-final-20261209",
+  "db": "learnclass_stab08_recheck_20261210",
+  "dbPort": 15436,
+  "existingDatabasesPreserved": [
+    "learnclass_stab06_clean_final_20261209",
+    "learnclass_stab06_guard_final_20261209",
+    "learnclass_stab06_harness_final_20261209",
+    "learnclass_stab06_harness_suite_final_20261209",
+    "learnclass_stab06_legacy_final_20261209",
+    "postgres"
+  ],
+  "newTables": 14,
+  "schemaSha256": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+  "userEnvironment": "5173/8080/5433 kept",
+  "originalDataReset": false
+}

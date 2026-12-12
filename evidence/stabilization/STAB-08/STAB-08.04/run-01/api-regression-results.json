@@ -1,0 +1,971 @@
+{
+  "checks": [
+    {
+      "name": "ta exact authorized classes",
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.236518+07:00"
+    },
+    {
+      "name": "ta quizzes exact allowed IDs",
+      "expected": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.302665+07:00"
+    },
+    {
+      "name": "ta quizzes exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Draft Quiz",
+          "2026-12-10T13:46:01.074791Z",
+          "DRAFT"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Closing Quiz",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Draft Quiz",
+          "2026-12-10T13:46:01.074791Z",
+          "DRAFT"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Closing Quiz",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.302665+07:00"
+    },
+    {
+      "name": "ta assignments exact allowed IDs",
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.384604+07:00"
+    },
+    {
+      "name": "ta assignments exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          6,
+          1,
+          "S08R2 A Draft",
+          "2026-12-10T13:46:01.074791Z",
+          "DRAFT"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          6,
+          1,
+          "S08R2 A Draft",
+          "2026-12-10T13:46:01.074791Z",
+          "DRAFT"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.385617+07:00"
+    },
+    {
+      "name": "tb exact authorized classes",
+      "expected": [
+        3
+      ],
+      "actual": [
+        3
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.437243+07:00"
+    },
+    {
+      "name": "tb quizzes exact allowed IDs",
+      "expected": [
+        5
+      ],
+      "actual": [
+        5
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.505605+07:00"
+    },
+    {
+      "name": "tb quizzes exact title/class/deadline/publish state",
+      "expected": [
+        [
+          5,
+          3,
+          "S08R2 Private Quiz",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          5,
+          3,
+          "S08R2 Private Quiz",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.511801+07:00"
+    },
+    {
+      "name": "tb assignments exact allowed IDs",
+      "expected": [
+        8
+      ],
+      "actual": [
+        8
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.541403+07:00"
+    },
+    {
+      "name": "tb assignments exact title/class/deadline/publish state",
+      "expected": [
+        [
+          8,
+          3,
+          "S08R2 Private Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          8,
+          3,
+          "S08R2 Private Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.543888+07:00"
+    },
+    {
+      "name": "s1 exact authorized classes",
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.572947+07:00"
+    },
+    {
+      "name": "s1 quizzes exact allowed IDs",
+      "expected": [
+        1,
+        3,
+        4
+      ],
+      "actual": [
+        1,
+        3,
+        4
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.684212+07:00"
+    },
+    {
+      "name": "s1 quizzes exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Closing Quiz",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Closing Quiz",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.687005+07:00"
+    },
+    {
+      "name": "s1 quizzes no Draft/private storage/answers",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.689973+07:00"
+    },
+    {
+      "name": "s1 assignments exact allowed IDs",
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.834854+07:00"
+    },
+    {
+      "name": "s1 assignments exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.838354+07:00"
+    },
+    {
+      "name": "s1 assignments no Draft/private storage/answers",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.840376+07:00"
+    },
+    {
+      "name": "late exact authorized classes",
+      "expected": [
+        1,
+        2
+      ],
+      "actual": [
+        1,
+        2
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.872556+07:00"
+    },
+    {
+      "name": "late quizzes exact allowed IDs",
+      "expected": [
+        1,
+        4
+      ],
+      "actual": [
+        1,
+        4
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.977817+07:00"
+    },
+    {
+      "name": "late quizzes exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          2,
+          "S08R2 B Closing Unattempted Quiz",
+          "2026-12-10T10:11:35.340868Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.981318+07:00"
+    },
+    {
+      "name": "late quizzes no Draft/private storage/answers",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:12.985315+07:00"
+    },
+    {
+      "name": "late assignments exact allowed IDs",
+      "expected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.129069+07:00"
+    },
+    {
+      "name": "late assignments exact title/class/deadline/publish state",
+      "expected": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          1,
+          "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          2,
+          1,
+          "S08R2 A Submitted",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          3,
+          1,
+          "S08R2 A Processing",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          4,
+          1,
+          "S08R2 A Graded",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          5,
+          1,
+          "S08R2 A Missing",
+          "2026-12-10T09:47:41.074791Z",
+          "PUBLISHED"
+        ],
+        [
+          7,
+          2,
+          "S08R2 B Assignment",
+          "2026-12-10T13:46:01.074791Z",
+          "PUBLISHED"
+        ]
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.129069+07:00"
+    },
+    {
+      "name": "late assignments no Draft/private storage/answers",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.129069+07:00"
+    },
+    {
+      "name": "s0 exact authorized classes",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.162857+07:00"
+    },
+    {
+      "name": "s0 quizzes exact allowed IDs",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.167092+07:00"
+    },
+    {
+      "name": "s0 quizzes exact title/class/deadline/publish state",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.169191+07:00"
+    },
+    {
+      "name": "s0 assignments exact allowed IDs",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.169191+07:00"
+    },
+    {
+      "name": "s0 assignments exact title/class/deadline/publish state",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.172778+07:00"
+    },
+    {
+      "name": "Student assignment todo status",
+      "expected": "NOT_SUBMITTED",
+      "actual": "NOT_SUBMITTED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.180222+07:00"
+    },
+    {
+      "name": "Student assignment processing status",
+      "expected": "NOT_SUBMITTED",
+      "actual": "NOT_SUBMITTED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.183209+07:00"
+    },
+    {
+      "name": "Student assignment submitted status",
+      "expected": "SUBMITTED",
+      "actual": "SUBMITTED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.183209+07:00"
+    },
+    {
+      "name": "Student assignment graded status",
+      "expected": "GRADED",
+      "actual": "GRADED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.183209+07:00"
+    },
+    {
+      "name": "Student assignment missing status",
+      "expected": "MISSING",
+      "actual": "MISSING",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.183209+07:00"
+    },
+    {
+      "name": "Student assignment b status",
+      "expected": "NOT_SUBMITTED",
+      "actual": "NOT_SUBMITTED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.183209+07:00"
+    },
+    {
+      "name": "Student grade0 preserved",
+      "expected": 0,
+      "actual": 0.0,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.194814+07:00"
+    },
+    {
+      "name": "Submitted ungraded remains null",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.194814+07:00"
+    },
+    {
+      "name": "Late Student old assignments readable but not required",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:12:13.194814+07:00"
+    },
+    {
+      "name": "Submitted Quiz score0 visible before Deadline",
+      "expected": 0,
+      "actual": 0.0,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:38.938748+07:00"
+    },
+    {
+      "name": "Student live Quiz details remain locked",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:38.938748+07:00"
+    },
+    {
+      "name": "No hidden questions/answers in locked response",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:38.938748+07:00"
+    },
+    {
+      "name": "Closed Quiz details unlock after Deadline+5sec",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.036210+07:00"
+    },
+    {
+      "name": "Owner Teacher retains full result details",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.389237+07:00"
+    },
+    {
+      "name": "Student quizzes Draft direct404",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.439285+07:00"
+    },
+    {
+      "name": "Wrong Teacher and nonmember quizzes direct403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.501043+07:00"
+    },
+    {
+      "name": "Missing quizzes direct404",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.525612+07:00"
+    },
+    {
+      "name": "Student assignments Draft direct404",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.574011+07:00"
+    },
+    {
+      "name": "Wrong Teacher and nonmember assignments direct403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.628236+07:00"
+    },
+    {
+      "name": "Missing assignments direct404",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.654543+07:00"
+    },
+    {
+      "name": "Late Student closed Quiz direct403",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.695534+07:00"
+    },
+    {
+      "name": "Late Student cannot bypass CL06 through start",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.725059+07:00"
+    },
+    {
+      "name": "Quiz with attempt retains configuration lock",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.786720+07:00"
+    },
+    {
+      "name": "Grade0 locks Assignment Deadline",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.876902+07:00"
+    },
+    {
+      "name": "Late file submission rejected by server Deadline",
+      "expected": "DEADLINE_EXCEEDED",
+      "actual": "DEADLINE_EXCEEDED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.923729+07:00"
+    },
+    {
+      "name": "Eligible Student cannot start Quiz after server Deadline",
+      "expected": "DEADLINE_EXCEEDED",
+      "actual": "DEADLINE_EXCEEDED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:39.995081+07:00"
+    },
+    {
+      "name": "ta API session kept after403/404",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.020707+07:00"
+    },
+    {
+      "name": "tb API session kept after403/404",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.041213+07:00"
+    },
+    {
+      "name": "s1 API session kept after403/404",
+      "expected": 4,
+      "actual": 4,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.057561+07:00"
+    },
+    {
+      "name": "late API session kept after403/404",
+      "expected": 8,
+      "actual": 8,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.074048+07:00"
+    },
+    {
+      "name": "s0 API session kept after403/404",
+      "expected": 5,
+      "actual": 5,
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.091857+07:00"
+    },
+    {
+      "name": "Rejected uploads leave original file set unchanged",
+      "expected": {
+        "c149fce5-0122-4413-b8f5-304c000ba039": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0",
+        "fc4de1fb-eb0a-424d-9f28-99fb893b46c4": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      },
+      "actual": {
+        "c149fce5-0122-4413-b8f5-304c000ba039": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0",
+        "fc4de1fb-eb0a-424d-9f28-99fb893b46c4": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T17:13:40.116099+07:00"
+    }
+  ]
+}

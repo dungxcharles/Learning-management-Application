@@ -1,0 +1,465 @@
+{
+  "time": "2026-12-11T19:52:36.978476+07:00",
+  "metadata": {
+    "time": "2026-12-11T19:51:43.565992+07:00",
+    "newDocument": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Document before Publish",
+      "description": "Real upload before Quiz and Assignment Publish",
+      "originalFileName": "s08-recheck.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1372,
+      "createdAt": "2026-12-11T12:49:56.130646200Z",
+      "updatedAt": "2026-12-11T12:49:56.130646200Z"
+    },
+    "newQuiz": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Quiz edited",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:57.413934Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T12:49:57.463639800Z",
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "publishedAt": "2026-12-11T12:49:56.193346Z"
+    },
+    "newAssignment": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Assignment edited",
+      "instructions": "Edited work",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:58.636689Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:49:58.706321100Z",
+      "publishedAt": "2026-12-11T12:49:57.486350Z"
+    },
+    "gradedAssignment": {
+      "id": 4,
+      "classId": 1,
+      "title": "S09 short Deadline grade immutability",
+      "instructions": "Synthetic PDF before short Deadline",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-11T12:51:43.101270Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-11T12:51:18.147709Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:51:18.203337900Z",
+      "publishedAt": "2026-12-11T12:51:18.198413Z"
+    },
+    "serverRecordedOrder": [
+      "DOCUMENT",
+      "QUIZ",
+      "ASSIGNMENT"
+    ],
+    "databaseRows": "ASSIGNMENT|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00\nASSIGNMENT|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:57.48635+00|2026-12-14 12:49:58.636689+00\nASSIGNMENT|3|DRAFT|2026-12-11 12:49:58.51907+00||\nASSIGNMENT|4|PUBLISHED|2026-12-11 12:51:18.147709+00|2026-12-11 12:51:18.198413+00|2026-12-11 12:51:43.10127+00\nQUIZ|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00\nQUIZ|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:56.193346+00|2026-12-14 12:49:57.413934+00\nQUIZ|3|DRAFT|2026-12-11 12:49:57.240648+00||",
+    "checksPassed": 29,
+    "checksTotal": 29,
+    "beforeRestart": true,
+    "gradingFixtureCorrection": "Separate short-deadline assignment; original premature grading rejection and data retained."
+  },
+  "restartChecksPassed": 8,
+  "databaseCounts": {
+    "users": 5,
+    "classes": 3,
+    "class_member": 1,
+    "document": 2,
+    "quiz": 3,
+    "question": 2,
+    "question_option": 8,
+    "quiz_attempt": 0,
+    "quiz_answer": 0,
+    "assignment": 4,
+    "submission": 2
+  },
+  "runtime": {
+    "DbName": "learnclass_stab09_20261211",
+    "TestDbName": "learnclass_stab09_suite_20261211",
+    "Container": "learnclass-stab06-harness-final-20261209",
+    "DbPort": 15436,
+    "BackendPort": 18094,
+    "FrontendPort": 15194,
+    "ProxyPort": 19094,
+    "startedAt": "2026-12-11T19:36:47.857095+07:00",
+    "RunPath": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-09\\STAB-09.01\\run-01",
+    "PrivateRoot": "C:\\LMS-SE\\.tools\\stab09-20261211",
+    "backendPid": 40148,
+    "frontendPid": 32052,
+    "proxyPid": 27684,
+    "viewerPid": 10380,
+    "backendJar": "C:\\LMS-SE\\.tools\\stab09-20261211\\backend-checkout\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+    "backendJarSha256": "4a33d467a7f8ca7ba5fe5a37bbdc0fc9b32179cac72c58cd57fb4d01365f39a2"
+  },
+  "backendTests": {
+    "time": "2026-12-11T19:48:36.982160+07:00",
+    "exitCode": 0,
+    "tests": 308,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "classes": [
+      {
+        "name": "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.AssignmentPublishValidationTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.AssignmentStudentStatusTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.AssignmentTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.SubmissionAccessPolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.SubmissionGradePolicyTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.SubmissionIntegrationTest",
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.SubmissionReceiptTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.classes.ClassCreateIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.classes.ClassDeleteIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.classes.ClassJoinIntegrationTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.classes.ClassViewsIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.document.DocumentUploadIntegrationTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.LearnClassApplicationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.publication.PublicationMetadataIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuestionEntityMappingTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizAutoSubmitEligibilityTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizEditIntegrationTest",
+        "tests": 15,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizEditPolicyTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizEntityMappingTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizInFlightTrackingTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizManualSubmitTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizProgressIntegrationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizPublishIntegrationTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizResultAccessTest",
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizResultIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizScoringServiceTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.quiz.QuizShufflePresentationTest",
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.storage.FileStorageServiceTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.storage.FileValidatorTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.user.AuthLogoutIntegrationTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.user.AuthServiceLoginTest",
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.user.AuthServiceTest",
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.user.ChangePasswordIntegrationTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "name": "com.learnclass.user.UserProfileIntegrationTest",
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ]
+  },
+  "databaseRows": "ASSIGNMENT|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00\nASSIGNMENT|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:57.48635+00|2026-12-14 12:49:58.636689+00\nASSIGNMENT|3|DRAFT|2026-12-11 12:49:58.51907+00||\nASSIGNMENT|4|PUBLISHED|2026-12-11 12:51:18.147709+00|2026-12-11 12:51:18.198413+00|2026-12-11 12:51:43.10127+00\nQUIZ|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00\nQUIZ|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:56.193346+00|2026-12-14 12:49:57.413934+00\nQUIZ|3|DRAFT|2026-12-11 12:49:57.240648+00||"
+}

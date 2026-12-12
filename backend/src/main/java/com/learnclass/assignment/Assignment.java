@@ -2,6 +2,7 @@ package com.learnclass.assignment;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 @Entity
 @Table(name = "assignment")
@@ -37,6 +38,9 @@ public class Assignment {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(name = "published_at")
+    private Instant publishedAt;
+
     protected Assignment() {}
 
     public Assignment(Long classId, String title, String instructions, Instant deadline,
@@ -61,8 +65,13 @@ public class Assignment {
     public String getAttachmentStoredPath() { return attachmentStoredPath; }
     public Long getAttachmentSize() { return attachmentSize; }
     public Instant getCreatedAt() { return createdAt; }
+    public Instant getPublishedAt() { return publishedAt; }
 
-    void publish() { this.status = AssignmentStatus.PUBLISHED; }
+    // The transactional Publish service validates first and holds the row lock.
+    void publish() {
+        this.status = AssignmentStatus.PUBLISHED;
+        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+    }
     void updateDraft(String title, String instructions, Instant deadline) {
         this.title = title;
         this.instructions = instructions;

@@ -1,0 +1,11 @@
+.stream-events { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.stream-event { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); text-decoration: none; }
+.stream-event:hover, .stream-event:focus-visible { background: var(--color-surface-subtle); border-color: var(--color-border-hover); }
+.stream-event-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.stream-event h3 { font-size: 15px; margin: 0 0 8px; }
+.stream-event p { font-size: 12px; margin: 4px 0; color: var(--color-text-muted); }
+.stream-error { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin-bottom: 16px; overflow-wrap: anywhere; }
+.document-linked { overflow-wrap: anywhere; }
+.document-linked dt { font-weight: 600; margin-top: 12px; }
+.document-linked dd { margin: 4px 0 12px; }
+@media (max-width: 800px) { .stream-event { flex-wrap: wrap; gap: 12px; } .stream-event-body { flex-basis: 65%; } }

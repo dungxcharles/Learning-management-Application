@@ -1,0 +1,44 @@
+{
+  "time": "2026-12-12T00:18:26.096182+07:00",
+  "scripts": [
+    {
+      "script": "test:quiz",
+      "tests": 45,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "script": "test:progress",
+      "tests": 6,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "script": "test:auth",
+      "tests": 9,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "script": "test:documents",
+      "tests": 9,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "script": "test:overview",
+      "tests": 7,
+      "fail": 0,
+      "skip": 0
+    },
+    {
+      "script": "test:stream",
+      "tests": 12,
+      "fail": 0,
+      "skip": 0
+    }
+  ],
+  "tests": 88,
+  "build": "PASS",
+  "sourceChanged": false
+}

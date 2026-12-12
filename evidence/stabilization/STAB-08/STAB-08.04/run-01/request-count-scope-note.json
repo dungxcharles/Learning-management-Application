@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-10T10:51:33.574Z",
+  "initial": 4,
+  "expectedFreshPage": 3,
+  "cause": "Tag was enabled immediately after login; it included a preceding My Classes GET plus the fresh global page GET and two resource GETs. Original paths/timestamps and UI evidence preserved.",
+  "resolution": "Repeated the same fresh-load test from a stable page with a new unique tag; expected stayed3 and actual3; Retry actual1. No application source or expected request formula changed."
+}

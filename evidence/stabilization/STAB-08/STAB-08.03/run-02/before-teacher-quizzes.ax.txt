@@ -1,0 +1,69 @@
+Browser tab: 2, Title: "Quizzes — LearnClass", URL: "http://localhost:15192/quizzes".
+0 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes
+	1 container root
+		2 container Sidebar navigation
+			3 container Main navigation
+				4 link Description: Notifications, Value: localhost:15192/notifications
+				5 link Description: Classes, Value: localhost:15192/classes
+				6 link Description: Quizzes, Value: localhost:15192/quizzes
+				7 link Description: Assignments, Value: localhost:15192/assignments
+		8 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			9 text S08 Recheck TA
+			10 text Teacher
+		11 container
+			12 heading Quizzes, Value: 1
+				13 text Quizzes
+			14 text Quizzes across your classes. Filter by class
+			15 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				16 menu
+					17 (selected) All classes
+					18 S08R2 Class A Two
+					19 S08R2 Class A One
+			20 table
+				21 row
+					22 cell
+						23 text Title
+					24 cell
+						25 text Class
+					26 cell
+						27 text Deadline (GMT+7)
+					28 cell
+						29 text Status
+				30 row
+					31 cell
+						32 link Description: Open S08R2 A Closing Quiz in S08R2 Class A One, Value: localhost:15192/classes/1/quizzes?quizId=3
+					33 cell
+						34 text S08R2 Class A One
+					35 cell
+						36 text 10/12/2026 16:47
+					37 cell
+						38 text Published
+				39 row
+					40 cell
+						41 link Description: Open S08R2 A Draft Quiz in S08R2 Class A One, Value: localhost:15192/classes/1/quizzes?quizId=2
+					42 cell
+						43 text S08R2 Class A One
+					44 cell
+						45 text 10/12/2026 20:46
+					46 cell
+						47 text Draft
+				48 row
+					49 cell
+						50 link Description: Open S08R2 A Live Quiz in S08R2 Class A One, Value: localhost:15192/classes/1/quizzes?quizId=1
+					51 cell
+						52 text S08R2 Class A One
+					53 cell
+						54 text 10/12/2026 20:46
+					55 cell
+						56 text Published
+				57 row
+					58 cell
+						59 link Description: Open S08R2 B Live Quiz in S08R2 Class A Two, Value: localhost:15192/classes/2/quizzes?quizId=4
+					60 cell
+						61 text S08R2 Class A Two
+					62 cell
+						63 text 10/12/2026 20:46
+					64 cell
+						65 text Published
+
+The focused UI element is 6 link Description: Quizzes, URL: localhost:15192/quizzes

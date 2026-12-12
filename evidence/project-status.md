@@ -70,3 +70,19 @@
 - STAB-08..12 chưa chạy. Bước kếtiếp khi đượcgiao làSTAB-08.01 nốiQuizzes toàncục rồi08.02Assignments,loading/error/responsecũ vàdeep-link/hồi quy. Notifications/global hiện trangchờ ở07 làđúngphạmvishell, chưa nhậnAC-NAV-01/TC-NAV-01/04 toànluồng trước12.
 - Lưu ýmetadataGit cũ: dòngSTAB06trongresults cònghi04local tại mốccũ; logGit/current xácnhận04đãxuấtbản498b518 vàbàn giao827bc51 trướcnhánh07. Lượt này không đổiGATE/testexpected vì ghi chúxuấtbảnđó. CURRENTđãthêmmốcđồngbộ, giữmọinộidungbàn giaocũ vàNextactionchưa08.
 - Cuối lượt: chỉCURRENT/evidenceproject-status làghichúauditlocalchưacommit/push; cachePythoncósẵngiữnguyên. Chưa triểnkhaiSTAB08, khôngthaymãứngdụng/dữliệu/server. Việc tiếptheo: người giaoviệcreview/giaoSTAB08.
+
+## Bàn giao Git đến hết STAB-09 — 2026-12-12T12:00:34.217409+07:00
+
+Người dùng yêu cầu tạo nhánh mới rồi commit/push GitLab đến hết STUB09. Đã fetch origin;codex/stab08-global/HEAD348f35d khớp remote-tracking0/0. Tạo nhánh mới `codex/stab09-complete`,giữ mọi thay đổi local đã làm.
+
+Phạm vi:gói chốt08.03/run-02 và08.04 cònlocal;writer/DTO Publish09,Stream API thật/Document target/legacy/tie/race cùngtest vàbáocáo09.01..04. STAB09 đủ4/4GATE,AC-STAB-11 Đạt;41/59GATE,13/20AC. Hồi quy cuối09.04:73/73browser,36/36readback,9/9Publish,88/88frontend/build;Word11/11trang đã kiểm/gửi. [Hồ sơ09](stabilization/STAB-09/README.md).
+
+Audit trước stage:842file,20.72MiB;7Word cập nhật của08/09 khớp hash validation91trang tổng cộng. Đây là đối chiếu hash các trang đã được kiểm từnglượt,không tuyên bố renderlại91trang ở lượtGit. Source ứng dụng vàpackageJSON khớp bản cuối đã test;không chạy lại test ứng dụng cho thay đổi Git/tài liệu. Secret scan với credentialQA hiện có vàJWT/GitLab token/PEM pattern Đạt,không công bố giá trịsecret. Private `.tools`,DB,uploads,node_modules/dist vàcredential không đưa lênGit.
+
+Trạng thái tại mốc này:nhánh đã tạo,chuẩn bịstage/commit/push. Xác nhận remoteSHA ghi ởmục tiếp theo sau khi pushthành công. Không triển khai10,merge hoặcforcepush;giữ app/server/dữ liệu người dùng.
+
+### Kiểm đóng gói Git trước commit
+
+Git staged whitespace check phát hiện khoảng trắng/CRCRLF vốn có trong log/AX/XML gốc và một dòng trống EOF ởhelper legacy. Giữ nguyên byte mọi bằng chứng; thêm .gitattributes chỉ cho ba thư mục evidence mới để không chuẩn hóa newline hoặc áp formatting lên raw capture. Source và tài liệu ngoài phạm vi đó giữ check whitespace bình thường. Helper legacy chỉ bỏ dòng trống EOF,không đổi hành vi.
+
+Đã chạy lại88/88frontend vàbuild sau formatting;hash mọi asset production khớp đúng bản cuối09.04. Backend/source khác và7Word giữ nguyên. [Log và hash đóng gói](stabilization/STAB-09/git-handoff-20261212/packaging-checks.json). Các kết quả09.04 trước đó giữ lịch sử nguyên bản;không sửa các hash đã gửi.

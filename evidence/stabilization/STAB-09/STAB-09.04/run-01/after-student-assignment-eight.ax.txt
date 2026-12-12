@@ -1,0 +1,36 @@
+Browser tab: 4, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15196/classes/1/assignments?assignmentId=4".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15196/classes/1/assignments?assignmentId=4
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15196/notifications
+				6 link Description: Classes, Value: localhost:15196/classes
+				7 link Description: Quizzes, Value: localhost:15196/quizzes
+				8 link Description: Assignments, Value: localhost:15196/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 S1
+			11 text Student
+		12 container
+			13 button Go back
+			14 heading S09 A Stream, Value: 1
+				15 text S09 A Stream
+			16 button Leave Class
+			17 tab group
+				18 tab (selectable, settable, boolean) Stream, Value: 0
+				19 tab (selectable, settable, boolean) Documents, Value: 0
+				20 tab (selectable, settable, boolean) Quizzes, Value: 0
+				21 tab (selected, settable, boolean) Assignments, Value: 1
+			22 button Go back
+			23 heading S09 short Deadline grade immutability, Value: 1
+				24 text S09 short Deadline grade immutability
+			25 text Graded Deadline :  11/12/2026 19:51 GMT+7
+			26 heading Instructions, Value: 3
+				27 text Instructions
+			28 text Synthetic PDF before short Deadline Score (0–10) :  8.00  / 10 Feedback :  S09 score 8
+			29 heading My Submission, Value: 3
+				30 text My Submission
+			31 text s08-recheck.pdf
+			32 button Description: Download s08-recheck.pdf, Help: Download
+			33 text Submitted at :  11/12/2026 19:51 GMT+7 Grade received :  8
+
+The focused UI element is 1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15196/classes/1/assignments?assignmentId=4

@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-12T11:33:41.182858+07:00",
+  "wordPagesInspected": 11,
+  "wordSha256": "dc70d45312f203ecc2b979230ee2bf8b7c9d8c06b013d026c1b9bad70b7f5b06",
+  "allFiveWordHashesMatch": [
+    {
+      "run": "STAB-09.01/run-01",
+      "wordSha256": "ce2ee5da35c3d2dc55996f86a807d18f77fbe51ffa2177fc623a31905b947fb7",
+      "pagesInspected": 7
+    },
+    {
+      "run": "STAB-09.02/run-01",
+      "wordSha256": "4cebae73a3c706bd4697653e7e1f619a490090e8b5569153fdf0bb5ba6dd0808",
+      "pagesInspected": 9
+    },
+    {
+      "run": "STAB-09.02/run-02",
+      "wordSha256": "a5976a4dd810c0594deb8022a0d1d4c1e0e727b3d8b30ef61fa00bc1951246fb",
+      "pagesInspected": 4
+    },
+    {
+      "run": "STAB-09.03/run-01",
+      "wordSha256": "188dc4a7b9752cd6d860f4e39fc7268e6524e17cf0d029cedb429c9d5d2f4df8",
+      "pagesInspected": 9
+    },
+    {
+      "run": "STAB-09.04/run-01",
+      "wordSha256": "dc70d45312f203ecc2b979230ee2bf8b7c9d8c06b013d026c1b9bad70b7f5b06",
+      "pagesInspected": 11
+    }
+  ],
+  "filesSecretScanned": 248,
+  "actualQaSecretsJwtAndFrameworkPasswordScan": "PASS",
+  "sourceMatched": true,
+  "gitDiffCheck": "PASS",
+  "browser": 73,
+  "readback": 36,
+  "backendPublication": 9,
+  "frontend": 88,
+  "build": "PASS",
+  "qaAttempts": 1,
+  "intentionalAttemptId": 1,
+  "qaSubmissions": 2,
+  "protectedUploads": 8,
+  "userDataPreserved": true,
+  "nativeWordOrDesktopUsed": false
+}

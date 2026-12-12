@@ -1,0 +1,94 @@
+Browser tab: 2, Title: "Assignments — LearnClass", URL: "http://localhost:15192/assignments".
+1 AXWebArea Assignments — LearnClass, URL: localhost:15192/assignments
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck TA
+			12 text Teacher
+		13 container
+			14 heading Assignments, Value: 1
+				15 text Assignments
+			16 text Assignments across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-assignments-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+					21 STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			22 text Partial results. Some classes could not be loaded.
+			23 content list Classes that could not be loaded
+				24 container
+					25 AXListMarker • 
+					26 text BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+			27 button Retry
+			28 table
+				29 row
+					30 cell
+						31 text Title
+					32 cell
+						33 text Class
+					34 cell
+						35 text Deadline (GMT+7)
+					36 cell
+						37 text Status
+				38 row
+					39 cell
+						40 link Value: localhost:15192/classes/1/assignments?assignmentId=5, Description: Open S08R2 A Missing in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					41 cell
+						42 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					43 cell
+						44 text 10/12/2026 16:47
+					45 cell
+						46 text Published
+				47 row
+					48 cell
+						49 link Value: localhost:15192/classes/1/assignments?assignmentId=4, Description: Open S08R2 A Graded in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					50 cell
+						51 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					52 cell
+						53 text 10/12/2026 16:47
+					54 cell
+						55 text Published
+				56 row
+					57 cell
+						58 link Value: localhost:15192/classes/1/assignments?assignmentId=6, Description: Open S08R2 A Draft in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					59 cell
+						60 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					61 cell
+						62 text 10/12/2026 20:46
+					63 cell
+						64 text Draft
+				65 row
+					66 cell
+						67 link Value: localhost:15192/classes/1/assignments?assignmentId=3, Description: Open S08R2 A Processing in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					68 cell
+						69 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					70 cell
+						71 text 10/12/2026 20:46
+					72 cell
+						73 text Published
+				74 row
+					75 cell
+						76 link Value: localhost:15192/classes/1/assignments?assignmentId=2, Description: Open S08R2 A Submitted in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					77 cell
+						78 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					79 cell
+						80 text 10/12/2026 20:46
+					81 cell
+						82 text Published
+				83 row
+					84 cell
+						85 link Value: localhost:15192/classes/1/assignments?assignmentId=1, Description: Open STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					86 cell
+						87 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					88 cell
+						89 text 10/12/2026 20:46
+					90 cell
+						91 text Published
+
+The focused UI element is 1 AXWebArea Assignments — LearnClass, URL: localhost:15192/assignments

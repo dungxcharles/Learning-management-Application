@@ -1,0 +1,48 @@
+Browser tab: 2, Title: "STAB09.01 before metadata", URL: "http://127.0.0.1:15195/before01.html".
+0 AXWebArea STAB09.01 before metadata, URL: 127.0.0.1:15195/before01.html
+	1 heading STAB09.01 — Before implementation, Value: 1
+		2 text STAB09.01 — Before implementation
+	3 text Local evidence viewer generated from real API/DB logs; this is not application UI.
+	4 text 2026-12-11T19:38:43.508675+07:00
+	5 text Old Draft → new Document → successful Quiz / Assignment Publish. Writer/DTO is still missing.
+	6 table
+		7 row
+			8 cell
+				9 text Resource
+			10 cell
+				11 text Status
+			12 cell
+				13 text Created (UTC)
+			14 cell
+				15 text API publishedAt
+			16 cell
+				17 text DB published_at
+		18 row
+			19 cell
+				20 text Quiz 1
+			21 cell
+				22 text PUBLISHED
+			23 cell
+				24 text 2026-12-09T12:38:42.027341Z
+			25 cell
+				26 text field absent
+			27 cell
+				28 text NULL
+		29 row
+			30 cell
+				31 text Assignment 1
+			32 cell
+				33 text PUBLISHED
+			34 cell
+				35 text 2026-12-09T12:38:42.027341Z
+			36 cell
+				37 text field absent
+			38 cell
+				39 text NULL
+	40 heading Raw database readback, Value: 2
+		41 text Raw database readback
+	42 text ASSIGNMENT|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00
+QUIZ|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00
+	43 text Evidence: baseline-metadata.json and baseline-api-requests.json. No legacy timestamp fabricated.
+
+The focused UI element is 0 AXWebArea STAB09.01 before metadata, URL: 127.0.0.1:15195/before01.html

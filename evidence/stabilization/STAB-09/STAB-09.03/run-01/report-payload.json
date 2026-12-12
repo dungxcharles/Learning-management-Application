@@ -1,0 +1,209 @@
+{
+  "title": "STAB-09.03 — Legacy, thứ tự và response cũ",
+  "intro": "Created/Published, tie-break và quyền khi chuyển lớp/tài khoản Đạt. 42/42 browser, 33/33 đối chiếu và 12/12 test Stream. Không đổi source ứng dụng.",
+  "metadata": "Codex; run-01; 2026-12-12T00:13:50.504587+07:00; UTC+07:00. codex/stab 08-global, HEAD 348f35d và source 02 giữ nguyên.",
+  "sections": [
+    {
+      "heading": "1. Mục tiêu và phạm vi",
+      "paragraphs": [
+        "STAB-09.03 đối chứng GATE-STAB-09-03, STREAM-04 và phần response cũ/mất quyền của STREAM-03. Kiểm Created của legacy, Published thật, thứ tự bằng timestamp và chuyển lớp/tài khoản khi nguồn còn chậm.",
+        "Dùng production localhost 15196, cùng bundle đã kiểm ở09.02 run-02. Không sửa source ứng dụng ở bước 03: projection/sort/scope/AbortController của bước 02 đã đáp ứng các phép kiểm. Backend/JAR/schema và phần 08 giữ nguyên."
+      ]
+    },
+    {
+      "heading": "2. Hiện trạng trước kiểm",
+      "paragraphs": [
+        "Quiz 1/Assignment 1 lớp 1 là legacy thật từ baseline trước writer, publishedAt vẫn NULL và createdAt khác Deadline. Trước kiểm đã lưu DOM/ảnh Student, API và hash source. Không gán lại publishedAt cho các bài này.",
+        "Tạo riêng lớp 5 S09 TIE Stream, hai Document, hai Quiz và hai Assignment có ID 6/7. Lưu timestamp API/DB và ảnh nguyên thủy trước khi đặt đúng sáu timestamp của fixture mới bằng nhau tới microsecond. Đây là điều kiện test tie, không phải sửa writer hoặc làm lại lịch sử Publish của bài cũ. Lớp Database/id 4 do người dùng thử được giữ nguyên."
+      ],
+      "figures": [
+        {
+          "file": "before-teacher-tie-original-times.jpg",
+          "caption": "Trước fixture control; Teacher A/lớp 5; sáu mục mới có giờ upload/Publish riêng, sắp theo giờ thực. Ảnh browser gốc 1265 × 712 px; hash trong manifest."
+        }
+      ]
+    },
+    {
+      "heading": "3. Các thao tác và phép kiểm",
+      "paragraphs": [
+        "1) Teacher/S1 đọc legacy và bài mới, kiểm nhãn/time trong DOM với metadata API, F5 rồi đọc lại. Legacy phải Created=createdAt và khác Deadline; bài mới phải dùng publishedAt. Không composer, textbox hoặc @tag.",
+        "2) Đặt timestamp của sáu mục mới lớp 5 bằng 2026-12-11T17:04:00.123456Z; đọc lại sáu API của hai vai trò. Kiểm thứ tự Document 7→Document 6→Quiz 7→Quiz 6→Assignment 7→Assignment 6, không gộp mục cùngID; F5/re-entry giữ nguyên.",
+        "3) Giữ response 200 thật của lớpA qua proxy; trong UI đi Classes→lớp rỗng, hoặc logout/login TeacherB. Chỉ đọc/assert DOM cuối sau khi log đã ghi response cũ được thả. Làm riêng Teacher/S1 và đổi tài khoản.",
+        "4) S0 chỉ tham gia tạm lớp 5; tạo lỗi 503 một nguồn để có bốn mục đang giữ. S0 rời đúng membership mới này bằng API thật, Retry phải 403 và bỏ cả nguồn đã tải; Back to Classes tải danh sách mới, old Document/F5 bị 403. Không xóa user, lớp hoặc tài nguyên."
+      ]
+    },
+    {
+      "heading": "4. Kết quả và ảnh sau",
+      "paragraphs": [
+        "Legacy hai loại bài đúng Created, không giả Published; bài mới dùng giờ giao thật. Sáu timestamp bằng nhau giữ đủ sáu mục và đúng kind/ID, Teacher/S1 cùng thứ tự sauF 5. Timestamp giữ đủmicrosecond trong datetime.",
+        "Ba race được kiểm lại sau mốc release thực: response lớp/tài khoản cũ không thay URL, heading hoặc mục của lớp/tài khoản mới. S0 mất quyền không còn card cũ, vẫn giữ phiên đăng nhập; danh sách lớp bỏ lớp 5 và target cũ bị chặn.",
+        "Một probe harness ban đầu yêu cầu proxy phải ghi discarded bị sai giả định: Vite có thể nhận upstream 200 dù browser đã hủy. Giữ expected/actual gốc và ghi note; kiểm lại đúng hành vi sản phẩm sau khi quan sát release. Không đổi expected UI và không nhận Đạt từ việc chỉ bấm chuyển trang."
+      ],
+      "figures": [
+        {
+          "file": "after-teacher-legacy-full.jpg",
+          "caption": "Sau; Teacher A/lớp 1; bài mới Published, hai legacy cuối danh sách Created; ảnh toàn trang. Ảnh browser gốc 1265 × 1245 px; hash trong manifest."
+        },
+        {
+          "file": "after-teacher-tie-full.jpg",
+          "caption": "Sau; Teacher A/lớp 5; sáu timestamp bằng nhau, Document rồi Quiz rồi Assignment, mỗi loại ID giảm; ảnh toàn trang. Ảnh browser gốc 1265 × 1004 px; hash trong manifest."
+        },
+        {
+          "file": "before-S1-observed-held.jpg",
+          "caption": "Trước chuyển lớp; S1/lớp 1; source Quiz 200 đang giữ, Stream Loading. Ảnh browser gốc 904 × 743 px; hash trong manifest."
+        },
+        {
+          "file": "after-S1-observed-release.jpg",
+          "caption": "Sau khi log xác nhận response cũ đã thả; S1 vẫn ở lớp 3 rỗng, không item lớp 1. Ảnh browser gốc 904 × 743 px; hash trong manifest."
+        },
+        {
+          "file": "before-permission-loss.jpg",
+          "caption": "Trước mất quyền; S0/lớp 5; Partial và bốn mục từ nguồn thành công. Ảnh browser gốc 905 × 743 px; hash trong manifest."
+        },
+        {
+          "file": "after-permission-loss-cleared.jpg",
+          "caption": "Sau rời membership QA và Retry 403; không còn card cũ, có đường Back to Classes. Ảnh browser gốc 905 × 743 px; hash trong manifest."
+        }
+      ]
+    },
+    {
+      "heading": "5. Bảng kiểm và kết quả",
+      "paragraphs": [
+        "42/42 kiểm browser nghiệm thu, 33/33 đối chiếu API/DB/source/transport và 12/12 test Stream Đạt; không skip. Hash source và bundle giữ nguyên nên 88 test/build của 09.02 vẫn đúng cho bản chạy này; không nhận là đã chạy lại 88 trong 03.",
+        "Fixture QA gốc vẫn 0 QuizAttempt/2 Submission, điểm NULL và 8 giữ nguyên; năm file cũ giữ hash. Hai file tie mới được giữ; dữ liệu người dùng nằm ngoài tập fixture không bị reset hoặc cleanup."
+      ],
+      "tables": [
+        {
+          "headers": [
+            "Biến thể",
+            "Expected",
+            "Actual",
+            "Kết quả"
+          ],
+          "widths": [
+            1.6,
+            2.1,
+            1.9,
+            0.9
+          ],
+          "rows": [
+            [
+              "Legacy/mới",
+              "Created vsPublished đúng nguồn",
+              "Teacher/S1/F5 đúng",
+              "Đạt"
+            ],
+            [
+              "Tie 6 mục",
+              "Kind rồiID giảm; không gộp",
+              "Hai vai trò/F5 đúng",
+              "Đạt"
+            ],
+            [
+              "Race lớp",
+              "Response cũ không ghi đè lớp mới",
+              "Teacher/S1 sau release",
+              "Đạt"
+            ],
+            [
+              "Race account",
+              "TA cũ không hiện ởTB",
+              "TB chỉ 3 mục riêng",
+              "Đạt"
+            ],
+            [
+              "Vừa mất quyền",
+              "403 bỏ dữ liệu cũ và target",
+              "S0 Retry/list/target/F5 đúng",
+              "Đạt"
+            ],
+            [
+              "Dữ liệu/source",
+              "Giữ file/điểm/quyền/source",
+              "33/33; 12/12 unit",
+              "Đạt"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "heading": "6. Kết luận và cách test tay",
+      "paragraphs": [
+        "GATE-STAB-09-03 Đạt kỹ thuật; chỉ chốt sau khi Word được render, xem mọi trang và gửi trong chat. Sau bàn giao 03: STAB 09 đạt 3/4 GATE, toàn đợt 40/59 GATE và 12/20 AC; chưa chốt AC-STAB-11 trước hồi quy 09.04.",
+        "Test tay: vào Stream lớp 1, hai bài legacy cuối danh sách có Created; Published mới không dùng Deadline. Vào S09 TIE Stream, sáu mục cùng giờ vẫn theo Document→Quiz→Assignment, mỗi loại ID 7 trướcID 6; F5 không đảo. Đổi lớp bằng Classes, không thấy nội dung lớp cũ. Ca tải chậm/mất quyền dùng fixture/proxy QA đã có log, không cần dừng server của người dùng.",
+        "Next action:09.04 hồi quy Publish/service/browser, lớp/Quiz/Assignment và khóa đáp án, Deadline. Giữ server/DB/files và các báo cáo đã gửi; không commit/push/merge hoặc triển khaiSTAB 10."
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Plan/expected",
+      "file": "../../../../../docs/tests/stabilization/05-toan-cuc-stream/stab-09-stream.md"
+    },
+    {
+      "label": "Test-plan trước kiểm",
+      "file": "test-plan.json"
+    },
+    {
+      "label": "42 kiểm nghiệm thu và probe gốc",
+      "file": "browser-results.json"
+    },
+    {
+      "label": "Phân loại probe",
+      "file": "transport-probe-note.json"
+    },
+    {
+      "label": "33 đối chiếu dữ liệu/source/transport",
+      "file": "readback-results.json"
+    },
+    {
+      "label": "API đọc lại",
+      "file": "readback-api.json"
+    },
+    {
+      "label": "Timestamp gốc trước fixture control",
+      "file": "tie-original-db.json"
+    },
+    {
+      "label": "Chỉ sáu timestamp mới được control",
+      "file": "tie-controlled-db.json"
+    },
+    {
+      "label": "Membership QA được rời",
+      "file": "permission-loss.json"
+    },
+    {
+      "label": "Proxy raw",
+      "file": "proxy-results.json"
+    },
+    {
+      "label": "12 test Stream",
+      "file": "stream-tests.txt"
+    },
+    {
+      "label": "Source/bundle/file cuối",
+      "file": "source-after.json"
+    },
+    {
+      "label": "Ảnh gốc manifest",
+      "file": "image-manifest.json"
+    },
+    {
+      "label": "Student legacy toàn trang",
+      "file": "after-student-legacy-full.jpg"
+    },
+    {
+      "label": "Student tie toàn trang",
+      "file": "after-student-tie-full.jpg"
+    },
+    {
+      "label": "Teacher race saurelease",
+      "file": "after-TA-observed-release.jpg"
+    },
+    {
+      "label": "Account race saurelease",
+      "file": "after-account-observed-release.jpg"
+    }
+  ]
+}

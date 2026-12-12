@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-10T18:17:12.147534+07:00",
+  "step": "STAB-08.04",
+  "gate": "GATE-STAB-08-04",
+  "browserEffective": {
+    "passed": 301,
+    "total": 301
+  },
+  "beforeCss": {
+    "passed": 170,
+    "total": 171,
+    "failed": 1,
+    "file": "browser-results-before-css-fix.json"
+  },
+  "apiRegression": {
+    "passed": 61,
+    "total": 61
+  },
+  "finalReadback": {
+    "passed": 29,
+    "total": 29,
+    "original": 21,
+    "afterSupplementalUpload": 8
+  },
+  "frontend": {
+    "passed": 76,
+    "total": 76,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0
+  },
+  "productionBuild": "PASS",
+  "finalNormalVariants": 12,
+  "postCssErrorRetryVariants": 12,
+  "imageAxPairs": 153,
+  "sourceChanges": [
+    "frontend/src/styles/globalResources.css"
+  ],
+  "applicationDiff": "One approved overflow-wrap line",
+  "backendAggregateAdded": false,
+  "backendFullSuiteRerun": false,
+  "requestCountsAreIncludedInBrowserChecks": true
+}

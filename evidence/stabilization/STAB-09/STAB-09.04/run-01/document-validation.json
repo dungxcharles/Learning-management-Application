@@ -1,0 +1,135 @@
+{
+  "validatedAt": "2026-12-12T11:32:15.811447+07:00",
+  "docxSha256": "dc70d45312f203ecc2b979230ee2bf8b7c9d8c06b013d026c1b9bad70b7f5b06",
+  "pdfSha256": "2b98f49eb2e24193f87aeb5318c04526bdec7eba5bf496652852ecb05494d118",
+  "pageCount": 11,
+  "pagesInspected": 11,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "f6d560b6012d2e42d49a6b6dac77532eb7a94bbabf2c308217b7cbe1806411f5",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "a31c27e368985b677d9e770921be6660709f7e37eb0821866236a33750f1706a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "7acef1c5441641a533fced686b1cb536371d58ce41692750b89afac6fb0ceff0",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "64de76feb6234d4edf1c2518c6f91a2ae1f6e87dc77db6b220dd739ad7d5381a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 5,
+      "sha256": "47a7e3276bc59aed217b33d29d80e1060c9a99ab432bad472bdbbcd4c31ef69e",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 6,
+      "sha256": "59bb2d19b143c3495619548f8d2338bccb860b79b49dc84967227188d89fdcb1",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 7,
+      "sha256": "5734dbc2cee9e9ab4180fe7eb920685d3827fd6edeb7f932d6a1539ad9684d43",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 8,
+      "sha256": "f1b00f5ede08f28deef1b4147ccee34fbd528284e0b435bc9fe7546c57119676",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 9,
+      "sha256": "a069341ae53d67dca633d1a65183528e609e8f213640ec23e637af2533046156",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 10,
+      "sha256": "8adf7cb817d82ba250ab322eb7c25a9d43bb5f6d6a04853593bda7ff8fbebc19",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 11,
+      "sha256": "46d4e39d36be63d6382ea4bfbf54016b05159d0ea5579244f3d66f8e525f306b",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-student-quiz-not-started.jpg",
+      "sha256": "dcb433371d3113920551205e77b9d55ff4ab2f16b0c6f1a24e4dffbcb6a53a64",
+      "dimensions": [
+        904,
+        743
+      ]
+    },
+    {
+      "file": "after-student-zero-result-locked.jpg",
+      "sha256": "c20a729cb8207efc5311cb5a176cd9e5673a3354dfdb8f0bb2091b542fecf9e1",
+      "dimensions": [
+        904,
+        743
+      ]
+    },
+    {
+      "file": "after-teacher-quiz-zero-detail.jpg",
+      "sha256": "76b3f1eb062ed2d0dc400b417d38ee73b1546aea9c94c073c8e00ec71e5cfc0a",
+      "dimensions": [
+        904,
+        743
+      ]
+    },
+    {
+      "file": "after-S1-long-stream-768.jpg",
+      "sha256": "a4246e5f2ee00587d1278dda7fa2a4d1083042a2be15d57f4fbf032c56c75b01",
+      "dimensions": [
+        753,
+        882
+      ]
+    },
+    {
+      "file": "after-S1-long-document-1280.jpg",
+      "sha256": "9b00aedaa6a22d4d10f04009cb79ce1c1d360269beb118b87b6cfb21bb24164b",
+      "dimensions": [
+        1265,
+        712
+      ]
+    },
+    {
+      "file": "after-document-original-title-restored.jpg",
+      "sha256": "f1f47cc697e19a133993ef771998a16cf710756f549d3ceec527edeb9a7ea9ab",
+      "dimensions": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "after-final-student-stream.jpg",
+      "sha256": "d511d2286c0daa5f0c91b43f0349c922d7987aee9a868aa536961f5088c52210",
+      "dimensions": [
+        1265,
+        1245
+      ]
+    },
+    {
+      "file": "automated-tests.jpg",
+      "sha256": "96171b1fc2185b19c0b7ce67fb9a462cc841594321be20a2ac80e539455e11b2",
+      "dimensions": [
+        905,
+        955
+      ]
+    }
+  ],
+  "linksChecked": 20,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

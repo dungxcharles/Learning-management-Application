@@ -1,0 +1,6 @@
+{
+  "probe": "TB-fresh-four-GETs",
+  "classification": "Harness expectation error; not GATE requirement",
+  "evidence": "Unchanged main.jsx enables React.StrictMode; unchanged ClassDetailPage effect loads shell twice in Vite dev. Source data requests are exactly one each. Original probe retained.",
+  "contract": "GATE09-02 requires exact authorized items and targets, no shell request-count limit."
+}

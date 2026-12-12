@@ -1,0 +1,99 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T17:10:50.189127+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:10:50.336816+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:10:50.382104+07:00",
+      "method": "PUT",
+      "path": "/quizzes/4",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 2,
+        "title": "S08R2 B Closing Unattempted Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T10:11:35.340868Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T10:10:50.375811100Z",
+        "createdAt": "2026-12-10T09:46:01.792460Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:10:50.432569+07:00",
+      "method": "GET",
+      "path": "/submissions/2/download",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "bytes": 1381,
+        "sha256": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      }
+    },
+    {
+      "time": "2026-12-10T17:10:50.512648+07:00",
+      "method": "PUT",
+      "path": "/submissions/2/grade",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "submissionId": 2,
+        "score": 0,
+        "feedback": "STAB08 regression initial zero",
+        "gradedAt": "2026-12-10T10:10:50.497838800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:10:50.571212+07:00",
+      "method": "GET",
+      "path": "/assignments/4",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S08R2 A Graded",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.608469Z",
+        "studentStatus": "GRADED",
+        "ownSubmission": {
+          "id": 2,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-10T09:46:03.689777Z",
+          "score": 0.0,
+          "feedback": "STAB08 regression initial zero",
+          "gradedAt": "2026-12-10T10:10:50.497839Z"
+        },
+        "serverTime": "2026-12-10T10:10:50.567313500Z"
+      }
+    }
+  ]
+}

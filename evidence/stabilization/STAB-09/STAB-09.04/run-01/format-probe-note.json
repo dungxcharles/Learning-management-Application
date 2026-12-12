@@ -1,0 +1,7 @@
+{
+  "id": "S1-Assignment2-ungraded-visible",
+  "classification": "Harness text-spacing probe only; product expectation unchanged",
+  "actualText": "Grade received: —",
+  "originalProbe": "Expected a space before colon from AX presentation; actual DOM omits that space.",
+  "resolution": "Read actual DOM then assert the ungraded dash, and verify SQL scoreNULL independently."
+}

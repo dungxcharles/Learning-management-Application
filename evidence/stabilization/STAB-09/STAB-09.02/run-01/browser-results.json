@@ -1,0 +1,691 @@
+{
+  "checks": [
+    {
+      "id": "TB-exact-authorized-3-items",
+      "expected": [
+        "/classes/2/assignments?assignmentId=5",
+        "/classes/2/documents?documentId=3",
+        "/classes/2/quizzes?quizId=4"
+      ],
+      "actual": [
+        "/classes/2/assignments?assignmentId=5",
+        "/classes/2/documents?documentId=3",
+        "/classes/2/quizzes?quizId=4"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T13:16:51.273Z"
+    },
+    {
+      "id": "TB-no-Draft-or-empty",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T13:16:51.309Z"
+    },
+    {
+      "id": "TB-root-layout",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T13:16:51.313Z"
+    },
+    {
+      "id": "TB-fresh-four-GETs",
+      "expected": [
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "result": "Không đạt",
+      "time": "2026-12-11T13:20:18.219Z"
+    },
+    {
+      "id": "TB-three-stream-sources-once",
+      "expected": [
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T13:21:04.093Z"
+    },
+    {
+      "id": "TA-exact-authorized-8-items",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T13:21:18.999Z"
+    },
+    {
+      "id": "TA-Document-exact-target",
+      "expected": "http://localhost:15194/classes/1/documents?documentId=2",
+      "actual": "http://localhost:15194/classes/1/documents?documentId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T13:21:31.600Z"
+    },
+    {
+      "id": "TA-Document-no-auto-download",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-11T13:21:31.606Z"
+    },
+    {
+      "id": "TA-Document-F5-title",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T13:21:32.767Z"
+    },
+    {
+      "id": "TA-Document-back-list",
+      "expected": "http://localhost:15194/classes/1/documents",
+      "actual": "http://localhost:15194/classes/1/documents",
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:09.905Z"
+    },
+    {
+      "id": "TA-explicit-download-response",
+      "expected": {
+        "status": 200,
+        "bytes": 1372
+      },
+      "actual": {
+        "status": 200,
+        "bytes": 1372
+      },
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:21.928Z"
+    },
+    {
+      "id": "TA-Quiz-target",
+      "expected": "http://localhost:15194/classes/1/quizzes?quizId=2",
+      "actual": "http://localhost:15194/classes/1/quizzes?quizId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:21.933Z"
+    },
+    {
+      "id": "TA-Quiz-owner-actions",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:21.961Z"
+    },
+    {
+      "id": "TA-Quiz-F5-title",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:22.778Z"
+    },
+    {
+      "id": "TA-Assignment-target",
+      "expected": "http://localhost:15194/classes/1/assignments?assignmentId=2",
+      "actual": "http://localhost:15194/classes/1/assignments?assignmentId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:41.942Z"
+    },
+    {
+      "id": "TA-Assignment-selected-submissions",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:41.988Z"
+    },
+    {
+      "id": "TA-Assignment-F5-ungraded",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:41:44.438Z"
+    },
+    {
+      "id": "S1-exact-authorized-8-items",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:11.282Z"
+    },
+    {
+      "id": "S1-Stream-F5-items",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:24.175Z"
+    },
+    {
+      "id": "S1-Document-target",
+      "expected": "http://localhost:15194/classes/1/documents?documentId=2",
+      "actual": "http://localhost:15194/classes/1/documents?documentId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:24.576Z"
+    },
+    {
+      "id": "S1-no-auto-download",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:33.828Z"
+    },
+    {
+      "id": "S1-Document-F5-title",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:34.507Z"
+    },
+    {
+      "id": "S1-Quiz-target",
+      "expected": "http://localhost:15194/classes/1/quizzes?quizId=2",
+      "actual": "http://localhost:15194/classes/1/quizzes?quizId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:43.540Z"
+    },
+    {
+      "id": "S1-Quiz-start-not-owner",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:43.612Z"
+    },
+    {
+      "id": "S1-Quiz-F5-Not-Started",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:44.924Z"
+    },
+    {
+      "id": "S1-Assignment-target",
+      "expected": "http://localhost:15194/classes/1/assignments?assignmentId=2",
+      "actual": "http://localhost:15194/classes/1/assignments?assignmentId=2",
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:54.179Z"
+    },
+    {
+      "id": "S1-Assignment-own-submission",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:54.314Z"
+    },
+    {
+      "id": "S1-Assignment-F5-ungraded",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:42:55.685Z"
+    },
+    {
+      "id": "S1-graded-eight-preserved",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:06.394Z"
+    },
+    {
+      "id": "S1-grade-eight-F5",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:07.565Z"
+    },
+    {
+      "id": "S1-real-empty",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:08.560Z"
+    },
+    {
+      "id": "Late-exact-authorized-7-items",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:16.924Z"
+    },
+    {
+      "id": "Late-hidden-closed-quiz",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:16.937Z"
+    },
+    {
+      "id": "Late-old-assignment-no-score-or-missing",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:33.025Z"
+    },
+    {
+      "id": "Late-old-assignment-no-submit",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:33.055Z"
+    },
+    {
+      "id": "Late-closed-Quiz-direct-denied",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:34.356Z"
+    },
+    {
+      "id": "Late-denied-keeps-session",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:34.384Z"
+    },
+    {
+      "id": "Late-wrong-class-document-hidden",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:42.126Z"
+    },
+    {
+      "id": "Late-wrong-class-document-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:42.151Z"
+    },
+    {
+      "id": "Document-invalid-999999-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:51.066Z"
+    },
+    {
+      "id": "Document-invalid-999999-no-Download",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:51.101Z"
+    },
+    {
+      "id": "Document-invalid-0-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:52.408Z"
+    },
+    {
+      "id": "Document-invalid-0-no-Download",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:52.439Z"
+    },
+    {
+      "id": "Document-invalid-abc-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:53.582Z"
+    },
+    {
+      "id": "Document-invalid-abc-no-Download",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:53.609Z"
+    },
+    {
+      "id": "Document-invalid-empty-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:55.045Z"
+    },
+    {
+      "id": "Document-invalid-empty-no-Download",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:43:55.074Z"
+    },
+    {
+      "id": "NonMember-Stream-403",
+      "expected": "http://localhost:15194/403",
+      "actual": "http://localhost:15194/403",
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:13.139Z"
+    },
+    {
+      "id": "NonMember-Document-403",
+      "expected": "http://localhost:15194/403",
+      "actual": "http://localhost:15194/403",
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:14.495Z"
+    },
+    {
+      "id": "TB-other-owner-class-403",
+      "expected": "http://localhost:15194/403",
+      "actual": "http://localhost:15194/403",
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:17.057Z"
+    },
+    {
+      "id": "Guest-Stream-login",
+      "expected": "http://localhost:15194/login",
+      "actual": "http://localhost:15194/login",
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:19.062Z"
+    },
+    {
+      "id": "Guest-Document-login",
+      "expected": "http://localhost:15194/login",
+      "actual": "http://localhost:15194/login",
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:31.002Z"
+    },
+    {
+      "id": "TA-partial-no-false-empty",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:43.886Z"
+    },
+    {
+      "id": "TA-partial-successful-sources",
+      "expected": [
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:43.925Z"
+    },
+    {
+      "id": "TA-Retry-restores-all",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:44.589Z"
+    },
+    {
+      "id": "TA-Retry-only-failed-source",
+      "expected": [
+        "GET /api/v1/classes/1/assignments"
+      ],
+      "actual": [
+        "GET /api/v1/classes/1/assignments"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:44.596Z"
+    },
+    {
+      "id": "TA-Retry-clears-alert",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:44:44.620Z"
+    },
+    {
+      "id": "All-source-errors-no-false-empty",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:45:04.403Z"
+    },
+    {
+      "id": "All-source-errors-no-stale-items",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-11T16:45:04.438Z"
+    },
+    {
+      "id": "All-source-Retry-restores-eight",
+      "expected": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "actual": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/documents?documentId=1",
+        "/classes/1/documents?documentId=2",
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=5"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:45:12.044Z"
+    },
+    {
+      "id": "All-source-Retry-exact-three",
+      "expected": [
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/1/assignments",
+        "GET /api/v1/classes/1/documents",
+        "GET /api/v1/classes/1/quizzes"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T16:45:12.047Z"
+    },
+    {
+      "id": "Disposable-Document-visible-before-delete",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:46:55.228Z"
+    },
+    {
+      "id": "Deleted-Document-clears-stale-metadata",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:04.721Z"
+    },
+    {
+      "id": "Deleted-Document-download-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:04.749Z"
+    },
+    {
+      "id": "Deleted-Document-F5-stays-unavailable",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:06.388Z"
+    },
+    {
+      "id": "TA-real-empty",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:08.345Z"
+    },
+    {
+      "id": "TB-own-Document-target",
+      "expected": "http://localhost:15194/classes/2/documents?documentId=3",
+      "actual": "http://localhost:15194/classes/2/documents?documentId=3",
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:31.638Z"
+    },
+    {
+      "id": "TB-own-Document-F5",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:32.226Z"
+    },
+    {
+      "id": "TB-own-Quiz-target",
+      "expected": "http://localhost:15194/classes/2/quizzes?quizId=4",
+      "actual": "http://localhost:15194/classes/2/quizzes?quizId=4",
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:32.945Z"
+    },
+    {
+      "id": "TB-own-Quiz-F5",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:33.624Z"
+    },
+    {
+      "id": "TB-own-Assignment-target",
+      "expected": "http://localhost:15194/classes/2/assignments?assignmentId=5",
+      "actual": "http://localhost:15194/classes/2/assignments?assignmentId=5",
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:49.690Z"
+    },
+    {
+      "id": "TB-own-Assignment-F5",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:50.448Z"
+    },
+    {
+      "id": "S1-explicit-download-response",
+      "expected": {
+        "status": 200,
+        "bytes": 1372
+      },
+      "actual": {
+        "status": 200,
+        "bytes": 1372
+      },
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:50.462Z"
+    },
+    {
+      "id": "Deleted-download-404",
+      "expected": 404,
+      "actual": 404,
+      "result": "Đạt",
+      "time": "2026-12-11T16:48:50.465Z"
+    }
+  ]
+}

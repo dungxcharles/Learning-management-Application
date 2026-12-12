@@ -1,0 +1,473 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T17:13:38.312742+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:13:38.446656+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:13:38.579576+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:13:38.718170+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:13:38.846936+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:13:38.938162+07:00",
+      "method": "GET",
+      "path": "/attempts/1",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 1,
+        "quizTitle": "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+        "studentId": 4,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-10T09:46:03.784935Z",
+        "submitTime": "2026-12-10T09:46:03.904274Z",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "unlockTime": "2026-12-10T13:46:06.074791Z",
+        "serverTime": "2026-12-10T10:13:38.861209Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": false
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.035212+07:00",
+      "method": "GET",
+      "path": "/attempts/2",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 2,
+        "quizId": 3,
+        "quizTitle": "S08R2 A Closing Quiz",
+        "studentId": 4,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-10T09:46:04.025319Z",
+        "submitTime": "2026-12-10T09:46:04.118326Z",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "unlockTime": "2026-12-10T09:47:46.074791Z",
+        "serverTime": "2026-12-10T10:13:38.958717Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": true,
+        "questions": [
+          {
+            "id": 3,
+            "content": "Recheck isolated question",
+            "selectedOptionId": null,
+            "correctOptionId": 9,
+            "correct": false,
+            "options": [
+              {
+                "id": 9,
+                "content": "Option 1",
+                "isCorrect": true
+              },
+              {
+                "id": 10,
+                "content": "Option 2",
+                "isCorrect": false
+              },
+              {
+                "id": 11,
+                "content": "Option 3",
+                "isCorrect": false
+              },
+              {
+                "id": 12,
+                "content": "Option 4",
+                "isCorrect": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.116196+07:00",
+      "method": "GET",
+      "path": "/attempts/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 1,
+        "quizTitle": "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+        "studentId": 4,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-10T09:46:03.784935Z",
+        "submitTime": "2026-12-10T09:46:03.904274Z",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "unlockTime": "2026-12-10T13:46:06.074791Z",
+        "serverTime": "2026-12-10T10:13:39.054513Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": true,
+        "questions": [
+          {
+            "id": 1,
+            "content": "Recheck isolated question",
+            "selectedOptionId": null,
+            "correctOptionId": 1,
+            "correct": false,
+            "options": [
+              {
+                "id": 1,
+                "content": "Option 1",
+                "isCorrect": true
+              },
+              {
+                "id": 2,
+                "content": "Option 2",
+                "isCorrect": false
+              },
+              {
+                "id": 3,
+                "content": "Option 3",
+                "isCorrect": false
+              },
+              {
+                "id": 4,
+                "content": "Option 4",
+                "isCorrect": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.435514+07:00",
+      "method": "GET",
+      "path": "/quizzes/2",
+      "account": "s1",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.432614200Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy Quiz",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.469298+07:00",
+      "method": "GET",
+      "path": "/quizzes/1",
+      "account": "tb",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.469298600Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập Quiz này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.498863+07:00",
+      "method": "GET",
+      "path": "/quizzes/1",
+      "account": "s0",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.497099400Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền truy cập Quiz này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.524594+07:00",
+      "method": "GET",
+      "path": "/quizzes/999999",
+      "account": "ta",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.522557800Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy Quiz",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.572369+07:00",
+      "method": "GET",
+      "path": "/assignments/6",
+      "account": "s1",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.570780700Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy bài tập",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.600701+07:00",
+      "method": "GET",
+      "path": "/assignments/1",
+      "account": "tb",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.597530500Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem bài tập này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.626221+07:00",
+      "method": "GET",
+      "path": "/assignments/1",
+      "account": "s0",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.625707600Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền xem bài tập này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.652178+07:00",
+      "method": "GET",
+      "path": "/assignments/999999",
+      "account": "ta",
+      "status": 404,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.650101500Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy bài tập",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.693106+07:00",
+      "method": "GET",
+      "path": "/quizzes/3",
+      "account": "late",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.692086800Z",
+        "status": 403,
+        "errorCode": "QUIZ_NOT_ELIGIBLE",
+        "message": "Bạn tham gia lớp sau hạn nộp của Quiz này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.722888+07:00",
+      "method": "POST",
+      "path": "/quizzes/3/attempts",
+      "account": "late",
+      "status": 403,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.720819700Z",
+        "status": 403,
+        "errorCode": "QUIZ_NOT_ELIGIBLE",
+        "message": "Bạn tham gia lớp sau hạn nộp của Quiz này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.784106+07:00",
+      "method": "PUT",
+      "path": "/quizzes/1",
+      "account": "ta",
+      "status": 409,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.782480500Z",
+        "status": 409,
+        "errorCode": "QUIZ_LOCKED",
+        "message": "Quiz đã có lượt làm, không thể đổi cấu trúc hoặc cấu hình",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.873082+07:00",
+      "method": "PUT",
+      "path": "/assignments/4",
+      "account": "ta",
+      "status": 409,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.870931800Z",
+        "status": 409,
+        "errorCode": "ASSIGNMENT_DEADLINE_LOCKED",
+        "message": "Không thể đổi hạn khi đã có bài chấm",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.923729+07:00",
+      "method": "POST",
+      "path": "/assignments/5/submission",
+      "account": "s1",
+      "status": 400,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.917423700Z",
+        "status": 400,
+        "errorCode": "DEADLINE_EXCEEDED",
+        "message": "Hạn nộp bài đã qua",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.959568+07:00",
+      "method": "GET",
+      "path": "/quizzes/4",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 2,
+        "title": "S08R2 B Closing Unattempted Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T10:11:35.340868Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T10:13:39.945756600Z",
+        "createdAt": "2026-12-10T09:46:01.792460Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:39.992069+07:00",
+      "method": "POST",
+      "path": "/quizzes/4/attempts",
+      "account": "s1",
+      "status": 400,
+      "body": {
+        "timestamp": "2026-12-10T10:13:39.990355300Z",
+        "status": 400,
+        "errorCode": "DEADLINE_EXCEEDED",
+        "message": "Quiz đã hết hạn nộp, không thể bắt đầu làm bài",
+        "fieldErrors": null
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:40.014404+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "username": "s08r2_ta",
+        "displayName": "S08 Recheck TA",
+        "role": "TEACHER",
+        "tokenVersion": 2,
+        "createdAt": "2026-12-10T09:45:57.297257Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:40.038916+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "account": "tb",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "username": "s08r2_tb",
+        "displayName": "S08 Recheck TB",
+        "role": "TEACHER",
+        "tokenVersion": 2,
+        "createdAt": "2026-12-10T09:45:57.992082Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:40.054532+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "username": "s08r2_s1",
+        "displayName": "S08 Recheck S1",
+        "role": "STUDENT",
+        "tokenVersion": 3,
+        "createdAt": "2026-12-10T09:45:58.686842Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:40.071923+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "account": "late",
+      "status": 200,
+      "body": {
+        "id": 8,
+        "username": "s08r2_late",
+        "displayName": "S08 Recheck LATE",
+        "role": "STUDENT",
+        "tokenVersion": 1,
+        "createdAt": "2026-12-10T09:45:59.952902Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:13:40.089398+07:00",
+      "method": "GET",
+      "path": "/users/me",
+      "account": "s0",
+      "status": 200,
+      "body": {
+        "id": 5,
+        "username": "s08r2_s0",
+        "displayName": "S08 Recheck S0",
+        "role": "STUDENT",
+        "tokenVersion": 3,
+        "createdAt": "2026-12-10T09:45:59.045527Z"
+      }
+    }
+  ]
+}

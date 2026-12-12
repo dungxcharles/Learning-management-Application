@@ -1,0 +1,373 @@
+{
+  "accounts": {
+    "ta": {
+      "username": "s08r2_ta",
+      "id": 1,
+      "role": "TEACHER"
+    },
+    "tb": {
+      "username": "s08r2_tb",
+      "id": 2,
+      "role": "TEACHER"
+    },
+    "t7": {
+      "username": "s08r2_t7",
+      "id": 3,
+      "role": "TEACHER"
+    },
+    "s1": {
+      "username": "s08r2_s1",
+      "id": 4,
+      "role": "STUDENT"
+    },
+    "s0": {
+      "username": "s08r2_s0",
+      "id": 5,
+      "role": "STUDENT"
+    },
+    "dq": {
+      "username": "s08r2_dq",
+      "id": 6,
+      "role": "STUDENT"
+    },
+    "da": {
+      "username": "s08r2_da",
+      "id": 7,
+      "role": "STUDENT"
+    },
+    "late": {
+      "username": "s08r2_late",
+      "id": 8,
+      "role": "STUDENT"
+    }
+  },
+  "classes": {
+    "a": {
+      "id": 1,
+      "name": "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "EL43Q1",
+      "teacherId": 1,
+      "createdAt": "2026-12-10T09:46:00.315831Z"
+    },
+    "b": {
+      "id": 2,
+      "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "RYNMQU",
+      "teacherId": 1,
+      "createdAt": "2026-12-10T09:46:00.356984Z"
+    },
+    "other": {
+      "id": 3,
+      "name": "S08R2 Teacher B Private",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "AGHTX5",
+      "teacherId": 2,
+      "createdAt": "2026-12-10T09:46:00.401711700Z"
+    },
+    "many0": {
+      "id": 4,
+      "name": "S08R2 Many 1",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "KESHT0",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.477908600Z"
+    },
+    "many1": {
+      "id": 5,
+      "name": "S08R2 Many 2",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "ICOKUO",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.527672800Z"
+    },
+    "many2": {
+      "id": 6,
+      "name": "S08R2 Many 3",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "HC4M5K",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.578020Z"
+    },
+    "many3": {
+      "id": 7,
+      "name": "S08R2 Many 4",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "HUGL5M",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.622366200Z"
+    },
+    "many4": {
+      "id": 8,
+      "name": "S08R2 Many 5",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "LYFYVY",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.685829Z"
+    },
+    "many5": {
+      "id": 9,
+      "name": "S08R2 Many 6",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "45P9LS",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.734639700Z"
+    },
+    "many6": {
+      "id": 10,
+      "name": "S08R2 Many 7",
+      "description": "Isolated STAB08 recheck fixture",
+      "joinCode": "9VITLI",
+      "teacherId": 3,
+      "createdAt": "2026-12-10T09:46:00.781886300Z"
+    }
+  },
+  "quizzes": {
+    "live": {
+      "id": 1,
+      "classId": 1,
+      "title": "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 1,
+      "isLocked": true,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-10T10:09:52.529352300Z",
+      "createdAt": "2026-12-10T09:46:01.127616Z",
+      "fixtureAttemptId": 1
+    },
+    "draft": {
+      "id": 2,
+      "classId": 1,
+      "title": "S08R2 A Draft Quiz",
+      "description": null,
+      "status": "DRAFT",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 0,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-10T09:46:01.459636200Z",
+      "createdAt": "2026-12-10T09:46:01.452565900Z"
+    },
+    "closed": {
+      "id": 3,
+      "classId": 1,
+      "title": "S08R2 A Closing Quiz",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T09:47:41.074791Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-10T09:46:01.747059300Z",
+      "createdAt": "2026-12-10T09:46:01.617294Z",
+      "fixtureAttemptId": 2
+    },
+    "b": {
+      "id": 4,
+      "classId": 2,
+      "title": "S08R2 B Closing Unattempted Quiz",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T10:11:35.340868Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-10T10:10:50.375811100Z",
+      "createdAt": "2026-12-10T09:46:01.792460Z"
+    },
+    "other": {
+      "id": 5,
+      "classId": 3,
+      "title": "S08R2 Private Quiz",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-10T09:46:02.105960Z",
+      "createdAt": "2026-12-10T09:46:01.946912Z"
+    }
+  },
+  "assignments": {
+    "todo": {
+      "id": 1,
+      "classId": 1,
+      "title": "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.259622Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T10:09:52.695373800Z"
+    },
+    "submitted": {
+      "id": 2,
+      "classId": 1,
+      "title": "S08R2 A Submitted",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.401366Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:02.449946200Z"
+    },
+    "processing": {
+      "id": 3,
+      "classId": 1,
+      "title": "S08R2 A Processing",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.512323Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:02.546663200Z"
+    },
+    "graded": {
+      "id": 4,
+      "classId": 1,
+      "title": "S08R2 A Graded",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T09:47:41.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.608469Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:02.675345500Z"
+    },
+    "missing": {
+      "id": 5,
+      "classId": 1,
+      "title": "S08R2 A Missing",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T09:47:41.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.757069Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:02.834175Z"
+    },
+    "draft": {
+      "id": 6,
+      "classId": 1,
+      "title": "S08R2 A Draft",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "DRAFT",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:02.927596Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:02.933638500Z"
+    },
+    "b": {
+      "id": 7,
+      "classId": 2,
+      "title": "S08R2 B Assignment",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:03.004205Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:03.053862100Z"
+    },
+    "other": {
+      "id": 8,
+      "classId": 3,
+      "title": "S08R2 Private Assignment",
+      "instructions": "Read the isolated task and submit a PDF.",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-10T13:46:01.074791Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-10T09:46:03.120309Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-10T09:46:03.154756100Z"
+    }
+  },
+  "submissions": {
+    "submitted": {
+      "id": 1,
+      "originalFileName": "s08-recheck.pdf",
+      "submittedAt": "2026-12-10T09:46:03.549392Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    },
+    "graded": {
+      "submissionId": 2,
+      "score": 0,
+      "feedback": "STAB08 regression initial zero",
+      "gradedAt": "2026-12-10T10:10:50.497838800Z"
+    }
+  },
+  "time": "2026-12-10T17:10:50.573667+07:00",
+  "classNameLengths": [
+    150,
+    150
+  ],
+  "resourceTitleLengths": [
+    200,
+    200
+  ],
+  "quizBClosingDeadline": "2026-12-10T10:11:35.340868+00:00",
+  "initialGrade": 0,
+  "realApiWritesOnly": true,
+  "sourceCodeChanged": false
+}

@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-10T17:47:08.899046+07:00",
+  "question": "Bạn đồng ý áp dụng bản vá CSS một dòng để tên lớp dài tự xuống dòng trong thông báo lỗi, rồi mình kiểm lại và hoàn tất STUB08.04 không?",
+  "answer": "Đồng ý sửa và kiểm lại",
+  "scope": "Only .global-message li overflow-wrap:anywhere; retest affected UI and complete08.04 Word before09",
+  "source": "Explicit user response in current chat"
+}

@@ -1,0 +1,38 @@
+{
+  "checks": [
+    {
+      "name": "Document createdAt API equals PostgreSQL after restart",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:55:03.115576+07:00"
+    },
+    {
+      "name": "Original Document upload time preserved at PostgreSQL microsecond precision",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:55:03.116318+07:00"
+    },
+    {
+      "name": "Document file bytes unchanged across backend restarts",
+      "expected": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+      "actual": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+      "result": "Đạt",
+      "time": "2026-12-11T19:55:03.151881+07:00"
+    }
+  ],
+  "documentAfterRestart": {
+    "id": 2,
+    "classId": 1,
+    "title": "S09 new Document before Publish",
+    "description": "Real upload before Quiz and Assignment Publish",
+    "originalFileName": "s08-recheck.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1372,
+    "createdAt": "2026-12-11T12:49:56.130646Z",
+    "updatedAt": "2026-12-11T12:49:56.130646Z"
+  },
+  "documentCreatedAtDb": "2026-12-11T12:49:56.130646Z"
+}

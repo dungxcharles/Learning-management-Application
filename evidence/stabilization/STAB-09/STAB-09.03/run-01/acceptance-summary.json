@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-12T00:13:50.178173+07:00",
+  "browserPassed": 42,
+  "browserTotal": 42,
+  "readbackPassed": 33,
+  "readbackTotal": 33,
+  "streamTests": 12,
+  "sourceChanged": false,
+  "previousFrontend88AndBuildStillMatch": true,
+  "excludedHarnessProbe": [
+    {
+      "id": "s09-03-s1-old-held-actually-released-and-discarded",
+      "expected": true,
+      "actual": false,
+      "result": "Không đạt",
+      "time": "2026-12-11T17:09:26.308Z"
+    }
+  ],
+  "reason": "Proxy transport discard was not required; old response completed200 to Vite. Repeated races assert DOM only after observed release; application expected unchanged."
+}

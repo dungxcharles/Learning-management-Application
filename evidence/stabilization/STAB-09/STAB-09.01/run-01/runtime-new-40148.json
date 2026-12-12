@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-11T19:52:31.980311+07:00",
+  "runtime": {
+    "DbName": "learnclass_stab09_20261211",
+    "TestDbName": "learnclass_stab09_suite_20261211",
+    "Container": "learnclass-stab06-harness-final-20261209",
+    "DbPort": 15436,
+    "BackendPort": 18094,
+    "FrontendPort": 15194,
+    "ProxyPort": 19094,
+    "startedAt": "2026-12-11T19:36:47.857095+07:00",
+    "RunPath": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-09\\STAB-09.01\\run-01",
+    "PrivateRoot": "C:\\LMS-SE\\.tools\\stab09-20261211",
+    "backendPid": 40148,
+    "frontendPid": 32052,
+    "proxyPid": 27684,
+    "viewerPid": 10380,
+    "backendJar": "C:\\LMS-SE\\.tools\\stab09-20261211\\backend-checkout\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+    "backendJarSha256": "4a33d467a7f8ca7ba5fe5a37bbdc0fc9b32179cac72c58cd57fb4d01365f39a2"
+  },
+  "backendUnauth": 401,
+  "frontend": 200,
+  "proxyUnauth": 401
+}

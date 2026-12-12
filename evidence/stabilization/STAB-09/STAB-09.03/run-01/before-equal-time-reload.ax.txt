@@ -1,0 +1,39 @@
+Browser tab: 4, Title: "S09 TIE Stream — LearnClass", URL: "http://localhost:15196/classes/5/stream".
+1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/stream
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15196/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15196/notifications
+				7 link Description: Classes, Value: localhost:15196/classes
+				8 link Description: Quizzes, Value: localhost:15196/quizzes
+				9 link Description: Assignments, Value: localhost:15196/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S09 TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading S09 TIE Stream, Value: 1
+				16 text S09 TIE Stream
+			17 text Join Code: 4HD5H7
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selected, settable, boolean) Stream, Value: 1
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 container Class stream
+				30 content list Stream content
+					31 link Description: Open Document: S09 tie Document 2, Value: localhost:15196/classes/5/documents?documentId=7
+					32 link Description: Open Document: S09 tie Document 1, Value: localhost:15196/classes/5/documents?documentId=6
+					33 link Description: Open Quiz: S09 tie Quiz 2, Value: localhost:15196/classes/5/quizzes?quizId=7
+					34 link Description: Open Quiz: S09 tie Quiz 1, Value: localhost:15196/classes/5/quizzes?quizId=6
+					35 link Description: Open Assignment: S09 tie Assignment 2, Value: localhost:15196/classes/5/assignments?assignmentId=7
+					36 link Description: Open Assignment: S09 tie Assignment 1, Value: localhost:15196/classes/5/assignments?assignmentId=6
+
+The focused UI element is 1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/stream

@@ -1,0 +1,154 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T17:09:51.637257+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:09:51.811230+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:09:51.978862+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:09:52.409661+07:00",
+      "method": "PUT",
+      "path": "/classes/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315831Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.460286+07:00",
+      "method": "PUT",
+      "path": "/classes/2",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "RYNMQU",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.356984Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.538488+07:00",
+      "method": "PUT",
+      "path": "/quizzes/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 1,
+        "isLocked": true,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T10:09:52.529352300Z",
+        "createdAt": "2026-12-10T09:46:01.127616Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.706719+07:00",
+      "method": "PUT",
+      "path": "/assignments/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.259622Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T10:09:52.695373800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.755860+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "late",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315831Z",
+        "joinedAt": "2026-12-10T10:09:52.742877500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.800992+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "late",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "RYNMQU",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.356984Z",
+        "joinedAt": "2026-12-10T10:09:52.785158500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:09:52.842875+07:00",
+      "method": "PUT",
+      "path": "/quizzes/4",
+      "account": "ta",
+      "status": 400,
+      "body": {
+        "timestamp": "2026-12-10T10:09:52.839305900Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "timeLimit": "Thời gian làm bài phải từ 1 đến 180 phút"
+        }
+      }
+    }
+  ]
+}

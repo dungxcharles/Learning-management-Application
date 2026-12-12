@@ -1,0 +1,111 @@
+{
+  "initialTagRecords": [
+    {
+      "at": "2026-12-11T16:58:58.424Z",
+      "requestId": 553,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/4/documents",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:58.445Z",
+      "requestId": 554,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/4/quizzes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:58.465Z",
+      "requestId": 555,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/4/assignments",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:59.000Z",
+      "requestId": 556,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:59.106Z",
+      "requestId": 557,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:59.208Z",
+      "requestId": 558,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/documents",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:59.216Z",
+      "requestId": 559,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/quizzes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:58:59.225Z",
+      "requestId": 560,
+      "tag": "s09-02r2-dev-cold",
+      "method": "GET",
+      "path": "/api/v1/classes/1/assignments",
+      "event": "received"
+    }
+  ],
+  "cleanColdReload": [
+    {
+      "at": "2026-12-11T16:59:31.050Z",
+      "requestId": 619,
+      "tag": "s09-02r2-dev-cold-final",
+      "method": "GET",
+      "path": "/api/v1/classes/1",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:59:31.068Z",
+      "requestId": 620,
+      "tag": "s09-02r2-dev-cold-final",
+      "method": "GET",
+      "path": "/api/v1/classes/1",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:59:31.097Z",
+      "requestId": 621,
+      "tag": "s09-02r2-dev-cold-final",
+      "method": "GET",
+      "path": "/api/v1/classes/1/documents",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:59:31.098Z",
+      "requestId": 622,
+      "tag": "s09-02r2-dev-cold-final",
+      "method": "GET",
+      "path": "/api/v1/classes/1/quizzes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-11T16:59:31.099Z",
+      "requestId": 623,
+      "tag": "s09-02r2-dev-cold-final",
+      "method": "GET",
+      "path": "/api/v1/classes/1/assignments",
+      "event": "received"
+    }
+  ],
+  "note": "First tag captured already-pending requests before reload; retained separately. Final isolated cold reload used for count."
+}

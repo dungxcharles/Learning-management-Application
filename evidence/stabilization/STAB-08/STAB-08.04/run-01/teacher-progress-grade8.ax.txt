@@ -1,0 +1,73 @@
+Browser tab: 2, Title: "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass", URL: "http://localhost:15192/classes/1/progress".
+1 AXWebArea URL: localhost:15192/classes/1/progress, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading Value: 1, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				16 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			17 text Join Code: EL43Q1
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selected, settable, boolean) Progress, Value: 1
+			29 heading Learning Progress, Value: 1
+				30 text Learning Progress
+			31 text Track class performance, submission completion, and student scores.
+			32 tab group
+				33 tab (selectable, settable, boolean) Quizzes (2), Value: 0
+				34 tab (selected, settable, boolean) Assignments (5), Value: 1
+			35 text Select  Assignment :
+			36 pop up button (collapsed, settable) Select Assignment:, Value: S08R2 A Graded, ID: progress-item-select, Secondary Actions: Expand
+				37 menu
+					38 S08R2 A Missing
+					39 (selected) S08R2 A Graded
+					40 S08R2 A Processing
+					41 S08R2 A Submitted
+					42 STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+			43 text TO COMPLETE 1 COMPLETED 1 Graded: 1 / Submitted: 1 NOT COMPLETED 0 AVERAGE 8.00 HIGHEST 8.00 LOWEST 8.00
+			44 table
+				45 row
+					46 cell
+						47 text Student
+					48 cell
+						49 text Username
+					50 cell
+						51 text Status
+					52 cell
+						53 text Score
+					54 cell
+						55 text Feedback
+					56 cell
+						57 text Submitted At (GMT+7)
+				58 row
+					59 cell
+						60 text SR S08 Recheck S1
+					61 cell
+						62 text s08r2_s1
+					63 cell
+						64 text Graded
+					65 cell
+						66 text 8.00
+					67 cell
+						68 text STAB08 UI regression grade eight
+					69 cell
+						70 text 10/12/2026 16:46
+
+The focused UI element is 34 tab (selected, settable, boolean) Assignments (5), Value: 1

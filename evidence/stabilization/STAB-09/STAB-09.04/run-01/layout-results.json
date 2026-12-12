@@ -1,0 +1,476 @@
+[
+  {
+    "role": "S1",
+    "width": 1280,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 1265,
+      "rootScroll": 1265,
+      "titles": [
+        {
+          "client": 748,
+          "right": 1149.25,
+          "scroll": 748,
+          "text": "S09 tie Document 2",
+          "width": 748.484375
+        },
+        {
+          "client": 748,
+          "right": 1149.25,
+          "scroll": 748,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 748.484375
+        },
+        {
+          "client": 780,
+          "right": 1149.25,
+          "scroll": 780,
+          "text": "S09 tie Quiz 2",
+          "width": 780.46875
+        },
+        {
+          "client": 780,
+          "right": 1149.25,
+          "scroll": 780,
+          "text": "S09 tie Quiz 1",
+          "width": 780.46875
+        },
+        {
+          "client": 741,
+          "right": 1149.25,
+          "scroll": 741,
+          "text": "S09 tie Assignment 2",
+          "width": 741.125
+        },
+        {
+          "client": 741,
+          "right": 1149.25,
+          "scroll": 741,
+          "text": "S09 tie Assignment 1",
+          "width": 741.125
+        }
+      ],
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "role": "S1",
+    "width": 1280,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 1265,
+      "rootScroll": 1265,
+      "titles": [
+        {
+          "client": 895,
+          "right": 1216,
+          "scroll": 895,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 895
+        }
+      ],
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "role": "S1",
+    "width": 768,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 753,
+      "rootScroll": 753,
+      "titles": [
+        {
+          "client": 516,
+          "right": 657.25,
+          "scroll": 516,
+          "text": "S09 tie Document 2",
+          "width": 516.484375
+        },
+        {
+          "client": 516,
+          "right": 657.25,
+          "scroll": 516,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 516.484375
+        },
+        {
+          "client": 548,
+          "right": 657.25,
+          "scroll": 548,
+          "text": "S09 tie Quiz 2",
+          "width": 548.46875
+        },
+        {
+          "client": 548,
+          "right": 657.25,
+          "scroll": 548,
+          "text": "S09 tie Quiz 1",
+          "width": 548.46875
+        },
+        {
+          "client": 509,
+          "right": 657.25,
+          "scroll": 509,
+          "text": "S09 tie Assignment 2",
+          "width": 509.125
+        },
+        {
+          "client": 509,
+          "right": 657.25,
+          "scroll": 509,
+          "text": "S09 tie Assignment 1",
+          "width": 509.125
+        }
+      ],
+      "viewport": [
+        768,
+        900
+      ]
+    }
+  },
+  {
+    "role": "S1",
+    "width": 768,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 753,
+      "rootScroll": 753,
+      "titles": [
+        {
+          "client": 655,
+          "right": 720,
+          "scroll": 655,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 655
+        }
+      ],
+      "viewport": [
+        768,
+        900
+      ]
+    }
+  },
+  {
+    "role": "S1",
+    "width": 390,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 375,
+      "rootScroll": 375,
+      "titles": [
+        {
+          "client": 184,
+          "right": 325,
+          "scroll": 184,
+          "text": "S09 tie Document 2",
+          "width": 184.234375
+        },
+        {
+          "client": 184,
+          "right": 325,
+          "scroll": 184,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 184.234375
+        },
+        {
+          "client": 216,
+          "right": 325,
+          "scroll": 216,
+          "text": "S09 tie Quiz 2",
+          "width": 216.21875
+        },
+        {
+          "client": 216,
+          "right": 325,
+          "scroll": 216,
+          "text": "S09 tie Quiz 1",
+          "width": 216.21875
+        },
+        {
+          "client": 229,
+          "right": 279.25,
+          "scroll": 229,
+          "text": "S09 tie Assignment 2",
+          "width": 229.25
+        },
+        {
+          "client": 229,
+          "right": 279.25,
+          "scroll": 229,
+          "text": "S09 tie Assignment 1",
+          "width": 229.25
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  },
+  {
+    "role": "S1",
+    "width": 390,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 375,
+      "rootScroll": 375,
+      "titles": [
+        {
+          "client": 277,
+          "right": 342,
+          "scroll": 277,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 277
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 1280,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 1265,
+      "rootScroll": 1265,
+      "titles": [
+        {
+          "client": 748,
+          "right": 1149.25,
+          "scroll": 748,
+          "text": "S09 tie Document 2",
+          "width": 748.484375
+        },
+        {
+          "client": 748,
+          "right": 1149.25,
+          "scroll": 748,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 748.484375
+        },
+        {
+          "client": 780,
+          "right": 1149.25,
+          "scroll": 780,
+          "text": "S09 tie Quiz 2",
+          "width": 780.46875
+        },
+        {
+          "client": 780,
+          "right": 1149.25,
+          "scroll": 780,
+          "text": "S09 tie Quiz 1",
+          "width": 780.46875
+        },
+        {
+          "client": 741,
+          "right": 1149.25,
+          "scroll": 741,
+          "text": "S09 tie Assignment 2",
+          "width": 741.125
+        },
+        {
+          "client": 741,
+          "right": 1149.25,
+          "scroll": 741,
+          "text": "S09 tie Assignment 1",
+          "width": 741.125
+        }
+      ],
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 1280,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 1265,
+      "rootScroll": 1265,
+      "titles": [
+        {
+          "client": 895,
+          "right": 1216,
+          "scroll": 895,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 895
+        }
+      ],
+      "viewport": [
+        1280,
+        720
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 768,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 753,
+      "rootScroll": 753,
+      "titles": [
+        {
+          "client": 516,
+          "right": 657.25,
+          "scroll": 516,
+          "text": "S09 tie Document 2",
+          "width": 516.484375
+        },
+        {
+          "client": 516,
+          "right": 657.25,
+          "scroll": 516,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 516.484375
+        },
+        {
+          "client": 548,
+          "right": 657.25,
+          "scroll": 548,
+          "text": "S09 tie Quiz 2",
+          "width": 548.46875
+        },
+        {
+          "client": 548,
+          "right": 657.25,
+          "scroll": 548,
+          "text": "S09 tie Quiz 1",
+          "width": 548.46875
+        },
+        {
+          "client": 509,
+          "right": 657.25,
+          "scroll": 509,
+          "text": "S09 tie Assignment 2",
+          "width": 509.125
+        },
+        {
+          "client": 509,
+          "right": 657.25,
+          "scroll": 509,
+          "text": "S09 tie Assignment 1",
+          "width": 509.125
+        }
+      ],
+      "viewport": [
+        768,
+        900
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 768,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 753,
+      "rootScroll": 753,
+      "titles": [
+        {
+          "client": 655,
+          "right": 720,
+          "scroll": 655,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 655
+        }
+      ],
+      "viewport": [
+        768,
+        900
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 390,
+    "view": "Stream",
+    "metrics": {
+      "rootClient": 375,
+      "rootScroll": 375,
+      "titles": [
+        {
+          "client": 184,
+          "right": 325,
+          "scroll": 184,
+          "text": "S09 tie Document 2",
+          "width": 184.234375
+        },
+        {
+          "client": 184,
+          "right": 325,
+          "scroll": 184,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 184.234375
+        },
+        {
+          "client": 216,
+          "right": 325,
+          "scroll": 216,
+          "text": "S09 tie Quiz 2",
+          "width": 216.21875
+        },
+        {
+          "client": 216,
+          "right": 325,
+          "scroll": 216,
+          "text": "S09 tie Quiz 1",
+          "width": 216.21875
+        },
+        {
+          "client": 229,
+          "right": 279.25,
+          "scroll": 229,
+          "text": "S09 tie Assignment 2",
+          "width": 229.25
+        },
+        {
+          "client": 229,
+          "right": 279.25,
+          "scroll": 229,
+          "text": "S09 tie Assignment 1",
+          "width": 229.25
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  },
+  {
+    "role": "TA",
+    "width": 390,
+    "view": "Document",
+    "metrics": {
+      "rootClient": 375,
+      "rootScroll": 375,
+      "titles": [
+        {
+          "client": 277,
+          "right": 342,
+          "scroll": 277,
+          "text": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "width": 277
+        }
+      ],
+      "viewport": [
+        390,
+        844
+      ]
+    }
+  }
+]

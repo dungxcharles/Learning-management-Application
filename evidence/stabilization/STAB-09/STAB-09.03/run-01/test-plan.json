@@ -1,0 +1,18 @@
+{
+  "time": "2026-12-11T23:57:15.094464+07:00",
+  "gate": "GATE-STAB-09-03",
+  "cases": [
+    "STREAM-04",
+    "STREAM-03"
+  ],
+  "checks": [
+    "Existing legacy1 publishedAtNULL uses Created=createdAt, notDeadline; new uses Published actual for Teacher/Student; F5 stable",
+    "Dedicated new tie fixture, original API/DB recorded before setting only its six timestamps equal; kind Document/Quiz/Assignment then idDESC stable across F5/re-entry and roles; same kind:id not merged",
+    "Held real classA source response then Classes→empty class; releaseold must not overwrite title/items/URL; Teacher and Student",
+    "Held classA source then logout/login TeacherB; release old never shows TeacherA items",
+    "New temporary S0 membership in tieclass only; partial Stream then real leave then Retry denies and clears all retained data; old target and F5 forbidden",
+    "No composer/note/@tag; no resource mutations or changes to grades/attempts/submissions from navigation",
+    "Source review and appropriate frontend tests/build; no changes if existing02 implementation already satisfies output"
+  ],
+  "stopOnUnexpectedApplicationAcceptanceFailure": true
+}

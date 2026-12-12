@@ -1,0 +1,40 @@
+Browser tab: 3, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15194/classes/1/quizzes?quizId=2".
+0 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/quizzes?quizId=2
+	1 container root
+		2 container Sidebar navigation
+			3 container Main navigation
+				4 link Description: Notifications, Value: localhost:15194/notifications
+				5 link Description: Classes, Value: localhost:15194/classes
+				6 link Description: Quizzes, Value: localhost:15194/quizzes
+				7 link Description: Assignments, Value: localhost:15194/assignments
+		8 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			9 text S09 TA
+			10 text Teacher
+		11 container
+			12 button Go back
+			13 heading S09 A Stream, Value: 1
+				14 text S09 A Stream
+			15 text Join Code: THES8Q
+			16 button Copy code
+				17 image Copy code
+			18 button Edit Class
+			19 button Delete Class
+			20 tab group
+				21 tab (selectable, settable, boolean) Stream, Value: 0
+				22 tab (selectable, settable, boolean) Documents, Value: 0
+				23 tab (selected, settable, boolean) Quizzes, Value: 1
+				24 tab (selectable, settable, boolean) Assignments, Value: 0
+				25 tab (selectable, settable, boolean) Members, Value: 0
+				26 tab (selectable, settable, boolean) Progress, Value: 0
+			27 button Go back
+			28 heading S09 new Quiz edited, Value: 1
+				29 text S09 new Quiz edited
+			30 text Published
+			31 container
+				32 text Deadline (GMT+7):  14/12/2026 19:49
+			33 container
+				34 text 1  questions
+			35 button Edit Quiz
+			36 button Results
+
+The focused UI element is 0 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/quizzes?quizId=2

@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-10T17:05:13.304436+07:00",
+  "step": "STAB-08.03",
+  "run": "run-02",
+  "result": "Đạt",
+  "browserObservationsPassed": 41,
+  "browserObservationsTotal": 41,
+  "requestMeasurementsPassed": 22,
+  "requestMeasurementsTotal": 22,
+  "combinedCasesPassed": 63,
+  "combinedCasesTotal": 63,
+  "overviewUnitPassed": 7,
+  "authUnitPassed": 9,
+  "build": "PASS",
+  "wordPagesInspected": 16,
+  "wordSha256": "d0dae9f0aa69f03003b8918ea6470c8b60639863e66a181736cd6e0f37d62377",
+  "readyForChatDelivery": true,
+  "step04Started": true,
+  "deliveredInChatBefore04": true,
+  "applicationSourceChanges": [],
+  "chatDeliveryObservedAt": "2026-12-10T17:06:54.952292+07:00"
+}

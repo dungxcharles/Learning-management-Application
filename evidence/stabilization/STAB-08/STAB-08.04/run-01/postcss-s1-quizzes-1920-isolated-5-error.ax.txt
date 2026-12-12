@@ -1,0 +1,64 @@
+Browser tab: 2, Title: "Quizzes — LearnClass", URL: "http://localhost:15192/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck S1
+			12 text Student
+		13 container
+			14 heading Quizzes, Value: 1
+				15 text Quizzes
+			16 text Quizzes across your classes. Filter by class
+			17 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				18 menu
+					19 (selected) All classes
+					20 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+					21 STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			22 text Partial results. Some classes could not be loaded.
+			23 content list Classes that could not be loaded
+				24 container
+					25 AXListMarker • 
+					26 text BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+			27 button Retry
+			28 table
+				29 row
+					30 cell
+						31 text Title
+					32 cell
+						33 text Class
+					34 cell
+						35 text Deadline (GMT+7)
+					36 cell
+						37 text Status
+					38 cell
+						39 text Score
+				40 row
+					41 cell
+						42 link Value: localhost:15192/classes/1/quizzes?quizId=3, Description: Open S08R2 A Closing Quiz in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					43 cell
+						44 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					45 cell
+						46 text 10/12/2026 16:47
+					47 cell
+						48 text Submitted
+					49 cell
+						50 text 0/10
+				51 row
+					52 cell
+						53 link Value: localhost:15192/classes/1/quizzes?quizId=1, Description: Open STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					54 cell
+						55 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					56 cell
+						57 text 10/12/2026 20:46
+					58 cell
+						59 text Submitted
+					60 cell
+						61 text 0/10
+
+The focused UI element is 1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes

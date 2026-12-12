@@ -1,0 +1,344 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-11T19:38:40.404085+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:40.621370+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:40.730494+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:40.863452+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.006682+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.158883+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.290156+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.457889+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.599165+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.750102+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:38:41.863494+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "name": "S09 A Stream",
+        "description": "Dedicated STAB09 synthetic fixture",
+        "joinCode": "THES8Q",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T12:38:41.849160900Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:41.907144+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "tb",
+      "status": 201,
+      "body": {
+        "id": 2,
+        "name": "S09 B Stream",
+        "description": "Dedicated STAB09 synthetic fixture",
+        "joinCode": "3QQ0RX",
+        "teacherId": 2,
+        "createdAt": "2026-12-11T12:38:41.899141Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:41.942170+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 3,
+        "name": "S09 EMPTY Stream",
+        "description": "Dedicated STAB09 synthetic fixture",
+        "joinCode": "5N999U",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T12:38:41.931783500Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:42.026707+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "S09 A Stream",
+        "description": "Dedicated STAB09 synthetic fixture",
+        "joinCode": "THES8Q",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T12:38:41.849161Z",
+        "joinedAt": "2026-12-11T12:38:42.012487500Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:42.118451+07:00",
+      "method": "POST",
+      "path": "/classes/1/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:38:42.109723400Z",
+        "createdAt": "2026-12-11T12:38:42.099730300Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:42.193761+07:00",
+      "method": "PUT",
+      "path": "/quizzes/1/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "content": "Synthetic question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 1,
+              "content": "1",
+              "isCorrect": true
+            },
+            {
+              "id": 2,
+              "content": "2",
+              "isCorrect": false
+            },
+            {
+              "id": 3,
+              "content": "3",
+              "isCorrect": false
+            },
+            {
+              "id": 4,
+              "content": "4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-11T19:38:42.374011+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Assignment",
+        "instructions": "Read and submit a synthetic PDF",
+        "status": "DRAFT",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T12:38:42.351362400Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T12:38:42.362065100Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:42.799443+07:00",
+      "method": "GET",
+      "path": "/quizzes/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:38:42.780305Z",
+        "createdAt": "2026-12-09T12:38:42.027341Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:42.840765+07:00",
+      "method": "GET",
+      "path": "/assignments/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Assignment",
+        "instructions": "Read and submit a synthetic PDF",
+        "status": "DRAFT",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T12:38:42.027341Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T12:38:42.836793100Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:43.216904+07:00",
+      "method": "POST",
+      "path": "/classes/1/documents",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 document after old drafts",
+        "description": "Synthetic metadata baseline",
+        "originalFileName": "s08-recheck.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1372,
+        "createdAt": "2026-12-11T12:38:43.183791300Z",
+        "updatedAt": "2026-12-11T12:38:43.183791300Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:43.282920+07:00",
+      "method": "POST",
+      "path": "/quizzes/1/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:38:43.277881900Z",
+        "createdAt": "2026-12-09T12:38:42.027341Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:38:43.341020+07:00",
+      "method": "POST",
+      "path": "/assignments/1/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Assignment",
+        "instructions": "Read and submit a synthetic PDF",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T12:38:42.027341Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T12:38:43.332733400Z"
+      }
+    }
+  ]
+}

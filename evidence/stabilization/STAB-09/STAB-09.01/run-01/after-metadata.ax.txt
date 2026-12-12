@@ -1,0 +1,48 @@
+Browser tab: 2, Title: "STAB09.01 after metadata", URL: "http://127.0.0.1:15195/after01.html".
+1 AXWebArea STAB09.01 after metadata, URL: 127.0.0.1:15195/after01.html
+	2 heading STAB09.01 — After implementation, Value: 1
+		3 text STAB09.01 — After implementation
+	4 text Local evidence viewer generated from real API/DB logs; this is not application UI.
+	5 text 2026-12-11T19:52:36.978476+07:00
+	6 text New Document → Quiz Publish → Assignment Publish. Old Draft creation and Deadline are not used as publication times.
+	7 table
+		8 row
+			9 cell
+				10 text Resource
+			11 cell
+				12 text Created (UTC)
+			13 cell
+				14 text publishedAt (UTC)
+			15 cell
+				16 text Readback
+		17 row
+			18 cell
+				19 text Quiz 2
+			20 cell
+				21 text 2026-12-09T12:49:55.088561Z
+			22 cell
+				23 text 2026-12-11T12:49:56.193346Z
+			24 cell
+				25 text Exact API/DB match
+		26 row
+			27 cell
+				28 text Assignment 2
+			29 cell
+				30 text 2026-12-09T12:49:55.088561Z
+			31 cell
+				32 text 2026-12-11T12:49:57.486350Z
+			33 cell
+				34 text Exact API/DB match
+	35 text Repeat409, role failures403, edits and grade0→8 preserve first Publish. Legacy Quiz1/Assignment1 remain NULL. Backend restart: 8/8 checks passed.
+	36 heading Database after restart, Value: 2
+		37 text Database after restart
+	38 text ASSIGNMENT|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00
+ASSIGNMENT|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:57.48635+00|2026-12-14 12:49:58.636689+00
+ASSIGNMENT|3|DRAFT|2026-12-11 12:49:58.51907+00||
+ASSIGNMENT|4|PUBLISHED|2026-12-11 12:51:18.147709+00|2026-12-11 12:51:18.198413+00|2026-12-11 12:51:43.10127+00
+QUIZ|1|PUBLISHED|2026-12-09 12:38:42.027341+00||2026-12-13 12:38:42.027341+00
+QUIZ|2|PUBLISHED|2026-12-09 12:49:55.088561+00|2026-12-11 12:49:56.193346+00|2026-12-14 12:49:57.413934+00
+QUIZ|3|DRAFT|2026-12-11 12:49:57.240648+00||
+	39 text Evidence: publish-api-results.json, restart-readback-results.json, backend-test-summary.json.
+
+The focused UI element is 1 AXWebArea STAB09.01 after metadata, URL: 127.0.0.1:15195/after01.html

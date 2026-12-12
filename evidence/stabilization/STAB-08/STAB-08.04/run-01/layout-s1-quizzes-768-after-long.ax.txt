@@ -1,0 +1,57 @@
+Browser tab: 2, Title: "Quizzes — LearnClass", URL: "http://localhost:15192/quizzes?classId=1".
+1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes?classId=1
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15192/notifications
+				6 link Description: Classes, Value: localhost:15192/classes
+				7 link Description: Quizzes, Value: localhost:15192/quizzes
+				8 link Description: Assignments, Value: localhost:15192/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S08 Recheck S1
+			11 text Student
+		12 container
+			13 heading Quizzes, Value: 1
+				14 text Quizzes
+			15 text Quizzes across your classes. Filter by class
+			16 pop up button (collapsed, settable) Filter by class, ID: global-quizzes-class, Secondary Actions: Expand, Value: STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				17 menu
+					18 All classes
+					19 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+					20 (selected) STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			21 table
+				22 row
+					23 cell
+						24 text Title
+					25 cell
+						26 text Class
+					27 cell
+						28 text Deadline (GMT+7)
+					29 cell
+						30 text Status
+					31 cell
+						32 text Score
+				33 row
+					34 cell
+						35 link Value: localhost:15192/classes/1/quizzes?quizId=3, Description: Open S08R2 A Closing Quiz in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					36 cell
+						37 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					38 cell
+						39 text 10/12/2026 16:47
+					40 cell
+						41 text Submitted
+					42 cell
+						43 text 0/10
+				44 row
+					45 cell
+						46 link Value: localhost:15192/classes/1/quizzes?quizId=1, Description: Open STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					47 cell
+						48 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+					49 cell
+						50 text 10/12/2026 20:46
+					51 cell
+						52 text Submitted
+					53 cell
+						54 text 0/10
+
+The focused UI element is 46 link URL: localhost:15192/classes/1/quizzes?quizId=1, Description: Open STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo in STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co

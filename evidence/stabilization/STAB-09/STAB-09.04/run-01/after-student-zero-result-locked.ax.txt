@@ -1,0 +1,32 @@
+Browser tab: 4, Title: "S09 TIE Stream — LearnClass", URL: "http://localhost:15196/classes/5/quizzes?quizId=6".
+1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/quizzes?quizId=6
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15196/notifications
+				6 link Description: Classes, Value: localhost:15196/classes
+				7 link Description: Quizzes, Value: localhost:15196/quizzes
+				8 link Description: Assignments, Value: localhost:15196/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 S1
+			11 text Student
+		12 container
+			13 button Go back
+			14 heading S09 TIE Stream, Value: 1
+				15 text S09 TIE Stream
+			16 button Leave Class
+			17 tab group
+				18 tab (selectable, settable, boolean) Stream, Value: 0
+				19 tab (selectable, settable, boolean) Documents, Value: 0
+				20 tab (selected, settable, boolean) Quizzes, Value: 1
+				21 tab (selectable, settable, boolean) Assignments, Value: 0
+			22 button Go back
+			23 heading Results: S09 tie Quiz 1, Value: 1
+				24 text Results: S09 tie Quiz 1
+			25 heading You have completed the quiz!, Value: 2
+				26 text You have completed the quiz!
+			27 text 0 / 10 Correct answers 0  /  1 Time taken 11s Submitted at 12/12/2026 00:20
+			28 button (disabled) Review answers
+			29 text Detailed answers will be revealed after the deadline (+5 seconds).
+
+The focused UI element is 1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/quizzes?quizId=6

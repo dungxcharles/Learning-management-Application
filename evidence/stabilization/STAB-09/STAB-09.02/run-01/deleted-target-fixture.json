@@ -1,0 +1,13 @@
+{
+  "id": 4,
+  "classId": 1,
+  "title": "S09 disposable deleted-target check",
+  "originalFilesBefore": {
+    "2e6ea6dd-96cf-4c3e-95c0-0d95f99d8421": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+    "6e4dac46-18d8-4b0c-93f0-6ae74bae051b": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+    "855c2bb9-af2c-4e9f-ab4b-b0bb35171e9b": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+    "e3af6d52-9e0b-4b10-9cca-2f6897dc9938": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+    "e54f0648-67f0-4bd6-b646-9fb24dca5a53": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057"
+  },
+  "disposableQaOnly": true
+}

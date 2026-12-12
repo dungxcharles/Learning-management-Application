@@ -1,0 +1,60 @@
+{
+  "validatedAt": "2026-12-12T00:03:08.285045+07:00",
+  "docxSha256": "a5976a4dd810c0594deb8022a0d1d4c1e0e727b3d8b30ef61fa00bc1951246fb",
+  "pdfSha256": "405f43eca1bdf197525e126ca9fd4cd4d863bee140de0512ca447c33c0a89b70",
+  "pageCount": 4,
+  "pagesInspected": 4,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "cb008c5dd5f2a712e8d867055134b83daa51ea14380b427a4def0c4a23d2d152",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "85d3034d669ed3713ba28f173764ad14cd1a2a5c07bfc689354fb27a014a97d4",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "42ff6be9b9f27b50070d4a869c183d3cb44bd14ec87b7d62b61d7176c4fd795b",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "bbcbc066322561a898b0de8ed37e87cb1c733151a7d087368fcd6df59e759e6f",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-dev-stream.jpg",
+      "sha256": "5181922d204c22dcc13cb5f3fa5481c85a1578f00198cbf10aeaf42a81c60096",
+      "dimensions": [
+        1265,
+        712
+      ]
+    },
+    {
+      "file": "after-production-stream.jpg",
+      "sha256": "5181922d204c22dcc13cb5f3fa5481c85a1578f00198cbf10aeaf42a81c60096",
+      "dimensions": [
+        1265,
+        712
+      ]
+    },
+    {
+      "file": "after-student-production.jpg",
+      "sha256": "bd56b8106e7fd843dd016551344a074fee94249c42ed2b10db0a5b3476fa2907",
+      "dimensions": [
+        1265,
+        712
+      ]
+    }
+  ],
+  "linksChecked": 8,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

@@ -1,0 +1,219 @@
+{
+  "checks": [
+    {
+      "name": "Final Student grade8 and UI feedback persisted",
+      "expected": [
+        8,
+        "STAB08 UI regression grade eight"
+      ],
+      "actual": [
+        8.0,
+        "STAB08 UI regression grade eight"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.649296+07:00"
+    },
+    {
+      "name": "Final graded status",
+      "expected": "GRADED",
+      "actual": "GRADED",
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.653823+07:00"
+    },
+    {
+      "name": "Ungraded Submitted retains null",
+      "expected": [
+        "SUBMITTED",
+        null
+      ],
+      "actual": [
+        "SUBMITTED",
+        null
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.655708+07:00"
+    },
+    {
+      "name": "Actual Processing upload now Submitted null",
+      "expected": [
+        "SUBMITTED",
+        null
+      ],
+      "actual": [
+        "SUBMITTED",
+        null
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.657777+07:00"
+    },
+    {
+      "name": "Missing and NotSubmitted unchanged",
+      "expected": [
+        "MISSING",
+        "NOT_SUBMITTED"
+      ],
+      "actual": [
+        "MISSING",
+        "NOT_SUBMITTED"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.661027+07:00"
+    },
+    {
+      "name": "Final Student no Draft, stored path or questions",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.665223+07:00"
+    },
+    {
+      "name": "Quiz live answer-lock and score0",
+      "expected": [
+        false,
+        0
+      ],
+      "actual": [
+        false,
+        0.0
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.749292+07:00"
+    },
+    {
+      "name": "Quiz live questions privacy",
+      "expected": false,
+      "actual": false,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.752506+07:00"
+    },
+    {
+      "name": "Quiz closed answer-lock and score0",
+      "expected": [
+        true,
+        0
+      ],
+      "actual": [
+        true,
+        0.0
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.851983+07:00"
+    },
+    {
+      "name": "Quiz closed questions privacy",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.853683+07:00"
+    },
+    {
+      "name": "Late Student old assignments remain readable not required",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:38.936517+07:00"
+    },
+    {
+      "name": "Final fixture exact counts; no implicit Quiz attempt",
+      "expected": {
+        "users": 8,
+        "classes": 10,
+        "members": 4,
+        "quizzes": 5,
+        "questions": 5,
+        "attempts": 2,
+        "assignments": 8,
+        "submissions": 3
+      },
+      "actual": {
+        "users": 8,
+        "classes": 10,
+        "members": 4,
+        "quizzes": 5,
+        "questions": 5,
+        "attempts": 2,
+        "assignments": 8,
+        "submissions": 3
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:41.711287+07:00"
+    },
+    {
+      "name": "Fixture Processing transaction released",
+      "expected": 0,
+      "actual": 0,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.073049+07:00"
+    },
+    {
+      "name": "Two original upload files retained unchanged",
+      "expected": {
+        "c149fce5-0122-4413-b8f5-304c000ba039": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0",
+        "fc4de1fb-eb0a-424d-9f28-99fb893b46c4": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      },
+      "actual": {
+        "c149fce5-0122-4413-b8f5-304c000ba039": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0",
+        "fc4de1fb-eb0a-424d-9f28-99fb893b46c4": "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.085553+07:00"
+    },
+    {
+      "name": "Exactly one new actual-upload PDF with expected bytes",
+      "expected": [
+        "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      ],
+      "actual": [
+        "689cf70b26bd45fdfce92975886c8cb2a7ac94c2b9655bb39fde575485e0b8e0"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.093282+07:00"
+    },
+    {
+      "name": "All current submission files exist",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.454347+07:00"
+    },
+    {
+      "name": "Only approved CSS source changed",
+      "expected": [
+        "frontend/src/styles/globalResources.css"
+      ],
+      "actual": [
+        "frontend/src/styles/globalResources.css"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.788270+07:00"
+    },
+    {
+      "name": "CSS diff equals approved one line",
+      "expected": ".global-filter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }\n.global-filter select { width: min(320px, 100%); }\n.global-message { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin: 16px 0; }\n.global-table-scroll { overflow-x: auto; max-width: 100%; }\n.global-table { width: 100%; min-width: 580px; }\n.global-table th { text-align: left; }\n.global-table td { overflow-wrap: anywhere; }\n.global-table a { font-weight: 600; }\n.global-quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }\n",
+      "actual": ".global-filter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }\n.global-filter select { width: min(320px, 100%); }\n.global-message { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin: 16px 0; }\n.global-table-scroll { overflow-x: auto; max-width: 100%; }\n.global-table { width: 100%; min-width: 580px; }\n.global-table th { text-align: left; }\n.global-table td { overflow-wrap: anywhere; }\n.global-table a { font-weight: 600; }\n.global-quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }\n",
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:42.795778+07:00"
+    },
+    {
+      "name": "Backend runtime source and POM match current repo",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:45.089201+07:00"
+    },
+    {
+      "name": "Final full frontend 76 pass zero fail skip cancel",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:45.345476+07:00"
+    },
+    {
+      "name": "Final production build completed",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T17:59:45.348858+07:00"
+    }
+  ]
+}

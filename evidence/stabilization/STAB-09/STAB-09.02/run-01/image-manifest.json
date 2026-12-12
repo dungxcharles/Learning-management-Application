@@ -1,0 +1,254 @@
+[
+  {
+    "file": "after-all-source-errors.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "715a854557e28e3767156482d2ed3f49b035a14540a97aaa7de7bdeaf898e8ac",
+    "capturedAt": "2026-12-11T23:45:11.666555+07:00"
+  },
+  {
+    "file": "after-deleted-document-cleared.jpg",
+    "pixels": [
+      1164,
+      655
+    ],
+    "sha256": "18f464bbdd1749a638a6643b59de3471588f4f59dcea0f74839b1fe6b6d5201d",
+    "capturedAt": "2026-12-11T23:48:04.917153+07:00"
+  },
+  {
+    "file": "after-late-assignment-readonly.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "b3b869af0c9959424bd628402b6db0883bc833aa83069831d338d2178211070e",
+    "capturedAt": "2026-12-11T23:43:33.204257+07:00"
+  },
+  {
+    "file": "after-late-closed-quiz-denied.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "a3ef89dd3ec6d9f64326920dbaa064b3b37cf0f643d6a72ad9fd7557c69b520a",
+    "capturedAt": "2026-12-11T23:43:40.635040+07:00"
+  },
+  {
+    "file": "after-late-student-stream.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "c84d64ce679aa14f556e7dfd816a7c5ae7b720e87b7779f8f7b2c8073c84816b",
+    "capturedAt": "2026-12-11T23:43:24.286860+07:00"
+  },
+  {
+    "file": "after-nonmember-forbidden.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "6c02bdf5979d92f1c88ff952158ca225441a4425467ebdacee998e407c0056bc",
+    "capturedAt": "2026-12-11T23:44:13.413244+07:00"
+  },
+  {
+    "file": "after-partial-assignments-failure.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "b380cb053f837fec78ea1297aba8572d48cd481e012e54cfedf626bb71000ddc",
+    "capturedAt": "2026-12-11T23:44:44.110647+07:00"
+  },
+  {
+    "file": "after-retry-restored.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "ef706a7318a8f82f6504341a232d00d8704e5d662d29430fd9a86804576e932f",
+    "capturedAt": "2026-12-11T23:45:01.735235+07:00"
+  },
+  {
+    "file": "after-student-a-stream.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "bd56b8106e7fd843dd016551344a074fee94249c42ed2b10db0a5b3476fa2907",
+    "capturedAt": "2026-12-11T23:42:23.417879+07:00"
+  },
+  {
+    "file": "after-student-assignment-target.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "ef2458a9130d2e5fc0355aeafe851ebeda085d7bbbff4a27c8f6ad22ee32c3eb",
+    "capturedAt": "2026-12-11T23:42:54.472900+07:00"
+  },
+  {
+    "file": "after-student-document-target.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "9bb6c85ebde81a90fe50d837bd1fd8195db7aafaabf6651d99b31221ad48da50",
+    "capturedAt": "2026-12-11T23:42:33.946331+07:00"
+  },
+  {
+    "file": "after-student-empty-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "0a02bb505a268dc3187f0770b3c29a59cb953695f103ba455eea4cf22a8cebfc",
+    "capturedAt": "2026-12-11T23:43:14.953899+07:00"
+  },
+  {
+    "file": "after-student-graded-eight.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "23441d6d5cae6d0666e95f8e44b4ef10ae46babf1d37d3f6cf3f2214c0db7764",
+    "capturedAt": "2026-12-11T23:43:06.571413+07:00"
+  },
+  {
+    "file": "after-student-quiz-target.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "9ec2a57937573850828ec95914160b231c87dad83ceef077aed53884b8e3dc7f",
+    "capturedAt": "2026-12-11T23:42:43.769535+07:00"
+  },
+  {
+    "file": "after-teacher-a-stream-fixed-1280.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "5181922d204c22dcc13cb5f3fa5481c85a1578f00198cbf10aeaf42a81c60096",
+    "capturedAt": "2026-12-11T23:45:03.136737+07:00"
+  },
+  {
+    "file": "after-teacher-a-stream.jpg",
+    "pixels": [
+      1265,
+      712
+    ],
+    "sha256": "5181922d204c22dcc13cb5f3fa5481c85a1578f00198cbf10aeaf42a81c60096",
+    "capturedAt": "2026-12-11T20:21:19.288714+07:00"
+  },
+  {
+    "file": "after-teacher-assignment-target.jpg",
+    "pixels": [
+      905,
+      743
+    ],
+    "sha256": "61e98b9d543cb135a2fc69c4730d89a54d98f79fc2fdb61b59dcc806885e8911",
+    "capturedAt": "2026-12-11T23:41:42.216596+07:00"
+  },
+  {
+    "file": "after-teacher-b-stream-verified.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "bdc0c1e5de355579fc56b2060a66d9c6028f30135d15cfe0a980ea3504319708",
+    "capturedAt": "2026-12-11T23:48:31.239856+07:00"
+  },
+  {
+    "file": "after-teacher-b-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "bdc0c1e5de355579fc56b2060a66d9c6028f30135d15cfe0a980ea3504319708",
+    "capturedAt": "2026-12-11T20:20:08.324611+07:00"
+  },
+  {
+    "file": "after-teacher-document-metadata.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "2c33da8e069d70324fc292d76eef83b5173645956da0ccfe0620d94b9ff9b979",
+    "capturedAt": "2026-12-11T20:21:31.818612+07:00"
+  },
+  {
+    "file": "after-teacher-quiz-target.jpg",
+    "pixels": [
+      905,
+      743
+    ],
+    "sha256": "b50b018cf93a096b99851fd7e777119962905aadbdad03edcc88f2545280cd44",
+    "capturedAt": "2026-12-11T23:41:22.061957+07:00"
+  },
+  {
+    "file": "after-wrong-class-document.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "5b936948491048b8709f8e17769860186c9c16ecfaa7fbf4f21343f7002e629b",
+    "capturedAt": "2026-12-11T23:43:42.299486+07:00"
+  },
+  {
+    "file": "before-disposable-document-deletion.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "3844db2b969e8e9234bc8f292cf7903c2120aa9bd30613107e81ff0b2df7c4f3",
+    "capturedAt": "2026-12-11T23:46:58.068527+07:00"
+  },
+  {
+    "file": "before-late-student-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "3982ea973aff0e49d1ee32f49c9891d41375d09dfb07577106cf03db3261581b",
+    "capturedAt": "2026-12-11T20:07:20.053980+07:00"
+  },
+  {
+    "file": "before-student-a-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "63fb1a20d73202e6924d7e0b5107970c4fb1f4621c32128d09dd90bfad2cfa43",
+    "capturedAt": "2026-12-11T20:06:56.522135+07:00"
+  },
+  {
+    "file": "before-student-empty-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "0a02bb505a268dc3187f0770b3c29a59cb953695f103ba455eea4cf22a8cebfc",
+    "capturedAt": "2026-12-11T20:07:07.716024+07:00"
+  },
+  {
+    "file": "before-teacher-a-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "c015cdee9ae3b24a1fdd059782fe7f5712022d4eb46a64a7068bd6e634e5a768",
+    "capturedAt": "2026-12-11T20:06:27.944303+07:00"
+  },
+  {
+    "file": "before-teacher-b-stream.jpg",
+    "pixels": [
+      1280,
+      720
+    ],
+    "sha256": "ea579a0b388095194245997995b6af43db01cc5d22499697c07f1d15a5467e75",
+    "capturedAt": "2026-12-11T20:07:33.199113+07:00"
+  }
+]

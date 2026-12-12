@@ -1,0 +1,292 @@
+[
+  {
+    "at": "2026-12-11T17:10:49.143Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.155Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:49.155Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:49.175Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.177Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.180Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.191Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:49.192Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "response-held",
+    "ruleId": "s09-03-TA-observed-release-1797009049035"
+  },
+  {
+    "at": "2026-12-11T17:10:49.202Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:49.203Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 26
+  },
+  {
+    "at": "2026-12-11T17:10:49.209Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 29
+  },
+  {
+    "at": "2026-12-11T17:10:49.211Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 31
+  },
+  {
+    "at": "2026-12-11T17:10:49.635Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.657Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:10:49.658Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:50.041Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.057Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:50.057Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:50.071Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.076Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.079Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.091Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.092Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:50.097Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.098Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:10:50.099Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:50.100Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:50.426Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 1251
+  },
+  {
+    "at": "2026-12-11T17:10:50.427Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 1252
+  }
+]

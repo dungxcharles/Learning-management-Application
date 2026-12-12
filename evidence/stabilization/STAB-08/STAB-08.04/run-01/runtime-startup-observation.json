@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-10T18:00:27.879786+07:00",
+  "frontend": null,
+  "backendUnauthenticated": 401,
+  "frontendDirectApiUnauthenticated": null,
+  "faultProxyStopped": true,
+  "runtime": {
+    "DbName": "learnclass_stab08_recheck_20261210",
+    "Container": "learnclass-stab06-harness-final-20261209",
+    "DbPort": 15436,
+    "BackendPort": 18092,
+    "FrontendPort": 15192,
+    "ProxyPort": 19092,
+    "startedAt": "2026-12-10T16:41:31.057629+07:00",
+    "RunPath": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-08\\STAB-08.03\\run-02",
+    "PrivateRoot": "C:\\LMS-SE\\.tools\\stab08-recheck-20261210",
+    "backendPid": 24216,
+    "proxyPid": null,
+    "frontendPid": 14872,
+    "frontend-directPid": 14872,
+    "apiTarget": "http://127.0.0.1:18092",
+    "stoppedOwnedProxyPid": 19436,
+    "stoppedOwnedFrontendPid": 25360,
+    "directRestartAt": "2026-12-10T18:00:25.846360+07:00"
+  }
+}

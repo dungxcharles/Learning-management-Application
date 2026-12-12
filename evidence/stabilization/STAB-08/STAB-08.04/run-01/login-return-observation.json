@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-10T10:33:46.019Z",
+  "initialHelper": "Waited for My Classes after signing in from a protected item URL",
+  "actualUrl": "http://localhost:15192/classes/1/assignments",
+  "actualUser": "S08 Recheck S1",
+  "resolution": "Authentication succeeded and existing return path is the class assignments list. Helper now waits for Account menu and tests choose their explicit destination; no application source or expected behavior changed."
+}

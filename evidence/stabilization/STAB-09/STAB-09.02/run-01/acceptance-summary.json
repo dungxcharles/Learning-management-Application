@@ -1,0 +1,34 @@
+{
+  "time": "2026-12-11T23:54:21.948469+07:00",
+  "gate": "GATE-STAB-09-02",
+  "browserChecks": 73,
+  "browserPassed": 73,
+  "readbackChecks": 36,
+  "readbackPassed": 36,
+  "frontendTests": 88,
+  "frontendFailed": 0,
+  "frontendSkipped": 0,
+  "build": "Đạt",
+  "harnessProbesExcluded": [
+    {
+      "id": "TB-fresh-four-GETs",
+      "expected": [
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "actual": [
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2",
+        "GET /api/v1/classes/2/assignments",
+        "GET /api/v1/classes/2/documents",
+        "GET /api/v1/classes/2/quizzes"
+      ],
+      "result": "Không đạt",
+      "time": "2026-12-11T13:20:18.219Z"
+    }
+  ],
+  "probeClassification": "Invalid aggregate shell-count assumption, outside acceptance contract; unchanged StrictMode shell2, exact Stream3. Original raw result retained.",
+  "conclusion": "Đạt; Word9/9 pages inspected and delivered before09.03"
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 768,
+    "errorMetric": {
+      "labelClient": 613,
+      "labelScroll": 613,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 753,
+      "rootScroll": 753,
+      "width": 768
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes/2/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 768,
+    "errorMetric": {
+      "labelClient": 613,
+      "labelScroll": 613,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 753,
+      "rootScroll": 753,
+      "width": 768
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1105,
+    "errorMetric": {
+      "labelClient": 678,
+      "labelScroll": 678,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1090,
+      "rootScroll": 1090,
+      "width": 1105
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1105,
+    "errorMetric": {
+      "labelClient": 678,
+      "labelScroll": 678,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1090,
+      "rootScroll": 1090,
+      "width": 1105
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1920,
+    "errorMetric": {
+      "labelClient": 1028,
+      "labelScroll": 1028,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1905,
+      "rootScroll": 1905,
+      "width": 1920
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1920,
+    "errorMetric": {
+      "labelClient": 1028,
+      "labelScroll": 1028,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1905,
+      "rootScroll": 1905,
+      "width": 1920
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 768,
+    "errorMetric": {
+      "labelClient": 613,
+      "labelScroll": 613,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 753,
+      "rootScroll": 753,
+      "width": 768
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/quizzes",
+      "/api/v1/classes/2/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "captureBase": "postcss-s1-quizzes-768-isolated-1",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 768,
+    "errorMetric": {
+      "labelClient": 613,
+      "labelScroll": 613,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 753,
+      "rootScroll": 753,
+      "width": 768
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "captureBase": "postcss-s1-assignments-768-isolated-2",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1105,
+    "errorMetric": {
+      "labelClient": 678,
+      "labelScroll": 678,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1090,
+      "rootScroll": 1090,
+      "width": 1105
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "captureBase": "postcss-s1-quizzes-1105-isolated-3",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1105,
+    "errorMetric": {
+      "labelClient": 678,
+      "labelScroll": 678,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1090,
+      "rootScroll": 1090,
+      "width": 1105
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "captureBase": "postcss-s1-assignments-1105-isolated-4",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1920,
+    "errorMetric": {
+      "labelClient": 1028,
+      "labelScroll": 1028,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1920,
+      "rootScroll": 1920,
+      "width": 1920
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/quizzes"
+    ],
+    "captureBase": "postcss-s1-quizzes-1920-isolated-5",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1920,
+    "errorMetric": {
+      "labelClient": 1028,
+      "labelScroll": 1028,
+      "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+      "rootClient": 1905,
+      "rootScroll": 1905,
+      "width": 1920
+    },
+    "initialRequests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "retryRequests": [
+      "/api/v1/classes/2/assignments"
+    ],
+    "captureBase": "postcss-s1-assignments-1920-isolated-6",
+    "result": "Đạt"
+  }
+]

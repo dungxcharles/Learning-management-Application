@@ -1,0 +1,48 @@
+Browser tab: 2, Title: "Quizzes — LearnClass", URL: "http://localhost:15192/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15192/notifications
+				6 link Description: Classes, Value: localhost:15192/classes
+				7 link Description: Quizzes, Value: localhost:15192/quizzes
+				8 link Description: Assignments, Value: localhost:15192/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S08 Recheck TA
+			11 text Teacher
+		12 container
+			13 heading Quizzes, Value: 1
+				14 text Quizzes
+			15 text Quizzes across your classes. Filter by class
+			16 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				17 menu
+					18 (selected) All classes
+					19 S08R2 Class A Two
+					20 S08R2 Class A One
+			21 text Partial results. Some classes could not be loaded.
+			22 content list Classes that could not be loaded
+				23 container
+					24 AXListMarker • 
+					25 text S08R2 Class A One
+			26 button Retry
+			27 table
+				28 row
+					29 cell
+						30 text Title
+					31 cell
+						32 text Class
+					33 cell
+						34 text Deadline (GMT+7)
+					35 cell
+						36 text Status
+				37 row
+					38 cell
+						39 link Description: Open S08R2 B Live Quiz in S08R2 Class A Two, Value: localhost:15192/classes/2/quizzes?quizId=4
+					40 cell
+						41 text S08R2 Class A Two
+					42 cell
+						43 text 10/12/2026 20:46
+					44 cell
+						45 text Published
+
+The focused UI element is 1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes

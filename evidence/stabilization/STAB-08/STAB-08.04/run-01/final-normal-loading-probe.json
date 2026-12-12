@@ -1,0 +1,48 @@
+{
+  "time": "2026-12-10T10:56:34.060Z",
+  "observation": {
+    "id": "FINAL-NORMAL-ta-quizzes-768",
+    "expected": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "actual": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [],
+      "hrefs": [],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "result": "Không đạt",
+    "time": "2026-12-10T10:56:07.465Z",
+    "sourcePhase": "after-css-fix"
+  },
+  "cause": "DOM was read immediately after selecting class while resource table was loading; next observed UI contains expected three items. No product change or expected-result change.",
+  "correction": "Wait for the long resource link after selectOption before reading table DOM."
+}

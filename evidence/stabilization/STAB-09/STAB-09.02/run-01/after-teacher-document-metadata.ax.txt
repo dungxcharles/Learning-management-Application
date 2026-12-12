@@ -1,0 +1,52 @@
+Browser tab: 3, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15194/classes/1/documents?documentId=2".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/documents?documentId=2
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15194/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15194/notifications
+				7 link Description: Classes, Value: localhost:15194/classes
+				8 link Description: Quizzes, Value: localhost:15194/quizzes
+				9 link Description: Assignments, Value: localhost:15194/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S09 TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading S09 A Stream, Value: 1
+				16 text S09 A Stream
+			17 text Join Code: THES8Q
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selected, settable, boolean) Documents, Value: 1
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 button Go back
+			30 heading S09 new Document before Publish, Value: 1
+				31 text S09 new Document before Publish
+			32 definition list
+				33 container File
+					34 text File
+				35 text s08-recheck.pdf
+				36 container Type
+					37 text Type
+				38 text PDF
+				39 container Size
+					40 text Size
+				41 container
+					42 text 1372  bytes
+				43 container Posted (GMT+7)
+					44 text Posted (GMT+7)
+				45 text 11/12/2026 19:49
+				46 container Description
+					47 text Description
+				48 text Real upload before Quiz and Assignment Publish
+			49 button Download
+
+The focused UI element is 1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/documents?documentId=2

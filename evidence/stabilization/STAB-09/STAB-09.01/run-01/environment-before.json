@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-11T19:37:11.309151+07:00",
+  "container": "learnclass-stab06-harness-final-20261209",
+  "dbPort": 15436,
+  "newDatabases": [
+    "learnclass_stab09_20261211",
+    "learnclass_stab09_suite_20261211"
+  ],
+  "tables": 14,
+  "preservedOldDatabases": true,
+  "oldQaPids": [
+    14872,
+    24216
+  ]
+}

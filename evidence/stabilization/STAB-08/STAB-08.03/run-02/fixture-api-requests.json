@@ -1,0 +1,1235 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T16:45:57.470360+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:57.861243+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.004096+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.173705+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.357884+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.526142+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.706175+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:58.857291+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.059086+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.184956+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.346661+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.511210+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.661755+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.817208+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:45:59.973129+07:00",
+      "method": "POST",
+      "path": "/auth/register",
+      "account": null,
+      "status": 201,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:46:00.146828+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:46:00.332344+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "name": "S08R2 Class A One",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315830800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.367732+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 2,
+        "name": "S08R2 Class A Two",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "RYNMQU",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.356983500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.419787+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "tb",
+      "status": 201,
+      "body": {
+        "id": 3,
+        "name": "S08R2 Teacher B Private",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "AGHTX5",
+        "teacherId": 2,
+        "createdAt": "2026-12-10T09:46:00.401711700Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.492553+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "name": "S08R2 Many 1",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "KESHT0",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.477908600Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.543856+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 5,
+        "name": "S08R2 Many 2",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "ICOKUO",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.527672800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.591466+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "name": "S08R2 Many 3",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "HC4M5K",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.578020Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.636931+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "name": "S08R2 Many 4",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "HUGL5M",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.622366200Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.702561+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 8,
+        "name": "S08R2 Many 5",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "LYFYVY",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.685829Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.747541+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 9,
+        "name": "S08R2 Many 6",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "45P9LS",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.734639700Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.793590+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "t7",
+      "status": 201,
+      "body": {
+        "id": 10,
+        "name": "S08R2 Many 7",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "9VITLI",
+        "teacherId": 3,
+        "createdAt": "2026-12-10T09:46:00.781886300Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.852606+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "S08R2 Class A One",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315831Z",
+        "joinedAt": "2026-12-10T09:46:00.833043400Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.897395+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "name": "S08R2 Class A Two",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "RYNMQU",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.356984Z",
+        "joinedAt": "2026-12-10T09:46:00.882168300Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:00.943938+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "dq",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "S08R2 Class A One",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315831Z",
+        "joinedAt": "2026-12-10T09:46:00.925973100Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.072620+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "da",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "name": "S08R2 Class A One",
+        "description": "Isolated STAB08 recheck fixture",
+        "joinCode": "EL43Q1",
+        "teacherId": 1,
+        "createdAt": "2026-12-10T09:46:00.315831Z",
+        "joinedAt": "2026-12-10T09:46:01.026689800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.167763+07:00",
+      "method": "POST",
+      "path": "/classes/1/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S08R2 A Live Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.136189100Z",
+        "createdAt": "2026-12-10T09:46:01.127616Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.315302+07:00",
+      "method": "PUT",
+      "path": "/quizzes/1/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 1,
+          "content": "Recheck isolated question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 1,
+              "content": "Option 1",
+              "isCorrect": true
+            },
+            {
+              "id": 2,
+              "content": "Option 2",
+              "isCorrect": false
+            },
+            {
+              "id": 3,
+              "content": "Option 3",
+              "isCorrect": false
+            },
+            {
+              "id": 4,
+              "content": "Option 4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T16:46:01.403596+07:00",
+      "method": "POST",
+      "path": "/quizzes/1/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S08R2 A Live Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.395546600Z",
+        "createdAt": "2026-12-10T09:46:01.127616Z",
+        "fixtureAttemptId": 1
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.469506+07:00",
+      "method": "POST",
+      "path": "/classes/1/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S08R2 A Draft Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.459636200Z",
+        "createdAt": "2026-12-10T09:46:01.452565900Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.575279+07:00",
+      "method": "PUT",
+      "path": "/quizzes/2/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "content": "Recheck isolated question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 5,
+              "content": "Option 1",
+              "isCorrect": true
+            },
+            {
+              "id": 6,
+              "content": "Option 2",
+              "isCorrect": false
+            },
+            {
+              "id": 7,
+              "content": "Option 3",
+              "isCorrect": false
+            },
+            {
+              "id": 8,
+              "content": "Option 4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T16:46:01.626465+07:00",
+      "method": "POST",
+      "path": "/classes/1/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Closing Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.620877400Z",
+        "createdAt": "2026-12-10T09:46:01.617293500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.680325+07:00",
+      "method": "PUT",
+      "path": "/quizzes/3/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 3,
+          "content": "Recheck isolated question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 9,
+              "content": "Option 1",
+              "isCorrect": true
+            },
+            {
+              "id": 10,
+              "content": "Option 2",
+              "isCorrect": false
+            },
+            {
+              "id": 11,
+              "content": "Option 3",
+              "isCorrect": false
+            },
+            {
+              "id": 12,
+              "content": "Option 4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T16:46:01.753284+07:00",
+      "method": "POST",
+      "path": "/quizzes/3/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Closing Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.747059300Z",
+        "createdAt": "2026-12-10T09:46:01.617294Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.810213+07:00",
+      "method": "POST",
+      "path": "/classes/2/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "classId": 2,
+        "title": "S08R2 B Live Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.801719Z",
+        "createdAt": "2026-12-10T09:46:01.792459600Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.884731+07:00",
+      "method": "PUT",
+      "path": "/quizzes/4/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 4,
+          "content": "Recheck isolated question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 13,
+              "content": "Option 1",
+              "isCorrect": true
+            },
+            {
+              "id": 14,
+              "content": "Option 2",
+              "isCorrect": false
+            },
+            {
+              "id": 15,
+              "content": "Option 3",
+              "isCorrect": false
+            },
+            {
+              "id": 16,
+              "content": "Option 4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T16:46:01.925099+07:00",
+      "method": "POST",
+      "path": "/quizzes/4/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 2,
+        "title": "S08R2 B Live Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.919574700Z",
+        "createdAt": "2026-12-10T09:46:01.792460Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:01.957035+07:00",
+      "method": "POST",
+      "path": "/classes/3/quizzes",
+      "account": "tb",
+      "status": 201,
+      "body": {
+        "id": 5,
+        "classId": 3,
+        "title": "S08R2 Private Quiz",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:01.952161500Z",
+        "createdAt": "2026-12-10T09:46:01.946912400Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.035645+07:00",
+      "method": "PUT",
+      "path": "/quizzes/5/questions",
+      "account": "tb",
+      "status": 200,
+      "body": [
+        {
+          "id": 5,
+          "content": "Recheck isolated question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 17,
+              "content": "Option 1",
+              "isCorrect": true
+            },
+            {
+              "id": 18,
+              "content": "Option 2",
+              "isCorrect": false
+            },
+            {
+              "id": 19,
+              "content": "Option 3",
+              "isCorrect": false
+            },
+            {
+              "id": 20,
+              "content": "Option 4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T16:46:02.114866+07:00",
+      "method": "POST",
+      "path": "/quizzes/5/publish",
+      "account": "tb",
+      "status": 200,
+      "body": {
+        "id": 5,
+        "classId": 3,
+        "title": "S08R2 Private Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-10T09:46:02.105960Z",
+        "createdAt": "2026-12-10T09:46:01.946912Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.298048+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S08R2 A Todo",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.259621800Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.267196100Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.330970+07:00",
+      "method": "POST",
+      "path": "/assignments/1/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S08R2 A Todo",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.259622Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.326278400Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.411466+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S08R2 A Submitted",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.401365900Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.405814600Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.455319+07:00",
+      "method": "POST",
+      "path": "/assignments/2/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S08R2 A Submitted",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.401366Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.449946200Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.522017+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Processing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.512323Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.515968700Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.551517+07:00",
+      "method": "POST",
+      "path": "/assignments/3/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Processing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.512323Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.546663200Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.627840+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S08R2 A Graded",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.608468500Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.620103Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.682851+07:00",
+      "method": "POST",
+      "path": "/assignments/4/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S08R2 A Graded",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.608469Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.675345500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.772629+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 5,
+        "classId": 1,
+        "title": "S08R2 A Missing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.757068600Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.764361200Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.842873+07:00",
+      "method": "POST",
+      "path": "/assignments/5/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 5,
+        "classId": 1,
+        "title": "S08R2 A Missing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.757069Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.834175Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:02.942438+07:00",
+      "method": "POST",
+      "path": "/classes/1/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "classId": 1,
+        "title": "S08R2 A Draft",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.927596Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:02.933638500Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.013054+07:00",
+      "method": "POST",
+      "path": "/classes/2/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "classId": 2,
+        "title": "S08R2 B Assignment",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:03.004204700Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:03.007614100Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.059332+07:00",
+      "method": "POST",
+      "path": "/assignments/7/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 7,
+        "classId": 2,
+        "title": "S08R2 B Assignment",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:03.004205Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:03.053862100Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.129704+07:00",
+      "method": "POST",
+      "path": "/classes/3/assignments",
+      "account": "tb",
+      "status": 201,
+      "body": {
+        "id": 8,
+        "classId": 3,
+        "title": "S08R2 Private Assignment",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "DRAFT",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:03.120309100Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:03.124031800Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.160781+07:00",
+      "method": "POST",
+      "path": "/assignments/8/publish",
+      "account": "tb",
+      "status": 200,
+      "body": {
+        "id": 8,
+        "classId": 3,
+        "title": "S08R2 Private Assignment",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:03.120309Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T09:46:03.154756100Z"
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.655027+07:00",
+      "method": "POST",
+      "path": "/assignments/2/submission",
+      "account": "s1",
+      "status": 201,
+      "body": {
+        "id": 1,
+        "originalFileName": "s08-recheck.pdf",
+        "submittedAt": "2026-12-10T09:46:03.549392Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.737255+07:00",
+      "method": "POST",
+      "path": "/assignments/4/submission",
+      "account": "s1",
+      "status": 201,
+      "body": {
+        "id": 2,
+        "originalFileName": "s08-recheck.pdf",
+        "submittedAt": "2026-12-10T09:46:03.689777Z",
+        "score": null,
+        "feedback": null,
+        "gradedAt": null
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.879219+07:00",
+      "method": "POST",
+      "path": "/quizzes/1/attempts",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "quizId": 1,
+        "studentId": 4,
+        "quizTitle": "S08R2 A Live Quiz",
+        "status": "IN_PROGRESS",
+        "startTime": "2026-12-10T09:46:03.784935Z",
+        "effectiveEndTime": "2026-12-10T10:16:03.784935Z",
+        "submitTime": null,
+        "serverTime": "2026-12-10T09:46:03.784935Z",
+        "score": null,
+        "questions": [
+          {
+            "id": 1,
+            "content": "Recheck isolated question",
+            "options": [
+              {
+                "id": 1,
+                "content": "Option 1"
+              },
+              {
+                "id": 2,
+                "content": "Option 2"
+              },
+              {
+                "id": 3,
+                "content": "Option 3"
+              },
+              {
+                "id": 4,
+                "content": "Option 4"
+              }
+            ]
+          }
+        ],
+        "savedAnswers": {}
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:03.981902+07:00",
+      "method": "POST",
+      "path": "/attempts/1/submit",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 1,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-10T09:46:03.904274Z",
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "score": 0.0
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:04.091145+07:00",
+      "method": "POST",
+      "path": "/quizzes/3/attempts",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "quizId": 3,
+        "studentId": 4,
+        "quizTitle": "S08R2 A Closing Quiz",
+        "status": "IN_PROGRESS",
+        "startTime": "2026-12-10T09:46:04.025319Z",
+        "effectiveEndTime": "2026-12-10T09:47:41.074791Z",
+        "submitTime": null,
+        "serverTime": "2026-12-10T09:46:04.025319Z",
+        "score": null,
+        "questions": [
+          {
+            "id": 3,
+            "content": "Recheck isolated question",
+            "options": [
+              {
+                "id": 9,
+                "content": "Option 1"
+              },
+              {
+                "id": 10,
+                "content": "Option 2"
+              },
+              {
+                "id": 11,
+                "content": "Option 3"
+              },
+              {
+                "id": 12,
+                "content": "Option 4"
+              }
+            ]
+          }
+        ],
+        "savedAnswers": {}
+      }
+    },
+    {
+      "time": "2026-12-10T16:46:04.169671+07:00",
+      "method": "POST",
+      "path": "/attempts/2/submit",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 2,
+        "quizId": 3,
+        "status": "SUBMITTED",
+        "submitTime": "2026-12-10T09:46:04.118326Z",
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "score": 0.0
+      }
+    }
+  ]
+}

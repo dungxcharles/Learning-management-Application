@@ -1,0 +1,35 @@
+Browser tab: 2, Title: "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass", URL: "http://localhost:15192/classes/1/assignments?assignmentId=5".
+1 AXWebArea URL: localhost:15192/classes/1/assignments?assignmentId=5, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading Value: 1, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				16 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selectable, settable, boolean) Quizzes, Value: 0
+				22 tab (selected, settable, boolean) Assignments, Value: 1
+			23 button Go back
+			24 heading S08R2 A Missing, Value: 1
+				25 text S08R2 A Missing
+			26 text Missing Deadline :  10/12/2026 16:47 GMT+7
+			27 heading Instructions, Value: 3
+				28 text Instructions
+			29 text Read the isolated task and submit a PDF.
+			30 heading My Submission, Value: 3
+				31 text My Submission
+			32 text Missing Grade received :  —
+
+The focused UI element is 1 AXWebArea URL: localhost:15192/classes/1/assignments?assignmentId=5, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass

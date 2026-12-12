@@ -1,0 +1,66 @@
+Browser tab: 2, Title: "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass", URL: "http://localhost:15192/classes/1/assignments?assignmentId=4".
+1 AXWebArea URL: localhost:15192/classes/1/assignments?assignmentId=4, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading Value: 1, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				16 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			17 text Join Code: EL43Q1
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selected, settable, boolean) Assignments, Value: 1
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 button Go back
+			30 heading Submissions: S08R2 A Graded, Value: 1
+				31 text Submissions: S08R2 A Graded
+			32 text Deadline: 10/12/2026, 16:47 GMT+7
+			33 table
+				34 row
+					35 cell
+						36 text Student
+					37 cell
+						38 text Status
+					39 cell
+						40 text File
+					41 cell
+						42 text Submitted at
+					43 cell
+						44 text Score (0–10)
+					45 cell
+						46 text Feedback
+				47 row
+					48 cell
+						49 text S08 Recheck S1
+						50 text s08r2_s1
+					51 cell
+						52 text Graded
+					53 cell
+						54 button Download s08-recheck.pdf
+					55 cell
+						56 text 10/12/2026, 16:46 GMT+7
+					57 cell
+						58 text field (disabled) Description: Score (0–10) S08 Recheck S1, Value: 8.00
+					59 cell
+						60 text entry area (disabled) Description: Feedback S08 Recheck S1, Value: STAB08 UI regression grade eight
+					61 cell
+						62 button (disabled) Save Grade
+						63 text Download the current file before saving a grade.
+
+The focused UI element is 1 AXWebArea URL: localhost:15192/classes/1/assignments?assignmentId=4, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass

@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-12T00:15:32.316541+07:00",
+  "wordPagesInspected": 9,
+  "wordSha256": "188dc4a7b9752cd6d860f4e39fc7268e6524e17cf0d029cedb429c9d5d2f4df8",
+  "actualSecretsAndJwtScan": "PASS",
+  "browserAcceptance": 42,
+  "readback": 33,
+  "streamUnit": 12,
+  "sourceChanged": false,
+  "transportProbeRetained": true
+}

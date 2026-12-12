@@ -1,0 +1,29 @@
+Browser tab: 2, Title: "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass", URL: "http://localhost:15192/classes/1/quizzes?quizId=999999".
+1 AXWebArea URL: localhost:15192/classes/1/quizzes?quizId=999999, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck S1
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading Value: 1, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				16 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selectable, settable, boolean) Documents, Value: 0
+				21 tab (selected, settable, boolean) Quizzes, Value: 1
+				22 tab (selectable, settable, boolean) Assignments, Value: 0
+			23 button Go back
+			24 heading Quiz unavailable, Value: 1
+				25 text Quiz unavailable
+			26 text This quiz is not available.
+
+The focused UI element is 1 AXWebArea URL: localhost:15192/classes/1/quizzes?quizId=999999, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass

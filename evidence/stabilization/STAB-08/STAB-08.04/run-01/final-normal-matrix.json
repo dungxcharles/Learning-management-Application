@@ -1,0 +1,674 @@
+[
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 768,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "captureBase": "final-normal-s1-quizzes-768",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 768,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "captureBase": "final-normal-s1-assignments-768",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1105,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "captureBase": "final-normal-s1-quizzes-1105",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1105,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "captureBase": "final-normal-s1-assignments-1105",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1920,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "captureBase": "final-normal-s1-quizzes-1920",
+    "result": "Đạt"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1920,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "captureBase": "final-normal-s1-assignments-1920",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 768,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "captureBase": "final-normal-ta-quizzes-768",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 768,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "captureBase": "final-normal-ta-assignments-768",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1105,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "captureBase": "final-normal-ta-quizzes-1105",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1105,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "captureBase": "final-normal-ta-assignments-1105",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1920,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "captureBase": "final-normal-ta-quizzes-1920",
+    "result": "Đạt"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1920,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "captureBase": "final-normal-ta-assignments-1920",
+    "result": "Đạt"
+  }
+]

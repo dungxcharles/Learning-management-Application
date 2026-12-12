@@ -1,0 +1,64 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-12T00:26:45.259700+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-12T00:26:45.279722+07:00",
+      "method": "GET",
+      "path": "/classes/5/documents",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 7,
+          "classId": 5,
+          "title": "S09 tie Document 2",
+          "description": "Synthetic equal-time fixture only",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T17:04:00.123456Z",
+          "updatedAt": "2026-12-11T17:03:49.823961Z"
+        },
+        {
+          "id": 6,
+          "classId": 5,
+          "title": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+          "description": "Synthetic equal-time fixture only",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T17:04:00.123456Z",
+          "updatedAt": "2026-12-11T17:24:33.019094Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-12T00:26:45.343757+07:00",
+      "method": "PUT",
+      "path": "/documents/6",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Document 1",
+        "description": "Synthetic equal-time fixture only",
+        "originalFileName": "s08-recheck.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1372,
+        "createdAt": "2026-12-11T17:04:00.123456Z",
+        "updatedAt": "2026-12-11T17:26:45.334962700Z"
+      }
+    }
+  ]
+}

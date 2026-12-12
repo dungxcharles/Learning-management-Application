@@ -1,0 +1,385 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-12T00:03:49.054599+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-12T00:03:49.201510+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-12T00:03:49.347616+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-12T00:03:49.374410+07:00",
+      "method": "POST",
+      "path": "/classes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 5,
+        "name": "S09 TIE Stream",
+        "description": "New QA09 only; equal-time ordering and temporary membership checks.",
+        "joinCode": "4HD5H7",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T17:03:49.363603100Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.410011+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 5,
+        "name": "S09 TIE Stream",
+        "description": "New QA09 only; equal-time ordering and temporary membership checks.",
+        "joinCode": "4HD5H7",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T17:03:49.363603Z",
+        "joinedAt": "2026-12-11T17:03:49.395805Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.439074+07:00",
+      "method": "POST",
+      "path": "/classes/join",
+      "account": "s0",
+      "status": 200,
+      "body": {
+        "id": 5,
+        "name": "S09 TIE Stream",
+        "description": "New QA09 only; equal-time ordering and temporary membership checks.",
+        "joinCode": "4HD5H7",
+        "teacherId": 1,
+        "createdAt": "2026-12-11T17:03:49.363603Z",
+        "joinedAt": "2026-12-11T17:03:49.426337Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.528803+07:00",
+      "method": "POST",
+      "path": "/classes/5/documents",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Document 1",
+        "description": "Synthetic equal-time fixture only",
+        "originalFileName": "s08-recheck.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1372,
+        "createdAt": "2026-12-11T17:03:49.516738100Z",
+        "updatedAt": "2026-12-11T17:03:49.516738100Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.589184+07:00",
+      "method": "POST",
+      "path": "/classes/5/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Quiz 1",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T17:03:49.581555300Z",
+        "createdAt": "2026-12-11T17:03:49.574974500Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.654749+07:00",
+      "method": "PUT",
+      "path": "/quizzes/6/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 5,
+          "content": "Tie check question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 17,
+              "content": "1",
+              "isCorrect": true
+            },
+            {
+              "id": 18,
+              "content": "2",
+              "isCorrect": false
+            },
+            {
+              "id": 19,
+              "content": "3",
+              "isCorrect": false
+            },
+            {
+              "id": 20,
+              "content": "4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-12T00:03:49.692235+07:00",
+      "method": "POST",
+      "path": "/quizzes/6/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Quiz 1",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T17:03:49.685772800Z",
+        "createdAt": "2026-12-11T17:03:49.574975Z",
+        "publishedAt": "2026-12-11T17:03:49.680770Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.765335+07:00",
+      "method": "POST",
+      "path": "/classes/5/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Assignment 1",
+        "instructions": "Tie fixture only",
+        "status": "DRAFT",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T17:03:49.756298500Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T17:03:49.761526300Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.785348+07:00",
+      "method": "POST",
+      "path": "/assignments/6/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 6,
+        "classId": 5,
+        "title": "S09 tie Assignment 1",
+        "instructions": "Tie fixture only",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T17:03:49.756299Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T17:03:49.781400900Z",
+        "publishedAt": "2026-12-11T17:03:49.778066Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.835771+07:00",
+      "method": "POST",
+      "path": "/classes/5/documents",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "classId": 5,
+        "title": "S09 tie Document 2",
+        "description": "Synthetic equal-time fixture only",
+        "originalFileName": "s08-recheck.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1372,
+        "createdAt": "2026-12-11T17:03:49.823960600Z",
+        "updatedAt": "2026-12-11T17:03:49.823960600Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.865708+07:00",
+      "method": "POST",
+      "path": "/classes/5/quizzes",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "classId": 5,
+        "title": "S09 tie Quiz 2",
+        "description": null,
+        "status": "DRAFT",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 0,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T17:03:49.859432400Z",
+        "createdAt": "2026-12-11T17:03:49.850240200Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.909880+07:00",
+      "method": "PUT",
+      "path": "/quizzes/7/questions",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 6,
+          "content": "Tie check question",
+          "orderIndex": 0,
+          "options": [
+            {
+              "id": 21,
+              "content": "1",
+              "isCorrect": true
+            },
+            {
+              "id": 22,
+              "content": "2",
+              "isCorrect": false
+            },
+            {
+              "id": 23,
+              "content": "3",
+              "isCorrect": false
+            },
+            {
+              "id": 24,
+              "content": "4",
+              "isCorrect": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "time": "2026-12-12T00:03:49.942707+07:00",
+      "method": "POST",
+      "path": "/quizzes/7/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 7,
+        "classId": 5,
+        "title": "S09 tie Quiz 2",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T17:03:49.938882100Z",
+        "createdAt": "2026-12-11T17:03:49.850240Z",
+        "publishedAt": "2026-12-11T17:03:49.933677Z"
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:49.994408+07:00",
+      "method": "POST",
+      "path": "/classes/5/assignments",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 7,
+        "classId": 5,
+        "title": "S09 tie Assignment 2",
+        "instructions": "Tie fixture only",
+        "status": "DRAFT",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T17:03:49.986274700Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T17:03:49.990126900Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-12T00:03:50.031517+07:00",
+      "method": "POST",
+      "path": "/assignments/7/publish",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 7,
+        "classId": 5,
+        "title": "S09 tie Assignment 2",
+        "instructions": "Tie fixture only",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T17:03:49.441044Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T17:03:49.986275Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T17:03:50.027116100Z",
+        "publishedAt": "2026-12-11T17:03:50.023619Z"
+      }
+    }
+  ]
+}

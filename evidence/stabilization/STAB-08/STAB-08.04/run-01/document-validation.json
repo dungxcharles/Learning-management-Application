@@ -1,0 +1,479 @@
+{
+  "validatedAt": "2026-12-10T18:19:33.420184+07:00",
+  "docxSha256": "25e77a1d0d1ceffee00d352e73c97815ab0606ee505b7fc0643e53f377f66a10",
+  "pdfSha256": "c2a1eb485d722f6a59142e3d885278ef86d6d301d83c3a7aa881b9ae12904b22",
+  "pageCount": 35,
+  "pagesInspected": 35,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "b10bee816a6ec5dc566c5dc673eecfade66239c58c2f37e08ae2ffc62f7f0490",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 2,
+      "sha256": "adbbb22549fa03ac904d4ba522c60c3ed267fbca0560ed9552d17dbef121dede",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 3,
+      "sha256": "9691a5efe3deb4afc1eab51374d3a8ef660566e39838cc2f9cc5e4dd78681694",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 4,
+      "sha256": "e12ac584622e39a4e29eaffc58b12fd3c73023a4281da473dc9d19bc34982db7",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 5,
+      "sha256": "3acef1bd33f14626aeb2fb9880149acbc96fdf18a9231723dd51f7c620697e27",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 6,
+      "sha256": "82590c0c733121db4417df0d2fbbb8b209560086bea84c7a86932d2f1e5d8004",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 7,
+      "sha256": "4bb0c3be4c98dbb3bfb2a2185e00d36f7f7246944d67fbb11256606c295c198d",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 8,
+      "sha256": "7d4acc61c924c3aabe33258494c925426ef9549fdf1bbe62c6153140883b48ca",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 9,
+      "sha256": "3d34c3db4868b243666211838c78dfd12ba55346beab5bf6985f00ead57730bc",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 10,
+      "sha256": "37ea800f0a6c43bb17f0c3806754e9de8c0172ebdac353e368309abbae78516a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 11,
+      "sha256": "d68aaff111334cb8f1e3bb45e2ee2cd6db6c3275ddfeec9cdd9297e0ea5d00b0",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 12,
+      "sha256": "9d660d97812bb37614331dc23b7b6a135823844f8d8bc3247d4a02d5b91cc3a1",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 13,
+      "sha256": "4357569d9366df48a1bb6b8bfe4ed81e236c12c29ec7c9ebb1f823f0e57efb00",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 14,
+      "sha256": "3d1d7cfee3168a018a8b2c45ceccce95796a6635fac1ebb3b897c203251748cf",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 15,
+      "sha256": "f83f12ff56f35f833c035c5770d3bec1fb4f1591820df2c70ae5bec770eaade8",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 16,
+      "sha256": "6a5907a6818c5e998e41c7ef958dcea84c1f3c937895f92cd29e20b583f44bcf",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 17,
+      "sha256": "8436ce019de86a30f63640f089df485a068e043bcc941146ef4358e9aef71ca3",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 18,
+      "sha256": "b973ca91d5c28021b76fa289c3389b87d3576e18f13b4bc7b315342d3ae9e104",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 19,
+      "sha256": "252dee8e2dcddc6621ba6b8f2b84450353f81cd2dc2f994208d335d38b5ec2ae",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 20,
+      "sha256": "cc522755f987c72b90c9ec4dd0079704b414a31feb2e257f7a4933e9e863cdca",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 21,
+      "sha256": "e93657bb123c5a9fe8c42aca42ac4fa82e5c527ec95a7baa594ecd242fc75a37",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 22,
+      "sha256": "020724ba005eddbd22497e9717d22f22942cd46bdb8b5ff543a3d41b57121ed8",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 23,
+      "sha256": "e0f3ce99f7f4f68383d817ca18a8140c74c4e560fe6eb9788b89ca4a09d26d66",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 24,
+      "sha256": "95b1ec2a06ce7ec181a32b7a99864af54e79db8bd32ebf07d074de1e08113216",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 25,
+      "sha256": "4095275b4eb5e571ba7e8885114e80f2a108185b199fab01262888b876399c50",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 26,
+      "sha256": "4c08537398fcb6208a8bbaa5433e6cb7f94ba0efbcc7b7dc9fe9f6c19897600a",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 27,
+      "sha256": "10ca2df21af39dd04ab1c7e51e963c342f315a1c6259da9de96add987adac2fa",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 28,
+      "sha256": "5efdc19898f93a2e4a39136564d7c4aa8a2acbb0038acc93b81ae3658f8fe0a0",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 29,
+      "sha256": "0daabb82a6cd54dd39f8f195bf6b6ea1fabce95ff90018995d5082624f859eea",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 30,
+      "sha256": "9f4888400bcebf250abfed1214f34e2762e993ad2412164481ab69c1e27c41d4",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 31,
+      "sha256": "871bb18a0499ab1f33ca6e898e44b5b76ebaa8609b5c7b6f39ad10e38abcacd9",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 32,
+      "sha256": "3317fd07b6df68b4ee2c458ba43f03d74af9975fae7392c905dc4117bbc3467b",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 33,
+      "sha256": "b92f887837756b2952e6704f5180650c0dde76610040b63f29e726a5f1c8ea53",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 34,
+      "sha256": "e3b1c50eed33a006ceeb8d3f8cf53f1f0bcef56351e4f8226293b56cbd97af23",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    },
+    {
+      "page": 35,
+      "sha256": "d8bcff70a733b02bde86337e0c72cfb39650d6d309a4e40fd9ae90516bdf211e",
+      "result": "Đã xem toàn trang bản cuối; chữ/bảng/ảnh đọc được; không cắt hoặc trang trắng"
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "failure-long-class-label-768.jpg",
+      "sha256": "bcb88b6081a82130be633bcc7544a2f07ed1af1d1b6992d5c1d92bf05d2cfb98",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "verified-after-css-768.jpg",
+      "sha256": "24e5d9bc288cd9b834fd9d1ca18d6f2af0f593e99291510780021b9b33534b23",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-768-before.jpg",
+      "sha256": "ebd65a4e374e69eccbe07be36c2ad5c29f7a4b8747bd8f3a4308d94bef395e87",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-768-after.jpg",
+      "sha256": "ebd65a4e374e69eccbe07be36c2ad5c29f7a4b8747bd8f3a4308d94bef395e87",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-768-before.jpg",
+      "sha256": "65fdae67232dc1204432673abfe2bc4d0d5d4421a3e9c608f63edf4b4976f218",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-768-after.jpg",
+      "sha256": "65fdae67232dc1204432673abfe2bc4d0d5d4421a3e9c608f63edf4b4976f218",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-1105-before.jpg",
+      "sha256": "24c4b26752e4ed74034a570d44ab9f11a326d4310b36851773d07615eae4495f",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-1105-after.jpg",
+      "sha256": "24c4b26752e4ed74034a570d44ab9f11a326d4310b36851773d07615eae4495f",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-1105-before.jpg",
+      "sha256": "8e078cf302b552fefaeb2191c691e57464ac7d790d6648cb2586c0cab0638897",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-1105-after.jpg",
+      "sha256": "89c48d20456f03d727833e9315be0714f397d60d80436c62e16d117c2ddaf991",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-1920-before.jpg",
+      "sha256": "ca04da199bf3e472727990b3089c4ea44e0859da80c6bf5eb6bf5ba6ae8e54b9",
+      "dimensions": [
+        1920,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-s1-quizzes-1920-after.jpg",
+      "sha256": "ca04da199bf3e472727990b3089c4ea44e0859da80c6bf5eb6bf5ba6ae8e54b9",
+      "dimensions": [
+        1920,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-1920-before.jpg",
+      "sha256": "b201d42cfbc699d0f102a84b21dd5bbe27724993a5e1fd7c4c339abdd3a80a1d",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "final-normal-s1-assignments-1920-after.jpg",
+      "sha256": "b201d42cfbc699d0f102a84b21dd5bbe27724993a5e1fd7c4c339abdd3a80a1d",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-768-before.jpg",
+      "sha256": "e90b68cb0ebb8b7072a74ae62c0a4d782fcc3a14f350c89c550aab79ee722095",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-768-after.jpg",
+      "sha256": "e90b68cb0ebb8b7072a74ae62c0a4d782fcc3a14f350c89c550aab79ee722095",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-768-before.jpg",
+      "sha256": "1c64836403eff38c285f4a8410d3f70311e403bd11acaf1ba83317210e2e71f4",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-768-after.jpg",
+      "sha256": "1c64836403eff38c285f4a8410d3f70311e403bd11acaf1ba83317210e2e71f4",
+      "dimensions": [
+        753,
+        824
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-1105-before.jpg",
+      "sha256": "cd891ce3a7831f6ac5da0618b17e45aba48e47aa511183bddc9d278e23fb890b",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-1105-after.jpg",
+      "sha256": "6db57409b75e41b18c60336822e8d76685b7fe3aae6dbfc86d27bf7cfd7baee6",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-1105-before.jpg",
+      "sha256": "def862e8cf83705c53c9c81fa6be8e6f84a5521d52911f649a15cb5e8eaf9bbf",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-1105-after.jpg",
+      "sha256": "bbb45b097e49e90277ffa4bcbb02b8083aef91369afdfa6b2c13f72302a940eb",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-1920-before.jpg",
+      "sha256": "0cae5e2ee29628a039339060a6d3d38e09d67907d6694513802904cde144ad6d",
+      "dimensions": [
+        1920,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-ta-quizzes-1920-after.jpg",
+      "sha256": "0cae5e2ee29628a039339060a6d3d38e09d67907d6694513802904cde144ad6d",
+      "dimensions": [
+        1920,
+        840
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-1920-before.jpg",
+      "sha256": "5e3799c0380c2972c33430b29165acb742b180cc86240402d34df33d206caf16",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "final-normal-ta-assignments-1920-after.jpg",
+      "sha256": "1c940525e1dea970b8d2054cfc2f18cc32c106d1abc0b96474d24171f68a1da4",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "verified-processing-late-pending.jpg",
+      "sha256": "8fdc31cb59102473f87723329ebc7afc0017cb193b4b6fcd707de75f0463655f",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "verified-processing-late-complete.jpg",
+      "sha256": "cffcadc2f0330113a512efa91104e17e19b0ce49f91bbba9b0151160725717d5",
+      "dimensions": [
+        1905,
+        833
+      ]
+    },
+    {
+      "file": "teacher-grade0-before-ui-update.jpg",
+      "sha256": "85af3c83172621ea525721bc255b5918a7844e872020219201f280151147430a",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "teacher-grade8-after-ui-update-f5.jpg",
+      "sha256": "c2bcae30b2c0504762555adc25cd73386ec99c607d88e263471080fbb0039caf",
+      "dimensions": [
+        1105,
+        840
+      ]
+    },
+    {
+      "file": "student-global-before-grade8.jpg",
+      "sha256": "233e86a4a79afe42ef58693e6d0bd0f2c2c168127c61aac8018fb87f628020a8",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "student-global-after-grade8.jpg",
+      "sha256": "8087dee1776c8f8d9db706b2ae91e30e991eacd40e42406b34f2e7d971fd33e2",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "teacher-progress-grade0.jpg",
+      "sha256": "774c37a7e6b0c21a728a02f3169bbfe35b6396d9895e880ac75e307d659294f0",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "teacher-progress-grade8.jpg",
+      "sha256": "c2e51aea435c0056e919344cf145a0df269ef5c68eb23dfd665ebac4940bea05",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "student-quiz-answers-locked.jpg",
+      "sha256": "3c85ce9302b5ceae2cc22bc854626c748c5ae5e663437eb3b6e0f8a3e28fc291",
+      "dimensions": [
+        1090,
+        829
+      ]
+    },
+    {
+      "file": "student-quiz-answers-unlocked.jpg",
+      "sha256": "33156e6a4f03979c88bd853d77d686e74fcdf608e4aa7a5c467c9030f44573eb",
+      "dimensions": [
+        1090,
+        829
+      ]
+    }
+  ],
+  "linksChecked": 35,
+  "secretScan": "PASS",
+  "renderer": "Pinned LibreOffice headless container, no network, readonly report/font; bundled Poppler120dpi",
+  "desktopAutomationUsed": false,
+  "result": "Đạt chất lượng tài liệu"
+}

@@ -1,0 +1,24 @@
+
+> learnclass-frontend@0.1.0 test:stream
+> node --test test/streamData.test.js
+
+✔ STREAM-01: real resources keep distinct kind identities and exact read-only targets (46.0984ms)
+✔ STREAM-01: owner Draft rows are not Stream posts; Student eligibility is not broadened (1.2454ms)
+✔ STREAM-02/04: Publish wins over Draft creation; legacy Created never uses Deadline (1.6069ms)
+✔ STREAM-04: equal timestamps use Document, Quiz, Assignment then descending resource ID (4.8536ms)
+✔ STREAM-02: a one-microsecond newer Assignment precedes an older Document (1.4766ms)
+✔ STREAM-01: fresh load requests exactly three sources; real empty is successful empty (4.9431ms)
+✔ STREAM-03: partial failure is explicit and Retry fetches only its failed source (9.3048ms)
+✔ STREAM-03: permission or missing-class errors discard the entire class result (11.1469ms)
+✔ STREAM-03: changing class cannot reuse successful sources from the previous class (6.6024ms)
+✔ STREAM-03: aborted delayed responses are rejected rather than becoming visible (6.025ms)
+✔ STREAM-03: wrong-class payload is a failed source, never leaked or presented as a complete list (10.9123ms)
+✔ STREAM-04: malformed metadata or publication status is an error rather than false Empty (2.0509ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1003.0368

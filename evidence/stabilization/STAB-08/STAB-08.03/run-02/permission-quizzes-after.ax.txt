@@ -1,0 +1,23 @@
+Browser tab: 2, Title: "Quizzes — LearnClass", URL: "http://localhost:15192/quizzes".
+1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15192/notifications
+				6 link Description: Classes, Value: localhost:15192/classes
+				7 link Description: Quizzes, Value: localhost:15192/quizzes
+				8 link Description: Assignments, Value: localhost:15192/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S08 Recheck DQ
+			11 text Student
+		12 container
+			13 heading Quizzes, Value: 1
+				14 text Quizzes
+			15 text Quizzes across your classes. Filter by class
+			16 pop up button (collapsed, settable) Filter by class, Value: All classes, ID: global-quizzes-class, Secondary Actions: Expand
+				17 menu
+					18 (disabled) All classes
+			19 text Your class access has changed. You have no classes yet.
+			20 link Description: Go to Classes, Value: localhost:15192/classes
+
+The focused UI element is 1 AXWebArea Quizzes — LearnClass, URL: localhost:15192/quizzes

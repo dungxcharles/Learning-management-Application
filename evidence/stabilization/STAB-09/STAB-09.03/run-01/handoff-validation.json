@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-12T00:15:32.318550+07:00",
+  "step": "STAB-09.03",
+  "result": "Đạt",
+  "browserPassed": 42,
+  "browserTotal": 42,
+  "readbackPassed": 33,
+  "readbackTotal": 33,
+  "streamTestsPassed": 12,
+  "streamTestsTotal": 12,
+  "fail": 0,
+  "skip": 0,
+  "sourceChanged": false,
+  "wordPagesInspected": 9,
+  "wordSha256": "188dc4a7b9752cd6d860f4e39fc7268e6524e17cf0d029cedb429c9d5d2f4df8",
+  "deliveredInChat": true,
+  "primaryImagesDelivered": true,
+  "task09GatesPassed": 3,
+  "overallGatesPassed": 40,
+  "acPassed": 12,
+  "commitOrPushPerformed": false
+}

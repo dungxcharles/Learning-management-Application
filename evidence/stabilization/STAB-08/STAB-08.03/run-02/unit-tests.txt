@@ -1,0 +1,24 @@
+✔ invalid login rejects to the form without clearing session or navigating (12.1905ms)
+✔ a successful retry replaces cached credentials with the returned user (2.4534ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (1.0597ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (0.9946ms)
+✔ a forbidden response preserves the session and exposes its status (0.7995ms)
+✔ a login server failure is propagated without silently logging out (0.819ms)
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage (0.9705ms)
+✔ logout clears private drafts after invalidating the server session (0.768ms)
+✔ a failed logout still clears private cache before another account can sign in (2.3732ms)
+✔ global order: deadline first, null last, class ascending and resource descending (6.7662ms)
+✔ status and exact link preserve server state without client eligibility calculations (1.3989ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (37.6162ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (1.7906ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (1.3978ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (0.66ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (2.0545ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4612.9469

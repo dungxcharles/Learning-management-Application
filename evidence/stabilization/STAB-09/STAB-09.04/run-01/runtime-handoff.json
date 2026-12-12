@@ -1,0 +1,39 @@
+{
+  "time": "2026-12-12T11:33:42.281668+07:00",
+  "httpChecks": {
+    "production15196": 200,
+    "dev15194": 200,
+    "backend18094": 401,
+    "proxy19094": 401,
+    "viewer15195": 200,
+    "qa08frontend15192": 200,
+    "qa08backend18092": 401
+  },
+  "runtime": {
+    "DbName": "learnclass_stab09_20261211",
+    "TestDbName": "learnclass_stab09_suite_20261211",
+    "Container": "learnclass-stab06-harness-final-20261209",
+    "DbPort": 15436,
+    "BackendPort": 18094,
+    "FrontendPort": 15194,
+    "ProxyPort": 19094,
+    "startedAt": "2026-12-11T19:36:47.857095+07:00",
+    "RunPath": "C:\\LMS-SE\\learning-management-application\\evidence\\stabilization\\STAB-09\\STAB-09.01\\run-01",
+    "PrivateRoot": "C:\\LMS-SE\\.tools\\stab09-20261211",
+    "backendPid": 40148,
+    "frontendPid": 32052,
+    "proxyPid": 31024,
+    "viewerPid": 10380,
+    "backendJar": "C:\\LMS-SE\\.tools\\stab09-20261211\\backend-checkout\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+    "backendJarSha256": "4a33d467a7f8ca7ba5fe5a37bbdc0fc9b32179cac72c58cd57fb4d01365f39a2",
+    "preview02Pid": 14576
+  },
+  "proxyMode": "normal",
+  "proxyRules": [],
+  "allExistingServicesKept": true,
+  "temporaryViewportReset": true,
+  "qaAccountSignedOut": true,
+  "userDataKept": true,
+  "manualTestUrl": "http://localhost:15196/",
+  "qaCredentialsPublished": false
+}

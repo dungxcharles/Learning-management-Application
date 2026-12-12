@@ -1,0 +1,15 @@
+[
+  {
+    "time": "2026-12-10T09:47:33.143Z",
+    "probe": "Login helper waited for heading Classes",
+    "actual": "Successful login; existing class page heading is My Classes",
+    "resolution": "Use the observed My Classes heading; no application source or expected behavior changed"
+  },
+  {
+    "time": "2026-12-10T16:53:16.561676+07:00",
+    "probe": "Fixture removal helper expected204",
+    "actual": "Existing ClassController returns200 MessageResponse; membership was successfully removed",
+    "source": "backend/src/main/java/com/learnclass/classes/ClassController.java:76-79",
+    "resolution": "Preserve raw helper log; read back zero classes; use existing documented200 for next fixture operation. No application source or product expected behavior changed."
+  }
+]

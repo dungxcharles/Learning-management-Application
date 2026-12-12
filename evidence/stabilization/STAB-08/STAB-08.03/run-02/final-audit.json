@@ -1,0 +1,14 @@
+{
+  "time": "2026-12-10T17:05:13.303440+07:00",
+  "linksChecked": 33,
+  "imageAxPairsChecked": 31,
+  "newFixtureSecretScan": "PASS",
+  "jwtPatternScan": "PASS",
+  "wordSha256": "d0dae9f0aa69f03003b8918ea6470c8b60639863e66a181736cd6e0f37d62377",
+  "wordPagesInspected": 16,
+  "unchangedPagesComparedToInspectedV2": 14,
+  "changedPagesInspectedAgain": [
+    8,
+    16
+  ]
+}

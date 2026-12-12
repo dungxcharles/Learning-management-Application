@@ -1,0 +1,312 @@
+[
+  {
+    "image": "account-race-after-assignments.jpg",
+    "ax": "account-race-after-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "7cde61873ae349bb0da589abe13993b8473b36963c5f75328dd971c156313b94",
+    "savedAt": "2026-12-10T16:51:57.598058+07:00"
+  },
+  {
+    "image": "account-race-after-quizzes.jpg",
+    "ax": "account-race-after-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "ca2918b138dd8ea44b126d3114d1229954af30fea42329ddf77ec55b487003de",
+    "savedAt": "2026-12-10T16:51:52.491624+07:00"
+  },
+  {
+    "image": "account-race-before-assignments.jpg",
+    "ax": "account-race-before-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "799105d491e71ea8eb3dcb6ed4e9d5c9ed6fc01d4eeb9d90cc4255eae3866a5e",
+    "savedAt": "2026-12-10T16:51:55.296512+07:00"
+  },
+  {
+    "image": "account-race-before-quizzes.jpg",
+    "ax": "account-race-before-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "5a2bf2a7007a3ff87b2eb9ec72bca8a347ed1a9d7c5dba006323f2357f84e7aa",
+    "savedAt": "2026-12-10T16:51:50.358282+07:00"
+  },
+  {
+    "image": "after-student-assignments.jpg",
+    "ax": "after-student-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "7039f2beb98ecedb9283d91db0bcbf29ff9ed9127ff84e670f1a02a756763c6a",
+    "savedAt": "2026-12-10T16:51:48.929100+07:00"
+  },
+  {
+    "image": "after-student-quizzes.jpg",
+    "ax": "after-student-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "23df670578f4311c8a879af0f1e306e73244b20d410c1b53c73752d6efc083d5",
+    "savedAt": "2026-12-10T16:51:46.902565+07:00"
+  },
+  {
+    "image": "after-teacher-assignments.jpg",
+    "ax": "after-teacher-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "3560547cb89567b77d9344d79532efa9ee47d195be37f2a54b76cf2dda1065e0",
+    "savedAt": "2026-12-10T16:49:07.522707+07:00"
+  },
+  {
+    "image": "after-teacher-quizzes.jpg",
+    "ax": "after-teacher-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "bac87efcd54778aa812c3756016deef5f2fec4c14e8f94dd943a9a9741e74ed5",
+    "savedAt": "2026-12-10T16:48:50.381793+07:00"
+  },
+  {
+    "image": "before-student-assignments.jpg",
+    "ax": "before-student-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "7039f2beb98ecedb9283d91db0bcbf29ff9ed9127ff84e670f1a02a756763c6a",
+    "savedAt": "2026-12-10T16:51:47.628864+07:00"
+  },
+  {
+    "image": "before-student-quizzes.jpg",
+    "ax": "before-student-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "23df670578f4311c8a879af0f1e306e73244b20d410c1b53c73752d6efc083d5",
+    "savedAt": "2026-12-10T16:51:45.544909+07:00"
+  },
+  {
+    "image": "before-teacher-assignments.jpg",
+    "ax": "before-teacher-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "3560547cb89567b77d9344d79532efa9ee47d195be37f2a54b76cf2dda1065e0",
+    "savedAt": "2026-12-10T16:49:06.971869+07:00"
+  },
+  {
+    "image": "before-teacher-quizzes.jpg",
+    "ax": "before-teacher-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "bac87efcd54778aa812c3756016deef5f2fec4c14e8f94dd943a9a9741e74ed5",
+    "savedAt": "2026-12-10T16:47:33.986812+07:00"
+  },
+  {
+    "image": "classes-error-assignments.jpg",
+    "ax": "classes-error-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "1a76916e18e2d477039e06e79c0d3e52f035c8df09b0c105ceca0058cf579938",
+    "savedAt": "2026-12-10T16:49:40.569549+07:00"
+  },
+  {
+    "image": "classes-error-quizzes.jpg",
+    "ax": "classes-error-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "48b1cec0fc8199a36fa7aadd691821bba8e123eaa37b84f8d778d97c161e9a50",
+    "savedAt": "2026-12-10T16:49:36.981003+07:00"
+  },
+  {
+    "image": "filter-race-after-assignments.jpg",
+    "ax": "filter-race-after-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "a2c7ece4d7430427586bafbf545e739eb418862475e9e64d48814d6a6f31e17a",
+    "savedAt": "2026-12-10T16:50:06.923709+07:00"
+  },
+  {
+    "image": "filter-race-after-quizzes.jpg",
+    "ax": "filter-race-after-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "a86590df9b8b23b420ef236ffce77ef989ca4211e76cc35cc059610a2633e0df",
+    "savedAt": "2026-12-10T16:50:04.780698+07:00"
+  },
+  {
+    "image": "filter-race-loading-assignments.jpg",
+    "ax": "filter-race-loading-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "663577473d530e6cc798792da9f638565bb511ebf0514bc7b043be068b0e2cb2",
+    "savedAt": "2026-12-10T16:50:06.529853+07:00"
+  },
+  {
+    "image": "filter-race-loading-quizzes.jpg",
+    "ax": "filter-race-loading-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "d64eac54eaa9dcaf411f287edd8716e6a51b4f9e78d55c482832f5ca49544262",
+    "savedAt": "2026-12-10T16:50:04.238956+07:00"
+  },
+  {
+    "image": "partial-error-assignments.jpg",
+    "ax": "partial-error-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "02f47bac9224240bad21f99670860b0a310776b66df4e2e317e7f31c1b5ae076",
+    "savedAt": "2026-12-10T16:49:38.822984+07:00"
+  },
+  {
+    "image": "partial-error-quizzes.jpg",
+    "ax": "partial-error-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "f1a2222473167941f62634eec56ff2548d0d6d00dadd7a2eb4f9740af0838fe9",
+    "savedAt": "2026-12-10T16:49:34.918867+07:00"
+  },
+  {
+    "image": "partial-recovered-assignments.jpg",
+    "ax": "partial-recovered-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "20af9d2584fe8ad355943dcf43bd931f4984a8ecb5bec08fce1e1f8af823b358",
+    "savedAt": "2026-12-10T16:49:39.410325+07:00"
+  },
+  {
+    "image": "partial-recovered-quizzes.jpg",
+    "ax": "partial-recovered-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "9919452061432224b2833e83a3a2c3d1d7655b51010625f2d93832985c7cbd68",
+    "savedAt": "2026-12-10T16:49:35.516297+07:00"
+  },
+  {
+    "image": "permission-after-f5.jpg",
+    "ax": "permission-after-f5.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "e66c586d32676e8f74d58fbec1e210cd616dfb83072778aa8e89aa90c55eb593",
+    "savedAt": "2026-12-10T16:54:45.024660+07:00"
+  },
+  {
+    "image": "permission-assignments-after.jpg",
+    "ax": "permission-assignments-after.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "20a96c4f2053452cbd92412ccc2aafbb22ccfd84e09a0da63d0be80fdcda179b",
+    "savedAt": "2026-12-10T16:54:43.275079+07:00"
+  },
+  {
+    "image": "permission-assignments-before.jpg",
+    "ax": "permission-assignments-before.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "4e1e326ca29481b4548190f72616474bdd0d47e88198a08a40bcb590f09ab543",
+    "savedAt": "2026-12-10T16:53:32.917658+07:00"
+  },
+  {
+    "image": "permission-quizzes-after.jpg",
+    "ax": "permission-quizzes-after.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "58ef56730faca0655226d6bae8d1e7b4ca889c80ea53ce3b62d62e0cb6d3e547",
+    "savedAt": "2026-12-10T16:53:29.742768+07:00"
+  },
+  {
+    "image": "permission-quizzes-before.jpg",
+    "ax": "permission-quizzes-before.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "86d159402d47dae07eb1e12d3e8f9e36aabf44b97ff415fcfb23b70aba243330",
+    "savedAt": "2026-12-10T16:52:09.121106+07:00"
+  },
+  {
+    "image": "seven-classes-assignments.jpg",
+    "ax": "seven-classes-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "f2a23d5cc679138d244e30f387e4005b618be0843861568d4c8aa4271c5f7503",
+    "savedAt": "2026-12-10T16:50:42.714331+07:00"
+  },
+  {
+    "image": "seven-classes-quizzes.jpg",
+    "ax": "seven-classes-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "88fe372ffa206c9ef68ae55870a9ef374c9942f6b4cad485fc858013b2977fca",
+    "savedAt": "2026-12-10T16:50:40.540398+07:00"
+  },
+  {
+    "image": "zero-classes-assignments.jpg",
+    "ax": "zero-classes-assignments.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "09e4241d40fd6c7770b8f5298c33aa224617c418893f75ef30f1250790535cb5",
+    "savedAt": "2026-12-10T16:50:47.590882+07:00"
+  },
+  {
+    "image": "zero-classes-quizzes.jpg",
+    "ax": "zero-classes-quizzes.ax.txt",
+    "dimensions": [
+      924,
+      827
+    ],
+    "sha256": "ca2918b138dd8ea44b126d3114d1229954af30fea42329ddf77ec55b487003de",
+    "savedAt": "2026-12-10T16:50:46.865895+07:00"
+  }
+]

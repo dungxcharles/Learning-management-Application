@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-12T00:03:40.498870+07:00",
+  "step": "STAB-09.02",
+  "run": "run-02",
+  "result": "Đạt",
+  "productionChecks": 5,
+  "productionPassed": 5,
+  "coldRequestsTeacher": 4,
+  "warmRequestsTeacher": 3,
+  "coldRequestsStudent": 4,
+  "wordPagesInspected": 4,
+  "wordSha256": "a5976a4dd810c0594deb8022a0d1d4c1e0e727b3d8b30ef61fa00bc1951246fb",
+  "deliveredInChat": true,
+  "primaryImagesDelivered": true,
+  "secretScan": "PASS",
+  "sourceChanged": false,
+  "earlierWordKept": true,
+  "supersedesOnly": "run01 interpretation that shell count is outside contract; actual product3/4 confirmed on production.",
+  "task09GatesPassed": 2,
+  "overallGatesPassed": 39,
+  "acPassed": 12
+}

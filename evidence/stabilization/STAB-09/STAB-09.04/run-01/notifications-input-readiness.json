@@ -1,0 +1,55 @@
+{
+  "time": "2026-12-12T00:29:05.677225+07:00",
+  "realPublishMetadata": {
+    "quiz2": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Quiz edited",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:57.413934Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T17:29:02.689178900Z",
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "publishedAt": "2026-12-11T12:49:56.193346Z"
+    },
+    "assignment2": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Assignment edited",
+      "instructions": "Edited work",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:58.636689Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T17:29:02.722428500Z",
+      "publishedAt": "2026-12-11T12:49:57.486350Z"
+    },
+    "document2": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Document before Publish",
+      "description": "Real upload before Quiz and Assignment Publish",
+      "originalFileName": "s08-recheck.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1372,
+      "createdAt": "2026-12-11T12:49:56.130646Z",
+      "updatedAt": "2026-12-11T12:49:56.130646Z"
+    }
+  },
+  "tieClass5TimestampsAreControlledTestDataNotProductionPublishHistory": true,
+  "notificationsImplementedOrAccepted": false
+}

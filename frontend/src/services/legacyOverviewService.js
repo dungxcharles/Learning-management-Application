@@ -1,7 +1,7 @@
 // Unrouted prototype pages only. Global production pages use overviewService.js.
 import { mockDb } from '../mock/db.js'
 import { authService } from './authService.js'
-import { buildClassEvents } from './streamService.js'
+import { buildClassEvents } from './legacyStreamService.js'
 
 function delay(ms = 350) {
   return new Promise((resolve) => setTimeout(resolve, ms))

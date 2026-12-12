@@ -33,8 +33,8 @@ function adaptDocument(document) {
 }
 
 export const documentService = {
-  async getDocuments(classId) {
-    const response = await api.get(`/classes/${classId}/documents`)
+  async getDocuments(classId, options = {}) {
+    const response = await api.get(`/classes/${classId}/documents`, options)
     return response.data.map(adaptDocument)
   },
 

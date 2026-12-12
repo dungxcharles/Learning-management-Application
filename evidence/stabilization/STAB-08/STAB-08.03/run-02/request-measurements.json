@@ -1,0 +1,230 @@
+[
+  {
+    "tag": "ta-quizzes-fresh",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "ta-quizzes-filter",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "ta-quizzes-filter-f5",
+    "expectedCount": 2,
+    "actualCount": 2,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "ta-assignments-fresh",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "ta-assignments-filter",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "ta-assignments-filter-f5",
+    "expectedCount": 2,
+    "actualCount": 2,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "partial-quizzes",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "retry-partial-quizzes",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "classes-error-quizzes",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "retry-classes-quizzes",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/quizzes",
+      "/api/v1/classes/1/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "partial-assignments",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "retry-partial-assignments",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "classes-error-assignments",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "retry-classes-assignments",
+    "expectedCount": 3,
+    "actualCount": 3,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/2/assignments",
+      "/api/v1/classes/1/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-quizzes-fresh",
+    "expectedCount": 8,
+    "actualCount": 8,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/10/quizzes",
+      "/api/v1/classes/9/quizzes",
+      "/api/v1/classes/8/quizzes",
+      "/api/v1/classes/7/quizzes",
+      "/api/v1/classes/6/quizzes",
+      "/api/v1/classes/5/quizzes",
+      "/api/v1/classes/4/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-quizzes-filter",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/4/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-quizzes-filter-f5",
+    "expectedCount": 2,
+    "actualCount": 2,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/4/quizzes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-assignments-fresh",
+    "expectedCount": 8,
+    "actualCount": 8,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/10/assignments",
+      "/api/v1/classes/9/assignments",
+      "/api/v1/classes/8/assignments",
+      "/api/v1/classes/7/assignments",
+      "/api/v1/classes/6/assignments",
+      "/api/v1/classes/5/assignments",
+      "/api/v1/classes/4/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-assignments-filter",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes/4/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "t7-assignments-filter-f5",
+    "expectedCount": 2,
+    "actualCount": 2,
+    "requests": [
+      "/api/v1/classes",
+      "/api/v1/classes/4/assignments"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "s0-quizzes-fresh",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes"
+    ],
+    "result": "Đạt"
+  },
+  {
+    "tag": "s0-assignments-fresh",
+    "expectedCount": 1,
+    "actualCount": 1,
+    "requests": [
+      "/api/v1/classes"
+    ],
+    "result": "Đạt"
+  }
+]

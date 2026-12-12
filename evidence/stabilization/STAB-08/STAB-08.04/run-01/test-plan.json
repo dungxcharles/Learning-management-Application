@@ -1,0 +1,41 @@
+{
+  "plannedBeforeTestingAt": "2026-12-10T17:06:55.129689+07:00",
+  "mandatoryGate": "GATE-STAB-08-04",
+  "cases": [
+    "GLOBAL-01",
+    "GLOBAL-02",
+    "GLOBAL-03",
+    "GLOBAL-04",
+    "GLOBAL-05",
+    "NAV-01 global portion",
+    "CL-06",
+    "QZ-10"
+  ],
+  "roles": [
+    "TeacherA",
+    "TeacherB",
+    "StudentMember",
+    "LateJoinedStudent",
+    "NonMemberStudent",
+    "Guest"
+  ],
+  "viewports": [
+    768,
+    1105,
+    1920
+  ],
+  "matrix": [
+    "TeacherA and StudentMember x Quizzes and Assignments x3widths; list/realfilter/F5/headeractive/columns/fullDOM longnames/no root overflow",
+    "Sidebar mouse and keyboard, filter and item Enter; exact target and F5",
+    "Teacher Draft/Published and owner-only data; Student no Draft/other class",
+    "Submitted Quiz score0 locked before Deadline; details open after closedDeadline+5s",
+    "Late join list and direct denial for closedQuiz, readable but not required Assignment",
+    "Assignment NotSubmitted/realProcessing/Submitted/Graded/Missing; null vs0, grade0-to8 and Progress",
+    "Wrong class/id, nonmember403, guestLogin, missing item errors",
+    "Full frontend tests including quiz/progress/auth/documents/overview and build",
+    "Final source/data/file integrity, direct API proxy and Word delivery before09"
+  ],
+  "stopOnActualApplicationFailure": true,
+  "prior03Recheck": "41UI+22request,16unit/build and Word16pages delivered",
+  "backendAggregateAdded": false
+}

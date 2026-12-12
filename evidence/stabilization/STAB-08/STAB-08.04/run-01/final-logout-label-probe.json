@@ -1,0 +1,12 @@
+{
+  "observation": {
+    "id": "DIRECT-FINAL-LOGOUT",
+    "expected": true,
+    "actual": false,
+    "result": "Không đạt",
+    "time": "2026-12-10T11:02:21.319Z",
+    "sourcePhase": "after-css-fix"
+  },
+  "cause": "Probe used exact heading Sign In; observed existing heading is Sign in and submit button is Sign In. Logout helper had already waited for correct heading.",
+  "correction": "Read existing exact heading Sign in; no product change."
+}

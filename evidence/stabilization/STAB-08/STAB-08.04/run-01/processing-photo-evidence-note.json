@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-10T18:16:02.874392+07:00",
+  "rejectedImages": [
+    "processing-real-upload-pending.jpg",
+    "processing-after-complete.jpg"
+  ],
+  "reason": "First shows Loading; second does not show Assignment3 row. Neither proves Processing/Submitted visually. Preserve originals and original API/AX results.",
+  "supplementalImages": [
+    "verified-processing-late-pending.jpg",
+    "verified-processing-late-complete.jpg"
+  ],
+  "fixtureDifference": "New real upload by existing Late Student to Assignment3; no prior submission/file replaced. Original S1 upload remains. Now4 submissions/files instead of3.",
+  "browserChecksStill": 301,
+  "finalReadbackChecks": 29,
+  "mock": false
+}

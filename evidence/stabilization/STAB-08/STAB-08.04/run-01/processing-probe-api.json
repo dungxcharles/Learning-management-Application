@@ -1,0 +1,53 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T17:34:19.995172+07:00",
+      "method": "GET",
+      "path": "/assignments/3",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Processing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.512323Z",
+        "studentStatus": "PROCESSING",
+        "ownSubmission": null,
+        "serverTime": "2026-12-10T10:34:19.991135600Z"
+      }
+    },
+    {
+      "time": "2026-12-10T17:34:43.593870+07:00",
+      "method": "GET",
+      "path": "/assignments/3",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 3,
+        "classId": 1,
+        "title": "S08R2 A Processing",
+        "instructions": "Read the isolated task and submit a PDF.",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-10T09:46:02.512323Z",
+        "studentStatus": "SUBMITTED",
+        "ownSubmission": {
+          "id": 3,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-10T10:34:19.981543Z",
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        },
+        "serverTime": "2026-12-10T10:34:43.587280500Z"
+      }
+    }
+  ]
+}

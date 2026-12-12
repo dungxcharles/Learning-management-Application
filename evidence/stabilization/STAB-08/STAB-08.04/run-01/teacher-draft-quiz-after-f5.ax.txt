@@ -1,0 +1,40 @@
+Browser tab: 2, Title: "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass", URL: "http://localhost:15192/classes/1/quizzes?quizId=2".
+1 AXWebArea URL: localhost:15192/classes/1/quizzes?quizId=2, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15192/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15192/notifications
+				7 link Description: Classes, Value: localhost:15192/classes
+				8 link Description: Quizzes, Value: localhost:15192/quizzes
+				9 link Description: Assignments, Value: localhost:15192/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S08 Recheck TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading Value: 1, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+				16 text STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co
+			17 text Join Code: EL43Q1
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selectable, settable, boolean) Stream, Value: 0
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selected, settable, boolean) Quizzes, Value: 1
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 button Go back
+			30 heading S08R2 A Draft Quiz, Value: 1
+				31 text S08R2 A Draft Quiz
+			32 text Draft
+			33 container
+				34 text Deadline (GMT+7):  10/12/2026 20:46
+			35 container
+				36 text 1  questions
+			37 button Edit Quiz
+
+The focused UI element is 1 AXWebArea URL: localhost:15192/classes/1/quizzes?quizId=2, STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co — LearnClass

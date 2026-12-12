@@ -1,0 +1,26 @@
+{
+  "time": "2026-12-12T00:17:48.942703+07:00",
+  "gate": "GATE-STAB-09-04",
+  "cases": [
+    "STREAM-01",
+    "STREAM-02",
+    "STREAM-03",
+    "STREAM-04",
+    "QZ-03",
+    "QZ-10",
+    "AS-02",
+    "CL-06"
+  ],
+  "checks": [
+    "Rerun nine backend PublicationMetadata integration tests on separate suiteDB only; current source same; do not reset fixtureDB",
+    "npm run test:quiz, npm run test:progress, remaining frontend scripts and build; current source/build provenance",
+    "Production browser TA/S1/TB/Late/NonMember/Guest, exact Stream sets/Draft/privacy/Empty/links/F5/keyboard, real three/four source counts",
+    "Draft-created-old Publish-new order AS2>Quiz2>Doc2 and Published/Created; legacy/tie F5 notDeadline",
+    "Student S1 starts/submits only new tieQuiz6 synthetic fixture; score visible while Review answers locked until Deadline+5seconds; Teacher can read submitted detail; no mutation of baseQuiz2",
+    "Assignment2 ungraded and Assignment4 grade8; no accidental new Submission; late Quiz5 hidden and direct denied",
+    "Document error/Retry only failed source; metadata no auto-download; wrong-class target unavailable",
+    "New tieDocument6 only: capture baseline, metadata-only edit180-char unbroken valid title, card and linked detail layout at1280/768/390 forTeacher/Student; preserve createdAt/file and restore title after successful checks",
+    "Final API/DB/file/source readback, userClass4 anduploads preserved; restore proxy normal and viewport; reports every page before task signoff"
+  ],
+  "stopOnUnexpectedApplicationAcceptanceFailure": true
+}

@@ -204,6 +204,18 @@ Loading/Empty/Error phân biệt rõ: chỉ Empty khi mọi request cần cho b�
 
 STAB-06.03 chỉ chứng minh schema/migration/legacy. STAB-08/09 phải bổ sung và nghiệm thu DTO+writer Publish theo hợp đồng trước khi dùng giờ Publish thật; sau đó kiểm Teacher/Student/ngoài lớp, Student vào muộn, Draft/Published, điểm0/null, deep-link/F5, C=0/1/nhiều, request count, lỗi một lớp/401/403, filter/account đổi nhanh và tie-break cùng timestamp/id. Những mục này chưa có kết quả runtime trong STAB-06.01; không đánh dấu AC global/Stream Đạt từ tài liệu thiết kế.
 
+### Triển khai đã kiểm STAB-09.01 — 11/12/2026
+
+QuizResponse và AssignmentResponse hiện trả `publishedAt: string | null` trên các endpoint create/read/list/publish/update theo quyền đang có. JPA ánh xạ hai cột nullable đã migrate từSTAB06; Publish hợp lệ ghi giờ server UTC tới microsecond trong transaction/rowlock hiện hành, lỗi/rollback không ghi giờ. Publish lại409 và không thay thời điểm; sửa Title/Deadline hoặc chấm/sửa điểm không đổi publishedAt. Request không tự đặt trường này; legacy vẫnNULL, không backfill.
+
+[Hồ sơ09.01](../evidence/stabilization/STAB-09/STAB-09.01/run-01/report.md):308/308backend gồm9test mới,API29/29,restart8/8,Document3/3,frontend76/76/build. Đây là nghiệmthu metadata; UIStream/documentId/sort/race còn theo09.02..04. Các phần thiết kế STAB06 phía trên là lịch sử hợp đồng; không suy chúng đã được runtime kiểm tại ngày lập.
+
+### Trạng thái triển khai STAB-09 đã chốt — 12/12/2026
+
+STAB-09 đã đủ4/4 GATE. Stream frontend đọc ba nguồn Documents/Quizzes/Assignments có quyền trong lớp, lọc Published cho Quiz/Assignment, dùng Published/Created/Posted đúng hợp đồng và sort occurredAt giảm, kind DOCUMENT→QUIZ→ASSIGNMENT rồi id giảm. Target documentId/quizId/assignmentId mở đúng metadata/bài; F5 giữ item, không tự Start/Submit hoặc download. Document metadata tái dùng danh sách lớp đã kiểm quyền; nút Download kiểm lại quyền bằng endpoint hiện có.
+
+Production cold load4GET gồm1shell+3source; warm Stream3GET, Retry chỉ nguồn lỗi. Legacy/tie/race/đổi account/quyền vừa mất đã kiểm. [Hồ sơ5Word](../evidence/stabilization/STAB-09/README.md), [hồi quy04](../evidence/stabilization/STAB-09/STAB-09.04/run-01/report.md):73browser,36readback,9Publish,88frontend/build. Nguồn metadata giờ server được lưu cho bước sau; Notifications producer/consumer và AC-NOTI chưa được nhận Đạt từ STAB-09. Các mục thiết kếSTAB06 phía trên giữ lịch sử hợp đồng.
+
 ## STAB-06.02 — Hợp đồng Notifications đã duyệt
 
 Ngày 09/12/2026; đối chứng Spec STAB §6/7.3, AC-NOTI-01..06 và TC-STAB-NOTI-01..13. **Người giao việc đã duyệt cả4mục trong chat ngày09/12/2026; ghi nhận tại evidence/stabilization/STAB-06/STAB-06.02/run-02/approval.json. Đây là hợp đồng mục tiêu, chưa là API đang chạy. Migration chỉ thửDBriêng theo06.03, không tự ápDB người dùng.** Bản trình duyệt và điểm quyết định: [proposal](../evidence/stabilization/STAB-06/STAB-06.02/run-01/decision-proposal.md). Không sửa Spec hoặc thay expected của test bằng tài liệu này.

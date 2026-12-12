@@ -1,0 +1,56 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-11T19:55:02.848842+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:55:02.897107+07:00",
+      "method": "GET",
+      "path": "/classes/1/documents",
+      "account": "ta",
+      "status": 200,
+      "body": [
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "S09 new Document before Publish",
+          "description": "Real upload before Quiz and Assignment Publish",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T12:49:56.130646Z",
+          "updatedAt": "2026-12-11T12:49:56.130646Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "S09 document after old drafts",
+          "description": "Synthetic metadata baseline",
+          "originalFileName": "s08-recheck.pdf",
+          "fileType": "PDF",
+          "contentType": "application/pdf",
+          "fileSize": 1372,
+          "createdAt": "2026-12-11T12:38:43.183791Z",
+          "updatedAt": "2026-12-11T12:38:43.183791Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-11T19:55:03.149867+07:00",
+      "method": "GET",
+      "path": "/documents/2/download",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "bytes": 1372,
+        "sha256": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057"
+      }
+    }
+  ]
+}

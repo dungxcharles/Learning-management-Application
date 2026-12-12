@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-12T04:23:42.771Z",
+  "qaAccountSignedOut": true,
+  "ownedQaTabsClosed": [
+    2,
+    4
+  ],
+  "userTab1Preserved": true,
+  "temporaryViewportReset": true,
+  "proxyMode": "normal",
+  "proxyRules": [],
+  "serversAndDataPreserved": true,
+  "nativeWordOrDesktopUsed": false,
+  "tests": 74,
+  "acceptedChecks": 73,
+  "rawFormatProbeRetained": true
+}

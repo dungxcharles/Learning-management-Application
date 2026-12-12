@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-11T19:42:27.615305+07:00",
+  "source": "Current repository main/test/POM copied to private build checkout before Maven",
+  "testDatabase": "learnclass_stab09_suite_20261211",
+  "fixtureDatabaseNotUsed": "learnclass_stab09_20261211",
+  "command": "mvn -B -o verify",
+  "newTestClass": "PublicationMetadataIntegrationTest",
+  "noSourceOrDependencyVersionChangeDuringBuild": true
+}

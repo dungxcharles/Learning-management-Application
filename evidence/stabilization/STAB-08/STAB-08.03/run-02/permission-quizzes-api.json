@@ -1,0 +1,22 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T16:52:32.122678+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:52:32.212247+07:00",
+      "method": "DELETE",
+      "path": "/classes/1/members/6",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "message": "Đã xóa thành viên khỏi lớp"
+      }
+    }
+  ]
+}

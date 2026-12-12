@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-10T17:10:50.575963+07:00",
+  "initialRequest": "PUT existing published Quiz with no attempts, omitted timeLimit",
+  "actual": "400 validation rejects missing required timeLimit; no B quiz update persisted",
+  "source": "Existing API contract: unlocked Published Quiz must retain non-null timeLimit; omitted field preservation applies to locked Quiz",
+  "resolution": "Preserve original request/response and source; resend complete existing configuration plus intended QA deadline/title. Same QA DB; no application source or product expected behavior changed.",
+  "resumedGrade": 0,
+  "repeatedMembershipChanges": false
+}

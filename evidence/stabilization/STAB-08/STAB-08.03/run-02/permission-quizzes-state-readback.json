@@ -1,0 +1,20 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T16:53:16.499095+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T16:53:16.535432+07:00",
+      "method": "GET",
+      "path": "/classes",
+      "account": "dq",
+      "status": 200,
+      "body": []
+    }
+  ]
+}

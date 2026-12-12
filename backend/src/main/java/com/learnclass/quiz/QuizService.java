@@ -353,7 +353,7 @@ public class QuizService {
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
         }
-        quiz.setStatus(QuizStatus.PUBLISHED);
+        quiz.publish();
         return QuizResponse.from(quizRepository.saveAndFlush(quiz), questions.size());
     }
 

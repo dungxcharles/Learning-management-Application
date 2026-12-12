@@ -1,0 +1,10 @@
+--- a/frontend/src/styles/globalResources.css
++++ b/frontend/src/styles/globalResources.css
+@@ -1,6 +1,7 @@
+ .global-filter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+ .global-filter select { width: min(320px, 100%); }
+ .global-message { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin: 16px 0; }
++.global-message li { overflow-wrap: anywhere; }
+ .global-table-scroll { overflow-x: auto; max-width: 100%; }
+ .global-table { width: 100%; min-width: 580px; }
+ .global-table th { text-align: left; }

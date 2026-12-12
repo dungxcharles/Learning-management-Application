@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-11T13:07:33.240Z",
+  "viewport": {
+    "height": 720,
+    "rootWidth": 1280,
+    "width": 1280
+  },
+  "rolesObserved": [
+    "ta",
+    "s1",
+    "late",
+    "tb"
+  ],
+  "actual": "All nonempty authorized classes show No posts yet from old mock-based Stream; authorized API snapshots contain actual items.",
+  "knownMissingFeatureInScope": true,
+  "beforeImages": [
+    "before-teacher-a-stream.jpg",
+    "before-student-a-stream.jpg",
+    "before-late-student-stream.jpg",
+    "before-teacher-b-stream.jpg",
+    "before-student-empty-stream.jpg"
+  ],
+  "emptyStudentClass3Observed": true
+}

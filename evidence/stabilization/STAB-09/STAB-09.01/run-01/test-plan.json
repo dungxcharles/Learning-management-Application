@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-11T19:36:47.857095+07:00",
+  "gate": "GATE-STAB-09-01",
+  "cases": [
+    "Draft publishedAt null",
+    "Old Draft then new Document then Quiz Publish then Assignment Publish; timestamps server UTC, microsecond precision",
+    "API/DB equal; GET list/detail all authorized roles; repeat and concurrent Publish409 retain first timestamp",
+    "Failed validation/403/404/rollback preserve Draft and null time",
+    "Title/Deadline update and grade do not change publishedAt",
+    "Legacy Published null stays null; no backfill",
+    "Dedicated backend restart persists metadata",
+    "Backend Publish/DTO tests and frontend regression/build"
+  ],
+  "noStreamUiAcceptanceYet": true,
+  "stopOnUnexpectedAcceptanceFailure": true
+}

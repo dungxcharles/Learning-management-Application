@@ -1,0 +1,782 @@
+[
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 768,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 105
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 105
+    },
+    "capturedAt": "2026-12-10T10:19:40.193Z",
+    "base": "layout-ta-quizzes-768"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 768,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 544
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 734
+    },
+    "capturedAt": "2026-12-10T10:19:43.135Z",
+    "base": "layout-ta-assignments-768"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1105,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 4
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 4
+    },
+    "capturedAt": "2026-12-10T10:19:46.249Z",
+    "base": "layout-ta-quizzes-1105"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1105,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 696
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 718
+    },
+    "capturedAt": "2026-12-10T10:19:49.969Z",
+    "base": "layout-ta-assignments-1105"
+  },
+  {
+    "role": "ta",
+    "kind": "quizzes",
+    "width": 1920,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=2",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 0
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 0
+    },
+    "capturedAt": "2026-12-10T10:19:54.615Z",
+    "base": "layout-ta-quizzes-1920"
+  },
+  {
+    "role": "ta",
+    "kind": "assignments",
+    "width": 1920,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5",
+        "/classes/1/assignments?assignmentId=6"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 229
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 229
+    },
+    "capturedAt": "2026-12-10T10:19:57.817Z",
+    "base": "layout-ta-assignments-1920"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 768,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 41
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 41
+    },
+    "capturedAt": "2026-12-10T10:20:10.020Z",
+    "base": "layout-s1-quizzes-768"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 768,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 768
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 792
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 825
+    },
+    "capturedAt": "2026-12-10T10:20:14.005Z",
+    "base": "layout-s1-assignments-768"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1105,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 0
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 0
+    },
+    "capturedAt": "2026-12-10T10:20:18.190Z",
+    "base": "layout-s1-quizzes-1105"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1105,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1105
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 680
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 726
+    },
+    "capturedAt": "2026-12-10T10:20:22.030Z",
+    "base": "layout-s1-assignments-1105"
+  },
+  {
+    "role": "s1",
+    "kind": "quizzes",
+    "width": 1920,
+    "height": 840,
+    "before": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Quizzes"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/quizzes?quizId=1",
+        "/classes/1/quizzes?quizId=3"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 0
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 0
+    },
+    "capturedAt": "2026-12-10T10:20:26.001Z",
+    "base": "layout-s1-quizzes-1920"
+  },
+  {
+    "role": "s1",
+    "kind": "assignments",
+    "width": 1920,
+    "height": 840,
+    "before": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "after": {
+      "active": [
+        "Assignments"
+      ],
+      "classOptions": [
+        "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+        "STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Course STAB08 Long Class Alpha Co"
+      ],
+      "headers": [
+        "Title",
+        "Class",
+        "Deadline (GMT+7)",
+        "Status",
+        "Score"
+      ],
+      "hrefs": [
+        "/classes/1/assignments?assignmentId=1",
+        "/classes/1/assignments?assignmentId=2",
+        "/classes/1/assignments?assignmentId=3",
+        "/classes/1/assignments?assignmentId=4",
+        "/classes/1/assignments?assignmentId=5"
+      ],
+      "noRootOverflow": true,
+      "selected": "1",
+      "width": 1920
+    },
+    "scrollBefore": {
+      "x": 0,
+      "y": 217
+    },
+    "scrollAfter": {
+      "x": 0,
+      "y": 217
+    },
+    "capturedAt": "2026-12-10T10:20:30.844Z",
+    "base": "layout-s1-assignments-1920"
+  }
+]

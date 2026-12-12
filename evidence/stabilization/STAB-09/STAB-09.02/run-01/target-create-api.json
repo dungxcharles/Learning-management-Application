@@ -1,0 +1,31 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-11T23:46:32.129083+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T23:46:32.269597+07:00",
+      "method": "POST",
+      "path": "/classes/1/documents",
+      "account": "ta",
+      "status": 201,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S09 disposable deleted-target check",
+        "description": "New isolated QA09 target only; remove after opening; original PDF retained outside uploads.",
+        "originalFileName": "s08-recheck.pdf",
+        "fileType": "PDF",
+        "contentType": "application/pdf",
+        "fileSize": 1372,
+        "createdAt": "2026-12-11T16:46:32.234993800Z",
+        "updatedAt": "2026-12-11T16:46:32.234993800Z"
+      }
+    }
+  ]
+}

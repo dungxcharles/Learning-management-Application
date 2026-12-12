@@ -1,0 +1,3 @@
+# Captured evidence keeps original bytes, including log line endings and AX whitespace.
+# Source and handoff documentation outside this evidence scope keep normal whitespace checks.
+* -text -whitespace

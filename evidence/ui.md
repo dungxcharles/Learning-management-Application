@@ -477,3 +477,36 @@ Bàn giao shell theo specSTAB§3; [report](stabilization/STAB-07/STAB-07.02/run-
 ## 2026-12-10T03:21:13.048895+07:00 — STAB-07 hoàn thành4/4 GATE
 
 [07.03 cuối](stabilization/STAB-07/STAB-07.03/run-02/report.md) đã xác minh đổi mật khẩu và kiểm49/49 browser,17/17 API,9/9 Auth/build; Word13/13 trang đã gửi trước04. [07.04](stabilization/STAB-07/STAB-07.04/run-01/report.md) đạt120/120 browser,37/37 API/dữ liệu,69/69 frontend/build; [Word 14/14 trang](stabilization/STAB-07/STAB-07.04/run-01/report.docx) đã kiểm headless. Shell bốn mục, menu header, Profile/tên/F5, switch account, quyền/tab/lớp và cache hiện có Đạt. Không source change trong04; tên thử khôi phục, lớp5 giữ, QA logout/tab đóng/viewport reset; giữ tab/server/dữ liệu người dùng. Nội dung global/Notifications/Stream thuộc task sau, không chốt toàn NAV-01/04. Chưa08/commit/push.
+
+
+## 2026-12-10T17:05:13.308442+07:00 — Kiểm lại UI STAB-08.03
+
+[Run-02](stabilization/STAB-08/STAB-08.03/run-02/report.md):41 quan sát UI và22 phép đo request Đạt;16 unit/build, Word16/16 trang đã kiểm. Hai trang thật,0/2/7lớp, Retry đúng phần lỗi, filter/account race và403 thật Đạt; ảnh/AX mới, giữrun-01 và không đổi code. Chưa08.04/09.
+
+
+## 2026-12-10T18:20:00.391551+07:00 — Hồi quy UI STAB-08.04
+
+[Hồ sơ04](stabilization/STAB-08/STAB-08.04/run-01/report.md):301/301 browser,12layout/F5 và12error/Retry ở768/1105/1920 Teacher/Student;API61+29,frontend76/build Đạt. Sửa đúng một dòngCSS cho tên lớp dài trong thông báo lỗi theo user duyệt; giữảnh/lỗi trước. Word35/35trang đã kiểm và gửi. Quizanswerlock/Deadline,quyền,actualProcessing,grade0→8/Student/Progress/F5 Đạt. STAB08đủ4/4; chưa09/NAV01toànluồng/Notifications.
+
+
+## 2026-12-11T20:01:15.043126+07:00 — Readiness STAB-09.01
+
+[Hồ sơmetadata01](stabilization/STAB-09/STAB-09.01/run-01/report.md):đăng nhậpTeacher vàF5 sau restart09 giữ phiên/lớp;76/76frontend/build Đạt. Word7trang/ảnhlog trước–sau đã kiểm và gửi. Chưa sửa/nhậnnghiệmthu UIStream; việc đó thuộc09.02..04.
+
+## STAB-09.02 — 2026-12-11T23:56:15.810659+07:00
+
+Stream API thật và Document deep-link đúng quyền;73/73browser,36/36readback,88/88frontend/build. Word9/9trang đã kiểm/gửi; hồ sơ `evidence/stabilization/STAB-09/STAB-09.02/run-01/`. Giữ backend/schema08/09 và5file cũ;0Attempt/2Submission,điểmNULL/8. STAB09 2/4;03/04 chưa chạy; không commit/push.
+
+### STAB-09.02 production audit — 2026-12-12T00:03:40.508098+07:00
+
+run-02 Word4/4trang đã kiểm/gửi;5/5 kiểm,Teacher cold4/warm3 vàStudent cold4 đúng hợp đồng. Không đổi source/DB; giữ run-01 và đính chính diễn giải probe5GETdev. Hồ sơ `evidence/stabilization/STAB-09/STAB-09.02/run-02/`.09.03 tạm dừng trước fixture/code, nay tiếp tục.
+
+## STAB-09.03 — 2026-12-12T00:15:32.364946+07:00
+
+42/42browser,33/33readback,12/12Stream;Word9/9trang đã kiểm/gửi. LegacyCreated/tie/race/mấtquyền Đạt,source/build02không đổi. Hồ sơ `evidence/stabilization/STAB-09/STAB-09.03/run-01/`.Giữ dữ liệu người dùng/Database4 vàfixturecũ;03đạt,04chưa chạy,09chưa chốtAC.
+
+## STAB-09 hoàn tất — 2026-12-12T11:33:42.331823+07:00
+
+Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
+
+Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.

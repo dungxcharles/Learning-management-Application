@@ -1,0 +1,41 @@
+{
+  "time": "2026-12-12T11:26:22.501499+07:00",
+  "gate": "GATE-STAB-09-04",
+  "cases": [
+    "STREAM-01",
+    "STREAM-02",
+    "STREAM-03",
+    "STREAM-04",
+    "QZ-03",
+    "QZ-10",
+    "AS-02",
+    "CL-06"
+  ],
+  "browserPassed": 73,
+  "browserTotal": 73,
+  "readbackPassed": 36,
+  "readbackTotal": 36,
+  "backendPublicationPassed": 9,
+  "backendPublicationTotal": 9,
+  "frontendPassed": 88,
+  "frontendTotal": 88,
+  "build": "PASS",
+  "layoutViews": 12,
+  "layoutAssertions": 24,
+  "sourceChangedDuring04": false,
+  "excludedRawHarnessProbe": [
+    {
+      "id": "S1-Assignment2-ungraded-visible",
+      "expected": true,
+      "actual": false,
+      "result": "Không đạt",
+      "time": "2026-12-11T17:19:55.117Z"
+    }
+  ],
+  "probeReason": "AX spacing around colon differs from actual DOM; ungraded dash and SQLNULL independently confirmed. Product expected unchanged.",
+  "wordInspectionAndHandoffPending": false,
+  "wordPagesInspected": 11,
+  "wordSha256": "dc70d45312f203ecc2b979230ee2bf8b7c9d8c06b013d026c1b9bad70b7f5b06",
+  "taskGates": "4/4",
+  "acceptedAc": "AC-STAB-11"
+}

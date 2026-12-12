@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-11T19:49:43.317908+07:00",
+  "redactedLines": 8,
+  "scope": "Auto-generated Spring development passwords for isolated test contexts; no request/response/status/test result removed",
+  "privateUnredactedOutputRetainedOutsideRepository": true,
+  "publicLog": "backend-verify.txt",
+  "encodingNote": "Mixed Windows bytes in original Maven stdout; non-UTF8 bytes are preserved as backslash hex escapes in public UTF8 log. Original bytes retained privately; ASCII test counters unchanged."
+}

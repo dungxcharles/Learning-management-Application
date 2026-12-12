@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-10T17:15:55.522428+07:00",
+  "apiPassed": 61,
+  "apiTotal": 61,
+  "frontendPassed": 76,
+  "frontendFailed": 0,
+  "frontendSkipped": 0,
+  "build": "PASS",
+  "applicationSourceChanges": [],
+  "fixtureNote": "Initial omitted timeLimit rejected400 and initial wrong result endpoint404 preserved separately; corrected helper to existing contract. No application failure recorded."
+}

@@ -1,0 +1,9 @@
+{
+  "time": "2026-12-11T19:51:17.844562+07:00",
+  "initialRequest": "PUT /submissions/1/grade",
+  "initialProbeExpectedStatus": 200,
+  "actualStatus": 400,
+  "errorCode": "GRADING_NOT_OPEN",
+  "cause": "Initial fixture Deadline is in the future; existing server correctly blocks grading before Deadline. This is a fixture/probe mistake, not a product regression.",
+  "correction": "Keep original request, submission and files. Create a separate QA assignment with future short Deadline, submit in time, wait real server cutoff, grade0 then8. Product expected and code unchanged."
+}

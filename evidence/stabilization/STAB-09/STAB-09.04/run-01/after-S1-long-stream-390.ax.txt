@@ -1,0 +1,32 @@
+Browser tab: 4, Title: "S09 TIE Stream — LearnClass", URL: "http://localhost:15196/classes/5/stream".
+1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/stream
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15196/notifications
+				6 link Description: Classes, Value: localhost:15196/classes
+				7 link Description: Quizzes, Value: localhost:15196/quizzes
+				8 link Description: Assignments, Value: localhost:15196/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 S1
+			11 text Student
+		12 container
+			13 button Go back
+			14 heading S09 TIE Stream, Value: 1
+				15 text S09 TIE Stream
+			16 button Leave Class
+			17 tab group
+				18 tab (selected, settable, boolean) Stream, Value: 1
+				19 tab (selectable, settable, boolean) Documents, Value: 0
+				20 tab (selectable, settable, boolean) Quizzes, Value: 0
+				21 tab (selectable, settable, boolean) Assignments, Value: 0
+			22 container Class stream
+				23 content list Stream content
+					24 link Description: Open Document: S09 tie Document 2, Value: localhost:15196/classes/5/documents?documentId=7
+					25 link Value: localhost:15196/classes/5/documents?documentId=6, Description: Open Document: S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+					26 link Description: Open Quiz: S09 tie Quiz 2, Value: localhost:15196/classes/5/quizzes?quizId=7
+					27 link Description: Open Quiz: S09 tie Quiz 1, Value: localhost:15196/classes/5/quizzes?quizId=6
+					28 link Description: Open Assignment: S09 tie Assignment 2, Value: localhost:15196/classes/5/assignments?assignmentId=7
+					29 link Description: Open Assignment: S09 tie Assignment 1, Value: localhost:15196/classes/5/assignments?assignmentId=6
+
+The focused UI element is 1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/stream

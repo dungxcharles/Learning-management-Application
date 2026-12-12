@@ -1,0 +1,141 @@
+diff --git a/backend/src/main/java/com/learnclass/assignment/Assignment.java b/backend/src/main/java/com/learnclass/assignment/Assignment.java
+index 56fbe01..e103af3 100644
+--- a/backend/src/main/java/com/learnclass/assignment/Assignment.java
++++ b/backend/src/main/java/com/learnclass/assignment/Assignment.java
+@@ -2,6 +2,7 @@ package com.learnclass.assignment;
+ 
+ import jakarta.persistence.*;
+ import java.time.Instant;
++import java.time.temporal.ChronoUnit;
+ 
+ @Entity
+ @Table(name = "assignment")
+@@ -37,6 +38,9 @@ public class Assignment {
+     @Column(name = "created_at", nullable = false, updatable = false)
+     private Instant createdAt;
+ 
++    @Column(name = "published_at")
++    private Instant publishedAt;
++
+     protected Assignment() {}
+ 
+     public Assignment(Long classId, String title, String instructions, Instant deadline,
+@@ -61,8 +65,13 @@ public class Assignment {
+     public String getAttachmentStoredPath() { return attachmentStoredPath; }
+     public Long getAttachmentSize() { return attachmentSize; }
+     public Instant getCreatedAt() { return createdAt; }
++    public Instant getPublishedAt() { return publishedAt; }
+ 
+-    void publish() { this.status = AssignmentStatus.PUBLISHED; }
++    // The transactional Publish service validates first and holds the row lock.
++    void publish() {
++        this.status = AssignmentStatus.PUBLISHED;
++        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
++    }
+     void updateDraft(String title, String instructions, Instant deadline) {
+         this.title = title;
+         this.instructions = instructions;
+diff --git a/backend/src/main/java/com/learnclass/assignment/AssignmentResponse.java b/backend/src/main/java/com/learnclass/assignment/AssignmentResponse.java
+index 308f21b..7696f75 100644
+--- a/backend/src/main/java/com/learnclass/assignment/AssignmentResponse.java
++++ b/backend/src/main/java/com/learnclass/assignment/AssignmentResponse.java
+@@ -6,7 +6,7 @@ import java.math.BigDecimal;
+ public record AssignmentResponse(Long id, Long classId, String title, String instructions,
+                                  AssignmentStatus status, Instant deadline, String attachmentOriginalName,
+                                  Long attachmentSize, Instant createdAt, String studentStatus,
+-                                 OwnSubmission ownSubmission, Instant serverTime) {
++                                 OwnSubmission ownSubmission, Instant serverTime, Instant publishedAt) {
+     public record OwnSubmission(Long id, String originalFileName, Instant submittedAt, BigDecimal score, String feedback, Instant gradedAt) {}
+ 
+     static AssignmentResponse from(Assignment assignment) {
+@@ -23,6 +23,6 @@ public record AssignmentResponse(Long id, Long classId, String title, String ins
+         return new AssignmentResponse(assignment.getId(), assignment.getClassId(), assignment.getTitle(),
+                 assignment.getInstructions(), assignment.getStatus(), assignment.getDeadline(),
+                 assignment.getAttachmentOriginalName(), assignment.getAttachmentSize(), assignment.getCreatedAt(),
+-                studentStatus, own, serverTime);
++                studentStatus, own, serverTime, assignment.getPublishedAt());
+     }
+ }
+diff --git a/backend/src/main/java/com/learnclass/quiz/Quiz.java b/backend/src/main/java/com/learnclass/quiz/Quiz.java
+index cc8429f..d8bfb47 100644
+--- a/backend/src/main/java/com/learnclass/quiz/Quiz.java
++++ b/backend/src/main/java/com/learnclass/quiz/Quiz.java
+@@ -3,6 +3,7 @@ package com.learnclass.quiz;
+ import jakarta.persistence.*;
+ 
+ import java.time.Instant;
++import java.time.temporal.ChronoUnit;
+ 
+ /**
+  * Quiz entity — bảng `quiz` (schema.sql, Spec §8.1, QZ-01).
+@@ -44,6 +45,9 @@ public class Quiz {
+     @Column(name = "created_at", nullable = false, updatable = false)
+     private Instant createdAt;
+ 
++    @Column(name = "published_at")
++    private Instant publishedAt;
++
+     protected Quiz() {}
+ 
+     public Quiz(Long classId, String title, String description,
+@@ -70,6 +74,13 @@ public class Quiz {
+     public boolean isShuffleQuestions() { return shuffleQuestions; }
+     public boolean isShuffleOptions() { return shuffleOptions; }
+     public Instant getCreatedAt() { return createdAt; }
++    public Instant getPublishedAt() { return publishedAt; }
++
++    // Called only after Publish validation while the service holds the row lock.
++    void publish() {
++        this.status = QuizStatus.PUBLISHED;
++        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
++    }
+ 
+     public void setTitle(String title) { this.title = title; }
+     public void setDescription(String description) { this.description = description; }
+diff --git a/backend/src/main/java/com/learnclass/quiz/QuizService.java b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+index 5fbfa2a..915ca91 100644
+--- a/backend/src/main/java/com/learnclass/quiz/QuizService.java
++++ b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+@@ -353,7 +353,7 @@ public class QuizService {
+         if (!errors.isEmpty()) {
+             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
+         }
+-        quiz.setStatus(QuizStatus.PUBLISHED);
++        quiz.publish();
+         return QuizResponse.from(quizRepository.saveAndFlush(quiz), questions.size());
+     }
+ 
+diff --git a/backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java b/backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java
+index 40538cf..09ffb9a 100644
+--- a/backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java
++++ b/backend/src/main/java/com/learnclass/quiz/dto/QuizResponse.java
+@@ -32,7 +32,8 @@ public record QuizResponse(
+         BigDecimal score,
+         Instant effectiveEndTime,
+         Instant serverTime,
+-        Instant createdAt
++        Instant createdAt,
++        Instant publishedAt
+ ) {
+     public static QuizResponse from(Quiz q) {
+         return from(q, 0L);
+@@ -61,7 +62,8 @@ public record QuizResponse(
+                 null,
+                 null,
+                 serverTime,
+-                q.getCreatedAt()
++                q.getCreatedAt(),
++                q.getPublishedAt()
+         );
+     }
+ 
+@@ -104,7 +106,8 @@ public record QuizResponse(
+                 score,
+                 effectiveEndTime,
+                 serverTime,
+-                q.getCreatedAt()
++                q.getCreatedAt(),
++                q.getPublishedAt()
+         );
+     }
+ }

@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-10T17:34:43.595870+07:00",
+  "assignmentId": 3,
+  "before": "NOT_SUBMITTED",
+  "during": "PROCESSING",
+  "after": "SUBMITTED",
+  "submission": {
+    "id": 3,
+    "originalFileName": "s08-recheck.pdf",
+    "submittedAt": "2026-12-10T10:34:19.981543Z",
+    "score": null,
+    "feedback": null,
+    "gradedAt": null
+  },
+  "realUpload": true,
+  "mock": false,
+  "lockScope": "Only QA assignment3 row; cancelled only named fixture transaction sleep to release row",
+  "fixtureLockReleased": true
+}

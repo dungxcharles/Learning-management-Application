@@ -1,0 +1,41 @@
+Browser tab: 3, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15194/classes/1/stream".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/stream
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15194/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15194/notifications
+				7 link Description: Classes, Value: localhost:15194/classes
+				8 link Description: Quizzes, Value: localhost:15194/quizzes
+				9 link Description: Assignments, Value: localhost:15194/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S09 TA
+			12 text Teacher
+		13 container
+			14 button Go back
+			15 heading S09 A Stream, Value: 1
+				16 text S09 A Stream
+			17 text Join Code: THES8Q
+			18 button Copy code
+				19 image Copy code
+			20 button Edit Class
+			21 button Delete Class
+			22 tab group
+				23 tab (selected, settable, boolean) Stream, Value: 1
+				24 tab (selectable, settable, boolean) Documents, Value: 0
+				25 tab (selectable, settable, boolean) Quizzes, Value: 0
+				26 tab (selectable, settable, boolean) Assignments, Value: 0
+				27 tab (selectable, settable, boolean) Members, Value: 0
+				28 tab (selectable, settable, boolean) Progress, Value: 0
+			29 container Class stream
+				30 content list Stream content
+					31 link Description: Open Quiz: S09 A Closed before Late join, Value: localhost:15194/classes/1/quizzes?quizId=5
+					32 link Description: Open Assignment: S09 short Deadline grade immutability, Value: localhost:15194/classes/1/assignments?assignmentId=4
+					33 link Description: Open Assignment: S09 new Assignment edited, Value: localhost:15194/classes/1/assignments?assignmentId=2
+					34 link Description: Open Quiz: S09 new Quiz edited, Value: localhost:15194/classes/1/quizzes?quizId=2
+					35 link Description: Open Document: S09 new Document before Publish, Value: localhost:15194/classes/1/documents?documentId=2
+					36 link Description: Open Document: S09 document after old drafts, Value: localhost:15194/classes/1/documents?documentId=1
+					37 link Description: Open Quiz: S09 legacy old Draft Quiz, Value: localhost:15194/classes/1/quizzes?quizId=1
+					38 link Description: Open Assignment: S09 legacy old Draft Assignment, Value: localhost:15194/classes/1/assignments?assignmentId=1
+
+The focused UI element is 1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/stream

@@ -1,0 +1,28 @@
+{
+  "time": "2026-12-11T20:03:28.713044+07:00",
+  "gate": "GATE-STAB-09-02",
+  "cases": [
+    "STREAM-01",
+    "STREAM-03"
+  ],
+  "roles": [
+    "TeacherA",
+    "TeacherB",
+    "StudentMember",
+    "LateStudent",
+    "NonMemberStudent",
+    "Guest"
+  ],
+  "checks": [
+    "Before UI same fixture for Teacher/Student; old mock empty despite actual API items",
+    "Only real authorized Documents and Published Quiz/Assignment; no Teacher Draft or Student hidden Quiz",
+    "New Published timestamp and safe legacy fallback labels; full legacy/tie/race gate remains09.03",
+    "Each kind exact class/item target and F5; native keyboard Enter; Document opens metadata and does not auto-download",
+    "Wrong class/resourceId/missing/deleted/403/404 targets show unavailable without stale metadata",
+    "Member empty is actual empty; failure is not empty; Retry only failed source",
+    "Source services only; no mock import or direct backend data in components",
+    "Record three Stream GET plus separate shell detail; no Quiz attempt or submission created by clicking",
+    "Unit tests and frontend regression/build; no BE code/schema changes in this step"
+  ],
+  "stopOnUnexpectedApplicationAcceptanceFailure": true
+}

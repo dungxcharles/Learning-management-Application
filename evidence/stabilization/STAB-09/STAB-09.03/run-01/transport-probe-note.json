@@ -1,0 +1,6 @@
+{
+  "id": "s09-03-s1-old-held-actually-released-and-discarded",
+  "classification": "Harness transport assertion too strong; application contract unchanged",
+  "actual": "Vite preview can consume a released upstream200 after browser abort; proxy.completed is valid. Acceptance is that the old response cannot update the new page.",
+  "correction": "Retain original probe and rerun class/account races with explicit observation of proxy release/completion before reading/asserting final DOM."
+}

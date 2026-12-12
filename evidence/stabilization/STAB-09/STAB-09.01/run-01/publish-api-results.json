@@ -1,0 +1,220 @@
+{
+  "checks": [
+    {
+      "name": "quizzes Draft metadata null",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:55.396601+07:00"
+    },
+    {
+      "name": "quizzes publishedAt response field present",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:55.399278+07:00"
+    },
+    {
+      "name": "assignments Draft metadata null",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:55.894030+07:00"
+    },
+    {
+      "name": "assignments publishedAt response field present",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:55.895599+07:00"
+    },
+    {
+      "name": "quizzes Publish within request/server time",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.228365+07:00"
+    },
+    {
+      "name": "quizzes ordered after preceding Document/Publish",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.230412+07:00"
+    },
+    {
+      "name": "quizzes Publish differs from old Draft and Deadline",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.233413+07:00"
+    },
+    {
+      "name": "quizzes API timestamp exactly equals DB",
+      "expected": "2026-12-11T12:49:56.193346+00:00",
+      "actual": "2026-12-11T12:49:56.193346+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.417253+07:00"
+    },
+    {
+      "name": "ta quizzes detail/list timestamp same",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.484949+07:00"
+    },
+    {
+      "name": "s1 quizzes detail/list timestamp same",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.600467+07:00"
+    },
+    {
+      "name": "quizzes repeated Publish keeps timestamp",
+      "expected": "2026-12-11T12:49:56.193346+00:00",
+      "actual": "2026-12-11T12:49:56.193346+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:56.848140+07:00"
+    },
+    {
+      "name": "quizzes role failures preserve publication",
+      "expected": "2026-12-11T12:49:56.193346+00:00",
+      "actual": "2026-12-11T12:49:56.193346+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.211792+07:00"
+    },
+    {
+      "name": "quizzes failed validation leaves Draft and null",
+      "expected": [
+        "DRAFT",
+        null
+      ],
+      "actual": [
+        "DRAFT",
+        null
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.358440+07:00"
+    },
+    {
+      "name": "quizzes legacy remains null",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.413934+07:00"
+    },
+    {
+      "name": "quizzes title/Deadline edit preserves timestamp",
+      "expected": "2026-12-11T12:49:56.193346Z",
+      "actual": "2026-12-11T12:49:56.193346Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.468829+07:00"
+    },
+    {
+      "name": "assignments Publish within request/server time",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.497086+07:00"
+    },
+    {
+      "name": "assignments ordered after preceding Document/Publish",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.498223+07:00"
+    },
+    {
+      "name": "assignments Publish differs from old Draft and Deadline",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.500233+07:00"
+    },
+    {
+      "name": "assignments API timestamp exactly equals DB",
+      "expected": "2026-12-11T12:49:57.486350+00:00",
+      "actual": "2026-12-11T12:49:57.486350+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.682495+07:00"
+    },
+    {
+      "name": "ta assignments detail/list timestamp same",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.785724+07:00"
+    },
+    {
+      "name": "s1 assignments detail/list timestamp same",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:57.913230+07:00"
+    },
+    {
+      "name": "assignments repeated Publish keeps timestamp",
+      "expected": "2026-12-11T12:49:57.486350+00:00",
+      "actual": "2026-12-11T12:49:57.486350+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:58.135065+07:00"
+    },
+    {
+      "name": "assignments role failures preserve publication",
+      "expected": "2026-12-11T12:49:57.486350+00:00",
+      "actual": "2026-12-11T12:49:57.486350+00:00",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:58.465990+07:00"
+    },
+    {
+      "name": "assignments failed validation leaves Draft and null",
+      "expected": [
+        "DRAFT",
+        null
+      ],
+      "actual": [
+        "DRAFT",
+        null
+      ],
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:58.602610+07:00"
+    },
+    {
+      "name": "assignments legacy remains null",
+      "expected": null,
+      "actual": null,
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:58.635692+07:00"
+    },
+    {
+      "name": "assignments title/Deadline edit preserves timestamp",
+      "expected": "2026-12-11T12:49:57.486350Z",
+      "actual": "2026-12-11T12:49:57.486350Z",
+      "result": "Đạt",
+      "time": "2026-12-11T19:49:58.710574+07:00"
+    },
+    {
+      "name": "Existing grading Deadline lock correctly rejected premature grade",
+      "expected": "GRADING_NOT_OPEN",
+      "actual": "GRADING_NOT_OPEN",
+      "result": "Đạt",
+      "time": "2026-12-11T19:51:17.845490+07:00"
+    },
+    {
+      "name": "Grade0 preserves original Publish",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:51:43.462285+07:00"
+    },
+    {
+      "name": "Grade8 preserves original Publish",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-11T19:51:43.562229+07:00"
+    }
+  ],
+  "initial26File": "publish-api-initial-results.json"
+}

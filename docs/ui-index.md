@@ -129,7 +129,7 @@ STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/st
 
 ## STAB-08 — Quizzes và Assignments toàn cục
 
-Đã triển khai và kiểm các bước08.01..03; 08.04 chưa chạy theo yêu cầu dừng sau08.03. [Hồ sơ từng bước/Word](../evidence/stabilization/STAB-08/README.md).
+Đã triển khai, hồi quy và bàn giao các bước08.01..04, đủ4/4 GATE; AC-STAB-08 và AC-AS-GLOBAL-01 Đạt. [Hồ sơ từng bước/Word](../evidence/stabilization/STAB-08/README.md).
 
 | Chức năng | Nguồn | Dữ liệu / hành vi |
 |---|---|---|
@@ -141,4 +141,29 @@ STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/st
 | Mở đúng Assignment | `components/class/AssignmentsTab.jsx` | query assignmentId, Student chi tiết/Teacher Draft editor/Published Submissions, F5 đúng mục |
 | Prototype cũ không có route | `services/legacyOverviewService.js` | Chỉ Home/OverviewDocuments/Results cũ; các URL này vẫn redirect Classes nhưSTAB-07 |
 
-Notifications vẫn dùng PendingFeaturePage; Stream và producer/publishedAt còn theo các task sau. Chưa nhận AC-NAV-01 toàn luồng hoặc hoàn tất STAB-08 trước hồi quy08.04.
+Notifications vẫn dùng PendingFeaturePage; Stream và producer/publishedAt còn theo các task sau. STAB-08 đã hoàn tất; chưa nhận AC-NAV-01 toàn luồng vì Notifications/hồi quy cuối còn theo11/12.
+
+Hồi quy08.04:301/301 browser,61/61 API +29/29 đối chiếu cuối,76/76 frontend/build;12layout/F5 và12error/Retry sau một dòng `overflow-wrap:anywhere` ở `styles/globalResources.css`. [Word35/35trang đã kiểm](../evidence/stabilization/STAB-08/STAB-08.04/run-01/report.docx); nguồn/log lỗi trước sửa được giữ.
+
+
+## STAB-09 — đang triển khai
+
+[09.01 metadata Đạt](../evidence/stabilization/STAB-09/README.md):APIQuiz/Assignment đã trả publishedAt server/null. StreamTab/streamService chưa nối API thật trước09.02; chưa nhậnnghiệmthu Stream từ metadata.
+
+## STAB-09.02 — 2026-12-11T23:56:15.811659+07:00
+
+Stream API thật và Document deep-link đúng quyền;73/73browser,36/36readback,88/88frontend/build. Word9/9trang đã kiểm/gửi; hồ sơ `evidence/stabilization/STAB-09/STAB-09.02/run-01/`. Giữ backend/schema08/09 và5file cũ;0Attempt/2Submission,điểmNULL/8. STAB09 2/4;03/04 chưa chạy; không commit/push.
+
+### STAB-09.02 production audit — 2026-12-12T00:03:40.503867+07:00
+
+run-02 Word4/4trang đã kiểm/gửi;5/5 kiểm,Teacher cold4/warm3 vàStudent cold4 đúng hợp đồng. Không đổi source/DB; giữ run-01 và đính chính diễn giải probe5GETdev. Hồ sơ `evidence/stabilization/STAB-09/STAB-09.02/run-02/`.09.03 tạm dừng trước fixture/code, nay tiếp tục.
+
+## STAB-09.03 — 2026-12-12T00:15:32.365946+07:00
+
+42/42browser,33/33readback,12/12Stream;Word9/9trang đã kiểm/gửi. LegacyCreated/tie/race/mấtquyền Đạt,source/build02không đổi. Hồ sơ `evidence/stabilization/STAB-09/STAB-09.03/run-01/`.Giữ dữ liệu người dùng/Database4 vàfixturecũ;03đạt,04chưa chạy,09chưa chốtAC.
+
+## STAB-09 hoàn tất — 2026-12-12T11:33:42.331823+07:00
+
+Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
+
+Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.

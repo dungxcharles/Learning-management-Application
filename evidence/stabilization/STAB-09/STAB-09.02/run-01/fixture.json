@@ -1,0 +1,287 @@
+{
+  "classes": {
+    "a": {
+      "id": 1,
+      "name": "S09 A Stream",
+      "description": "Dedicated STAB09 synthetic fixture",
+      "joinCode": "THES8Q",
+      "teacherId": 1,
+      "createdAt": "2026-12-11T12:38:41.849160900Z"
+    },
+    "b": {
+      "id": 2,
+      "name": "S09 B Stream",
+      "description": "Dedicated STAB09 synthetic fixture",
+      "joinCode": "3QQ0RX",
+      "teacherId": 2,
+      "createdAt": "2026-12-11T12:38:41.899141Z"
+    },
+    "empty": {
+      "id": 3,
+      "name": "S09 EMPTY Stream",
+      "description": "Dedicated STAB09 synthetic fixture",
+      "joinCode": "5N999U",
+      "teacherId": 1,
+      "createdAt": "2026-12-11T12:38:41.931783500Z"
+    }
+  },
+  "quizzes": {
+    "legacy": {
+      "id": 1,
+      "classId": 1,
+      "title": "S09 legacy old Draft Quiz",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-13T12:38:42.027341Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T12:38:43.277881900Z",
+      "createdAt": "2026-12-09T12:38:42.027341Z"
+    },
+    "new": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Quiz edited",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:57.413934Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T12:49:57.463639800Z",
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "publishedAt": "2026-12-11T12:49:56.193346Z"
+    },
+    "invalid": {
+      "id": 3,
+      "classId": 1,
+      "title": "S09 invalid Quiz",
+      "description": null,
+      "status": "DRAFT",
+      "deadline": null,
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 0,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T12:49:57.247939300Z",
+      "createdAt": "2026-12-11T12:49:57.240648300Z",
+      "publishedAt": null
+    },
+    "private": {
+      "id": 4,
+      "classId": 2,
+      "title": "S09 B private Quiz",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-13T13:05:13.333846Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T13:05:13.895181800Z",
+      "createdAt": "2026-12-11T13:05:13.660715Z",
+      "publishedAt": "2026-12-11T13:05:13.873503Z"
+    },
+    "lateExcluded": {
+      "id": 5,
+      "classId": 1,
+      "title": "S09 A Closed before Late join",
+      "description": null,
+      "status": "PUBLISHED",
+      "deadline": "2026-12-11T13:05:29.075197Z",
+      "timeLimit": 30,
+      "shuffleQuestions": false,
+      "shuffleOptions": false,
+      "questionCount": 1,
+      "attemptCount": 0,
+      "isLocked": false,
+      "studentStatus": null,
+      "attemptId": null,
+      "score": null,
+      "effectiveEndTime": null,
+      "serverTime": "2026-12-11T13:05:14.282845Z",
+      "createdAt": "2026-12-11T13:05:14.119229Z",
+      "publishedAt": "2026-12-11T13:05:14.276773Z"
+    }
+  },
+  "assignments": {
+    "legacy": {
+      "id": 1,
+      "classId": 1,
+      "title": "S09 legacy old Draft Assignment",
+      "instructions": "Read and submit a synthetic PDF",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-13T12:38:42.027341Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T12:38:42.027341Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:38:43.332733400Z"
+    },
+    "new": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Assignment edited",
+      "instructions": "Edited work",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-14T12:49:58.636689Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-09T12:49:55.088561Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:49:58.706321100Z",
+      "publishedAt": "2026-12-11T12:49:57.486350Z"
+    },
+    "invalid": {
+      "id": 3,
+      "classId": 1,
+      "title": "S09 invalid Assignment",
+      "instructions": null,
+      "status": "DRAFT",
+      "deadline": null,
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-11T12:49:58.519070300Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:49:58.522064600Z",
+      "publishedAt": null
+    },
+    "grading": {
+      "id": 4,
+      "classId": 1,
+      "title": "S09 short Deadline grade immutability",
+      "instructions": "Synthetic PDF before short Deadline",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-11T12:51:43.101270Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-11T12:51:18.147709Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T12:51:18.203337900Z",
+      "publishedAt": "2026-12-11T12:51:18.198413Z"
+    },
+    "private": {
+      "id": 5,
+      "classId": 2,
+      "title": "S09 B private Assignment",
+      "instructions": "Synthetic private work",
+      "status": "PUBLISHED",
+      "deadline": "2026-12-13T13:05:13.333846Z",
+      "attachmentOriginalName": null,
+      "attachmentSize": null,
+      "createdAt": "2026-12-11T13:05:14.001416Z",
+      "studentStatus": null,
+      "ownSubmission": null,
+      "serverTime": "2026-12-11T13:05:14.063225900Z",
+      "publishedAt": "2026-12-11T13:05:14.057540Z"
+    }
+  },
+  "documents": {
+    "baseline": {
+      "id": 1,
+      "classId": 1,
+      "title": "S09 document after old drafts",
+      "description": "Synthetic metadata baseline",
+      "originalFileName": "s08-recheck.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1372,
+      "createdAt": "2026-12-11T12:38:43.183791300Z",
+      "updatedAt": "2026-12-11T12:38:43.183791300Z"
+    },
+    "new": {
+      "id": 2,
+      "classId": 1,
+      "title": "S09 new Document before Publish",
+      "description": "Real upload before Quiz and Assignment Publish",
+      "originalFileName": "s08-recheck.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1372,
+      "createdAt": "2026-12-11T12:49:56.130646200Z",
+      "updatedAt": "2026-12-11T12:49:56.130646200Z"
+    },
+    "private": {
+      "id": 3,
+      "classId": 2,
+      "title": "S09 B private Document",
+      "description": "Only TeacherB and actual classB members",
+      "originalFileName": "s08-recheck.pdf",
+      "fileType": "PDF",
+      "contentType": "application/pdf",
+      "fileSize": 1372,
+      "createdAt": "2026-12-11T13:05:13.527534600Z",
+      "updatedAt": "2026-12-11T13:05:13.527534600Z"
+    }
+  },
+  "submissions": {
+    "graded": {
+      "id": 2,
+      "originalFileName": "s08-recheck.pdf",
+      "submittedAt": "2026-12-11T12:51:18.239339Z",
+      "score": null,
+      "feedback": null,
+      "gradedAt": null
+    }
+  },
+  "accounts": {
+    "ta": {
+      "username": "s09_ta",
+      "id": 1,
+      "role": "TEACHER"
+    },
+    "tb": {
+      "username": "s09_tb",
+      "id": 2,
+      "role": "TEACHER"
+    },
+    "s1": {
+      "username": "s09_s1",
+      "id": 3,
+      "role": "STUDENT"
+    },
+    "s0": {
+      "username": "s09_s0",
+      "id": 4,
+      "role": "STUDENT"
+    },
+    "late": {
+      "username": "s09_late",
+      "id": 5,
+      "role": "STUDENT"
+    }
+  },
+  "time": "2026-12-11T20:05:29.946986+07:00",
+  "lateJoinedAfterQuizDeadline": true
+}

@@ -1,0 +1,21 @@
+Browser tab: 3, Title: "Classes — LearnClass", URL: "http://localhost:15194/classes".
+0 AXWebArea Classes — LearnClass, URL: localhost:15194/classes
+	1 container root
+		2 container Sidebar navigation
+			3 link Description: LearnClass, Value: localhost:15194/classes
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15194/notifications
+				6 link Description: Classes, Value: localhost:15194/classes
+				7 link Description: Quizzes, Value: localhost:15194/quizzes
+				8 link Description: Assignments, Value: localhost:15194/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 TA
+			11 text Teacher
+		12 container
+			13 heading My Classes, Value: 1
+				14 text My Classes
+			15 button Create Class
+			16 link Description: SE S09 EMPTY Stream Created Dec 11, 2026 Code: 5N999U Enter, Value: localhost:15194/classes/3/stream
+			17 link Description: SA S09 A Stream Created Dec 11, 2026 Code: THES8Q Enter, Value: localhost:15194/classes/1/stream
+
+The focused UI element is 0 AXWebArea Classes — LearnClass, URL: localhost:15194/classes

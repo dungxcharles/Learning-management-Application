@@ -1,0 +1,2850 @@
+[
+  {
+    "at": "2026-12-11T17:06:51.419Z",
+    "requestId": 691,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:06:51.434Z",
+    "requestId": 691,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 146,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:06:51.435Z",
+    "requestId": 691,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 146,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:06:51.448Z",
+    "requestId": 692,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:06:51.449Z",
+    "requestId": 693,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:06:51.450Z",
+    "requestId": 694,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:06:51.465Z",
+    "requestId": 692,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:06:51.466Z",
+    "requestId": 692,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:06:51.472Z",
+    "requestId": 693,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1368,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:06:51.473Z",
+    "requestId": 693,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "response-held",
+    "ruleId": "s09-03-s1-old-held-1797008811256"
+  },
+  {
+    "at": "2026-12-11T17:06:51.484Z",
+    "requestId": 694,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1473,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-11T17:06:51.484Z",
+    "requestId": 694,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1473,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-11T17:07:00.958Z",
+    "requestId": 695,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:01.203Z",
+    "requestId": 695,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 245
+  },
+  {
+    "at": "2026-12-11T17:07:01.204Z",
+    "requestId": 695,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 246
+  },
+  {
+    "at": "2026-12-11T17:07:28.876Z",
+    "requestId": 696,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:28.888Z",
+    "requestId": 696,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:07:28.888Z",
+    "requestId": 696,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:07:28.902Z",
+    "requestId": 697,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:28.903Z",
+    "requestId": 698,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:28.904Z",
+    "requestId": 699,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:28.918Z",
+    "requestId": 699,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:07:28.918Z",
+    "requestId": 699,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:07:28.919Z",
+    "requestId": 697,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:07:28.919Z",
+    "requestId": 697,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:07:28.920Z",
+    "requestId": 698,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:07:28.921Z",
+    "requestId": 698,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:07:29.194Z",
+    "requestId": 693,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 37745
+  },
+  {
+    "at": "2026-12-11T17:07:29.194Z",
+    "requestId": 693,
+    "tag": "s09-03-s1-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1368,
+    "durationMs": 37745
+  },
+  {
+    "at": "2026-12-11T17:07:29.625Z",
+    "requestId": 700,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:29.647Z",
+    "requestId": 700,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:07:29.648Z",
+    "requestId": 700,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:07:30.028Z",
+    "requestId": 701,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.127Z",
+    "requestId": 701,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 99
+  },
+  {
+    "at": "2026-12-11T17:07:30.129Z",
+    "requestId": 701,
+    "tag": "s09-03-s1-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 101
+  },
+  {
+    "at": "2026-12-11T17:07:30.145Z",
+    "requestId": 702,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.160Z",
+    "requestId": 702,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:07:30.162Z",
+    "requestId": 702,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:07:30.472Z",
+    "requestId": 703,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.486Z",
+    "requestId": 703,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:07:30.487Z",
+    "requestId": 703,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:07:30.507Z",
+    "requestId": 704,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.512Z",
+    "requestId": 705,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.514Z",
+    "requestId": 706,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.525Z",
+    "requestId": 704,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:07:30.527Z",
+    "requestId": 704,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-11T17:07:30.529Z",
+    "requestId": 706,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:07:30.529Z",
+    "requestId": 706,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:07:30.531Z",
+    "requestId": 705,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:07:30.532Z",
+    "requestId": 705,
+    "tag": "s09-03-s1-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-11T17:07:30.914Z",
+    "requestId": 707,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.930Z",
+    "requestId": 707,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:07:30.931Z",
+    "requestId": 707,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:07:30.961Z",
+    "requestId": 708,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.963Z",
+    "requestId": 709,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.964Z",
+    "requestId": 710,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:30.975Z",
+    "requestId": 710,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 11
+  },
+  {
+    "at": "2026-12-11T17:07:30.976Z",
+    "requestId": 710,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:07:30.977Z",
+    "requestId": 708,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:07:30.977Z",
+    "requestId": 708,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "response-held",
+    "ruleId": "s09-03-ta-old-held-1797008850761"
+  },
+  {
+    "at": "2026-12-11T17:07:30.983Z",
+    "requestId": 709,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-11T17:07:30.984Z",
+    "requestId": 709,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:07:48.039Z",
+    "requestId": 711,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:07:48.133Z",
+    "requestId": 711,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 94
+  },
+  {
+    "at": "2026-12-11T17:07:48.134Z",
+    "requestId": 711,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 95
+  },
+  {
+    "at": "2026-12-11T17:08:04.477Z",
+    "requestId": 712,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:04.578Z",
+    "requestId": 712,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 101
+  },
+  {
+    "at": "2026-12-11T17:08:04.580Z",
+    "requestId": 712,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 103
+  },
+  {
+    "at": "2026-12-11T17:08:04.781Z",
+    "requestId": 713,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:04.800Z",
+    "requestId": 714,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:04.805Z",
+    "requestId": 715,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:04.991Z",
+    "requestId": 713,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 211
+  },
+  {
+    "at": "2026-12-11T17:08:04.993Z",
+    "requestId": 713,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 213
+  },
+  {
+    "at": "2026-12-11T17:08:05.074Z",
+    "requestId": 715,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 270
+  },
+  {
+    "at": "2026-12-11T17:08:05.075Z",
+    "requestId": 715,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 271
+  },
+  {
+    "at": "2026-12-11T17:08:05.077Z",
+    "requestId": 714,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 279
+  },
+  {
+    "at": "2026-12-11T17:08:05.078Z",
+    "requestId": 714,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 280
+  },
+  {
+    "at": "2026-12-11T17:08:06.653Z",
+    "requestId": 708,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 35692
+  },
+  {
+    "at": "2026-12-11T17:08:06.661Z",
+    "requestId": 708,
+    "tag": "s09-03-ta-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 35700
+  },
+  {
+    "at": "2026-12-11T17:08:08.257Z",
+    "requestId": 716,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:08.479Z",
+    "requestId": 716,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 239
+  },
+  {
+    "at": "2026-12-11T17:08:08.480Z",
+    "requestId": 716,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 240
+  },
+  {
+    "at": "2026-12-11T17:08:08.764Z",
+    "requestId": 717,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:08.767Z",
+    "requestId": 718,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:08.801Z",
+    "requestId": 719,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:08.965Z",
+    "requestId": 719,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 178
+  },
+  {
+    "at": "2026-12-11T17:08:08.966Z",
+    "requestId": 719,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "response-held",
+    "ruleId": "s09-03-account-old-held-1797008887597"
+  },
+  {
+    "at": "2026-12-11T17:08:08.994Z",
+    "requestId": 717,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 229
+  },
+  {
+    "at": "2026-12-11T17:08:08.995Z",
+    "requestId": 717,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 231
+  },
+  {
+    "at": "2026-12-11T17:08:09.061Z",
+    "requestId": 718,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 294
+  },
+  {
+    "at": "2026-12-11T17:08:09.063Z",
+    "requestId": 718,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 296
+  },
+  {
+    "at": "2026-12-11T17:08:24.379Z",
+    "requestId": 720,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:24.446Z",
+    "requestId": 720,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 68
+  },
+  {
+    "at": "2026-12-11T17:08:24.448Z",
+    "requestId": 720,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 70
+  },
+  {
+    "at": "2026-12-11T17:08:25.322Z",
+    "requestId": 721,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:25.584Z",
+    "requestId": 721,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 263
+  },
+  {
+    "at": "2026-12-11T17:08:25.585Z",
+    "requestId": 721,
+    "tag": "s09-03-account-old-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 264
+  },
+  {
+    "at": "2026-12-11T17:08:25.626Z",
+    "requestId": 722,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:25.689Z",
+    "requestId": 722,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 64
+  },
+  {
+    "at": "2026-12-11T17:08:25.690Z",
+    "requestId": 722,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 65
+  },
+  {
+    "at": "2026-12-11T17:08:26.309Z",
+    "requestId": 723,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:26.442Z",
+    "requestId": 723,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 133
+  },
+  {
+    "at": "2026-12-11T17:08:26.444Z",
+    "requestId": 723,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 135
+  },
+  {
+    "at": "2026-12-11T17:08:26.536Z",
+    "requestId": 724,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:26.553Z",
+    "requestId": 725,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:26.625Z",
+    "requestId": 726,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:26.676Z",
+    "requestId": 724,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 141
+  },
+  {
+    "at": "2026-12-11T17:08:26.677Z",
+    "requestId": 724,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 142
+  },
+  {
+    "at": "2026-12-11T17:08:26.718Z",
+    "requestId": 725,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 165
+  },
+  {
+    "at": "2026-12-11T17:08:26.719Z",
+    "requestId": 725,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 166
+  },
+  {
+    "at": "2026-12-11T17:08:26.721Z",
+    "requestId": 726,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 96
+  },
+  {
+    "at": "2026-12-11T17:08:26.728Z",
+    "requestId": 726,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 103
+  },
+  {
+    "at": "2026-12-11T17:08:27.108Z",
+    "requestId": 719,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 18321
+  },
+  {
+    "at": "2026-12-11T17:08:27.116Z",
+    "requestId": 719,
+    "tag": "s09-03-account-old-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 18329
+  },
+  {
+    "at": "2026-12-11T17:08:28.385Z",
+    "requestId": 727,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:28.434Z",
+    "requestId": 727,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 49
+  },
+  {
+    "at": "2026-12-11T17:08:28.435Z",
+    "requestId": 727,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 50
+  },
+  {
+    "at": "2026-12-11T17:08:29.374Z",
+    "requestId": 728,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:29.636Z",
+    "requestId": 728,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 263
+  },
+  {
+    "at": "2026-12-11T17:08:29.638Z",
+    "requestId": 728,
+    "tag": "s09-03-account-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 265
+  },
+  {
+    "at": "2026-12-11T17:08:29.680Z",
+    "requestId": 729,
+    "tag": "s09-03-account-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:29.756Z",
+    "requestId": 729,
+    "tag": "s09-03-account-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 201,
+    "durationMs": 77
+  },
+  {
+    "at": "2026-12-11T17:08:29.757Z",
+    "requestId": 729,
+    "tag": "s09-03-account-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 201,
+    "durationMs": 78
+  },
+  {
+    "at": "2026-12-11T17:08:30.531Z",
+    "requestId": 730,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:30.753Z",
+    "requestId": 730,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 181,
+    "durationMs": 240
+  },
+  {
+    "at": "2026-12-11T17:08:30.754Z",
+    "requestId": 730,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "completed",
+    "status": 200,
+    "bytes": 181,
+    "durationMs": 241
+  },
+  {
+    "at": "2026-12-11T17:08:30.808Z",
+    "requestId": 731,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:30.828Z",
+    "requestId": 732,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:30.877Z",
+    "requestId": 733,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:08:30.878Z",
+    "requestId": 733,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "controlled-network-failure",
+    "status": 503
+  },
+  {
+    "at": "2026-12-11T17:08:30.886Z",
+    "requestId": 733,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "completed",
+    "status": 503,
+    "bytes": 118,
+    "durationMs": 10
+  },
+  {
+    "at": "2026-12-11T17:08:30.971Z",
+    "requestId": 731,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 573,
+    "durationMs": 164
+  },
+  {
+    "at": "2026-12-11T17:08:30.972Z",
+    "requestId": 731,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 573,
+    "durationMs": 165
+  },
+  {
+    "at": "2026-12-11T17:08:31.018Z",
+    "requestId": 732,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 917,
+    "durationMs": 192
+  },
+  {
+    "at": "2026-12-11T17:08:31.019Z",
+    "requestId": 732,
+    "tag": "s09-03-permission-partial",
+    "method": "GET",
+    "path": "/api/v1/classes/5/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 917,
+    "durationMs": 193
+  },
+  {
+    "at": "2026-12-11T17:09:08.161Z",
+    "requestId": 734,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:09:08.202Z",
+    "requestId": 734,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 171,
+    "durationMs": 50
+  },
+  {
+    "at": "2026-12-11T17:09:08.203Z",
+    "requestId": 734,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5/assignments",
+    "event": "completed",
+    "status": 403,
+    "bytes": 171,
+    "durationMs": 51
+  },
+  {
+    "at": "2026-12-11T17:09:24.370Z",
+    "requestId": 735,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:09:24.406Z",
+    "requestId": 735,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 37
+  },
+  {
+    "at": "2026-12-11T17:09:24.407Z",
+    "requestId": 735,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 38
+  },
+  {
+    "at": "2026-12-11T17:09:24.951Z",
+    "requestId": 736,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:09:25.053Z",
+    "requestId": 736,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 160,
+    "durationMs": 102
+  },
+  {
+    "at": "2026-12-11T17:09:25.054Z",
+    "requestId": 736,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "completed",
+    "status": 403,
+    "bytes": 160,
+    "durationMs": 103
+  },
+  {
+    "at": "2026-12-11T17:09:25.516Z",
+    "requestId": 737,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:09:25.543Z",
+    "requestId": 737,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "backend-response",
+    "status": 403,
+    "bytes": 160,
+    "durationMs": 27
+  },
+  {
+    "at": "2026-12-11T17:09:25.544Z",
+    "requestId": 737,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/5",
+    "event": "completed",
+    "status": 403,
+    "bytes": 160,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-11T17:10:30.697Z",
+    "requestId": 738,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:30.714Z",
+    "requestId": 738,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:30.715Z",
+    "requestId": 738,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:10:31.252Z",
+    "requestId": 739,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:31.279Z",
+    "requestId": 739,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 28
+  },
+  {
+    "at": "2026-12-11T17:10:31.281Z",
+    "requestId": 739,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 30
+  },
+  {
+    "at": "2026-12-11T17:10:31.624Z",
+    "requestId": 740,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:31.739Z",
+    "requestId": 740,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 115
+  },
+  {
+    "at": "2026-12-11T17:10:31.740Z",
+    "requestId": 740,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 116
+  },
+  {
+    "at": "2026-12-11T17:10:31.755Z",
+    "requestId": 741,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:31.773Z",
+    "requestId": 741,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:31.774Z",
+    "requestId": 741,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:10:32.003Z",
+    "requestId": 742,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.017Z",
+    "requestId": 742,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:32.018Z",
+    "requestId": 742,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:32.031Z",
+    "requestId": 743,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.032Z",
+    "requestId": 744,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.034Z",
+    "requestId": 745,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.054Z",
+    "requestId": 745,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 20
+  },
+  {
+    "at": "2026-12-11T17:10:32.055Z",
+    "requestId": 745,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:32.062Z",
+    "requestId": 743,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 31
+  },
+  {
+    "at": "2026-12-11T17:10:32.063Z",
+    "requestId": 743,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 32
+  },
+  {
+    "at": "2026-12-11T17:10:32.065Z",
+    "requestId": 744,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 33
+  },
+  {
+    "at": "2026-12-11T17:10:32.066Z",
+    "requestId": 744,
+    "tag": "s09-03-permission-lost-retry",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 34
+  },
+  {
+    "at": "2026-12-11T17:10:32.368Z",
+    "requestId": 746,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.381Z",
+    "requestId": 746,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 146,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:32.382Z",
+    "requestId": 746,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 146,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:32.398Z",
+    "requestId": 747,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.400Z",
+    "requestId": 748,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.402Z",
+    "requestId": 749,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.419Z",
+    "requestId": 747,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:32.421Z",
+    "requestId": 747,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:10:32.436Z",
+    "requestId": 748,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1377,
+    "durationMs": 36
+  },
+  {
+    "at": "2026-12-11T17:10:32.437Z",
+    "requestId": 748,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "response-held",
+    "ruleId": "s09-03-S1-observed-release-1797009032226"
+  },
+  {
+    "at": "2026-12-11T17:10:32.443Z",
+    "requestId": 749,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1476,
+    "durationMs": 42
+  },
+  {
+    "at": "2026-12-11T17:10:32.444Z",
+    "requestId": 749,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1476,
+    "durationMs": 43
+  },
+  {
+    "at": "2026-12-11T17:10:32.850Z",
+    "requestId": 750,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:32.867Z",
+    "requestId": 750,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:10:32.868Z",
+    "requestId": 750,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 535,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:33.167Z",
+    "requestId": 751,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:33.179Z",
+    "requestId": 751,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:33.180Z",
+    "requestId": 751,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 150,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:33.188Z",
+    "requestId": 752,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:33.188Z",
+    "requestId": 753,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:33.189Z",
+    "requestId": 754,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:33.199Z",
+    "requestId": 752,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:10:33.200Z",
+    "requestId": 752,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:33.201Z",
+    "requestId": 754,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:10:33.202Z",
+    "requestId": 754,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:33.203Z",
+    "requestId": 753,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:33.203Z",
+    "requestId": 753,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:33.504Z",
+    "requestId": 748,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 1104
+  },
+  {
+    "at": "2026-12-11T17:10:33.504Z",
+    "requestId": 748,
+    "tag": "s09-03-S1-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1377,
+    "durationMs": 1104
+  },
+  {
+    "at": "2026-12-11T17:10:47.948Z",
+    "requestId": 755,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:47.969Z",
+    "requestId": 755,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:47.970Z",
+    "requestId": 755,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:48.338Z",
+    "requestId": 756,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.458Z",
+    "requestId": 756,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 121
+  },
+  {
+    "at": "2026-12-11T17:10:48.458Z",
+    "requestId": 756,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 121
+  },
+  {
+    "at": "2026-12-11T17:10:48.485Z",
+    "requestId": 757,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.496Z",
+    "requestId": 757,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 11
+  },
+  {
+    "at": "2026-12-11T17:10:48.497Z",
+    "requestId": 757,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 11
+  },
+  {
+    "at": "2026-12-11T17:10:48.808Z",
+    "requestId": 758,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.849Z",
+    "requestId": 758,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 41
+  },
+  {
+    "at": "2026-12-11T17:10:48.850Z",
+    "requestId": 758,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 42
+  },
+  {
+    "at": "2026-12-11T17:10:48.871Z",
+    "requestId": 759,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.874Z",
+    "requestId": 760,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.876Z",
+    "requestId": 761,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:48.885Z",
+    "requestId": 759,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:48.886Z",
+    "requestId": 759,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:48.889Z",
+    "requestId": 761,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:48.890Z",
+    "requestId": 761,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:48.890Z",
+    "requestId": 760,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:48.891Z",
+    "requestId": 760,
+    "tag": "s09-03-S1-observed-release-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:10:49.143Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.155Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:49.155Z",
+    "requestId": 762,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:49.175Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.177Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.180Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.191Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:49.192Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "response-held",
+    "ruleId": "s09-03-TA-observed-release-1797009049035"
+  },
+  {
+    "at": "2026-12-11T17:10:49.202Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:49.203Z",
+    "requestId": 764,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 26
+  },
+  {
+    "at": "2026-12-11T17:10:49.209Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 29
+  },
+  {
+    "at": "2026-12-11T17:10:49.211Z",
+    "requestId": 765,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 31
+  },
+  {
+    "at": "2026-12-11T17:10:49.635Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:49.657Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:10:49.658Z",
+    "requestId": 766,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 472,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:50.041Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.057Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:50.057Z",
+    "requestId": 767,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3",
+    "event": "completed",
+    "status": 200,
+    "bytes": 184,
+    "durationMs": 16
+  },
+  {
+    "at": "2026-12-11T17:10:50.071Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.076Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.079Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.091Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.092Z",
+    "requestId": 768,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:50.097Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.098Z",
+    "requestId": 770,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 19
+  },
+  {
+    "at": "2026-12-11T17:10:50.099Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:50.100Z",
+    "requestId": 769,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/3/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 2,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:50.426Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 1251
+  },
+  {
+    "at": "2026-12-11T17:10:50.427Z",
+    "requestId": 763,
+    "tag": "s09-03-TA-observed-release",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 1252
+  },
+  {
+    "at": "2026-12-11T17:10:50.806Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.820Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.821Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:50.847Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.848Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.850Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.866Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.866Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "response-held",
+    "ruleId": "s09-03-account-observed-held-1797009050699"
+  },
+  {
+    "at": "2026-12-11T17:10:50.867Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.867Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.868Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.868Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:51.617Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:51.641Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:51.642Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:52.021Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.120Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 100
+  },
+  {
+    "at": "2026-12-11T17:10:52.120Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 100
+  },
+  {
+    "at": "2026-12-11T17:10:52.139Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.151Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:10:52.152Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.384Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.398Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:52.399Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:52.420Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.422Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.423Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.436Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.436Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.437Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:10:52.438Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:52.445Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:10:52.446Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:52.682Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 1834
+  },
+  {
+    "at": "2026-12-11T17:10:52.683Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 1835
+  }
+]

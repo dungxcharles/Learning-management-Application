@@ -3,6 +3,7 @@ package com.learnclass.quiz;
 import jakarta.persistence.*;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 /**
  * Quiz entity — bảng `quiz` (schema.sql, Spec §8.1, QZ-01).
@@ -44,6 +45,9 @@ public class Quiz {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Column(name = "published_at")
+    private Instant publishedAt;
+
     protected Quiz() {}
 
     public Quiz(Long classId, String title, String description,
@@ -70,6 +74,13 @@ public class Quiz {
     public boolean isShuffleQuestions() { return shuffleQuestions; }
     public boolean isShuffleOptions() { return shuffleOptions; }
     public Instant getCreatedAt() { return createdAt; }
+    public Instant getPublishedAt() { return publishedAt; }
+
+    // Called only after Publish validation while the service holds the row lock.
+    void publish() {
+        this.status = QuizStatus.PUBLISHED;
+        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+    }
 
     public void setTitle(String title) { this.title = title; }
     public void setDescription(String description) { this.description = description; }

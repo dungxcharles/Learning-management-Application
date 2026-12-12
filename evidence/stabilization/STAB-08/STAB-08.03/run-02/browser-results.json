@@ -1,0 +1,659 @@
+{
+  "checks": [
+    {
+      "id": "TA-QUIZZES-REAL-2-CLASSES",
+      "expected": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:48:50.093Z"
+    },
+    {
+      "id": "REQUEST-ta-quizzes-fresh",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:48:50.101Z"
+    },
+    {
+      "id": "TA-QUIZZES-FILTER",
+      "expected": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz"
+      ],
+      "actual": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:48:50.662Z"
+    },
+    {
+      "id": "REQUEST-ta-quizzes-filter",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:48:50.669Z"
+    },
+    {
+      "id": "REQUEST-ta-quizzes-filter-f5",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt",
+      "time": "2026-12-10T09:48:52.697Z"
+    },
+    {
+      "id": "TA-ASSIGNMENTS-REAL-2-CLASSES",
+      "expected": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:07.338Z"
+    },
+    {
+      "id": "REQUEST-ta-assignments-fresh",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:07.341Z"
+    },
+    {
+      "id": "TA-ASSIGNMENTS-FILTER",
+      "expected": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo"
+      ],
+      "actual": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:07.763Z"
+    },
+    {
+      "id": "REQUEST-ta-assignments-filter",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:07.766Z"
+    },
+    {
+      "id": "REQUEST-ta-assignments-filter-f5",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:08.122Z"
+    },
+    {
+      "id": "PARTIAL-quizzes",
+      "expected": [
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:34.609Z"
+    },
+    {
+      "id": "FAILED-CLASS-NAMED-quizzes",
+      "expected": [
+        "S08R2 Class A One"
+      ],
+      "actual": [
+        "S08R2 Class A One"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:34.636Z"
+    },
+    {
+      "id": "REQUEST-partial-quizzes",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:34.641Z"
+    },
+    {
+      "id": "PARTIAL-RETRY-NO-DUPLICATES-quizzes",
+      "expected": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:35.313Z"
+    },
+    {
+      "id": "REQUEST-retry-partial-quizzes",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:35.319Z"
+    },
+    {
+      "id": "CLASS-ERROR-NOT-EMPTY-quizzes",
+      "expected": {
+        "items": 0,
+        "empty": false
+      },
+      "actual": {
+        "items": 0,
+        "empty": false
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:36.760Z"
+    },
+    {
+      "id": "REQUEST-classes-error-quizzes",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:36.769Z"
+    },
+    {
+      "id": "CLASSES-RETRY-quizzes",
+      "expected": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Draft Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:37.360Z"
+    },
+    {
+      "id": "REQUEST-retry-classes-quizzes",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:37.367Z"
+    },
+    {
+      "id": "PARTIAL-assignments",
+      "expected": [
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:38.564Z"
+    },
+    {
+      "id": "FAILED-CLASS-NAMED-assignments",
+      "expected": [
+        "S08R2 Class A One"
+      ],
+      "actual": [
+        "S08R2 Class A One"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:38.594Z"
+    },
+    {
+      "id": "REQUEST-partial-assignments",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:38.599Z"
+    },
+    {
+      "id": "PARTIAL-RETRY-NO-DUPLICATES-assignments",
+      "expected": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:39.201Z"
+    },
+    {
+      "id": "REQUEST-retry-partial-assignments",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:39.205Z"
+    },
+    {
+      "id": "CLASS-ERROR-NOT-EMPTY-assignments",
+      "expected": {
+        "items": 0,
+        "empty": false
+      },
+      "actual": {
+        "items": 0,
+        "empty": false
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:40.321Z"
+    },
+    {
+      "id": "REQUEST-classes-error-assignments",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:40.329Z"
+    },
+    {
+      "id": "CLASSES-RETRY-assignments",
+      "expected": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 A Draft",
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:40.939Z"
+    },
+    {
+      "id": "REQUEST-retry-classes-assignments",
+      "expected": 3,
+      "actual": 3,
+      "result": "Đạt",
+      "time": "2026-12-10T09:49:40.945Z"
+    },
+    {
+      "id": "LOADING-NOT-EMPTY-quizzes",
+      "expected": {
+        "loading": true,
+        "items": 0
+      },
+      "actual": {
+        "loading": true,
+        "items": 0
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:04.011Z"
+    },
+    {
+      "id": "FILTER-B-BEFORE-A-RELEASE-quizzes",
+      "expected": [
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:04.460Z"
+    },
+    {
+      "id": "FILTER-STALE-A-IGNORED-quizzes",
+      "expected": [
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:04.823Z"
+    },
+    {
+      "id": "REAL-A-RESPONSE-HELD-quizzes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:04.827Z"
+    },
+    {
+      "id": "LOADING-NOT-EMPTY-assignments",
+      "expected": {
+        "loading": true,
+        "items": 0
+      },
+      "actual": {
+        "loading": true,
+        "items": 0
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:06.284Z"
+    },
+    {
+      "id": "FILTER-B-BEFORE-A-RELEASE-assignments",
+      "expected": [
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:06.658Z"
+    },
+    {
+      "id": "FILTER-STALE-A-IGNORED-assignments",
+      "expected": [
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:06.951Z"
+    },
+    {
+      "id": "REAL-A-RESPONSE-HELD-assignments",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:06.955Z"
+    },
+    {
+      "id": "SEVEN-CLASSES-OPTIONS-quizzes",
+      "expected": 7,
+      "actual": 7,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:40.211Z"
+    },
+    {
+      "id": "REQUEST-t7-quizzes-fresh",
+      "expected": 8,
+      "actual": 8,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:40.216Z"
+    },
+    {
+      "id": "REQUEST-t7-quizzes-filter",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:40.844Z"
+    },
+    {
+      "id": "REQUEST-t7-quizzes-filter-f5",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:41.771Z"
+    },
+    {
+      "id": "SEVEN-CLASSES-OPTIONS-assignments",
+      "expected": 7,
+      "actual": 7,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:42.411Z"
+    },
+    {
+      "id": "REQUEST-t7-assignments-fresh",
+      "expected": 8,
+      "actual": 8,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:42.419Z"
+    },
+    {
+      "id": "REQUEST-t7-assignments-filter",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:43.026Z"
+    },
+    {
+      "id": "REQUEST-t7-assignments-filter-f5",
+      "expected": 2,
+      "actual": 2,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:44.656Z"
+    },
+    {
+      "id": "ZERO-CLASSES-NO-MOCK-quizzes",
+      "expected": {
+        "items": 0,
+        "classes": 0
+      },
+      "actual": {
+        "items": 0,
+        "classes": 0
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:46.550Z"
+    },
+    {
+      "id": "REQUEST-s0-quizzes-fresh",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:46.577Z"
+    },
+    {
+      "id": "ZERO-CLASSES-NO-MOCK-assignments",
+      "expected": {
+        "items": 0,
+        "classes": 0
+      },
+      "actual": {
+        "items": 0,
+        "classes": 0
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:47.300Z"
+    },
+    {
+      "id": "REQUEST-s0-assignments-fresh",
+      "expected": 1,
+      "actual": 1,
+      "result": "Đạt",
+      "time": "2026-12-10T09:50:47.306Z"
+    },
+    {
+      "id": "STUDENT-REAL-DATA-NO-DRAFT-quizzes",
+      "expected": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "actual": [
+        "S08R2 A Closing Quiz",
+        "S08R2 A Live Quiz",
+        "S08R2 B Live Quiz"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:46.630Z"
+    },
+    {
+      "id": "STUDENT-REAL-DATA-NO-DRAFT-assignments",
+      "expected": [
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "actual": [
+        "S08R2 A Graded",
+        "S08R2 A Missing",
+        "S08R2 A Processing",
+        "S08R2 A Submitted",
+        "S08R2 A Todo",
+        "S08R2 B Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:48.677Z"
+    },
+    {
+      "id": "ACCOUNT-NEW-BEFORE-OLD-RELEASE-quizzes",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:52.188Z"
+    },
+    {
+      "id": "ACCOUNT-OLD-DATA-NOT-LEAKED-quizzes",
+      "expected": [],
+      "actual": [],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:52.519Z"
+    },
+    {
+      "id": "REAL-OLD-ACCOUNT-200-HELD-quizzes",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:52.524Z"
+    },
+    {
+      "id": "ACCOUNT-NEW-BEFORE-OLD-RELEASE-assignments",
+      "expected": [
+        "S08R2 Private Assignment"
+      ],
+      "actual": [
+        "S08R2 Private Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:57.252Z"
+    },
+    {
+      "id": "ACCOUNT-OLD-DATA-NOT-LEAKED-assignments",
+      "expected": [
+        "S08R2 Private Assignment"
+      ],
+      "actual": [
+        "S08R2 Private Assignment"
+      ],
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:57.624Z"
+    },
+    {
+      "id": "REAL-OLD-ACCOUNT-200-HELD-assignments",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:51:57.629Z"
+    },
+    {
+      "id": "PERMISSION-QUIZ-REQUEST-HELD",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:52:09.123Z"
+    },
+    {
+      "id": "REAL-403-QUIZZES",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:53:29.745Z"
+    },
+    {
+      "id": "403-REMOVES-STALE-QUIZ-FILTER",
+      "expected": {
+        "items": 0,
+        "classOptions": 0,
+        "selected": ""
+      },
+      "actual": {
+        "items": 0,
+        "classOptions": 0,
+        "selected": ""
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:53:29.825Z"
+    },
+    {
+      "id": "PERMISSION-ASSIGNMENT-REQUEST-HELD",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:53:32.927Z"
+    },
+    {
+      "id": "REAL-403-ASSIGNMENTS",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:54:43.278Z"
+    },
+    {
+      "id": "403-REMOVES-STALE-ASSIGNMENT-FILTER",
+      "expected": {
+        "items": 0,
+        "classOptions": 0,
+        "selected": ""
+      },
+      "actual": {
+        "items": 0,
+        "classOptions": 0,
+        "selected": ""
+      },
+      "result": "Đạt",
+      "time": "2026-12-10T09:54:43.354Z"
+    },
+    {
+      "id": "403-F5-KEEPS-SESSION-AND-NO-STALE-CLASS",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt",
+      "time": "2026-12-10T09:54:44.886Z"
+    }
+  ]
+}

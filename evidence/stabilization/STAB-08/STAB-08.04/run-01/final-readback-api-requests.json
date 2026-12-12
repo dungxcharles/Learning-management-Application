@@ -1,0 +1,284 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-10T17:59:38.062892+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:59:38.319118+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:59:38.544501+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-10T17:59:38.646023+07:00",
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "account": "s1",
+      "status": 200,
+      "body": [
+        {
+          "id": 5,
+          "classId": 1,
+          "title": "S08R2 A Missing",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T09:47:41.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.757069Z",
+          "studentStatus": "MISSING",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.595613200Z"
+        },
+        {
+          "id": 4,
+          "classId": 1,
+          "title": "S08R2 A Graded",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T09:47:41.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.608469Z",
+          "studentStatus": "GRADED",
+          "ownSubmission": {
+            "id": 2,
+            "originalFileName": "s08-recheck.pdf",
+            "submittedAt": "2026-12-10T09:46:03.689777Z",
+            "score": 8.0,
+            "feedback": "STAB08 UI regression grade eight",
+            "gradedAt": "2026-12-10T10:37:31.509949Z"
+          },
+          "serverTime": "2026-12-10T10:59:38.605769900Z"
+        },
+        {
+          "id": 3,
+          "classId": 1,
+          "title": "S08R2 A Processing",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.512323Z",
+          "studentStatus": "SUBMITTED",
+          "ownSubmission": {
+            "id": 3,
+            "originalFileName": "s08-recheck.pdf",
+            "submittedAt": "2026-12-10T10:34:19.981543Z",
+            "score": null,
+            "feedback": null,
+            "gradedAt": null
+          },
+          "serverTime": "2026-12-10T10:59:38.616042100Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "S08R2 A Submitted",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.401366Z",
+          "studentStatus": "SUBMITTED",
+          "ownSubmission": {
+            "id": 1,
+            "originalFileName": "s08-recheck.pdf",
+            "submittedAt": "2026-12-10T09:46:03.549392Z",
+            "score": null,
+            "feedback": null,
+            "gradedAt": null
+          },
+          "serverTime": "2026-12-10T10:59:38.627056700Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.259622Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.638317500Z"
+        }
+      ]
+    },
+    {
+      "time": "2026-12-10T17:59:38.746348+07:00",
+      "method": "GET",
+      "path": "/attempts/1",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 1,
+        "quizId": 1,
+        "quizTitle": "STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Words STAB08 Long Quiz Title With Wo",
+        "studentId": 4,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-10T09:46:03.784935Z",
+        "submitTime": "2026-12-10T09:46:03.904274Z",
+        "deadline": "2026-12-10T13:46:01.074791Z",
+        "unlockTime": "2026-12-10T13:46:06.074791Z",
+        "serverTime": "2026-12-10T10:59:38.679768Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": false
+      }
+    },
+    {
+      "time": "2026-12-10T17:59:38.847604+07:00",
+      "method": "GET",
+      "path": "/attempts/2",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "attemptId": 2,
+        "quizId": 3,
+        "quizTitle": "S08R2 A Closing Quiz",
+        "studentId": 4,
+        "status": "SUBMITTED",
+        "startTime": "2026-12-10T09:46:04.025319Z",
+        "submitTime": "2026-12-10T09:46:04.118326Z",
+        "deadline": "2026-12-10T09:47:41.074791Z",
+        "unlockTime": "2026-12-10T09:47:46.074791Z",
+        "serverTime": "2026-12-10T10:59:38.767042Z",
+        "score": 0.0,
+        "correctCount": 0,
+        "totalQuestions": 1,
+        "detailsUnlocked": true,
+        "questions": [
+          {
+            "id": 3,
+            "content": "Recheck isolated question",
+            "selectedOptionId": null,
+            "correctOptionId": 9,
+            "correct": false,
+            "options": [
+              {
+                "id": 9,
+                "content": "Option 1",
+                "isCorrect": true
+              },
+              {
+                "id": 10,
+                "content": "Option 2",
+                "isCorrect": false
+              },
+              {
+                "id": 11,
+                "content": "Option 3",
+                "isCorrect": false
+              },
+              {
+                "id": 12,
+                "content": "Option 4",
+                "isCorrect": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "time": "2026-12-10T17:59:38.931504+07:00",
+      "method": "GET",
+      "path": "/classes/1/assignments",
+      "account": "late",
+      "status": 200,
+      "body": [
+        {
+          "id": 5,
+          "classId": 1,
+          "title": "S08R2 A Missing",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T09:47:41.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.757069Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.890747800Z"
+        },
+        {
+          "id": 4,
+          "classId": 1,
+          "title": "S08R2 A Graded",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T09:47:41.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.608469Z",
+          "studentStatus": null,
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.900323800Z"
+        },
+        {
+          "id": 3,
+          "classId": 1,
+          "title": "S08R2 A Processing",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.512323Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.907337100Z"
+        },
+        {
+          "id": 2,
+          "classId": 1,
+          "title": "S08R2 A Submitted",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.401366Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.915166600Z"
+        },
+        {
+          "id": 1,
+          "classId": 1,
+          "title": "STAB08LongAssignmentAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "instructions": "Read the isolated task and submit a PDF.",
+          "status": "PUBLISHED",
+          "deadline": "2026-12-10T13:46:01.074791Z",
+          "attachmentOriginalName": null,
+          "attachmentSize": null,
+          "createdAt": "2026-12-10T09:46:02.259622Z",
+          "studentStatus": "NOT_SUBMITTED",
+          "ownSubmission": null,
+          "serverTime": "2026-12-10T10:59:38.924341900Z"
+        }
+      ]
+    }
+  ]
+}

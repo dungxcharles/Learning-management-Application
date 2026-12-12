@@ -1,0 +1,352 @@
+[
+  {
+    "at": "2026-12-11T17:10:50.806Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.820Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.821Z",
+    "requestId": 771,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 22
+  },
+  {
+    "at": "2026-12-11T17:10:50.847Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.848Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.850Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:50.866Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.866Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "response-held",
+    "ruleId": "s09-03-account-observed-held-1797009050699"
+  },
+  {
+    "at": "2026-12-11T17:10:50.867Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.867Z",
+    "requestId": 774,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 604,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:50.868Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:50.868Z",
+    "requestId": 772,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1751,
+    "durationMs": 21
+  },
+  {
+    "at": "2026-12-11T17:10:51.617Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:51.641Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:51.642Z",
+    "requestId": 775,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/logout",
+    "event": "completed",
+    "status": 200,
+    "bytes": 32,
+    "durationMs": 25
+  },
+  {
+    "at": "2026-12-11T17:10:52.021Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.120Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 100
+  },
+  {
+    "at": "2026-12-11T17:10:52.120Z",
+    "requestId": 776,
+    "tag": "s09-03-account-observed-held",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "event": "completed",
+    "status": 200,
+    "bytes": 372,
+    "durationMs": 100
+  },
+  {
+    "at": "2026-12-11T17:10:52.139Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.151Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 12
+  },
+  {
+    "at": "2026-12-11T17:10:52.152Z",
+    "requestId": 777,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 145,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.384Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.398Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 14
+  },
+  {
+    "at": "2026-12-11T17:10:52.399Z",
+    "requestId": 778,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2",
+    "event": "completed",
+    "status": 200,
+    "bytes": 180,
+    "durationMs": 15
+  },
+  {
+    "at": "2026-12-11T17:10:52.420Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.422Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.423Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "received"
+  },
+  {
+    "at": "2026-12-11T17:10:52.436Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.436Z",
+    "requestId": 781,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 385,
+    "durationMs": 13
+  },
+  {
+    "at": "2026-12-11T17:10:52.437Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 17
+  },
+  {
+    "at": "2026-12-11T17:10:52.438Z",
+    "requestId": 779,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/documents",
+    "event": "completed",
+    "status": 200,
+    "bytes": 297,
+    "durationMs": 18
+  },
+  {
+    "at": "2026-12-11T17:10:52.445Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "backend-response",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 23
+  },
+  {
+    "at": "2026-12-11T17:10:52.446Z",
+    "requestId": 780,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/2/quizzes",
+    "event": "completed",
+    "status": 200,
+    "bytes": 454,
+    "durationMs": 24
+  },
+  {
+    "at": "2026-12-11T17:10:52.682Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "released",
+    "stage": "response-held",
+    "clientClosed": false,
+    "durationMs": 1834
+  },
+  {
+    "at": "2026-12-11T17:10:52.683Z",
+    "requestId": 773,
+    "tag": "s09-03-account-observed-held",
+    "method": "GET",
+    "path": "/api/v1/classes/1/assignments",
+    "event": "completed",
+    "status": 200,
+    "bytes": 1468,
+    "durationMs": 1835
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-11T19:38:43.567155+07:00",
+  "frontend": 200,
+  "backendUnauth": 401,
+  "proxyUnauth": 401,
+  "viewerPid": 10380,
+  "viewerUrl": "http://127.0.0.1:15195/before01.html",
+  "legacyQuizId": 1,
+  "legacyAssignmentId": 1
+}

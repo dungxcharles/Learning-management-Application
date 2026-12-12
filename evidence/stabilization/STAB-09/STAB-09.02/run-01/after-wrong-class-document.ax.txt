@@ -1,0 +1,29 @@
+Browser tab: 3, Title: "S09 A Stream — LearnClass", URL: "http://localhost:15194/classes/1/documents?documentId=3".
+1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/documents?documentId=3
+	2 container root
+		3 container Sidebar navigation
+			4 link Description: LearnClass, Value: localhost:15194/classes
+			5 container Main navigation
+				6 link Description: Notifications, Value: localhost:15194/notifications
+				7 link Description: Classes, Value: localhost:15194/classes
+				8 link Description: Quizzes, Value: localhost:15194/quizzes
+				9 link Description: Assignments, Value: localhost:15194/assignments
+		10 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			11 text S09 LATE
+			12 text Student
+		13 container
+			14 button Go back
+			15 heading S09 A Stream, Value: 1
+				16 text S09 A Stream
+			17 button Leave Class
+			18 tab group
+				19 tab (selectable, settable, boolean) Stream, Value: 0
+				20 tab (selected, settable, boolean) Documents, Value: 1
+				21 tab (selectable, settable, boolean) Quizzes, Value: 0
+				22 tab (selectable, settable, boolean) Assignments, Value: 0
+			23 button Go back
+			24 heading Document unavailable, Value: 1
+				25 text Document unavailable
+			26 text This document is not available in this class.
+
+The focused UI element is 1 AXWebArea S09 A Stream — LearnClass, URL: localhost:15194/classes/1/documents?documentId=3

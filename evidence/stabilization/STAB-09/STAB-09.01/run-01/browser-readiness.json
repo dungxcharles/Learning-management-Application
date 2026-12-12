@@ -1,0 +1,16 @@
+{
+  "time": "2026-12-11T12:53:51.514Z",
+  "before": {
+    "loginSucceeded": true,
+    "account": "S09 TA",
+    "role": "Teacher",
+    "evidence": "qa-ready.ax.txt"
+  },
+  "after": {
+    "reloadAfterBackendRestart": true,
+    "account": "ST\nS09 TA\nTeacher",
+    "classesVisible": true,
+    "evidence": "qa-after-restart.ax.txt"
+  },
+  "note": "Readiness/role only; no Stream UI acceptance claimed in09.01"
+}

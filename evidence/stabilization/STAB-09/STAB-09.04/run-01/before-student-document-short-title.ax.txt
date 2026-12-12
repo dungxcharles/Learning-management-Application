@@ -1,0 +1,45 @@
+Browser tab: 4, Title: "S09 TIE Stream — LearnClass", URL: "http://localhost:15196/classes/5/documents?documentId=6".
+1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/documents?documentId=6
+	2 container root
+		3 container Sidebar navigation
+			4 container Main navigation
+				5 link Description: Notifications, Value: localhost:15196/notifications
+				6 link Description: Classes, Value: localhost:15196/classes
+				7 link Description: Quizzes, Value: localhost:15196/quizzes
+				8 link Description: Assignments, Value: localhost:15196/assignments
+		9 pop up button (collapsed) Description: Account menu, Secondary Actions: Expand
+			10 text S09 S1
+			11 text Student
+		12 container
+			13 button Go back
+			14 heading S09 TIE Stream, Value: 1
+				15 text S09 TIE Stream
+			16 button Leave Class
+			17 tab group
+				18 tab (selectable, settable, boolean) Stream, Value: 0
+				19 tab (selected, settable, boolean) Documents, Value: 1
+				20 tab (selectable, settable, boolean) Quizzes, Value: 0
+				21 tab (selectable, settable, boolean) Assignments, Value: 0
+			22 button Go back
+			23 heading S09 tie Document 1, Value: 1
+				24 text S09 tie Document 1
+			25 definition list
+				26 container File
+					27 text File
+				28 text s08-recheck.pdf
+				29 container Type
+					30 text Type
+				31 text PDF
+				32 container Size
+					33 text Size
+				34 container
+					35 text 1372  bytes
+				36 container Posted (GMT+7)
+					37 text Posted (GMT+7)
+				38 text 12/12/2026 00:04
+				39 container Description
+					40 text Description
+				41 text Synthetic equal-time fixture only
+			42 button Download
+
+The focused UI element is 1 AXWebArea S09 TIE Stream — LearnClass, URL: localhost:15196/classes/5/documents?documentId=6

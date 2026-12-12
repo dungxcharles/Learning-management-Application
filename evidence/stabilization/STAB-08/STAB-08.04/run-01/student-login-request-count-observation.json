@@ -1,0 +1,46 @@
+{
+  "time": "2026-12-10T10:50:18.277Z",
+  "requests": [
+    {
+      "at": "2026-12-10T10:49:14.676Z",
+      "requestId": 819,
+      "tag": "postcss-s1-quizzes-768-fail",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-10T10:49:14.962Z",
+      "requestId": 820,
+      "tag": "postcss-s1-quizzes-768-fail",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-10T10:49:14.980Z",
+      "requestId": 821,
+      "tag": "postcss-s1-quizzes-768-fail",
+      "method": "GET",
+      "path": "/api/v1/classes/2/quizzes",
+      "event": "received"
+    },
+    {
+      "at": "2026-12-10T10:49:14.981Z",
+      "requestId": 822,
+      "tag": "postcss-s1-quizzes-768-fail",
+      "method": "GET",
+      "path": "/api/v1/classes/1/quizzes",
+      "event": "received"
+    }
+  ],
+  "currentUrl": "http://localhost:15192/quizzes",
+  "check": {
+    "id": "postcss-s1-quizzes-768-INITIAL-REQUESTS",
+    "expected": 3,
+    "actual": 4,
+    "result": "Không đạt",
+    "time": "2026-12-10T10:49:15.349Z",
+    "sourcePhase": "after-css-fix"
+  }
+}

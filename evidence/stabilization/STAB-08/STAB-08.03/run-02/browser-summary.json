@@ -1,0 +1,25 @@
+{
+  "time": "2026-12-10T09:54:45.037Z",
+  "passed": 63,
+  "total": 63,
+  "requestMeasurementsPassed": 22,
+  "requestMeasurementsTotal": 22,
+  "roles": [
+    "TeacherA",
+    "TeacherB",
+    "Teacher7Classes",
+    "Student2Classes",
+    "Student0Classes",
+    "StudentQuizPermission",
+    "StudentAssignmentPermission"
+  ],
+  "classCounts": [
+    0,
+    2,
+    7
+  ],
+  "applicationSourceChanged": false,
+  "real403ForBothPages": true,
+  "previousReportsPreserved": true,
+  "fixturePreparedViaRealApi": true
+}

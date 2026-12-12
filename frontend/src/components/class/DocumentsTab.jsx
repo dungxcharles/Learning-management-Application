@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import DocumentLinkedView from './DocumentLinkedView.jsx'
 import { documentService } from '../../services/documentService.js'
 import AssetImage from '../AssetImage.jsx'
 import DocumentList from '../DocumentList.jsx'
@@ -24,6 +26,8 @@ function formatFileSize(bytes) {
  * Clean, flat document list with upload trigger and modal actions.
  */
 export default function DocumentsTab({ classId, isTeacher }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const documentId = searchParams.get('documentId')
   const { showToast } = useToast()
   const [documents, setDocuments] = useState([])
   const [loading, setLoading] = useState(true)
@@ -55,8 +59,8 @@ export default function DocumentsTab({ classId, isTeacher }) {
   }
 
   useEffect(() => {
-    loadDocs()
-  }, [classId])
+    if (documentId === null) loadDocs()
+  }, [classId, documentId])
 
   const openUploadModal = () => {
     setEditingDoc(null)
@@ -146,6 +150,12 @@ export default function DocumentsTab({ classId, isTeacher }) {
       setDeleteLoading(false)
     }
   }
+
+  if (documentId !== null) return <DocumentLinkedView key={`${classId}:${documentId}`} classId={classId} documentId={documentId} onBack={() => {
+    const next = new URLSearchParams(searchParams)
+    next.delete('documentId')
+    setSearchParams(next, { replace: true })
+  }} />
 
   return (
     <div>

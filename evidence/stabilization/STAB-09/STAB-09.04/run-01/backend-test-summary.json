@@ -1,0 +1,11 @@
+{
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "time": "2026-12-12T00:18:46.134175+07:00",
+  "exitCode": 0,
+  "db": "learnclass_stab09_suite_20261211",
+  "ephemeralFrameworkPasswordsRedacted": 1,
+  "sourceMatched": true
+}

@@ -26,3 +26,17 @@
 - Kiểm mới:frontend200,unauthbackend401;loginTeacherTA/StudentS1vàclasslistquaAPIproxyđều200,Teacher2lớp/Student1lớp. BrowsertrongchatđãloginTeacher,thấy4navNotifications/Classes/Quizzes/Assignmentsvà2lớp;giữtabClassesđểusertest. Logs/setup/runtime/ready/ảnhAX tronglogs/manual-stab07-20261210/ignored. Tệptàikhoảnthửchỉởlocalignored,khôngđưamậtkhẩu/JWTvàobáocáo.
 - Chưachạyfullsuite/buildmới/hồiquySTAB;đây làstartuprequest,khôngnghiệmthuGATEmới. Các trangglobal/Notificationscònlàtrangchờđúngphạmvi07;08chưa triểnkhai. UsercóthểtestProfile/navigation/lớpvànghiệpvụhiệnhành;giữmọifile/recordhọtạothêm,khôngresetDBcopy.
 - Bàn giao:CURRENTđãcậpnhậtruntimehiệnhành/điềukiệnchờ;giữserver/DB/tabchouser,khôngmởdesktop/FullAccess. Nextaction:chờtesttayvàchỉdẫntiếp,khôngtựlàm08.
+
+## 2026-12-10T10:26:43.381202+07:00 — Mở lại localhost5173 trên codex/stab08-global
+
+- Phạm vi: khởi chạy theo yêu cầu, không triển khai hoặc nghiệm thu STAB-08.04. Nhánh codex/stab08-global, HEAD348f35d.
+- Hiện trạng: frontend5173 đã có PID30972/đúng Vite của repo vàHTTP200, nhưng proxy API500 do backend tắt. DockerDesktop ban đầu tắt, đã bật bằng CLI; dùng lại learnclass-postgres đanghealthy trên5433. Không khởi động thêm frontend.
+- Đã bật backend8080/PID28056 bằng Java21, JAR của bản sao build đã kiểm;123 file backend/src/main vàPOM khớp repo. Database learnclass_stab02_20261207, file storage logs/stab-02-20261207/uploads giữ nguyên. Hibernate chỉvalidate, SQL init never, không seed/reset/migrate hay đổi dữ liệu.
+- Kiểm thực tế cuối: GET / và /login qua5173 trả200; GET /api/v1/users/me qua8080 vàproxy5173 trả401 đúng khi khôngJWT. Số hàng User/Class/Document/Assignment/Submission trước/sau không đổi; 25 file được tham chiếu đã xác minh tồn tại trước chạy. Backend khởi động chậm hơn35giây; giữ đúng PID và chờ, không chạy bản thứ hai.
+- Log/metadata runtime local giữ ở logs/localhost-5173-20261210/ (ignored; không đưa secret vào hồ sơ). Giữ app chạy cho người dùng. Không kiểm UI bằng browser hoặc chạy lại toàn bộ test trong lượt vận hành này; không chốt08.04, không commit/push.
+
+## STAB-09 hoàn tất — 2026-12-12T11:33:42.331823+07:00
+
+Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
+
+Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.

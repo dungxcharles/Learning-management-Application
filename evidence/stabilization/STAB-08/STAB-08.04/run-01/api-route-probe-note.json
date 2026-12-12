@@ -1,0 +1,6 @@
+{
+  "initialProbe": "GET /attempts/{id}/result",
+  "actual": 404,
+  "existingContract": "GET /attempts/{id}, QuizAttemptController line67 and quizService.getAttemptResult",
+  "resolution": "Preserved original requests/source and38 passing checks; resumed remaining checks using the existing endpoint. No application source or product expectation changed."
+}

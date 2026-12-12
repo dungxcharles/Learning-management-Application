@@ -1,0 +1,206 @@
+{
+  "requests": [
+    {
+      "time": "2026-12-11T19:52:33.344060+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:52:33.471361+07:00",
+      "method": "POST",
+      "path": "/auth/login",
+      "account": null,
+      "status": 200,
+      "body": null
+    },
+    {
+      "time": "2026-12-11T19:52:33.661394+07:00",
+      "method": "GET",
+      "path": "/quizzes/2",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S09 new Quiz edited",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T12:49:57.413934Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:52:33.620661300Z",
+        "createdAt": "2026-12-09T12:49:55.088561Z",
+        "publishedAt": "2026-12-11T12:49:56.193346Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.728767+07:00",
+      "method": "GET",
+      "path": "/quizzes/2",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S09 new Quiz edited",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T12:49:57.413934Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": "NOT_STARTED",
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:52:33.691105Z",
+        "createdAt": "2026-12-09T12:49:55.088561Z",
+        "publishedAt": "2026-12-11T12:49:56.193346Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.771759+07:00",
+      "method": "GET",
+      "path": "/quizzes/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Quiz",
+        "description": null,
+        "status": "PUBLISHED",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "timeLimit": 30,
+        "shuffleQuestions": false,
+        "shuffleOptions": false,
+        "questionCount": 1,
+        "attemptCount": 0,
+        "isLocked": false,
+        "studentStatus": null,
+        "attemptId": null,
+        "score": null,
+        "effectiveEndTime": null,
+        "serverTime": "2026-12-11T12:52:33.757507800Z",
+        "createdAt": "2026-12-09T12:38:42.027341Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.817518+07:00",
+      "method": "GET",
+      "path": "/assignments/2",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S09 new Assignment edited",
+        "instructions": "Edited work",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T12:49:58.636689Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T12:49:55.088561Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T12:52:33.802059500Z",
+        "publishedAt": "2026-12-11T12:49:57.486350Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.872174+07:00",
+      "method": "GET",
+      "path": "/assignments/2",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 2,
+        "classId": 1,
+        "title": "S09 new Assignment edited",
+        "instructions": "Edited work",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-14T12:49:58.636689Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T12:49:55.088561Z",
+        "studentStatus": "SUBMITTED",
+        "ownSubmission": {
+          "id": 1,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-11T12:49:58.756844Z",
+          "score": null,
+          "feedback": null,
+          "gradedAt": null
+        },
+        "serverTime": "2026-12-11T12:52:33.865993700Z",
+        "publishedAt": "2026-12-11T12:49:57.486350Z"
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.903810+07:00",
+      "method": "GET",
+      "path": "/assignments/1",
+      "account": "ta",
+      "status": 200,
+      "body": {
+        "id": 1,
+        "classId": 1,
+        "title": "S09 legacy old Draft Assignment",
+        "instructions": "Read and submit a synthetic PDF",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-13T12:38:42.027341Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-09T12:38:42.027341Z",
+        "studentStatus": null,
+        "ownSubmission": null,
+        "serverTime": "2026-12-11T12:52:33.897434700Z",
+        "publishedAt": null
+      }
+    },
+    {
+      "time": "2026-12-11T19:52:33.984384+07:00",
+      "method": "GET",
+      "path": "/assignments/4",
+      "account": "s1",
+      "status": 200,
+      "body": {
+        "id": 4,
+        "classId": 1,
+        "title": "S09 short Deadline grade immutability",
+        "instructions": "Synthetic PDF before short Deadline",
+        "status": "PUBLISHED",
+        "deadline": "2026-12-11T12:51:43.101270Z",
+        "attachmentOriginalName": null,
+        "attachmentSize": null,
+        "createdAt": "2026-12-11T12:51:18.147709Z",
+        "studentStatus": "GRADED",
+        "ownSubmission": {
+          "id": 2,
+          "originalFileName": "s08-recheck.pdf",
+          "submittedAt": "2026-12-11T12:51:18.239339Z",
+          "score": 8.0,
+          "feedback": "S09 score 8",
+          "gradedAt": "2026-12-11T12:51:43.509093Z"
+        },
+        "serverTime": "2026-12-11T12:52:33.969243900Z",
+        "publishedAt": "2026-12-11T12:51:18.198413Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "time": "2026-12-10T11:10:00.111Z",
+  "rejectedPhoto": "postcss-ta-quizzes-768-error.jpg",
+  "rejection": "Screenshot shows transient Loading, not accepted as visual proof. Original preserved.",
+  "replacementPhoto": "verified-after-css-768.jpg",
+  "portChange": "Supplemental frontend15193 uses same source/backend/DB/TeacherA/classB/viewport768x840; direct15192 unchanged.",
+  "metrics": {
+    "labelClient": 613,
+    "labelScroll": 613,
+    "labelText": "BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB",
+    "rootClient": 753,
+    "rootScroll": 753,
+    "width": 768
+  },
+  "addedToBrowserCaseCount": false,
+  "purpose": "Supplement photo verification of existing accepted case",
+  "initialGetPaths": [
+    "/api/v1/classes",
+    "/api/v1/classes/2/quizzes",
+    "/api/v1/classes/1/quizzes"
+  ],
+  "retryGetPaths": [
+    "/api/v1/classes/2/quizzes"
+  ],
+  "retryClearedAlert": true,
+  "countScope": "Received event only; backend-response/completed are stages of the same request"
+}

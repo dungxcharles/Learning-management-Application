@@ -1,0 +1,8 @@
+{
+  "time": "2026-12-11T23:47:39.073750+07:00",
+  "deletedOnlyNewQaDocId": 4,
+  "originalFilesPreserved": true,
+  "fileCountAfter": 5,
+  "fixturePdfBackupSha256": "77e7e964e7b2cc62c66821e63c560ae05e12c466c4e689f157cdf6acce21e057",
+  "probeNote": "First cleanup probe assumed204; unchanged DocumentController returns200. Original successful DELETE200 retained; readback only, no repeat deletion."
+}

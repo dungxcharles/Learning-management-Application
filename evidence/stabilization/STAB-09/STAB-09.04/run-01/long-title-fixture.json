@@ -1,0 +1,43 @@
+{
+  "time": "2026-12-12T00:24:33.028421+07:00",
+  "before": {
+    "id": 6,
+    "classId": 5,
+    "title": "S09 tie Document 1",
+    "description": "Synthetic equal-time fixture only",
+    "originalFileName": "s08-recheck.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1372,
+    "createdAt": "2026-12-11T17:04:00.123456Z",
+    "updatedAt": "2026-12-11T17:03:49.516738Z"
+  },
+  "long": {
+    "id": 6,
+    "classId": 5,
+    "title": "S09long_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "description": "Synthetic equal-time fixture only",
+    "originalFileName": "s08-recheck.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1372,
+    "createdAt": "2026-12-11T17:04:00.123456Z",
+    "updatedAt": "2026-12-11T17:24:33.019094200Z"
+  },
+  "length": 180,
+  "onlyNewQaDocument6Modified": true,
+  "createdAtAndFilePreserved": true,
+  "restoredAt": "2026-12-12T00:26:45.345411+07:00",
+  "restored": {
+    "id": 6,
+    "classId": 5,
+    "title": "S09 tie Document 1",
+    "description": "Synthetic equal-time fixture only",
+    "originalFileName": "s08-recheck.pdf",
+    "fileType": "PDF",
+    "contentType": "application/pdf",
+    "fileSize": 1372,
+    "createdAt": "2026-12-11T17:04:00.123456Z",
+    "updatedAt": "2026-12-11T17:26:45.334962700Z"
+  }
+}
