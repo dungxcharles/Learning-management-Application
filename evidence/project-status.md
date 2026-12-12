@@ -86,3 +86,11 @@ Trạng thái tại mốc này:nhánh đã tạo,chuẩn bịstage/commit/push. 
 Git staged whitespace check phát hiện khoảng trắng/CRCRLF vốn có trong log/AX/XML gốc và một dòng trống EOF ởhelper legacy. Giữ nguyên byte mọi bằng chứng; thêm .gitattributes chỉ cho ba thư mục evidence mới để không chuẩn hóa newline hoặc áp formatting lên raw capture. Source và tài liệu ngoài phạm vi đó giữ check whitespace bình thường. Helper legacy chỉ bỏ dòng trống EOF,không đổi hành vi.
 
 Đã chạy lại88/88frontend vàbuild sau formatting;hash mọi asset production khớp đúng bản cuối09.04. Backend/source khác và7Word giữ nguyên. [Log và hash đóng gói](stabilization/STAB-09/git-handoff-20261212/packaging-checks.json). Các kết quả09.04 trước đó giữ lịch sử nguyên bản;không sửa các hash đã gửi.
+
+### Push GitLab đã xác minh — 2026-12-12T13:53:04.206283+07:00
+
+Đã commit gói hoàn tất08/09 tại `42b389d864d9f72ef280e463b81d6dfd64ffd228` rồi push tạo nhánh `codex/stab09-complete` với upstreamorigin cùng tên. `git ls-remote --heads origin refs/heads/codex/stab09-complete` trả đúngSHA trên;local/remote0/0 vàworkingtree sạch saupush triểnkhai. [Bản ghi kiểm push](stabilization/STAB-09/git-handoff-20261212/push-validation.json).
+
+Gói854file20.76MiB;7Word khớp validation đã kiểm91trang theo từnglượt. Staged secret scanPASS vàraw evidence index khớp byteworkingtree. Source ứng dụng giữ bản đã nghiệmthu09.04,ngoại trừ bỏdòngtrốngEOFhelperlegacy;88/88frontend/build kiểm lại vàproductionartifact giống hệt. Backend testgốc308/308;hồi quy09.04 có9/9Publish,73/73browser,36/36readback,88/88frontend/build.
+
+STAB09 hoàn tất4/4GATE vàAC-STAB-11;toànđợt41/59GATE,13/20AC. ChưaSTAB10;khôngmerge/forcepush. Tài khoản thử/server/DB/uploads củauser giữ nguyên. Commit bàn giao tiếp theo chỉ ghi CURRENT,nhật ký này vàpush-validation,đượcpush cùngnhánh;HEADcuối xác minh lại saupush.
