@@ -1,0 +1,90 @@
+{
+  "generatedAt": "2026-12-20T23:52:18+07:00",
+  "step": "STAB-11.02",
+  "gates": [
+    "GATE-STAB-11-02",
+    "GATE-STAB-11-03"
+  ],
+  "branch": "codex/stab09-complete",
+  "baseHead": "a060f32",
+  "backendUnchanged": true,
+  "packageDependenciesUnchanged": true,
+  "notificationBellKeptForStab1103": true,
+  "stab1101ArtifactsUnchanged": true,
+  "zeroHexColorsInNotificationsCss": true,
+  "zeroMockDbInNotificationService": true,
+  "secretScan": "PASS",
+  "secretScanFilesChecked": [
+    "logs/stab11-02/backend-18101.out.log",
+    "logs/stab11-02/backend-18101.err.log",
+    "logs/stab11-02/before-preview-requests.log",
+    "logs/stab11-02/after-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/after-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/api-db-readback.json",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/before-environment.json",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/before-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/browser-verification.json",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/frontend-tests-build.txt",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/frontend-tests-summary.json",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/source-diff.patch",
+    "evidence/stabilization/STAB-11/STAB-11.02/run-01/test-plan.json"
+  ],
+  "stab1102ModifiedFiles": [
+    {
+      "path": "frontend/src/services/notificationData.js",
+      "sha256": "462b7a2735521684eba74049fca3037ab187fde5f5068c4e16d616086ebb2837"
+    },
+    {
+      "path": "frontend/src/services/notificationService.js",
+      "sha256": "d3a4567d0e956b1db446376994a0467bf0f84818791a69e7c534cd35f3ae82a8"
+    },
+    {
+      "path": "frontend/src/pages/NotificationsPage.jsx",
+      "sha256": "9947770a27ce5f655237f982505c6382122c9b2bade9ad18f0b4f0b5b7ea6389"
+    },
+    {
+      "path": "frontend/src/styles/notifications.css",
+      "sha256": "3c666966cea43d86a446ec6251c4ca3cc65a0e5ea56de559c400ed998adb63f0"
+    },
+    {
+      "path": "frontend/test/notificationData.test.js",
+      "sha256": "fb6752f04b4a6af828ea8a901f3c37c8f06558a229ca56708e068f0d868da9ec"
+    }
+  ],
+  "allStab11FrontendFiles": [
+    {
+      "path": "frontend/src/services/notificationData.js",
+      "sha256": "462b7a2735521684eba74049fca3037ab187fde5f5068c4e16d616086ebb2837"
+    },
+    {
+      "path": "frontend/src/services/notificationService.js",
+      "sha256": "d3a4567d0e956b1db446376994a0467bf0f84818791a69e7c534cd35f3ae82a8"
+    },
+    {
+      "path": "frontend/src/pages/NotificationsPage.jsx",
+      "sha256": "9947770a27ce5f655237f982505c6382122c9b2bade9ad18f0b4f0b5b7ea6389"
+    },
+    {
+      "path": "frontend/src/styles/notifications.css",
+      "sha256": "3c666966cea43d86a446ec6251c4ca3cc65a0e5ea56de559c400ed998adb63f0"
+    },
+    {
+      "path": "frontend/test/notificationData.test.js",
+      "sha256": "fb6752f04b4a6af828ea8a901f3c37c8f06558a229ca56708e068f0d868da9ec"
+    },
+    {
+      "path": "frontend/src/routes.jsx",
+      "sha256": "4b2fbed34dab4c394b1af31f1db3fd543b6472669836947326178ece3a50e29d"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+    }
+  ],
+  "productionBundle": {
+    "jsFile": "index-CMZSmBKU.js",
+    "jsSha256": "2a3230905988db628958be3f15a19c881f2d26b8089c880a1b46620aa74d113f",
+    "cssFile": "index-CEnD0bjt.css",
+    "cssSha256": "5bf3bb7fee7f9affe9d970ee0724afecdf9b0bf5fd7fe0f05b8babf14507dfe7"
+  }
+}

@@ -1,0 +1,2026 @@
+diff --git a/frontend/package.json b/frontend/package.json
+index e4b8fdf..098c439 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -9,6 +9,7 @@
+     "test:auth": "node --test test/authErrorHandling.test.js",
+     "test:overview": "node --test test/overviewData.test.js",
+     "test:stream": "node --test test/streamData.test.js",
++    "test:notifications": "node --test test/notificationData.test.js",
+     "test:documents": "node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js",
+     "test:quiz": "node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js test/quizEditPolicy.test.js",
+     "test:progress": "node --test test/assignmentProgress.test.js test/quizProgress.test.js",
+diff --git a/frontend/src/pages/NotificationsPage.jsx b/frontend/src/pages/NotificationsPage.jsx
+new file mode 100644
+index 0000000..5206479
+--- /dev/null
++++ b/frontend/src/pages/NotificationsPage.jsx
+@@ -0,0 +1,434 @@
++import { useEffect, useRef, useState } from 'react'
++import { useNavigate } from 'react-router-dom'
++import { authService } from '../services/authService.js'
++import { notificationService } from '../services/notificationService.js'
++import {
++  applyMarkReadResult,
++  buildNotificationAriaLabel,
++  executeNotificationOpenFlow,
++  isAbortError,
++  mapNotificationActionError,
++  markNotificationUnavailable,
++  mergeNotificationPages,
++} from '../services/notificationData.js'
++import { formatDateTimeGmt7 } from '../utils/dateTime.js'
++import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
++import AssetImage from '../components/AssetImage.jsx'
++import EmptyState from '../components/EmptyState.jsx'
++import Loading from '../components/Loading.jsx'
++import PageHeader from '../components/PageHeader.jsx'
++import PagePanel from '../components/PagePanel.jsx'
++import '../styles/notifications.css'
++
++const PAGE_LIMIT = 20
++
++function buildSessionScope(user) {
++  return `${user?.id ?? ''}:${user?.role ?? ''}:${localStorage.getItem('jwt') || ''}`
++}
++
++function getCurrentScope() {
++  return buildSessionScope(authService.getCurrentUser())
++}
++
++/**
++ * NotificationsPage — STAB-11.01..11.02
++ * Connects directly to real STAB-10 APIs with strict session isolation and
++ * contract-compliant PATCH /read -> GET /target interaction.
++ */
++export default function NotificationsPage() {
++  useDocumentTitle('Notifications')
++  const navigate = useNavigate()
++
++  const [user, setUser] = useState(() => authService.getCurrentUser())
++  const scope = buildSessionScope(user)
++
++  const [state, setState] = useState(null)
++  const [retryTick, setRetryTick] = useState(0)
++  const [loadingMore, setLoadingMore] = useState(false)
++  const [loadMoreError, setLoadMoreError] = useState(null)
++  const [openingId, setOpeningId] = useState(null)
++  const [actionFeedback, setActionFeedback] = useState(null)
++
++  const generationRef = useRef(0)
++  const loadMoreControllerRef = useRef(null)
++  const actionControllerRef = useRef(null)
++
++  useEffect(() => authService.subscribe(setUser), [])
++
++  useEffect(() => {
++    const controller = new AbortController()
++    const version = ++generationRef.current
++
++    if (loadMoreControllerRef.current) {
++      loadMoreControllerRef.current.abort()
++      loadMoreControllerRef.current = null
++    }
++    if (actionControllerRef.current) {
++      actionControllerRef.current.abort()
++      actionControllerRef.current = null
++    }
++
++    setLoadingMore(false)
++    setLoadMoreError(null)
++    setOpeningId(null)
++    setActionFeedback(null)
++    setState({ scope, loading: true, error: null, data: null })
++
++    notificationService
++      .listNotifications({ limit: PAGE_LIMIT, signal: controller.signal })
++      .then((data) => {
++        if (controller.signal.aborted || version !== generationRef.current || getCurrentScope() !== scope) {
++          return
++        }
++        setState({ scope, loading: false, error: null, data })
++      })
++      .catch((error) => {
++        if (
++          controller.signal.aborted ||
++          isAbortError(error) ||
++          version !== generationRef.current ||
++          getCurrentScope() !== scope
++        ) {
++          return
++        }
++        const mapped = mapNotificationActionError(error, 'list')
++        setState({
++          scope,
++          loading: false,
++          error: mapped.message,
++          data: null,
++        })
++      })
++
++    return () => {
++      controller.abort()
++      if (loadMoreControllerRef.current) {
++        loadMoreControllerRef.current.abort()
++        loadMoreControllerRef.current = null
++      }
++      if (actionControllerRef.current) {
++        actionControllerRef.current.abort()
++        actionControllerRef.current = null
++      }
++    }
++  }, [scope, retryTick])
++
++  const current = state?.scope === scope ? state : null
++  const isLoading = !current || current.loading
++  const data = current?.data || null
++  const items = data?.items || []
++  const unreadCount = data?.unreadCount ?? 0
++  const nextCursor = data?.nextCursor || null
++  const visibleFeedback = actionFeedback?.scope === scope ? actionFeedback : null
++
++  const handleOpenNotification = async (item) => {
++    if (openingId !== null) return
++
++    if (actionControllerRef.current) {
++      actionControllerRef.current.abort()
++    }
++    const controller = new AbortController()
++    actionControllerRef.current = controller
++    const version = generationRef.current
++    const isStale = () =>
++      controller.signal.aborted ||
++      version !== generationRef.current ||
++      getCurrentScope() !== scope
++
++    setOpeningId(item.id)
++    setActionFeedback(null)
++
++    try {
++      const outcome = await executeNotificationOpenFlow({
++        item,
++        markAsRead: (id) => notificationService.markAsRead(id, { signal: controller.signal }),
++        resolveTarget: (id) => notificationService.resolveTarget(id, { signal: controller.signal }),
++        onReadSaved: (readResult) => {
++          setState((prev) => {
++            if (!prev || prev.scope !== scope || !prev.data) return prev
++            return {
++              ...prev,
++              data: applyMarkReadResult(prev.data, readResult),
++            }
++          })
++        },
++        isStale,
++      })
++
++      if (isStale() || outcome.status === 'STALE') {
++        return
++      }
++
++      if (outcome.status === 'NAVIGATE') {
++        navigate(outcome.targetPath)
++        return
++      }
++
++      if (outcome.status === 'READ_ERROR') {
++        setActionFeedback({
++          scope,
++          tone: 'error',
++          message: outcome.error.message,
++          retryItem: outcome.error.retryable ? item : null,
++        })
++        if (outcome.error.markUnavailable) {
++          setState((prev) => {
++            if (!prev || prev.scope !== scope || !prev.data) return prev
++            return {
++              ...prev,
++              data: markNotificationUnavailable(prev.data, item.id),
++            }
++          })
++        }
++        return
++      }
++
++      if (outcome.status === 'TARGET_ERROR') {
++        if (outcome.error.markUnavailable) {
++          setState((prev) => {
++            if (!prev || prev.scope !== scope || !prev.data) return prev
++            return {
++              ...prev,
++              data: markNotificationUnavailable(prev.data, item.id),
++            }
++          })
++        }
++        setActionFeedback({
++          scope,
++          tone: outcome.error.markUnavailable ? 'warning' : 'error',
++          message: outcome.error.message,
++          retryItem: outcome.error.retryable ? { ...item, read: true } : null,
++        })
++      }
++    } finally {
++      if (actionControllerRef.current === controller) {
++        actionControllerRef.current = null
++      }
++      if (!isStale()) {
++        setOpeningId(null)
++      }
++    }
++  }
++
++  const handleLoadMore = async () => {
++    if (!nextCursor || loadingMore) return
++    const controller = new AbortController()
++    loadMoreControllerRef.current = controller
++    const version = generationRef.current
++
++    setLoadingMore(true)
++    setLoadMoreError(null)
++
++    try {
++      const nextPage = await notificationService.listNotifications({
++        limit: PAGE_LIMIT,
++        cursor: nextCursor,
++        signal: controller.signal,
++      })
++      if (controller.signal.aborted || version !== generationRef.current || getCurrentScope() !== scope) {
++        return
++      }
++      setState((prev) => {
++        if (!prev || prev.scope !== scope || !prev.data) return prev
++        return {
++          ...prev,
++          data: {
++            items: mergeNotificationPages(prev.data.items, nextPage.items),
++            unreadCount: nextPage.unreadCount,
++            nextCursor: nextPage.nextCursor,
++            serverTime: nextPage.serverTime,
++          },
++        }
++      })
++    } catch (error) {
++      if (
++        controller.signal.aborted ||
++        isAbortError(error) ||
++        version !== generationRef.current ||
++        getCurrentScope() !== scope
++      ) {
++        return
++      }
++      setLoadMoreError('Unable to load more notifications. Please try again.')
++    } finally {
++      if (loadMoreControllerRef.current === controller) {
++        loadMoreControllerRef.current = null
++      }
++      if (!controller.signal.aborted && version === generationRef.current && getCurrentScope() === scope) {
++        setLoadingMore(false)
++      }
++    }
++  }
++
++  const headerActions =
++    !isLoading && !current?.error && data && user?.role === 'STUDENT' ? (
++      <span
++        className={`notifications-unread-pill ${unreadCount > 0 ? 'notifications-unread-pill--active' : ''}`}
++        aria-live="polite"
++      >
++        {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
++      </span>
++    ) : null
++
++  return (
++    <PagePanel>
++      <PageHeader
++        title="Notifications"
++        subtitle={
++          user?.role === 'TEACHER'
++            ? 'Your notification inbox.'
++            : 'Updates from your enrolled classes and graded assignments.'
++        }
++        actions={headerActions}
++      />
++
++      {visibleFeedback && (
++        <div
++          className={`notifications-feedback notifications-feedback--${visibleFeedback.tone}`}
++          role="alert"
++        >
++          <p>{visibleFeedback.message}</p>
++          <div className="notifications-feedback-actions">
++            {visibleFeedback.retryItem && (
++              <button
++                type="button"
++                className="btn btn-secondary"
++                disabled={openingId !== null}
++                onClick={() => handleOpenNotification(visibleFeedback.retryItem)}
++              >
++                Retry
++              </button>
++            )}
++            <button
++              type="button"
++              className="btn btn-secondary"
++              onClick={() => setActionFeedback(null)}
++            >
++              Dismiss
++            </button>
++          </div>
++        </div>
++      )}
++
++      {isLoading && (
++        <div role="status">
++          <Loading label="Loading notifications..." />
++        </div>
++      )}
++
++      {!isLoading && current?.error && (
++        <div className="notifications-error" role="alert">
++          <p>{current.error}</p>
++          <button
++            type="button"
++            className="btn btn-secondary"
++            onClick={() => setRetryTick((tick) => tick + 1)}
++          >
++            Retry
++          </button>
++        </div>
++      )}
++
++      {!isLoading && !current?.error && data && items.length === 0 && (
++        <EmptyState
++          slot="empty-stream"
++          message="No notifications yet."
++        />
++      )}
++
++      {!isLoading && !current?.error && data && items.length > 0 && (
++        <>
++          <ul className="notifications-list" aria-label="Notifications list">
++            {items.map((item) => {
++              const isOpening = openingId === item.id
++              return (
++                <li
++                  key={item.id}
++                  className="notification-list-item"
++                  data-notification-id={item.id}
++                  data-notification-type={item.type}
++                  data-read-state={item.read ? 'read' : 'unread'}
++                  data-target-state={item.targetState}
++                >
++                  <button
++                    type="button"
++                    className={`notification-card notification-card-button ${item.read ? '' : 'notification-card--unread'} ${item.unavailable ? 'notification-card--unavailable' : ''}`}
++                    aria-label={buildNotificationAriaLabel(item)}
++                    aria-busy={isOpening || undefined}
++                    disabled={openingId !== null}
++                    onClick={() => handleOpenNotification(item)}
++                  >
++                    <div className="notification-leading">
++                      <span
++                        className={`notification-dot ${item.read ? '' : 'notification-dot--unread'}`}
++                        aria-hidden="true"
++                      />
++                      <span className="notification-icon-wrap" aria-hidden="true">
++                        <AssetImage slot={item.asset} width={20} height={20} alt="" />
++                      </span>
++                    </div>
++
++                    <div className="notification-body">
++                      <div className="notification-top-row">
++                        <div className="notification-badges">
++                          <span className={`notification-type-badge notification-type-badge--${item.variant}`}>
++                            {item.badge}
++                          </span>
++                          <span
++                            className={`notification-read-state ${item.read ? '' : 'notification-read-state--unread'}`}
++                          >
++                            {item.read ? 'Read' : 'Unread'}
++                          </span>
++                        </div>
++                        <time className="notification-time" dateTime={item.occurredAt}>
++                          {formatDateTimeGmt7(item.occurredAt)} GMT+7
++                        </time>
++                      </div>
++
++                      <h2 className={`notification-title ${item.unavailable ? 'notification-title--unavailable' : ''}`}>
++                        {item.title}
++                      </h2>
++
++                      <div className="notification-meta-row">
++                        <span className="notification-summary">{item.summary}</span>
++                        {item.className && (
++                          <span className="notification-class-name">Class: {item.className}</span>
++                        )}
++                        {item.scoreText && (
++                          <span className="notification-score-chip">{item.scoreText}</span>
++                        )}
++                        <span className="notification-action-cue" aria-hidden="true">
++                          {isOpening ? 'Opening...' : item.unavailable ? 'Unavailable' : 'Open'}
++                        </span>
++                      </div>
++                    </div>
++                  </button>
++                </li>
++              )
++            })}
++          </ul>
++
++          {(nextCursor || loadMoreError) && (
++            <div className="notifications-footer">
++              {loadMoreError && (
++                <div className="notifications-error" role="alert">
++                  <p>{loadMoreError}</p>
++                </div>
++              )}
++              {nextCursor && (
++                <button
++                  type="button"
++                  className="btn btn-secondary"
++                  disabled={loadingMore}
++                  onClick={handleLoadMore}
++                >
++                  {loadingMore ? 'Loading more...' : 'Load more'}
++                </button>
++              )}
++            </div>
++          )}
++        </>
++      )}
++    </PagePanel>
++  )
++}
+diff --git a/frontend/src/routes.jsx b/frontend/src/routes.jsx
+index cf6e5d7..e3dbd37 100644
+--- a/frontend/src/routes.jsx
++++ b/frontend/src/routes.jsx
+@@ -9,7 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
+ import ProfilePage from './pages/ProfilePage.jsx'
+ import ClassListPage from './pages/ClassListPage.jsx'
+ import ClassDetailPage from './pages/ClassDetailPage.jsx'
+-import PendingFeaturePage from './pages/PendingFeaturePage.jsx'
++import NotificationsPage from './pages/NotificationsPage.jsx'
+ import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
+ import OverviewAssignmentsPage from './pages/OverviewAssignmentsPage.jsx'
+ import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
+@@ -73,7 +73,7 @@ export default function AppRoutes() {
+         <Route path="/classes" element={<ClassListPage />} />
+         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
+         <Route path="/documents" element={<Navigate to="/classes" replace />} />
+-        <Route path="/notifications" element={<PendingFeaturePage title="Notifications" />} />
++        <Route path="/notifications" element={<NotificationsPage />} />
+         <Route path="/quizzes" element={<OverviewQuizzesPage />} />
+         <Route path="/assignments" element={<OverviewAssignmentsPage />} />
+         <Route path="/results" element={<Navigate to="/classes" replace />} />
+diff --git a/frontend/src/services/notificationData.js b/frontend/src/services/notificationData.js
+new file mode 100644
+index 0000000..525bd49
+--- /dev/null
++++ b/frontend/src/services/notificationData.js
+@@ -0,0 +1,442 @@
++/**
++ * Pure notification data normalization, score formatting, masking, and safe target routing
++ * aligned 1:1 with STAB-06.02 / STAB-10 backend contract.
++ */
++
++export const NOTIFICATION_TYPES = Object.freeze([
++  'DOCUMENT_UPLOADED',
++  'QUIZ_PUBLISHED',
++  'ASSIGNMENT_PUBLISHED',
++  'ASSIGNMENT_GRADED',
++  'ASSIGNMENT_GRADE_UPDATED',
++])
++
++export const NOTIFICATION_TARGET_KINDS = Object.freeze([
++  'DOCUMENT',
++  'QUIZ',
++  'ASSIGNMENT',
++])
++
++export const NOTIFICATION_TARGET_STATES = Object.freeze([
++  'AVAILABLE',
++  'UNAVAILABLE',
++])
++
++export const UNAVAILABLE_TITLE = 'Content unavailable'
++
++export const NOTIFICATION_TYPE_META = Object.freeze({
++  DOCUMENT_UPLOADED: {
++    badge: 'Document',
++    summary: 'New document uploaded',
++    variant: 'info',
++    asset: 'nav-documents',
++  },
++  QUIZ_PUBLISHED: {
++    badge: 'Quiz',
++    summary: 'New quiz published',
++    variant: 'warning',
++    asset: 'nav-quizzes',
++  },
++  ASSIGNMENT_PUBLISHED: {
++    badge: 'Assignment',
++    summary: 'New assignment published',
++    variant: 'accent',
++    asset: 'nav-assignments',
++  },
++  ASSIGNMENT_GRADED: {
++    badge: 'Graded',
++    summary: 'Assignment graded',
++    variant: 'success',
++    asset: 'ui-check-circle',
++  },
++  ASSIGNMENT_GRADE_UPDATED: {
++    badge: 'Grade Updated',
++    summary: 'Assignment grade updated',
++    variant: 'success',
++    asset: 'ui-edit',
++  },
++})
++
++const TARGET_ROUTE_SEGMENT = Object.freeze({
++  DOCUMENT: { segment: 'documents', param: 'documentId' },
++  QUIZ: { segment: 'quizzes', param: 'quizId' },
++  ASSIGNMENT: { segment: 'assignments', param: 'assignmentId' },
++})
++
++function parsePositiveId(value) {
++  if (typeof value === 'number') {
++    if (!Number.isSafeInteger(value) || value <= 0) return null
++    return String(value)
++  }
++  if (typeof value === 'string') {
++    const trimmed = value.trim()
++    if (!/^[1-9]\d*$/.test(trimmed)) return null
++    return trimmed
++  }
++  return null
++}
++
++function parseOptionalScore(value) {
++  if (value === null || value === undefined || value === '') return null
++  if (typeof value === 'boolean') return null
++  const num = Number(value)
++  if (!Number.isFinite(num) || num < 0 || num > 10) return null
++  return num
++}
++
++/**
++ * Formats a score strictly distinguishing 0 from null/undefined.
++ * Example: 0 -> "0/10", 8.00 -> "8/10", 7.50 -> "7.5/10", null -> null.
++ */
++export function formatScoreValue(value) {
++  const num = parseOptionalScore(value)
++  if (num === null) return null
++  const compact = num.toFixed(2).replace(/\.?0+$/, '')
++  return `${compact}/10`
++}
++
++/**
++ * Builds an internal class target route strictly from server-validated enum kind and positive IDs.
++ * Never accepts arbitrary redirect URLs.
++ */
++export function buildNotificationTargetPath(target) {
++  if (!target || typeof target !== 'object') return null
++  const mapping = TARGET_ROUTE_SEGMENT[target.kind]
++  if (!mapping) return null
++  const classId = parsePositiveId(target.classId)
++  const resourceId = parsePositiveId(target.resourceId)
++  if (!classId || !resourceId) return null
++  return `/classes/${classId}/${mapping.segment}?${mapping.param}=${resourceId}`
++}
++
++export function normalizeNotificationItem(raw) {
++  if (!raw || typeof raw !== 'object') {
++    throw new Error('Invalid notification item payload')
++  }
++  const idStr = parsePositiveId(raw.id)
++  if (!idStr) {
++    throw new Error('Invalid notification id')
++  }
++  if (!NOTIFICATION_TYPES.includes(raw.type)) {
++    throw new Error(`Unsupported notification type: ${raw.type}`)
++  }
++  if (!NOTIFICATION_TARGET_STATES.includes(raw.targetState)) {
++    throw new Error(`Unsupported notification targetState: ${raw.targetState}`)
++  }
++  if (typeof raw.occurredAt !== 'string' || !Number.isFinite(Date.parse(raw.occurredAt))) {
++    throw new Error('Invalid notification occurredAt timestamp')
++  }
++
++  const meta = NOTIFICATION_TYPE_META[raw.type]
++  const readAt = typeof raw.readAt === 'string' && raw.readAt ? raw.readAt : null
++  const read = Boolean(raw.read === true || readAt !== null)
++  const unavailable = raw.targetState === 'UNAVAILABLE'
++
++  if (unavailable) {
++    return {
++      id: Number(idStr),
++      type: raw.type,
++      badge: meta.badge,
++      summary: meta.summary,
++      variant: meta.variant,
++      asset: meta.asset,
++      occurredAt: raw.occurredAt,
++      readAt,
++      read,
++      targetState: 'UNAVAILABLE',
++      unavailable: true,
++      title: UNAVAILABLE_TITLE,
++      className: null,
++      target: null,
++      targetPath: null,
++      scoreBefore: null,
++      scoreAfter: null,
++      scoreText: null,
++    }
++  }
++
++  const title = typeof raw.title === 'string' && raw.title.trim() ? raw.title.trim() : 'Untitled'
++  const className = typeof raw.className === 'string' && raw.className.trim() ? raw.className.trim() : null
++  const targetPath = buildNotificationTargetPath(raw.target)
++  const target = targetPath
++    ? {
++        kind: raw.target.kind,
++        classId: Number(parsePositiveId(raw.target.classId)),
++        resourceId: Number(parsePositiveId(raw.target.resourceId)),
++      }
++    : null
++
++  let scoreBefore = null
++  let scoreAfter = null
++  let scoreText = null
++
++  if (raw.type === 'ASSIGNMENT_GRADED') {
++    scoreAfter = parseOptionalScore(raw.scoreAfter)
++    if (scoreAfter !== null) {
++      scoreText = `Score: ${formatScoreValue(scoreAfter)}`
++    }
++  } else if (raw.type === 'ASSIGNMENT_GRADE_UPDATED') {
++    scoreBefore = parseOptionalScore(raw.scoreBefore)
++    scoreAfter = parseOptionalScore(raw.scoreAfter)
++    if (scoreBefore !== null && scoreAfter !== null) {
++      scoreText = `Score updated: ${formatScoreValue(scoreBefore)} → ${formatScoreValue(scoreAfter)}`
++    }
++  }
++
++  return {
++    id: Number(idStr),
++    type: raw.type,
++    badge: meta.badge,
++    summary: meta.summary,
++    variant: meta.variant,
++    asset: meta.asset,
++    occurredAt: raw.occurredAt,
++    readAt,
++    read,
++    targetState: 'AVAILABLE',
++    unavailable: false,
++    title,
++    className,
++    target,
++    targetPath,
++    scoreBefore,
++    scoreAfter,
++    scoreText,
++  }
++}
++
++export function normalizeNotificationListResponse(payload) {
++  if (!payload || typeof payload !== 'object' || !Array.isArray(payload.items)) {
++    throw new Error('Invalid notification list response')
++  }
++  const unreadCount = Number(payload.unreadCount)
++  if (!Number.isSafeInteger(unreadCount) || unreadCount < 0) {
++    throw new Error('Invalid unreadCount in notification list response')
++  }
++  const items = payload.items.map(normalizeNotificationItem)
++  const nextCursor = typeof payload.nextCursor === 'string' && payload.nextCursor.length > 0
++    ? payload.nextCursor
++    : null
++  const serverTime = typeof payload.serverTime === 'string' && payload.serverTime.length > 0
++    ? payload.serverTime
++    : null
++
++  return { items, unreadCount, nextCursor, serverTime }
++}
++
++/**
++ * Appends next-page items while preserving backend keyset order and never merging distinct IDs.
++ */
++export function mergeNotificationPages(existingItems, incomingItems) {
++  const seen = new Set(existingItems.map((item) => item.id))
++  const merged = [...existingItems]
++  for (const item of incomingItems) {
++    if (!seen.has(item.id)) {
++      seen.add(item.id)
++      merged.push(item)
++    }
++  }
++  return merged
++}
++
++/**
++ * Applies a server PATCH /notifications/{id}/read response to only the matching item.
++ */
++export function applyMarkReadResult(state, readResult) {
++  if (!state || !readResult || !parsePositiveId(readResult.id)) return state
++  const targetId = Number(readResult.id)
++  let transitionedFromUnread = false
++  const items = state.items.map((item) => {
++    if (item.id !== targetId) return item
++    if (!item.read) transitionedFromUnread = true
++    return {
++      ...item,
++      read: true,
++      readAt: readResult.readAt ?? item.readAt,
++    }
++  })
++  const unreadCount = transitionedFromUnread
++    ? Math.max(0, state.unreadCount - 1)
++    : state.unreadCount
++  return { ...state, items, unreadCount }
++}
++
++/**
++ * Masks a single notification item as UNAVAILABLE after a 403/404 target check
++ * while strictly preserving its saved read/readAt state and unreadCount.
++ */
++export function markNotificationUnavailable(state, id) {
++  if (!state || !parsePositiveId(id)) return state
++  const targetId = Number(id)
++  const items = state.items.map((item) => {
++    if (item.id !== targetId) return item
++    return {
++      ...item,
++      targetState: 'UNAVAILABLE',
++      unavailable: true,
++      title: UNAVAILABLE_TITLE,
++      className: null,
++      target: null,
++      targetPath: null,
++      scoreBefore: null,
++      scoreAfter: null,
++      scoreText: null,
++    }
++  })
++  return { ...state, items }
++}
++
++export function isAbortError(error) {
++  return Boolean(
++    error &&
++      (error.name === 'AbortError' ||
++        error.name === 'CanceledError' ||
++        error.code === 'ERR_CANCELED')
++  )
++}
++
++/**
++ * Maps HTTP/network errors strictly to standardized English UI messages.
++ * Never surfaces raw backend Vietnamese error strings to the user interface.
++ */
++export function mapNotificationActionError(error, phase = 'target') {
++  const status = error?.status ?? error?.response?.status ?? null
++
++  if (phase === 'read') {
++    if (status === 403) {
++      return {
++        code: 'READ_FORBIDDEN',
++        message: 'You do not have permission to update this notification.',
++        markUnavailable: false,
++        retryable: false,
++      }
++    }
++    if (status === 404) {
++      return {
++        code: 'READ_NOT_FOUND',
++        message: 'This notification is no longer available.',
++        markUnavailable: true,
++        retryable: false,
++      }
++    }
++    return {
++      code: 'READ_FAILED',
++      message: 'Could not mark this notification as read. Please try again.',
++      markUnavailable: false,
++      retryable: true,
++    }
++  }
++
++  if (phase === 'list') {
++    if (status === 403) {
++      return {
++        code: 'LIST_FORBIDDEN',
++        message: 'You do not have permission to view notifications.',
++        markUnavailable: false,
++        retryable: false,
++      }
++    }
++    return {
++      code: 'LIST_FAILED',
++      message: 'Unable to load notifications. Please try again.',
++      markUnavailable: false,
++      retryable: true,
++    }
++  }
++
++  if (status === 404) {
++    return {
++      code: 'TARGET_NOT_FOUND',
++      message: 'This content is no longer available.',
++      markUnavailable: true,
++      retryable: false,
++    }
++  }
++  if (status === 403) {
++    return {
++      code: 'TARGET_FORBIDDEN',
++      message: 'You no longer have permission to view this content.',
++      markUnavailable: true,
++      retryable: false,
++    }
++  }
++  return {
++    code: 'TARGET_FAILED',
++    message: 'Unable to open this item right now. Your read status was saved; please try again.',
++    markUnavailable: false,
++    retryable: true,
++  }
++}
++
++export function buildNotificationAriaLabel(item) {
++  const stateLabel = item.read ? 'Read' : 'Unread'
++  if (item.unavailable) {
++    return `${item.badge}, ${stateLabel}, ${UNAVAILABLE_TITLE}`
++  }
++  const parts = [item.badge, stateLabel, item.title]
++  if (item.className) parts.push(`in ${item.className}`)
++  if (item.scoreText) parts.push(item.scoreText)
++  return parts.join(', ')
++}
++
++/**
++ * Contract-compliant click sequence (docs/api.md §STAB-06.02 #3):
++ * 1. PATCH /notifications/{id}/read (if it fails -> no read change, no navigation).
++ * 2. Commit saved read state immediately via onReadSaved (never rolled back).
++ * 3. GET /notifications/{id}/target -> navigate on 200 valid targetPath, or map 403/404/error to English.
++ * 4. Drops any result if isStale() becomes true (account switch, logout, unmount).
++ */
++export async function executeNotificationOpenFlow({
++  item,
++  markAsRead,
++  resolveTarget,
++  onReadSaved,
++  isStale = () => false,
++}) {
++  let readResult
++  try {
++    readResult = await markAsRead(item.id)
++  } catch (error) {
++    if (isStale() || isAbortError(error)) {
++      return { status: 'STALE', readResult: null }
++    }
++    return {
++      status: 'READ_ERROR',
++      readResult: null,
++      error: mapNotificationActionError(error, 'read'),
++    }
++  }
++
++  if (isStale()) {
++    return { status: 'STALE', readResult }
++  }
++
++  if (typeof onReadSaved === 'function') {
++    onReadSaved(readResult)
++  }
++
++  try {
++    const resolved = await resolveTarget(item.id)
++    if (isStale()) {
++      return { status: 'STALE', readResult }
++    }
++    const targetPath = resolved?.targetPath || buildNotificationTargetPath(resolved)
++    if (!targetPath) {
++      return {
++        status: 'TARGET_ERROR',
++        readResult,
++        error: mapNotificationActionError(new Error('Invalid target route'), 'target'),
++      }
++    }
++    return { status: 'NAVIGATE', readResult, targetPath }
++  } catch (error) {
++    if (isStale() || isAbortError(error)) {
++      return { status: 'STALE', readResult }
++    }
++    return {
++      status: 'TARGET_ERROR',
++      readResult,
++      error: mapNotificationActionError(error, 'target'),
++    }
++  }
++}
+diff --git a/frontend/src/services/notificationService.js b/frontend/src/services/notificationService.js
+index e5527a9..46f11e8 100644
+--- a/frontend/src/services/notificationService.js
++++ b/frontend/src/services/notificationService.js
+@@ -1,179 +1,64 @@
+-import { mockDb } from '../mock/db.js'
+-import { authService } from './authService.js'
+-
+-function delay(ms = 250) {
+-  return new Promise((resolve) => setTimeout(resolve, ms))
+-}
+-
+-// In-memory read tracking per user
+-const readStatusByUser = {}
+-
+-function getReadSet(username) {
+-  if (!username) return new Set()
+-  if (!readStatusByUser[username]) {
+-    readStatusByUser[username] = new Set()
++import api from '../api/axios.js'
++import {
++  buildNotificationTargetPath,
++  normalizeNotificationListResponse,
++} from './notificationData.js'
++
++function requirePositiveId(id) {
++  const normalized = String(id ?? '').trim()
++  if (!/^[1-9]\d*$/.test(normalized)) {
++    throw new Error('Invalid notification id')
+   }
+-  return readStatusByUser[username]
++  return normalized
+ }
+ 
+ /**
+- * notificationService — FE-PL-10, FE-D-10
+- * Derives notifications from existing mock entities for Teacher and Student.
+- * Maintains in-memory read state with stable IDs.
++ * Real Notifications API service (STAB-06.02 / STAB-10 / STAB-11).
++ * Recipient identity is always derived by the backend from the active JWT session.
+  */
+ export const notificationService = {
+   /**
+-   * Returns up to 30 newest notifications for current user with isRead status.
++   * GET /api/v1/notifications?limit=20&cursor=...
+    */
+-  async getNotifications() {
+-    await delay()
+-    const currentUser = authService.getCurrentUser()
+-    if (!currentUser) return []
+-
+-    const db = mockDb.get()
+-    const readSet = getReadSet(currentUser.username)
+-    const notifications = []
+-
+-    if (currentUser.role === 'STUDENT') {
+-      const userClasses = (db.classes || []).filter((c) =>
+-        (c.members || []).some((m) => m.username === currentUser.username)
+-      )
+-
+-      userClasses.forEach((cls) => {
+-        const member = (cls.members || []).find((m) => m.username === currentUser.username)
+-        const joinedAt = member ? new Date(member.joinedAt) : new Date(0)
+-
+-        // 1. Documents in enrolled class
+-        ;(db.documents || []).forEach((d) => {
+-          if (d.classId === cls.id && new Date(d.uploadedAt) >= joinedAt) {
+-            notifications.push({
+-              id: `doc:${d.id}`,
+-              message: `New document in ${cls.name}: ${d.originalFilename || d.title}`,
+-              timestamp: d.uploadedAt,
+-              targetPath: `/classes/${cls.id}/documents`,
+-            })
+-          }
+-        })
+-
+-        // 2. Published Quizzes in enrolled class
+-        ;(db.quizzes || []).forEach((q) => {
+-          const publishedTime = q.publishedAt || q.deadline
+-          if (q.classId === cls.id && q.status === 'PUBLISHED' && new Date(publishedTime) >= joinedAt) {
+-            notifications.push({
+-              id: `quiz:${q.id}`,
+-              message: `New quiz in ${cls.name}: ${q.title}`,
+-              timestamp: publishedTime,
+-              targetPath: `/classes/${cls.id}/quizzes`,
+-            })
+-          }
+-        })
+-
+-        // 3. Published Assignments in enrolled class
+-        ;(db.assignments || []).forEach((a) => {
+-          const publishedTime = a.publishedAt || a.deadline
+-          if (a.classId === cls.id && a.status === 'PUBLISHED' && new Date(publishedTime) >= joinedAt) {
+-            notifications.push({
+-              id: `assignment:${a.id}`,
+-              message: `New assignment in ${cls.name}: ${a.title}`,
+-              timestamp: publishedTime,
+-              targetPath: `/classes/${cls.id}/assignments`,
+-            })
+-          }
+-        })
+-
+-        // 4. Student's own graded assignments
+-        ;(db.assignmentSubmissions || []).forEach((sub) => {
+-          if (sub.username === currentUser.username && sub.grade !== null && sub.grade !== undefined) {
+-            const asg = (db.assignments || []).find((a) => a.id === sub.assignmentId)
+-            if (asg && asg.classId === cls.id) {
+-              const time = sub.gradedAt || sub.submittedAt
+-              if (time && new Date(time) >= joinedAt) {
+-                notifications.push({
+-                  id: `graded:${sub.id}`,
+-                  message: `Your assignment was graded in ${cls.name}: ${asg.title}`,
+-                  timestamp: time,
+-                  targetPath: `/classes/${cls.id}/assignments`,
+-                })
+-              }
+-            }
+-          }
+-        })
+-      })
+-    } else if (currentUser.role === 'TEACHER') {
+-      const teacherClasses = (db.classes || []).filter(
+-        (c) => c.teacherId === currentUser.username
+-      )
+-
+-      teacherClasses.forEach((cls) => {
+-        // 1. Student submissions in teacher's classes
+-        ;(db.assignments || [])
+-          .filter((a) => a.classId === cls.id)
+-          .forEach((asg) => {
+-            ;(db.assignmentSubmissions || [])
+-              .filter((s) => s.assignmentId === asg.id && s.submittedAt)
+-              .forEach((sub) => {
+-                const student =
+-                  (db.users || []).find((u) => u.username === sub.username) ||
+-                  (cls.members || []).find((m) => m.username === sub.username)
+-                const studentName = student?.displayName || sub.username
+-                notifications.push({
+-                  id: `sub:${sub.id}`,
+-                  message: `${studentName} submitted ${asg.title} in ${cls.name}`,
+-                  timestamp: sub.submittedAt,
+-                  targetPath: `/classes/${cls.id}/assignments`,
+-                })
+-              })
+-          })
+-
+-        // 2. Student joined class
+-        ;(cls.members || []).forEach((member) => {
+-          const studentName = member.displayName || member.username
+-          notifications.push({
+-            id: `joined:${cls.id}:${member.username}`,
+-            message: `${studentName} joined ${cls.name}`,
+-            timestamp: member.joinedAt,
+-            targetPath: `/classes/${cls.id}/members`,
+-          })
+-        })
+-      })
++  async listNotifications({ limit = 20, cursor, signal } = {}) {
++    const params = { limit }
++    if (cursor) {
++      params.cursor = cursor
+     }
+-
+-    // Sort descending by timestamp: newest first
+-    notifications.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
+-    const top30 = notifications.slice(0, 30)
+-
+-    return top30.map((n) => ({
+-      ...n,
+-      isRead: readSet.has(n.id),
+-    }))
++    const { data } = await api.get('/notifications', { params, signal })
++    return normalizeNotificationListResponse(data)
+   },
+ 
+   /**
+-   * Marks a specific notification as read.
++   * PATCH /api/v1/notifications/{id}/read
++   * Sends no recipientId or readAt in body; backend sets server clock_timestamp() idempotently.
+    */
+-  async markAsRead(id) {
+-    const currentUser = authService.getCurrentUser()
+-    if (!currentUser) return
+-    const readSet = getReadSet(currentUser.username)
+-    readSet.add(id)
+-  },
+-
+-  /**
+-   * Marks all current notifications as read.
+-   */
+-  async markAllAsRead() {
+-    const currentUser = authService.getCurrentUser()
+-    if (!currentUser) return
+-    const notifs = await this.getNotifications()
+-    const readSet = getReadSet(currentUser.username)
+-    notifs.forEach((n) => readSet.add(n.id))
++  async markAsRead(id, { signal } = {}) {
++    const validId = requirePositiveId(id)
++    const { data } = await api.patch(`/notifications/${validId}/read`, undefined, { signal })
++    const readAt = typeof data?.readAt === 'string' && data.readAt ? data.readAt : null
++    return {
++      id: Number(data?.id ?? validId),
++      readAt,
++      read: Boolean(data?.read === true || readAt !== null),
++    }
+   },
+ 
+   /**
+-   * Returns count of unread notifications.
++   * GET /api/v1/notifications/{id}/target
+    */
+-  async getUnreadCount() {
+-    const notifs = await this.getNotifications()
+-    return notifs.filter((n) => !n.isRead).length
++  async resolveTarget(id, { signal } = {}) {
++    const validId = requirePositiveId(id)
++    const { data } = await api.get(`/notifications/${validId}/target`, { signal })
++    const targetPath = buildNotificationTargetPath(data)
++    if (!targetPath) {
++      throw new Error('Invalid notification target payload')
++    }
++    return {
++      kind: data.kind,
++      classId: Number(data.classId),
++      resourceId: Number(data.resourceId),
++      targetPath,
++    }
+   },
+ }
+diff --git a/frontend/src/styles/notifications.css b/frontend/src/styles/notifications.css
+new file mode 100644
+index 0000000..5b8c26f
+--- /dev/null
++++ b/frontend/src/styles/notifications.css
+@@ -0,0 +1,337 @@
++/* Notifications Page Styles — STAB-11.01
++ * STRICT RULE: Zero hex color codes. All colors use var(--color-*) from tokens.css.
++ */
++
++.notifications-unread-pill {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--space-2);
++  padding: 6px 12px;
++  border-radius: var(--radius-full);
++  font-size: 13px;
++  font-weight: 600;
++  border: 1px solid var(--color-border);
++  background-color: var(--color-surface-subtle);
++  color: var(--color-text-muted);
++}
++
++.notifications-unread-pill--active {
++  background-color: var(--color-accent-tint);
++  border-color: var(--color-accent);
++  color: var(--color-accent-hover);
++}
++
++.notifications-list {
++  list-style: none;
++  margin: 0;
++  padding: 0;
++  display: flex;
++  flex-direction: column;
++  gap: var(--space-3);
++}
++
++.notification-list-item {
++  margin: 0;
++  padding: 0;
++}
++
++.notification-card {
++  display: flex;
++  align-items: flex-start;
++  gap: var(--space-4);
++  padding: var(--space-4);
++  background-color: var(--color-bg);
++  border: 1px solid var(--color-border);
++  border-radius: var(--radius-md);
++  box-shadow: var(--shadow-sm);
++  transition: background-color var(--dur-fast) var(--ease-out),
++    border-color var(--dur-fast) var(--ease-out),
++    box-shadow var(--dur-fast) var(--ease-out);
++}
++
++.notification-card-button {
++  width: 100%;
++  text-align: left;
++  font-family: inherit;
++  color: inherit;
++  cursor: pointer;
++}
++
++.notification-card-button:hover:not(:disabled) {
++  border-color: var(--color-accent);
++  box-shadow: var(--shadow-md);
++}
++
++.notification-card-button:focus-visible {
++  outline: 2px solid var(--color-accent);
++  outline-offset: 2px;
++}
++
++.notification-card-button:disabled {
++  cursor: wait;
++  opacity: 0.85;
++}
++
++.notification-card--unread {
++  background-color: var(--color-accent-faint);
++  border-color: var(--color-border-hover);
++  border-left: 4px solid var(--color-accent);
++}
++
++.notification-card--unavailable {
++  background-color: var(--color-surface-subtle);
++}
++
++.notification-action-cue {
++  margin-left: auto;
++  font-size: 12px;
++  font-weight: 600;
++  color: var(--color-accent-hover);
++}
++
++.notification-card--unavailable .notification-action-cue {
++  color: var(--color-text-muted);
++}
++
++.notifications-feedback {
++  padding: var(--space-4);
++  border-radius: var(--radius-md);
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-3);
++  flex-wrap: wrap;
++  margin-bottom: var(--space-4);
++  overflow-wrap: anywhere;
++}
++
++.notifications-feedback p {
++  margin: 0;
++  font-size: 14px;
++  font-weight: 500;
++  flex: 1;
++  min-width: 200px;
++}
++
++.notifications-feedback-actions {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--space-2);
++  flex-wrap: wrap;
++}
++
++.notifications-feedback--warning {
++  background-color: var(--color-warning-bg);
++  border: 1px solid var(--color-warning-border);
++  color: var(--color-warning);
++}
++
++.notifications-feedback--error {
++  background-color: var(--color-danger-bg);
++  border: 1px solid var(--color-danger-border);
++  color: var(--color-danger);
++}
++
++.notification-leading {
++  display: flex;
++  align-items: center;
++  gap: var(--space-2);
++  flex-shrink: 0;
++  padding-top: 2px;
++}
++
++.notification-dot {
++  width: 8px;
++  height: 8px;
++  border-radius: var(--radius-full);
++  background-color: transparent;
++  flex-shrink: 0;
++}
++
++.notification-dot--unread {
++  background-color: var(--color-accent);
++}
++
++.notification-icon-wrap {
++  width: 36px;
++  height: 36px;
++  border-radius: var(--radius-sm);
++  border: 1px solid var(--color-border);
++  background-color: var(--color-bg);
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  flex-shrink: 0;
++}
++
++.notification-body {
++  flex: 1;
++  min-width: 0;
++  display: flex;
++  flex-direction: column;
++  gap: var(--space-2);
++}
++
++.notification-top-row {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  gap: var(--space-2);
++  flex-wrap: wrap;
++}
++
++.notification-badges {
++  display: inline-flex;
++  align-items: center;
++  gap: var(--space-2);
++  flex-wrap: wrap;
++}
++
++.notification-type-badge {
++  display: inline-flex;
++  align-items: center;
++  padding: 2px 10px;
++  border-radius: var(--radius-full);
++  font-size: 12px;
++  font-weight: 600;
++  border: 1px solid var(--color-border);
++  background-color: var(--color-surface-subtle);
++  color: var(--color-text);
++}
++
++.notification-type-badge--info {
++  background-color: var(--color-info-bg);
++  border-color: var(--color-info-border);
++  color: var(--color-info);
++}
++
++.notification-type-badge--warning {
++  background-color: var(--color-warning-bg);
++  border-color: var(--color-warning-border);
++  color: var(--color-warning);
++}
++
++.notification-type-badge--accent {
++  background-color: var(--color-accent-tint);
++  border-color: var(--color-accent);
++  color: var(--color-accent-hover);
++}
++
++.notification-type-badge--success {
++  background-color: var(--color-success-bg);
++  border-color: var(--color-success-border);
++  color: var(--color-success);
++}
++
++.notification-read-state {
++  display: inline-flex;
++  align-items: center;
++  padding: 2px 8px;
++  border-radius: var(--radius-full);
++  font-size: 11px;
++  font-weight: 600;
++  border: 1px solid var(--color-border);
++  background-color: var(--color-surface);
++  color: var(--color-text-muted);
++}
++
++.notification-read-state--unread {
++  background-color: var(--color-accent-tint);
++  border-color: var(--color-accent);
++  color: var(--color-accent-hover);
++}
++
++.notification-time {
++  font-size: 12px;
++  color: var(--color-text-muted);
++  white-space: nowrap;
++}
++
++.notification-title {
++  margin: 0;
++  font-size: 15px;
++  font-weight: 600;
++  line-height: 1.4;
++  color: var(--color-text);
++  overflow-wrap: anywhere;
++}
++
++.notification-title--unavailable {
++  color: var(--color-text-muted);
++  font-style: italic;
++}
++
++.notification-meta-row {
++  display: flex;
++  align-items: center;
++  gap: var(--space-3);
++  flex-wrap: wrap;
++  font-size: 13px;
++  color: var(--color-text-muted);
++  overflow-wrap: anywhere;
++}
++
++.notification-summary {
++  color: var(--color-text-muted);
++}
++
++.notification-class-name {
++  color: var(--color-text);
++  font-weight: 500;
++  overflow-wrap: anywhere;
++}
++
++.notification-score-chip {
++  display: inline-flex;
++  align-items: center;
++  padding: 2px 10px;
++  border-radius: var(--radius-sm);
++  background-color: var(--color-success-bg);
++  border: 1px solid var(--color-success-border);
++  color: var(--color-success);
++  font-size: 13px;
++  font-weight: 600;
++}
++
++.notifications-error {
++  padding: var(--space-4);
++  border: 1px solid var(--color-danger-border);
++  background-color: var(--color-danger-bg);
++  border-radius: var(--radius-md);
++  color: var(--color-danger);
++  display: flex;
++  flex-direction: column;
++  align-items: flex-start;
++  gap: var(--space-3);
++  margin-bottom: var(--space-4);
++  overflow-wrap: anywhere;
++}
++
++.notifications-error p {
++  margin: 0;
++  font-size: 14px;
++  font-weight: 500;
++}
++
++.notifications-footer {
++  margin-top: var(--space-5);
++  display: flex;
++  flex-direction: column;
++  align-items: center;
++  gap: var(--space-3);
++}
++
++@media (max-width: 800px) {
++  .notification-card {
++    gap: var(--space-3);
++    padding: var(--space-3);
++  }
++
++  .notification-top-row {
++    align-items: flex-start;
++  }
++
++  .notification-time {
++    white-space: normal;
++  }
++}
+diff --git a/frontend/test/notificationData.test.js b/frontend/test/notificationData.test.js
+new file mode 100644
+index 0000000..c16b2e3
+--- /dev/null
++++ b/frontend/test/notificationData.test.js
+@@ -0,0 +1,526 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import {
++  UNAVAILABLE_TITLE,
++  applyMarkReadResult,
++  buildNotificationAriaLabel,
++  buildNotificationTargetPath,
++  executeNotificationOpenFlow,
++  formatScoreValue,
++  mapNotificationActionError,
++  markNotificationUnavailable,
++  mergeNotificationPages,
++  normalizeNotificationItem,
++  normalizeNotificationListResponse,
++} from '../src/services/notificationData.js'
++
++const ts = (sec) => `2026-12-20T15:40:${String(sec).padStart(2, '0')}.123456Z`
++
++test('NOTI-01/02/03: maps all five backend notification types with English labels and safe target routes', () => {
++  const payload = {
++    unreadCount: 5,
++    nextCursor: 'opaque-cursor-v1',
++    serverTime: ts(59),
++    items: [
++      {
++        id: 15,
++        type: 'ASSIGNMENT_GRADE_UPDATED',
++        occurredAt: ts(50),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Assignment 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 10, resourceId: 30 },
++        scoreBefore: 8,
++        scoreAfter: 0,
++      },
++      {
++        id: 14,
++        type: 'ASSIGNMENT_GRADED',
++        occurredAt: ts(40),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Assignment 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 10, resourceId: 30 },
++        scoreBefore: null,
++        scoreAfter: 0,
++      },
++      {
++        id: 13,
++        type: 'ASSIGNMENT_PUBLISHED',
++        occurredAt: ts(30),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Assignment 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 10, resourceId: 30 },
++        scoreBefore: null,
++        scoreAfter: null,
++      },
++      {
++        id: 12,
++        type: 'QUIZ_PUBLISHED',
++        occurredAt: ts(20),
++        readAt: ts(25),
++        read: true,
++        targetState: 'AVAILABLE',
++        title: 'Quiz 1',
++        className: 'Class A',
++        target: { kind: 'QUIZ', classId: 10, resourceId: 20 },
++        scoreBefore: null,
++        scoreAfter: null,
++      },
++      {
++        id: 11,
++        type: 'DOCUMENT_UPLOADED',
++        occurredAt: ts(10),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Lecture Notes',
++        className: 'Class A',
++        target: { kind: 'DOCUMENT', classId: 10, resourceId: 5 },
++        scoreBefore: null,
++        scoreAfter: null,
++      },
++    ],
++  }
++
++  const normalized = normalizeNotificationListResponse(payload)
++  assert.equal(normalized.unreadCount, 5)
++  assert.equal(normalized.nextCursor, 'opaque-cursor-v1')
++  assert.equal(normalized.items.length, 5)
++
++  assert.deepEqual(
++    normalized.items.map((item) => item.badge),
++    ['Grade Updated', 'Graded', 'Assignment', 'Quiz', 'Document']
++  )
++  assert.deepEqual(
++    normalized.items.map((item) => item.targetPath),
++    [
++      '/classes/10/assignments?assignmentId=30',
++      '/classes/10/assignments?assignmentId=30',
++      '/classes/10/assignments?assignmentId=30',
++      '/classes/10/quizzes?quizId=20',
++      '/classes/10/documents?documentId=5',
++    ]
++  )
++  assert.equal(normalized.items[0].scoreText, 'Score updated: 8/10 → 0/10')
++  assert.equal(normalized.items[1].scoreText, 'Score: 0/10')
++  assert.equal(normalized.items[2].scoreText, null)
++  assert.equal(normalized.items[3].read, true)
++  assert.equal(normalized.items[4].read, false)
++})
++
++test('NOTI-03: distinguishes numeric 0 from null/undefined and preserves 0 -> 8 -> 0 as three separate items', () => {
++  assert.equal(formatScoreValue(0), '0/10')
++  assert.equal(formatScoreValue('0.00'), '0/10')
++  assert.equal(formatScoreValue(8.0), '8/10')
++  assert.equal(formatScoreValue(7.5), '7.5/10')
++  assert.equal(formatScoreValue(null), null)
++  assert.equal(formatScoreValue(undefined), null)
++  assert.equal(formatScoreValue(''), null)
++
++  const sequence = normalizeNotificationListResponse({
++    unreadCount: 3,
++    nextCursor: null,
++    serverTime: ts(50),
++    items: [
++      {
++        id: 103,
++        type: 'ASSIGNMENT_GRADE_UPDATED',
++        occurredAt: ts(30),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Homework 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 1, resourceId: 2 },
++        scoreBefore: 8.0,
++        scoreAfter: 0.0,
++      },
++      {
++        id: 102,
++        type: 'ASSIGNMENT_GRADE_UPDATED',
++        occurredAt: ts(20),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Homework 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 1, resourceId: 2 },
++        scoreBefore: 0.0,
++        scoreAfter: 8.0,
++      },
++      {
++        id: 101,
++        type: 'ASSIGNMENT_GRADED',
++        occurredAt: ts(10),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Homework 1',
++        className: 'Class A',
++        target: { kind: 'ASSIGNMENT', classId: 1, resourceId: 2 },
++        scoreBefore: null,
++        scoreAfter: 0.0,
++      },
++    ],
++  })
++
++  assert.equal(sequence.items.length, 3)
++  assert.deepEqual(
++    sequence.items.map((x) => x.scoreText),
++    [
++      'Score updated: 8/10 → 0/10',
++      'Score updated: 0/10 → 8/10',
++      'Score: 0/10',
++    ]
++  )
++  assert.equal(sequence.items[2].scoreBefore, null)
++  assert.equal(sequence.items[2].scoreAfter, 0)
++})
++
++test('NOTI-10 masking: UNAVAILABLE item forces generic title and strips className, target, and scores', () => {
++  const masked = normalizeNotificationItem({
++    id: 77,
++    type: 'ASSIGNMENT_GRADE_UPDATED',
++    occurredAt: ts(12),
++    readAt: null,
++    read: false,
++    targetState: 'UNAVAILABLE',
++    title: 'Secret Assignment Title',
++    className: 'Secret Class',
++    target: { kind: 'ASSIGNMENT', classId: 9, resourceId: 4 },
++    scoreBefore: 5,
++    scoreAfter: 9,
++  })
++
++  assert.equal(masked.unavailable, true)
++  assert.equal(masked.targetState, 'UNAVAILABLE')
++  assert.equal(masked.title, UNAVAILABLE_TITLE)
++  assert.equal(masked.className, null)
++  assert.equal(masked.target, null)
++  assert.equal(masked.targetPath, null)
++  assert.equal(masked.scoreBefore, null)
++  assert.equal(masked.scoreAfter, null)
++  assert.equal(masked.scoreText, null)
++})
++
++test('Target route builder accepts valid enum/ids and rejects arbitrary URLs or invalid IDs', () => {
++  assert.equal(
++    buildNotificationTargetPath({ kind: 'DOCUMENT', classId: 4, resourceId: 99 }),
++    '/classes/4/documents?documentId=99'
++  )
++  assert.equal(
++    buildNotificationTargetPath({ kind: 'QUIZ', classId: 4, resourceId: 12 }),
++    '/classes/4/quizzes?quizId=12'
++  )
++  assert.equal(
++    buildNotificationTargetPath({ kind: 'ASSIGNMENT', classId: 4, resourceId: 18 }),
++    '/classes/4/assignments?assignmentId=18'
++  )
++
++  assert.equal(buildNotificationTargetPath(null), null)
++  assert.equal(buildNotificationTargetPath({ kind: 'URL', classId: 1, resourceId: 2 }), null)
++  assert.equal(buildNotificationTargetPath({ kind: 'DOCUMENT', classId: 0, resourceId: 2 }), null)
++  assert.equal(buildNotificationTargetPath({ kind: 'DOCUMENT', classId: -1, resourceId: 2 }), null)
++  assert.equal(buildNotificationTargetPath({ kind: 'DOCUMENT', classId: '1/../../admin', resourceId: 2 }), null)
++  assert.equal(buildNotificationTargetPath({ kind: 'ASSIGNMENT', classId: 1, resourceId: 'https://evil.example' }), null)
++})
++
++test('mergeNotificationPages preserves distinct IDs with identical title/timestamp and avoids duplicate IDs', () => {
++  const first = normalizeNotificationItem({
++    id: 20,
++    type: 'DOCUMENT_UPLOADED',
++    occurredAt: ts(10),
++    readAt: null,
++    read: false,
++    targetState: 'AVAILABLE',
++    title: 'Same Title',
++    className: 'Class A',
++    target: { kind: 'DOCUMENT', classId: 1, resourceId: 2 },
++  })
++  const second = normalizeNotificationItem({
++    id: 19,
++    type: 'DOCUMENT_UPLOADED',
++    occurredAt: ts(10),
++    readAt: null,
++    read: false,
++    targetState: 'AVAILABLE',
++    title: 'Same Title',
++    className: 'Class A',
++    target: { kind: 'DOCUMENT', classId: 1, resourceId: 3 },
++  })
++
++  const merged = mergeNotificationPages([first], [first, second])
++  assert.deepEqual(merged.map((x) => x.id), [20, 19])
++})
++
++test('applyMarkReadResult updates only target item and decrements unreadCount idempotently', () => {
++  const initial = normalizeNotificationListResponse({
++    unreadCount: 2,
++    nextCursor: null,
++    serverTime: ts(30),
++    items: [
++      {
++        id: 2,
++        type: 'DOCUMENT_UPLOADED',
++        occurredAt: ts(20),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Doc 2',
++        className: 'Class A',
++        target: { kind: 'DOCUMENT', classId: 1, resourceId: 2 },
++      },
++      {
++        id: 1,
++        type: 'DOCUMENT_UPLOADED',
++        occurredAt: ts(10),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Doc 1',
++        className: 'Class A',
++        target: { kind: 'DOCUMENT', classId: 1, resourceId: 1 },
++      },
++    ],
++  })
++
++  const afterFirst = applyMarkReadResult(initial, { id: 2, readAt: ts(25), read: true })
++  assert.equal(afterFirst.unreadCount, 1)
++  assert.equal(afterFirst.items[0].read, true)
++  assert.equal(afterFirst.items[0].readAt, ts(25))
++  assert.equal(afterFirst.items[1].read, false)
++  assert.equal(afterFirst.items[1].readAt, null)
++
++  // Repeat mark-read on already read item keeps unreadCount at 1
++  const afterRepeat = applyMarkReadResult(afterFirst, { id: 2, readAt: ts(25), read: true })
++  assert.equal(afterRepeat.unreadCount, 1)
++})
++
++test('malformed API payloads throw explicitly instead of turning into false Empty', () => {
++  assert.throws(() => normalizeNotificationListResponse(null))
++  assert.throws(() => normalizeNotificationListResponse({ items: 'bad', unreadCount: 0 }))
++  assert.throws(() => normalizeNotificationListResponse({ items: [], unreadCount: -1 }))
++  assert.throws(() => normalizeNotificationItem({ id: 1, type: 'UNKNOWN', occurredAt: ts(1), targetState: 'AVAILABLE' }))
++  assert.throws(() => normalizeNotificationItem({ id: 1, type: 'DOCUMENT_UPLOADED', occurredAt: 'not-a-date', targetState: 'AVAILABLE' }))
++})
++
++test('NOTI-09: PATCH /read failure keeps read state unchanged and returns English retryable error without leaking Vietnamese', async () => {
++  const item = normalizeNotificationItem({
++    id: 41,
++    type: 'DOCUMENT_UPLOADED',
++    occurredAt: ts(10),
++    readAt: null,
++    read: false,
++    targetState: 'AVAILABLE',
++    title: 'Architecture Overview',
++    className: 'Web Architecture 301',
++    target: { kind: 'DOCUMENT', classId: 1, resourceId: 2 },
++  })
++  let readSavedCalled = false
++  let targetCalled = false
++
++  const outcome = await executeNotificationOpenFlow({
++    item,
++    markAsRead: async () => {
++      const err = new Error('Lỗi kết nối máy chủ')
++      err.status = 500
++      throw err
++    },
++    resolveTarget: async () => {
++      targetCalled = true
++      return { kind: 'DOCUMENT', classId: 1, resourceId: 2 }
++    },
++    onReadSaved: () => {
++      readSavedCalled = true
++    },
++  })
++
++  assert.equal(outcome.status, 'READ_ERROR')
++  assert.equal(outcome.readResult, null)
++  assert.equal(readSavedCalled, false)
++  assert.equal(targetCalled, false)
++  assert.equal(outcome.error.retryable, true)
++  assert.equal(outcome.error.message, 'Could not mark this notification as read. Please try again.')
++  assert.equal(/[^\x00-\x7F]/.test(outcome.error.message), false)
++})
++
++test('NOTI-10 (404): PATCH /read succeeds then GET /target 404 preserves read state, masks UNAVAILABLE, and maps English message', async () => {
++  let state = normalizeNotificationListResponse({
++    unreadCount: 2,
++    nextCursor: null,
++    serverTime: ts(30),
++    items: [
++      {
++        id: 51,
++        type: 'DOCUMENT_UPLOADED',
++        occurredAt: ts(20),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Temporary Handout',
++        className: 'Web Architecture 301',
++        target: { kind: 'DOCUMENT', classId: 1, resourceId: 9 },
++      },
++      {
++        id: 50,
++        type: 'QUIZ_PUBLISHED',
++        occurredAt: ts(10),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Quiz 1',
++        className: 'Web Architecture 301',
++        target: { kind: 'QUIZ', classId: 1, resourceId: 3 },
++      },
++    ],
++  })
++
++  const outcome = await executeNotificationOpenFlow({
++    item: state.items[0],
++    markAsRead: async (id) => ({ id, readAt: ts(25), read: true }),
++    resolveTarget: async () => {
++      const err = new Error('Nội dung không tồn tại')
++      err.status = 404
++      throw err
++    },
++    onReadSaved: (res) => {
++      state = applyMarkReadResult(state, res)
++    },
++  })
++
++  assert.equal(outcome.status, 'TARGET_ERROR')
++  assert.equal(outcome.error.code, 'TARGET_NOT_FOUND')
++  assert.equal(outcome.error.markUnavailable, true)
++  assert.equal(outcome.error.message, 'This content is no longer available.')
++  assert.equal(/[^\x00-\x7F]/.test(outcome.error.message), false)
++
++  state = markNotificationUnavailable(state, 51)
++  assert.equal(state.unreadCount, 1)
++  assert.equal(state.items[0].read, true)
++  assert.equal(state.items[0].readAt, ts(25))
++  assert.equal(state.items[0].unavailable, true)
++  assert.equal(state.items[0].title, UNAVAILABLE_TITLE)
++  assert.equal(state.items[0].className, null)
++  assert.equal(state.items[0].target, null)
++  assert.equal(state.items[1].read, false)
++})
++
++test('NOTI-10 (403): lost class access preserves saved read state, masks UNAVAILABLE, and returns pure English 403 message', async () => {
++  let state = normalizeNotificationListResponse({
++    unreadCount: 1,
++    nextCursor: null,
++    serverTime: ts(30),
++    items: [
++      {
++        id: 61,
++        type: 'ASSIGNMENT_GRADED',
++        occurredAt: ts(20),
++        readAt: null,
++        read: false,
++        targetState: 'AVAILABLE',
++        title: 'Secret Lab',
++        className: 'Restricted Class',
++        target: { kind: 'ASSIGNMENT', classId: 2, resourceId: 7 },
++        scoreBefore: null,
++        scoreAfter: 9,
++      },
++    ],
++  })
++
++  const outcome = await executeNotificationOpenFlow({
++    item: state.items[0],
++    markAsRead: async (id) => ({ id, readAt: ts(26), read: true }),
++    resolveTarget: async () => {
++      const err = new Error('Bạn không có quyền truy cập nội dung này')
++      err.status = 403
++      throw err
++    },
++    onReadSaved: (res) => {
++      state = applyMarkReadResult(state, res)
++    },
++  })
++
++  assert.equal(outcome.status, 'TARGET_ERROR')
++  assert.equal(outcome.error.code, 'TARGET_FORBIDDEN')
++  assert.equal(outcome.error.markUnavailable, true)
++  assert.equal(outcome.error.message, 'You no longer have permission to view this content.')
++  assert.equal(/[^\x00-\x7F]/.test(outcome.error.message), false)
++
++  state = markNotificationUnavailable(state, 61)
++  assert.equal(state.unreadCount, 0)
++  assert.equal(state.items[0].read, true)
++  assert.equal(state.items[0].title, UNAVAILABLE_TITLE)
++  assert.equal(state.items[0].scoreAfter, null)
++  assert.equal(state.items[0].scoreText, null)
++})
++
++test('NOTI-10 (200 & 500): valid target navigates safely; 5xx target failure keeps read state without falsely masking unavailable', async () => {
++  const item = normalizeNotificationItem({
++    id: 71,
++    type: 'QUIZ_PUBLISHED',
++    occurredAt: ts(15),
++    readAt: null,
++    read: false,
++    targetState: 'AVAILABLE',
++    title: 'Architecture Quiz 1',
++    className: 'Web Architecture 301',
++    target: { kind: 'QUIZ', classId: 3, resourceId: 12 },
++  })
++  assert.equal(
++    buildNotificationAriaLabel(item),
++    'Quiz, Unread, Architecture Quiz 1, in Web Architecture 301'
++  )
++
++  const okOutcome = await executeNotificationOpenFlow({
++    item,
++    markAsRead: async (id) => ({ id, readAt: ts(20), read: true }),
++    resolveTarget: async () => ({ kind: 'QUIZ', classId: 3, resourceId: 12, targetPath: '/classes/3/quizzes?quizId=12' }),
++  })
++  assert.equal(okOutcome.status, 'NAVIGATE')
++  assert.equal(okOutcome.targetPath, '/classes/3/quizzes?quizId=12')
++
++  const netErr = mapNotificationActionError({ status: 503, message: 'Dịch vụ tạm thời gián đoạn' }, 'target')
++  assert.equal(netErr.markUnavailable, false)
++  assert.equal(netErr.retryable, true)
++  assert.equal(/[^\x00-\x7F]/.test(netErr.message), false)
++})
++
++test('NAV-04: stale session guard drops delayed markRead/resolveTarget responses when account changes mid-flight', async () => {
++  const item = normalizeNotificationItem({
++    id: 81,
++    type: 'DOCUMENT_UPLOADED',
++    occurredAt: ts(15),
++    readAt: null,
++    read: false,
++    targetState: 'AVAILABLE',
++    title: 'Doc 1',
++    className: 'Class A',
++    target: { kind: 'DOCUMENT', classId: 1, resourceId: 1 },
++  })
++  let switched = false
++  let saved = false
++
++  const outcome = await executeNotificationOpenFlow({
++    item,
++    markAsRead: async (id) => {
++      switched = true
++      return { id, readAt: ts(22), read: true }
++    },
++    resolveTarget: async () => ({ kind: 'DOCUMENT', classId: 1, resourceId: 1 }),
++    onReadSaved: () => {
++      saved = true
++    },
++    isStale: () => switched,
++  })
++
++  assert.equal(outcome.status, 'STALE')
++  assert.equal(saved, false)
++})

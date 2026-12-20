@@ -1,0 +1,320 @@
+{
+  "capturedAt": "2026-12-20T23:50:40+07:00",
+  "database": "127.0.0.1:15442/learnclass_stab11_02",
+  "backendOrigin": "http://127.0.0.1:18101",
+  "dbCounts": {
+    "notificationStateActivatedAtUtc": "2026-12-20T16:36:06.537693Z",
+    "quizAttemptCount": 0,
+    "deletedDoc2ExistsCount": 0,
+    "s2InClassACount": 0,
+    "s2InClassBCount": 1,
+    "s1ReadCount": 4,
+    "s1UnreadCount": 1,
+    "s2ReadCount": 1,
+    "s2UnreadCount": 4
+  },
+  "dbNotifications": [
+    {
+      "id": 9,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_02",
+      "type": "ASSIGNMENT_GRADED",
+      "class_id": 1,
+      "source_type": "SUBMISSION",
+      "source_id": 1,
+      "is_read": true,
+      "read_at_utc": "2026-12-20T16:44:01.771551Z",
+      "occurred_at_utc": "2026-12-20T16:37:15.920429Z"
+    },
+    {
+      "id": 7,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_02",
+      "type": "ASSIGNMENT_PUBLISHED",
+      "class_id": 1,
+      "source_type": "ASSIGNMENT",
+      "source_id": 1,
+      "is_read": false,
+      "read_at_utc": null,
+      "occurred_at_utc": "2026-12-20T16:37:06.249474Z"
+    },
+    {
+      "id": 5,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_02",
+      "type": "QUIZ_PUBLISHED",
+      "class_id": 1,
+      "source_type": "QUIZ",
+      "source_id": 1,
+      "is_read": true,
+      "read_at_utc": "2026-12-20T16:43:21.668855Z",
+      "occurred_at_utc": "2026-12-20T16:37:05.976423Z"
+    },
+    {
+      "id": 3,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_02",
+      "type": "DOCUMENT_UPLOADED",
+      "class_id": 1,
+      "source_type": "DOCUMENT",
+      "source_id": 2,
+      "is_read": true,
+      "read_at_utc": "2026-12-20T16:45:41.705864Z",
+      "occurred_at_utc": "2026-12-20T16:37:05.728290Z"
+    },
+    {
+      "id": 1,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_02",
+      "type": "DOCUMENT_UPLOADED",
+      "class_id": 1,
+      "source_type": "DOCUMENT",
+      "source_id": 1,
+      "is_read": true,
+      "read_at_utc": "2026-12-20T16:42:37.005324Z",
+      "occurred_at_utc": "2026-12-20T16:37:05.593889Z"
+    },
+    {
+      "id": 10,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_02",
+      "type": "DOCUMENT_UPLOADED",
+      "class_id": 2,
+      "source_type": "DOCUMENT",
+      "source_id": 3,
+      "is_read": false,
+      "read_at_utc": null,
+      "occurred_at_utc": "2026-12-20T16:37:16.021996Z"
+    },
+    {
+      "id": 8,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_02",
+      "type": "ASSIGNMENT_PUBLISHED",
+      "class_id": 1,
+      "source_type": "ASSIGNMENT",
+      "source_id": 1,
+      "is_read": true,
+      "read_at_utc": "2026-12-20T16:49:21.051068Z",
+      "occurred_at_utc": "2026-12-20T16:37:06.249474Z"
+    },
+    {
+      "id": 6,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_02",
+      "type": "QUIZ_PUBLISHED",
+      "class_id": 1,
+      "source_type": "QUIZ",
+      "source_id": 1,
+      "is_read": false,
+      "read_at_utc": null,
+      "occurred_at_utc": "2026-12-20T16:37:05.976423Z"
+    },
+    {
+      "id": 4,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_02",
+      "type": "DOCUMENT_UPLOADED",
+      "class_id": 1,
+      "source_type": "DOCUMENT",
+      "source_id": 2,
+      "is_read": false,
+      "read_at_utc": null,
+      "occurred_at_utc": "2026-12-20T16:37:05.728290Z"
+    },
+    {
+      "id": 2,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_02",
+      "type": "DOCUMENT_UPLOADED",
+      "class_id": 1,
+      "source_type": "DOCUMENT",
+      "source_id": 1,
+      "is_read": false,
+      "read_at_utc": null,
+      "occurred_at_utc": "2026-12-20T16:37:05.593889Z"
+    }
+  ],
+  "apiFinalList": {
+    "s1Status": 200,
+    "s1UnreadCount": 1,
+    "s1Items": [
+      {
+        "id": 9,
+        "type": "ASSIGNMENT_GRADED",
+        "occurredAt": "2026-12-20T16:37:15.920429Z",
+        "readAt": "2026-12-20T16:44:01.771551Z",
+        "read": true,
+        "targetState": "AVAILABLE",
+        "title": "System Design Lab",
+        "className": "Web Architecture 301",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": 9.0
+      },
+      {
+        "id": 7,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "occurredAt": "2026-12-20T16:37:06.249474Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "System Design Lab",
+        "className": "Web Architecture 301",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 5,
+        "type": "QUIZ_PUBLISHED",
+        "occurredAt": "2026-12-20T16:37:05.976423Z",
+        "readAt": "2026-12-20T16:43:21.668855Z",
+        "read": true,
+        "targetState": "AVAILABLE",
+        "title": "Architecture Quiz 1",
+        "className": "Web Architecture 301",
+        "target": {
+          "kind": "QUIZ",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 3,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-20T16:37:05.728290Z",
+        "readAt": "2026-12-20T16:45:41.705864Z",
+        "read": true,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 1,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-20T16:37:05.593889Z",
+        "readAt": "2026-12-20T16:42:37.005324Z",
+        "read": true,
+        "targetState": "AVAILABLE",
+        "title": "Architecture Overview",
+        "className": "Web Architecture 301",
+        "target": {
+          "kind": "DOCUMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      }
+    ],
+    "s2Status": 200,
+    "s2UnreadCount": 4,
+    "s2Items": [
+      {
+        "id": 10,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-20T16:37:16.021996Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Consensus Notes",
+        "className": "Distributed Systems 401",
+        "target": {
+          "kind": "DOCUMENT",
+          "classId": 2,
+          "resourceId": 3
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 8,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "occurredAt": "2026-12-20T16:37:06.249474Z",
+        "readAt": "2026-12-20T16:49:21.051068Z",
+        "read": true,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 6,
+        "type": "QUIZ_PUBLISHED",
+        "occurredAt": "2026-12-20T16:37:05.976423Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 4,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-20T16:37:05.728290Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 2,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-20T16:37:05.593889Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      }
+    ]
+  },
+  "targetGuardAndLogoutChecks": {
+    "phaseA_deletedDocument404": {
+      "quizAttemptCountAfterKeyboardOpen": 0,
+      "deletedDocId": 2,
+      "deleteDocHttpStatus": 200,
+      "directDeletedDocDownloadByS1Status": 404,
+      "directDeletedDocDownloadByS1Body": "{\"timestamp\":\"2026-12-20T16:45:21.037009200Z\",\"status\":404,\"errorCode\":\"NOT_FOUND\",\"message\":\"Không tìm thấy tài liệu\",\"fieldErrors\":null}"
+    },
+    "phaseB_removedMember403AndRevokedJwt401": {
+      "removedStudentId": 3,
+      "removedFromClassId": 1,
+      "removeMemberHttpStatus": 200,
+      "directDoc1DownloadByS2Status": 403,
+      "directDoc1DownloadByS2Body": "{\"timestamp\":\"2026-12-20T16:48:58.848833300Z\",\"status\":403,\"errorCode\":\"FORBIDDEN\",\"message\":\"Bạn không có quyền tải tài liệu này\",\"fieldErrors\":null}",
+      "directQuiz1DetailByS2Status": 403,
+      "directQuiz1DetailByS2Body": "{\"timestamp\":\"2026-12-20T16:48:58.874917600Z\",\"status\":403,\"errorCode\":\"FORBIDDEN\",\"message\":\"Bạn không có quyền truy cập Quiz này\",\"fieldErrors\":null}",
+      "s1TokenBeforeLogoutStatus": 200,
+      "s1LogoutStatus": 200,
+      "revokedS1JwtNotificationsStatus": 401,
+      "revokedS1JwtClassesStatus": 401
+    }
+  }
+}

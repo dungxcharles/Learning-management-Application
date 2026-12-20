@@ -1,0 +1,68 @@
+{
+  "createdAt": "2026-12-20T23:37:15+07:00",
+  "task": "STAB-11",
+  "step": "STAB-11.02",
+  "run": "run-01",
+  "gatesInScope": [
+    "GATE-STAB-11-02",
+    "GATE-STAB-11-03"
+  ],
+  "tcsInScope": [
+    "TC-STAB-NOTI-09",
+    "TC-STAB-NOTI-10",
+    "TC-STAB-NAV-04"
+  ],
+  "outOfScope": [
+    "GATE-STAB-11-04..06",
+    "Deleting NotificationBell.jsx (STAB-11.03)",
+    "AC-NOTI-01..06 & full AC-NAV-01 sign-off",
+    "Modifying backend/** or adding frontend dependencies"
+  ],
+  "plannedChecks": [
+    {
+      "id": "B00",
+      "gate": "BEFORE",
+      "desc": "Confirm STAB-11.01 cards are static <li> (click does not trigger PATCH /read or navigate)"
+    },
+    {
+      "id": "U01",
+      "gate": "UNIT",
+      "desc": "Unit tests in notificationData.test.js for markNotificationUnavailable, mapNotificationActionError (English only, no Vietnamese leak), applyMarkReadResult, full 7 suites + npm run build"
+    },
+    {
+      "id": "C01",
+      "gate": "GATE-STAB-11-02",
+      "desc": "Mouse click unread Document -> PATCH /read 200 + GET /target 200 -> opens Document in Class A, active Classes, no auto-download; return shows only 1 Read, others Unread"
+    },
+    {
+      "id": "C02",
+      "gate": "GATE-STAB-11-02",
+      "desc": "Keyboard Tab + Enter on unread Quiz -> PATCH /read 200 + GET /target 200 -> opens Quiz in Class A (no auto-start attempt); click Assignment/Grade -> opens Assignment (no auto-submit)"
+    },
+    {
+      "id": "C03",
+      "gate": "GATE-STAB-11-02",
+      "desc": "F5 persistence + Sign out (old JWT rejected 401 on private API) + re-login S1 -> Read/Unread state matches DB 100%"
+    },
+    {
+      "id": "C04",
+      "gate": "GATE-STAB-11-02",
+      "desc": "Delayed S1 /api/v1/notifications (2500ms via proxy) -> Sign out mid-load -> login S2 -> S2 sees ONLY S2 data (Consensus Notes + Class A), 0 flash/leak from S1"
+    },
+    {
+      "id": "C05",
+      "gate": "GATE-STAB-11-03",
+      "desc": "Teacher deletes Doc 2 ('Temporary Handout') -> S1 clicks its card -> PATCH /read 200 persisted, GET /target 404 -> card stays Read + masked 'Content unavailable' + English 404 notice; direct download returns 404"
+    },
+    {
+      "id": "C06",
+      "gate": "GATE-STAB-11-03",
+      "desc": "S2 loses Class A membership (removeMember) -> S2 clicks Class A card -> PATCH /read 200 persisted, GET /target 403 -> NOT logged out, card stays Read + masked 'Content unavailable' + English 403 notice; direct download/detail returns 403"
+    },
+    {
+      "id": "C07",
+      "gate": "LAYOUT",
+      "desc": "Desktop 1280px & Tablet 768px interactive layout, 100% English UI (no Vietnamese backend error leaked), 0 horizontal overflow, 0 console/page errors"
+    }
+  ]
+}

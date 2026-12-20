@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-20T23:37:15+07:00",
+  "task": "STAB-11",
+  "step": "STAB-11.02",
+  "run": "run-01",
+  "gates": [
+    "GATE-STAB-11-02",
+    "GATE-STAB-11-03"
+  ],
+  "branch": "codex/stab09-complete",
+  "baseHead": "a060f32",
+  "priorApprovedStepInWorkingTree": "STAB-11.01",
+  "isolatedTestResources": {
+    "postgresContainer": "learnclass-stab11-pg",
+    "postgresPort": "127.0.0.1:15442",
+    "postgresDatabase": "learnclass_stab11_02 (UTF-8, LOCALE C, 14 tables; learnclass_stab11 untouched)",
+    "notificationStateActivatedOnce": "1|2026-12-20 16:36:06.537693+00",
+    "backendPort": "127.0.0.1:18101",
+    "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+    "frontendPreviewUrl": "http://127.0.0.1:15197"
+  },
+  "beforeUiState": "STAB-11.01 NotificationsPage renders static <li> cards with no click/keyboard interaction, no PATCH /read call, and no GET /target navigation",
+  "fixturesSummary": {
+    "s1UnreadCount": 5,
+    "s2UnreadCount": 5,
+    "classA": "Web Architecture 301",
+    "classB": "Distributed Systems 401"
+  }
+}

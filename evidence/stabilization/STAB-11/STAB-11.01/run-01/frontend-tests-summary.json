@@ -1,0 +1,83 @@
+{
+  "completedAt": "2026-12-20T22:47:36+07:00",
+  "step": "STAB-11.01",
+  "gate": "GATE-STAB-11-01",
+  "totalSuites": 7,
+  "totalTests": 95,
+  "passed": 95,
+  "failed": 0,
+  "skipped": 0,
+  "newNotificationUnitTests": 7,
+  "buildPassed": true,
+  "productionBundle": {
+    "jsFile": "index-ChqYrS3v.js",
+    "jsSha256": "48388bc3dd411f7d2e7332f262c950ab5ecd31e7ca79e7f396dc33ce4b692473",
+    "cssFile": "index-DxpmNQ5w.css",
+    "cssSha256": "77429ce186bf0fb738a4b0ed01705a218e0d252a0e304adcd067a6f072cb0c32"
+  },
+  "suites": [
+    {
+      "script": "npm run test:notifications",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:auth",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:overview",
+      "tests": 7,
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:stream",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:documents",
+      "tests": 9,
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:quiz",
+      "tests": 45,
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    },
+    {
+      "script": "npm run test:progress",
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "exitCode": 0,
+      "result": "PASS"
+    }
+  ]
+}

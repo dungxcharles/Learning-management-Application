@@ -1,0 +1,180 @@
+{
+  "completedAt": "2026-12-20T23:52:17+07:00",
+  "step": "STAB-11.02",
+  "gates": [
+    "GATE-STAB-11-02",
+    "GATE-STAB-11-03"
+  ],
+  "tcsVerified": [
+    "TC-STAB-NOTI-09",
+    "TC-STAB-NOTI-10",
+    "TC-STAB-NAV-04"
+  ],
+  "origin": "http://127.0.0.1:15197",
+  "apiProxyTarget": "http://127.0.0.1:18101",
+  "productionBuildServed": true,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "vietnameseTextLeakedOnUi": false,
+  "proxyStats": {
+    "beforePatchReadCalls": 0,
+    "beforeGetTargetCalls": 0,
+    "afterPatchRead200Calls": 6,
+    "afterGetTarget200Calls": 3,
+    "afterGetTarget404Calls": 2,
+    "afterGetTarget403Calls": 1,
+    "afterDelayedStartEvents": 1,
+    "afterAbortedEvents": 1
+  },
+  "checkpoints": [
+    {
+      "id": "B00",
+      "tc": "BEFORE",
+      "status": "PASS",
+      "summary": "STAB-11.01 baseline had 0 buttons inside notifications list; clicking card produced 0 PATCH /read & 0 GET /target calls"
+    },
+    {
+      "id": "B01",
+      "tc": "TC-STAB-NOTI-09 & NOTI-10 (DOC)",
+      "status": "PASS",
+      "summary": "Mouse click Architecture Overview -> PATCH /read 200 + GET /target 200 -> /classes/1/documents?documentId=1 (Classes active, no auto-download) -> return showed 4 unread & only clicked card Read"
+    },
+    {
+      "id": "B02",
+      "tc": "TC-STAB-NOTI-09 & NOTI-10 (QUIZ)",
+      "status": "PASS",
+      "summary": "Keyboard Tab + Enter on Architecture Quiz 1 -> /classes/1/quizzes?quizId=1 (Classes active, Not Started + Start Quiz, DB quiz_attempt=0)"
+    },
+    {
+      "id": "B03",
+      "tc": "TC-STAB-NOTI-09 & NOTI-10 (GRADED)",
+      "status": "PASS",
+      "summary": "Click Graded System Design Lab -> /classes/1/assignments?assignmentId=1 (Classes active, 9/10, no auto-submit); F5 + Sign out + re-login preserved exact 3 Read / 2 Unread"
+    },
+    {
+      "id": "B04",
+      "tc": "TC-STAB-NOTI-10 (404 Deleted Doc)",
+      "status": "PASS",
+      "summary": "Teacher deleted Temporary Handout -> pre-reload click triggered PATCH /read 200 + GET /target 404 -> Read saved & survived F5 (1 unread), live-masked Content unavailable, English banner 'This content is no longer available.', direct download 404"
+    },
+    {
+      "id": "B05",
+      "tc": "NFR-STAB-03 (Tablet 768px)",
+      "status": "PASS",
+      "summary": "At 768x950 all notification cards & alert banner had rightEdge=720.00px (main 752.67px <= 768px), 0 horizontal overflow, 0 console/page errors, 100% English"
+    },
+    {
+      "id": "B06",
+      "tc": "TC-STAB-NOTI-09 & NAV-04 (Race + Revoked JWT)",
+      "status": "PASS",
+      "summary": "3000ms delayed GET /notifications for S1 aborted cleanly on immediate Sign out (api_aborted); S2 login + 3500ms wait showed strictly S2's 5 unread (0 S1 flash/leak); logged-out S1 JWT returned 401 on /notifications & /classes"
+    },
+    {
+      "id": "B07",
+      "tc": "TC-STAB-NOTI-10 (403 Lost Membership)",
+      "status": "PASS",
+      "summary": "Teacher removed S2 from Class A -> pre-reload click triggered PATCH /read 200 + GET /target 403 -> NOT logged out, Read saved & survived F5 (4 unread), live-masked Content unavailable, English banner 'You no longer have permission to view this content.', direct Doc download & Quiz detail 403; after F5 all 4 Class A cards masked while Class B Consensus Notes stayed Unread & Open"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "before-static-cards.png",
+      "role": "before-static-ui",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "efe8d09aa97139899646a29acd5fb61ab6a27f3d6827c872c6db9b92670d9f93",
+      "hostVerified": true,
+      "description": "STAB-11.01 production baseline at 1280x900 (s1_stab11_02, 5 unread): static <li> cards with 0 interactive buttons; clicking Card 1 stayed on /notifications with 0 PATCH /read and 0 GET /target calls"
+    },
+    {
+      "file": "after-s1-mouse-doc-read.png",
+      "role": "after-mouse-doc-read",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "e583ed53b06f3763ecb593fdf87f0562fe84846be688d78b2d18553df129f52a",
+      "hostVerified": true,
+      "description": "Turn 1 (GATE-STAB-11-02 & 11-03): After mouse-clicking Architecture Overview -> opened /classes/1/documents?documentId=1 (Classes active, no auto-download) -> returned to /notifications showing 4 unread with ONLY Architecture Overview marked Read"
+    },
+    {
+      "file": "after-s1-keyboard-quiz-target.png",
+      "role": "after-keyboard-quiz-target",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "7e74ccc68d03c689d94266133334adf484130950e2f8022b015cd0b422443ec1",
+      "hostVerified": true,
+      "description": "Turn 2 (GATE-STAB-11-02 & 11-03): Keyboard Tab + Enter on Architecture Quiz 1 navigated to /classes/1/quizzes?quizId=1 (Classes active, Not Started + Start Quiz visible, DB quiz_attempt=0)"
+    },
+    {
+      "file": "after-s1-read-persisted.png",
+      "role": "after-read-persisted",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "17a5749e941b7e64110d6c981585bcee7022e4f6a907888f745628f201cbf150",
+      "hostVerified": true,
+      "description": "Turn 3 (GATE-STAB-11-02 & 11-03): After clicking Graded System Design Lab (/classes/1/assignments?assignmentId=1, 9/10), returning (2 unread), F5 reload, Sign out, and re-login S1 -> exact 3 Read / 2 Unread persisted from PostgreSQL"
+    },
+    {
+      "file": "after-s1-target-404-deleted.png",
+      "role": "after-target-404-deleted",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "957cb84c61f94d4d0df0e5917b756334cd5a813cb7c8a173e4dfae4a1ab3d0c5",
+      "hostVerified": true,
+      "description": "Turn 4 (GATE-STAB-11-03 404): Teacher deleted Temporary Handout -> S1 clicked pre-reload card -> PATCH /read 200 + GET /target 404 -> Read preserved (1 unread), card live-masked to Content unavailable, pure English banner 'This content is no longer available.'"
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "role": "after-tablet-768",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "sha256": "4690b37b8ac8cb5933d06d942e65283c25f2c8927e4a84426d5e25dc0a086503",
+      "hostVerified": true,
+      "description": "Turn 5 (NFR-STAB-03 & persistence): After F5 confirmed Read persisted on deleted card (1 unread), resized to 768x950 -> all elements rightEdge <= 752.67px (cards 720.00px <= 768px), 0 horizontal overflow, English warning banner legible"
+    },
+    {
+      "file": "after-s2-race-isolated.png",
+      "role": "after-s2-race-isolated",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "f3876dfe73f37e35982bf754d1568a2386d215639fa033a2038045135c65ad51",
+      "hostVerified": true,
+      "description": "Turn 6 (GATE-STAB-11-02 race): Proxy delayed S1 GET /notifications by 3000ms -> S1 signed out mid-load (api_aborted after 866ms) -> S2 signed in and waited 3500ms -> 5 unread strictly belonging to S2 (0 flash/leak of S1 Graded or Read state)"
+    },
+    {
+      "file": "after-s2-target-403-lost-class.png",
+      "role": "after-target-403-lost-class",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "0f3ec7cdf9cfebf5f91619084434f87cb6dc73e11b16a0098a5206c9375e4069",
+      "hostVerified": true,
+      "description": "Turn 7 (GATE-STAB-11-03 403): Teacher removed S2 from Class A -> S2 clicked pre-reload System Design Lab -> PATCH /read 200 + GET /target 403 -> NOT logged out, Read preserved (4 unread), Card 2 live-masked to Content unavailable, pure English banner 'You no longer have permission to view this content.'"
+    },
+    {
+      "file": "after-s2-403-reloaded-masked.png",
+      "role": "after-s2-403-reloaded-masked",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "90404b2a8295bccfdba88a771fdd68d02f812d6c6a3694a13df49ee2fe4bf4a1",
+      "hostVerified": true,
+      "description": "Turn 8 (GATE-STAB-11-03 403 F5 persistence): After F5 on S2 -> still signed in, 4 unread, Card 2 stayed Read + masked, all 4 Class A cards masked Content unavailable (0 Class A leaks), Class B Consensus Notes remained Unread & Open"
+    }
+  ]
+}

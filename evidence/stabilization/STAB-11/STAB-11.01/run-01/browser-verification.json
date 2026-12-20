@@ -1,0 +1,263 @@
+{
+  "completedAt": "2026-12-20T22:47:36+07:00",
+  "step": "STAB-11.01",
+  "gate": "GATE-STAB-11-01",
+  "tcsVerified": [
+    "TC-STAB-NOTI-01",
+    "TC-STAB-NOTI-02",
+    "TC-STAB-NOTI-03",
+    "TC-STAB-NOTI-04",
+    "TC-STAB-NOTI-08"
+  ],
+  "origin": "http://127.0.0.1:15197",
+  "apiProxyTarget": "http://127.0.0.1:18101",
+  "productionBuildServed": true,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "mockRequests": 0,
+  "beforeApiRequests": [
+    {
+      "ts": "2026-12-20T15:38:23.894Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:38:24.004Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "query": "",
+      "status": 200
+    }
+  ],
+  "afterApiRequests": [
+    {
+      "ts": "2026-12-20T15:41:51.031Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:41:51.077Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:41:56.943Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:42:05.287Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:43:42.215Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:43:48.778Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:45:26.029Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:45:33.008Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:45:33.040Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:45:39.862Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:46:16.224Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:46:22.888Z",
+      "kind": "api",
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:46:22.921Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/classes",
+      "query": "",
+      "status": 200
+    },
+    {
+      "ts": "2026-12-20T15:46:30.300Z",
+      "kind": "api",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "query": "?limit=20",
+      "status": 200
+    }
+  ],
+  "realNotificationGet200CallsAfter": 6,
+  "checkpoints": [
+    {
+      "id": "B01",
+      "tc": "BEFORE",
+      "status": "PASS",
+      "summary": "HEAD a060f32 /notifications rendered PendingFeaturePage ('This page is not available yet.'); 0 /api/v1/notifications requests"
+    },
+    {
+      "id": "B02",
+      "tc": "TC-STAB-NOTI-01",
+      "status": "PASS",
+      "summary": "S1 saw exact 1 Unread DOCUMENT_UPLOADED card (Week 1 Lecture Notes, Software Engineering 101, GMT+7); survived F5 with 0 duplicates; doc edit emitted 0 extra rows"
+    },
+    {
+      "id": "B03",
+      "tc": "TC-STAB-NOTI-02",
+      "status": "PASS",
+      "summary": "Draft Quiz/Assignment & failed Publish (400) emitted 0 rows; valid Publish rendered QUIZ_PUBLISHED (Midterm Quiz 1) & ASSIGNMENT_PUBLISHED (Lab Assignment 1) to S1 & S2"
+    },
+    {
+      "id": "B04",
+      "tc": "TC-STAB-NOTI-03",
+      "status": "PASS",
+      "summary": "Post-deadline null->0->8->0 rendered 3 separate unread cards (Score: 0/10, Score updated: 0/10 -> 8/10, Score updated: 8/10 -> 0/10) surviving 2nd F5"
+    },
+    {
+      "id": "B05",
+      "tc": "TC-STAB-NOTI-04",
+      "status": "PASS",
+      "summary": "Same score 0.00, feedback-only update, and invalid score 11 (400) produced 0 new UI rows after F5 (6 total unchanged)"
+    },
+    {
+      "id": "B06",
+      "tc": "TC-STAB-NOTI-08",
+      "status": "PASS",
+      "summary": "S2 (same Class A) saw 3 class rows and 0 grade rows of S1; S3 (Class B) saw 0 Class A rows (All caught up / No notifications yet.)"
+    },
+    {
+      "id": "B07",
+      "tc": "NFR-STAB-03",
+      "status": "PASS",
+      "summary": "Desktop 1280px (rightEdge <= 1280px) & Tablet 768px (rightEdge 752.67px <= 768px), 100% English UI, 0 overflow, 0 console/page errors"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "before-notifications-pending.png",
+      "role": "before",
+      "dimensions": [
+        885,
+        935
+      ],
+      "sha256": "6c905a2e893298b9d48330a2d314933cb191d671cf6ea0cf61f6c7c8e617932d",
+      "hostVerified": true,
+      "description": "PendingFeaturePage at HEAD a060f32 (s1_stab11, /notifications, 'This page is not available yet.', 0 console/page errors, 0 /api/v1/notifications calls)"
+    },
+    {
+      "file": "after-s1-noti01-doc.png",
+      "role": "after-noti01",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "78fb36c6bb27fa4062e75146cc08d720f307ad94b8969a44a89e6eb1964efbfe",
+      "hostVerified": true,
+      "description": "TC-STAB-NOTI-01 at 1280x800 after F5 reload (s1_stab11: 1 unread, Document / Unread / Week 1 Lecture Notes / Software Engineering 101 / GMT+7, 0 duplicates)"
+    },
+    {
+      "file": "after-s1-desktop-1280.png",
+      "role": "after-noti02-03-04-desktop",
+      "dimensions": [
+        1024,
+        816
+      ],
+      "sha256": "4fb49132367a376df8f2fbc424a5ca2dafeba254974d99fd25d4d76581ea381f",
+      "hostVerified": true,
+      "description": "TC-STAB-NOTI-01 edit, NOTI-02, NOTI-03, NOTI-04 at 1280x1020 after 2nd F5 (s1_stab11: 6 unread — 3 distinct grade rows 8/10->0/10, 0/10->8/10, 0/10 + Assignment + Quiz + Document; 0 extra rows from edit/Draft/fail/0.00/feedback-only/11)"
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "role": "after-tablet-768",
+      "dimensions": [
+        749,
+        1024
+      ],
+      "sha256": "e005c212724cfa02a751a3b3ae9d29e2cef4f25a53218b75c6d2edb2e105c2e9",
+      "hostVerified": true,
+      "description": "Responsive 768x1050 check (s1_stab11: 6 unread, max rightEdge=752.67px <= 768px, 0 horizontal overflow, all badges/scores/GMT+7 legible)"
+    },
+    {
+      "file": "after-s2-same-class-1280.png",
+      "role": "after-noti08-s2",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "5d19b80074e09bc96b2cb704e9bf07d630a1b771dcadc2e0f5a3deb3469828e0",
+      "hostVerified": true,
+      "description": "TC-STAB-NOTI-08 at 1280x800 (s2_stab11 in same Class A: 3 unread — Assignment, Quiz, Document; 0 grade notifications from s1_stab11)"
+    },
+    {
+      "file": "after-s3-other-class-1280.png",
+      "role": "after-noti08-s3",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "0034d7fe435b815d927a49ff96349e265422230af527d268e78461f2818d38e3",
+      "hostVerified": true,
+      "description": "TC-STAB-NOTI-08 at 1280x800 (s3_stab11 in Class B: All caught up / No notifications yet.; 0 Class A notifications)"
+    }
+  ]
+}

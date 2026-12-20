@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-20T23:57:20+07:00",
+  "step": "STAB-11.02",
+  "run": "run-01",
+  "images": [
+    {
+      "file": "before-static-cards.png",
+      "role": "before-static-ui",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "efe8d09aa97139899646a29acd5fb61ab6a27f3d6827c872c6db9b92670d9f93",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-mouse-doc-read.png",
+      "role": "after-mouse-doc-read",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "e583ed53b06f3763ecb593fdf87f0562fe84846be688d78b2d18553df129f52a",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-keyboard-quiz-target.png",
+      "role": "after-keyboard-quiz-target",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "7e74ccc68d03c689d94266133334adf484130950e2f8022b015cd0b422443ec1",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-read-persisted.png",
+      "role": "after-read-persisted",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "17a5749e941b7e64110d6c981585bcee7022e4f6a907888f745628f201cbf150",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-target-404-deleted.png",
+      "role": "after-target-404-deleted",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "957cb84c61f94d4d0df0e5917b756334cd5a813cb7c8a173e4dfae4a1ab3d0c5",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "role": "after-tablet-768",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "4690b37b8ac8cb5933d06d942e65283c25f2c8927e4a84426d5e25dc0a086503",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s2-race-isolated.png",
+      "role": "after-s2-race-isolated",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "f3876dfe73f37e35982bf754d1568a2386d215639fa033a2038045135c65ad51",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s2-target-403-lost-class.png",
+      "role": "after-target-403-lost-class",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "0f3ec7cdf9cfebf5f91619084434f87cb6dc73e11b16a0098a5206c9375e4069",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s2-403-reloaded-masked.png",
+      "role": "after-s2-403-reloaded-masked",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "90404b2a8295bccfdba88a771fdd68d02f812d6c6a3694a13df49ee2fe4bf4a1",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    }
+  ]
+}

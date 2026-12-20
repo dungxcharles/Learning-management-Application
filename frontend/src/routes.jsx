@@ -9,7 +9,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ClassListPage from './pages/ClassListPage.jsx'
 import ClassDetailPage from './pages/ClassDetailPage.jsx'
-import PendingFeaturePage from './pages/PendingFeaturePage.jsx'
+import NotificationsPage from './pages/NotificationsPage.jsx'
 import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
 import OverviewAssignmentsPage from './pages/OverviewAssignmentsPage.jsx'
 import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
@@ -73,7 +73,7 @@ export default function AppRoutes() {
         <Route path="/classes" element={<ClassListPage />} />
         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
         <Route path="/documents" element={<Navigate to="/classes" replace />} />
-        <Route path="/notifications" element={<PendingFeaturePage title="Notifications" />} />
+        <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/quizzes" element={<OverviewQuizzesPage />} />
         <Route path="/assignments" element={<OverviewAssignmentsPage />} />
         <Route path="/results" element={<Navigate to="/classes" replace />} />

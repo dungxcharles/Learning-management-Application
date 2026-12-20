@@ -1,0 +1,46 @@
+{
+  "capturedAt": "2026-12-20T22:37:27+07:00",
+  "task": "STAB-11",
+  "step": "STAB-11.01",
+  "run": "run-01",
+  "gate": "GATE-STAB-11-01",
+  "branch": "codex/stab09-complete",
+  "head": "a060f32",
+  "gitStatusBefore": [
+    "## codex/stab09-complete...origin/codex/stab09-complete [ahead 2]",
+    " M CURRENT.md"
+  ],
+  "nodeVersion": "v24.15.0",
+  "isolatedTestResources": {
+    "postgresContainer": "learnclass-stab11-pg",
+    "postgresPort": "127.0.0.1:15442",
+    "postgresDatabase": "learnclass_stab11 (UTF-8, LOCALE C, 14 tables)",
+    "postgresVersion": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "notificationStateActivatedOnce": "1|2026-12-20 15:35:48.460095+00",
+    "backendPort": "127.0.0.1:18101",
+    "backendJar": "logs\\stab11-01\\backend-build\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+    "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+    "frontendPreviewUrl": "http://127.0.0.1:15197",
+    "frontendPreviewProxyTarget": "http://127.0.0.1:18101"
+  },
+  "userResourcesUntouched": {
+    "dockerPostgres": "learnclass-postgres (5432, healthy)",
+    "windowsPostgres": "5433 (PID 7208)",
+    "userBackend": "8080 (PID 24224)",
+    "userFrontend": "5173 (PID 24276)",
+    "userBuildTarget": "backend/target (untouched)",
+    "priorStab10Containers": [
+      "learnclass-stab10-01-pg (Exited)",
+      "learnclass-stab10-02-pg (15438)",
+      "learnclass-stab10-03-pg (15439)",
+      "learnclass-stab10-04-pg (15440)",
+      "learnclass-stab10-05-pg (15441)"
+    ]
+  },
+  "beforeUiAudit": {
+    "route": "/notifications",
+    "componentAtHead": "PendingFeaturePage (routes.jsx line 76)",
+    "notificationServiceAtHead": "Mock implementation importing ../mock/db.js with in-memory readStatusByUser",
+    "frontendPackageJsonSha256Before": "a1fe529c9afbaa12031ba9d66804b94c88d9358567eedf2c76e064f557e3181a"
+  }
+}

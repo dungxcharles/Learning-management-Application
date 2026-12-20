@@ -1,0 +1,177 @@
+{
+  "completedAt": "2026-12-20T22:43:01+07:00",
+  "step": "STAB-11.01",
+  "gate": "GATE-STAB-11-01",
+  "database": "127.0.0.1:15442/learnclass_stab11",
+  "backendUrl": "http://127.0.0.1:18101/api/v1",
+  "fixtures": {
+    "classA": {
+      "id": 1,
+      "name": "Software Engineering 101",
+      "joinCode": "7FHY1T"
+    },
+    "classB": {
+      "id": 2,
+      "name": "Operating Systems 202",
+      "joinCode": "2MDMFL"
+    },
+    "doc1Id": 1,
+    "quizId": 1,
+    "assignmentId": 1,
+    "submissionId": 1
+  },
+  "stepChecks": {
+    "noti01DocUploadDbEvents": 1,
+    "noti01DocEditStatus": 200,
+    "noti01DocEditDbEventsUnchanged": 1,
+    "noti02FailedQuizPublishStatus": 400,
+    "noti02DraftsAndFailedPublishDbEventsUnchanged": 1,
+    "noti02ValidPublishStatuses": {
+      "quiz": 200,
+      "assignment": 200
+    },
+    "noti02AfterPublishDbEvents": 3,
+    "noti03GradeSequenceStatuses": [
+      200,
+      200,
+      200
+    ],
+    "noti04NonEmittingStatuses": {
+      "sameScale000": 200,
+      "feedbackOnly": 200,
+      "invalidScore11": 400
+    },
+    "finalSubmissionGradeRevision": 3,
+    "finalDbEventCount": 6
+  },
+  "dbEventsNewestFirst": [
+    "ASSIGNMENT_GRADE_UPDATED|SUBMISSION|1|3|8.00|0.00",
+    "ASSIGNMENT_GRADE_UPDATED|SUBMISSION|1|2|0.00|8.00",
+    "ASSIGNMENT_GRADED|SUBMISSION|1|1|NULL|0.00",
+    "ASSIGNMENT_PUBLISHED|ASSIGNMENT|1|1|NULL|NULL",
+    "QUIZ_PUBLISHED|QUIZ|1|1|NULL|NULL",
+    "DOCUMENT_UPLOADED|DOCUMENT|1|1|NULL|NULL"
+  ],
+  "apiReadback": {
+    "s1": {
+      "unreadCount": 6,
+      "itemCount": 6,
+      "items": [
+        {
+          "id": 9,
+          "type": "ASSIGNMENT_GRADE_UPDATED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Lab Assignment 1",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "ASSIGNMENT",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": 8.0,
+          "scoreAfter": 0.0,
+          "occurredAt": "2026-12-20T15:42:59.987724Z"
+        },
+        {
+          "id": 8,
+          "type": "ASSIGNMENT_GRADE_UPDATED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Lab Assignment 1",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "ASSIGNMENT",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": 0.0,
+          "scoreAfter": 8.0,
+          "occurredAt": "2026-12-20T15:42:59.886728Z"
+        },
+        {
+          "id": 7,
+          "type": "ASSIGNMENT_GRADED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Lab Assignment 1",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "ASSIGNMENT",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": null,
+          "scoreAfter": 0.0,
+          "occurredAt": "2026-12-20T15:42:59.792503Z"
+        },
+        {
+          "id": 5,
+          "type": "ASSIGNMENT_PUBLISHED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Lab Assignment 1",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "ASSIGNMENT",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": null,
+          "scoreAfter": null,
+          "occurredAt": "2026-12-20T15:42:51.383464Z"
+        },
+        {
+          "id": 3,
+          "type": "QUIZ_PUBLISHED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Midterm Quiz 1",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "QUIZ",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": null,
+          "scoreAfter": null,
+          "occurredAt": "2026-12-20T15:42:51.331254Z"
+        },
+        {
+          "id": 1,
+          "type": "DOCUMENT_UPLOADED",
+          "read": false,
+          "targetState": "AVAILABLE",
+          "title": "Week 1 Lecture Notes",
+          "className": "Software Engineering 101",
+          "target": {
+            "kind": "DOCUMENT",
+            "classId": 1,
+            "resourceId": 1
+          },
+          "scoreBefore": null,
+          "scoreAfter": null,
+          "occurredAt": "2026-12-20T15:41:25.736446Z"
+        }
+      ]
+    },
+    "s2": {
+      "unreadCount": 3,
+      "itemCount": 3,
+      "types": [
+        "ASSIGNMENT_PUBLISHED",
+        "QUIZ_PUBLISHED",
+        "DOCUMENT_UPLOADED"
+      ],
+      "hasAnyGradeNotification": false
+    },
+    "s3": {
+      "unreadCount": 0,
+      "itemCount": 0
+    },
+    "teacher": {
+      "unreadCount": 0,
+      "itemCount": 0
+    }
+  }
+}

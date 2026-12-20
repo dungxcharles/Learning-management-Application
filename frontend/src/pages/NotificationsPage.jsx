@@ -1,0 +1,434 @@
+import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { authService } from '../services/authService.js'
+import { notificationService } from '../services/notificationService.js'
+import {
+  applyMarkReadResult,
+  buildNotificationAriaLabel,
+  executeNotificationOpenFlow,
+  isAbortError,
+  mapNotificationActionError,
+  markNotificationUnavailable,
+  mergeNotificationPages,
+} from '../services/notificationData.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
+import AssetImage from '../components/AssetImage.jsx'
+import EmptyState from '../components/EmptyState.jsx'
+import Loading from '../components/Loading.jsx'
+import PageHeader from '../components/PageHeader.jsx'
+import PagePanel from '../components/PagePanel.jsx'
+import '../styles/notifications.css'
+
+const PAGE_LIMIT = 20
+
+function buildSessionScope(user) {
+  return `${user?.id ?? ''}:${user?.role ?? ''}:${localStorage.getItem('jwt') || ''}`
+}
+
+function getCurrentScope() {
+  return buildSessionScope(authService.getCurrentUser())
+}
+
+/**
+ * NotificationsPage — STAB-11.01..11.02
+ * Connects directly to real STAB-10 APIs with strict session isolation and
+ * contract-compliant PATCH /read -> GET /target interaction.
+ */
+export default function NotificationsPage() {
+  useDocumentTitle('Notifications')
+  const navigate = useNavigate()
+
+  const [user, setUser] = useState(() => authService.getCurrentUser())
+  const scope = buildSessionScope(user)
+
+  const [state, setState] = useState(null)
+  const [retryTick, setRetryTick] = useState(0)
+  const [loadingMore, setLoadingMore] = useState(false)
+  const [loadMoreError, setLoadMoreError] = useState(null)
+  const [openingId, setOpeningId] = useState(null)
+  const [actionFeedback, setActionFeedback] = useState(null)
+
+  const generationRef = useRef(0)
+  const loadMoreControllerRef = useRef(null)
+  const actionControllerRef = useRef(null)
+
+  useEffect(() => authService.subscribe(setUser), [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const version = ++generationRef.current
+
+    if (loadMoreControllerRef.current) {
+      loadMoreControllerRef.current.abort()
+      loadMoreControllerRef.current = null
+    }
+    if (actionControllerRef.current) {
+      actionControllerRef.current.abort()
+      actionControllerRef.current = null
+    }
+
+    setLoadingMore(false)
+    setLoadMoreError(null)
+    setOpeningId(null)
+    setActionFeedback(null)
+    setState({ scope, loading: true, error: null, data: null })
+
+    notificationService
+      .listNotifications({ limit: PAGE_LIMIT, signal: controller.signal })
+      .then((data) => {
+        if (controller.signal.aborted || version !== generationRef.current || getCurrentScope() !== scope) {
+          return
+        }
+        setState({ scope, loading: false, error: null, data })
+      })
+      .catch((error) => {
+        if (
+          controller.signal.aborted ||
+          isAbortError(error) ||
+          version !== generationRef.current ||
+          getCurrentScope() !== scope
+        ) {
+          return
+        }
+        const mapped = mapNotificationActionError(error, 'list')
+        setState({
+          scope,
+          loading: false,
+          error: mapped.message,
+          data: null,
+        })
+      })
+
+    return () => {
+      controller.abort()
+      if (loadMoreControllerRef.current) {
+        loadMoreControllerRef.current.abort()
+        loadMoreControllerRef.current = null
+      }
+      if (actionControllerRef.current) {
+        actionControllerRef.current.abort()
+        actionControllerRef.current = null
+      }
+    }
+  }, [scope, retryTick])
+
+  const current = state?.scope === scope ? state : null
+  const isLoading = !current || current.loading
+  const data = current?.data || null
+  const items = data?.items || []
+  const unreadCount = data?.unreadCount ?? 0
+  const nextCursor = data?.nextCursor || null
+  const visibleFeedback = actionFeedback?.scope === scope ? actionFeedback : null
+
+  const handleOpenNotification = async (item) => {
+    if (openingId !== null) return
+
+    if (actionControllerRef.current) {
+      actionControllerRef.current.abort()
+    }
+    const controller = new AbortController()
+    actionControllerRef.current = controller
+    const version = generationRef.current
+    const isStale = () =>
+      controller.signal.aborted ||
+      version !== generationRef.current ||
+      getCurrentScope() !== scope
+
+    setOpeningId(item.id)
+    setActionFeedback(null)
+
+    try {
+      const outcome = await executeNotificationOpenFlow({
+        item,
+        markAsRead: (id) => notificationService.markAsRead(id, { signal: controller.signal }),
+        resolveTarget: (id) => notificationService.resolveTarget(id, { signal: controller.signal }),
+        onReadSaved: (readResult) => {
+          setState((prev) => {
+            if (!prev || prev.scope !== scope || !prev.data) return prev
+            return {
+              ...prev,
+              data: applyMarkReadResult(prev.data, readResult),
+            }
+          })
+        },
+        isStale,
+      })
+
+      if (isStale() || outcome.status === 'STALE') {
+        return
+      }
+
+      if (outcome.status === 'NAVIGATE') {
+        navigate(outcome.targetPath)
+        return
+      }
+
+      if (outcome.status === 'READ_ERROR') {
+        setActionFeedback({
+          scope,
+          tone: 'error',
+          message: outcome.error.message,
+          retryItem: outcome.error.retryable ? item : null,
+        })
+        if (outcome.error.markUnavailable) {
+          setState((prev) => {
+            if (!prev || prev.scope !== scope || !prev.data) return prev
+            return {
+              ...prev,
+              data: markNotificationUnavailable(prev.data, item.id),
+            }
+          })
+        }
+        return
+      }
+
+      if (outcome.status === 'TARGET_ERROR') {
+        if (outcome.error.markUnavailable) {
+          setState((prev) => {
+            if (!prev || prev.scope !== scope || !prev.data) return prev
+            return {
+              ...prev,
+              data: markNotificationUnavailable(prev.data, item.id),
+            }
+          })
+        }
+        setActionFeedback({
+          scope,
+          tone: outcome.error.markUnavailable ? 'warning' : 'error',
+          message: outcome.error.message,
+          retryItem: outcome.error.retryable ? { ...item, read: true } : null,
+        })
+      }
+    } finally {
+      if (actionControllerRef.current === controller) {
+        actionControllerRef.current = null
+      }
+      if (!isStale()) {
+        setOpeningId(null)
+      }
+    }
+  }
+
+  const handleLoadMore = async () => {
+    if (!nextCursor || loadingMore) return
+    const controller = new AbortController()
+    loadMoreControllerRef.current = controller
+    const version = generationRef.current
+
+    setLoadingMore(true)
+    setLoadMoreError(null)
+
+    try {
+      const nextPage = await notificationService.listNotifications({
+        limit: PAGE_LIMIT,
+        cursor: nextCursor,
+        signal: controller.signal,
+      })
+      if (controller.signal.aborted || version !== generationRef.current || getCurrentScope() !== scope) {
+        return
+      }
+      setState((prev) => {
+        if (!prev || prev.scope !== scope || !prev.data) return prev
+        return {
+          ...prev,
+          data: {
+            items: mergeNotificationPages(prev.data.items, nextPage.items),
+            unreadCount: nextPage.unreadCount,
+            nextCursor: nextPage.nextCursor,
+            serverTime: nextPage.serverTime,
+          },
+        }
+      })
+    } catch (error) {
+      if (
+        controller.signal.aborted ||
+        isAbortError(error) ||
+        version !== generationRef.current ||
+        getCurrentScope() !== scope
+      ) {
+        return
+      }
+      setLoadMoreError('Unable to load more notifications. Please try again.')
+    } finally {
+      if (loadMoreControllerRef.current === controller) {
+        loadMoreControllerRef.current = null
+      }
+      if (!controller.signal.aborted && version === generationRef.current && getCurrentScope() === scope) {
+        setLoadingMore(false)
+      }
+    }
+  }
+
+  const headerActions =
+    !isLoading && !current?.error && data && user?.role === 'STUDENT' ? (
+      <span
+        className={`notifications-unread-pill ${unreadCount > 0 ? 'notifications-unread-pill--active' : ''}`}
+        aria-live="polite"
+      >
+        {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
+      </span>
+    ) : null
+
+  return (
+    <PagePanel>
+      <PageHeader
+        title="Notifications"
+        subtitle={
+          user?.role === 'TEACHER'
+            ? 'Your notification inbox.'
+            : 'Updates from your enrolled classes and graded assignments.'
+        }
+        actions={headerActions}
+      />
+
+      {visibleFeedback && (
+        <div
+          className={`notifications-feedback notifications-feedback--${visibleFeedback.tone}`}
+          role="alert"
+        >
+          <p>{visibleFeedback.message}</p>
+          <div className="notifications-feedback-actions">
+            {visibleFeedback.retryItem && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={openingId !== null}
+                onClick={() => handleOpenNotification(visibleFeedback.retryItem)}
+              >
+                Retry
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => setActionFeedback(null)}
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isLoading && (
+        <div role="status">
+          <Loading label="Loading notifications..." />
+        </div>
+      )}
+
+      {!isLoading && current?.error && (
+        <div className="notifications-error" role="alert">
+          <p>{current.error}</p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => setRetryTick((tick) => tick + 1)}
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {!isLoading && !current?.error && data && items.length === 0 && (
+        <EmptyState
+          slot="empty-stream"
+          message="No notifications yet."
+        />
+      )}
+
+      {!isLoading && !current?.error && data && items.length > 0 && (
+        <>
+          <ul className="notifications-list" aria-label="Notifications list">
+            {items.map((item) => {
+              const isOpening = openingId === item.id
+              return (
+                <li
+                  key={item.id}
+                  className="notification-list-item"
+                  data-notification-id={item.id}
+                  data-notification-type={item.type}
+                  data-read-state={item.read ? 'read' : 'unread'}
+                  data-target-state={item.targetState}
+                >
+                  <button
+                    type="button"
+                    className={`notification-card notification-card-button ${item.read ? '' : 'notification-card--unread'} ${item.unavailable ? 'notification-card--unavailable' : ''}`}
+                    aria-label={buildNotificationAriaLabel(item)}
+                    aria-busy={isOpening || undefined}
+                    disabled={openingId !== null}
+                    onClick={() => handleOpenNotification(item)}
+                  >
+                    <div className="notification-leading">
+                      <span
+                        className={`notification-dot ${item.read ? '' : 'notification-dot--unread'}`}
+                        aria-hidden="true"
+                      />
+                      <span className="notification-icon-wrap" aria-hidden="true">
+                        <AssetImage slot={item.asset} width={20} height={20} alt="" />
+                      </span>
+                    </div>
+
+                    <div className="notification-body">
+                      <div className="notification-top-row">
+                        <div className="notification-badges">
+                          <span className={`notification-type-badge notification-type-badge--${item.variant}`}>
+                            {item.badge}
+                          </span>
+                          <span
+                            className={`notification-read-state ${item.read ? '' : 'notification-read-state--unread'}`}
+                          >
+                            {item.read ? 'Read' : 'Unread'}
+                          </span>
+                        </div>
+                        <time className="notification-time" dateTime={item.occurredAt}>
+                          {formatDateTimeGmt7(item.occurredAt)} GMT+7
+                        </time>
+                      </div>
+
+                      <h2 className={`notification-title ${item.unavailable ? 'notification-title--unavailable' : ''}`}>
+                        {item.title}
+                      </h2>
+
+                      <div className="notification-meta-row">
+                        <span className="notification-summary">{item.summary}</span>
+                        {item.className && (
+                          <span className="notification-class-name">Class: {item.className}</span>
+                        )}
+                        {item.scoreText && (
+                          <span className="notification-score-chip">{item.scoreText}</span>
+                        )}
+                        <span className="notification-action-cue" aria-hidden="true">
+                          {isOpening ? 'Opening...' : item.unavailable ? 'Unavailable' : 'Open'}
+                        </span>
+                      </div>
+                    </div>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+
+          {(nextCursor || loadMoreError) && (
+            <div className="notifications-footer">
+              {loadMoreError && (
+                <div className="notifications-error" role="alert">
+                  <p>{loadMoreError}</p>
+                </div>
+              )}
+              {nextCursor && (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  disabled={loadingMore}
+                  onClick={handleLoadMore}
+                >
+                  {loadingMore ? 'Loading more...' : 'Load more'}
+                </button>
+              )}
+            </div>
+          )}
+        </>
+      )}
+    </PagePanel>
+  )
+}

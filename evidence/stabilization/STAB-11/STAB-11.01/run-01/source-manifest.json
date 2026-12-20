@@ -1,0 +1,64 @@
+{
+  "generatedAt": "2026-12-20T22:47:36+07:00",
+  "step": "STAB-11.01",
+  "gate": "GATE-STAB-11-01",
+  "branch": "codex/stab09-complete",
+  "baseHead": "a060f32",
+  "backendUnchanged": true,
+  "packageDependenciesUnchanged": true,
+  "notificationBellKeptForStab1103": true,
+  "zeroHexColorsInNotificationsCss": true,
+  "zeroMockDbInNotificationService": true,
+  "secretScan": "PASS",
+  "secretScanFilesChecked": [
+    "logs/stab11-01/backend-18101.out.log",
+    "logs/stab11-01/backend-18101.err.log",
+    "logs/stab11-01/before-preview-requests.log",
+    "logs/stab11-01/after-preview-requests.log",
+    "logs/stab11-01/before-fe-build.log",
+    "logs/stab11-01/backend-build.log",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/api-db-readback.json",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/before-environment.json",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/browser-verification.json",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/frontend-tests-build.txt",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/frontend-tests-summary.json",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/source-diff.patch",
+    "evidence/stabilization/STAB-11/STAB-11.01/run-01/test-plan.json"
+  ],
+  "files": [
+    {
+      "path": "frontend/src/services/notificationData.js",
+      "sha256": "aac85357ac055381d4c9ba24043dbc9d461cb8f8df1fe73f16a688c61cd5359b"
+    },
+    {
+      "path": "frontend/src/services/notificationService.js",
+      "sha256": "31c09888174e617d3747a95373a80377a40ff6a5d546a16afd25b7ca0bdd792d"
+    },
+    {
+      "path": "frontend/src/pages/NotificationsPage.jsx",
+      "sha256": "7fd00635e4e9947dd6972dbe35c040c56565e3e252e61c57032d41c4f9d84f58"
+    },
+    {
+      "path": "frontend/src/styles/notifications.css",
+      "sha256": "299be198e958a4dc7698a0cf1afa8786679ee83b4e87be0815813fbda4e2e400"
+    },
+    {
+      "path": "frontend/src/routes.jsx",
+      "sha256": "4b2fbed34dab4c394b1af31f1db3fd543b6472669836947326178ece3a50e29d"
+    },
+    {
+      "path": "frontend/test/notificationData.test.js",
+      "sha256": "a858b78a14cfe152bdd22d6f3b771e90f4f0fa61ff1b972f95a612ce00553134"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+    }
+  ],
+  "productionBundle": {
+    "jsFile": "index-ChqYrS3v.js",
+    "jsSha256": "48388bc3dd411f7d2e7332f262c950ab5ecd31e7ca79e7f396dc33ce4b692473",
+    "cssFile": "index-DxpmNQ5w.css",
+    "cssSha256": "77429ce186bf0fb738a4b0ed01705a218e0d252a0e304adcd067a6f072cb0c32"
+  }
+}
