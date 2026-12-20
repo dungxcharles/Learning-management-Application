@@ -8,11 +8,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * STAB-10.01 Notification REST API (base path {@code /api/v1}).
+ * STAB-10 Notification REST API (base path {@code /api/v1}).
  *
  * <ul>
  *   <li>{@code GET /api/v1/notifications?limit=20&cursor=...}</li>
  *   <li>{@code PATCH /api/v1/notifications/{id}/read}</li>
+ *   <li>{@code GET /api/v1/notifications/{id}/target}</li>
  * </ul>
  *
  * <p>Client-supplied {@code recipientId} or {@code readAt} parameters/bodies are never bound or accepted.</p>
@@ -38,5 +39,10 @@ public class NotificationController {
     @PatchMapping("/{id}/read")
     public NotificationReadResponse markRead(@PathVariable("id") Long id) {
         return notificationService.markRead(id);
+    }
+
+    @GetMapping("/{id}/target")
+    public NotificationTargetResponse resolveTarget(@PathVariable("id") Long id) {
+        return notificationService.resolveTarget(id);
     }
 }

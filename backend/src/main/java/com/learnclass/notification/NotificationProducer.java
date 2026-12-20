@@ -8,7 +8,6 @@ import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.document.Document;
 import com.learnclass.quiz.Quiz;
 import com.learnclass.quiz.QuizStatus;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,52 +15,58 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
-import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Supplier;
 
 /**
- * STAB-10.02 transactional notification producer (contract STAB-06.02).
+ * Transactional notification producer (contract STAB-06.02, STAB-10.02..03).
  *
  * <p>Always executes inside the caller's active PostgreSQL transaction
  * ({@link Propagation#MANDATORY}), acquires a {@code FOR SHARE} row lock on
  * {@code notification_state(id=1)}, reads PostgreSQL {@code clock_timestamp()} at
- * the linearization point, and emits events only when {@code activated_at IS NOT NULL}.
- * No events are ever emitted for Teachers, Drafts, unchanged scores, feedback-only
- * updates, or failed/rolled-back operations.</p>
+ * the linearization point, emits events only when {@code activated_at IS NOT NULL},
+ * and handles replay/concurrent duplicate business identities idempotently via
+ * {@code INSERT ... ON CONFLICT DO NOTHING} without altering existing payloads or
+ * backfilling newly joined recipients.</p>
  */
 @Service
 public class NotificationProducer {
 
     private final NotificationEventRepository eventRepository;
     private final NotificationRepository notificationRepository;
-    private final JdbcTemplate jdbcTemplate;
+    private final NotificationEventStore eventStore;
 
     public NotificationProducer(
             NotificationEventRepository eventRepository,
             NotificationRepository notificationRepository,
-            JdbcTemplate jdbcTemplate
+            NotificationEventStore eventStore
     ) {
         this.eventRepository = eventRepository;
         this.notificationRepository = notificationRepository;
-        this.jdbcTemplate = jdbcTemplate;
+        this.eventStore = eventStore;
+    }
+
+    /**
+     * Acquires {@code FOR SHARE} on {@code notification_state(id=1)} and fetches PostgreSQL
+     * {@code clock_timestamp()} so callers such as Quiz/Assignment publish share the exact
+     * same linearization timestamp for {@code published_at} and {@code occurred_at}.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public NotificationEventStore.LinearizationState lockStateAndFetchClock() {
+        return eventStore.lockStateAndFetchClock();
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
-    public void onDocumentUploaded(Document document, Long actorId) {
-        StateClock state = lockStateAndFetchClock();
+    public Optional<UUID> onDocumentUploaded(Document document, Long actorId) {
+        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
         if (state.activatedAt() == null) {
-            return;
+            return Optional.empty();
         }
         Instant occurredAt = requireAtOrAfterCutoff(state);
 
-        List<Long> recipientIds = notificationRepository
-                .findStudentMembersEligibleAt(document.getClassId(), occurredAt)
-                .stream()
-                .map(ClassMember::getStudentId)
-                .toList();
-
-        NotificationEvent event = new NotificationEvent(
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
                 UUID.randomUUID(),
                 NotificationSourceType.DOCUMENT,
                 document.getId(),
@@ -77,28 +82,35 @@ public class NotificationProducer {
                 null,
                 null
         );
-        persistEventAndRecipients(event, recipientIds, occurredAt);
+        return persistIdempotent(cmd, () -> notificationRepository
+                .findStudentMembersEligibleAt(document.getClassId(), occurredAt)
+                .stream()
+                .map(ClassMember::getStudentId)
+                .toList());
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
-    public void onQuizPublished(Quiz quiz, Long actorId) {
+    public Optional<UUID> onQuizPublished(Quiz quiz, Long actorId) {
+        return onQuizPublished(quiz, actorId, null);
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public Optional<UUID> onQuizPublished(
+            Quiz quiz,
+            Long actorId,
+            NotificationEventStore.LinearizationState prelockedState
+    ) {
         if (quiz.getStatus() != QuizStatus.PUBLISHED) {
-            return;
+            return Optional.empty();
         }
-        StateClock state = lockStateAndFetchClock();
+        NotificationEventStore.LinearizationState state =
+                prelockedState != null ? prelockedState : eventStore.lockStateAndFetchClock();
         if (state.activatedAt() == null) {
-            return;
+            return Optional.empty();
         }
         Instant occurredAt = requireAtOrAfterCutoff(state);
 
-        List<Long> recipientIds = notificationRepository
-                .findStudentMembersEligibleAt(quiz.getClassId(), occurredAt)
-                .stream()
-                .filter(member -> EligibilityPolicy.isEligible(member.getJoinedAt(), quiz.getDeadline()))
-                .map(ClassMember::getStudentId)
-                .toList();
-
-        NotificationEvent event = new NotificationEvent(
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
                 UUID.randomUUID(),
                 NotificationSourceType.QUIZ,
                 quiz.getId(),
@@ -114,28 +126,36 @@ public class NotificationProducer {
                 null,
                 null
         );
-        persistEventAndRecipients(event, recipientIds, occurredAt);
+        return persistIdempotent(cmd, () -> notificationRepository
+                .findStudentMembersEligibleAt(quiz.getClassId(), occurredAt)
+                .stream()
+                .filter(member -> EligibilityPolicy.isEligible(member.getJoinedAt(), quiz.getDeadline()))
+                .map(ClassMember::getStudentId)
+                .toList());
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
-    public void onAssignmentPublished(Assignment assignment, Long actorId) {
+    public Optional<UUID> onAssignmentPublished(Assignment assignment, Long actorId) {
+        return onAssignmentPublished(assignment, actorId, null);
+    }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public Optional<UUID> onAssignmentPublished(
+            Assignment assignment,
+            Long actorId,
+            NotificationEventStore.LinearizationState prelockedState
+    ) {
         if (assignment.getStatus() != AssignmentStatus.PUBLISHED) {
-            return;
+            return Optional.empty();
         }
-        StateClock state = lockStateAndFetchClock();
+        NotificationEventStore.LinearizationState state =
+                prelockedState != null ? prelockedState : eventStore.lockStateAndFetchClock();
         if (state.activatedAt() == null) {
-            return;
+            return Optional.empty();
         }
         Instant occurredAt = requireAtOrAfterCutoff(state);
 
-        // Per STAB-06.02 contract, Assignment publish does NOT apply Quiz's EligibilityPolicy filter.
-        List<Long> recipientIds = notificationRepository
-                .findStudentMembersEligibleAt(assignment.getClassId(), occurredAt)
-                .stream()
-                .map(ClassMember::getStudentId)
-                .toList();
-
-        NotificationEvent event = new NotificationEvent(
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
                 UUID.randomUUID(),
                 NotificationSourceType.ASSIGNMENT,
                 assignment.getId(),
@@ -151,11 +171,16 @@ public class NotificationProducer {
                 null,
                 null
         );
-        persistEventAndRecipients(event, recipientIds, occurredAt);
+        // Per STAB-06.02 contract, Assignment publish does NOT apply Quiz's EligibilityPolicy filter.
+        return persistIdempotent(cmd, () -> notificationRepository
+                .findStudentMembersEligibleAt(assignment.getClassId(), occurredAt)
+                .stream()
+                .map(ClassMember::getStudentId)
+                .toList());
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
-    public void onSubmissionGraded(
+    public Optional<UUID> onSubmissionGraded(
             Submission submission,
             Assignment assignment,
             Long actorId,
@@ -163,15 +188,15 @@ public class NotificationProducer {
             BigDecimal newScore
     ) {
         if (newScore == null || (oldScore != null && oldScore.compareTo(newScore) == 0)) {
-            return;
+            return Optional.empty();
         }
         if (submission.getGradeRevision() < 1) {
             throw new IllegalStateException("Submission gradeRevision must be >= 1 before emitting grade notification");
         }
 
-        StateClock state = lockStateAndFetchClock();
+        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
         if (state.activatedAt() == null) {
-            return;
+            return Optional.empty();
         }
         Instant occurredAt = requireAtOrAfterCutoff(state);
 
@@ -181,12 +206,7 @@ public class NotificationProducer {
         BigDecimal normalizedBefore = oldScore == null ? null : oldScore.setScale(2, RoundingMode.UNNECESSARY);
         BigDecimal normalizedAfter = newScore.setScale(2, RoundingMode.UNNECESSARY);
 
-        boolean ownerEligible = assignment.getStatus() == AssignmentStatus.PUBLISHED
-                && notificationRepository.existsEligibleStudentMemberAt(
-                        assignment.getClassId(), submission.getStudentId(), occurredAt);
-        List<Long> recipientIds = ownerEligible ? List.of(submission.getStudentId()) : List.of();
-
-        NotificationEvent event = new NotificationEvent(
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
                 UUID.randomUUID(),
                 NotificationSourceType.SUBMISSION,
                 submission.getId(),
@@ -202,44 +222,42 @@ public class NotificationProducer {
                 normalizedBefore,
                 normalizedAfter
         );
-        persistEventAndRecipients(event, recipientIds, occurredAt);
+        return persistIdempotent(cmd, () -> {
+            boolean ownerEligible = assignment.getStatus() == AssignmentStatus.PUBLISHED
+                    && notificationRepository.existsEligibleStudentMemberAt(
+                    assignment.getClassId(), submission.getStudentId(), occurredAt);
+            return ownerEligible ? List.of(submission.getStudentId()) : List.of();
+        });
     }
 
-    private void persistEventAndRecipients(NotificationEvent event, List<Long> recipientIds, Instant createdAt) {
-        NotificationEvent savedEvent = eventRepository.saveAndFlush(event);
-        if (recipientIds.isEmpty()) {
-            return;
+    private Optional<UUID> persistIdempotent(
+            NotificationEventStore.EventInsertCommand cmd,
+            Supplier<List<Long>> recipientIdsSupplier
+    ) {
+        Optional<UUID> insertedId = eventStore.insertEventIfAbsent(cmd);
+        if (insertedId.isEmpty()) {
+            // Replay or concurrent duplicate of an already-committed business identity:
+            // return existing event without altering occurred_at/payload/read_at and
+            // WITHOUT re-scanning class_member to backfill newly joined recipients.
+            return eventRepository
+                    .findBySourceTypeAndSourceIdAndEventFamilyAndSourceVersion(
+                            cmd.sourceType(),
+                            cmd.sourceId(),
+                            cmd.eventFamily(),
+                            cmd.sourceVersion()
+                    )
+                    .map(NotificationEvent::getId);
         }
-        List<Notification> rows = recipientIds.stream()
-                .map(recipientId -> new Notification(savedEvent, recipientId, createdAt))
-                .toList();
-        notificationRepository.saveAllAndFlush(rows);
+        UUID eventId = insertedId.get();
+        List<Long> recipientIds = recipientIdsSupplier.get();
+        eventStore.insertRecipientsIfAbsent(eventId, recipientIds, cmd.occurredAt());
+        return Optional.of(eventId);
     }
 
-    private StateClock lockStateAndFetchClock() {
-        List<StateClock> rows = jdbcTemplate.query(
-                "SELECT activated_at, clock_timestamp() FROM notification_state WHERE id = 1 FOR SHARE",
-                (rs, rowNum) -> {
-                    OffsetDateTime activated = rs.getObject(1, OffsetDateTime.class);
-                    OffsetDateTime dbNow = rs.getObject(2, OffsetDateTime.class);
-                    return new StateClock(
-                            activated == null ? null : activated.toInstant(),
-                            dbNow.toInstant()
-                    );
-                }
-        );
-        if (rows.isEmpty()) {
-            return new StateClock(null, Instant.now());
-        }
-        return rows.get(0);
-    }
-
-    private static Instant requireAtOrAfterCutoff(StateClock state) {
+    private static Instant requireAtOrAfterCutoff(NotificationEventStore.LinearizationState state) {
         if (state.serverNow().isBefore(state.activatedAt())) {
             throw new IllegalStateException("PostgreSQL clock_timestamp() precedes notification activation cutoff");
         }
         return state.serverNow();
     }
-
-    private record StateClock(Instant activatedAt, Instant serverNow) {}
 }

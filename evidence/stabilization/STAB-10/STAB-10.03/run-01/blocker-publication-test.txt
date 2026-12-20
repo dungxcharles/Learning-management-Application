@@ -1,0 +1,98 @@
+﻿=== Run 1: PublicationMetadataIntegrationTest + NotificationProducerPolicyTest (logs/stab10-03/check-pub2.log) ===
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.442 s -- in com.learnclass.notification.NotificationProducerPolicyTest
+[INFO] Running com.learnclass.publication.PublicationMetadataIntegrationTest
+18:22:46.882 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.learnclass.publication.PublicationMetadataIntegrationTest]: PublicationMetadataIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+18:22:47.082 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.publication.PublicationMetadataIntegrationTest
+2026-12-20T18:22:47.620+07:00  INFO 13412 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : Starting PublicationMetadataIntegrationTest using Java 17.0.12 with PID 13412 (started by owner in D:\ICT-K69\20261 semester\Software Engineering\Final project\Learning_Management_App\logs\stab10-03\check-pub)
+2026-12-20T18:22:47.625+07:00  INFO 13412 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T18:22:53.504+07:00  INFO 13412 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : Started PublicationMetadataIntegrationTest in 6.231 seconds (process running for 8.966)
+[ERROR] Tests run: 9, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 11.19 s <<< FAILURE! -- in com.learnclass.publication.PublicationMetadataIntegrationTest
+[ERROR] com.learnclass.publication.PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat -- Time elapsed: 0.408 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.successfulPublish(PublicationMetadataIntegrationTest.java:120)
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat(PublicationMetadataIntegrationTest.java:130)
+[ERROR] com.learnclass.publication.PublicationMetadataIntegrationTest.quizPublishUsesServerTimeAndSurvivesRepeat -- Time elapsed: 0.351 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.successfulPublish(PublicationMetadataIntegrationTest.java:120)
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.quizPublishUsesServerTimeAndSurvivesRepeat(PublicationMetadataIntegrationTest.java:129)
+[ERROR] Failures: 
+[ERROR]   PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat:130->successfulPublish:120 expected: <false> but was: <true>
+[ERROR]   PublicationMetadataIntegrationTest.quizPublishUsesServerTimeAndSurvivesRepeat:129->successfulPublish:120 expected: <false> but was: <true>
+[ERROR] Tests run: 12, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project learnclass-backend: There are test failures.
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+
+=== Run 2: Full baseline test suite (logs/stab10-03/check-all-baseline.log) ===
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.09 s -- in com.learnclass.assignment.AssignmentDeleteIntegrationTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 22.98 s -- in com.learnclass.assignment.AssignmentDraftIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.403 s -- in com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.learnclass.assignment.AssignmentPublishValidationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.learnclass.assignment.AssignmentStudentStatusTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.learnclass.assignment.AssignmentTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.learnclass.assignment.SubmissionAccessPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.learnclass.assignment.SubmissionGradePolicyTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.531 s -- in com.learnclass.assignment.SubmissionGradingPendingNotificationIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 44.92 s -- in com.learnclass.assignment.SubmissionIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in com.learnclass.assignment.SubmissionProcessingRegistryTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.learnclass.assignment.SubmissionReceiptTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.886 s -- in com.learnclass.assignment.TeacherSubmissionIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.870 s -- in com.learnclass.classes.ClassCreateIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.091 s -- in com.learnclass.classes.ClassDeleteIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.896 s -- in com.learnclass.classes.ClassJoinIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.896 s -- in com.learnclass.classes.ClassLeaveRemoveIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.722 s -- in com.learnclass.classes.ClassViewsIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.547 s -- in com.learnclass.config.JwtAuthFilterIntegrationTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.418 s -- in com.learnclass.document.DocumentUploadIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.653 s -- in com.learnclass.LearnClassApplicationTests
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.learnclass.notification.NotificationCursorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.022 s -- in com.learnclass.notification.NotificationProducerIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.217 s -- in com.learnclass.notification.NotificationProducerPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in com.learnclass.notification.NotificationServiceMarkReadTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.439 s -- in com.learnclass.notification.NotificationStorageAndApiIntegrationTest
+[INFO] Running com.learnclass.publication.PublicationMetadataIntegrationTest
+2026-12-20T18:25:19.145+07:00  INFO 10684 --- [learnclass] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.learnclass.publication.PublicationMetadataIntegrationTest]: PublicationMetadataIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-20T18:25:19.156+07:00  INFO 10684 --- [learnclass] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.learnclass.LearnClassApplication for test class com.learnclass.publication.PublicationMetadataIntegrationTest
+2026-12-20T18:25:19.172+07:00  INFO 10684 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : Starting PublicationMetadataIntegrationTest using Java 17.0.12 with PID 10684 (started by owner in D:\ICT-K69\20261 semester\Software Engineering\Final project\Learning_Management_App\logs\stab10-03\check-pub)
+2026-12-20T18:25:19.172+07:00  INFO 10684 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : No active profile set, falling back to 1 default profile: "default"
+2026-12-20T18:25:19.861+07:00  INFO 10684 --- [learnclass] [           main] c.l.p.PublicationMetadataIntegrationTest : Started PublicationMetadataIntegrationTest in 0.701 seconds (process running for 124.616)
+[ERROR] Tests run: 9, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.690 s <<< FAILURE! -- in com.learnclass.publication.PublicationMetadataIntegrationTest
+[ERROR] com.learnclass.publication.PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat -- Time elapsed: 0.313 s <<< FAILURE!
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.successfulPublish(PublicationMetadataIntegrationTest.java:120)
+	at com.learnclass.publication.PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat(PublicationMetadataIntegrationTest.java:130)
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.206 s -- in com.learnclass.quiz.QuestionEntityMappingTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.495 s -- in com.learnclass.quiz.QuizAttemptStartIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.416 s -- in com.learnclass.quiz.QuizAutosaveIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.123 s -- in com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.822 s -- in com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.774 s -- in com.learnclass.quiz.QuizCreateDraftIntegrationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.78 s -- in com.learnclass.quiz.QuizEditIntegrationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.learnclass.quiz.QuizEditPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in com.learnclass.quiz.QuizEntityMappingTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.756 s -- in com.learnclass.quiz.QuizInFlightTrackingTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.887 s -- in com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.643 s -- in com.learnclass.quiz.QuizManualSubmitIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.learnclass.quiz.QuizManualSubmitTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.023 s -- in com.learnclass.quiz.QuizProgressIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.743 s -- in com.learnclass.quiz.QuizPublishIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.844 s -- in com.learnclass.quiz.QuizQuestionsIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.507 s -- in com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.968 s -- in com.learnclass.quiz.QuizResultAccessTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.162 s -- in com.learnclass.quiz.QuizResultIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.822 s -- in com.learnclass.quiz.QuizScoringServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.106 s -- in com.learnclass.quiz.QuizShufflePresentationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in com.learnclass.storage.FileStorageServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.learnclass.storage.FileValidatorTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.546 s -- in com.learnclass.user.AuthLogoutIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.775 s -- in com.learnclass.user.AuthServiceLoginTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.402 s -- in com.learnclass.user.AuthServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.939 s -- in com.learnclass.user.ChangePasswordIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.659 s -- in com.learnclass.user.UserProfileIntegrationTest
+[ERROR] Failures: 
+[ERROR]   PublicationMetadataIntegrationTest.assignmentPublishUsesServerTimeAndSurvivesRepeat:130->successfulPublish:120 expected: <false> but was: <true>
+[ERROR] Tests run: 337, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

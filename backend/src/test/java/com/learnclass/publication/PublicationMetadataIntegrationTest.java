@@ -105,6 +105,11 @@ class PublicationMetadataIntegrationTest {
                 (rs, n) -> rs.getTimestamp(1) == null ? null : rs.getTimestamp(1).toInstant(), id);
     }
 
+    private Instant dbNow() {
+        return jdbc.queryForObject("SELECT clock_timestamp()",
+                (rs, n) -> rs.getObject(1, java.time.OffsetDateTime.class).toInstant().truncatedTo(ChronoUnit.MICROS));
+    }
+
     private void successfulPublish(String kind) {
         Long id = draft(kind, true);
         String table = kind.equals("quizzes") ? "quiz" : "assignment";
@@ -112,9 +117,9 @@ class PublicationMetadataIntegrationTest {
         jdbc.update("UPDATE " + table + " SET created_at=? WHERE id=?", java.sql.Timestamp.from(old), id);
         Map initial = get(kind, id, ownerToken);
         assertTrue(initial.containsKey("publishedAt")); assertNull(initial.get("publishedAt"));
-        Instant before = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        Instant before = dbNow();
         ResponseEntity<Map> response = publish(kind, id, ownerToken);
-        Instant after = Instant.now();
+        Instant after = dbNow();
         assertEquals(HttpStatus.OK, response.getStatusCode());
         Instant actual = Instant.parse((String) response.getBody().get("publishedAt"));
         assertFalse(actual.isBefore(before)); assertFalse(actual.isAfter(after));

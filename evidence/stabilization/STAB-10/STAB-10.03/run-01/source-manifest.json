@@ -1,0 +1,76 @@
+{
+  "generatedAt": "2026-12-20T18:37:01+07:00",
+  "branch": "codex/stab09-complete",
+  "baseHead": "0846db0",
+  "stagedCopyFilesChecked": 201,
+  "stagedCopyMismatches": [],
+  "stab1003TouchedAndAddedFiles": [
+    {
+      "path": "backend/src/main/java/com/learnclass/common/DbClock.java",
+      "sha256": "c85c86baf6317d73615d3bd530731ce25143b0eacdf3af1a78c8b264ccb71c15"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationEventStore.java",
+      "sha256": "3e0029740e2291cc4e533a7af5f4135af270304aa37ebc1103a8efebe4fa35b4"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationProducer.java",
+      "sha256": "320ed99645d95705a3042c52057dd393d62f8e0dd0fbf64a0d360261df3f3ef3"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/classes/ClassService.java",
+      "sha256": "825a2eaa7f6a17a4e566aefb7988ba792b79e3a179061da41073b3bb08016c39"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/quiz/Quiz.java",
+      "sha256": "a03357d2621ef06b388d292ccbc8445a79d4b728708d816342e3cb74bf7300cb"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/quiz/QuizRepository.java",
+      "sha256": "4d27f26a822b303313432d80417e485aaf6706983689d2452a4fe0c5d4e39704"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/quiz/QuizService.java",
+      "sha256": "f13da60e15aa5dd5c930d0fea6f507c3b4e955bffee2597f3aaa3bb16cbd2618"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/assignment/Assignment.java",
+      "sha256": "256b4d3d8d6c64317015653e4671ef1ff19e2e6f40627e93a44d12cf56ee5730"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java",
+      "sha256": "fa22f78b9bfa1c4c62e22cc83157ab13a7f333a3c269c626e6c31e708b4da070"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/assignment/AssignmentService.java",
+      "sha256": "fa52f250b3f40afe7cda0d3d39106c20a8579e0725c902ef8245e79ea7e064f6"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java",
+      "sha256": "6720ac4ff6628a9df5ecd267e02dd663ed98cc8d32170afeb7d4c5cd1ce3a5b1"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java",
+      "sha256": "5ea90e6eb0b87f31accd8cdfcb406bae95cd0044a63219e680fadc98848d502e"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationReliabilityAndConcurrencyIntegrationTest.java",
+      "sha256": "2ca144f9f146e1c6940505616fb879388579abd980829bf3c84be61f99b8ac58"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java",
+      "sha256": "05d2b5607eef81a992cfc852f68f1d83106af3bb7c09d449fa4064fe27cf2b6a"
+    }
+  ],
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "immutableFileSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "builtJarSha256": "978d92e66cc0c190c0a5aab593b01c606ac52eae5a801206d484d145738f984a"
+}

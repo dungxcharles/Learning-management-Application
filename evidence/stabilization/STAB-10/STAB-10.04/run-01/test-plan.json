@@ -1,0 +1,55 @@
+{
+  "createdAt": "2026-12-20T19:08:45+07:00",
+  "phase": "BEFORE_CODE_CHANGE",
+  "step": "STAB-10.04",
+  "run": "run-01",
+  "gates": [
+    "GATE-STAB-10-04",
+    "GATE-STAB-10-05"
+  ],
+  "relatedTCs": [
+    "TC-STAB-NOTI-06",
+    "TC-STAB-NOTI-07",
+    "TC-STAB-NOTI-10",
+    "TC-STAB-NOTI-11",
+    "TC-STAB-DATA-02"
+  ],
+  "scopeBoundary": "ONLY STAB-10.04 (GATE-STAB-10-04 and GATE-STAB-10-05): implement GET /api/v1/notifications/{id}/target sharing live authorization logic with GET /api/v1/notifications (200/403/404 generic, no resource oracle on lost class access, read_at preserved), verify cutoff pre-activation/activation/JVM+PostgreSQL restart durability/trigger ERRCODE 23514/post-cutoff regrade of old assignment, membership boundary (Draft before join/Publish after join, EligibilityPolicy, exact joined_at == occurred_at vs >), Teacher empty API & 403 guards, and target guard (available, deleted, left/removed, cross-account, no download bypass). NO GATE-STAB-10-06 (STAB-10.05), NO AC-NOTI-01..06 certification, NO UI STAB-11.",
+  "mandatoryVariants": [
+    {
+      "id": "G10-04-V01",
+      "gate": "GATE-STAB-10-04",
+      "tc": "TC-STAB-NOTI-06, TC-STAB-DATA-02",
+      "description": "Pre-activation business actions (upload Document, Publish Quiz/Assignment, submit & grade) produce 0 events; activate notification_state.activated_at once -> 0 backfill on API read & new join; restart BOTH backend JVM AND Docker PostgreSQL container -> activated_at unchanged to microsecond, 0 backfill, DB trigger blocks UPDATE/DELETE (ERRCODE 23514); post-cutoff regrade of pre-cutoff assignment emits ASSIGNMENT_GRADE_UPDATED for submission owner",
+      "expected": "0 pre-cutoff events; 0 backfill across activation/read/join/JVM+DB restart; cutoff write-once trigger raises 23514; post-cutoff regrade of old assignment creates valid ASSIGNMENT_GRADE_UPDATED for S1"
+    },
+    {
+      "id": "G10-04-V02",
+      "gate": "GATE-STAB-10-04",
+      "tc": "TC-STAB-NOTI-07",
+      "description": "Quiz Draft & Assignment Draft created BEFORE Snew joins, Published AFTER Snew joins; late-joining student failing EligibilityPolicy on Quiz vs Assignment; prior Document/Publish events before Snew joins; controlled timestamp boundary joined_at == occurred_at vs joined_at > occurred_at",
+      "expected": "Snew receives Draft-before-join / Publish-after-join Quiz & Assignment notifications (not excluded by Draft created_at); ineligible student excluded from QUIZ_PUBLISHED but included in ASSIGNMENT_PUBLISHED; 0 backfill of pre-join events; joined_at == occurred_at included, joined_at > occurred_at excluded"
+    },
+    {
+      "id": "G10-05-V01",
+      "gate": "GATE-STAB-10-05",
+      "tc": "TC-STAB-NOTI-11 (API)",
+      "description": "Student joins, submits, replaces submission; Teacher uploads Document, Publishes Quiz/Assignment, grades & regrades -> Teacher calls GET /notifications, GET /notifications/{id}/target, PATCH /notifications/{id}/read (existing & non-existing IDs)",
+      "expected": "Teacher GET /notifications returns 200 with items=[], unreadCount=0, nextCursor=null; 0 DB notification rows for teacherId; Teacher GET /target and PATCH /read return 403 for both existing and non-existing IDs"
+    },
+    {
+      "id": "G10-05-V02",
+      "gate": "GATE-STAB-10-05",
+      "tc": "TC-STAB-NOTI-10 (API)",
+      "description": "GET /api/v1/notifications/{id}/target auth & guard matrix: unauthenticated & logged-out token -> 401; available Document/Quiz/Assignment/Grade -> 200 {kind, classId, resourceId} + target detail/download succeeds; deleted resource -> list UNAVAILABLE + /target 404 generic + direct download 404 + PATCH /read still 200; lost membership (leave & removeMember, including after resource deletion) -> list UNAVAILABLE + /target 403 generic (no resource oracle!) + direct download/detail 403 + read_at preserved; cross-account S2 -> 403 generic; non-existing/<=0 ID -> 404 generic",
+      "expected": "Exact 401/200/403/404 semantics matching GET /notifications AVAILABLE/UNAVAILABLE, generic error responses leaking zero forbidden metadata, direct download/detail guards intact, read_at never rolled back"
+    },
+    {
+      "id": "G10-04-05-V03",
+      "gate": "GATE-STAB-10-04, GATE-STAB-10-05",
+      "tc": "Clean Maven verify, live runtime & invariants",
+      "description": "Full `cmd /c \"mvn -B -o clean verify\"` on copied source + isolated UTF-8 suite DB, full live JAR verification with real JVM + PostgreSQL container restart on 127.0.0.1:18099 / learnclass_stab10_04, immutable schema.sql/V001/pom.xml SHA-256, secretScan=PASS",
+      "expected": "100% Maven PASS (0 fail/0 error/0 skip, no 'Nothing to compile', Hibernate 14-table validate PASS, HHH90003004=false), 100% live checks PASS, immutable SHA-256 unchanged, secretScan=PASS"
+    }
+  ]
+}

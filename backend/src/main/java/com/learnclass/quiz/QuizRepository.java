@@ -19,6 +19,9 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
 
     long countByClassId(Long classId);
 
+    @Query("SELECT q.classId FROM Quiz q WHERE q.id = :id")
+    Optional<Long> findClassIdById(@Param("id") Long id);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT q FROM Quiz q WHERE q.id = :id")
     Optional<Quiz> lockById(@Param("id") Long id);

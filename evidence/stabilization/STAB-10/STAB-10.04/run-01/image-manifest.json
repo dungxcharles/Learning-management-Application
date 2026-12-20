@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-20T19:27:28+07:00",
+  "step": "STAB-10.04",
+  "run": "run-01",
+  "images": [
+    {
+      "file": "before-api.png",
+      "role": "before",
+      "sourceNote": "Rendered from actual API/DB/Maven log — NOT application UI",
+      "sha256": "f7c93ca8581e5594173159b3f86f2fe3bfcef12f3263bf6b62979f64aedd2045",
+      "dimensions": [
+        1280,
+        512
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-api.png",
+      "role": "after-live",
+      "sourceNote": "Rendered from actual API/DB/Maven log — NOT application UI",
+      "sha256": "4d18beae9a1260b985ff79217d4fe2b851ca00be15ada4f13f031bad3b5f5c92",
+      "dimensions": [
+        1280,
+        637
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "backend-tests.png",
+      "role": "after-tests",
+      "sourceNote": "Rendered from actual API/DB/Maven log — NOT application UI",
+      "sha256": "534f5c56063d6284021f600f948665ab77fac8956ff5e5a7086bded783ee74ff",
+      "dimensions": [
+        1280,
+        632
+      ],
+      "embeddedInDocxExactMatch": true
+    }
+  ]
+}

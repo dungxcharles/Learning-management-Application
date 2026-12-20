@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-12-20T19:09:47+07:00",
+  "phase": "BEFORE_STAB_10_04_AT_STAB_10_03_CODE",
+  "backendPort": 18099,
+  "dbContainer": "learnclass-stab10-04-pg",
+  "dbName": "learnclass_stab10_04_before",
+  "activatedAt": "2026-12-20 12:09:47.617907+00",
+  "notificationIdProbed": 1,
+  "codeAuditBefore": {
+    "controllerHasTargetRoute": false,
+    "serviceHasResolveTargetMethod": false,
+    "serviceDistinguishes403vs404": false
+  },
+  "beforeTargetEndpointCalls": [
+    {
+      "caller": "Unauthenticated",
+      "endpoint": "GET /api/v1/notifications/1/target",
+      "expectedAfterStab1004": 401,
+      "actualAtStab1003": 401,
+      "note": "Security filter rejects before routing (401)"
+    },
+    {
+      "caller": "S1 (owner, valid member & doc exists)",
+      "endpoint": "GET /api/v1/notifications/1/target",
+      "expectedAfterStab1004": 200,
+      "actualAtStab1003": 404,
+      "errorCode": "NOT_FOUND",
+      "note": "GAP: endpoint not implemented -> 404 instead of 200 {kind,classId,resourceId}"
+    },
+    {
+      "caller": "S2 (other student, not recipient)",
+      "endpoint": "GET /api/v1/notifications/1/target",
+      "expectedAfterStab1004": 403,
+      "actualAtStab1003": 404,
+      "errorCode": "NOT_FOUND",
+      "note": "GAP: endpoint not implemented -> 404 instead of 403 FORBIDDEN"
+    },
+    {
+      "caller": "Teacher",
+      "endpoint": "GET /api/v1/notifications/1/target",
+      "expectedAfterStab1004": 403,
+      "actualAtStab1003": 404,
+      "errorCode": "NOT_FOUND",
+      "note": "GAP: endpoint not implemented -> 404 instead of 403 FORBIDDEN"
+    }
+  ],
+  "runtimeDbStillPreCutoff": "unchanged_null_on_learnclass_stab10_04"
+}

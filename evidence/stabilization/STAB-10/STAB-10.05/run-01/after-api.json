@@ -1,0 +1,180 @@
+{
+  "completedAt": "2026-12-20T21:34:19+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "port": "127.0.0.1:18100",
+  "database": "127.0.0.1:15441/learnclass_stab10_05_live",
+  "activatedAtOnceOnIsolatedLiveDb": "2026-12-20 14:33:47.050652+00\nUPDATE 1",
+  "jarPath": "logs\\stab10-05\\after-build\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+  "jarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "passedChecks": 8,
+  "totalChecks": 8,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "H01",
+      "area": "NOTI-01",
+      "name": "Document upload notifies enrolled students (S1/S2=2, S3=0); metadata edit emits 0 extra events",
+      "passed": true,
+      "detail": {
+        "doc1Id": 1,
+        "doc2Id": 2,
+        "docUpdateStatus": 200,
+        "s1Count": 2,
+        "s2Count": 2,
+        "s3Count": 0
+      }
+    },
+    {
+      "id": "H02",
+      "area": "QZ/AS Publish + NOTI-02/03",
+      "name": "Draft/failed Publish emit 0; first Publish sets UTC microsecond published_at == occurred_at; repeat Publish returns 409",
+      "passed": true,
+      "detail": {
+        "quizFailPublishStatus": 400,
+        "quizPublishStatuses": [
+          200,
+          409
+        ],
+        "quizPublishedAtEqOccurredAt": true,
+        "quizTimestamp": "2026-12-20 14:34:07.991168+00",
+        "asgPublishStatuses": [
+          200,
+          409
+        ],
+        "asgPublishedAtEqOccurredAt": true,
+        "asgTimestamp": "2026-12-20 14:34:08.314836+00"
+      }
+    },
+    {
+      "id": "H03",
+      "area": "AS-07/08 + NOTI-04/08",
+      "name": "Pre-deadline (400), stale fileVersion (409), invalid score (400) guarded; null->0->8->0 creates 3 revisions; 0.00/feedback-only emits 0; S2=0",
+      "passed": true,
+      "detail": {
+        "guardStatuses": {
+          "preDeadline": 400,
+          "staleFileVersion": 409,
+          "invalidScore": 400
+        },
+        "gradeStatuses": [
+          200,
+          200,
+          200,
+          200
+        ],
+        "gradeRevisionDb": 3,
+        "gradeEventsDb": [
+          "ASSIGNMENT_GRADED|1|NULL|0.00",
+          "ASSIGNMENT_GRADE_UPDATED|2|0.00|8.00",
+          "ASSIGNMENT_GRADE_UPDATED|3|8.00|0.00"
+        ],
+        "s2GradeNotifications": 0
+      }
+    },
+    {
+      "id": "H04",
+      "area": "GET /notifications (NOTI-12)",
+      "name": "Keyset pagination (limit=2 + nextCursor), unreadCount=7, serverTime, limit/cursor 400 validation, S3 cursor isolation",
+      "passed": true,
+      "detail": {
+        "page1Ids": [
+          11,
+          10
+        ],
+        "page2Ids": [
+          9,
+          7
+        ],
+        "unreadCount": 7,
+        "hasServerTime": true,
+        "validation400": {
+          "limit0": 400,
+          "limit101": 400,
+          "badCursor": 400
+        },
+        "s3UsingS1Cursor": {
+          "status": 200,
+          "items": 0,
+          "unread": 0
+        }
+      }
+    },
+    {
+      "id": "H05",
+      "area": "PATCH /read (NOTI-09/12 API)",
+      "name": "401/403/404 enforced; body recipientId/readAt ignored; repeat PATCH preserves exact readAt; unreadCount 7->6; other item untouched",
+      "passed": true,
+      "detail": {
+        "authErrors": {
+          "unauth": 401,
+          "teacher": 403,
+          "s2Cross": 403,
+          "missing": 404
+        },
+        "firstReadAt": "2026-12-20T14:34:17.884244Z",
+        "repeatReadAt": "2026-12-20T14:34:17.884244Z",
+        "idempotentExactMatch": true,
+        "unreadAfterMarkOne": 6,
+        "otherItemStillUnread": true
+      }
+    },
+    {
+      "id": "H06",
+      "area": "GET /target & Masking (NOTI-10 API)",
+      "name": "200 available; 401 unauth/logged-out; 404 generic deleted; 403 generic lost-class (even after delete -> 0 oracle); direct download guarded",
+      "passed": true,
+      "detail": {
+        "availableGradeTarget": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "authStatuses": {
+          "unauth": 401,
+          "teacher": 403,
+          "cross": 403,
+          "zero": 404,
+          "missing": 404
+        },
+        "s2LostMasked": true,
+        "s2LostBeforeDeleteStatus": 403,
+        "s1DeletedDocStatus": 404,
+        "s2LostAfterDeleteStatusNoOracle": 403,
+        "directDownloadGuards": {
+          "s1DeletedDoc": 404,
+          "s2LostClassDoc": 403
+        },
+        "loggedOutTokenStatuses": {
+          "list": 401,
+          "target": 401
+        }
+      }
+    },
+    {
+      "id": "H07",
+      "area": "Teacher Empty (NOTI-11 API)",
+      "name": "Teacher receives 200 empty (items=[], unreadCount=0, nextCursor=null), 0 DB notification rows, 403 on /read and /target (even missing ID)",
+      "passed": true,
+      "detail": {
+        "teacherListStatus": 200,
+        "teacherItemsCount": 0,
+        "teacherUnreadCount": 0,
+        "teacherNextCursor": null,
+        "teacherDbNotificationRows": 0,
+        "teacherRead403": 403,
+        "teacherTargetMissingId403": 403
+      }
+    },
+    {
+      "id": "H08",
+      "area": "API Error Body Hygiene",
+      "name": "Captured API error responses contain zero passwords, JWTs, secrets, or forbidden resource/class titles",
+      "passed": true,
+      "detail": {
+        "errorResponsesInspected": 16,
+        "leakedTokens": []
+      }
+    }
+  ]
+}

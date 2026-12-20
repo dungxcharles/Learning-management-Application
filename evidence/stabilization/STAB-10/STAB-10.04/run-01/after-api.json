@@ -1,0 +1,160 @@
+{
+  "capturedAt": "2026-12-20T19:23:12+07:00",
+  "phase": "AFTER_STAB_10_04_LIVE_PRODUCTION_WITH_JVM_AND_PG_RESTART",
+  "backendPort": 18099,
+  "dbContainer": "learnclass-stab10-04-pg",
+  "dbName": "learnclass_stab10_04",
+  "passedChecks": 9,
+  "totalChecks": 9,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "L01",
+      "gate": "GATE-STAB-10-04",
+      "name": "Pre-cutoff business actions (Doc/Quiz/Asg/Grade) emit 0 events while keeping published_at",
+      "passed": true,
+      "detail": {
+        "initialState": "1|NULL",
+        "eventsBeforeCutoff": 0,
+        "notificationsBeforeCutoff": 0,
+        "oldQuizPublishedAt": "2026-12-20 12:22:46.641381+00"
+      }
+    },
+    {
+      "id": "L02",
+      "gate": "GATE-STAB-10-04",
+      "name": "One-time activation produces 0 backfill across S1/S2/Teacher API reads",
+      "passed": true,
+      "detail": {
+        "activatedAt": "2026-12-20 12:22:55.689912+00",
+        "eventsAfterActivation": 0,
+        "s1Unread": 0,
+        "s2Unread": 0,
+        "teacherUnread": 0
+      }
+    },
+    {
+      "id": "L03",
+      "gate": "GATE-STAB-10-04",
+      "name": "After JVM + PostgreSQL restart: cutoff identical, 0 backfill, trigger blocks reset/shift/delete (23514)",
+      "passed": true,
+      "detail": {
+        "activatedAtBeforeRestart": "2026-12-20 12:22:55.689912+00",
+        "activatedAtAfterRestart": "2026-12-20 12:22:55.689912+00",
+        "eventsAfterRestart": 0,
+        "updateNullBlocked": true,
+        "updateShiftBlocked": true,
+        "deleteBlocked": true
+      }
+    },
+    {
+      "id": "L04",
+      "gate": "GATE-STAB-10-04",
+      "name": "Post-cutoff regrade (5->9) on pre-cutoff Assignment notifies S1 only and resolves /target 200",
+      "passed": true,
+      "detail": {
+        "regradeHttp": 200,
+        "s1Unread": 1,
+        "s2Unread": 0,
+        "targetHttp": 200,
+        "targetBody": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        }
+      }
+    },
+    {
+      "id": "L05",
+      "gate": "GATE-STAB-10-04",
+      "name": "Snew gets 0 pre-join backfill and receives both Draft-before-join/Publish-after-join Quiz & Assignment",
+      "passed": true,
+      "detail": {
+        "snewBeforePublish": 0,
+        "snewAfterPublishCount": 2,
+        "snewTypes": [
+          "ASSIGNMENT_PUBLISHED",
+          "QUIZ_PUBLISHED"
+        ]
+      }
+    },
+    {
+      "id": "L06",
+      "gate": "GATE-STAB-10-05",
+      "name": "Teacher notifications always 200 empty (0 DB rows) and Teacher /target & /read return 403 for existing & missing IDs",
+      "passed": true,
+      "detail": {
+        "teacherListEmpty": true,
+        "teacherDbRows": 0,
+        "teacherGuardStatuses": [
+          403,
+          403,
+          403,
+          403
+        ]
+      }
+    },
+    {
+      "id": "L07",
+      "gate": "GATE-STAB-10-05",
+      "name": "Target auth (401/403/404 generic) + available Document/Quiz/Assignment 200 and direct endpoints 200",
+      "passed": true,
+      "detail": {
+        "authErrorStatuses": [
+          401,
+          401,
+          404,
+          404,
+          403
+        ],
+        "availableTargetStatuses": [
+          200,
+          200,
+          200
+        ],
+        "directDetailDownloadStatuses": [
+          200,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "gate": "GATE-STAB-10-05",
+      "name": "Deleted resources: list UNAVAILABLE generic, /target 404 generic, download 404, PATCH /read 200 preserved",
+      "passed": true,
+      "detail": {
+        "deletedDocListState": "UNAVAILABLE",
+        "deletedTargetStatuses": [
+          404,
+          404
+        ],
+        "directDownloadAfterDelete": 404,
+        "markReadStatus": 200,
+        "readAtPreserved": true
+      }
+    },
+    {
+      "id": "L09",
+      "gate": "GATE-STAB-10-05",
+      "name": "Lost membership (leave & removeMember): UNAVAILABLE, /target 403 generic (no oracle after delete), download 403, read_at preserved",
+      "passed": true,
+      "detail": {
+        "allLostMembershipRowsMasked": true,
+        "targetAndDownload403s": [
+          403,
+          403,
+          403,
+          403
+        ],
+        "noOracle403AfterResourceDelete": [
+          403,
+          403
+        ],
+        "s2ReadAtPreserved": true,
+        "snewMarkReadAfter403": 200
+      }
+    }
+  ]
+}

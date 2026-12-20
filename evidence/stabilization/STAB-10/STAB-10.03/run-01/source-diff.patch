@@ -1,0 +1,875 @@
+diff --git a/backend/src/main/java/com/learnclass/assignment/Assignment.java b/backend/src/main/java/com/learnclass/assignment/Assignment.java
+index e103af3..c31453c 100644
+--- a/backend/src/main/java/com/learnclass/assignment/Assignment.java
++++ b/backend/src/main/java/com/learnclass/assignment/Assignment.java
+@@ -69,8 +69,12 @@ public class Assignment {
+ 
+     // The transactional Publish service validates first and holds the row lock.
+     void publish() {
++        publish(Instant.now());
++    }
++
++    void publish(Instant serverNow) {
+         this.status = AssignmentStatus.PUBLISHED;
+-        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
++        this.publishedAt = serverNow.truncatedTo(ChronoUnit.MICROS);
+     }
+     void updateDraft(String title, String instructions, Instant deadline) {
+         this.title = title;
+diff --git a/backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java b/backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java
+index 1652250..34a7e68 100644
+--- a/backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java
++++ b/backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java
+@@ -11,6 +11,9 @@ import java.util.Optional;
+ public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
+     List<Assignment> findByClassIdOrderByCreatedAtDescIdDesc(Long classId);
+     List<Assignment> findByClassIdAndStatusOrderByCreatedAtDescIdDesc(Long classId, AssignmentStatus status);
++    @Query("SELECT a.classId FROM Assignment a WHERE a.id = :id")
++    Optional<Long> findClassIdById(@Param("id") Long id);
++
+     @Lock(LockModeType.PESSIMISTIC_WRITE)
+     @Query("SELECT a FROM Assignment a WHERE a.id = :id")
+     Optional<Assignment> lockById(@Param("id") Long id);
+diff --git a/backend/src/main/java/com/learnclass/assignment/AssignmentService.java b/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
+index a425180..3d41377 100644
+--- a/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
++++ b/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
+@@ -6,6 +6,8 @@ import com.learnclass.classes.ClassMember;
+ import com.learnclass.classes.Clazz;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
++import com.learnclass.common.DbClock;
++import com.learnclass.notification.NotificationEventStore;
+ import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.user.Role;
+ import com.learnclass.user.User;
+@@ -36,10 +38,11 @@ public class AssignmentService {
+     private final FileStorageService storage;
+     private final SubmissionProcessingRegistry processing;
+     private final NotificationProducer notificationProducer;
++    private final DbClock dbClock;
+ 
+     public AssignmentService(AssignmentRepository assignments, ClassRepository classes, ClassMemberRepository members,
+                              SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing,
+-                             NotificationProducer notificationProducer) {
++                             NotificationProducer notificationProducer, DbClock dbClock) {
+         this.assignments = assignments;
+         this.classes = classes;
+         this.members = members;
+@@ -47,6 +50,7 @@ public class AssignmentService {
+         this.storage = storage;
+         this.processing = processing;
+         this.notificationProducer = notificationProducer;
++        this.dbClock = dbClock;
+     }
+ 
+     @Transactional
+@@ -104,14 +108,25 @@ public class AssignmentService {
+ 
+     @Transactional
+     public AssignmentResponse publish(Long assignmentId) {
+-        Assignment assignment = assignments.lockById(assignmentId)
++        // STAB-10.03: đọc scalar classId không nạp entity vào L1 cache → khóa `classes` → khóa `assignment` → kiểm lại quyền/trạng thái mới nhất
++        Long classId = assignments.findClassIdById(assignmentId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
+-        Clazz clazz = classes.findById(assignment.getClassId())
++        Clazz clazz = classes.lockById(classId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+-        validateForPublish(assignment, clazz, CurrentUser.get(), Instant.now());
+-        assignment.publish();
++        Assignment assignment = assignments.lockById(assignmentId)
++                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
++        if (!assignment.getClassId().equals(clazz.getId())) {
++            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập");
++        }
++        User actor = CurrentUser.get();
++        validateForPublish(assignment, clazz, actor, dbClock.now());
++        // STAB-10.03: linearization clock_timestamp() taken after locks & validation under FOR SHARE on notification_state
++        NotificationEventStore.LinearizationState state = notificationProducer.lockStateAndFetchClock();
++        Instant publishNow = state.serverNow();
++        validateForPublish(assignment, clazz, actor, publishNow);
++        assignment.publish(publishNow);
+         Assignment saved = assignments.saveAndFlush(assignment);
+-        notificationProducer.onAssignmentPublished(saved, CurrentUser.get().getId());
++        notificationProducer.onAssignmentPublished(saved, actor.getId(), state);
+         return AssignmentResponse.from(saved);
+     }
+ 
+diff --git a/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java b/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
+index 1ebfd0a..2fd314a 100644
+--- a/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
++++ b/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
+@@ -45,11 +45,20 @@ class SubmissionGradeCoordinator {
+             // Check before waiting for the assignment row, so an in-flight upload gets an immediate 409.
+             if (processing.hasOnTime(current.getId(), initial.getStudentId(), current.getDeadline())) throw pending();
+             return transactions.execute(status -> {
++                // STAB-10.03: thứ tự khóa chuẩn class -> assignment -> submission
++                Clazz lockedClass = classes.lockById(current.getClassId())
++                        .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+                 Assignment locked = assignments.lockById(initial.getAssignmentId())
+                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
++                if (!locked.getClassId().equals(lockedClass.getId())) {
++                    throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập");
++                }
+                 Submission submission = submissions.findById(submissionId)
+                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp"));
+-                SubmissionGradePolicy.requireEligible(submission, locked, clazz, teacher, Instant.now());
++                if (!submission.getAssignmentId().equals(locked.getId())) {
++                    throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp");
++                }
++                SubmissionGradePolicy.requireEligible(submission, locked, lockedClass, teacher, Instant.now());
+                 if (processing.hasOnTime(locked.getId(), submission.getStudentId(), locked.getDeadline())) throw pending();
+                 if (!SubmissionFileVersion.of(submission).equals(fileVersion)) {
+                     throw new BusinessException(409, "SUBMISSION_CHANGED", "File bài nộp đã thay đổi; hãy tải lại");
+diff --git a/backend/src/main/java/com/learnclass/classes/ClassService.java b/backend/src/main/java/com/learnclass/classes/ClassService.java
+index 6554b84..d64af6a 100644
+--- a/backend/src/main/java/com/learnclass/classes/ClassService.java
++++ b/backend/src/main/java/com/learnclass/classes/ClassService.java
+@@ -9,6 +9,7 @@ import com.learnclass.classes.dto.JoinClassResponse;
+ import com.learnclass.classes.dto.MemberResponse;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
++import com.learnclass.common.DbClock;
+ import com.learnclass.user.Role;
+ import com.learnclass.user.User;
+ import com.learnclass.user.UserRepository;
+@@ -51,17 +52,20 @@ public class ClassService {
+     private final UserRepository userRepository;
+     private final JdbcTemplate jdbcTemplate;
+     private final TransactionTemplate txTemplate;
++    private final DbClock dbClock;
+ 
+     public ClassService(ClassRepository classRepository,
+                         ClassMemberRepository memberRepository,
+                         UserRepository userRepository,
+                         JdbcTemplate jdbcTemplate,
+-                        PlatformTransactionManager txManager) {
++                        PlatformTransactionManager txManager,
++                        DbClock dbClock) {
+         this.classRepository = classRepository;
+         this.memberRepository = memberRepository;
+         this.userRepository = userRepository;
+         this.jdbcTemplate = jdbcTemplate;
+         this.txTemplate = new TransactionTemplate(txManager);
++        this.dbClock = dbClock;
+     }
+ 
+     @Transactional
+@@ -132,27 +136,29 @@ public class ClassService {
+                     Map.of("joinCode", "Mã tham gia phải gồm đúng 6 ký tự chữ in hoa hoặc số"));
+         }
+ 
+-        Clazz clazz = classRepository.findByJoinCode(code)
++        Clazz found = classRepository.findByJoinCode(code)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
+ 
+-        // Đã là thành viên → idempotent 200, joinedAt gốc
+-        var existing = memberRepository.findByClassIdAndStudentId(clazz.getId(), student.getId());
+-        if (existing.isPresent()) {
+-            return JoinClassResponse.of(clazz, existing.get());
+-        }
+-
+-        // Chưa là thành viên → ghi trong transaction riêng; race → unique constraint
++        // STAB-10.03 (STAB-06.02): đọc classId không khóa → khóa dòng `classes` trước → kiểm lại
++        // tồn tại & membership → ghi `joined_at = PostgreSQL clock_timestamp()` sau khóa lớp.
+         try {
+             return txTemplate.execute(tx -> {
++                Clazz lockedClass = classRepository.lockById(found.getId())
++                        .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
++                var existing = memberRepository.findByClassIdAndStudentId(lockedClass.getId(), student.getId());
++                if (existing.isPresent()) {
++                    return JoinClassResponse.of(lockedClass, existing.get());
++                }
++                Instant serverJoinedAt = dbClock.now();
+                 ClassMember m = memberRepository.saveAndFlush(
+-                        new ClassMember(clazz.getId(), student.getId(), Instant.now()));
+-                return JoinClassResponse.of(clazz, m);
++                        new ClassMember(lockedClass.getId(), student.getId(), serverJoinedAt));
++                return JoinClassResponse.of(lockedClass, m);
+             });
+         } catch (DataIntegrityViolationException e) {
+-            // §11 case 1: request đồng thời — chỉ một bản ghi thắng, bên thua nhận bản ghi thắng
+-            ClassMember winner = memberRepository.findByClassIdAndStudentId(clazz.getId(), student.getId())
++            // §11 case 1: lớp bảo vệ bổ sung nếu unique constraint kích hoạt đồng thời
++            ClassMember winner = memberRepository.findByClassIdAndStudentId(found.getId(), student.getId())
+                     .orElseThrow(() -> new BusinessException(500, "INTERNAL_ERROR", "Lỗi đồng thời khi tham gia lớp"));
+-            return JoinClassResponse.of(clazz, winner);
++            return JoinClassResponse.of(found, winner);
+         }
+     }
+ 
+@@ -299,7 +305,8 @@ public class ClassService {
+      */
+     @Transactional
+     public void leaveClass(Long classId) {
+-        Clazz clazz = classRepository.findById(classId)
++        // STAB-10.03: thứ tự khóa chuẩn class -> membership
++        Clazz clazz = classRepository.lockById(classId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+         User user = CurrentUser.get();
+         if (user.getRole() != Role.STUDENT) {
+@@ -309,20 +316,27 @@ public class ClassService {
+                 .orElseThrow(() -> new BusinessException(403, "FORBIDDEN", "Bạn không phải thành viên của lớp này"));
+         checkNoActivity(clazz.getId(), membership.getStudentId());
+         memberRepository.delete(membership);
++        memberRepository.flush();
+     }
+ 
+     /**
+      * CL-04.01 — DELETE /classes/{id}/members/{studentId} (Teacher CHỦ lớp xóa thành viên):
+-     * requireClassOwner tái sử dụng từ CL-02 (Teacher ngoài lớp → 403, lớp không tồn tại → 404);
++     * kiểm quyền chủ lớp trên dòng `classes` đã khóa (Teacher ngoài lớp → 403, lớp không tồn tại → 404);
+      * studentId không là thành viên → 404; có hoạt động trong lớp → 409; hợp lệ → xóa membership.
+      */
+     @Transactional
+     public void removeMember(Long classId, Long studentId) {
+-        requireClassOwner(classId);
+-        ClassMember membership = memberRepository.lockByClassIdAndStudentId(classId, studentId)
++        // STAB-10.03: thứ tự khóa chuẩn class -> membership
++        Clazz clazz = classRepository.lockById(classId)
++                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
++        if (!isClassOwner(clazz, CurrentUser.get())) {
++            throw new BusinessException(403, "FORBIDDEN", "Chỉ Teacher chủ lớp mới có quyền này");
++        }
++        ClassMember membership = memberRepository.lockByClassIdAndStudentId(clazz.getId(), studentId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Thành viên không thuộc lớp này"));
+-        checkNoActivity(classId, membership.getStudentId());
++        checkNoActivity(clazz.getId(), membership.getStudentId());
+         memberRepository.delete(membership);
++        memberRepository.flush();
+     }
+ 
+     /**
+diff --git a/backend/src/main/java/com/learnclass/notification/NotificationProducer.java b/backend/src/main/java/com/learnclass/notification/NotificationProducer.java
+index ef05b73..b124737 100644
+--- a/backend/src/main/java/com/learnclass/notification/NotificationProducer.java
++++ b/backend/src/main/java/com/learnclass/notification/NotificationProducer.java
+@@ -8,7 +8,6 @@ import com.learnclass.common.EligibilityPolicy;
+ import com.learnclass.document.Document;
+ import com.learnclass.quiz.Quiz;
+ import com.learnclass.quiz.QuizStatus;
+-import org.springframework.jdbc.core.JdbcTemplate;
+ import org.springframework.stereotype.Service;
+ import org.springframework.transaction.annotation.Propagation;
+ import org.springframework.transaction.annotation.Transactional;
+@@ -16,52 +15,58 @@ import org.springframework.transaction.annotation.Transactional;
+ import java.math.BigDecimal;
+ import java.math.RoundingMode;
+ import java.time.Instant;
+-import java.time.OffsetDateTime;
+ import java.util.List;
++import java.util.Optional;
+ import java.util.UUID;
++import java.util.function.Supplier;
+ 
+ /**
+- * STAB-10.02 transactional notification producer (contract STAB-06.02).
++ * Transactional notification producer (contract STAB-06.02, STAB-10.02..03).
+  *
+  * <p>Always executes inside the caller's active PostgreSQL transaction
+  * ({@link Propagation#MANDATORY}), acquires a {@code FOR SHARE} row lock on
+  * {@code notification_state(id=1)}, reads PostgreSQL {@code clock_timestamp()} at
+- * the linearization point, and emits events only when {@code activated_at IS NOT NULL}.
+- * No events are ever emitted for Teachers, Drafts, unchanged scores, feedback-only
+- * updates, or failed/rolled-back operations.</p>
++ * the linearization point, emits events only when {@code activated_at IS NOT NULL},
++ * and handles replay/concurrent duplicate business identities idempotently via
++ * {@code INSERT ... ON CONFLICT DO NOTHING} without altering existing payloads or
++ * backfilling newly joined recipients.</p>
+  */
+ @Service
+ public class NotificationProducer {
+ 
+     private final NotificationEventRepository eventRepository;
+     private final NotificationRepository notificationRepository;
+-    private final JdbcTemplate jdbcTemplate;
++    private final NotificationEventStore eventStore;
+ 
+     public NotificationProducer(
+             NotificationEventRepository eventRepository,
+             NotificationRepository notificationRepository,
+-            JdbcTemplate jdbcTemplate
++            NotificationEventStore eventStore
+     ) {
+         this.eventRepository = eventRepository;
+         this.notificationRepository = notificationRepository;
+-        this.jdbcTemplate = jdbcTemplate;
++        this.eventStore = eventStore;
+     }
+ 
++    /**
++     * Acquires {@code FOR SHARE} on {@code notification_state(id=1)} and fetches PostgreSQL
++     * {@code clock_timestamp()} so callers such as Quiz/Assignment publish share the exact
++     * same linearization timestamp for {@code published_at} and {@code occurred_at}.
++     */
+     @Transactional(propagation = Propagation.MANDATORY)
+-    public void onDocumentUploaded(Document document, Long actorId) {
+-        StateClock state = lockStateAndFetchClock();
++    public NotificationEventStore.LinearizationState lockStateAndFetchClock() {
++        return eventStore.lockStateAndFetchClock();
++    }
++
++    @Transactional(propagation = Propagation.MANDATORY)
++    public Optional<UUID> onDocumentUploaded(Document document, Long actorId) {
++        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
+         if (state.activatedAt() == null) {
+-            return;
++            return Optional.empty();
+         }
+         Instant occurredAt = requireAtOrAfterCutoff(state);
+ 
+-        List<Long> recipientIds = notificationRepository
+-                .findStudentMembersEligibleAt(document.getClassId(), occurredAt)
+-                .stream()
+-                .map(ClassMember::getStudentId)
+-                .toList();
+-
+-        NotificationEvent event = new NotificationEvent(
++        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                 UUID.randomUUID(),
+                 NotificationSourceType.DOCUMENT,
+                 document.getId(),
+@@ -77,28 +82,35 @@ public class NotificationProducer {
+                 null,
+                 null
+         );
+-        persistEventAndRecipients(event, recipientIds, occurredAt);
++        return persistIdempotent(cmd, () -> notificationRepository
++                .findStudentMembersEligibleAt(document.getClassId(), occurredAt)
++                .stream()
++                .map(ClassMember::getStudentId)
++                .toList());
+     }
+ 
+     @Transactional(propagation = Propagation.MANDATORY)
+-    public void onQuizPublished(Quiz quiz, Long actorId) {
++    public Optional<UUID> onQuizPublished(Quiz quiz, Long actorId) {
++        return onQuizPublished(quiz, actorId, null);
++    }
++
++    @Transactional(propagation = Propagation.MANDATORY)
++    public Optional<UUID> onQuizPublished(
++            Quiz quiz,
++            Long actorId,
++            NotificationEventStore.LinearizationState prelockedState
++    ) {
+         if (quiz.getStatus() != QuizStatus.PUBLISHED) {
+-            return;
++            return Optional.empty();
+         }
+-        StateClock state = lockStateAndFetchClock();
++        NotificationEventStore.LinearizationState state =
++                prelockedState != null ? prelockedState : eventStore.lockStateAndFetchClock();
+         if (state.activatedAt() == null) {
+-            return;
++            return Optional.empty();
+         }
+         Instant occurredAt = requireAtOrAfterCutoff(state);
+ 
+-        List<Long> recipientIds = notificationRepository
+-                .findStudentMembersEligibleAt(quiz.getClassId(), occurredAt)
+-                .stream()
+-                .filter(member -> EligibilityPolicy.isEligible(member.getJoinedAt(), quiz.getDeadline()))
+-                .map(ClassMember::getStudentId)
+-                .toList();
+-
+-        NotificationEvent event = new NotificationEvent(
++        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                 UUID.randomUUID(),
+                 NotificationSourceType.QUIZ,
+                 quiz.getId(),
+@@ -114,28 +126,36 @@ public class NotificationProducer {
+                 null,
+                 null
+         );
+-        persistEventAndRecipients(event, recipientIds, occurredAt);
++        return persistIdempotent(cmd, () -> notificationRepository
++                .findStudentMembersEligibleAt(quiz.getClassId(), occurredAt)
++                .stream()
++                .filter(member -> EligibilityPolicy.isEligible(member.getJoinedAt(), quiz.getDeadline()))
++                .map(ClassMember::getStudentId)
++                .toList());
++    }
++
++    @Transactional(propagation = Propagation.MANDATORY)
++    public Optional<UUID> onAssignmentPublished(Assignment assignment, Long actorId) {
++        return onAssignmentPublished(assignment, actorId, null);
+     }
+ 
+     @Transactional(propagation = Propagation.MANDATORY)
+-    public void onAssignmentPublished(Assignment assignment, Long actorId) {
++    public Optional<UUID> onAssignmentPublished(
++            Assignment assignment,
++            Long actorId,
++            NotificationEventStore.LinearizationState prelockedState
++    ) {
+         if (assignment.getStatus() != AssignmentStatus.PUBLISHED) {
+-            return;
++            return Optional.empty();
+         }
+-        StateClock state = lockStateAndFetchClock();
++        NotificationEventStore.LinearizationState state =
++                prelockedState != null ? prelockedState : eventStore.lockStateAndFetchClock();
+         if (state.activatedAt() == null) {
+-            return;
++            return Optional.empty();
+         }
+         Instant occurredAt = requireAtOrAfterCutoff(state);
+ 
+-        // Per STAB-06.02 contract, Assignment publish does NOT apply Quiz's EligibilityPolicy filter.
+-        List<Long> recipientIds = notificationRepository
+-                .findStudentMembersEligibleAt(assignment.getClassId(), occurredAt)
+-                .stream()
+-                .map(ClassMember::getStudentId)
+-                .toList();
+-
+-        NotificationEvent event = new NotificationEvent(
++        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                 UUID.randomUUID(),
+                 NotificationSourceType.ASSIGNMENT,
+                 assignment.getId(),
+@@ -151,11 +171,16 @@ public class NotificationProducer {
+                 null,
+                 null
+         );
+-        persistEventAndRecipients(event, recipientIds, occurredAt);
++        // Per STAB-06.02 contract, Assignment publish does NOT apply Quiz's EligibilityPolicy filter.
++        return persistIdempotent(cmd, () -> notificationRepository
++                .findStudentMembersEligibleAt(assignment.getClassId(), occurredAt)
++                .stream()
++                .map(ClassMember::getStudentId)
++                .toList());
+     }
+ 
+     @Transactional(propagation = Propagation.MANDATORY)
+-    public void onSubmissionGraded(
++    public Optional<UUID> onSubmissionGraded(
+             Submission submission,
+             Assignment assignment,
+             Long actorId,
+@@ -163,15 +188,15 @@ public class NotificationProducer {
+             BigDecimal newScore
+     ) {
+         if (newScore == null || (oldScore != null && oldScore.compareTo(newScore) == 0)) {
+-            return;
++            return Optional.empty();
+         }
+         if (submission.getGradeRevision() < 1) {
+             throw new IllegalStateException("Submission gradeRevision must be >= 1 before emitting grade notification");
+         }
+ 
+-        StateClock state = lockStateAndFetchClock();
++        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
+         if (state.activatedAt() == null) {
+-            return;
++            return Optional.empty();
+         }
+         Instant occurredAt = requireAtOrAfterCutoff(state);
+ 
+@@ -181,12 +206,7 @@ public class NotificationProducer {
+         BigDecimal normalizedBefore = oldScore == null ? null : oldScore.setScale(2, RoundingMode.UNNECESSARY);
+         BigDecimal normalizedAfter = newScore.setScale(2, RoundingMode.UNNECESSARY);
+ 
+-        boolean ownerEligible = assignment.getStatus() == AssignmentStatus.PUBLISHED
+-                && notificationRepository.existsEligibleStudentMemberAt(
+-                        assignment.getClassId(), submission.getStudentId(), occurredAt);
+-        List<Long> recipientIds = ownerEligible ? List.of(submission.getStudentId()) : List.of();
+-
+-        NotificationEvent event = new NotificationEvent(
++        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                 UUID.randomUUID(),
+                 NotificationSourceType.SUBMISSION,
+                 submission.getId(),
+@@ -202,44 +222,42 @@ public class NotificationProducer {
+                 normalizedBefore,
+                 normalizedAfter
+         );
+-        persistEventAndRecipients(event, recipientIds, occurredAt);
++        return persistIdempotent(cmd, () -> {
++            boolean ownerEligible = assignment.getStatus() == AssignmentStatus.PUBLISHED
++                    && notificationRepository.existsEligibleStudentMemberAt(
++                    assignment.getClassId(), submission.getStudentId(), occurredAt);
++            return ownerEligible ? List.of(submission.getStudentId()) : List.of();
++        });
+     }
+ 
+-    private void persistEventAndRecipients(NotificationEvent event, List<Long> recipientIds, Instant createdAt) {
+-        NotificationEvent savedEvent = eventRepository.saveAndFlush(event);
+-        if (recipientIds.isEmpty()) {
+-            return;
+-        }
+-        List<Notification> rows = recipientIds.stream()
+-                .map(recipientId -> new Notification(savedEvent, recipientId, createdAt))
+-                .toList();
+-        notificationRepository.saveAllAndFlush(rows);
+-    }
+-
+-    private StateClock lockStateAndFetchClock() {
+-        List<StateClock> rows = jdbcTemplate.query(
+-                "SELECT activated_at, clock_timestamp() FROM notification_state WHERE id = 1 FOR SHARE",
+-                (rs, rowNum) -> {
+-                    OffsetDateTime activated = rs.getObject(1, OffsetDateTime.class);
+-                    OffsetDateTime dbNow = rs.getObject(2, OffsetDateTime.class);
+-                    return new StateClock(
+-                            activated == null ? null : activated.toInstant(),
+-                            dbNow.toInstant()
+-                    );
+-                }
+-        );
+-        if (rows.isEmpty()) {
+-            return new StateClock(null, Instant.now());
++    private Optional<UUID> persistIdempotent(
++            NotificationEventStore.EventInsertCommand cmd,
++            Supplier<List<Long>> recipientIdsSupplier
++    ) {
++        Optional<UUID> insertedId = eventStore.insertEventIfAbsent(cmd);
++        if (insertedId.isEmpty()) {
++            // Replay or concurrent duplicate of an already-committed business identity:
++            // return existing event without altering occurred_at/payload/read_at and
++            // WITHOUT re-scanning class_member to backfill newly joined recipients.
++            return eventRepository
++                    .findBySourceTypeAndSourceIdAndEventFamilyAndSourceVersion(
++                            cmd.sourceType(),
++                            cmd.sourceId(),
++                            cmd.eventFamily(),
++                            cmd.sourceVersion()
++                    )
++                    .map(NotificationEvent::getId);
+         }
+-        return rows.get(0);
++        UUID eventId = insertedId.get();
++        List<Long> recipientIds = recipientIdsSupplier.get();
++        eventStore.insertRecipientsIfAbsent(eventId, recipientIds, cmd.occurredAt());
++        return Optional.of(eventId);
+     }
+ 
+-    private static Instant requireAtOrAfterCutoff(StateClock state) {
++    private static Instant requireAtOrAfterCutoff(NotificationEventStore.LinearizationState state) {
+         if (state.serverNow().isBefore(state.activatedAt())) {
+             throw new IllegalStateException("PostgreSQL clock_timestamp() precedes notification activation cutoff");
+         }
+         return state.serverNow();
+     }
+-
+-    private record StateClock(Instant activatedAt, Instant serverNow) {}
+ }
+diff --git a/backend/src/main/java/com/learnclass/quiz/Quiz.java b/backend/src/main/java/com/learnclass/quiz/Quiz.java
+index d8bfb47..a87b627 100644
+--- a/backend/src/main/java/com/learnclass/quiz/Quiz.java
++++ b/backend/src/main/java/com/learnclass/quiz/Quiz.java
+@@ -78,8 +78,12 @@ public class Quiz {
+ 
+     // Called only after Publish validation while the service holds the row lock.
+     void publish() {
++        publish(Instant.now());
++    }
++
++    void publish(Instant serverNow) {
+         this.status = QuizStatus.PUBLISHED;
+-        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
++        this.publishedAt = serverNow.truncatedTo(ChronoUnit.MICROS);
+     }
+ 
+     public void setTitle(String title) { this.title = title; }
+diff --git a/backend/src/main/java/com/learnclass/quiz/QuizRepository.java b/backend/src/main/java/com/learnclass/quiz/QuizRepository.java
+index a32c3e5..84836f2 100644
+--- a/backend/src/main/java/com/learnclass/quiz/QuizRepository.java
++++ b/backend/src/main/java/com/learnclass/quiz/QuizRepository.java
+@@ -19,6 +19,9 @@ public interface QuizRepository extends JpaRepository<Quiz, Long> {
+ 
+     long countByClassId(Long classId);
+ 
++    @Query("SELECT q.classId FROM Quiz q WHERE q.id = :id")
++    Optional<Long> findClassIdById(@Param("id") Long id);
++
+     @Lock(LockModeType.PESSIMISTIC_WRITE)
+     @Query("SELECT q FROM Quiz q WHERE q.id = :id")
+     Optional<Quiz> lockById(@Param("id") Long id);
+diff --git a/backend/src/main/java/com/learnclass/quiz/QuizService.java b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+index 3f70b6f..2cd8126 100644
+--- a/backend/src/main/java/com/learnclass/quiz/QuizService.java
++++ b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+@@ -6,7 +6,9 @@ import com.learnclass.classes.ClassRepository;
+ import com.learnclass.classes.Clazz;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
++import com.learnclass.common.DbClock;
+ import com.learnclass.common.EligibilityPolicy;
++import com.learnclass.notification.NotificationEventStore;
+ import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.quiz.dto.CreateQuizRequest;
+ import com.learnclass.quiz.dto.QuestionOptionRequest;
+@@ -51,6 +53,7 @@ public class QuizService {
+     private final ClassRepository classRepository;
+     private final ClassMemberRepository classMemberRepository;
+     private final NotificationProducer notificationProducer;
++    private final DbClock dbClock;
+ 
+     public QuizService(QuizRepository quizRepository,
+                        QuestionRepository questionRepository,
+@@ -59,7 +62,8 @@ public class QuizService {
+                        QuizAutoSubmitService quizAutoSubmitService,
+                        ClassRepository classRepository,
+                        ClassMemberRepository classMemberRepository,
+-                       NotificationProducer notificationProducer) {
++                       NotificationProducer notificationProducer,
++                       DbClock dbClock) {
+         this.quizRepository = quizRepository;
+         this.questionRepository = questionRepository;
+         this.questionOptionRepository = questionOptionRepository;
+@@ -68,6 +72,7 @@ public class QuizService {
+         this.classRepository = classRepository;
+         this.classMemberRepository = classMemberRepository;
+         this.notificationProducer = notificationProducer;
++        this.dbClock = dbClock;
+     }
+ 
+     // ================= QZ-01 =================
+@@ -345,7 +350,8 @@ public class QuizService {
+         Quiz quiz = loadDraftForPublish(quizId);
+         Map<String, String> errors = new LinkedHashMap<>();
+         List<Question> questions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
+-        validatePublishConfig(quiz, questions.size(), Instant.now(), errors);
++        Instant validationNow = dbClock.now();
++        validatePublishConfig(quiz, questions.size(), validationNow, errors);
+         if (!questions.isEmpty()) {
+             List<Long> qIds = questions.stream().map(Question::getId).toList();
+             Map<Long, List<QuestionOption>> optionsByQuestion = questionOptionRepository
+@@ -357,9 +363,16 @@ public class QuizService {
+         if (!errors.isEmpty()) {
+             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
+         }
+-        quiz.publish();
++        // STAB-10.03: linearization clock_timestamp() taken after locks & validation under FOR SHARE on notification_state
++        NotificationEventStore.LinearizationState state = notificationProducer.lockStateAndFetchClock();
++        Instant publishNow = state.serverNow();
++        if (quiz.getDeadline() == null || !quiz.getDeadline().isAfter(publishNow)) {
++            errors.put("deadline", "Hạn nộp phải lớn hơn thời điểm hiện tại");
++            throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
++        }
++        quiz.publish(publishNow);
+         Quiz saved = quizRepository.saveAndFlush(quiz);
+-        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId());
++        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId(), state);
+         return QuizResponse.from(saved, questions.size());
+     }
+ 
+@@ -420,10 +433,16 @@ public class QuizService {
+     }
+ 
+     Quiz loadDraftForPublish(Long quizId) {
+-        Quiz quiz = quizRepository.lockById(quizId)
++        // STAB-10.03: đọc scalar classId không nạp entity vào L1 cache → khóa `classes` → khóa `quiz` → kiểm lại quyền/trạng thái mới nhất
++        Long classId = quizRepository.findClassIdById(quizId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+-        Clazz clazz = classRepository.findById(quiz.getClassId())
++        Clazz clazz = classRepository.lockById(classId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
++        Quiz quiz = quizRepository.lockById(quizId)
++                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
++        if (!quiz.getClassId().equals(clazz.getId())) {
++            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
++        }
+         requireOwner(clazz);
+         if (quiz.getStatus() != QuizStatus.DRAFT) {
+             throw new BusinessException(409, "QUIZ_ALREADY_PUBLISHED", "Quiz đã được giao trước đó");
+diff --git a/backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java b/backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java
+index c00e5c3..c4fbd14 100644
+--- a/backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java
++++ b/backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java
+@@ -3,51 +3,48 @@ package com.learnclass.notification;
+ import com.learnclass.assignment.Assignment;
+ import com.learnclass.assignment.AssignmentStatus;
+ import com.learnclass.classes.ClassMember;
++import com.learnclass.document.Document;
+ import com.learnclass.quiz.Quiz;
+ import com.learnclass.quiz.QuizStatus;
+ import org.junit.jupiter.api.Test;
+ import org.mockito.ArgumentCaptor;
+-import org.springframework.jdbc.core.JdbcTemplate;
+-import org.springframework.jdbc.core.RowMapper;
+ import org.springframework.test.util.ReflectionTestUtils;
+ 
+ import java.time.Instant;
+ import java.util.List;
++import java.util.Optional;
++import java.util.UUID;
+ 
+ import static org.junit.jupiter.api.Assertions.*;
+ import static org.mockito.ArgumentMatchers.*;
+ import static org.mockito.Mockito.*;
+ 
+ /**
+- * Unit tests verifying Quiz EligibilityPolicy filtering vs Assignment non-exclusion
+- * and pre-activation no-op behavior in {@link NotificationProducer}.
++ * Unit tests verifying Quiz EligibilityPolicy filtering vs Assignment non-exclusion,
++ * pre-activation no-op behavior, and replay conflict no-backfill behavior in {@link NotificationProducer}.
+  */
+ class NotificationProducerPolicyTest {
+ 
+-    @SuppressWarnings("unchecked")
+-    private NotificationProducer producerWithState(NotificationEventRepository eventRepo,
+-                                                   NotificationRepository notiRepo,
+-                                                   Instant activatedAt,
+-                                                   Instant serverNow) throws Exception {
+-        JdbcTemplate jdbc = mock(JdbcTemplate.class);
+-        when(jdbc.query(contains("notification_state"), any(RowMapper.class))).thenAnswer(inv -> {
+-            var rs = mock(java.sql.ResultSet.class);
+-            when(rs.getObject(1, java.time.OffsetDateTime.class))
+-                    .thenReturn(activatedAt == null ? null : activatedAt.atOffset(java.time.ZoneOffset.UTC));
+-            when(rs.getObject(2, java.time.OffsetDateTime.class))
+-                    .thenReturn(serverNow.atOffset(java.time.ZoneOffset.UTC));
+-            RowMapper<?> mapper = inv.getArgument(1);
+-            return List.of(mapper.mapRow(rs, 0));
+-        });
+-        return new NotificationProducer(eventRepo, notiRepo, jdbc);
++    private NotificationProducer producerWithState(
++            NotificationEventRepository eventRepo,
++            NotificationRepository notiRepo,
++            NotificationEventStore store,
++            Instant activatedAt,
++            Instant serverNow
++    ) {
++        when(store.lockStateAndFetchClock())
++                .thenReturn(new NotificationEventStore.LinearizationState(activatedAt, serverNow));
++        when(store.insertEventIfAbsent(any(NotificationEventStore.EventInsertCommand.class)))
++                .thenAnswer(inv -> Optional.of(inv.getArgument(0, NotificationEventStore.EventInsertCommand.class).id()));
++        return new NotificationProducer(eventRepo, notiRepo, store);
+     }
+ 
+     @Test
+     @SuppressWarnings("unchecked")
+-    void quizPublishAppliesEligibilityPolicyWhileAssignmentPublishIncludesAllMembers() throws Exception {
++    void quizPublishAppliesEligibilityPolicyWhileAssignmentPublishIncludesAllMembers() {
+         NotificationEventRepository eventRepo = mock(NotificationEventRepository.class);
+         NotificationRepository notiRepo = mock(NotificationRepository.class);
+-        when(eventRepo.saveAndFlush(any(NotificationEvent.class))).thenAnswer(inv -> inv.getArgument(0));
++        NotificationEventStore store = mock(NotificationEventStore.class);
+ 
+         Instant cutoff = Instant.parse("2026-12-20T08:00:00Z");
+         Instant now = Instant.parse("2026-12-20T09:00:00Z");
+@@ -57,40 +54,84 @@ class NotificationProducerPolicyTest {
+         ClassMember ineligibleForQuiz = new ClassMember(1L, 102L, Instant.parse("2026-12-20T08:45:00Z"));
+         when(notiRepo.findStudentMembersEligibleAt(1L, now)).thenReturn(List.of(eligibleMember, ineligibleForQuiz));
+ 
+-        NotificationProducer producer = producerWithState(eventRepo, notiRepo, cutoff, now);
++        NotificationProducer producer = producerWithState(eventRepo, notiRepo, store, cutoff, now);
+ 
+         Quiz quiz = new Quiz(1L, "Quiz 1", null, deadline, 30, false, false);
+         ReflectionTestUtils.setField(quiz, "id", 10L);
+         quiz.setStatus(QuizStatus.PUBLISHED);
+         producer.onQuizPublished(quiz, 99L);
+ 
+-        ArgumentCaptor<List<Notification>> quizRecipients = ArgumentCaptor.forClass(List.class);
+-        verify(notiRepo, times(1)).saveAllAndFlush(quizRecipients.capture());
+-        assertEquals(List.of(101L), quizRecipients.getValue().stream().map(Notification::getRecipientId).toList());
++        ArgumentCaptor<List<Long>> quizRecipients = ArgumentCaptor.forClass(List.class);
++        verify(store, times(1)).insertRecipientsIfAbsent(any(UUID.class), quizRecipients.capture(), eq(now));
++        assertEquals(List.of(101L), quizRecipients.getValue());
+ 
+         Assignment assignment = new Assignment(1L, "Assignment 1", "Do it", deadline, null, null, null);
+         ReflectionTestUtils.setField(assignment, "id", 20L);
+         ReflectionTestUtils.setField(assignment, "status", AssignmentStatus.PUBLISHED);
+         producer.onAssignmentPublished(assignment, 99L);
+ 
+-        ArgumentCaptor<List<Notification>> asgRecipients = ArgumentCaptor.forClass(List.class);
+-        verify(notiRepo, times(2)).saveAllAndFlush(asgRecipients.capture());
+-        assertEquals(List.of(101L, 102L), asgRecipients.getValue().stream().map(Notification::getRecipientId).toList());
++        ArgumentCaptor<List<Long>> asgRecipients = ArgumentCaptor.forClass(List.class);
++        verify(store, times(2)).insertRecipientsIfAbsent(any(UUID.class), asgRecipients.capture(), eq(now));
++        assertEquals(List.of(101L, 102L), asgRecipients.getValue());
+     }
+ 
+     @Test
+-    void preActivationCutoffNullEmitsZeroEvents() throws Exception {
++    void preActivationCutoffNullEmitsZeroEvents() {
+         NotificationEventRepository eventRepo = mock(NotificationEventRepository.class);
+         NotificationRepository notiRepo = mock(NotificationRepository.class);
++        NotificationEventStore store = mock(NotificationEventStore.class);
+         Instant now = Instant.parse("2026-12-20T09:00:00Z");
+-        NotificationProducer producer = producerWithState(eventRepo, notiRepo, null, now);
++        NotificationProducer producer = producerWithState(eventRepo, notiRepo, store, null, now);
+ 
+         Quiz quiz = new Quiz(1L, "Quiz 1", null, now.plusSeconds(3600), 30, false, false);
+         ReflectionTestUtils.setField(quiz, "id", 10L);
+         quiz.setStatus(QuizStatus.PUBLISHED);
+-        producer.onQuizPublished(quiz, 99L);
++        assertTrue(producer.onQuizPublished(quiz, 99L).isEmpty());
++
++        verify(store, never()).insertEventIfAbsent(any());
++        verify(store, never()).insertRecipientsIfAbsent(any(), any(), any());
++    }
++
++    @Test
++    void replayConflictReturnsExistingEventWithoutScanningOrBackfillingMembers() {
++        NotificationEventRepository eventRepo = mock(NotificationEventRepository.class);
++        NotificationRepository notiRepo = mock(NotificationRepository.class);
++        NotificationEventStore store = mock(NotificationEventStore.class);
+ 
+-        verify(eventRepo, never()).saveAndFlush(any());
+-        verify(notiRepo, never()).saveAllAndFlush(any());
++        Instant cutoff = Instant.parse("2026-12-20T08:00:00Z");
++        Instant now = Instant.parse("2026-12-20T09:00:00Z");
++        UUID existingId = UUID.randomUUID();
++        NotificationEvent existingEvent = new NotificationEvent(
++                existingId,
++                NotificationSourceType.DOCUMENT,
++                77L,
++                NotificationEventFamily.CREATED,
++                1L,
++                NotificationType.DOCUMENT_UPLOADED,
++                1L,
++                99L,
++                NotificationTargetType.DOCUMENT,
++                77L,
++                "Original Doc",
++                Instant.parse("2026-12-20T08:30:00Z"),
++                null,
++                null
++        );
++
++        when(store.lockStateAndFetchClock())
++                .thenReturn(new NotificationEventStore.LinearizationState(cutoff, now));
++        when(store.insertEventIfAbsent(any())).thenReturn(Optional.empty());
++        when(eventRepo.findBySourceTypeAndSourceIdAndEventFamilyAndSourceVersion(
++                NotificationSourceType.DOCUMENT, 77L, NotificationEventFamily.CREATED, 1L))
++                .thenReturn(Optional.of(existingEvent));
++
++        NotificationProducer producer = new NotificationProducer(eventRepo, notiRepo, store);
++        Document doc = new Document(1L, "Original Doc", null, "a.txt", "uuid-a.txt", "text/plain", 10L);
++        ReflectionTestUtils.setField(doc, "id", 77L);
++
++        Optional<UUID> returned = producer.onDocumentUploaded(doc, 99L);
++        assertEquals(Optional.of(existingId), returned);
++        verify(notiRepo, never()).findStudentMembersEligibleAt(anyLong(), any());
++        verify(store, never()).insertRecipientsIfAbsent(any(), any(), any());
+     }
+ }
+diff --git a/backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java b/backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java
+index a780e67..6570680 100644
+--- a/backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java
++++ b/backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java
+@@ -105,6 +105,11 @@ class PublicationMetadataIntegrationTest {
+                 (rs, n) -> rs.getTimestamp(1) == null ? null : rs.getTimestamp(1).toInstant(), id);
+     }
+ 
++    private Instant dbNow() {
++        return jdbc.queryForObject("SELECT clock_timestamp()",
++                (rs, n) -> rs.getObject(1, java.time.OffsetDateTime.class).toInstant().truncatedTo(ChronoUnit.MICROS));
++    }
++
+     private void successfulPublish(String kind) {
+         Long id = draft(kind, true);
+         String table = kind.equals("quizzes") ? "quiz" : "assignment";
+@@ -112,9 +117,9 @@ class PublicationMetadataIntegrationTest {
+         jdbc.update("UPDATE " + table + " SET created_at=? WHERE id=?", java.sql.Timestamp.from(old), id);
+         Map initial = get(kind, id, ownerToken);
+         assertTrue(initial.containsKey("publishedAt")); assertNull(initial.get("publishedAt"));
+-        Instant before = Instant.now().truncatedTo(ChronoUnit.MICROS);
++        Instant before = dbNow();
+         ResponseEntity<Map> response = publish(kind, id, ownerToken);
+-        Instant after = Instant.now();
++        Instant after = dbNow();
+         assertEquals(HttpStatus.OK, response.getStatusCode());
+         Instant actual = Instant.parse((String) response.getBody().get("publishedAt"));
+         assertFalse(actual.isBefore(before)); assertFalse(actual.isAfter(after));

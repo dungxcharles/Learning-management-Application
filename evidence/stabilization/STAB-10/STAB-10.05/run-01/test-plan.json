@@ -1,0 +1,38 @@
+{
+  "createdAt": "2026-12-20T21:20:40+07:00",
+  "task": "STAB-10",
+  "step": "STAB-10.05",
+  "run": "run-01",
+  "gatesInScope": [
+    "GATE-STAB-10-06"
+  ],
+  "outOfScope": [
+    "STAB-11 frontend Notifications UI",
+    "Browser/UI variants NOTI-09/10/11/13",
+    "AC-NOTI-01..06 final sign-off",
+    "Migrating or enabling cutoff on user DB",
+    "Modifying backend production code unless regression/mismatch found (STOP & ASK)"
+  ],
+  "verificationPillars": [
+    {
+      "id": "P1-MIGRATION",
+      "tc": "TC-STAB-DATA-02",
+      "description": "2-path migration (fresh schema.sql 14 tables vs legacy 11 tables from de88a1c upgraded via V001) + normalized CRLF/LF schema parity + legacy data preservation + Hibernate ddl-auto=validate on both DBs + activate cutoff once on legacy DB and regrade legacy submission 7.50 -> 8.50 (grade_revision=1, ASSIGNMENT_GRADE_UPDATED)."
+    },
+    {
+      "id": "P2-MAVEN-SUITE",
+      "tc": "NOTI-01..08/12 API; AS-07/08; QZ/AS Publish; Document; Class; Auth",
+      "description": "Clean offline cmd /c 'mvn -B -o clean verify' on staged 100% SHA-256 copy against learnclass_stab10_05_suite: 0 fail, 0 error, 0 skip, clean compile (no 'Nothing to compile'), Hibernate ddl-auto=validate 14 tables/14 repos, HHH90003004=false."
+    },
+    {
+      "id": "P3-LIVE-HANDOFF-AND-SECRETS",
+      "tc": "STAB-11 API handoff matrix + secret scan",
+      "description": "Live production JAR on 127.0.0.1:18100 against learnclass_stab10_05_live exercising Publish microsecond & 409, NOTI-01..08/12 API, AS-07/08 guards & 0 vs null, GET /notifications keyset cursor/unreadCount/serverTime/masking, PATCH /read idempotent & body ignore, GET /target 200/401/403/404 generic & no oracle, Teacher 200 empty & 403; scan all Maven/boot/runtime/evidence logs for secrets."
+    },
+    {
+      "id": "P4-CONTRACT-HANDOFF-DOCS",
+      "tc": "docs/api.md & docs/erd.md 1-to-1 cross-check",
+      "description": "Build contract-crosscheck.json comparing live backend code vs docs/api.md §STAB-06.02 & docs/erd.md §STAB-06.02, then append STAB-10 handoff status subsections at the end of §STAB-06.02 in both docs preserving all historical sections."
+    }
+  ]
+}

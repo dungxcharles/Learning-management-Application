@@ -1,0 +1,135 @@
+{
+  "completedAt": "2026-12-20T21:36:02+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "matchedChecks": 10,
+  "totalChecks": 10,
+  "allMatched": true,
+  "handoffReadyForStab11": true,
+  "userDbMigratedOrActivated": false,
+  "acNotiCertifiedHere": false,
+  "items": [
+    {
+      "id": "C01",
+      "contractRef": "docs/api.md §STAB-06.02 #3",
+      "requirement": "Exact 3 REST endpoints under /api/v1/notifications (GET list, PATCH /{id}/read, GET /{id}/target); no recipientId/readAt binding; no public cutoff enable/reset endpoint",
+      "matched": true,
+      "evidence": {
+        "controller": "NotificationController.java",
+        "endpoints": [
+          "GET /api/v1/notifications",
+          "PATCH /api/v1/notifications/{id}/read",
+          "GET /api/v1/notifications/{id}/target"
+        ]
+      }
+    },
+    {
+      "id": "C02",
+      "contractRef": "docs/api.md §STAB-06.02 #3",
+      "requirement": "Response DTO fields match contract 1-to-1 (List, Item, Read, Target)",
+      "matched": true,
+      "evidence": {
+        "dtos": [
+          "NotificationListResponse",
+          "NotificationItemResponse",
+          "NotificationReadResponse",
+          "NotificationTargetResponse"
+        ]
+      }
+    },
+    {
+      "id": "C03",
+      "contractRef": "docs/api.md & docs/erd.md §STAB-06.02",
+      "requirement": "All 5 Notification enums match contract values 1-to-1",
+      "matched": true,
+      "evidence": {
+        "enumsVerified": 5
+      }
+    },
+    {
+      "id": "C04",
+      "contractRef": "docs/api.md §STAB-06.02 #3",
+      "requirement": "Keyset pagination (limit 1..100, default 20, occurredAt DESC + id DESC), opaque Base64URL cursor without recipientId, JWT session scoping, Teacher 200 empty",
+      "matched": true,
+      "evidence": {
+        "service": "NotificationService.java",
+        "cursor": "NotificationCursor.java",
+        "liveH04AndH07Passed": true
+      }
+    },
+    {
+      "id": "C05",
+      "contractRef": "docs/api.md §STAB-06.02 #3",
+      "requirement": "Shared live access guard (evaluateTargetAccess) for list & /target; STUDENT role check before DB; membership check before resource existence (no oracle); generic UNAVAILABLE/403/404",
+      "matched": true,
+      "evidence": {
+        "sharedGuardMethod": "NotificationService.evaluateTargetAccess",
+        "liveH06Passed": true
+      }
+    },
+    {
+      "id": "C06",
+      "contractRef": "docs/api.md §STAB-06.02 #3",
+      "requirement": "PATCH /read is STUDENT recipient-only, short-circuits already-read, uses COALESCE(read_at, clock_timestamp()) idempotently",
+      "matched": true,
+      "evidence": {
+        "method": "NotificationService.markRead",
+        "sql": "COALESCE(read_at, clock_timestamp())",
+        "liveH05Passed": true
+      }
+    },
+    {
+      "id": "C07",
+      "contractRef": "docs/api.md §STAB-06.02 #1–#2",
+      "requirement": "Producer runs MANDATORY inside PostgreSQL tx, holds FOR SHARE on notification_state(id=1), uses clock_timestamp(), ON CONFLICT DO NOTHING without recipient backfill, BigDecimal.compareTo",
+      "matched": true,
+      "evidence": {
+        "producer": "NotificationProducer.java",
+        "store": "NotificationEventStore.java"
+      }
+    },
+    {
+      "id": "C08",
+      "contractRef": "docs/api.md §STAB-06.02 #2 & docs/erd.md",
+      "requirement": "Unified lock order class -> resource -> submission/membership and single PostgreSQL clock_timestamp() source across join/publish/grading",
+      "matched": true,
+      "evidence": {
+        "clockHelper": "DbClock.java",
+        "servicesAligned": [
+          "ClassService",
+          "DocumentService",
+          "QuizService",
+          "AssignmentService",
+          "SubmissionGradeCoordinator"
+        ]
+      }
+    },
+    {
+      "id": "C09",
+      "contractRef": "docs/erd.md §STAB-06.02",
+      "requirement": "14-table DDL invariants (singleton notification_state, 2 triggers, identity/score CHECKs, 3 indexes, grade_revision=0, nullable published_at) verified 100% across fresh & V001 legacy paths",
+      "matched": true,
+      "evidence": {
+        "migrationChecksPassed": "8/8",
+        "ormValidate": "PASS (14 JPA repos, 14 tables, ddl-auto=validate)"
+      }
+    },
+    {
+      "id": "C10",
+      "contractRef": "docs/api.md & docs/erd.md STAB-10 handoff subsections",
+      "requirement": "Immutable schema.sql/V001/pom.xml unchanged, STAB-10 handoff status subsections appended in docs/api.md & docs/erd.md preserving all historical STAB-06 sections",
+      "matched": true,
+      "evidence": {
+        "immutableUnchanged": {
+          "schema.sql": true,
+          "V001": true,
+          "pom.xml": true
+        },
+        "docsUpdated": [
+          "docs/api.md",
+          "docs/erd.md"
+        ]
+      }
+    }
+  ]
+}

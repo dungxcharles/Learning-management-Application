@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-20T18:18:44+07:00",
+  "phase": "BEFORE_STAB_10_03_AT_COMMIT_0846db0",
+  "backendPort": 18098,
+  "dbContainer": "learnclass-stab10-03-pg",
+  "dbName": "learnclass_stab10_03",
+  "activatedAt": "UPDATE 1\n2026-12-20 11:18:42.218477+00",
+  "codeLockAndDedupAudit": {
+    "classJoinLocksClass": false,
+    "classJoinUsesDbClock": false,
+    "classLeaveRemoveLocksClass": false,
+    "quizPublishLocksClassFirst": false,
+    "quizPublishUsesDbClock": false,
+    "assignmentPublishLocksClassFirst": false,
+    "assignmentPublishUsesDbClock": false,
+    "gradingCoordinatorLocksClassFirst": false,
+    "producerUsesOnConflictDoNothing": false
+  },
+  "liveRuntimeObservations": {
+    "classId": 1,
+    "joinClockSkew": {
+      "dbClockBeforeJoin": "2026-12-20 11:18:42.963235+00",
+      "classMemberJoinedAt": "2026-12-20 11:18:43.570519+00",
+      "dbClockAfterJoin": "2026-12-20 11:18:43.121889+00",
+      "joinedAtMinusDbBeforeMs": 607.28,
+      "joinedAtPrecedesDbBefore": false,
+      "gap": "ClassService.joinClass uses JVM Instant.now() without classes row lock -> joined_at drifts from PostgreSQL clock_timestamp()"
+    },
+    "quizPublishClockMismatch": {
+      "quizId": 1,
+      "quizPublishedAtDb": "2026-12-20 11:18:43.908615+00",
+      "eventOccurredAtDb": "2026-12-20 11:18:43.349537+00",
+      "exactTimestampMatch": false,
+      "occurredAtMinusPublishedAtMs": -559.08,
+      "gap": "Quiz.publish() uses JVM Instant.now() while NotificationProducer uses PostgreSQL clock_timestamp()"
+    },
+    "assignmentPublishClockMismatch": {
+      "assignmentId": 1,
+      "assignmentPublishedAtDb": "2026-12-20 11:18:44.029558+00",
+      "eventOccurredAtDb": "2026-12-20 11:18:43.458678+00",
+      "exactTimestampMatch": false,
+      "occurredAtMinusPublishedAtMs": -570.88,
+      "gap": "Assignment.publish() uses JVM Instant.now() while NotificationProducer uses PostgreSQL clock_timestamp()"
+    },
+    "replayDedupGap": "NotificationProducer.persistEventAndRecipients uses plain eventRepository.saveAndFlush(), so replaying a committed (source_type, source_id, event_family, source_version) throws DataIntegrityViolationException instead of idempotent return without re-scanning recipients",
+    "realNotificationDropFromClockSkew": {
+      "description": "S1 joined class BEFORE both Quiz & Assignment Publish via real HTTP API; JVM clock (+570ms ahead of PostgreSQL clock_timestamp()) wrote joined_at AFTER event occurred_at -> S1 received 0 notifications!",
+      "rows": [
+        {
+          "eventType": "QUIZ_PUBLISHED",
+          "eventOccurredAt": "2026-12-20 11:18:43.349537+00",
+          "s1JoinedAt": "2026-12-20 11:18:43.570519+00",
+          "joinedAtLeOccurredAt": false,
+          "notificationCountCreated": 0
+        },
+        {
+          "eventType": "ASSIGNMENT_PUBLISHED",
+          "eventOccurredAt": "2026-12-20 11:18:43.458678+00",
+          "s1JoinedAt": "2026-12-20 11:18:43.570519+00",
+          "joinedAtLeOccurredAt": false,
+          "notificationCountCreated": 0
+        }
+      ]
+    }
+  },
+  "gapsConfirmedCount": 9,
+  "totalAuditItems": 9
+}

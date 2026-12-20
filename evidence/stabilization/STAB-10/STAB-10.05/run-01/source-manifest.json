@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-20T21:36:02+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "branch": "codex/stab09-complete",
+  "baseHead": "0846db0",
+  "approvedPriorStepsInWorkingTree": [
+    "STAB-10.03",
+    "STAB-10.04"
+  ],
+  "backendCodeModifiedInStab1005": false,
+  "stagedCopyFilesChecked": 204,
+  "stagedCopyMismatches": [],
+  "stab1005UpdatedDocs": [
+    {
+      "path": "docs/api.md",
+      "sha256Before": "1ddde1cedd4fad4f234ada59a63df093534421fc7841e9f60fc7ae25db765eb9",
+      "sha256After": "9cb0ca44d2cb85349ad2c232e3df402b5020bc75eed0944ef66c05575ae61ee6"
+    },
+    {
+      "path": "docs/erd.md",
+      "sha256Before": "18b8101d0df310e8ab700fa2b210b0b5791ec8333827388339551d4cd8271d83",
+      "sha256After": "46b2292a3827d54f4ea49fe78354f754cab4256bc64124eacc32a9e2333a97be"
+    }
+  ],
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "immutableFileSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "builtJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f"
+}

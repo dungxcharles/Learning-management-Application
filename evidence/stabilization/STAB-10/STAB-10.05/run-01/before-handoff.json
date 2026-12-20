@@ -1,0 +1,53 @@
+{
+  "capturedAt": "2026-12-20T21:20:40+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "statusBeforeStep": "NOT_RUN",
+  "branch": "codex/stab09-complete",
+  "baseHead": "0846db0",
+  "docsApiAudit": {
+    "path": "docs/api.md",
+    "lineCount": 265,
+    "sha256Before": "1ddde1cedd4fad4f234ada59a63df093534421fc7841e9f60fc7ae25db765eb9",
+    "lastSubsectionHeading": "### 4. Điểm nối và kiểm chứng còn lại",
+    "hasStab10ImplementationHandoffSubsection": false
+  },
+  "docsErdAudit": {
+    "path": "docs/erd.md",
+    "lineCount": 242,
+    "sha256Before": "18b8101d0df310e8ab700fa2b210b0b5791ec8333827388339551d4cd8271d83",
+    "lastSubsectionHeading": "### Nghiệm thu06.04 ngày09/12/2026 — chỉ dữ liệu/harness",
+    "hasStab10VerificationHandoffSubsection": false
+  },
+  "trackingAudit": {
+    "stab10ReadmeHas1005Pending": true,
+    "resultsMdStab10CountBefore": "5/6 GATE",
+    "resultsMdOverallCountBefore": "46/59 GATE, 13/20 AC"
+  },
+  "preStepGaps": [
+    {
+      "id": "GAP-01",
+      "area": "2-Path Migration & ORM Validate (TC-STAB-DATA-02)",
+      "beforeObservation": "Not yet executed on complete STAB-10 backend JAR (fresh 14-table vs legacy 11-table de88a1c -> V001 -> parity -> ddl-auto=validate -> legacy regrade 7.50->8.50)",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GAP-02",
+      "area": "Full Backend Clean Regression (mvn -B -o clean verify)",
+      "beforeObservation": "Not yet run & grouped for GATE-STAB-10-06 (NOTI-01..08/12, AS-07/08, QZ/AS Publish, Document, Class, Auth) on learnclass_stab10_05_suite",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GAP-03",
+      "area": "Live STAB-11 API Handoff & Comprehensive Secret Scan",
+      "beforeObservation": "Not yet executed end-to-end on isolated 127.0.0.1:18100 JAR with full Maven/boot/runtime/evidence secret scan",
+      "status": "NOT_RUN"
+    },
+    {
+      "id": "GAP-04",
+      "area": "1-to-1 Contract Cross-Check & Handoff Subsections",
+      "beforeObservation": "docs/api.md (265 lines, last='### 4. Điểm nối và kiểm chứng còn lại') & docs/erd.md (242 lines, last='### Nghiệm thu06.04 ngày09/12/2026 — chỉ dữ liệu/harness') lack STAB-10 handoff subsections; GATE-STAB-10-06 Chưa chạy",
+      "status": "PENDING"
+    }
+  ]
+}

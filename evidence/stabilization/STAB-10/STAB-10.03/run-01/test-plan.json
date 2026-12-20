@@ -1,0 +1,44 @@
+{
+  "createdAt": "2026-12-20T18:15:30+07:00",
+  "phase": "BEFORE_CODE_CHANGE",
+  "step": "STAB-10.03",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-03",
+  "relatedTCs": [
+    "TC-STAB-NOTI-05",
+    "TC-STAB-DATA-02"
+  ],
+  "scopeBoundary": "ONLY STAB-10.03 (GATE-STAB-10-03): standardize lock order class -> resource -> submission/membership across upload/publish/grading/join/leave/remove/delete, unify PostgreSQL clock_timestamp() UTC microsecond across join/publish/producer, atomic transactional rollback + idempotent replay/concurrent dedup in NotificationProducer without backfilling newly joined students, and production-path verification. NO GET /notifications/{id}/target or full cutoff/join/restart/Teacher-empty suite (STAB-10.04 / GATE-STAB-10-04..05), NO STAB-10.05 or UI STAB-11.",
+  "mandatoryVariants": [
+    {
+      "id": "G10-03-V01",
+      "tc": "TC-STAB-NOTI-05, TC-STAB-DATA-02",
+      "description": "Production fault-injection rollback at real business write points (Document upload + physical file cleanup, Quiz Publish, Assignment Publish, Assignment Grading) — failing at notification_event insert, notification insert, and post-insert pre-commit",
+      "expected": "Entire PostgreSQL transaction rolls back atomically: 0 fake notification_event rows, 0 fake notification rows, Document row absent and physical file deleted, Quiz/Assignment remain DRAFT with published_at=NULL, Submission score & grade_revision unchanged"
+    },
+    {
+      "id": "G10-03-V02",
+      "tc": "TC-STAB-NOTI-05, TC-STAB-DATA-02",
+      "description": "Replay and concurrent multi-thread invocation for the same committed business identity (source_type, source_id, event_family, source_version) after S1 marks read and after Snew joins the class; plus concurrent Publish race (2 parallel POST /publish)",
+      "expected": "Exactly 1 notification_event row, at most 1 notification per original recipient, original occurred_at/payload/read_at preserved unchanged, Snew NOT backfilled (0 notifications); concurrent Publish returns 1x 200 + 1x 409 with exactly 1 event"
+    },
+    {
+      "id": "G10-03-V03",
+      "tc": "TC-STAB-NOTI-05, TC-STAB-DATA-02",
+      "description": "Independent resources/events are never merged by filename, title, score, or adjacent timestamp: (a) 2 independent Document uploads with identical original filename and identical title; (b) grading sequence null -> 8 -> 5 -> 8 repeating score 8",
+      "expected": "2 distinct DOCUMENT_UPLOADED events and 2 unread notifications per student; 3 distinct grade events (rev 1: null->8, rev 2: 8->5, rev 3: 5->8) and 3 notifications for submission owner"
+    },
+    {
+      "id": "G10-03-V04",
+      "tc": "TC-STAB-NOTI-05, TC-STAB-DATA-02",
+      "description": "Real lock-order concurrency tests (class -> resource -> submission/membership) and unified PostgreSQL clock_timestamp(): parallel join vs Document upload / Quiz Publish / Assignment Publish, parallel leave vs Document upload / Publish",
+      "expected": "Zero deadlocks, zero HTTP 500 errors; after commit every student's notification inclusion matches exact linearized PostgreSQL order (recipient <=> joined_at <= occurred_at and member at event); quiz.published_at == event.occurred_at and assignment.published_at == event.occurred_at"
+    },
+    {
+      "id": "G10-03-V05",
+      "tc": "Regression & live runtime parity",
+      "description": "Clean full Maven suite `mvn -B -o clean verify` on copied source + isolated UTF-8 suite DB, plus live JAR production verification on 127.0.0.1:18098 / learnclass_stab10_03, immutable schema.sql/V001/pom.xml SHA-256, and secret scan",
+      "expected": "100% Maven PASS (0 fail/0 error/0 skip, no 'Nothing to compile', Hibernate 14-table validate PASS, HHH90003004=false), 100% live runtime checks PASS, immutable SHA-256 unchanged, secretScan=PASS"
+    }
+  ]
+}

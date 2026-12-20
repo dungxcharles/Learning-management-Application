@@ -1,0 +1,274 @@
+{
+  "completedAt": "2026-12-20T21:36:02+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "command": "cmd /c \"mvn -B -o clean verify\" (JDK 17, offline, logs/stab10-05/after-build)",
+  "database": "127.0.0.1:15441/learnclass_stab10_05_suite (UTF-8, LOCALE C, 14 tables)",
+  "totalSuites": 58,
+  "totalTests": 348,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cleanCompileVerified": true,
+  "ormValidate": "PASS (14 JPA repos, 14 tables, ddl-auto=validate)",
+  "ormValidatePassed": true,
+  "hibernateMemoryPaginationWarningHHH90003004": false,
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "redactedSpringPasswordsInEvidenceMavenLog": 13,
+  "gitignoredBootLogDefaultSpringStartupLines": 3,
+  "secretScanFilesChecked": [
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/backend-tests.txt",
+    "logs/stab10-05/fresh-boot.out.log",
+    "logs/stab10-05/fresh-boot.err.log",
+    "logs/stab10-05/legacy-boot.out.log",
+    "logs/stab10-05/legacy-boot.err.log",
+    "logs/stab10-05/live-boot.out.log",
+    "logs/stab10-05/live-boot.err.log",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/after-api.json",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/backend-tests-summary.json",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/before-environment.json",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/before-handoff.json",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/migration-validation.json",
+    "evidence/stabilization/STAB-10/STAB-10.05/run-01/test-plan.json"
+  ],
+  "secretScanHits": [],
+  "secretScan": "PASS",
+  "regressionGroups": [
+    {
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "suites": 8,
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 66.294,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.notification.NotificationCursorTest",
+        "com.learnclass.notification.NotificationCutoffAndMembershipIntegrationTest",
+        "com.learnclass.notification.NotificationProducerIntegrationTest",
+        "com.learnclass.notification.NotificationProducerPolicyTest",
+        "com.learnclass.notification.NotificationReliabilityAndConcurrencyIntegrationTest",
+        "com.learnclass.notification.NotificationServiceMarkReadTest",
+        "com.learnclass.notification.NotificationStorageAndApiIntegrationTest",
+        "com.learnclass.notification.NotificationTargetGuardAndTeacherEmptyIntegrationTest"
+      ]
+    },
+    {
+      "group": "AS-07/08 & Submission Grading (Submission*)",
+      "suites": 6,
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 69.965,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.assignment.SubmissionAccessPolicyTest",
+        "com.learnclass.assignment.SubmissionGradePolicyTest",
+        "com.learnclass.assignment.SubmissionGradingPendingNotificationIntegrationTest",
+        "com.learnclass.assignment.SubmissionIntegrationTest",
+        "com.learnclass.assignment.SubmissionProcessingRegistryTest",
+        "com.learnclass.assignment.SubmissionReceiptTest"
+      ]
+    },
+    {
+      "group": "QZ/AS Publish & Quiz/Assignment Core",
+      "suites": 29,
+      "tests": 174,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 323.592,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.assignment.AssignmentDeleteIntegrationTest",
+        "com.learnclass.assignment.AssignmentDraftIntegrationTest",
+        "com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest",
+        "com.learnclass.assignment.AssignmentPublishValidationTest",
+        "com.learnclass.assignment.AssignmentStudentStatusTest",
+        "com.learnclass.assignment.AssignmentTest",
+        "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+        "com.learnclass.publication.PublicationMetadataIntegrationTest",
+        "com.learnclass.quiz.QuestionEntityMappingTest",
+        "com.learnclass.quiz.QuizAttemptStartIntegrationTest",
+        "com.learnclass.quiz.QuizAutoSubmitEligibilityTest",
+        "com.learnclass.quiz.QuizAutoSubmitIntegrationTest",
+        "com.learnclass.quiz.QuizAutosaveIntegrationTest",
+        "com.learnclass.quiz.QuizCreateDraftIntegrationTest",
+        "com.learnclass.quiz.QuizEditIntegrationTest",
+        "com.learnclass.quiz.QuizEditPolicyTest",
+        "com.learnclass.quiz.QuizEntityMappingTest",
+        "com.learnclass.quiz.QuizInFlightTrackingTest",
+        "com.learnclass.quiz.QuizLateJoinAccessIntegrationTest",
+        "com.learnclass.quiz.QuizManualSubmitIntegrationTest",
+        "com.learnclass.quiz.QuizManualSubmitTest",
+        "com.learnclass.quiz.QuizProgressIntegrationTest",
+        "com.learnclass.quiz.QuizPublishIntegrationTest",
+        "com.learnclass.quiz.QuizQuestionsIntegrationTest",
+        "com.learnclass.quiz.QuizReadVisibilityIntegrationTest",
+        "com.learnclass.quiz.QuizResultAccessTest",
+        "com.learnclass.quiz.QuizResultIntegrationTest",
+        "com.learnclass.quiz.QuizScoringServiceTest",
+        "com.learnclass.quiz.QuizShufflePresentationTest"
+      ]
+    },
+    {
+      "group": "Document & File Storage",
+      "suites": 3,
+      "tests": 27,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 17.061,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.document.DocumentUploadIntegrationTest",
+        "com.learnclass.storage.FileStorageServiceTest",
+        "com.learnclass.storage.FileValidatorTest"
+      ]
+    },
+    {
+      "group": "Class Membership & Eligibility",
+      "suites": 5,
+      "tests": 39,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 33.675,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.classes.ClassCreateIntegrationTest",
+        "com.learnclass.classes.ClassDeleteIntegrationTest",
+        "com.learnclass.classes.ClassJoinIntegrationTest",
+        "com.learnclass.classes.ClassLeaveRemoveIntegrationTest",
+        "com.learnclass.classes.ClassViewsIntegrationTest"
+      ]
+    },
+    {
+      "group": "Auth, User & Security",
+      "suites": 7,
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 15.834,
+      "result": "PASS",
+      "suiteNames": [
+        "com.learnclass.LearnClassApplicationTests",
+        "com.learnclass.config.JwtAuthFilterIntegrationTest",
+        "com.learnclass.user.AuthLogoutIntegrationTest",
+        "com.learnclass.user.AuthServiceLoginTest",
+        "com.learnclass.user.AuthServiceTest",
+        "com.learnclass.user.ChangePasswordIntegrationTest",
+        "com.learnclass.user.UserProfileIntegrationTest"
+      ]
+    }
+  ],
+  "highlightedSuites": [
+    {
+      "suite": "com.learnclass.notification.NotificationCutoffAndMembershipIntegrationTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 9.858,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationTargetGuardAndTeacherEmptyIntegrationTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 8.874,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationReliabilityAndConcurrencyIntegrationTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 21.51,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationProducerIntegrationTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 14.64,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationProducerPolicyTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 0.442,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationStorageAndApiIntegrationTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 9.741,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationServiceMarkReadTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 1.1,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationCursorTest",
+      "group": "NOTI-01..08/12 API (com.learnclass.notification.*)",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 0.129,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.assignment.SubmissionGradingPendingNotificationIntegrationTest",
+      "group": "AS-07/08 & Submission Grading (Submission*)",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 4.837,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.publication.PublicationMetadataIntegrationTest",
+      "group": "QZ/AS Publish & Quiz/Assignment Core",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 11.79,
+      "result": "PASS"
+    }
+  ]
+}

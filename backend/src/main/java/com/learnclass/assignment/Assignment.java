@@ -69,8 +69,12 @@ public class Assignment {
 
     // The transactional Publish service validates first and holds the row lock.
     void publish() {
+        publish(Instant.now());
+    }
+
+    void publish(Instant serverNow) {
         this.status = AssignmentStatus.PUBLISHED;
-        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        this.publishedAt = serverNow.truncatedTo(ChronoUnit.MICROS);
     }
     void updateDraft(String title, String instructions, Instant deadline) {
         this.title = title;

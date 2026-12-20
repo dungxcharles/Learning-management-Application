@@ -1,0 +1,218 @@
+{
+  "completedAt": "2026-12-20T21:32:56+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "tc": "TC-STAB-DATA-02",
+  "jarPath": "logs\\stab10-05\\after-build\\target\\learnclass-backend-0.1.0-SNAPSHOT.jar",
+  "jarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "schemaSqlSha256": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+  "v001Sha256": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+  "passedChecks": 8,
+  "totalChecks": 8,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "M01",
+      "name": "Path 1 (Fresh DB): canonical schema.sql creates 14 tables, 2 protect triggers & notification_state=(1, NULL)",
+      "passed": true,
+      "detail": {
+        "database": "learnclass_stab10_05_fresh",
+        "tableCount": 14,
+        "tables": [
+          "assignment",
+          "class_member",
+          "classes",
+          "document",
+          "notification",
+          "notification_event",
+          "notification_state",
+          "question",
+          "question_option",
+          "quiz",
+          "quiz_answer",
+          "quiz_attempt",
+          "submission",
+          "users"
+        ],
+        "notificationState": "1|NULL",
+        "constraintCount": 54,
+        "indexCount": 35,
+        "triggerCount": 2,
+        "triggers": [
+          "guard_notification_state_row",
+          "guard_notification_state_truncate"
+        ]
+      }
+    },
+    {
+      "id": "M02",
+      "name": "Path 1 (Fresh DB): STAB-10 JAR boots with Hibernate ddl-auto=validate (14/14 JPA repos, 0 schema error)",
+      "passed": true,
+      "detail": {
+        "database": "learnclass_stab10_05_fresh",
+        "jpaReposFound14": true,
+        "entityManagerInitialized": true,
+        "startedApp": true,
+        "schemaManagementException": false,
+        "unauthUsersMeStatus": 401,
+        "unauthNotificationsStatus": 401
+      }
+    },
+    {
+      "id": "M03",
+      "name": "Path 2 (Legacy DB): pre-STAB-06 baseline schema (commit de88a1c) creates exact 11 tables",
+      "passed": true,
+      "detail": {
+        "database": "learnclass_stab10_05_legacy",
+        "baselineCommit": "de88a1c",
+        "tableCountBefore": 11,
+        "tablesBefore": [
+          "assignment",
+          "class_member",
+          "classes",
+          "document",
+          "question",
+          "question_option",
+          "quiz",
+          "quiz_answer",
+          "quiz_attempt",
+          "submission",
+          "users"
+        ]
+      }
+    },
+    {
+      "id": "M04",
+      "name": "Path 2 (Legacy -> V001): 100% schema structural parity vs Path 1 (14 tables, columns, constraints, indexes, triggers, normalized LF function)",
+      "passed": true,
+      "detail": {
+        "v001AppliedSingleTransaction": true,
+        "freshTableCount": 14,
+        "legacyTableCountAfter": 14,
+        "categoryMismatches": {
+          "tables": false,
+          "columns": false,
+          "constraints": false,
+          "indexes": false,
+          "triggers": false,
+          "protectFunctionNormalizedLf": false
+        },
+        "rawCrlfOnlyDifferenceInFunctionBody": false,
+        "columnCount": 104,
+        "constraintCount": 54,
+        "indexCount": 35,
+        "triggerCount": 2
+      }
+    },
+    {
+      "id": "M05",
+      "name": "Path 2 (Legacy -> V001): 100% legacy data & file preservation, published_at=NULL (0 backfill), grade_revision=0, state=(1,NULL)",
+      "passed": true,
+      "detail": {
+        "countsBefore": {
+          "assignment": 1,
+          "class_member": 1,
+          "classes": 1,
+          "document": 1,
+          "question": 1,
+          "question_option": 2,
+          "quiz": 1,
+          "quiz_answer": 0,
+          "quiz_attempt": 0,
+          "submission": 1,
+          "users": 2
+        },
+        "countsAfter": {
+          "assignment": 1,
+          "class_member": 1,
+          "classes": 1,
+          "document": 1,
+          "question": 1,
+          "question_option": 2,
+          "quiz": 1,
+          "quiz_answer": 0,
+          "quiz_attempt": 0,
+          "submission": 1,
+          "users": 2
+        },
+        "legacyQuizPublishedAt": "NULL",
+        "legacyAssignmentPublishedAt": "NULL",
+        "legacySubmissionBefore": "1|7.50|Legacy initial grade",
+        "legacySubmissionAfterWithRevision": "1|7.50|Legacy initial grade|0",
+        "notificationState": "1|NULL",
+        "notificationEventCount": 0,
+        "notificationCount": 0,
+        "docFileSha256Preserved": true,
+        "subFileSha256Preserved": true
+      }
+    },
+    {
+      "id": "M06",
+      "name": "Path 2 (Upgraded Legacy DB): STAB-10 JAR ddl-auto=validate passes, legacy API returns 200 (publishedAt=null) & notifications empty (0 backfill)",
+      "passed": true,
+      "detail": {
+        "quizStatus": 200,
+        "quizPublishedAt": null,
+        "assignmentStatus": 200,
+        "assignmentPublishedAt": null,
+        "documentListCount": 1,
+        "studentNotiBeforeCutoff": {
+          "status": 200,
+          "count": 0,
+          "unread": 0
+        },
+        "teacherNotiBeforeCutoff": {
+          "status": 200,
+          "count": 0,
+          "unread": 0
+        }
+      }
+    },
+    {
+      "id": "M07",
+      "name": "Path 2 (Upgraded Legacy DB): Post-cutoff regrade legacy submission 7.50 -> 8.50 emits ASSIGNMENT_GRADE_UPDATED (grade_revision=1, no fake GRADED)",
+      "passed": true,
+      "detail": {
+        "activatedAtOnceOnIsolatedLegacyDb": "2026-12-20 14:32:56.241318+00\nUPDATE 1",
+        "postCutoffPreRegradeBackfillCount": 0,
+        "downloadStatus": 200,
+        "downloadShaMatch": true,
+        "regradeStatus": 200,
+        "submissionScoreAndRevisionAfter": "8.50|1",
+        "dbNotificationEvents": [
+          "ASSIGNMENT_GRADE_UPDATED|SUBMISSION|1|GRADE_CHANGED|1|7.50|8.50"
+        ],
+        "apiNotificationItem": {
+          "id": 1,
+          "type": "ASSIGNMENT_GRADE_UPDATED",
+          "targetState": "AVAILABLE",
+          "scoreBefore": 7.5,
+          "scoreAfter": 8.5,
+          "target": {
+            "kind": "ASSIGNMENT",
+            "classId": 1,
+            "resourceId": 1
+          }
+        },
+        "apiTargetResolveStatus": 200,
+        "apiTargetResolveBody": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        }
+      }
+    },
+    {
+      "id": "M08",
+      "name": "Path 2 (Upgraded Legacy DB): Boot log confirms Hibernate ddl-auto=validate 14/14 JPA repos with 0 schema/startup errors",
+      "passed": true,
+      "detail": {
+        "database": "learnclass_stab10_05_legacy",
+        "jpaReposFound14": true,
+        "entityManagerInitialized": true,
+        "startedApp": true,
+        "schemaManagementException": false
+      }
+    }
+  ]
+}

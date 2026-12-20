@@ -9,10 +9,18 @@ import org.springframework.data.repository.query.Param;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 
 public interface NotificationRepository extends JpaRepository<Notification, Long> {
 
     long countByRecipientIdAndReadAtIsNull(Long recipientId);
+
+    @Query("""
+            SELECT n FROM Notification n
+            JOIN FETCH n.event
+            WHERE n.id = :id
+            """)
+    Optional<Notification> findByIdWithEvent(@Param("id") Long id);
 
     @Query("""
             SELECT n FROM Notification n

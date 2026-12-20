@@ -1,0 +1,40 @@
+{
+  "generatedAt": "2026-12-20T21:41:11+07:00",
+  "step": "STAB-10.05",
+  "run": "run-01",
+  "images": [
+    {
+      "file": "before-handoff.png",
+      "role": "before-audit",
+      "sourceNote": "Rendered from actual pre-handoff/migration/API/Maven log — NOT application UI",
+      "sha256": "4fe2f8cbef15baf7a34e6c97c4af51610a157d9a53a1f1b94f6562838229e64f",
+      "dimensions": [
+        1280,
+        562
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-handoff.png",
+      "role": "after-migration-live-contract",
+      "sourceNote": "Rendered from actual pre-handoff/migration/API/Maven log — NOT application UI",
+      "sha256": "9c2c2a9ea8853c2583e64d06d2e9f1634098cd8717f8258fd0abf624d1b86e77",
+      "dimensions": [
+        1280,
+        612
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "backend-tests.png",
+      "role": "after-maven-regression",
+      "sourceNote": "Rendered from actual pre-handoff/migration/API/Maven log — NOT application UI",
+      "sha256": "7cbd5823e87dbb28a652d9362ad59f753bd66366e53d49ca20e6addddeeefa4e",
+      "dimensions": [
+        1280,
+        607
+      ],
+      "embeddedInDocxExactMatch": true
+    }
+  ]
+}

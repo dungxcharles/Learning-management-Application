@@ -1,0 +1,41 @@
+{
+  "generatedAt": "2026-12-20T19:24:08+07:00",
+  "branch": "codex/stab09-complete",
+  "baseHead": "0846db0",
+  "priorApprovedStepInWorkingTree": "STAB-10.03",
+  "stagedCopyFilesChecked": 203,
+  "stagedCopyMismatches": [],
+  "stab1004TouchedAndAddedFiles": [
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationRepository.java",
+      "sha256": "6b648d1b40b393225c4a0dd814348a9852a2457bfcf0cd360e9af01cf4e6e2d6"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationService.java",
+      "sha256": "9f63f0b36707c883511909749eb8a2d1fa131b225c4768fa23462e09ff49ccce"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationController.java",
+      "sha256": "99c60dc128f5f6cd3b9ffdd509ee5bee3ad358cb9bc637645fe27e46c475b74b"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationCutoffAndMembershipIntegrationTest.java",
+      "sha256": "25bf2479f1df3108c778e9111fa6a691cb95db4120037a0e6f84496ebdd6a87b"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationTargetGuardAndTeacherEmptyIntegrationTest.java",
+      "sha256": "48d6e00b20027faec125a8b2143729cb1aea9222a3209a67f52f396a60dddbad"
+    }
+  ],
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "immutableFileSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "builtJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f"
+}

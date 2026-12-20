@@ -1,0 +1,78 @@
+{
+  "validatedAt": "2026-12-20T21:41:11+07:00",
+  "step": "STAB-10.05",
+  "run": "run-01",
+  "gates": [
+    "GATE-STAB-10-06"
+  ],
+  "document": "report.docx",
+  "docxSha256": "16cc0de484a2e0bac8f27133fd64fbbf02ab72df790411aa5cc40570ddb7e8aa",
+  "pdfSha256": "ad86a7a7a4ec46cb1b8df779a8edc9e41e4a990587bbfa522be3b1cc125157af",
+  "pageCount": 4,
+  "pagesInspected": 4,
+  "inspectionDpi": 150,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "a3145d015b76888f2fc177d882936b11e2c901a7ede0adc8c9fce3d831e746bc",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 1/4 bản cuối; chữ/bảng/ảnh rõ nét, tiếng Việt chuẩn, không cắt từ hay trang trắng."
+    },
+    {
+      "page": 2,
+      "sha256": "6c2c4f8b72c4538e74c516e61e36d570abd992fec8a9125d40c3acd621146eda",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 2/4 bản cuối; chữ/bảng/ảnh rõ nét, tiếng Việt chuẩn, không cắt từ hay trang trắng."
+    },
+    {
+      "page": 3,
+      "sha256": "f4f7dee0948a59abaf05c7cc060931e241e1ab00f761922e16401f3eb88359db",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 3/4 bản cuối; chữ/bảng/ảnh rõ nét, tiếng Việt chuẩn, không cắt từ hay trang trắng."
+    },
+    {
+      "page": 4,
+      "sha256": "92fc763e0d58f8ebc397567112ab0a2ef0f37760e2841d432183693a4c17bf33",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 4/4 bản cuối; chữ/bảng/ảnh rõ nét, tiếng Việt chuẩn, không cắt từ hay trang trắng."
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-handoff.png",
+      "sha256": "4fe2f8cbef15baf7a34e6c97c4af51610a157d9a53a1f1b94f6562838229e64f",
+      "dimensions": [
+        1280,
+        562
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-handoff.png",
+      "sha256": "9c2c2a9ea8853c2583e64d06d2e9f1634098cd8717f8258fd0abf624d1b86e77",
+      "dimensions": [
+        1280,
+        612
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "backend-tests.png",
+      "sha256": "7cbd5823e87dbb28a652d9362ad59f753bd66366e53d49ca20e6addddeeefa4e",
+      "dimensions": [
+        1280,
+        607
+      ],
+      "matchesOriginalBytes": true
+    }
+  ],
+  "externalImageLinks": false,
+  "markdownLinksChecked": 47,
+  "missingMarkdownLinks": [],
+  "secretScan": "PASS",
+  "secretScanFilesChecked": 16,
+  "renderer": "Pinned Gotenberg LibreOffice headless container (gotenberg/gotenberg@sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62), --network none, readonly report & Windows fonts mounts; rasterized with WSL Ghostscript 150 DPI",
+  "desktopAutomationUsed": false,
+  "docxUnchangedSinceRender": true,
+  "result": "Đạt chất lượng tài liệu"
+}

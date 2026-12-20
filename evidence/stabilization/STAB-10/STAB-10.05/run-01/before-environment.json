@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-20T21:20:40+07:00",
+  "step": "STAB-10.05",
+  "gate": "GATE-STAB-10-06",
+  "branch": "codex/stab09-complete",
+  "baseHead": "0846db0",
+  "approvedWorkingTreePriorSteps": [
+    "STAB-10.03",
+    "STAB-10.04"
+  ],
+  "gitStatusShort": [
+    "## codex/stab09-complete...origin/codex/stab09-complete [ahead 1]",
+    " M CURRENT.md",
+    " M backend/src/main/java/com/learnclass/assignment/Assignment.java",
+    " M backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java",
+    " M backend/src/main/java/com/learnclass/assignment/AssignmentService.java",
+    " M backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java",
+    " M backend/src/main/java/com/learnclass/classes/ClassService.java",
+    " M backend/src/main/java/com/learnclass/notification/NotificationController.java",
+    " M backend/src/main/java/com/learnclass/notification/NotificationProducer.java",
+    " M backend/src/main/java/com/learnclass/notification/NotificationRepository.java",
+    " M backend/src/main/java/com/learnclass/notification/NotificationService.java",
+    " M backend/src/main/java/com/learnclass/quiz/Quiz.java",
+    " M backend/src/main/java/com/learnclass/quiz/QuizRepository.java",
+    " M backend/src/main/java/com/learnclass/quiz/QuizService.java",
+    " M backend/src/test/java/com/learnclass/notification/NotificationProducerPolicyTest.java",
+    " M backend/src/test/java/com/learnclass/publication/PublicationMetadataIntegrationTest.java",
+    " M docs/tests/stabilization/results.md",
+    " M evidence/stabilization.md",
+    " M evidence/stabilization/STAB-10/README.md",
+    "?? backend/src/main/java/com/learnclass/common/DbClock.java",
+    "?? backend/src/main/java/com/learnclass/notification/NotificationEventStore.java",
+    "?? backend/src/test/java/com/learnclass/notification/NotificationCutoffAndMembershipIntegrationTest.java",
+    "?? backend/src/test/java/com/learnclass/notification/NotificationReliabilityAndConcurrencyIntegrationTest.java",
+    "?? backend/src/test/java/com/learnclass/notification/NotificationTargetGuardAndTeacherEmptyIntegrationTest.java",
+    "?? evidence/stabilization/STAB-10/STAB-10.03/",
+    "?? evidence/stabilization/STAB-10/STAB-10.04/"
+  ],
+  "isolatedTestResources": {
+    "postgresContainer": "learnclass-stab10-05-pg",
+    "postgresPort": "127.0.0.1:15441",
+    "postgresVersion": "PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit",
+    "databases": [
+      "learnclass_stab10_05_fresh|UTF8|C|C",
+      "learnclass_stab10_05_legacy|UTF8|C|C",
+      "learnclass_stab10_05_live|UTF8|C|C",
+      "learnclass_stab10_05_suite|UTF8|C|C"
+    ],
+    "backendTestPort": "127.0.0.1:18100",
+    "stagedBuildDir": "logs/stab10-05/after-build",
+    "legacyUploadsDir": "logs/stab10-05/legacy-uploads",
+    "liveUploadsDir": "logs/stab10-05/live-uploads"
+  },
+  "userResourcesUntouched": {
+    "dockerPostgres": "learnclass-postgres (5432, healthy)",
+    "windowsPostgres": "5433 (PID 7208)",
+    "userBackend": "8080 (PID 24224)",
+    "userFrontend": "5173 (PID 24276)",
+    "userBuildTarget": "backend/target (untouched)",
+    "priorStab10Containers": [
+      "learnclass-stab10-01-pg (Exited)",
+      "learnclass-stab10-02-pg (15438)",
+      "learnclass-stab10-03-pg (15439)",
+      "learnclass-stab10-04-pg (15440)"
+    ]
+  },
+  "immutableFileSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "legacy11TableBaselineCommit": "de88a1c",
+  "legacy11TableSchemaSha256": "dcb2d6d9cf6f134a8fbf2ba38adee103592bdd879eea361c2b34276e4e0f5d88"
+}

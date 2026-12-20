@@ -9,6 +9,7 @@ import com.learnclass.classes.dto.JoinClassResponse;
 import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.common.DbClock;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
@@ -51,17 +52,20 @@ public class ClassService {
     private final UserRepository userRepository;
     private final JdbcTemplate jdbcTemplate;
     private final TransactionTemplate txTemplate;
+    private final DbClock dbClock;
 
     public ClassService(ClassRepository classRepository,
                         ClassMemberRepository memberRepository,
                         UserRepository userRepository,
                         JdbcTemplate jdbcTemplate,
-                        PlatformTransactionManager txManager) {
+                        PlatformTransactionManager txManager,
+                        DbClock dbClock) {
         this.classRepository = classRepository;
         this.memberRepository = memberRepository;
         this.userRepository = userRepository;
         this.jdbcTemplate = jdbcTemplate;
         this.txTemplate = new TransactionTemplate(txManager);
+        this.dbClock = dbClock;
     }
 
     @Transactional
@@ -132,27 +136,29 @@ public class ClassService {
                     Map.of("joinCode", "Mã tham gia phải gồm đúng 6 ký tự chữ in hoa hoặc số"));
         }
 
-        Clazz clazz = classRepository.findByJoinCode(code)
+        Clazz found = classRepository.findByJoinCode(code)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
 
-        // Đã là thành viên → idempotent 200, joinedAt gốc
-        var existing = memberRepository.findByClassIdAndStudentId(clazz.getId(), student.getId());
-        if (existing.isPresent()) {
-            return JoinClassResponse.of(clazz, existing.get());
-        }
-
-        // Chưa là thành viên → ghi trong transaction riêng; race → unique constraint
+        // STAB-10.03 (STAB-06.02): đọc classId không khóa → khóa dòng `classes` trước → kiểm lại
+        // tồn tại & membership → ghi `joined_at = PostgreSQL clock_timestamp()` sau khóa lớp.
         try {
             return txTemplate.execute(tx -> {
+                Clazz lockedClass = classRepository.lockById(found.getId())
+                        .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
+                var existing = memberRepository.findByClassIdAndStudentId(lockedClass.getId(), student.getId());
+                if (existing.isPresent()) {
+                    return JoinClassResponse.of(lockedClass, existing.get());
+                }
+                Instant serverJoinedAt = dbClock.now();
                 ClassMember m = memberRepository.saveAndFlush(
-                        new ClassMember(clazz.getId(), student.getId(), Instant.now()));
-                return JoinClassResponse.of(clazz, m);
+                        new ClassMember(lockedClass.getId(), student.getId(), serverJoinedAt));
+                return JoinClassResponse.of(lockedClass, m);
             });
         } catch (DataIntegrityViolationException e) {
-            // §11 case 1: request đồng thời — chỉ một bản ghi thắng, bên thua nhận bản ghi thắng
-            ClassMember winner = memberRepository.findByClassIdAndStudentId(clazz.getId(), student.getId())
+            // §11 case 1: lớp bảo vệ bổ sung nếu unique constraint kích hoạt đồng thời
+            ClassMember winner = memberRepository.findByClassIdAndStudentId(found.getId(), student.getId())
                     .orElseThrow(() -> new BusinessException(500, "INTERNAL_ERROR", "Lỗi đồng thời khi tham gia lớp"));
-            return JoinClassResponse.of(clazz, winner);
+            return JoinClassResponse.of(found, winner);
         }
     }
 
@@ -299,7 +305,8 @@ public class ClassService {
      */
     @Transactional
     public void leaveClass(Long classId) {
-        Clazz clazz = classRepository.findById(classId)
+        // STAB-10.03: thứ tự khóa chuẩn class -> membership
+        Clazz clazz = classRepository.lockById(classId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         User user = CurrentUser.get();
         if (user.getRole() != Role.STUDENT) {
@@ -309,20 +316,27 @@ public class ClassService {
                 .orElseThrow(() -> new BusinessException(403, "FORBIDDEN", "Bạn không phải thành viên của lớp này"));
         checkNoActivity(clazz.getId(), membership.getStudentId());
         memberRepository.delete(membership);
+        memberRepository.flush();
     }
 
     /**
      * CL-04.01 — DELETE /classes/{id}/members/{studentId} (Teacher CHỦ lớp xóa thành viên):
-     * requireClassOwner tái sử dụng từ CL-02 (Teacher ngoài lớp → 403, lớp không tồn tại → 404);
+     * kiểm quyền chủ lớp trên dòng `classes` đã khóa (Teacher ngoài lớp → 403, lớp không tồn tại → 404);
      * studentId không là thành viên → 404; có hoạt động trong lớp → 409; hợp lệ → xóa membership.
      */
     @Transactional
     public void removeMember(Long classId, Long studentId) {
-        requireClassOwner(classId);
-        ClassMember membership = memberRepository.lockByClassIdAndStudentId(classId, studentId)
+        // STAB-10.03: thứ tự khóa chuẩn class -> membership
+        Clazz clazz = classRepository.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (!isClassOwner(clazz, CurrentUser.get())) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Teacher chủ lớp mới có quyền này");
+        }
+        ClassMember membership = memberRepository.lockByClassIdAndStudentId(clazz.getId(), studentId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Thành viên không thuộc lớp này"));
-        checkNoActivity(classId, membership.getStudentId());
+        checkNoActivity(clazz.getId(), membership.getStudentId());
         memberRepository.delete(membership);
+        memberRepository.flush();
     }
 
     /**

@@ -6,7 +6,9 @@ import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.common.DbClock;
 import com.learnclass.common.EligibilityPolicy;
+import com.learnclass.notification.NotificationEventStore;
 import com.learnclass.notification.NotificationProducer;
 import com.learnclass.quiz.dto.CreateQuizRequest;
 import com.learnclass.quiz.dto.QuestionOptionRequest;
@@ -51,6 +53,7 @@ public class QuizService {
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
     private final NotificationProducer notificationProducer;
+    private final DbClock dbClock;
 
     public QuizService(QuizRepository quizRepository,
                        QuestionRepository questionRepository,
@@ -59,7 +62,8 @@ public class QuizService {
                        QuizAutoSubmitService quizAutoSubmitService,
                        ClassRepository classRepository,
                        ClassMemberRepository classMemberRepository,
-                       NotificationProducer notificationProducer) {
+                       NotificationProducer notificationProducer,
+                       DbClock dbClock) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
@@ -68,6 +72,7 @@ public class QuizService {
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
         this.notificationProducer = notificationProducer;
+        this.dbClock = dbClock;
     }
 
     // ================= QZ-01 =================
@@ -345,7 +350,8 @@ public class QuizService {
         Quiz quiz = loadDraftForPublish(quizId);
         Map<String, String> errors = new LinkedHashMap<>();
         List<Question> questions = questionRepository.findByQuizIdOrderByOrderIndexAscIdAsc(quiz.getId());
-        validatePublishConfig(quiz, questions.size(), Instant.now(), errors);
+        Instant validationNow = dbClock.now();
+        validatePublishConfig(quiz, questions.size(), validationNow, errors);
         if (!questions.isEmpty()) {
             List<Long> qIds = questions.stream().map(Question::getId).toList();
             Map<Long, List<QuestionOption>> optionsByQuestion = questionOptionRepository
@@ -357,9 +363,16 @@ public class QuizService {
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
         }
-        quiz.publish();
+        // STAB-10.03: linearization clock_timestamp() taken after locks & validation under FOR SHARE on notification_state
+        NotificationEventStore.LinearizationState state = notificationProducer.lockStateAndFetchClock();
+        Instant publishNow = state.serverNow();
+        if (quiz.getDeadline() == null || !quiz.getDeadline().isAfter(publishNow)) {
+            errors.put("deadline", "Hạn nộp phải lớn hơn thời điểm hiện tại");
+            throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
+        }
+        quiz.publish(publishNow);
         Quiz saved = quizRepository.saveAndFlush(quiz);
-        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId());
+        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId(), state);
         return QuizResponse.from(saved, questions.size());
     }
 
@@ -420,10 +433,16 @@ public class QuizService {
     }
 
     Quiz loadDraftForPublish(Long quizId) {
+        // STAB-10.03: đọc scalar classId không nạp entity vào L1 cache → khóa `classes` → khóa `quiz` → kiểm lại quyền/trạng thái mới nhất
+        Long classId = quizRepository.findClassIdById(quizId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
+        Clazz clazz = classRepository.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         Quiz quiz = quizRepository.lockById(quizId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));
-        Clazz clazz = classRepository.findById(quiz.getClassId())
-                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (!quiz.getClassId().equals(clazz.getId())) {
+            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz");
+        }
         requireOwner(clazz);
         if (quiz.getStatus() != QuizStatus.DRAFT) {
             throw new BusinessException(409, "QUIZ_ALREADY_PUBLISHED", "Quiz đã được giao trước đó");

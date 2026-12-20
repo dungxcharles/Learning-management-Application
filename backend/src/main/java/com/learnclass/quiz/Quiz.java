@@ -78,8 +78,12 @@ public class Quiz {
 
     // Called only after Publish validation while the service holds the row lock.
     void publish() {
+        publish(Instant.now());
+    }
+
+    void publish(Instant serverNow) {
         this.status = QuizStatus.PUBLISHED;
-        this.publishedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        this.publishedAt = serverNow.truncatedTo(ChronoUnit.MICROS);
     }
 
     public void setTitle(String title) { this.title = title; }

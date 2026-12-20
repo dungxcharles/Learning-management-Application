@@ -1,0 +1,180 @@
+{
+  "capturedAt": "2026-12-20T18:35:59+07:00",
+  "phase": "AFTER_STAB_10_03_LIVE_PRODUCTION_VERIFICATION",
+  "backendPort": 18098,
+  "dbContainer": "learnclass-stab10-03-pg",
+  "dbName": "learnclass_stab10_03",
+  "passedChecks": 9,
+  "totalChecks": 9,
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "L01",
+      "name": "Write-once activation cutoff preserved across baseline->after",
+      "passed": true,
+      "detail": {
+        "activatedAt": "2026-12-20 11:18:42.218477+00"
+      }
+    },
+    {
+      "id": "L02",
+      "name": "ClassService.joinClass writes PostgreSQL clock_timestamp() without JVM skew",
+      "passed": true,
+      "detail": {
+        "dbBeforeJoin": "2026-12-20 11:35:44.588895+00",
+        "s1JoinedAt": "2026-12-20 11:35:44.635883+00",
+        "s2JoinedAt": "2026-12-20 11:35:44.685428+00",
+        "dbAfterJoin": "2026-12-20 11:35:44.857986+00"
+      }
+    },
+    {
+      "id": "L03",
+      "name": "Immediate Publish after Join: exact published_at == occurred_at and 0 lost notifications",
+      "passed": true,
+      "detail": {
+        "quizPublishedAt": "2026-12-20 11:35:45.296645+00",
+        "quizOccurredAt": "2026-12-20 11:35:45.296645+00",
+        "asgPublishedAt": "2026-12-20 11:35:45.372858+00",
+        "asgOccurredAt": "2026-12-20 11:35:45.372858+00",
+        "s1Unread": 2,
+        "s2Unread": 2
+      }
+    },
+    {
+      "id": "L04",
+      "name": "Two independent Documents with identical filename & title produce 2 distinct events",
+      "passed": true,
+      "detail": {
+        "docIds": [
+          1,
+          2
+        ],
+        "docEventCount": 2,
+        "s1Unread": 4,
+        "s2Unread": 4
+      }
+    },
+    {
+      "id": "L05",
+      "name": "Grading null->8->5->8 creates 3 distinct revisions & events for S1 only (not merged on repeated 8)",
+      "passed": true,
+      "detail": {
+        "httpStatuses": [
+          200,
+          200,
+          200
+        ],
+        "gradeRevision": 3,
+        "gradeEvents": [
+          "1:ASSIGNMENT_GRADED:NULL->8.00",
+          "2:ASSIGNMENT_GRADE_UPDATED:8.00->5.00",
+          "3:ASSIGNMENT_GRADE_UPDATED:5.00->8.00"
+        ],
+        "s1Unread": 8,
+        "s2Unread": 5,
+        "teacherUnread": 0
+      }
+    },
+    {
+      "id": "L06",
+      "name": "Concurrent Publish race yields [200, 409], single event, exact published_at == occurred_at",
+      "passed": true,
+      "detail": {
+        "quizStatuses": [
+          200,
+          409
+        ],
+        "quizEvents": 1,
+        "quizTsMatch": true,
+        "asgStatuses": [
+          200,
+          409
+        ],
+        "asgEvents": 1,
+        "asgTsMatch": true
+      }
+    },
+    {
+      "id": "L07",
+      "name": "Concurrent Join vs Upload/Publish: 0 deadlocks, 0 HTTP 500, linearized recipient snapshot",
+      "passed": true,
+      "detail": {
+        "rounds": [
+          {
+            "kind": "DOCUMENT",
+            "joinHttp": 200,
+            "producerHttp": 201,
+            "joinedAt": "2026-12-20 11:35:57.217833+00",
+            "occurredAt": "2026-12-20 11:35:57.208276+00",
+            "expectedIncluded": 0,
+            "actualNotiCount": 0,
+            "ok": true
+          },
+          {
+            "kind": "QUIZ",
+            "joinHttp": 200,
+            "producerHttp": 200,
+            "joinedAt": "2026-12-20 11:35:58.135446+00",
+            "occurredAt": "2026-12-20 11:35:58.120297+00",
+            "expectedIncluded": 0,
+            "actualNotiCount": 0,
+            "ok": true
+          },
+          {
+            "kind": "ASSIGNMENT",
+            "joinHttp": 200,
+            "producerHttp": 200,
+            "joinedAt": "2026-12-20 11:35:58.821641+00",
+            "occurredAt": "2026-12-20 11:35:58.808502+00",
+            "expectedIncluded": 0,
+            "actualNotiCount": 0,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "L08",
+      "name": "Concurrent Leave vs Upload/Publish: 0 deadlocks, 0 HTTP 500, clean membership removal & masked read",
+      "passed": true,
+      "detail": {
+        "rounds": [
+          {
+            "kind": "DOCUMENT",
+            "leaveHttp": 200,
+            "producerHttp": 201,
+            "remainingMemberRows": 0,
+            "notiCount": 0,
+            "apiMaskedUnavailable": true,
+            "ok": true
+          },
+          {
+            "kind": "ASSIGNMENT",
+            "leaveHttp": 200,
+            "producerHttp": 200,
+            "remainingMemberRows": 0,
+            "notiCount": 0,
+            "apiMaskedUnavailable": true,
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "L09",
+      "name": "Static source audit: all 9/9 STAB-10.03 lock-order, DB-clock, and ON CONFLICT items verified",
+      "passed": true,
+      "detail": {
+        "classJoinLocksClass": true,
+        "classJoinUsesDbClock": true,
+        "classLeaveRemoveLocksClass": true,
+        "quizPublishLocksClassFirst": true,
+        "quizPublishUsesDbClock": true,
+        "assignmentPublishLocksClassFirst": true,
+        "assignmentPublishUsesDbClock": true,
+        "gradingCoordinatorLocksClassFirst": true,
+        "producerUsesOnConflictDoNothing": true
+      }
+    }
+  ]
+}

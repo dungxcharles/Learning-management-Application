@@ -45,11 +45,20 @@ class SubmissionGradeCoordinator {
             // Check before waiting for the assignment row, so an in-flight upload gets an immediate 409.
             if (processing.hasOnTime(current.getId(), initial.getStudentId(), current.getDeadline())) throw pending();
             return transactions.execute(status -> {
+                // STAB-10.03: thứ tự khóa chuẩn class -> assignment -> submission
+                Clazz lockedClass = classes.lockById(current.getClassId())
+                        .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
                 Assignment locked = assignments.lockById(initial.getAssignmentId())
                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
+                if (!locked.getClassId().equals(lockedClass.getId())) {
+                    throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập");
+                }
                 Submission submission = submissions.findById(submissionId)
                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp"));
-                SubmissionGradePolicy.requireEligible(submission, locked, clazz, teacher, Instant.now());
+                if (!submission.getAssignmentId().equals(locked.getId())) {
+                    throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp");
+                }
+                SubmissionGradePolicy.requireEligible(submission, locked, lockedClass, teacher, Instant.now());
                 if (processing.hasOnTime(locked.getId(), submission.getStudentId(), locked.getDeadline())) throw pending();
                 if (!SubmissionFileVersion.of(submission).equals(fileVersion)) {
                     throw new BusinessException(409, "SUBMISSION_CHANGED", "File bài nộp đã thay đổi; hãy tải lại");

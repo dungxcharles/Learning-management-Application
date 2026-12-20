@@ -1,0 +1,68 @@
+{
+  "capturedAt": "2026-12-20T18:15:30+07:00",
+  "step": "STAB-10.03",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-03",
+  "git": {
+    "branch": "codex/stab09-complete",
+    "baseHead": "0846db0",
+    "baseHeadMessage": "feat: update stab10.1 and 10.2",
+    "priorReferenceHead": "1e06b60",
+    "workingTreeCleanAtStart": true
+  },
+  "immutableFilesSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "preservedUserResources": {
+    "dockerPostgres": {
+      "container": "learnclass-postgres",
+      "image": "postgres:16-alpine",
+      "port": 5432,
+      "action": "Untouched — not queried, not migrated, cutoff NOT activated"
+    },
+    "windowsPostgres": {
+      "port": 5433,
+      "pid": 7208,
+      "action": "Untouched"
+    },
+    "userBackend": {
+      "port": 8080,
+      "pid": 24224,
+      "action": "Untouched — backend/target preserved by building in gitignored logs/stab10-03/"
+    },
+    "userFrontend": {
+      "port": 5173,
+      "pid": 24276,
+      "action": "Untouched"
+    },
+    "priorStepTestContainers": [
+      {
+        "container": "learnclass-stab10-01-pg",
+        "status": "Exited (0)",
+        "action": "Untouched"
+      },
+      {
+        "container": "learnclass-stab10-02-pg",
+        "port": 15438,
+        "status": "Up",
+        "action": "Untouched"
+      }
+    ]
+  },
+  "isolatedTestEnvironment": {
+    "dockerPostgresContainer": "learnclass-stab10-03-pg",
+    "image": "postgres:16-alpine",
+    "bindAddress": "127.0.0.1:15439",
+    "runtimeDb": "learnclass_stab10_03",
+    "suiteDb": "learnclass_stab10_03_suite",
+    "encoding": "UTF8",
+    "locale": "C",
+    "schemaTableCount": 14,
+    "isolatedBackendPort": 18098,
+    "javaHomeForBuildAndRuntime": "C:\\Program Files\\Java\\jdk-17",
+    "mavenVersion": "3.10.1",
+    "measuredClockSkewObservation": "Docker WSL2 Postgres clock_timestamp() was ~740 ms ahead of Windows host UTC clock at baseline capture"
+  }
+}

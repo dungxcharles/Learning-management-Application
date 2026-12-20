@@ -6,6 +6,8 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.common.DbClock;
+import com.learnclass.notification.NotificationEventStore;
 import com.learnclass.notification.NotificationProducer;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
@@ -36,10 +38,11 @@ public class AssignmentService {
     private final FileStorageService storage;
     private final SubmissionProcessingRegistry processing;
     private final NotificationProducer notificationProducer;
+    private final DbClock dbClock;
 
     public AssignmentService(AssignmentRepository assignments, ClassRepository classes, ClassMemberRepository members,
                              SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing,
-                             NotificationProducer notificationProducer) {
+                             NotificationProducer notificationProducer, DbClock dbClock) {
         this.assignments = assignments;
         this.classes = classes;
         this.members = members;
@@ -47,6 +50,7 @@ public class AssignmentService {
         this.storage = storage;
         this.processing = processing;
         this.notificationProducer = notificationProducer;
+        this.dbClock = dbClock;
     }
 
     @Transactional
@@ -104,14 +108,25 @@ public class AssignmentService {
 
     @Transactional
     public AssignmentResponse publish(Long assignmentId) {
+        // STAB-10.03: đọc scalar classId không nạp entity vào L1 cache → khóa `classes` → khóa `assignment` → kiểm lại quyền/trạng thái mới nhất
+        Long classId = assignments.findClassIdById(assignmentId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
+        Clazz clazz = classes.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         Assignment assignment = assignments.lockById(assignmentId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập"));
-        Clazz clazz = classes.findById(assignment.getClassId())
-                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
-        validateForPublish(assignment, clazz, CurrentUser.get(), Instant.now());
-        assignment.publish();
+        if (!assignment.getClassId().equals(clazz.getId())) {
+            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài tập");
+        }
+        User actor = CurrentUser.get();
+        validateForPublish(assignment, clazz, actor, dbClock.now());
+        // STAB-10.03: linearization clock_timestamp() taken after locks & validation under FOR SHARE on notification_state
+        NotificationEventStore.LinearizationState state = notificationProducer.lockStateAndFetchClock();
+        Instant publishNow = state.serverNow();
+        validateForPublish(assignment, clazz, actor, publishNow);
+        assignment.publish(publishNow);
         Assignment saved = assignments.saveAndFlush(assignment);
-        notificationProducer.onAssignmentPublished(saved, CurrentUser.get().getId());
+        notificationProducer.onAssignmentPublished(saved, actor.getId(), state);
         return AssignmentResponse.from(saved);
     }
 
