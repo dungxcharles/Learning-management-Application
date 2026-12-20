@@ -7,6 +7,7 @@ import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 import java.time.Instant;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 /** Serializes grading against both registration and the assignment lock used by replacement. */
@@ -29,6 +30,10 @@ class SubmissionGradeCoordinator {
     }
 
     <T> T withCurrentSubmission(Long submissionId, User teacher, String fileVersion, Function<Submission, T> action) {
+        return withCurrentSubmission(submissionId, teacher, fileVersion, (submission, assignment) -> action.apply(submission));
+    }
+
+    <T> T withCurrentSubmission(Long submissionId, User teacher, String fileVersion, BiFunction<Submission, Assignment, T> action) {
         Submission initial = submissions.findById(submissionId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp"));
         Assignment current = assignments.findById(initial.getAssignmentId())
@@ -49,7 +54,7 @@ class SubmissionGradeCoordinator {
                 if (!SubmissionFileVersion.of(submission).equals(fileVersion)) {
                     throw new BusinessException(409, "SUBMISSION_CHANGED", "File bài nộp đã thay đổi; hãy tải lại");
                 }
-                return action.apply(submission);
+                return action.apply(submission, locked);
             });
         });
     }

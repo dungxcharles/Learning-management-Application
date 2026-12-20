@@ -1,0 +1,242 @@
+diff --git a/backend/src/main/java/com/learnclass/assignment/AssignmentService.java b/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
+index 8ec559d..a425180 100644
+--- a/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
++++ b/backend/src/main/java/com/learnclass/assignment/AssignmentService.java
+@@ -6,6 +6,7 @@ import com.learnclass.classes.ClassMember;
+ import com.learnclass.classes.Clazz;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
++import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.user.Role;
+ import com.learnclass.user.User;
+ import com.learnclass.storage.AllowedType;
+@@ -34,15 +35,18 @@ public class AssignmentService {
+     private final SubmissionRepository submissions;
+     private final FileStorageService storage;
+     private final SubmissionProcessingRegistry processing;
++    private final NotificationProducer notificationProducer;
+ 
+     public AssignmentService(AssignmentRepository assignments, ClassRepository classes, ClassMemberRepository members,
+-                             SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing) {
++                             SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing,
++                             NotificationProducer notificationProducer) {
+         this.assignments = assignments;
+         this.classes = classes;
+         this.members = members;
+         this.submissions = submissions;
+         this.storage = storage;
+         this.processing = processing;
++        this.notificationProducer = notificationProducer;
+     }
+ 
+     @Transactional
+@@ -106,7 +110,9 @@ public class AssignmentService {
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+         validateForPublish(assignment, clazz, CurrentUser.get(), Instant.now());
+         assignment.publish();
+-        return AssignmentResponse.from(assignments.saveAndFlush(assignment));
++        Assignment saved = assignments.saveAndFlush(assignment);
++        notificationProducer.onAssignmentPublished(saved, CurrentUser.get().getId());
++        return AssignmentResponse.from(saved);
+     }
+ 
+     @Transactional
+diff --git a/backend/src/main/java/com/learnclass/assignment/Submission.java b/backend/src/main/java/com/learnclass/assignment/Submission.java
+index f27a9a4..6c33fc4 100644
+--- a/backend/src/main/java/com/learnclass/assignment/Submission.java
++++ b/backend/src/main/java/com/learnclass/assignment/Submission.java
+@@ -19,6 +19,7 @@ public class Submission {
+     @Column(precision = 4, scale = 2) private BigDecimal score;
+     @Column(length = 5000) private String feedback;
+     @Column(name = "graded_at") private Instant gradedAt;
++    @Column(name = "grade_revision", nullable = false) private long gradeRevision = 0L;
+ 
+     protected Submission() {}
+     Submission(Long assignmentId, Long studentId, StoredFile file, Instant receivedAt) {
+@@ -40,11 +41,15 @@ public class Submission {
+     public BigDecimal getScore() { return score; }
+     public String getFeedback() { return feedback; }
+     public Instant getGradedAt() { return gradedAt; }
++    public long getGradeRevision() { return gradeRevision; }
+     void grade(BigDecimal score, String feedback, Instant gradedAt) {
+         this.score = score;
+         this.feedback = feedback;
+         this.gradedAt = gradedAt;
+     }
++    void incrementGradeRevision() {
++        this.gradeRevision += 1L;
++    }
+     void replaceFile(StoredFile file, Instant receivedAt) {
+         originalFileName = file.originalName();
+         storedFilePath = file.storedPath();
+diff --git a/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java b/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
+index 8920b8a..1ebfd0a 100644
+--- a/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
++++ b/backend/src/main/java/com/learnclass/assignment/SubmissionGradeCoordinator.java
+@@ -7,6 +7,7 @@ import com.learnclass.user.User;
+ import org.springframework.stereotype.Service;
+ import org.springframework.transaction.support.TransactionTemplate;
+ import java.time.Instant;
++import java.util.function.BiFunction;
+ import java.util.function.Function;
+ 
+ /** Serializes grading against both registration and the assignment lock used by replacement. */
+@@ -29,6 +30,10 @@ class SubmissionGradeCoordinator {
+     }
+ 
+     <T> T withCurrentSubmission(Long submissionId, User teacher, String fileVersion, Function<Submission, T> action) {
++        return withCurrentSubmission(submissionId, teacher, fileVersion, (submission, assignment) -> action.apply(submission));
++    }
++
++    <T> T withCurrentSubmission(Long submissionId, User teacher, String fileVersion, BiFunction<Submission, Assignment, T> action) {
+         Submission initial = submissions.findById(submissionId)
+                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy bài nộp"));
+         Assignment current = assignments.findById(initial.getAssignmentId())
+@@ -49,7 +54,7 @@ class SubmissionGradeCoordinator {
+                 if (!SubmissionFileVersion.of(submission).equals(fileVersion)) {
+                     throw new BusinessException(409, "SUBMISSION_CHANGED", "File bài nộp đã thay đổi; hãy tải lại");
+                 }
+-                return action.apply(submission);
++                return action.apply(submission, locked);
+             });
+         });
+     }
+diff --git a/backend/src/main/java/com/learnclass/assignment/SubmissionGradingService.java b/backend/src/main/java/com/learnclass/assignment/SubmissionGradingService.java
+index 00d0271..0f5efa2 100644
+--- a/backend/src/main/java/com/learnclass/assignment/SubmissionGradingService.java
++++ b/backend/src/main/java/com/learnclass/assignment/SubmissionGradingService.java
+@@ -1,24 +1,39 @@
+ package com.learnclass.assignment;
+ 
++import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.user.User;
+ import org.springframework.stereotype.Service;
++import java.math.BigDecimal;
+ import java.time.Instant;
+ 
+ @Service
+ class SubmissionGradingService {
+     private final SubmissionGradeCoordinator coordinator;
+     private final SubmissionRepository submissions;
++    private final NotificationProducer notificationProducer;
+ 
+-    SubmissionGradingService(SubmissionGradeCoordinator coordinator, SubmissionRepository submissions) {
++    SubmissionGradingService(SubmissionGradeCoordinator coordinator,
++                             SubmissionRepository submissions,
++                             NotificationProducer notificationProducer) {
+         this.coordinator = coordinator;
+         this.submissions = submissions;
++        this.notificationProducer = notificationProducer;
+     }
+ 
+     GradeResponse grade(Long id, User teacher, GradeRequest request) {
+         SubmissionGradePolicy.validateRequest(request);
+-        return coordinator.withCurrentSubmission(id, teacher, request.fileVersion(), submission -> {
+-            submission.grade(request.score(), request.feedback(), Instant.now());
++        return coordinator.withCurrentSubmission(id, teacher, request.fileVersion(), (submission, assignment) -> {
++            BigDecimal oldScore = submission.getScore();
++            BigDecimal newScore = request.score();
++            boolean scoreChanged = oldScore == null || oldScore.compareTo(newScore) != 0;
++            submission.grade(newScore, request.feedback(), Instant.now());
++            if (scoreChanged) {
++                submission.incrementGradeRevision();
++            }
+             Submission saved = submissions.saveAndFlush(submission);
++            if (scoreChanged) {
++                notificationProducer.onSubmissionGraded(saved, assignment, teacher.getId(), oldScore, newScore);
++            }
+             return new GradeResponse(saved.getId(), saved.getScore(), saved.getFeedback(), saved.getGradedAt());
+         });
+     }
+diff --git a/backend/src/main/java/com/learnclass/document/DocumentService.java b/backend/src/main/java/com/learnclass/document/DocumentService.java
+index 6d6237d..a8c2f86 100644
+--- a/backend/src/main/java/com/learnclass/document/DocumentService.java
++++ b/backend/src/main/java/com/learnclass/document/DocumentService.java
+@@ -5,6 +5,7 @@ import com.learnclass.classes.ClassMemberRepository;
+ import com.learnclass.classes.Clazz;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
++import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.storage.AllowedType;
+ import com.learnclass.storage.FileStorageException;
+ import com.learnclass.storage.FileStorageService;
+@@ -44,15 +45,18 @@ public class DocumentService {
+     private final ClassMemberRepository classMemberRepository;
+     private final FileStorageService storage;
+     private final FileValidator validator;
++    private final NotificationProducer notificationProducer;
+ 
+     public DocumentService(DocumentRepository documentRepository, ClassRepository classRepository,
+                            ClassMemberRepository classMemberRepository,
+-                           FileStorageService storage, FileValidator validator) {
++                           FileStorageService storage, FileValidator validator,
++                           NotificationProducer notificationProducer) {
+         this.documentRepository = documentRepository;
+         this.classRepository = classRepository;
+         this.classMemberRepository = classMemberRepository;
+         this.storage = storage;
+         this.validator = validator;
++        this.notificationProducer = notificationProducer;
+     }
+ 
+     // ================= DOC-01 =================
+@@ -163,7 +167,9 @@ public class DocumentService {
+ 
+         Document doc = new Document(clazz.getId(), rawTitle.trim(), normalizeDescription(rawDescription),
+                 stored.originalName(), stored.storedPath(), stored.contentType(), stored.size());
+-        return DocumentResponse.from(documentRepository.saveAndFlush(doc));
++        Document saved = documentRepository.saveAndFlush(doc);
++        notificationProducer.onDocumentUploaded(saved, CurrentUser.get().getId());
++        return DocumentResponse.from(saved);
+     }
+ 
+     // ================= helpers =================
+diff --git a/backend/src/main/java/com/learnclass/quiz/QuizService.java b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+index 915ca91..3f70b6f 100644
+--- a/backend/src/main/java/com/learnclass/quiz/QuizService.java
++++ b/backend/src/main/java/com/learnclass/quiz/QuizService.java
+@@ -7,6 +7,7 @@ import com.learnclass.classes.Clazz;
+ import com.learnclass.common.BusinessException;
+ import com.learnclass.common.CurrentUser;
+ import com.learnclass.common.EligibilityPolicy;
++import com.learnclass.notification.NotificationProducer;
+ import com.learnclass.quiz.dto.CreateQuizRequest;
+ import com.learnclass.quiz.dto.QuestionOptionRequest;
+ import com.learnclass.quiz.dto.QuestionRequest;
+@@ -49,6 +50,7 @@ public class QuizService {
+     private final QuizAutoSubmitService quizAutoSubmitService;
+     private final ClassRepository classRepository;
+     private final ClassMemberRepository classMemberRepository;
++    private final NotificationProducer notificationProducer;
+ 
+     public QuizService(QuizRepository quizRepository,
+                        QuestionRepository questionRepository,
+@@ -56,7 +58,8 @@ public class QuizService {
+                        QuizAttemptRepository quizAttemptRepository,
+                        QuizAutoSubmitService quizAutoSubmitService,
+                        ClassRepository classRepository,
+-                       ClassMemberRepository classMemberRepository) {
++                       ClassMemberRepository classMemberRepository,
++                       NotificationProducer notificationProducer) {
+         this.quizRepository = quizRepository;
+         this.questionRepository = questionRepository;
+         this.questionOptionRepository = questionOptionRepository;
+@@ -64,6 +67,7 @@ public class QuizService {
+         this.quizAutoSubmitService = quizAutoSubmitService;
+         this.classRepository = classRepository;
+         this.classMemberRepository = classMemberRepository;
++        this.notificationProducer = notificationProducer;
+     }
+ 
+     // ================= QZ-01 =================
+@@ -354,7 +358,9 @@ public class QuizService {
+             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
+         }
+         quiz.publish();
+-        return QuizResponse.from(quizRepository.saveAndFlush(quiz), questions.size());
++        Quiz saved = quizRepository.saveAndFlush(quiz);
++        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId());
++        return QuizResponse.from(saved, questions.size());
+     }
+ 
+     static void validatePublishQuestions(List<Question> questions,

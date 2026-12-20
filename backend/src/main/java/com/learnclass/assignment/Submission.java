@@ -19,6 +19,7 @@ public class Submission {
     @Column(precision = 4, scale = 2) private BigDecimal score;
     @Column(length = 5000) private String feedback;
     @Column(name = "graded_at") private Instant gradedAt;
+    @Column(name = "grade_revision", nullable = false) private long gradeRevision = 0L;
 
     protected Submission() {}
     Submission(Long assignmentId, Long studentId, StoredFile file, Instant receivedAt) {
@@ -40,10 +41,14 @@ public class Submission {
     public BigDecimal getScore() { return score; }
     public String getFeedback() { return feedback; }
     public Instant getGradedAt() { return gradedAt; }
+    public long getGradeRevision() { return gradeRevision; }
     void grade(BigDecimal score, String feedback, Instant gradedAt) {
         this.score = score;
         this.feedback = feedback;
         this.gradedAt = gradedAt;
+    }
+    void incrementGradeRevision() {
+        this.gradeRevision += 1L;
     }
     void replaceFile(StoredFile file, Instant receivedAt) {
         originalFileName = file.originalName();

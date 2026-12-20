@@ -1,0 +1,147 @@
+{
+  "capturedAt": "2026-12-20T17:56:47.932380+07:00",
+  "phase": "AFTER_STAB_10_02",
+  "gitBase": "1e06b60 + STAB-10.01 + STAB-10.02",
+  "jarSha256": "33a96bd73380273811157f1589f6520237a885b9b78d147f8d5b19a412bf93bd",
+  "backendBaseUrl": "http://127.0.0.1:18097/api/v1",
+  "database": "127.0.0.1:15438/learnclass_stab10_02 (same DB as before-api.json)",
+  "passed": 15,
+  "total": 15,
+  "checks": [
+    {
+      "id": "C01_doc_invalid_400",
+      "tc": "NOTI-01",
+      "action": "Upload invalid Document (title len 2)",
+      "status": "PASS",
+      "detail": "http=400, S1=0, S2=0"
+    },
+    {
+      "id": "C02_doc_upload_classA",
+      "tc": "NOTI-01",
+      "action": "Upload Document 'Week 2 Slides' in Class A",
+      "status": "PASS",
+      "detail": "http=201, S1=1, S2=1, S3=0, T=0"
+    },
+    {
+      "id": "C03_doc_edit_no_event",
+      "tc": "NOTI-01",
+      "action": "Edit/replace existing Document (PUT)",
+      "status": "PASS",
+      "detail": "http=200, S1 still 1, S2 still 1"
+    },
+    {
+      "id": "C04_quiz_draft_and_fail",
+      "tc": "NOTI-02",
+      "action": "Draft Quiz + invalid Publish (0 questions -> 400)",
+      "status": "PASS",
+      "detail": "draft=201, failPub=400, S1 still 1"
+    },
+    {
+      "id": "C05_quiz_publish_and_409",
+      "tc": "NOTI-02",
+      "action": "Publish Quiz (200) + repeat Publish (409)",
+      "status": "PASS",
+      "detail": "pub=200, repeat=409, S1=2, S2=2, S3=0, T=0"
+    },
+    {
+      "id": "C06_asg_draft_and_fail",
+      "tc": "NOTI-02",
+      "action": "Draft Assignment + invalid Publish (400)",
+      "status": "PASS",
+      "detail": "draft=201, failPub=400, S1 still 2"
+    },
+    {
+      "id": "C07_asg_publish_and_409",
+      "tc": "NOTI-02",
+      "action": "Publish Assignment (+12s deadline) + repeat 409",
+      "status": "PASS",
+      "detail": "pub=200, repeat=409, S1=3, S2=3, S3=0"
+    },
+    {
+      "id": "C08_submit_replace_early_400",
+      "tc": "NOTI-04/08",
+      "action": "S1 submit/replace + pre-deadline grade (400)",
+      "status": "PASS",
+      "detail": "sub=201/200, early=400 GRADING_NOT_OPEN, rev=0, T=0"
+    },
+    {
+      "id": "C09_grade_null_to_0",
+      "tc": "NOTI-03",
+      "action": "Grade S1 null -> 0 (post-deadline)",
+      "status": "PASS",
+      "detail": "http=200, rev=1, S1=4 (GRADED 0), S2 still 3"
+    },
+    {
+      "id": "C10_same_score_feedback_only",
+      "tc": "NOTI-04",
+      "action": "Re-save 0.00 + feedback-only (no event)",
+      "status": "PASS",
+      "detail": "http=200, rev=1, S1 still 4"
+    },
+    {
+      "id": "C11_grade_0_to_8",
+      "tc": "NOTI-03",
+      "action": "Grade S1 0 -> 8",
+      "status": "PASS",
+      "detail": "http=200, rev=2, S1=5 (UPDATED 0->8), S2=3"
+    },
+    {
+      "id": "C12_grade_8_to_0_distinct",
+      "tc": "NOTI-03",
+      "action": "Grade S1 8 -> 0 (distinct revision 3)",
+      "status": "PASS",
+      "detail": "http=200, rev=3, S1=6 (UPDATED 8->0), S2=3"
+    },
+    {
+      "id": "C13_grade_errors_400_409_403",
+      "tc": "NOTI-04",
+      "action": "Grade invalid(400), stale(409), forbidden(403)",
+      "status": "PASS",
+      "detail": "400/409/403 observed; rev=3, S1 still 6"
+    },
+    {
+      "id": "C14_classB_doc_isolation",
+      "tc": "NOTI-08",
+      "action": "Upload Document in Class B (S3 only)",
+      "status": "PASS",
+      "detail": "http=201, S3=1 (Class B), S1=6, S2=3, T=0"
+    },
+    {
+      "id": "C15_mark_read_and_db_counts",
+      "tc": "NOTI-01..08",
+      "action": "Repeat PATCH short-circuit + DB counts",
+      "status": "PASS",
+      "detail": "readAt preserved; events=7, notis=10, teacherRows=0"
+    }
+  ],
+  "finalSummary": {
+    "notificationState": "1|2026-12-20T10:40:39.325599Z",
+    "dbEventCount": 7,
+    "dbNotificationCount": 10,
+    "dbTeacherNotificationCount": 0,
+    "s1GradeRevision": 3,
+    "s1Unread": 5,
+    "s1Types": [
+      "ASSIGNMENT_GRADE_UPDATED",
+      "ASSIGNMENT_GRADE_UPDATED",
+      "ASSIGNMENT_GRADED",
+      "ASSIGNMENT_PUBLISHED",
+      "QUIZ_PUBLISHED",
+      "DOCUMENT_UPLOADED"
+    ],
+    "s2Unread": 3,
+    "s2Types": [
+      "ASSIGNMENT_PUBLISHED",
+      "QUIZ_PUBLISHED",
+      "DOCUMENT_UPLOADED"
+    ],
+    "s3Unread": 1,
+    "s3Types": [
+      "DOCUMENT_UPLOADED"
+    ],
+    "teacherItems": 0,
+    "teacherUnread": 0,
+    "runtimeLogSecretScan": "PASS",
+    "runtimeLogSecretHits": []
+  }
+}

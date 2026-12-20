@@ -5,6 +5,7 @@ import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.storage.AllowedType;
 import com.learnclass.storage.FileStorageException;
 import com.learnclass.storage.FileStorageService;
@@ -44,15 +45,18 @@ public class DocumentService {
     private final ClassMemberRepository classMemberRepository;
     private final FileStorageService storage;
     private final FileValidator validator;
+    private final NotificationProducer notificationProducer;
 
     public DocumentService(DocumentRepository documentRepository, ClassRepository classRepository,
                            ClassMemberRepository classMemberRepository,
-                           FileStorageService storage, FileValidator validator) {
+                           FileStorageService storage, FileValidator validator,
+                           NotificationProducer notificationProducer) {
         this.documentRepository = documentRepository;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
         this.storage = storage;
         this.validator = validator;
+        this.notificationProducer = notificationProducer;
     }
 
     // ================= DOC-01 =================
@@ -163,7 +167,9 @@ public class DocumentService {
 
         Document doc = new Document(clazz.getId(), rawTitle.trim(), normalizeDescription(rawDescription),
                 stored.originalName(), stored.storedPath(), stored.contentType(), stored.size());
-        return DocumentResponse.from(documentRepository.saveAndFlush(doc));
+        Document saved = documentRepository.saveAndFlush(doc);
+        notificationProducer.onDocumentUploaded(saved, CurrentUser.get().getId());
+        return DocumentResponse.from(saved);
     }
 
     // ================= helpers =================

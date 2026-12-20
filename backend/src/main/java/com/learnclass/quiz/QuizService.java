@@ -7,6 +7,7 @@ import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.EligibilityPolicy;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.quiz.dto.CreateQuizRequest;
 import com.learnclass.quiz.dto.QuestionOptionRequest;
 import com.learnclass.quiz.dto.QuestionRequest;
@@ -49,6 +50,7 @@ public class QuizService {
     private final QuizAutoSubmitService quizAutoSubmitService;
     private final ClassRepository classRepository;
     private final ClassMemberRepository classMemberRepository;
+    private final NotificationProducer notificationProducer;
 
     public QuizService(QuizRepository quizRepository,
                        QuestionRepository questionRepository,
@@ -56,7 +58,8 @@ public class QuizService {
                        QuizAttemptRepository quizAttemptRepository,
                        QuizAutoSubmitService quizAutoSubmitService,
                        ClassRepository classRepository,
-                       ClassMemberRepository classMemberRepository) {
+                       ClassMemberRepository classMemberRepository,
+                       NotificationProducer notificationProducer) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
@@ -64,6 +67,7 @@ public class QuizService {
         this.quizAutoSubmitService = quizAutoSubmitService;
         this.classRepository = classRepository;
         this.classMemberRepository = classMemberRepository;
+        this.notificationProducer = notificationProducer;
     }
 
     // ================= QZ-01 =================
@@ -354,7 +358,9 @@ public class QuizService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Quiz chưa đủ điều kiện để giao", errors);
         }
         quiz.publish();
-        return QuizResponse.from(quizRepository.saveAndFlush(quiz), questions.size());
+        Quiz saved = quizRepository.saveAndFlush(quiz);
+        notificationProducer.onQuizPublished(saved, CurrentUser.get().getId());
+        return QuizResponse.from(saved, questions.size());
     }
 
     static void validatePublishQuestions(List<Question> questions,

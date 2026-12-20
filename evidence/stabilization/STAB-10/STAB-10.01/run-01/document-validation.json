@@ -1,0 +1,82 @@
+{
+  "validatedAt": "2026-12-19T16:56:40.566326+07:00",
+  "step": "STAB-10.01",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-01",
+  "document": "report.docx",
+  "docxSha256": "68469644fa2e43308e311e7588fd01cbdc157529cf6d059ad69280327ce789b5",
+  "pdfSha256": "eb07b551a2fa3fa59e393867910b7a58e0ee0710552dd2efc8fd290e74577549",
+  "pageCount": 5,
+  "pagesInspected": 5,
+  "inspectionDpi": 150,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "aa5d21b04c76074dbbaf3b4f51bb67469cd7652569d5046e23eb501937323a38",
+      "result": "Đạt",
+      "observed": "Trang 1: Tiêu đề, bảng thông tin phiên, Mục 1 và Mục 2 rõ nét; tiếng Việt chuẩn, không tràn/cắt."
+    },
+    {
+      "page": 2,
+      "sha256": "38fb84811ce559df6f6bfac137f0c7a809f2943c68afe4cb5e91a98e2e7f9662",
+      "result": "Đạt",
+      "observed": "Trang 2: Hình 1 [TRƯỚC] (before-api.png) đủ chữ/bảng/log DB, Mục 3 và phần đầu bảng thay đổi rõ nét."
+    },
+    {
+      "page": 3,
+      "sha256": "cc20cc6540d32a56615c0866c23ac7ca7ae3a39da4a382bed712ae62f85a777e",
+      "result": "Đạt",
+      "observed": "Trang 3: Header bảng lặp đúng đầu trang, Mục 4 và Hình 2 [SAU] (after-api.png) 18/18 API + 6/6 restart rõ nét."
+    },
+    {
+      "page": 4,
+      "sha256": "f38452adfa071ac24ddbd53774c630fc85bd298e26cd12ceae052a693cb17350",
+      "result": "Đạt",
+      "observed": "Trang 4: Hình 3 [SAU — TỰ ĐỘNG] (backend-tests.png) 327/327 và Mục 5 (V01..V08) bảng kết quả rõ nét."
+    },
+    {
+      "page": 5,
+      "sha256": "26c6cc1ba2d3a4074ffd436fbdb26b215e9f840bb404126d711862e8bc6047d6",
+      "result": "Đạt",
+      "observed": "Trang 5: Header bảng lặp cho V09, tổng kết và Mục 6 kết luận/Next action rõ nét; không trang trắng."
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-api.png",
+      "sha256": "3ea2e5085d4ace90f2ad7e9f965425a3caf95589fe717daee5c7f69b578efaaa",
+      "dimensions": [
+        1240,
+        690
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-api.png",
+      "sha256": "2c70f89641bf85b848587d46f318a13e2b71201a3ee1f7c4ce6072e7d4e041e4",
+      "dimensions": [
+        1260,
+        908
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "backend-tests.png",
+      "sha256": "c890de79a6d650db958d56b1d2462e6cff53a4d068e6f7aff81c54ac9e2faf97",
+      "dimensions": [
+        1260,
+        622
+      ],
+      "matchesOriginalBytes": true
+    }
+  ],
+  "externalImageLinks": false,
+  "markdownLinksChecked": 46,
+  "missingMarkdownLinks": [],
+  "secretScan": "PASS",
+  "secretScanFilesChecked": 15,
+  "renderer": "Pinned Gotenberg LibreOffice headless container (gotenberg/gotenberg@sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62), --network none, readonly report & Windows fonts mounts; rasterized with WSL Ghostscript 150 DPI",
+  "desktopAutomationUsed": false,
+  "docxUnchangedSinceRender": true,
+  "result": "Đạt chất lượng tài liệu"
+}

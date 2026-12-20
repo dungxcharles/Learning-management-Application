@@ -1,0 +1,58 @@
+{
+  "createdAt": "2026-12-20T17:40:10+07:00",
+  "phase": "BEFORE_CODE_CHANGE",
+  "step": "STAB-10.02",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-02",
+  "relatedTCs": [
+    "TC-STAB-NOTI-01",
+    "TC-STAB-NOTI-02",
+    "TC-STAB-NOTI-03",
+    "TC-STAB-NOTI-04",
+    "TC-STAB-NOTI-08"
+  ],
+  "reviewImprovementsIncluded": [
+    "NotificationService.markRead(id): short-circuit return NotificationReadResponse when notification.getReadAt() != null (avoid no-op DB UPDATE)",
+    "Run Maven verification with `mvn -B -o clean verify` via cmd /c for clean compile logs",
+    "Create evidence/stabilization/STAB-10/README.md indexing STAB-10.01 and STAB-10.02"
+  ],
+  "scopeBoundary": "ONLY STAB-10.02 producers (DocumentService.upload, QuizService.publish, AssignmentService.publish, SubmissionGradingService.grade) + grade_revision increment on genuine score changes + 3 STAB-10.01 review improvements. NO fault-injection/replay/concurrency suite (STAB-10.03), NO GET /target or full cutoff/join restart tests (STAB-10.04), NO STAB-10.05 or UI STAB-11.",
+  "mandatoryVariants": [
+    {
+      "id": "G10-02-V01",
+      "tc": "TC-STAB-NOTI-01",
+      "description": "Teacher uploads Document successfully after cutoff -> S1 & S2 (class members) each receive 1 unread DOCUMENT_UPLOADED notification; S3 (non-member) & Teacher receive 0; Teacher edits/updates existing Document or fails upload validation -> 0 new notifications",
+      "expected": "Exactly 1 DOCUMENT_UPLOADED event and 1 unread notification each for S1/S2; 0 for S3/Teacher; edit/fail creates 0"
+    },
+    {
+      "id": "G10-02-V02",
+      "tc": "TC-STAB-NOTI-02",
+      "description": "Teacher creates Draft Quiz & Draft Assignment -> 0 notifications; invalid Publish attempts (400) -> 0 notifications; valid Publish Quiz -> QUIZ_PUBLISHED for eligible S1/S2 (and excludes S3 non-member, excludes Teacher, excludes ineligible student failing EligibilityPolicy); valid Publish Assignment -> ASSIGNMENT_PUBLISHED for S1/S2 (no Quiz eligibility exclusion); repeat Publish (409) -> 0 new notifications",
+      "expected": "Draft, failed Publish, and repeat 409 Publish produce 0 notifications; valid first Publish produces exact type, target, and recipient scope"
+    },
+    {
+      "id": "G10-02-V03",
+      "tc": "TC-STAB-NOTI-03",
+      "description": "After real assignment deadline (short valid future deadline, no system clock tampering), Teacher downloads S1 submission (obtaining fileVersion) and grades null -> 0 -> 8 -> 0",
+      "expected": "3 distinct events for S1 only: ASSIGNMENT_GRADED (scoreBefore=null, scoreAfter=0.00, rev=1), ASSIGNMENT_GRADE_UPDATED (0.00->8.00, rev=2), ASSIGNMENT_GRADE_UPDATED (8.00->0.00, rev=3); S2 (same class), S3 (outside class), and Teacher receive 0 grade notifications"
+    },
+    {
+      "id": "G10-02-V04",
+      "tc": "TC-STAB-NOTI-04",
+      "description": "Teacher re-saves same score (0.00 vs 0), updates feedback-only, attempts invalid score (400), attempts grading before deadline (400 GRADING_NOT_OPEN), attempts grading with stale fileVersion (409 SUBMISSION_CHANGED) or pending on-time upload (409 SUBMISSION_PROCESSING), or unauthorized caller (403)",
+      "expected": "0 new notifications and submission.grade_revision unchanged in every case; all existing AS-07/08 guards preserved"
+    },
+    {
+      "id": "G10-02-V05",
+      "tc": "TC-STAB-NOTI-08",
+      "description": "Cross-student & cross-class isolation: S1 and S2 in Class A, S3 in Class B (not in A); Teacher uploads Document in Class B and grades S1 in Class A; Student join/submit/replace do not notify Teacher",
+      "expected": "S1 receives only Class A events + own grade events (never Class B); S2 receives Class A doc/publish (never S1 grade, never Class B); S3 receives Class B doc only; Teacher always 200 empty (0 unread)"
+    },
+    {
+      "id": "G10-02-V06",
+      "tc": "STAB-10.01 review polish & regression",
+      "description": "markRead short-circuit when readAt != null (no no-op UPDATE), clean `mvn -B -o clean verify` on isolated UTF-8 suite DB (with activated_at=NULL default not breaking any baseline test), immutable schema.sql/V001/pom.xml, secret scan PASS",
+      "expected": "Full Maven suite 100% PASS (0 fail/0 error/0 skip), Hibernate 14-table ORM validate PASS, immutable SHA-256 unchanged, zero secrets in logs"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "images": [
+    {
+      "file": "before-api.png",
+      "dimensions": [
+        1280,
+        500
+      ],
+      "sha256": "039c871c1ff3d40a1f12b35841e3df470bb56586da7cff223937d88da238e37c"
+    },
+    {
+      "file": "after-api.png",
+      "dimensions": [
+        1280,
+        807
+      ],
+      "sha256": "dce5a300c19d765c2685eaf47229942e0ba51680c0e8faeef992e6413c42fb4f"
+    },
+    {
+      "file": "backend-tests.png",
+      "dimensions": [
+        1280,
+        612
+      ],
+      "sha256": "1ec102d61538d2cc7dfa0608015b8a459d85bcad6b6ad6ca8e151a67b5e0d57f"
+    }
+  ]
+}

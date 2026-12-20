@@ -1,0 +1,377 @@
+{
+  "capturedAt": "2026-12-19T16:52:20.466101+07:00",
+  "phase": "AFTER_CHANGE",
+  "gitHead": "1e06b60+STAB-10.01",
+  "jarSha256": "ed1f480ce81f07258dcb7996f0ca92677da6ee2fa63fe61d14c511b90b9a5843",
+  "backendBaseUrl": "http://127.0.0.1:18096/api/v1",
+  "database": "127.0.0.1:15437/learnclass_stab10_01 (same 14-table DB & fixtures as before-api.json)",
+  "passed": 18,
+  "total": 18,
+  "summaryMetrics": {
+    "s1UnreadBefore": 4,
+    "s1UnreadAfter": 3,
+    "markedNotificationId": 4,
+    "readAtFirstPatch": "2026-12-19T09:52:07.814645Z",
+    "readAtRepeatPatch": "2026-12-19T09:52:07.814645Z"
+  },
+  "checks": [
+    {
+      "id": "V01a_unauth_list",
+      "actor": "anonymous",
+      "request": "GET /api/v1/notifications",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "status": "PASS",
+      "detail": "401 UNAUTHORIZED",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.629096300Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V01b_unauth_patch",
+      "actor": "anonymous",
+      "request": "PATCH /api/v1/notifications/4/read",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "status": "PASS",
+      "detail": "401 UNAUTHORIZED",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.644822400Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V01c_bad_jwt_list",
+      "actor": "invalid_jwt",
+      "request": "GET /api/v1/notifications",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "status": "PASS",
+      "detail": "401 UNAUTHORIZED",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.680510500Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V02a_teacher_list_empty",
+      "actor": "stab10_teacher",
+      "request": "GET /api/v1/notifications?limit=20",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "items=0, unreadCount=0, nextCursor=None",
+      "response": {
+        "items": [],
+        "unreadCount": 0,
+        "nextCursor": null,
+        "serverTime": "2026-12-19T09:52:06.991931Z"
+      }
+    },
+    {
+      "id": "V02b_teacher_patch_403",
+      "actor": "stab10_teacher",
+      "request": "PATCH /api/v1/notifications/4/read",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "status": "PASS",
+      "detail": "403 FORBIDDEN; DB s1_grade8.read_at=NULL",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.780415700Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền đánh dấu thông báo này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V02c_teacher_patch_unknown_403",
+      "actor": "stab10_teacher",
+      "request": "PATCH /api/v1/notifications/99999999/read",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "status": "PASS",
+      "detail": "403 FORBIDDEN (role checked before lookup)",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.958922Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền đánh dấu thông báo này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V03a_limit_0_400",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?limit=0",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "status": "PASS",
+      "detail": "400 VALIDATION_ERROR on limit",
+      "response": {
+        "timestamp": "2026-12-19T09:52:06.973258300Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "limit": "Giới hạn phải từ 1 đến 100"
+        }
+      }
+    },
+    {
+      "id": "V03b_limit_101_400",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?limit=101",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "status": "PASS",
+      "detail": "400 VALIDATION_ERROR on limit",
+      "response": {
+        "timestamp": "2026-12-19T09:52:07.007741500Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "limit": "Giới hạn phải từ 1 đến 100"
+        }
+      }
+    },
+    {
+      "id": "V03c_bad_cursor_400",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?cursor=bad!!!cursor",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "status": "PASS",
+      "detail": "400 VALIDATION_ERROR on cursor",
+      "response": {
+        "timestamp": "2026-12-19T09:52:07.065693100Z",
+        "status": 400,
+        "errorCode": "VALIDATION_ERROR",
+        "message": "Dữ liệu đầu vào không hợp lệ",
+        "fieldErrors": {
+          "cursor": "Cursor phân trang không hợp lệ"
+        }
+      }
+    },
+    {
+      "id": "V04a_s1_page1_keyset_and_redaction",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?limit=2",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "ids=[4, 3], unread=4, nextCursor_present=True",
+      "response": {
+        "items": [
+          {
+            "id": 4,
+            "type": "ASSIGNMENT_GRADE_UPDATED",
+            "occurredAt": "2026-12-19T08:30:00.333333Z",
+            "readAt": null,
+            "read": false,
+            "targetState": "AVAILABLE",
+            "title": "Homework 1 — Normalization",
+            "className": "STAB-10.01 Notification Fixture Class",
+            "target": {
+              "kind": "ASSIGNMENT",
+              "classId": 1,
+              "resourceId": 1
+            },
+            "scoreBefore": 0.0,
+            "scoreAfter": 8.0
+          },
+          {
+            "id": 3,
+            "type": "QUIZ_PUBLISHED",
+            "occurredAt": "2026-12-19T08:20:00.222222Z",
+            "readAt": null,
+            "read": false,
+            "targetState": "UNAVAILABLE",
+            "title": "Content unavailable",
+            "className": null,
+            "target": null,
+            "scoreBefore": null,
+            "scoreAfter": null
+          }
+        ],
+        "unreadCount": 4,
+        "nextCursor": "djE6MTc5NzY2ODQwMDoyMjIyMjIwMDA6Mw",
+        "serverTime": "2026-12-19T09:52:07.339459Z"
+      }
+    },
+    {
+      "id": "V04b_s1_page2_keyset_tiebreak",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?limit=2&cursor=...",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "ids=[2, 1], nextCursor=None, score0_preserved=True",
+      "response": {
+        "items": [
+          {
+            "id": 2,
+            "type": "ASSIGNMENT_GRADED",
+            "occurredAt": "2026-12-19T08:20:00.222222Z",
+            "readAt": null,
+            "read": false,
+            "targetState": "AVAILABLE",
+            "title": "Homework 1 — Normalization",
+            "className": "STAB-10.01 Notification Fixture Class",
+            "target": {
+              "kind": "ASSIGNMENT",
+              "classId": 1,
+              "resourceId": 1
+            },
+            "scoreBefore": null,
+            "scoreAfter": 0.0
+          },
+          {
+            "id": 1,
+            "type": "DOCUMENT_UPLOADED",
+            "occurredAt": "2026-12-19T08:10:00.111111Z",
+            "readAt": null,
+            "read": false,
+            "targetState": "AVAILABLE",
+            "title": "Week 1 Lecture Notes",
+            "className": "STAB-10.01 Notification Fixture Class",
+            "target": {
+              "kind": "DOCUMENT",
+              "classId": 1,
+              "resourceId": 1
+            },
+            "scoreBefore": null,
+            "scoreAfter": null
+          }
+        ],
+        "unreadCount": 4,
+        "nextCursor": null,
+        "serverTime": "2026-12-19T09:52:07.460351Z"
+      }
+    },
+    {
+      "id": "V05a_s2_list_with_s1_cursor_and_query",
+      "actor": "stab10_s2",
+      "request": "GET /api/v1/notifications?recipientId=2&cursor=<s1>",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "S2 saw ONLY own ids=[5], unreadCount=1",
+      "response": {
+        "items": [
+          {
+            "id": 5,
+            "type": "DOCUMENT_UPLOADED",
+            "occurredAt": "2026-12-19T08:10:00.111111Z",
+            "readAt": null,
+            "read": false,
+            "targetState": "AVAILABLE",
+            "title": "Week 1 Lecture Notes",
+            "className": "STAB-10.01 Notification Fixture Class",
+            "target": {
+              "kind": "DOCUMENT",
+              "classId": 1,
+              "resourceId": 1
+            },
+            "scoreBefore": null,
+            "scoreAfter": null
+          }
+        ],
+        "unreadCount": 1,
+        "nextCursor": null,
+        "serverTime": "2026-12-19T09:52:07.520487Z"
+      }
+    },
+    {
+      "id": "V05b_s2_patch_s1_403_forged_body",
+      "actor": "stab10_s2",
+      "request": "PATCH /api/v1/notifications/4/read (+forged body)",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "status": "PASS",
+      "detail": "403 FORBIDDEN; DB s1_grade8.read_at=NULL",
+      "response": {
+        "timestamp": "2026-12-19T09:52:07.325574300Z",
+        "status": 403,
+        "errorCode": "FORBIDDEN",
+        "message": "Bạn không có quyền đánh dấu thông báo này",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V06_s1_patch_unknown_404",
+      "actor": "stab10_s1",
+      "request": "PATCH /api/v1/notifications/99999999/read",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "status": "PASS",
+      "detail": "404 NOT_FOUND",
+      "response": {
+        "timestamp": "2026-12-19T09:52:07.541487700Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy thông báo",
+        "fieldErrors": null
+      }
+    },
+    {
+      "id": "V07a_s1_patch_mark_read_first",
+      "actor": "stab10_s1",
+      "request": "PATCH /api/v1/notifications/4/read (+forged body)",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "read=true, DB server readAt=2026-12-19T09:52:07.814645Z (forged 2020 ignored)",
+      "response": {
+        "id": 4,
+        "readAt": "2026-12-19T09:52:07.814645Z",
+        "read": true
+      }
+    },
+    {
+      "id": "V07b_s1_patch_repeat_idempotent",
+      "actor": "stab10_s1",
+      "request": "PATCH /api/v1/notifications/4/read (repeat)",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "COALESCE preserved exact readAt=2026-12-19T09:52:07.814645Z",
+      "response": {
+        "id": 4,
+        "readAt": "2026-12-19T09:52:07.814645Z",
+        "read": true
+      }
+    },
+    {
+      "id": "V07c_s1_unread_decrement_only_1_item",
+      "actor": "stab10_s1",
+      "request": "GET /api/v1/notifications?limit=20",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "unreadCount 4->3; marked id=4; others still unread=[3, 2, 1]",
+      "response": null
+    },
+    {
+      "id": "V07d_s2_unaffected_by_s1_mark_read",
+      "actor": "stab10_s2",
+      "request": "GET /api/v1/notifications?limit=20",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "status": "PASS",
+      "detail": "S2 unreadCount=1, id=5 read=false",
+      "response": null
+    }
+  ]
+}

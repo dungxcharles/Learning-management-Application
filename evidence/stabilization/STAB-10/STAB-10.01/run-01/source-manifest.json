@@ -1,0 +1,106 @@
+{
+  "generatedAt": "2026-12-19T16:52:33.905137+07:00",
+  "branch": "codex/stab09-complete",
+  "baseHead": "1e06b60",
+  "stagedCopyFilesChecked": 193,
+  "stagedCopyMismatches": [],
+  "modifiedBackendFiles": [
+    {
+      "path": "backend/src/main/java/com/learnclass/assignment/Submission.java",
+      "sha256": "2718b87f9d0789168dd46fd90ba3869ee15e2b5c0cd216971504505125818c9a"
+    }
+  ],
+  "addedBackendFiles": [
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/Notification.java",
+      "sha256": "5c4293eef200808bfa89132393e3673ed67df20c8f605d762811409b479e99fd"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationController.java",
+      "sha256": "7d593275d998f9844a46e0ab2a9c525b93f781e4ce3d86c53ee0b25d8f900b49"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationCursor.java",
+      "sha256": "ffaf1f1f55b3a7e63a2e999610a3dc42aca9e1e7fe29eb82b9b38bbac749774b"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationEvent.java",
+      "sha256": "533fa7f216ff9db59e00aa7fb6373765436a44cdc1892fcf89e15f6b16bde283"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationEventFamily.java",
+      "sha256": "536406be6eea3a66e6bb59967012366477ba5028a5060e959a48c9349f87a747"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationEventRepository.java",
+      "sha256": "2943b3d6819d738874aa9ae4efd30a522f379fae617c19fd185694eb3e534564"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationItemResponse.java",
+      "sha256": "dd5e66bcba17ac58c1014102aad5ce2dd543c279e095eb4bc1b14ea04ca5e3de"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationListResponse.java",
+      "sha256": "1146631989fc95f112e1da05239dcae7d17da28b967d90cba0aed5e61140e9df"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationReadResponse.java",
+      "sha256": "4137e7418db59666bf0f67261fd59b28a6365e575ddb69b6e562447a19571693"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationRepository.java",
+      "sha256": "e2fb8146304b80ac9ea087486a4a754a9f60a1a0de37272a03b9ec869a15dcfa"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationService.java",
+      "sha256": "09ee2807da25e4eda4acf737089219b4d719171d4593c6702d348f62805126d3"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationSourceType.java",
+      "sha256": "cccc94903fd89f9270206546fdda877126808d32c23881a702b550ebe1d2ca81"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationState.java",
+      "sha256": "48992172703ae6884794ea84700c73f067aae10f20f70f89a698e811e935ada2"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationStateRepository.java",
+      "sha256": "994b7a1bb74698cf0d92e5c2c932401db0052a3910a02fa3a37fee7aa3e791b8"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationTargetResponse.java",
+      "sha256": "234cca6c4a8df58bab539d5198aecd745e941f5df785864f0e5a5310bb824cab"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationTargetState.java",
+      "sha256": "9c964a913d3620443fae9b1247bcd6d20944e5ba63f334ad6418e4fb0dbdc11b"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationTargetType.java",
+      "sha256": "ace031646d3e431ffe300c8162463a8cefa525cc3dc6441876c9f97e477841e5"
+    },
+    {
+      "path": "backend/src/main/java/com/learnclass/notification/NotificationType.java",
+      "sha256": "62690c56438f756e96374665cfdcec81b1352fef39df5d5bd7193512eb2bfb22"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationCursorTest.java",
+      "sha256": "a82eadd5a26267820a3ed45c6f8adca29b114c2b8b35953d31f3a27210272ce0"
+    },
+    {
+      "path": "backend/src/test/java/com/learnclass/notification/NotificationStorageAndApiIntegrationTest.java",
+      "sha256": "e512b113a349e3369c6af43b07ddd70b67857c6fa5ce9993c5cfdc1c7f460d0f"
+    }
+  ],
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "immutableFileSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa"
+  },
+  "builtJarSha256": "ed1f480ce81f07258dcb7996f0ca92677da6ee2fa63fe61d14c511b90b9a5843"
+}

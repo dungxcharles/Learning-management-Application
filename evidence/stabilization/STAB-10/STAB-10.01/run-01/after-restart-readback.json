@@ -1,0 +1,126 @@
+{
+  "capturedAt": "2026-12-19T16:52:20.467516+07:00",
+  "phase": "POST_RESTART_READBACK",
+  "jarSha256": "ed1f480ce81f07258dcb7996f0ca92677da6ee2fa63fe61d14c511b90b9a5843",
+  "passed": 6,
+  "total": 6,
+  "markedNotificationId": 4,
+  "readAtFirstPatch": "2026-12-19T09:52:07.814645Z",
+  "readAtRepeatPatch": "2026-12-19T09:52:07.814645Z",
+  "readAtAfterRestartApi": "2026-12-19T09:52:07.814645Z",
+  "readAtAfterRestartDb": "2026-12-19T09:52:07.814645Z",
+  "s1OtherUnreadIds": [
+    3,
+    2,
+    1
+  ],
+  "s1ListAfterRestart": {
+    "items": [
+      {
+        "id": 4,
+        "type": "ASSIGNMENT_GRADE_UPDATED",
+        "occurredAt": "2026-12-19T08:30:00.333333Z",
+        "readAt": "2026-12-19T09:52:07.814645Z",
+        "read": true,
+        "targetState": "AVAILABLE",
+        "title": "Homework 1 — Normalization",
+        "className": "STAB-10.01 Notification Fixture Class",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": 0.0,
+        "scoreAfter": 8.0
+      },
+      {
+        "id": 3,
+        "type": "QUIZ_PUBLISHED",
+        "occurredAt": "2026-12-19T08:20:00.222222Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "UNAVAILABLE",
+        "title": "Content unavailable",
+        "className": null,
+        "target": null,
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 2,
+        "type": "ASSIGNMENT_GRADED",
+        "occurredAt": "2026-12-19T08:20:00.222222Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Homework 1 — Normalization",
+        "className": "STAB-10.01 Notification Fixture Class",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": 0.0
+      },
+      {
+        "id": 1,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-19T08:10:00.111111Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Week 1 Lecture Notes",
+        "className": "STAB-10.01 Notification Fixture Class",
+        "target": {
+          "kind": "DOCUMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      }
+    ],
+    "unreadCount": 3,
+    "nextCursor": null,
+    "serverTime": "2026-12-19T09:52:17.620955Z"
+  },
+  "s2UnreadAfterRestart": 1,
+  "notificationStateAfterRestart": "1|NULL",
+  "runtimeLogSecretScan": {
+    "run1Hits": [],
+    "run2Hits": []
+  },
+  "checks": [
+    {
+      "id": "R01_s1_relogin_read_at_persists",
+      "status": "PASS",
+      "detail": "unreadCount=3, id=4 readAt=2026-12-19T09:52:07.814645Z, othersUnread=[3, 2, 1]"
+    },
+    {
+      "id": "R02_s2_relogin_unchanged",
+      "status": "PASS",
+      "detail": "S2 unreadCount=1, id=5 read=False"
+    },
+    {
+      "id": "R03_teacher_relogin_still_empty",
+      "status": "PASS",
+      "detail": "Teacher items=0, unreadCount=0"
+    },
+    {
+      "id": "R04_revoked_jwt_401_after_logout",
+      "status": "PASS",
+      "detail": "logout=200, revoked GET /notifications=401"
+    },
+    {
+      "id": "R05_db_direct_readback_matches",
+      "status": "PASS",
+      "detail": "DB read_at=2026-12-19T09:52:07.814645Z == API 2026-12-19T09:52:07.814645Z; other non-null read_at rows=0; notification_state=1|NULL"
+    },
+    {
+      "id": "R06_runtime_logs_secret_scan",
+      "status": "PASS",
+      "detail": "run1_hits=[], run2_hits=[]"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.storage.AllowedType;
@@ -34,15 +35,18 @@ public class AssignmentService {
     private final SubmissionRepository submissions;
     private final FileStorageService storage;
     private final SubmissionProcessingRegistry processing;
+    private final NotificationProducer notificationProducer;
 
     public AssignmentService(AssignmentRepository assignments, ClassRepository classes, ClassMemberRepository members,
-                             SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing) {
+                             SubmissionRepository submissions, FileStorageService storage, SubmissionProcessingRegistry processing,
+                             NotificationProducer notificationProducer) {
         this.assignments = assignments;
         this.classes = classes;
         this.members = members;
         this.submissions = submissions;
         this.storage = storage;
         this.processing = processing;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional
@@ -106,7 +110,9 @@ public class AssignmentService {
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
         validateForPublish(assignment, clazz, CurrentUser.get(), Instant.now());
         assignment.publish();
-        return AssignmentResponse.from(assignments.saveAndFlush(assignment));
+        Assignment saved = assignments.saveAndFlush(assignment);
+        notificationProducer.onAssignmentPublished(saved, CurrentUser.get().getId());
+        return AssignmentResponse.from(saved);
     }
 
     @Transactional

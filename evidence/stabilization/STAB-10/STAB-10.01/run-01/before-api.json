@@ -1,0 +1,217 @@
+{
+  "capturedAt": "2026-12-19T16:39:25.790111+07:00",
+  "phase": "BEFORE_CHANGE",
+  "gitHead": "1e06b60",
+  "jarSha256": "d5a31a11fb1a87b3e4c0b23cc50641fd2e4f2eab7faf375add88c25592dd934a",
+  "backendBaseUrl": "http://127.0.0.1:18096/api/v1",
+  "database": "127.0.0.1:15437/learnclass_stab10_01 (14 tables, UTF-8)",
+  "codeState": {
+    "notificationPackageExists": false,
+    "submissionHasGradeRevisionField": false
+  },
+  "fixtures": {
+    "createdAt": "2026-12-19T16:39:25.092795+07:00",
+    "note": "Controlled DB fixtures directly inserted into isolated test DB learnclass_stab10_01 for STAB-10.01 storage/API verification only (NOT STAB-10.02 producers).",
+    "accounts": {
+      "teacher": {
+        "id": 1,
+        "username": "stab10_teacher",
+        "role": "TEACHER"
+      },
+      "s1": {
+        "id": 2,
+        "username": "stab10_s1",
+        "role": "STUDENT"
+      },
+      "s2": {
+        "id": 3,
+        "username": "stab10_s2",
+        "role": "STUDENT"
+      }
+    },
+    "classId": 1,
+    "className": "STAB-10.01 Notification Fixture Class",
+    "documentId": 1,
+    "assignmentId": 1,
+    "submissionId": 1,
+    "events": {
+      "e1_doc": "f33133c3-c7ce-4cbd-85b0-e5c007afff9a",
+      "e2_grade0": "1d709104-0a1f-4d5a-8eb7-c9327ef2bda1",
+      "e3_missingQuiz": "81880f9d-79a8-4e91-97c7-4af804b1b3ce",
+      "e4_grade8": "b1d8743b-fdb2-4e8a-a59b-acd6833b3bff"
+    },
+    "notifications": {
+      "s1_doc": 1,
+      "s1_grade0": 2,
+      "s1_unavailableQuiz": 3,
+      "s1_grade8": 4,
+      "s2_doc": 5
+    }
+  },
+  "probes": [
+    {
+      "probe": "unauth_get_list",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "actor": "anonymous",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.098177800Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "unauth_patch_read",
+      "method": "PATCH",
+      "path": "/api/v1/notifications/4/read",
+      "actor": "anonymous",
+      "status": 401,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.101114800Z",
+        "status": 401,
+        "errorCode": "UNAUTHORIZED",
+        "message": "Phiên không hợp lệ hoặc đã hết hạn",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "teacher_get_list",
+      "method": "GET",
+      "path": "/api/v1/notifications",
+      "actor": "stab10_teacher",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.118229500Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "teacher_patch_read",
+      "method": "PATCH",
+      "path": "/api/v1/notifications/4/read",
+      "actor": "stab10_teacher",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.134276400Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "s1_get_list",
+      "method": "GET",
+      "path": "/api/v1/notifications?limit=20",
+      "actor": "stab10_s1",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.174980200Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "s1_patch_read",
+      "method": "PATCH",
+      "path": "/api/v1/notifications/4/read",
+      "actor": "stab10_s1",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.204034800Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "s2_get_list",
+      "method": "GET",
+      "path": "/api/v1/notifications?limit=20",
+      "actor": "stab10_s2",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.232866700Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    },
+    {
+      "probe": "s2_patch_s1_read",
+      "method": "PATCH",
+      "path": "/api/v1/notifications/4/read",
+      "actor": "stab10_s2",
+      "status": 404,
+      "response": {
+        "timestamp": "2026-12-19T09:39:25.245651800Z",
+        "status": 404,
+        "errorCode": "NOT_FOUND",
+        "message": "Không tìm thấy tài nguyên",
+        "fieldErrors": null
+      }
+    }
+  ],
+  "dbStateAfterBeforeProbes": {
+    "notificationState": "1|NULL",
+    "eventCount": 4,
+    "notificationRows": [
+      {
+        "id": "1",
+        "recipientId": "2",
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-19 08:10:00.111111+00",
+        "readAt": "NULL"
+      },
+      {
+        "id": "2",
+        "recipientId": "2",
+        "type": "ASSIGNMENT_GRADED",
+        "occurredAt": "2026-12-19 08:20:00.222222+00",
+        "readAt": "NULL"
+      },
+      {
+        "id": "3",
+        "recipientId": "2",
+        "type": "QUIZ_PUBLISHED",
+        "occurredAt": "2026-12-19 08:20:00.222222+00",
+        "readAt": "NULL"
+      },
+      {
+        "id": "4",
+        "recipientId": "2",
+        "type": "ASSIGNMENT_GRADE_UPDATED",
+        "occurredAt": "2026-12-19 08:30:00.333333+00",
+        "readAt": "NULL"
+      },
+      {
+        "id": "5",
+        "recipientId": "3",
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-19 08:10:00.111111+00",
+        "readAt": "NULL"
+      }
+    ],
+    "unreadByRecipient": [
+      {
+        "recipientId": "2",
+        "unreadCount": "4"
+      },
+      {
+        "recipientId": "3",
+        "unreadCount": "1"
+      }
+    ]
+  },
+  "summary": "At HEAD 1e06b60, schema already contains 14 tables (STAB-06), but com.learnclass.notification module and /api/v1/notifications endpoints do not exist yet: unauthenticated calls return 401 via SecurityConfig, while all authenticated Teacher/S1/S2 calls to GET /api/v1/notifications and PATCH /api/v1/notifications/{id}/read return 404 NOT_FOUND. All 5 controlled DB fixture rows remain unread (read_at=NULL) and notification_state.activated_at remains NULL."
+}

@@ -1,0 +1,86 @@
+{
+  "completedAt": "2026-12-19T16:52:33.726762+07:00",
+  "command": "mvn -B -o verify (JDK 17, offline, staged copy logs/stab10-01/after-build)",
+  "database": "127.0.0.1:15437/learnclass_stab10_suite (UTF-8, LOCALE C, 14 tables)",
+  "totalSuites": 51,
+  "totalTests": 327,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "newNotificationTests": 19,
+  "ormValidate": "PASS (14 JPA repositories, 14 tables, ddl-auto=validate)",
+  "ormValidatePassed": true,
+  "hibernateMemoryPaginationWarningHHH90003004": false,
+  "immutableFilesUnchanged": {
+    "schema.sql": true,
+    "V001": true,
+    "pom.xml": true
+  },
+  "redactedSpringPasswords": 8,
+  "secretScan": "PASS",
+  "highlightedSuites": [
+    {
+      "suite": "com.learnclass.notification.NotificationCursorTest",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 0.052,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.notification.NotificationStorageAndApiIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 3.684,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.LearnClassApplicationTests",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 0.834,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.config.JwtAuthFilterIntegrationTest",
+      "tests": 7,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 0.749,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.assignment.SubmissionIntegrationTest",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 51.63,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.assignment.TeacherSubmissionIntegrationTest",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 9.053,
+      "result": "PASS"
+    },
+    {
+      "suite": "com.learnclass.publication.PublicationMetadataIntegrationTest",
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsedSec": 3.82,
+      "result": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-20T17:42:15.668432+07:00",
+  "phase": "BEFORE_STAB_10_02",
+  "gitBase": "1e06b60 + STAB-10.01 (approved)",
+  "jarSha256": "ed1f480ce81f07258dcb7996f0ca92677da6ee2fa63fe61d14c511b90b9a5843",
+  "backendBaseUrl": "http://127.0.0.1:18097/api/v1",
+  "database": "127.0.0.1:15438/learnclass_stab10_02 (14 tables, UTF-8, cutoff ACTIVATED once)",
+  "fixtures": {
+    "createdAt": "2026-12-20T17:42:15.667873+07:00",
+    "accounts": {
+      "teacher": {
+        "id": 1,
+        "username": "stab1002_teacher",
+        "role": "TEACHER"
+      },
+      "s1": {
+        "id": 2,
+        "username": "stab1002_s1",
+        "role": "STUDENT"
+      },
+      "s2": {
+        "id": 3,
+        "username": "stab1002_s2",
+        "role": "STUDENT"
+      },
+      "s3": {
+        "id": 4,
+        "username": "stab1002_s3",
+        "role": "STUDENT"
+      }
+    },
+    "classA": {
+      "id": 1,
+      "name": "STAB-10.02 Class A",
+      "joinCode": "70W99G"
+    },
+    "classB": {
+      "id": 2,
+      "name": "STAB-10.02 Class B",
+      "joinCode": "WPZSXC"
+    },
+    "baselineResources": {
+      "documentId": 1,
+      "quizId": 1,
+      "assignmentId": 1,
+      "submissionId": 1
+    }
+  },
+  "businessActionsExecuted": [
+    {
+      "action": "upload_document",
+      "httpStatus": 201,
+      "resourceId": 1,
+      "title": "Baseline Lecture Notes"
+    },
+    {
+      "action": "publish_quiz",
+      "httpStatus": 200,
+      "resourceId": 1,
+      "publishedAt": "2026-12-20T10:42:05.625849Z"
+    },
+    {
+      "action": "publish_assignment",
+      "httpStatus": 200,
+      "resourceId": 1,
+      "publishedAt": "2026-12-20T10:42:05.696593Z"
+    },
+    {
+      "action": "grade_submission_null_to_0",
+      "httpStatus": 200,
+      "submissionId": 1,
+      "score": 0,
+      "dbGradeRevision": 0
+    }
+  ],
+  "notificationsReadAfterBusinessActions": {
+    "s1": {
+      "httpStatus": 200,
+      "itemCount": 0,
+      "unreadCount": 0,
+      "nextCursor": null
+    },
+    "s2": {
+      "httpStatus": 200,
+      "itemCount": 0,
+      "unreadCount": 0,
+      "nextCursor": null
+    },
+    "s3": {
+      "httpStatus": 200,
+      "itemCount": 0,
+      "unreadCount": 0,
+      "nextCursor": null
+    },
+    "teacher": {
+      "httpStatus": 200,
+      "itemCount": 0,
+      "unreadCount": 0,
+      "nextCursor": null
+    }
+  },
+  "dbStateAfterBeforeActions": {
+    "notificationState": "1|2026-12-20T10:40:39.325599Z",
+    "notificationEventCount": 0,
+    "notificationCount": 0,
+    "baselineSubmissionGradeRevision": 0
+  },
+  "summary": "Before STAB-10.02 producers are wired, even with notification_state.activated_at active on isolated DB learnclass_stab10_02, executing real Document upload (201), Quiz publish (200), Assignment publish (200), and Assignment grading null->0 (200) produces 0 notification_event rows, 0 notification rows for S1/S2/S3/Teacher, and leaves submission.grade_revision=0."
+}

@@ -1,0 +1,60 @@
+{
+  "createdAt": "2026-12-19T16:37:15+07:00",
+  "phase": "BEFORE_CODE_CHANGE",
+  "step": "STAB-10.01",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-01",
+  "relatedTCs": [
+    "TC-STAB-NOTI-12 (API scope)",
+    "TC-STAB-NOTI-09 (API/server persistence scope; browser UI deferred to STAB-11)"
+  ],
+  "scopeBoundary": "ONLY STAB-10.01 storage/JPA mapping (com.learnclass.notification + Submission.gradeRevision) and GET /api/v1/notifications + PATCH /api/v1/notifications/{id}/read. No producers (STAB-10.02), no business flow edits, no GET /target (STAB-10.04), no UI (STAB-11), no cutoff activation on user DB.",
+  "fixtureNote": "Controlled DB fixtures inserted directly into isolated test DB learnclass_stab10_01 to verify storage, authorization, pagination, target redaction, mark-read idempotency, and persistence across restart. These fixtures do NOT certify STAB-10.02 producers (NOTI-01..08).",
+  "mandatoryVariants": [
+    {
+      "id": "G10-01-V01",
+      "description": "Unauthenticated GET /api/v1/notifications and PATCH /api/v1/notifications/{id}/read (missing token, invalid token, logged-out revoked token)",
+      "expected": "401 UNAUTHORIZED JSON ApiError for all cases; DB unchanged"
+    },
+    {
+      "id": "G10-01-V02",
+      "description": "Teacher calls GET /api/v1/notifications (default, with limit, and with S1 cursor) and PATCH /api/v1/notifications/{id}/read (existing id and unknown id)",
+      "expected": "GET returns 200 with items=[], unreadCount=0, nextCursor=null, serverTime (no Student data); PATCH returns 403 FORBIDDEN; DB unchanged"
+    },
+    {
+      "id": "G10-01-V03",
+      "description": "Validation on GET /api/v1/notifications: limit=0, limit=-1, limit=101, limit=abc, invalid/malformed cursor",
+      "expected": "400 VALIDATION_ERROR with fieldErrors for limit/cursor"
+    },
+    {
+      "id": "G10-01-V04",
+      "description": "Keyset pagination (occurred_at DESC, notification.id DESC) with tie-breaking on identical occurred_at, response contract fields, and targetState AVAILABLE vs UNAVAILABLE (deleted target / removed membership / grade item with scoreBefore/scoreAfter including 0.00)",
+      "expected": "Exact keyset order with no duplicates/skips; AVAILABLE items include title, className, target{kind,classId,resourceId} and scoreBefore/scoreAfter for grade events; UNAVAILABLE items return targetState=UNAVAILABLE, title='Content unavailable', className=null, target=null, scoreBefore=null, scoreAfter=null, still counted in unreadCount and markable as read"
+    },
+    {
+      "id": "G10-01-V05",
+      "description": "Cross-account isolation: S2 calls GET /api/v1/notifications with S1's real opaque cursor and/or forged query param recipientId=S1; S2 calls PATCH /api/v1/notifications/{s1Id}/read (with and without body {recipientId: S1, readAt: ...})",
+      "expected": "GET returns ONLY S2's notifications (0 items of S1, S2's unreadCount); PATCH returns 403 FORBIDDEN and S1's read_at stays NULL in DB"
+    },
+    {
+      "id": "G10-01-V06",
+      "description": "S1 calls PATCH /api/v1/notifications/{nonExistentId}/read",
+      "expected": "404 NOT_FOUND"
+    },
+    {
+      "id": "G10-01-V07",
+      "description": "S1 has >=2 unread notifications; S1 calls PATCH /api/v1/notifications/{id1}/read (also verifying forged body {recipientId, readAt} is ignored); then calls PATCH on same {id1} a second time",
+      "expected": "First PATCH returns 200 with server DB readAt != null, read=true; unreadCount decrements by exactly 1; other unread items of S1 and S2 remain unread; second PATCH returns 200 preserving exact first read_at timestamp (COALESCE idempotency)"
+    },
+    {
+      "id": "G10-01-V08",
+      "description": "Stop and restart isolated backend JAR process on port 18096, log in again as S1 and S2, call GET list and verify directly against PostgreSQL DB",
+      "expected": "S1's read_at matches pre-restart value down to microsecond in API and DB; S1's other item still unread; S2 unchanged; notification_state.activated_at remains NULL"
+    },
+    {
+      "id": "G10-01-V09",
+      "description": "ORM hibernate ddl-auto=validate on 14-table schema, automated Maven backend test suite on isolated UTF-8 suite DB, schema/V001/pom immutability, and API/log secret scan",
+      "expected": "All automated tests PASS (0 fail, 0 error, 0 skip); Hibernate validate passes cleanly for all 14 tables; schema.sql, V001, pom.xml SHA-256 unchanged; no passwords or JWTs in logs or evidence"
+    }
+  ]
+}

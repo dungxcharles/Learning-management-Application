@@ -1,0 +1,50 @@
+{
+  "capturedAt": "2026-12-19T16:37:10+07:00",
+  "step": "STAB-10.01",
+  "run": "run-01",
+  "gate": "GATE-STAB-10-01",
+  "git": {
+    "branch": "codex/stab09-complete",
+    "head": "1e06b60",
+    "workingTreeCleanBeforeStep": true
+  },
+  "preservedUserResources": {
+    "dockerPostgres": {
+      "container": "learnclass-postgres",
+      "image": "postgres:16-alpine",
+      "port": 5432,
+      "databases": ["learnclass"],
+      "action": "Untouched — not queried for fixtures, not migrated, not modified"
+    },
+    "windowsPostgres": {
+      "port": 5433,
+      "pid": 7208,
+      "action": "Untouched"
+    },
+    "userBackend": {
+      "port": 8080,
+      "pid": 27168,
+      "httpCheckUsersMeUnauth": 401,
+      "action": "Untouched — backend/target preserved by building in gitignored logs/stab10-01/"
+    },
+    "userFrontend": {
+      "port": 5173,
+      "pid": 12484,
+      "action": "Untouched"
+    }
+  },
+  "isolatedTestEnvironment": {
+    "dockerPostgresContainer": "learnclass-stab10-01-pg",
+    "image": "postgres:16-alpine",
+    "bindAddress": "127.0.0.1:15437",
+    "runtimeDb": "learnclass_stab10_01",
+    "suiteDb": "learnclass_stab10_suite",
+    "encoding": "UTF8",
+    "locale": "C",
+    "schemaTableCount": 14,
+    "notificationStateActivatedAt": null,
+    "isolatedBackendPort": 18096,
+    "javaHomeForBuildAndRuntime": "C:\\Program Files\\Java\\jdk-17",
+    "mavenVersion": "3.10.1"
+  }
+}
