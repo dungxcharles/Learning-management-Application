@@ -7,6 +7,7 @@ import {
   buildNotificationTargetPath,
   executeNotificationOpenFlow,
   formatScoreValue,
+  isAbortError,
   mapNotificationActionError,
   markNotificationUnavailable,
   mergeNotificationPages,
@@ -523,4 +524,64 @@ test('NAV-04: stale session guard drops delayed markRead/resolveTarget responses
 
   assert.equal(outcome.status, 'STALE')
   assert.equal(saved, false)
+})
+
+test('NOTI-13: list network/500/503/malformed errors map to retryable English error and never turn into Empty', () => {
+  const err500 = Object.assign(new Error('Lỗi hệ thống nội bộ'), { status: 500 })
+  const err503 = Object.assign(new Error('Dịch vụ tạm gián đoạn'), { status: 503 })
+  const errNet = new Error('Network Error')
+
+  for (const err of [err500, err503, errNet]) {
+    const mapped = mapNotificationActionError(err, 'list')
+    assert.equal(mapped.code, 'LIST_FAILED')
+    assert.equal(mapped.retryable, true)
+    assert.equal(mapped.message, 'Unable to load notifications. Please try again.')
+    assert.equal(/[^\x00-\x7F]/.test(mapped.message), false)
+  }
+
+  assert.throws(() => normalizeNotificationListResponse(null))
+  assert.throws(() => normalizeNotificationListResponse({ items: 'bad', unreadCount: 0 }))
+})
+
+test('NOTI-11: valid Teacher 200 empty response normalizes cleanly as empty with zero unread', () => {
+  const normalized = normalizeNotificationListResponse({
+    items: [],
+    unreadCount: 0,
+    nextCursor: null,
+    serverTime: ts(45),
+  })
+  assert.deepEqual(normalized.items, [])
+  assert.equal(normalized.unreadCount, 0)
+  assert.equal(normalized.nextCursor, null)
+  assert.equal(normalized.serverTime, ts(45))
+})
+
+test('NOTI-13 & NAV-04: aborted or stale failures during account switch are ignored cleanly', async () => {
+  assert.equal(isAbortError(Object.assign(new Error('aborted'), { name: 'AbortError' })), true)
+  assert.equal(isAbortError(Object.assign(new Error('canceled'), { name: 'CanceledError', code: 'ERR_CANCELED' })), true)
+  assert.equal(isAbortError(new Error('Network Error')), false)
+
+  const item = normalizeNotificationItem({
+    id: 92,
+    type: 'QUIZ_PUBLISHED',
+    occurredAt: ts(12),
+    readAt: null,
+    read: false,
+    targetState: 'AVAILABLE',
+    title: 'Cloud Quiz 1',
+    className: 'Cloud Systems 302',
+    target: { kind: 'QUIZ', classId: 1, resourceId: 1 },
+  })
+  let switched = false
+  const outcome = await executeNotificationOpenFlow({
+    item,
+    markAsRead: async () => {
+      switched = true
+      throw Object.assign(new Error('canceled'), { name: 'CanceledError', code: 'ERR_CANCELED' })
+    },
+    resolveTarget: async () => ({ kind: 'QUIZ', classId: 1, resourceId: 1 }),
+    isStale: () => switched,
+  })
+  assert.equal(outcome.status, 'STALE')
+  assert.equal(outcome.readResult, null)
 })

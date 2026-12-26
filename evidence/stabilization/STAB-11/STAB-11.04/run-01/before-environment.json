@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-12-23T16:50:15+07:00",
+  "step": "STAB-11.04",
+  "gate": "GATE-STAB-11-06",
+  "branch": "codex/stab09-complete",
+  "baseHead": "c8d9a89",
+  "backendDiffFromA060f32Empty": true,
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "productionBundleMatchesStab1103": true,
+  "productionBundle": {
+    "jsFile": "index-0g75rlNC.js",
+    "jsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+    "cssFile": "index-Ct70UvH4.css",
+    "cssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+  },
+  "isolatedDatabase": {
+    "container": "learnclass-stab11-pg",
+    "hostPort": "127.0.0.1:15442",
+    "database": "learnclass_stab11_04",
+    "initialActivatedAt": null,
+    "priorDbsPreserved": [
+      "learnclass_stab11",
+      "learnclass_stab11_02",
+      "learnclass_stab11_03"
+    ]
+  },
+  "isolatedRuntime": {
+    "backend": "http://127.0.0.1:18101",
+    "frontendPreviewProxy": "http://127.0.0.1:15197"
+  }
+}

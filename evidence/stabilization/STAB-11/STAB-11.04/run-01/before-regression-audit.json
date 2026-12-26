@@ -1,0 +1,25 @@
+{
+  "capturedAt": "2026-12-23T16:50:15+07:00",
+  "priorGatesPassed": [
+    "GATE-STAB-11-01",
+    "GATE-STAB-11-02",
+    "GATE-STAB-11-03",
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "backendUnchangedSinceStab10CommitA060f32": true,
+  "backendJarSha256ExactMatch": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "stab10ReusableBackendOnlyEvidence": {
+    "valid": true,
+    "basis": "git diff a060f32 -- backend/ is empty and running JAR SHA-256 bd90599f... matches STAB-10.05 byte-for-byte",
+    "reusedBackendChecks": [
+      "STAB-10.05 mvn -B -o clean verify 348/348 (0 fail, 0 error, 0 skip) & TC-STAB-DATA-02 2-path migration",
+      "STAB-10.03 TC-STAB-NOTI-05 fault-injection rollback, replay/concurrent dedup, lock order",
+      "STAB-10.04 TC-STAB-NOTI-06 JVM + Docker PG restart persistence & trigger ERRCODE 23514",
+      "STAB-10.04 TC-STAB-NOTI-07 microsecond boundary joined_at == occurred_at vs +1us",
+      "STAB-10.01/10.04/10.05 TC-STAB-NOTI-12 full API cross-account/cursor/read/target matrix"
+    ]
+  },
+  "finalFrontendBundleMatchesStab1103": true,
+  "notificationBellExists": false
+}

@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-12-23T16:32:55+07:00",
+  "baseHead": "c8d9a89",
+  "notificationBellExists": true,
+  "notificationBellSha256": "51cbc29dcfd1e20ecf7f10912a74afa0737e36be80f071c0be9757f0f22987e1",
+  "stringsHasMarkAllRead": true,
+  "divElementsInsideNotificationCardButton": 5,
+  "h2ElementsInsideNotificationCardButton": 1,
+  "summary": "Before STAB-11.03 at c8d9a89: NotificationBell.jsx exists=True, strings.js has markAllRead=True, <button className='notification-card-button'> contains 5 <div> and 1 <h2> elements."
+}

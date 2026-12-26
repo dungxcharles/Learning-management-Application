@@ -1,0 +1,147 @@
+{
+  "capturedAt": "2026-12-23T16:44:26+07:00",
+  "database": "127.0.0.1:15442/learnclass_stab11_03",
+  "backendOrigin": "http://127.0.0.1:18101",
+  "dbCounts": {
+    "notificationStateActivatedAtUtc": "2026-12-23T09:31:35.280783Z",
+    "teacherNotificationRows": 0,
+    "s1ReadCount": 1,
+    "s1UnreadCount": 3,
+    "s2UnreadCount": 3
+  },
+  "dbNotifications": [
+    {
+      "id": 7,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_03",
+      "type": "ASSIGNMENT_GRADED",
+      "is_read": false,
+      "read_at_utc": null
+    },
+    {
+      "id": 5,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_03",
+      "type": "ASSIGNMENT_PUBLISHED",
+      "is_read": false,
+      "read_at_utc": null
+    },
+    {
+      "id": 3,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_03",
+      "type": "QUIZ_PUBLISHED",
+      "is_read": false,
+      "read_at_utc": null
+    },
+    {
+      "id": 1,
+      "recipient_id": 2,
+      "recipient_username": "s1_stab11_03",
+      "type": "DOCUMENT_UPLOADED",
+      "is_read": true,
+      "read_at_utc": "2026-12-23T09:42:21.166703Z"
+    },
+    {
+      "id": 6,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_03",
+      "type": "ASSIGNMENT_PUBLISHED",
+      "is_read": false,
+      "read_at_utc": null
+    },
+    {
+      "id": 4,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_03",
+      "type": "QUIZ_PUBLISHED",
+      "is_read": false,
+      "read_at_utc": null
+    },
+    {
+      "id": 2,
+      "recipient_id": 3,
+      "recipient_username": "s2_stab11_03",
+      "type": "DOCUMENT_UPLOADED",
+      "is_read": false,
+      "read_at_utc": null
+    }
+  ],
+  "apiFinalList": {
+    "teacherStatus": 200,
+    "teacherUnreadCount": 0,
+    "teacherItems": [],
+    "s1Status": 200,
+    "s1UnreadCount": 3,
+    "s1Items": [
+      {
+        "id": 7,
+        "type": "ASSIGNMENT_GRADED",
+        "occurredAt": "2026-12-23T09:34:02.674411Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Deployment Lab",
+        "className": "Cloud Systems 302",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": 8.5
+      },
+      {
+        "id": 5,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "occurredAt": "2026-12-23T09:33:52.453913Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Deployment Lab",
+        "className": "Cloud Systems 302",
+        "target": {
+          "kind": "ASSIGNMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 3,
+        "type": "QUIZ_PUBLISHED",
+        "occurredAt": "2026-12-23T09:33:52.132744Z",
+        "readAt": null,
+        "read": false,
+        "targetState": "AVAILABLE",
+        "title": "Cloud Quiz 1",
+        "className": "Cloud Systems 302",
+        "target": {
+          "kind": "QUIZ",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 1,
+        "type": "DOCUMENT_UPLOADED",
+        "occurredAt": "2026-12-23T09:33:51.843035Z",
+        "readAt": "2026-12-23T09:42:21.166703Z",
+        "read": true,
+        "targetState": "AVAILABLE",
+        "title": "Architecture Slides",
+        "className": "Cloud Systems 302",
+        "target": {
+          "kind": "DOCUMENT",
+          "classId": 1,
+          "resourceId": 1
+        },
+        "scoreBefore": null,
+        "scoreAfter": null
+      }
+    ]
+  }
+}

@@ -713,7 +713,6 @@ export const STRINGS = {
 
   notifications: {
     title: 'Notifications',
-    markAllRead: 'Mark all as read',
     empty: "You're all caught up.",
     unreadBadge: 'Notifications, {count} unread',
     openLabel: 'Notifications',

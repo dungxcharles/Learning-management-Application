@@ -1,0 +1,158 @@
+{
+  "capturedAt": "2026-12-23T16:59:27+07:00",
+  "database": "127.0.0.1:15442/learnclass_stab11_04",
+  "phase1PreCutoffAndActivation": {
+    "phase1At": "2026-12-23T16:50:30+07:00",
+    "activatedAtUtc": "2026-12-23T09:50:30.152542Z\nUPDATE 1",
+    "preCutoffEvents": 0,
+    "preCutoffNotifications": 0,
+    "postActivationBackfillEvents": 0,
+    "accounts": {
+      "teacherId": 1,
+      "s1Id": 2,
+      "s2Id": 3,
+      "s3Id": 4,
+      "snewId": 5
+    },
+    "classA": {
+      "id": 1,
+      "name": "Software Engineering 401",
+      "joinCode": "FXD1UC"
+    },
+    "classB": {
+      "id": 2,
+      "name": "Networks 402",
+      "joinCode": "X2S4IJ"
+    },
+    "legacyAssignmentId": 1,
+    "legacySubmissionId": 1,
+    "legacyFileVersion": "cb1db7dca31864e5370242b6162a16716696173956cdfef9b2d9c039fa3765f7"
+  },
+  "phase2EventsSummary": {
+    "phase2At": "2026-12-23T16:52:57+07:00",
+    "prejoinDocId": 2,
+    "week2DocId": 3,
+    "finalQuizId": 2,
+    "finalAssignmentId": 2,
+    "gradingAssignmentId": 3,
+    "gradingSubmissionId": 2,
+    "snewBeforePublishCount": 0,
+    "countsAfterPhase2": {
+      "s1": 9,
+      "s2": 5,
+      "s3": 0,
+      "snew": 4,
+      "teacher": 0
+    },
+    "s1FirstNotiId": 18,
+    "s1ItemsSummary": [
+      {
+        "id": 18,
+        "type": "ASSIGNMENT_GRADE_UPDATED",
+        "title": "Grading Lab",
+        "scoreBefore": 8.0,
+        "scoreAfter": 0.0
+      },
+      {
+        "id": 17,
+        "type": "ASSIGNMENT_GRADE_UPDATED",
+        "title": "Grading Lab",
+        "scoreBefore": 0.0,
+        "scoreAfter": 8.0
+      },
+      {
+        "id": 16,
+        "type": "ASSIGNMENT_GRADED",
+        "title": "Grading Lab",
+        "scoreBefore": null,
+        "scoreAfter": 0.0
+      },
+      {
+        "id": 13,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "title": "Grading Lab",
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 10,
+        "type": "DOCUMENT_UPLOADED",
+        "title": "Week 2 Notes",
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 7,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "title": "Final Lab",
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 4,
+        "type": "QUIZ_PUBLISHED",
+        "title": "Final Quiz",
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 2,
+        "type": "DOCUMENT_UPLOADED",
+        "title": "Pre-Join Handout",
+        "scoreBefore": null,
+        "scoreAfter": null
+      },
+      {
+        "id": 1,
+        "type": "ASSIGNMENT_GRADE_UPDATED",
+        "title": "Legacy Lab",
+        "scoreBefore": 5.0,
+        "scoreAfter": 9.0
+      }
+    ],
+    "snewItemsSummary": [
+      {
+        "id": 15,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "title": "Grading Lab"
+      },
+      {
+        "id": 12,
+        "type": "DOCUMENT_UPLOADED",
+        "title": "Week 2 Notes"
+      },
+      {
+        "id": 9,
+        "type": "ASSIGNMENT_PUBLISHED",
+        "title": "Final Lab"
+      },
+      {
+        "id": 6,
+        "type": "QUIZ_PUBLISHED",
+        "title": "Final Quiz"
+      }
+    ]
+  },
+  "phase3GuardsAndRevokedJwt": {
+    "crossAccountPatchS1ByS2": 403,
+    "crossAccountTargetS1ByS2": 403,
+    "deletePrejoinDocStatus": 200,
+    "directDeletedDocDownloadByS1": 404,
+    "removeS2FromClassAStatus": 200,
+    "directWeek2DocDownloadByS2": 403,
+    "directFinalQuizByS2": 403,
+    "revokedJwtNotifications": 401,
+    "revokedJwtClasses": 401
+  },
+  "finalDbCounts": {
+    "activatedAtUtc": "2026-12-23T09:50:30.152542Z",
+    "quizAttemptCount": 0,
+    "teacherNotificationRows": 0,
+    "s1ReadCount": 3,
+    "s1UnreadCount": 6,
+    "s2ReadCount": 1,
+    "s2UnreadCount": 4,
+    "s3TotalRows": 0,
+    "snewTotalRows": 4
+  }
+}

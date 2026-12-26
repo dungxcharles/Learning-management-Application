@@ -1,0 +1,24 @@
+Timestamp: 2026-12-23T16:24:35+07:00
+Branch: codex/stab09-complete
+HEAD: c8d9a89 (feat: update stab-11.1 and 11.2)
+BACKEND_DIFF_FROM_A060F32_EMPTY=True
+JAR_SHA256=bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f
+
+Command: docker ps -a --format "table {{.Names}}\t{{.Status}}\t{{.Ports}}"
+Output:
+error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?all=1": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+
+Command: Get-Process *docker* ; Get-Service *docker*
+Output:
+(no running docker process)
+Name               Status  StartType
+com.docker.service Stopped Manual
+
+Ports:
+PORT 5432 : NOT_LISTENING
+PORT 5433 : LISTENING (PID=7208)
+PORT 8080 : NOT_LISTENING
+PORT 5173 : NOT_LISTENING
+PORT 15442 : NOT_LISTENING
+PORT 18101 : NOT_LISTENING
+PORT 15197 : NOT_LISTENING

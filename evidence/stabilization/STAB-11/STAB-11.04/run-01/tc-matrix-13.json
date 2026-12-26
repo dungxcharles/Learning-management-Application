@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-23T16:59:27+07:00",
+  "step": "STAB-11.04",
+  "gate": "GATE-STAB-11-06",
+  "backendImmutableSinceA060f32": true,
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "finalFrontendBundle": {
+    "jsFile": "index-0g75rlNC.js",
+    "jsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+    "cssFile": "index-Ct70UvH4.css",
+    "cssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+  },
+  "totalRows": 15,
+  "passedRows": 15,
+  "acsClosed": [
+    "AC-NOTI-01",
+    "AC-NOTI-02",
+    "AC-NOTI-03",
+    "AC-NOTI-04",
+    "AC-NOTI-05",
+    "AC-NOTI-06"
+  ],
+  "acNav01Status": "Đạt shell, global và Notifications; chờ hồi quy cuối STAB-12",
+  "rows": [
+    {
+      "tc": "TC-STAB-NOTI-01",
+      "ac": "AC-NOTI-01",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 & Turn 3 (Week 2 Notes upload -> 1 row, multipart edit -> 0 extra) + STAB-11.01 + STAB-10.02/10.05"
+    },
+    {
+      "tc": "TC-STAB-NOTI-02",
+      "ac": "AC-NOTI-01",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 & Turn 2/3 (Draft + 400 fail Publish = 0 rows; valid Publish Final Quiz & Final Lab -> S1/S2/Snew) + STAB-11.01 + STAB-10.02/10.05"
+    },
+    {
+      "tc": "TC-STAB-NOTI-03",
+      "ac": "AC-NOTI-01",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 & Turn 3 (Grading Lab null->0->8->0 rendered as 3 separate rows at 1105px & 768px) + STAB-11.01 + STAB-10.02/10.05"
+    },
+    {
+      "tc": "TC-STAB-NOTI-04",
+      "ac": "AC-NOTI-01",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 (0.00 same score, feedback-only, score 11 400 -> 0 extra events) + STAB-11.01 + STAB-10.02/10.05"
+    },
+    {
+      "tc": "TC-STAB-NOTI-05",
+      "ac": "AC-NOTI-05",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": false,
+      "backendReuseValid": true,
+      "evidence": "Backend-only (fault-injection rollback, ON CONFLICT replay/concurrent dedup, lock order): verified in STAB-10.03 & STAB-10.05 (348/348 clean verify, git diff a060f32 -- backend/ empty, JAR bd90599f... identical)"
+    },
+    {
+      "tc": "TC-STAB-NOTI-06",
+      "ac": "AC-NOTI-02",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 1/2 & Turn 1/3 (pre-cutoff 0 events, activation 0 backfill on UI 'All caught up', post-cutoff regrade Legacy Lab 5/10->9/10 on UI) + STAB-10.04 JVM+PG restart & trigger 23514"
+    },
+    {
+      "tc": "TC-STAB-NOTI-07",
+      "ac": "AC-NOTI-02",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 & Turn 2 (Snew joined after Pre-Join Handout & Drafts -> 0 backfill, received Final Quiz & Final Lab published after join) + STAB-10.04 microsecond boundary == vs +1us"
+    },
+    {
+      "tc": "TC-STAB-NOTI-08",
+      "ac": "AC-NOTI-01, AC-NOTI-05",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 2 & Turn 3/5 (S1=9 incl. 4 grades, S2=5 class-only 0 grades, S3 Class B=0, Teacher=0) + STAB-11.01 + STAB-10.02/10.05"
+    },
+    {
+      "tc": "TC-STAB-NOTI-09",
+      "ac": "AC-NOTI-03",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Turn 4 (mouse + keyboard Tab+Enter mark-read, F5 persistence 6 unread, DB S1=3R/6U) + STAB-11.02 (Sign out/re-login, 3000ms race api_aborted)"
+    },
+    {
+      "tc": "TC-STAB-NOTI-10",
+      "ac": "AC-NOTI-04",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 3 & Turn 4/5 (Doc/Quiz available targets, quiz_attempt=0, 404 deleted doc Read persisted + English banner + direct 404, 403 S2 lost class no logout + Content unavailable + English banner + direct 403) + STAB-11.02"
+    },
+    {
+      "tc": "TC-STAB-NOTI-11",
+      "ac": "AC-NOTI-06",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Turn 5 (Teacher Four empty 'No notifications yet.', 0 unread pill, 0 DB rows, 0 mock bell) + STAB-11.03 + STAB-10.04"
+    },
+    {
+      "tc": "TC-STAB-NOTI-12",
+      "ac": "AC-NOTI-05",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 3 (S2 cross-account PATCH & GET target on S1 ID -> 403) + STAB-10.01/10.04/10.05 full API/cursor/authz matrix"
+    },
+    {
+      "tc": "TC-STAB-NOTI-13",
+      "ac": "AC-NOTI-03, AC-NOTI-06",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Turn 5 (HTTP 500 -> English role=alert, 0 fake Empty, keyboard Tab+Enter Retry recovers 6 unread) + STAB-11.03 (Loading 6000ms, PATCH 500 + Retry, 3000ms S1->Teacher api_aborted)"
+    },
+    {
+      "tc": "TC-STAB-NAV-01",
+      "ac": "AC-NAV-01 (Notifications)",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Turn 5 & STAB-11.03 Turn 1 (4 sidebar links mouse & keyboard, active aria-current, AccountMenu 2 items, 0 mock bell; full AC-NAV-01 closes in STAB-12)"
+    },
+    {
+      "tc": "TC-STAB-NAV-04",
+      "ac": "AC-NOTI-05, AC-NAV-03",
+      "result": "Đạt",
+      "uiVerifiedOnFinalBuild": true,
+      "evidence": "STAB-11.04 Phase 3 (revoked JWT after logout -> 401 on /notifications & /classes) + STAB-11.02/11.03 slow-switch api_aborted 0 leak"
+    }
+  ]
+}

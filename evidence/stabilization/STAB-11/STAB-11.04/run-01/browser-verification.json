@@ -1,0 +1,73 @@
+{
+  "completedAt": "2026-12-23T16:59:27+07:00",
+  "step": "STAB-11.04",
+  "gate": "GATE-STAB-11-06",
+  "origin": "http://127.0.0.1:15197",
+  "apiProxyTarget": "http://127.0.0.1:18101",
+  "productionBuildServed": true,
+  "viewportsVerified": [
+    "768x950 (rightEdge 720.00px)",
+    "1105x900 (rightEdge 1041.33px)",
+    "1280x900"
+  ],
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "vietnameseTextLeakedOnUi": false,
+  "screenshots": [
+    {
+      "file": "after-s1-noti06-zero-backfill.png",
+      "role": "noti06-zero-backfill",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "f7c95354f18fbe6b89d01052f5721601da69759b7421d0fd7bef0cd580f7637a",
+      "hostVerified": true,
+      "description": "Turn 1 (TC-STAB-NOTI-06, 1280x900): S1 right after activating cutoff -> All caught up / No notifications yet. (0 backfill of pre-cutoff Doc/Quiz/Asg/Grade 5/10)"
+    },
+    {
+      "file": "after-snew-noti07-1280.png",
+      "role": "noti07-snew-membership",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "93860cec1ece9acdc3be422f455076675a28ff3cd9c9942e383a310a450e8063",
+      "hostVerified": true,
+      "description": "Turn 2 (TC-STAB-NOTI-07, 1280x900): Student New sees 4 unread (Grading Lab, Week 2 Notes, Final Lab & Final Quiz published after join) and 0 backfill of Pre-Join Handout / Legacy Lab"
+    },
+    {
+      "file": "after-s1-regression-1105.png",
+      "role": "noti01-04-06-viewport-1105",
+      "dimensions": [
+        1024,
+        834
+      ],
+      "sha256": "7cfbc609b06c730695a743bee5e7204f9183238b167837dc685839e1cfa9396b",
+      "hostVerified": true,
+      "description": "Turn 3 (NOTI-01..04, 06, 08 at 1105x900): S1 shows 9 unread including 3 distinct grade rows (8/10->0/10, 0/10->8/10, 0/10) & Legacy Lab regrade (5/10->9/10); rightEdge=1041.33px <= 1105px"
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "role": "noti09-10-viewport-768",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "sha256": "65f40774d759cdceab099206c7d89978e86e66c3819ac553e366bea557950659",
+      "hostVerified": true,
+      "description": "Turn 4 (NOTI-09/10 & Tablet 768x950): After mouse Doc, keyboard Quiz (quiz_attempt=0), 404 deleted doc click (Read preserved) & F5 -> 6 unread persisted; rightEdge=720.00px <= 768px"
+    },
+    {
+      "file": "after-teacher-empty-nav01-1280.png",
+      "role": "noti11-nav01-teacher-1280",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "9af40ceb259e31ca902d3dd0710c42d85619c5701d83cb5d7d99c5f43d8e2f7e",
+      "hostVerified": true,
+      "description": "Turn 5 (NOTI-13, NOTI-10 S2 403, NOTI-11 & NAV-01 at 1280x900): After S1 Error 500 + KB Retry and S2 403 lost-class check, Teacher Four has clean No notifications yet., 0 mock bell, AccountMenu 2 items, Sidebar 4 items mouse & keyboard"
+    }
+  ]
+}

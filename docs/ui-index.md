@@ -167,3 +167,15 @@ run-02 Word4/4trang đã kiểm/gửi;5/5 kiểm,Teacher cold4/warm3 vàStudent 
 Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
 
 Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.
+
+
+## STAB-11 — Trang Notifications & tích hợp
+
+Đã hoàn tất triển khai và hồi quy trọn bộ `STAB-11.01..04` (`6/6 GATE Đạt`, dừng chờ review chốt task; [mục lục STAB-11](../evidence/stabilization/STAB-11/README.md)):
+
+| Chức năng | File | Export | Ghi chú | Step |
+|---|---|---|---|---|
+| Trang thông báo thật (`/notifications`) | `pages/NotificationsPage.jsx`, `styles/notifications.css` | `default` (NotificationsPage) | 100% tiếng Anh, 0 mã hex (`var(--color-*)`), `<button>` chỉ chứa `<span>`, chuột + bàn phím (`Tab`+`Enter`/`Space`), `PATCH /read → GET /target`, 3 `AbortController` + guard scope, phân biệt `Loading`/`Error+Retry`/`Empty`, Teacher empty | STAB-11.01..04 |
+| Chuẩn hóa dữ liệu & luồng mở thông báo | `services/notificationData.js` | `normalizeNotificationListResponse`, `normalizeNotificationItem`, `formatScoreValue`, `buildNotificationTargetPath`, `applyMarkReadResult`, `markNotificationUnavailable`, `mapNotificationActionError`, `executeNotificationOpenFlow` | Phân biệt `0` vs `null`, masking `UNAVAILABLE`, ánh xạ lỗi 100% tiếng Anh (không rò raw tiếng Việt từ backend) | STAB-11.01..03 |
+| Dịch vụ API Notifications thật | `services/notificationService.js` | `notificationService` (`listNotifications`, `markAsRead`, `resolveTarget`) | Đã xóa bỏ hoàn toàn phụ thuộc `mock/db.js` và bộ nhớ đệm trạng thái đọc giả | STAB-11.01..02 |
+| Gỡ bỏ panel chuông mock cũ | `components/NotificationBell.jsx` *(đã xóa)* | — | Đã xóa hoàn toàn ở `STAB-11.03` cùng khóa thừa `markAllRead` trong `constants/strings.js` | STAB-11.03 |

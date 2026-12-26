@@ -1,0 +1,121 @@
+{
+  "validatedAt": "2026-12-23T16:48:08+07:00",
+  "step": "STAB-11.03",
+  "run": "run-01",
+  "gates": [
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "document": "report.docx",
+  "docxSha256": "072c10231e706c084ea16986b6db0c3872ed64a02a40682b0b9c0dab83eb6218",
+  "pdfSha256": "e86511f554357e86d81e9b74bb9b34746e24231b699164ec55a4a4738ee46b04",
+  "pageCount": 5,
+  "pagesInspected": 5,
+  "inspectionDpi": 150,
+  "pages": [
+    {
+      "page": 1,
+      "sha256": "718af53fe57a4fa8e5f762a39051ecef5690efc2a20ef7daf25335c9f48fa9a0",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 1/5 bản cuối (150 DPI); chữ/bảng/ảnh UI thật rõ nét, tiếng Việt chuẩn, không cắt từ hay trang thừa."
+    },
+    {
+      "page": 2,
+      "sha256": "c3ad7467370532abefb0e1432138ed27896b4038579a8bb6882f08f0001647f6",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 2/5 bản cuối (150 DPI); chữ/bảng/ảnh UI thật rõ nét, tiếng Việt chuẩn, không cắt từ hay trang thừa."
+    },
+    {
+      "page": 3,
+      "sha256": "e2ed11da857948be7b652597049ad73b2fe33494c5a3dee19aa8eca87c3faa3c",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 3/5 bản cuối (150 DPI); chữ/bảng/ảnh UI thật rõ nét, tiếng Việt chuẩn, không cắt từ hay trang thừa."
+    },
+    {
+      "page": 4,
+      "sha256": "0a4d3886b7278bc1735dde2b249bf24244f1e1c35294c563b71fb71da49cc793",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 4/5 bản cuối (150 DPI); chữ/bảng/ảnh UI thật rõ nét, tiếng Việt chuẩn, không cắt từ hay trang thừa."
+    },
+    {
+      "page": 5,
+      "sha256": "8f9367c77bb82be9d4fc6a00cb03abcd848b0bf72f1b5b46ba07eeb7682f1454",
+      "result": "Đạt",
+      "observed": "Đã xem toàn trang 5/5 bản cuối (150 DPI); chữ/bảng/ảnh UI thật rõ nét, tiếng Việt chuẩn, không cắt từ hay trang thừa."
+    }
+  ],
+  "embeddedOriginalImages": [
+    {
+      "file": "before-c8d9a89-notifications.png",
+      "sha256": "aec106227b106f441a3302645614147c9348e274bfbda2587d4bcd9c6cf1512f",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-teacher-empty-1280.png",
+      "sha256": "f9630d12fdd784e1eb870c5708566f4a6740f3fe6668e488254e3a59d7175b2f",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-s1-loading-state.png",
+      "sha256": "2de716c37c9c09d6f7f41ab281d0019d7dd0454e9bbfbcbd4c919726ca7c4a04",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-s1-list-error-500.png",
+      "sha256": "61bfae8b7779622da12100d42acab7c7166b9151ede45f410c081c9c11e3f5bd",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-s1-patch-read-error.png",
+      "sha256": "19af43086d670aabd4b65ee86b22ba8ec733adc6a732243e70ee500a46fe3eb9",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "sha256": "41ff0745152ba6f00aac672765b0ca683664423f1e1478e9f6062d1f46f2026d",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "matchesOriginalBytes": true
+    },
+    {
+      "file": "after-teacher-race-empty.png",
+      "sha256": "8c907c0f365242f9b5400eacfb3245e6f448904ae8fcfaa9f16ec64682ef05d4",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "matchesOriginalBytes": true
+    }
+  ],
+  "externalImageLinks": false,
+  "markdownLinksChecked": 24,
+  "missingMarkdownLinks": [],
+  "secretScan": "PASS",
+  "secretScanFilesChecked": 22,
+  "renderer": "Pinned Gotenberg LibreOffice headless container (gotenberg/gotenberg@sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62), --network none, readonly report & Windows fonts mounts; rasterized with WSL Ghostscript 150 DPI",
+  "desktopAutomationUsed": false,
+  "docxUnchangedSinceRender": true,
+  "result": "Đạt chất lượng tài liệu"
+}

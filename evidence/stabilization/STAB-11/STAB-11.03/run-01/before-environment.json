@@ -1,0 +1,35 @@
+{
+  "capturedAt": "2026-12-23T16:32:55+07:00",
+  "step": "STAB-11.03",
+  "gates": [
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "branch": "codex/stab09-complete",
+  "baseHead": "c8d9a89",
+  "backendDiffFromA060f32Empty": true,
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "isolatedDatabase": {
+    "container": "learnclass-stab11-pg",
+    "hostPort": "127.0.0.1:15442",
+    "database": "learnclass_stab11_03",
+    "tables": 14,
+    "activatedOnce": true,
+    "priorDbsPreserved": [
+      "learnclass_stab11",
+      "learnclass_stab11_02"
+    ]
+  },
+  "isolatedRuntime": {
+    "backend": "http://127.0.0.1:18101",
+    "frontendPreviewProxy": "http://127.0.0.1:15197"
+  },
+  "userServicesUntouched": {
+    "windowsPostgres5433": "PID=7208",
+    "learnclassPostgres5432": "untouched",
+    "userBackend8080": "untouched",
+    "userFrontend5173": "untouched",
+    "backendTarget": "untouched",
+    "stab10Containers": "untouched"
+  }
+}

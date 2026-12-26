@@ -1,0 +1,108 @@
+{
+  "completedAt": "2026-12-23T16:44:26+07:00",
+  "step": "STAB-11.03",
+  "gates": [
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "tcsVerified": [
+    "TC-STAB-NOTI-11",
+    "TC-STAB-NOTI-13",
+    "TC-STAB-NAV-01 (Notifications)",
+    "NFR-STAB-01/04"
+  ],
+  "origin": "http://127.0.0.1:15197",
+  "apiProxyTarget": "http://127.0.0.1:18101",
+  "productionBuildServed": true,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "vietnameseTextLeakedOnUi": false,
+  "divInsideButtonAfter": 0,
+  "h2InsideButtonAfter": 0,
+  "proxyStats": {
+    "delayedStartEvents": 2,
+    "injectedError500Events": 2,
+    "abortedEvents": 1,
+    "patchRead200Calls": 1,
+    "getTarget200Calls": 1
+  },
+  "screenshots": [
+    {
+      "file": "before-c8d9a89-notifications.png",
+      "role": "before-baseline",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "aec106227b106f441a3302645614147c9348e274bfbda2587d4bcd9c6cf1512f",
+      "hostVerified": true,
+      "description": "Baseline c8d9a89 at 1280x900 (s1_stab11_03, 4 unread): NotificationBell.jsx still existed, strings.js had markAllRead, and button.notification-card-button contained 20 <div> and 4 <h2> elements"
+    },
+    {
+      "file": "after-teacher-empty-1280.png",
+      "role": "after-teacher-empty",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "f9630d12fdd784e1eb870c5708566f4a6740f3fe6668e488254e3a59d7175b2f",
+      "hostVerified": true,
+      "description": "Turn 1 (GATE-STAB-11-04): Teacher Three at 1280x900 after Student join/submit/replace & Teacher upload/Publish/grade -> clean No notifications yet. before & after F5, 0 unread pill, 0 mock bell, AccountMenu 2 items, Sidebar 4 items mouse & keyboard"
+    },
+    {
+      "file": "after-s1-loading-state.png",
+      "role": "after-loading-state",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "2de716c37c9c09d6f7f41ab281d0019d7dd0454e9bbfbcbd4c919726ca7c4a04",
+      "hostVerified": true,
+      "description": "Turn 2 (GATE-STAB-11-05): 6000ms delayed GET /notifications -> visible Loading notifications... (role=status), 0 'No notifications yet.', 0 role=alert"
+    },
+    {
+      "file": "after-s1-list-error-500.png",
+      "role": "after-list-error-500",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "61bfae8b7779622da12100d42acab7c7166b9151ede45f410c081c9c11e3f5bd",
+      "hostVerified": true,
+      "description": "Turn 3 (GATE-STAB-11-05): HTTP 500 on GET /notifications -> pure English role=alert 'Unable to load notifications. Please try again.' + Retry button, 0 fake Empty, 0 mock cards; resolved list had 0 <div> & 0 <h2> inside button"
+    },
+    {
+      "file": "after-s1-patch-read-error.png",
+      "role": "after-patch-read-error",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "sha256": "19af43086d670aabd4b65ee86b22ba8ec733adc6a732243e70ee500a46fe3eb9",
+      "hostVerified": true,
+      "description": "Turn 4 (GATE-STAB-11-05): Keyboard Tab+Enter Retry recovered 4 real cards -> clicking Architecture Slides hit injected PATCH /read 500 -> stayed Unread (4 unread), pure English error banner + Retry & Dismiss"
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "role": "after-tablet-768",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "sha256": "41ff0745152ba6f00aac672765b0ca683664423f1e1478e9f6062d1f46f2026d",
+      "hostVerified": true,
+      "description": "Turn 5 (GATE-STAB-11-05 & NFR-03): Clicking Retry succeeded (PATCH 200 + GET /target 200 -> /classes/1/documents?documentId=1) -> returned 3 unread (Architecture Slides Read) -> Tablet 768x950 rightEdge=720.00px <= 768px"
+    },
+    {
+      "file": "after-teacher-race-empty.png",
+      "role": "after-teacher-race-empty",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "sha256": "8c907c0f365242f9b5400eacfb3245e6f448904ae8fcfaa9f16ec64682ef05d4",
+      "hostVerified": true,
+      "description": "Turn 6 (GATE-STAB-11-05): 3000ms delayed S1 GET /notifications aborted on immediate Sign out (api_aborted) -> login Teacher + 3500ms wait -> clean Teacher Empty, 0 leak/flash of S1"
+    }
+  ]
+}

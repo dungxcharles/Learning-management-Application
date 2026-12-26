@@ -1,0 +1,28 @@
+{
+  "createdAt": "2026-12-23T16:32:55+07:00",
+  "step": "STAB-11.03",
+  "run": "run-01",
+  "gates": [
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "tcs": [
+    "TC-STAB-NOTI-11",
+    "TC-STAB-NOTI-13",
+    "TC-STAB-NAV-01 (Notifications)",
+    "NFR-STAB-01/04"
+  ],
+  "automatedChecks": [
+    "All 7 frontend test scripts (including expanded notificationData.test.js for Error vs Empty, Teacher 200 empty, mid-loading/error account switch)",
+    "npm run build production bundle clean (0 new dependencies, 0 hex colors, 0 NotificationBell/markAllRead/mock imports)"
+  ],
+  "liveBrowserChecks": [
+    "BEFORE: baseline c8d9a89 static audit + real browser capture on /notifications",
+    "GATE-STAB-11-04: Teacher after Student join/submit/replace & Teacher upload/Publish/grade -> sidebar 4 items (mouse + keyboard Tab+Enter), AccountMenu 2 items (no mock bell), /notifications 200 empty before & after F5, DB 0 Teacher rows",
+    "GATE-STAB-11-05 (Loading): 2500ms delayed GET /notifications -> Loading notifications... (no Empty/Error) -> resolves to real S1 list",
+    "GATE-STAB-11-05 (List Error + Keyboard Retry): HTTP 500 on GET /notifications -> role=alert Error + Retry (NO 'No notifications yet.', NO mock fallback) -> clear fault -> keyboard Tab+Enter Retry -> real S1 list restored",
+    "GATE-STAB-11-05 (PATCH /read Error + Retry): HTTP 500 on PATCH /read -> S1 clicks Unread item -> stays Unread, unreadCount unchanged, alert banner + Retry -> clear fault -> click Retry -> PATCH 200 + GET /target 200 opens target",
+    "GATE-STAB-11-05 (Slow/Error Account Switch): 3000ms delayed S1 -> Sign out immediately (api_aborted) -> login Teacher -> clean Empty, 0 S1 leak",
+    "Responsive desktop 1280px & tablet 768px, 100% English UI, 0 uncaught console/page errors, secretScan=PASS"
+  ]
+}

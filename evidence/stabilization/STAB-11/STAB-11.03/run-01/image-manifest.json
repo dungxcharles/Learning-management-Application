@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-12-23T16:48:08+07:00",
+  "step": "STAB-11.03",
+  "run": "run-01",
+  "images": [
+    {
+      "file": "before-c8d9a89-notifications.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "aec106227b106f441a3302645614147c9348e274bfbda2587d4bcd9c6cf1512f",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-teacher-empty-1280.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "f9630d12fdd784e1eb870c5708566f4a6740f3fe6668e488254e3a59d7175b2f",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-loading-state.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "2de716c37c9c09d6f7f41ab281d0019d7dd0454e9bbfbcbd4c919726ca7c4a04",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-list-error-500.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "61bfae8b7779622da12100d42acab7c7166b9151ede45f410c081c9c11e3f5bd",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-patch-read-error.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "19af43086d670aabd4b65ee86b22ba8ec733adc6a732243e70ee500a46fe3eb9",
+      "dimensions": [
+        1024,
+        602
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-s1-tablet-768.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "41ff0745152ba6f00aac672765b0ca683664423f1e1478e9f6062d1f46f2026d",
+      "dimensions": [
+        828,
+        1024
+      ],
+      "embeddedInDocxExactMatch": true
+    },
+    {
+      "file": "after-teacher-race-empty.png",
+      "sourceNote": "Real browser UI screenshot host-verified via BROWSER_HOST_FACTS on http://127.0.0.1:15197",
+      "sha256": "8c907c0f365242f9b5400eacfb3245e6f448904ae8fcfaa9f16ec64682ef05d4",
+      "dimensions": [
+        1024,
+        720
+      ],
+      "embeddedInDocxExactMatch": true
+    }
+  ]
+}

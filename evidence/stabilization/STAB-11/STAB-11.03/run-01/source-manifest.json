@@ -1,0 +1,61 @@
+{
+  "generatedAt": "2026-12-23T16:44:26+07:00",
+  "step": "STAB-11.03",
+  "gates": [
+    "GATE-STAB-11-04",
+    "GATE-STAB-11-05"
+  ],
+  "branch": "codex/stab09-complete",
+  "baseHead": "c8d9a89",
+  "backendDiffFromA060f32Empty": true,
+  "packageDependenciesUnchanged": true,
+  "notificationBellDeleted": true,
+  "zeroMockBellOrMarkAllReadRefs": true,
+  "zeroHexColorsInNotificationsCss": true,
+  "zeroDivOrH2InsideCardButton": true,
+  "priorStab1101And1102Unchanged": true,
+  "secretScan": "PASS",
+  "secretScanFilesChecked": [
+    "logs/stab11-03/backend-18101.out.log",
+    "logs/stab11-03/backend-18101.err.log",
+    "logs/stab11-03/before-preview-requests.log",
+    "logs/stab11-03/after-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/after-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/api-db-readback.json",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/before-audit.json",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/before-environment.json",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/before-preview-requests.log",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/browser-verification.json",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/frontend-tests-build.txt",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/frontend-tests-summary.json",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/source-diff.patch",
+    "evidence/stabilization/STAB-11/STAB-11.03/run-01/test-plan.json"
+  ],
+  "deletedFiles": [
+    "frontend/src/components/NotificationBell.jsx"
+  ],
+  "modifiedFiles": [
+    {
+      "path": "frontend/src/constants/strings.js",
+      "sha256": "b331b95e53d5b842922817c34d2bf9305a9c14a47cafdd6f8afb5b76c95ef7a6"
+    },
+    {
+      "path": "frontend/src/pages/NotificationsPage.jsx",
+      "sha256": "04c0243f9d8a2989dc175901a4280b41f1baa839242d22f86fb6bdc42a5607d1"
+    },
+    {
+      "path": "frontend/src/styles/notifications.css",
+      "sha256": "45b4e1678859f55e96f1b0430f4e1b624e00c431e96e1a6e8f5f9eff937752c1"
+    },
+    {
+      "path": "frontend/test/notificationData.test.js",
+      "sha256": "87d0b94824e08f8ae0bfa12e1a13e6aea695c365139c136cbf6af58d87c5fdaa"
+    }
+  ],
+  "productionBundle": {
+    "jsFile": "index-0g75rlNC.js",
+    "jsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+    "cssFile": "index-Ct70UvH4.css",
+    "cssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+  }
+}

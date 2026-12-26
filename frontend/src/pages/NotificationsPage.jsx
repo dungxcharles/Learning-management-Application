@@ -358,7 +358,7 @@ export default function NotificationsPage() {
                     disabled={openingId !== null}
                     onClick={() => handleOpenNotification(item)}
                   >
-                    <div className="notification-leading">
+                    <span className="notification-leading">
                       <span
                         className={`notification-dot ${item.read ? '' : 'notification-dot--unread'}`}
                         aria-hidden="true"
@@ -366,11 +366,11 @@ export default function NotificationsPage() {
                       <span className="notification-icon-wrap" aria-hidden="true">
                         <AssetImage slot={item.asset} width={20} height={20} alt="" />
                       </span>
-                    </div>
+                    </span>
 
-                    <div className="notification-body">
-                      <div className="notification-top-row">
-                        <div className="notification-badges">
+                    <span className="notification-body">
+                      <span className="notification-top-row">
+                        <span className="notification-badges">
                           <span className={`notification-type-badge notification-type-badge--${item.variant}`}>
                             {item.badge}
                           </span>
@@ -379,17 +379,17 @@ export default function NotificationsPage() {
                           >
                             {item.read ? 'Read' : 'Unread'}
                           </span>
-                        </div>
+                        </span>
                         <time className="notification-time" dateTime={item.occurredAt}>
                           {formatDateTimeGmt7(item.occurredAt)} GMT+7
                         </time>
-                      </div>
+                      </span>
 
-                      <h2 className={`notification-title ${item.unavailable ? 'notification-title--unavailable' : ''}`}>
+                      <span className={`notification-title ${item.unavailable ? 'notification-title--unavailable' : ''}`}>
                         {item.title}
-                      </h2>
+                      </span>
 
-                      <div className="notification-meta-row">
+                      <span className="notification-meta-row">
                         <span className="notification-summary">{item.summary}</span>
                         {item.className && (
                           <span className="notification-class-name">Class: {item.className}</span>
@@ -400,8 +400,8 @@ export default function NotificationsPage() {
                         <span className="notification-action-cue" aria-hidden="true">
                           {isOpening ? 'Opening...' : item.unavailable ? 'Unavailable' : 'Open'}
                         </span>
-                      </div>
-                    </div>
+                      </span>
+                    </span>
                   </button>
                 </li>
               )
@@ -413,9 +413,19 @@ export default function NotificationsPage() {
               {loadMoreError && (
                 <div className="notifications-error" role="alert">
                   <p>{loadMoreError}</p>
+                  {nextCursor && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      disabled={loadingMore}
+                      onClick={handleLoadMore}
+                    >
+                      {loadingMore ? 'Loading more...' : 'Retry'}
+                    </button>
+                  )}
                 </div>
               )}
-              {nextCursor && (
+              {nextCursor && !loadMoreError && (
                 <button
                   type="button"
                   className="btn btn-secondary"
