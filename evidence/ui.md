@@ -510,3 +510,23 @@ run-02 Word4/4trang đã kiểm/gửi;5/5 kiểm,Teacher cold4/warm3 vàStudent 
 Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
 
 Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.
+
+---
+
+### 2026-12-27 20:16 (UTC+07:00) — LP-02.04 (ProgressTab nối endpoint Assignment hợp nhất `GET /classes/{classId}/progress?type=assignment&id=...`)
+- **Nhánh:** `feat/remaining` (nền `main` `1c5194f` + Wave 0; chưa commit/push/merge).
+- **Đã làm:**
+  - `frontend/src/services/progressService.js`: thay `readAssignment` + `listTeacherSubmissions` bằng `readAssignmentProgress` gọi `GET /classes/{classId}/progress?type=assignment&id={assignmentId}`.
+  - `frontend/src/services/quizProgress.js`: định tuyến `itemType === 'assignment'` sang `readAssignmentProgress`, kiểm phạm vi `classId`/`id`/`type`, giữ nguyên luồng Quiz `LP-01`.
+  - `frontend/src/services/assignmentProgress.js`: ánh xạ payload hợp nhất `{ item, serverTime, students }` với đủ 4 trạng thái + `PROCESSING`/`onTimeProcessing`, giữ điểm `0` khác `null`, bảo toàn `feedback`, `gradedAt`, `submittedAt`.
+  - `frontend/src/components/class/ProgressTab.jsx`: hiển thị badge `Processing` kèm thông báo tiếng Anh `STRINGS.assignments.gradingProcessing` khi `onTimeProcessing`/`PROCESSING`, wrap cột Feedback (`overflowWrap: 'anywhere'`), giữ `GMT+7` và `0.00` khác `—`, không dùng icon library, 100% tiếng Anh.
+  - `frontend/package.json`: bổ sung `"test:all": "node --test test/*.test.js"` (0 dependency mới).
+  - `frontend/test/assignmentProgress.test.js` & `frontend/test/quizProgress.test.js`: kiểm mapping endpoint mới, `PROCESSING`, `0` vs `null`, sửa điểm `8 → 0`, giữ kiểm `GMT+7` ở 3 múi giờ `TZ` và hồi quy `LP-01`.
+- **Phép kiểm và kết quả:**
+  - `npm run test:progress`: **7/7 PASS** ([frontend-progress.txt](test-logs/sprint-3-lp-02/frontend-progress.txt)).
+  - `npm run test:all`: **108/108 PASS** ([frontend-test-all.txt](test-logs/sprint-3-lp-02/frontend-test-all.txt)).
+  - `npm run build`: **PASS** (`index-DyHBOTVX.js`, [frontend-build.txt](test-logs/sprint-3-lp-02/frontend-build.txt)).
+  - Trình duyệt thật (`TC-LP-02-01` trên production build `http://127.0.0.1:15199`, `0` console error / `0` pageerror): Đạt đủ hồi quy Quiz `LP-01`, trước hạn (`Not Submitted` / `Submitted` GMT+7 / `Processing` thật + thông báo), chuyển `Processing → Submitted` sau commit, sau hạn (`Missing` / `Submitted` / `Graded`, loại học sinh vào sau hạn `+1µs`), sửa điểm `8.00 → 0.00` + Feedback phản ánh ngay và bền sau `F5`; kiểm bố cục `1280×900` (`1265.25px <= 1280px`) & `768×900` (`753px <= 768px`, bảng cuộn trong `.table-card`, 0 tràn ngang). Ảnh host-verified: [01-before-deadline-processing-1280.png](test-logs/sprint-3-lp-02/01-before-deadline-processing-1280.png), [02-after-deadline-regrade-zero-f5-1280.png](test-logs/sprint-3-lp-02/02-after-deadline-regrade-zero-f5-1280.png), [03-after-deadline-regrade-zero-768.png](test-logs/sprint-3-lp-02/03-after-deadline-regrade-zero-768.png). Log proxy: [proxy-requests.log](test-logs/sprint-3-lp-02/proxy-requests.log).
+- **Chưa làm hoặc chưa chạy:** `LP-03` & `LP-04` (`stats` tính từ server), Wave 2/3 (`PB-01..06`) — ngoài phạm vi `LP-02`.
+- **Điều kiện để tiếp tục / Next action:** Chờ Supervisor review `LP-02` (`GATE-LP-02-01`, `GATE-LP-02-02`, `AC-LP-02`) trước khi triển khai `LP-03`.
+- **Bảng tra:** Đã cập nhật `ProgressTab.jsx`, `services/quizProgress.js`, `services/progressService.js`, `services/assignmentProgress.js` trong [docs/ui-index.md](../docs/ui-index.md).

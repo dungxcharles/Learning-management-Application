@@ -6,6 +6,7 @@
 |---|---|---|
 | Chuẩn bị | Thống nhất cách giao việc, review và bàn giao cho AI | [Cách làm việc với AI](plans/ai-workflow.md) |
 | Đợt ổn định STAB · 07/12/2026 | 7 chặng, STAB-00..12; mỗi task đủ test Đạt mới được qua, gặp chặn phải dừng hỏi | [Plan STAB](plans/stabilization/README.md) · [Spec bổ sung](docs/stabilization/spec.md) · [Test từng task](docs/tests/stabilization/README.md) |
+| Đợt Phần B & Tiền quyết · 27/12/2026 | Wave 1 (`LP-02..04`) → Wave 2 (Sidebar 7 mục, `B07/B09/B10`, Polish) → Wave 3 (`V002` gọn: `G08`, Notifications mở rộng, `G07/G06/G11/G02`) | [Plan Phần B](plans/part-b/README.md) · [Spec Phần B](docs/part-b/spec.md) · [Test Phần B](docs/tests/part-b/README.md) |
 | Sprint 1 · Tuần 10–11 | Đăng nhập, tạo hoặc tham gia lớp, đăng và tải tài liệu | [Sprint 1](plans/sprint-1/README.md) |
 | Sprint 2 · Tuần 12–13 | Giao Quiz/Assignment, chấm tự động Quiz và nhận file bài nộp | [Sprint 2](plans/sprint-2/README.md) |
 | Sprint 3 · Tuần 14–15 | Chấm Assignment, xem tiến độ và nghiệm thu MVP | [Sprint 3](plans/sprint-3/README.md) |

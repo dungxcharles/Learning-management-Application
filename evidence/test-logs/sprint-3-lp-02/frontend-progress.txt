@@ -1,0 +1,17 @@
+npm notice run learnclass-frontend@0.1.0 test:progress
+npm notice run node --test test/assignmentProgress.test.js test/quizProgress.test.js
+✔ LP-02 maps all four Assignment statuses plus on-time PROCESSING and keeps 0 distinct from null (1.404448ms)
+✔ the current grade replaces the old result in the roster and statistics (0.208391ms)
+✔ submitted without a grade counts as complete but not as a score, and empty roster yields dashes (0.126804ms)
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries (0.534701ms)
+✔ LP-01 displays server states and keeps submitted zero distinct from an absent score (1.05785ms)
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector (0.681855ms)
+✔ LP-02 routes Assignment progress through the unified endpoint, checks scope, and propagates auth errors (0.413507ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.464168

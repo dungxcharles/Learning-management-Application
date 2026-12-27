@@ -180,6 +180,8 @@ export default function ProgressTab({ classId }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 'var(--space-3)',
             marginBottom: 'var(--space-6)',
             padding: 'var(--space-4) var(--space-6)',
           }}
@@ -317,7 +319,7 @@ export default function ProgressTab({ classId }) {
               </thead>
               <tbody>
                 {studentList.map((row) => (
-                  <tr key={row.username}>
+                  <tr key={row.studentId ?? row.username}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                         <div
@@ -332,6 +334,7 @@ export default function ProgressTab({ classId }) {
                             justifyContent: 'center',
                             fontSize: '12px',
                             fontWeight: 700,
+                            flexShrink: 0,
                           }}
                         >
                           {getStudentInitials(row.displayName)}
@@ -344,12 +347,21 @@ export default function ProgressTab({ classId }) {
                     </td>
                     <td>
                       <StatusBadge status={row.status.replace('_', ' ')} />
+                      {isAssignment && (row.onTimeProcessing || row.rawStatus === 'PROCESSING') && (
+                        <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
+                          {STRINGS.assignments.gradingProcessing}
+                        </div>
+                      )}
                     </td>
                     <td style={{ fontWeight: 700, color: row.numericScore !== null && row.numericScore !== undefined ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
                       {row.numericScore !== null && row.numericScore !== undefined ? row.numericScore.toFixed(2) : '—'}
                     </td>
-                    {isAssignment && <td>{row.feedback || '—'}</td>}
-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                    {isAssignment && (
+                      <td style={{ maxWidth: '280px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                        {row.feedback || '—'}
+                      </td>
+                    )}
+                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px', whiteSpace: 'nowrap' }}>
                       {formatDateTimeGmt7(row.submittedAt)}
                     </td>
                   </tr>

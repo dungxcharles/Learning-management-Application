@@ -248,3 +248,45 @@ Toàn bộ schema 14 bảng (`schema.sql` và `V001__stabilization_publish_notif
 - **Kiểm 2 đường trên DB UTF-8 `LOCALE 'C'` riêng (`learnclass-stab10-05-pg`, `127.0.0.1:15441`) — 8/8 Đạt (`TC-STAB-DATA-02`):** Đường 1 (`learnclass_stab10_05_fresh` từ `schema.sql`) và Đường 2 (`learnclass_stab10_05_legacy` từ 11 bảng gốc commit `de88a1c` kèm dữ liệu & file legacy thật, nâng cấp một lần qua `V001` bằng `psql -X -v ON_ERROR_STOP=1 --single-transaction`) đạt **100% tương đồng cấu trúc** (14 bảng, toàn bộ cột/kiểu/null/default, 54 constraint, 35 index, 2 trigger `guard_notification_state_row`/`guard_notification_state_truncate`, hàm `protect_notification_state` sau chuẩn hóa CRLF→LF theo quy tắc đã duyệt ở STAB-06.03). Dữ liệu & SHA-256 file legacy bảo toàn 100%, `published_at = NULL` (0 backfill), `submission.grade_revision = 0`, `notification_state = (1, NULL)`, `0` event/notification.
 - **Hibernate `ddl-auto=validate` & regrade bài cũ sau cutoff:** JAR STAB-10 khởi động sạch với `ddl-auto=validate` (14/14 JPA repository hợp lệ, 0 lỗi schema) trên cả hai DB; đọc API legacy `200` (`publishedAt = null`, notifications rỗng); sau khi bật cutoff một lần trên `learnclass_stab10_05_legacy` và sửa điểm submission legacy `7.50 → 8.50`, DB và API ghi nhận đúng `grade_revision = 1` và 1 event `ASSIGNMENT_GRADE_UPDATED` (`scoreBefore = 7.50`, `scoreAfter = 8.50`, không tạo giả `ASSIGNMENT_GRADED`).
 - **Hồi quy & ranh giới bàn giao:** `mvn -B -o clean verify` **348/348 Đạt** (58 suite, 0 fail/error/skip, `HHH90003004=false`), live API bàn giao **8/8 Đạt**, `secretScan=PASS`; khóa `FOR SHARE`, thứ tự khóa `class → resource → submission/membership`, `clock_timestamp()` UTC microsecond và trigger write-once (`ERRCODE 23514` sống qua restart JVM + Docker PostgreSQL ở `STAB-10.04`) đã chứng minh runtime. **DB ứng dụng/người dùng chưa tự migrate và chưa bật cutoff**; `AC-NOTI-01..06` và kiểm thử giao diện/trình duyệt `NOTI-09/10/11/13` thuộc `STAB-11`/`STAB-12`.
+
+---
+
+## PART-B — Thiết kế ERD & Migration `V002` gọn (Wave 0 — 27/12/2026)
+
+Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-04`) và [docs/api.md §PART-B](api.md). **Tại Wave 0 đây là thiết kế đã chốt phạm vi, chưa sửa `schema.sql` hay tạo file SQL migration.** Thực thi ở task **`PB-03`** (Wave 3A) trước khi code `G08` và `Notifications mở rộng`.
+
+Target sau `V002`: **15 bảng** = 14 bảng hiện hành (`V001`) + 1 bảng mới `user_hidden_class` + mở rộng `CHECK` constraint trên `notification_event`. **Không** thay đổi bất kỳ PK/FK/dữ liệu cũ nào và **không** thêm bảng cho `G09` hay nhiều file `G12` (để sau ở `V003`).
+
+### 1. Bảng mới thứ 15: `user_hidden_class` (`G08`)
+
+| Cột | Kiểu & Ràng buộc | Ghi chú |
+|---|---|---|
+| `user_id` | `BIGINT NOT NULL REFERENCES users(id)` | Người dùng ẩn lớp (Teacher hoặc Student) |
+| `class_id` | `BIGINT NOT NULL REFERENCES classes(id) ON DELETE CASCADE` | Lớp được ẩn; `ON DELETE CASCADE` đảm bảo không cản `CL-05` xóa lớp rỗng |
+| `hidden_at` | `TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()` | Thời điểm ẩn theo giờ DB server UTC |
+| **PK** | `PRIMARY KEY (user_id, class_id)` | Mỗi người dùng ẩn 1 lớp tối đa 1 dòng (idempotent) |
+
+Index hỗ trợ: `idx_user_hidden_class_class_id ON user_hidden_class(class_id)` (hỗ trợ xóa lớp nhanh); khóa chính `(user_id, class_id)` phục vụ trực tiếp truy vấn danh sách lớp theo `user_id`.
+
+```mermaid
+erDiagram
+    users ||--o{ user_hidden_class : "hides"
+    classes ||--o{ user_hidden_class : "hidden_by"
+    user_hidden_class {
+        bigint user_id PK,FK
+        bigint class_id PK,FK
+        timestamptz hidden_at
+    }
+```
+
+### 2. Mở rộng `CHECK` constraint của `notification_event` (`Notifications mở rộng`)
+
+Không thêm cột mới vào `notification_event` hay `notification`. Migration `V002__part_b_hide_and_notifications.sql` chỉ `DROP CONSTRAINT` + `ADD CONSTRAINT` trên bảng `notification_event` để bổ sung 2 nhánh hợp lệ cho Teacher bên cạnh 5 nhánh Student hiện có:
+- `type = 'ASSIGNMENT_SUBMITTED'` ↔ `source_type = 'SUBMISSION' AND event_family = 'SUBMITTED' AND source_version = 1 AND target_type = 'ASSIGNMENT' AND score_before IS NULL AND score_after IS NULL`
+- `type = 'CLASS_MEMBER_JOINED'` ↔ `source_type = 'CLASS_MEMBER' AND event_family = 'JOINED' AND source_version = 1 AND target_type = 'CLASS' AND score_before IS NULL AND score_after IS NULL`
+
+### 3. Quy tắc kiểm migration `V002` (bắt buộc ở `PB-03`)
+
+- Tệp migration: `backend/src/main/resources/db/migration/V002__part_b_hide_and_notifications.sql` (chạy `--single-transaction -v ON_ERROR_STOP=1`, có kiểm tra điều kiện tiên quyết đã có 14 bảng `V001`) + đồng bộ `backend/src/main/resources/schema.sql` thành 15 bảng.
+- Kiểm 2 đường trên DB UTF-8 riêng: (1) DB mới sạch từ `schema.sql` vs (2) DB 14 bảng `V001` có dữ liệu thật & `notification_state.activated_at` đã bật → nâng cấp qua `V002`.
+- Kết quả bắt buộc: cấu trúc 15 bảng/constraint/index/trigger khớp 100%, Hibernate `ddl-auto=validate` sạch, bảo toàn 100% hàng dữ liệu cũ, `notification_state.activated_at` không đổi tới microsecond và **0** thông báo backfill.

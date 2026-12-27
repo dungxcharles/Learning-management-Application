@@ -47,11 +47,11 @@ export function createProgressReader(source) {
         return buildQuizProgress(response)
       }
       if (itemType === 'assignment') {
-        const [assignment, rows] = await Promise.all([
-          source.readAssignment(itemId), source.listTeacherSubmissions(itemId),
-        ])
-        if (String(assignment.classId) !== String(classId) || assignment.status !== 'PUBLISHED') throw notFound()
-        return buildAssignmentProgress({ id: assignment.id, title: assignment.title, type: 'assignment', deadline: assignment.deadline }, rows)
+        const response = await source.readAssignmentProgress(classId, itemId)
+        if (!response?.item || response.item.type !== 'assignment'
+          || String(response.item.classId) !== String(classId)
+          || String(response.item.id) !== String(itemId)) throw notFound()
+        return buildAssignmentProgress(response)
       }
       throw notFound()
     },
