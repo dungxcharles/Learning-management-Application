@@ -1,0 +1,39 @@
+{
+  "step": "STAB-12.04",
+  "gate": "GATE-STAB-12-04",
+  "excludedPartBItems": [
+    {
+      "id": "AC-STAB-07 / B07",
+      "feature": "Global Documents page (/documents)",
+      "inSidebarLayout": false,
+      "redirectInRoutesToClasses": true,
+      "claimedFixedInResults": false,
+      "status": "Rút khỏi đợt (chỉ redirect qua auth guard về /classes)"
+    },
+    {
+      "id": "AC-STAB-09 / B09",
+      "feature": "Home dashboard page (/home)",
+      "inSidebarLayout": false,
+      "redirectInRoutesToClasses": true,
+      "claimedFixedInResults": false,
+      "status": "Rút khỏi đợt (chỉ redirect qua auth guard về /classes)"
+    },
+    {
+      "id": "AC-STAB-10 / B10",
+      "feature": "Global Results page (/results)",
+      "inSidebarLayout": false,
+      "redirectInRoutesToClasses": true,
+      "claimedFixedInResults": false,
+      "status": "Rút khỏi đợt (chỉ redirect qua auth guard về /classes)"
+    }
+  ],
+  "notificationBellMockDeleted": true,
+  "resultsExplicitlyExcludesB07B09B10": true,
+  "outOfScopeClaimsAbsent": {
+    "LP_notClaimed": true,
+    "loadPerformanceQA_notClaimed": true,
+    "REL_notClaimed": true,
+    "backlogG_notClaimed": true
+  },
+  "status": "Đạt"
+}

@@ -1,0 +1,17 @@
+{
+  "command": "cmd /c \"mvn -B -o clean verify\"",
+  "jdk": "JDK 17 (offline)",
+  "suiteDb": "127.0.0.1:15443/learnclass_stab12_02_suite",
+  "exitCode": 0,
+  "buildSuccess": true,
+  "cleanCompileMainSources": 132,
+  "nothingToCompile": false,
+  "jpaRepositoryInterfacesValidated": 14,
+  "hhh90003004": false,
+  "suiteClassesCount": 58,
+  "testsRun": 348,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "status": "Đạt"
+}

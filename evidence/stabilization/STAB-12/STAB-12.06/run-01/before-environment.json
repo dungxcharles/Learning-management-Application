@@ -1,0 +1,19 @@
+{
+  "capturedAt": "2026-12-27T14:00:00+07:00",
+  "step": "STAB-12.06",
+  "gate": "GATE-STAB-12-06",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "readmeSha256Before": "feb512531452b494745e3efafe14e09c2eb788ccbf3c56949f8b6bc9f9565a63",
+  "agentsSha256Before": "74f1b789e2e393d4545bd9963ad2ac01bcd62ec084b9f5c557cd81c5bf47c290",
+  "readmeHasV001Before": false,
+  "agentsHasActivatedAtBefore": false,
+  "gitStatusShortBefore": [
+    "## codex/stab09-complete...origin/codex/stab09-complete [ahead 4]",
+    " M CURRENT.md",
+    " M docs/tests/stabilization/results.md",
+    " M evidence/stabilization.md",
+    "?? evidence/stabilization/STAB-12/"
+  ],
+  "businessCodeDiff": ""
+}

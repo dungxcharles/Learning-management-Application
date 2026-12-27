@@ -1,0 +1,153 @@
+{
+  "step": "STAB-12.03",
+  "gate": "GATE-STAB-12-03",
+  "origin": "http://127.0.0.1:15198",
+  "measurementMethod": "Host-verified Chromium boundingBox(html/body), maxRight across main *, overflowEls=[], and mouse.wheel(500, 0) bodyBoxAfterWheel.x === 0",
+  "viewports": {
+    "1920x1080": [
+      {
+        "role": "Teacher",
+        "screen": "/classes (150-char names)",
+        "innerWidth": 1920,
+        "maxRight": 1656.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/classes/2/documents (1-row 3-dot menu)",
+        "innerWidth": 1920,
+        "maxRight": 1656.0,
+        "menuBox": "x=1487.33..1627.33, y=404.33..555.67 (4/4 items visible)",
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/classes/1/stream",
+        "innerWidth": 1920,
+        "maxRight": 1648.33,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/quizzes & /assignments",
+        "innerWidth": 1920,
+        "maxRight": 1656.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/notifications (empty)",
+        "innerWidth": 1920,
+        "maxRight": 1656.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/classes/1/assignments -> Submissions (112-char filename)",
+        "innerWidth": 1920,
+        "maxRight": 1656.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      }
+    ],
+    "1105x900": [
+      {
+        "role": "Teacher",
+        "screen": "/classes (150-char names)",
+        "innerWidth": 1105,
+        "maxRight": 1081.33,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/classes/2/documents (1-row 3-dot menu)",
+        "innerWidth": 1105,
+        "maxRight": 1081.33,
+        "menuBox": "x=912.67..1052.67, y=404.33..555.67 (4/4 items visible)",
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/classes/1/stream",
+        "innerWidth": 1105,
+        "maxRight": 1066.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/quizzes & /assignments & /profile",
+        "innerWidth": 1105,
+        "maxRight": 1081.33,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Student S1",
+        "screen": "/classes, /quizzes, /assignments",
+        "innerWidth": 1105,
+        "maxRight": 1081.33,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Student S1",
+        "screen": "/classes/1/stream & /notifications",
+        "innerWidth": 1105,
+        "maxRight": 1066.0,
+        "horizontalWheelX": 0,
+        "overflow": false
+      }
+    ],
+    "768x900": [
+      {
+        "role": "Student S1",
+        "screen": "/notifications",
+        "innerWidth": 768,
+        "maxRight": 752.67,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Student S1",
+        "screen": "/classes, /quizzes, /assignments",
+        "innerWidth": 768,
+        "maxRight": 752.67,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Student S1",
+        "screen": "/classes/1/stream",
+        "innerWidth": 768,
+        "maxRight": 752.67,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Student S2",
+        "screen": "/notifications (403 banner + masked cards)",
+        "innerWidth": 768,
+        "maxRight": 752.67,
+        "horizontalWheelX": 0,
+        "overflow": false
+      },
+      {
+        "role": "Teacher",
+        "screen": "/notifications (post-race clean empty)",
+        "innerWidth": 768,
+        "maxRight": 752.67,
+        "horizontalWheelX": 0,
+        "overflow": false
+      }
+    ]
+  },
+  "allViewportsZeroHorizontalOverflow": true
+}

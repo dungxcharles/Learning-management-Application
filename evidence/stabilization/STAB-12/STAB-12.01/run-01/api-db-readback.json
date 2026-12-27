@@ -1,0 +1,87 @@
+{
+  "capturedAt": "2026-12-26T23:19:00+07:00",
+  "headCommit": "c1f07e1",
+  "liveDb": "127.0.0.1:15443/learnclass_stab12_01_live",
+  "isolatedPortsStopped": {
+    "backend18102Listening": false,
+    "preview15198Listening": false
+  },
+  "userServicesUntouched": {
+    "postgres5432": true,
+    "postgres5433": true,
+    "backend8080": true,
+    "frontend5173": false
+  },
+  "verifiedApiChecks": {
+    "auth01WrongPw401AuthInvalid": true,
+    "auth02UnknownUser401AuthInvalid": true,
+    "auth05DupExactAndCase400": true,
+    "ui02EditDocPreservedPdfSha256": true,
+    "ui03EditAsgPreservedDeadlineUs": true,
+    "ui06Long150CharClassesCreated": true,
+    "ui07Long112CharFilenameDownloaded": true,
+    "ui08PreDeadlineLockAndBadScores400AndWrongRoles403": true,
+    "ui09StaleFileVersion409": true,
+    "noti05TwoIndependentSameFilenameDocs": true,
+    "noti05ConcurrentPublishCodes": [
+      200,
+      409
+    ],
+    "noti06Trigger23514BlocksResetAndDelete": true,
+    "noti12Unauth401AndCrossAccount403": true,
+    "countsAfterSetup": {
+      "s1": 8,
+      "s2": 4,
+      "s3": 0,
+      "snew": 2,
+      "teacherA": 0
+    }
+  },
+  "restartPersistence": {
+    "jvmAndPostgresRestarted": true,
+    "activatedAtBefore": "2026-12-26T16:07:20.406865Z",
+    "activatedAtAfter": "2026-12-26T16:07:20.406865Z",
+    "microsecondMatch": true,
+    "s1UnreadAfterRestart": 8,
+    "snewUnreadAfterRestart": 2,
+    "teacherAUnreadAfterRestart": 0,
+    "backfillAfterRestart": 0
+  },
+  "phase3Guards": {
+    "quizAttemptsAfterKeyboardNav": 0,
+    "deletedDocId": 2,
+    "s1DirectDownloadDeletedDocStatus": 404,
+    "s2RemovedFromClassA": true,
+    "s2DirectDownloadDocStatus": 403,
+    "s2DirectQuizStatus": 403,
+    "s0LogoutRevokedJwtNotificationsStatus": 401,
+    "s0LogoutRevokedJwtClassesStatus": 401,
+    "s0PasswordChangeStatus": 200,
+    "s0OldJwtAfterPasswordChangeStatus": 401
+  },
+  "proxyRequestSummary": {
+    "totalLoggedRequests": 115,
+    "patchReadRequests": 4,
+    "target404Requests": 1,
+    "target403Requests": 1,
+    "fault500Requests": 1,
+    "apiAbortedEvents": 0
+  },
+  "dbFinalCounts": {
+    "users": 7,
+    "classes": 4,
+    "documents": 2,
+    "quizzes": 3,
+    "quizAttempts": 0,
+    "assignments": 2,
+    "submissions": 2,
+    "notificationEvents": 8,
+    "notifications": 14,
+    "teacherANotifications": 0,
+    "s1ReadCount": 3,
+    "s1UnreadCount": 5,
+    "s2ReadCount": 1,
+    "s2UnreadCount": 3,
+    "snewUnreadCount": 2
+  }
+}

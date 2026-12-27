@@ -1,0 +1,15 @@
+{
+  "capturedAt": "2026-12-27T13:35:00+07:00",
+  "step": "STAB-12.04",
+  "gate": "GATE-STAB-12-04",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "businessCodeDiff": "",
+  "backendDiffSinceA060f32": "",
+  "priorGatesCompleted": [
+    "GATE-STAB-12-01 (43/43 TC)",
+    "GATE-STAB-12-02 (348 BE + 103 FE + build)",
+    "GATE-STAB-12-03 (11/11 Browser 768/1105/1920)"
+  ],
+  "acStatusBefore": "19/20 AC Đạt (AC-NAV-01 pending final traceability closure in STAB-12.04)"
+}

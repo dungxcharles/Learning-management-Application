@@ -1,0 +1,58 @@
+{
+  "scripts": [
+    {
+      "script": "test:auth",
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:overview",
+      "pass": 7,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:stream",
+      "pass": 12,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:documents",
+      "pass": 9,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:quiz",
+      "pass": 45,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:progress",
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0
+    },
+    {
+      "script": "test:notifications",
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0
+    }
+  ],
+  "totalPass": 103,
+  "totalFail": 0,
+  "totalSkipped": 0,
+  "buildExitCode": 0,
+  "frontendJsFile": "index-0g75rlNC.js",
+  "frontendJsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+  "frontendCssFile": "index-Ct70UvH4.css",
+  "frontendCssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017",
+  "matchesStab1201BundleSha256": true,
+  "gitDiffCheckExitCode": 0,
+  "gitDiffCheckOutput": "",
+  "status": "Đạt"
+}

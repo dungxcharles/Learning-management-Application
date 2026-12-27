@@ -1,0 +1,43 @@
+{
+  "validatedAt": "2026-12-26T23:02:43+07:00",
+  "step": "STAB-12.01",
+  "tcs": [
+    "TC-STAB-DATA-01",
+    "TC-STAB-DATA-02"
+  ],
+  "path1Fresh": {
+    "database": "learnclass_stab12_01_fresh",
+    "tablesCount": 14,
+    "columnsCount": 104,
+    "constraintsCount": 54,
+    "indexesCount": 35,
+    "triggersCount": 2,
+    "functionBodySha256": "95603d6f92c9418e0ef51f275cfcce74d4348b0081df85e04fadb5ff769b90a7",
+    "ddlAutoValidateRepos": 14,
+    "result": "PASS"
+  },
+  "path2LegacyUpgrade": {
+    "database": "learnclass_stab12_01_legacy",
+    "legacyCommit": "de88a1c",
+    "tablesBeforeV001": 11,
+    "tablesAfterV001": 14,
+    "schema100PercentMatchesFresh": true,
+    "legacyQuizPublishedAtNull": true,
+    "legacyAssignmentPublishedAtNull": true,
+    "legacyGradeRevisionBeforeRegrade": 0,
+    "legacyDocSha256Preserved": true,
+    "legacySubSha256Preserved": true,
+    "zeroBackfillOnUpgradeAndActivation": true,
+    "ddlAutoValidateRepos": 14,
+    "activatedAtUtc": "2026-12-26T16:02:42.868897Z",
+    "triggerBlocksResetUpdate": true,
+    "triggerBlocksDelete": true,
+    "postUpgradeRegrade750To850": {
+      "type": "ASSIGNMENT_GRADE_UPDATED",
+      "scoreBefore": 7.5,
+      "scoreAfter": 8.5,
+      "gradeRevisionAfter": 1
+    },
+    "result": "PASS"
+  }
+}

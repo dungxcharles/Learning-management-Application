@@ -1,0 +1,41 @@
+{
+  "capturedAt": "2026-12-26T23:19:00+07:00",
+  "origin": "http://127.0.0.1:15198",
+  "hostVerified": true,
+  "subagentConversationId": "1244d0c7-9a7b-4e1c-875d-d38c3515302f",
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "vietnameseUiErrors": 0,
+  "screenshots": [
+    {
+      "file": "after-auth-nav02-classes-1280.png",
+      "viewport": "1280x900",
+      "scope": "AUTH-01..05, NAV-02, UI-06 (150-char classes)"
+    },
+    {
+      "file": "after-grading-long-filename-1280.png",
+      "viewport": "1280x900",
+      "scope": "UI-07..09 (112-char filename grading layout)"
+    },
+    {
+      "file": "after-s1-noti-flow-1280.png",
+      "viewport": "1280x900",
+      "scope": "NOTI-01..04/06/08/09 (S1 6 unread after mouse+keyboard click & F5)"
+    },
+    {
+      "file": "after-teacher-empty-noti11-1280.png",
+      "viewport": "1280x900",
+      "scope": "NOTI-11 (Teacher Alpha clean empty state, 0 DB rows)"
+    },
+    {
+      "file": "after-noti13-recovered-1280.png",
+      "viewport": "1280x900",
+      "scope": "NOTI-13 (Recovered 5 unread after 500 error & keyboard Retry)"
+    },
+    {
+      "file": "after-tablet-768-classes.png",
+      "viewport": "768x900",
+      "scope": "NFR responsive 768px (0 horizontal overflow)"
+    }
+  ]
+}

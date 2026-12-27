@@ -1,0 +1,10 @@
+{
+  "capturedAt": "2026-12-27T13:33:00+07:00",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "businessCodeDiff": "",
+  "backendDiffSinceA060f32": "",
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "frontendJsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+  "frontendCssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+}

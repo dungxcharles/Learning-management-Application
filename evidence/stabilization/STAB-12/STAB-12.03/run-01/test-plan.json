@@ -1,0 +1,23 @@
+{
+  "step": "STAB-12.03",
+  "gate": "GATE-STAB-12-03",
+  "viewports": [
+    "768x900",
+    "1105x900",
+    "1920x1080"
+  ],
+  "roles": [
+    "Unauthorized / Guest & Cross-Class",
+    "Teacher",
+    "Student"
+  ],
+  "surfaces": [
+    "Auth & Legacy Redirects",
+    "Classes (150-char names)",
+    "Documents (Upload/Edit/3-dot 1-row)",
+    "Assignments & Grading (>=111-char filename, 0 vs null)",
+    "Global Quizzes/Assignments",
+    "Class Stream (Published/Created/Posted)",
+    "Notifications (Click mouse+KB, F5, 404/403, Loading/500+Retry/Empty, Race api_aborted)"
+  ]
+}

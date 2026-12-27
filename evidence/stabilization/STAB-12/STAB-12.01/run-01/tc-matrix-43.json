@@ -1,0 +1,397 @@
+{
+  "step": "STAB-12.01",
+  "gate": "GATE-STAB-12-01",
+  "headCommit": "c1f07e1",
+  "totalTc": 43,
+  "passedTc": 43,
+  "failedTc": 0,
+  "items": [
+    {
+      "id": "TC-STAB-BASE-01",
+      "group": "Nền & cô lập",
+      "surface": "Host + Docker",
+      "expected": "Cô lập DB/cổng/uploads riêng STAB-12; không đụng tài nguyên người dùng",
+      "actual": "learnclass-stab12-pg:15443, 18102/15198 riêng; 5432/5433/8080/5173 nguyên vẹn; fixture *_stab12",
+      "evidence": "before-environment.json, api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-DATA-01",
+      "group": "Dữ liệu & ORM",
+      "surface": "JAR + PG 16",
+      "expected": "ORM ddl-auto=validate khớp schema 14 bảng / 14 JPA repo trên build cuối",
+      "actual": "Khởi động JAR bd90599f... với ddl-auto=validate đạt trên cả fresh & legacy (14 bảng, 0 lỗi)",
+      "evidence": "migration-validation.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-DATA-02",
+      "group": "Migration 2 đường",
+      "surface": "PG 16 + JAR",
+      "expected": "DB sạch schema.sql khớp 100% DB legacy de88a1c nâng cấp V001; bảo toàn dữ liệu/file; trigger 23514",
+      "actual": "14 bảng/cột/constraint/index/trigger/function khớp 100%; PDF SHA-256 giữ nguyên; published_at=NULL; grade_revision=0; regrade 7.50->8.50 tạo rev=1",
+      "evidence": "migration-validation.json, restart-persistence.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-AUTH-01",
+      "group": "Auth",
+      "surface": "Browser + API",
+      "expected": "Sai mật khẩu trả 401 AUTH_INVALID, lỗi tiếng Anh chung, giữ username trên form",
+      "actual": "POST /auth/login -> 401; UI giữ 'teacher_a_stab12' và hiển thị 'Invalid username or password.'",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-AUTH-02",
+      "group": "Auth",
+      "surface": "Browser + API",
+      "expected": "Tài khoản không tồn tại trả 401 cùng thông báo tiếng Anh chung (không lộ tồn tại)",
+      "actual": "no_such_user_stab12 -> 401; UI hiển thị đúng cùng thông báo 'Invalid username or password.'",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-AUTH-03",
+      "group": "Auth",
+      "surface": "Browser + API",
+      "expected": "Đăng nhập hợp lệ chuyển đúng /classes và tải dữ liệu thật",
+      "actual": "teacher_a_stab12 đăng nhập -> /classes hiển thị 3 lớp thật, 0 lỗi console",
+      "evidence": "after-auth-nav02-classes-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-AUTH-04",
+      "group": "Auth",
+      "surface": "Browser + API",
+      "expected": "Truy cập route/API riêng tư khi chưa đăng nhập bị chặn 401 / chuyển /login",
+      "actual": "/home chưa đăng nhập chuyển /login; GET /notifications & JWT revoked trả 401",
+      "evidence": "phase3-guards.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-AUTH-05",
+      "group": "Auth",
+      "surface": "Browser + API",
+      "expected": "Đăng ký trùng username (thường & khác hoa-thường) bị chặn 400 tiếng Anh",
+      "actual": "teacher_a_stab12 & TEACHER_A_STAB12 -> 400; UI hiển thị 'Username is already taken.'",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-01",
+      "group": "UI & Form",
+      "surface": "Browser",
+      "expected": "Form tạo lớp dùng 100% nhãn tiếng Anh rõ ràng",
+      "actual": "Modal Create Class hiển thị 'Class Name *', 'Description', 'Cancel', 'Create Class'",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-02",
+      "group": "UI & Form",
+      "surface": "Browser + API",
+      "expected": "Upload/Edit Document tiếng Anh; sửa metadata không làm mất file cũ",
+      "actual": "Modal Upload/Edit tiếng Anh; PUT metadata giữ nguyên SHA-256 file PDF gốc",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-03",
+      "group": "UI & Form",
+      "surface": "Browser + API",
+      "expected": "Form New/Edit Assignment tiếng Anh, chỉ rõ GMT+7, giữ deadline chính xác",
+      "actual": "Form hiển thị 'Enter the deadline in GMT+7.'; sửa giữ nguyên deadline microsecond",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-04",
+      "group": "UI & Form",
+      "surface": "Browser",
+      "expected": "Menu 3 chấm tài liệu hiện đủ hành động tiếng Anh (Download/Preview/Edit/Delete)",
+      "actual": "Mở 3-dot menu tài liệu thấy đủ 4 mục Download, Preview, Edit, Delete, không vỡ bố cục",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-05",
+      "group": "UI & Form",
+      "surface": "Browser + API",
+      "expected": "Xóa tài liệu hợp lệ hoàn tất và cập nhật UI/API ngay",
+      "actual": "DELETE /documents/2 -> 204; tải lại trực tiếp trả 404",
+      "evidence": "phase3-guards.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-06",
+      "group": "UI & Form",
+      "surface": "Browser",
+      "expected": "Tên lớp dài 150 ký tự (có và không khoảng trắng) không tràn hay che nút",
+      "actual": "Cả 'AAA...(150)' và tên 150 ký tự có dấu cách wrap gọn trên desktop 1280px và tablet 768px",
+      "evidence": "after-auth-nav02-classes-1280.png, after-tablet-768-classes.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-07",
+      "group": "Chấm bài",
+      "surface": "Browser + API",
+      "expected": "Tên file bài nộp dài >=111 ký tự không chồng lấn Score/Feedback/Save",
+      "actual": "File 112 ký tự wrap trong nút Download 168px, 0 chồng lấn Score (9.00)/Feedback/Save Grade",
+      "evidence": "after-grading-long-filename-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-08",
+      "group": "Chấm bài",
+      "surface": "API + Browser",
+      "expected": "Khóa chấm trước hạn (400 GRADING_NOT_OPEN), chặn điểm sai (-1/10.01/7.125 -> 400), sai quyền (403), phải tải file trước chấm",
+      "actual": "Pre-deadline -> 400 GRADING_NOT_OPEN; bad scores -> 400; S1/Teacher B -> 403; UI hiện 'Download the current file before saving a grade.'",
+      "evidence": "api-db-readback.json, after-grading-long-filename-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-UI-09",
+      "group": "Chấm bài",
+      "surface": "API",
+      "expected": "Sai/stale fileVersion khi lưu điểm bị từ chối 409 SUBMISSION_CHANGED",
+      "actual": "PUT /submissions/{id}/grade với fileVersion sai (64 hex) -> 409",
+      "evidence": "api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NAV-01",
+      "group": "Điều hướng",
+      "surface": "Browser",
+      "expected": "Sidebar đúng 4 mục Notifications -> Classes -> Quizzes -> Assignments (chuột & bàn phím)",
+      "actual": "Đủ 4 mục đúng thứ tự, active rõ ràng, Tab+Enter chuyển đúng trang, 0 chuông mock",
+      "evidence": "after-auth-nav02-classes-1280.png, after-teacher-empty-noti11-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NAV-02",
+      "group": "Điều hướng",
+      "surface": "Browser",
+      "expected": "Redirect 3 URL cũ (/home, /documents, /results) qua auth guard về /classes",
+      "actual": "Chưa login -> /login; đã login cả 3 URL chuyển sạch về /classes",
+      "evidence": "after-auth-nav02-classes-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NAV-03",
+      "group": "Điều hướng",
+      "surface": "Browser + API",
+      "expected": "AccountMenu đúng 2 mục (View profile, Sign out); đổi mật khẩu hủy JWT cũ (401)",
+      "actual": "AccountMenu 2 mục; /profile tiếng Anh; PUT password -> 200 & JWT cũ bị từ chối 401",
+      "evidence": "phase3-guards.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NAV-04",
+      "group": "Cô lập phiên",
+      "surface": "Browser + Proxy",
+      "expected": "Đổi tài khoản khi request đang chạy chậm hủy request cũ (api_aborted), 0 rò dữ liệu",
+      "actual": "S1 reload delay 2500ms -> Sign out ngay -> net::ERR_ABORTED; Teacher A chờ 3000ms vẫn 0 rò dữ liệu S1",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-GLOBAL-01",
+      "group": "Global Views",
+      "surface": "Browser",
+      "expected": "Teacher mở /quizzes & /assignments thấy đúng bài của lớp mình và lọc theo lớp",
+      "actual": "/quizzes & /assignments hiện đủ bài Teacher A; filter classId cập nhật URL và lọc chính xác",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-GLOBAL-02",
+      "group": "Global Views",
+      "surface": "Browser",
+      "expected": "Student mở /quizzes & /assignments chỉ thấy bài đã Publish, ẩn Draft, phân biệt 0/10 với chưa chấm",
+      "actual": "S1 thấy Final Quiz 12/Legacy Stream Quiz (ẩn Hidden Draft Quiz); Final Lab 12 hiện 0/10, Legacy Lab 9/10",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-GLOBAL-03",
+      "group": "Global Views",
+      "surface": "Browser",
+      "expected": "Filter lớp với lớp rỗng hiển thị trạng thái rỗng tiếng Anh sạch",
+      "actual": "Lọc classId=3 trên /assignments hiển thị 'No assignments found for this selection.'",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-GLOBAL-04",
+      "group": "Global Views",
+      "surface": "Browser",
+      "expected": "Reload F5 trên trang Global giữ đúng dữ liệu và URL",
+      "actual": "F5 trên /assignments của S1 giữ nguyên điểm 0/10 & 9/10, 0 lỗi console",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-GLOBAL-05",
+      "group": "Global Views",
+      "surface": "Browser",
+      "expected": "Trạng thái tiếng Anh 100%, không lẫn dữ liệu lớp ngoài hay Draft",
+      "actual": "S1 không thấy lớp B hay Draft Quiz; 0 lỗi console/pageerror",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-STREAM-01",
+      "group": "Stream",
+      "surface": "Browser",
+      "expected": "Tab Stream chỉ hiển thị nội dung thật đã Publish, ẩn Draft",
+      "actual": "Integrated Systems 501 Stream hiển thị 7 mục thật, ẩn Hidden Draft Quiz",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-STREAM-02",
+      "group": "Stream",
+      "surface": "Browser",
+      "expected": "Sắp xếp mới nhất lên đầu và nhãn thời gian tiếng Anh đúng",
+      "actual": "Thứ tự giảm dần chuẩn xác với nhãn Published/Posted/Created",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-STREAM-03",
+      "group": "Stream",
+      "surface": "Browser",
+      "expected": "Click mục trong Stream mở đúng tài nguyên đích trong lớp",
+      "actual": "S1 click Final Lab 12 trong Stream -> /classes/1/assignments?assignmentId=2 (0.00/10)",
+      "evidence": "browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-STREAM-04",
+      "group": "Stream",
+      "surface": "Browser + API",
+      "expected": "Mục legacy published_at=NULL hiển thị an toàn nhãn Created, không crash",
+      "actual": "Legacy Stream Quiz (published_at=NULL) hiện nhãn Created trên Stream, 0 lỗi",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-01",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Upload Document sinh DOCUMENT_UPLOADED cho Student lớp; sửa metadata không sinh thêm",
+      "actual": "S1/S2 nhận DOCUMENT_UPLOADED; PUT metadata sinh 0 event mới; S3/Teacher A = 0",
+      "evidence": "api-db-readback.json, after-s1-noti-flow-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-02",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Draft / Publish lỗi 0 event; Publish Quiz & Assignment thành công sinh đúng thông báo",
+      "actual": "Draft Quiz/Asg & Publish lỗi 400 -> 0 event; Publish hợp lệ -> QUIZ_PUBLISHED & ASSIGNMENT_PUBLISHED",
+      "evidence": "api-db-readback.json, after-s1-noti-flow-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-03",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Chấm điểm null->0->8->0 sinh 3 event riêng biệt, phân biệt 0 với null",
+      "actual": "S1 thấy đủ 3 thẻ riêng: Score: 0/10, 0/10 -> 8/10, 8/10 -> 0/10 (không gộp)",
+      "evidence": "after-s1-noti-flow-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-04",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Lưu cùng điểm (0.00), chỉ sửa feedback, hoặc điểm lỗi (11) -> 0 notification mới",
+      "actual": "PUT 0.00, feedback-only, và score=11 (400) đều không tạo thêm notification",
+      "evidence": "api-db-readback.json, after-s1-noti-flow-1280.png",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-05",
+      "group": "Notifications",
+      "surface": "API + DB",
+      "expected": "2 tài nguyên độc lập cùng filename tạo 2 event riêng; 2 Publish cạnh tranh trả [200,409] & 1 event",
+      "actual": "2 Doc cùng 'same-name.pdf' -> 2 event; 2 Publish song song -> [200, 409] & 1 event",
+      "evidence": "api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-06",
+      "group": "Notifications",
+      "surface": "API + Restart",
+      "expected": "Trước cutoff 0 event; bật cutoff 0 backfill; restart JVM+PG giữ activated_at microsecond; trigger 23514; regrade bài cũ vẫn tạo event",
+      "actual": "activated_at khớp microsecond sau restart JVM+PG; trigger chặn UPDATE/DELETE; regrade 5->9 tạo ASSIGNMENT_GRADE_UPDATED",
+      "evidence": "restart-persistence.json, api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-07",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Snew join sau Draft trước Publish nhận Quiz & Asg mới, 0 backfill mục cũ trước lúc join",
+      "actual": "snew_stab12 trên trình duyệt thấy đúng 2 unread (Final Lab 12 & Final Quiz 12), 0 backfill",
+      "evidence": "api-db-readback.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-08",
+      "group": "Notifications",
+      "surface": "API + Browser",
+      "expected": "Cô lập người nhận: điểm S1 không lộ sang S2 cùng lớp; Lớp A không lộ sang S3",
+      "actual": "S2 có 0 mục điểm S1 (4 unread); S3 có 0 mục Lớp A",
+      "evidence": "api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-09",
+      "group": "Notifications",
+      "surface": "Browser + DB",
+      "expected": "Click chuột & bàn phím gọi PATCH /read -> GET /target, mở đúng đích, không auto-start quiz, bền vững sau F5",
+      "actual": "Kept Reference (chuột) -> /documents, Classes active; Final Quiz 12 (Tab+Enter) -> Not Started (quiz_attempt=0); F5 giữ 6 unread",
+      "evidence": "after-s1-noti-flow-1280.png, phase3-guards.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-10",
+      "group": "Notifications",
+      "surface": "Browser + API",
+      "expected": "Đích bị xóa (404) & mất quyền lớp (403): giữ Read, mask Content unavailable, không logout, thông báo 100% tiếng Anh, chặn tải trực tiếp",
+      "actual": "S1 click Doc đã xóa -> 404 + 'This content is no longer available.'; S2 bị xóa lớp -> 403 + 'You no longer have permission to view this content.' + không logout; direct download/quiz bị chặn 404/403",
+      "evidence": "phase3-guards.json, browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-11",
+      "group": "Notifications",
+      "surface": "Browser + DB",
+      "expected": "Teacher luôn nhận 200 rỗng (0 DB rows) trước & sau F5",
+      "actual": "teacher_a_stab12 trên /notifications hiện 'No notifications yet.' (0 unread, DB=0 hàng)",
+      "evidence": "after-teacher-empty-noti11-1280.png, api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-12",
+      "group": "Notifications",
+      "surface": "API",
+      "expected": "Chưa đăng nhập 401; S2 gọi PATCH /read hoặc GET /target của S1 bị chặn 403",
+      "actual": "Unauth -> 401; S2 PATCH/GET target ID của S1 -> 403",
+      "evidence": "api-db-readback.json",
+      "result": "Đạt"
+    },
+    {
+      "id": "TC-STAB-NOTI-13",
+      "group": "Notifications",
+      "surface": "Browser + Proxy",
+      "expected": "Phân biệt Loading != Error+Retry != Empty; lỗi 500 hiện alert tiếng Anh + Retry bàn phím phục hồi danh sách thật",
+      "actual": "Proxy 500 -> 'Unable to load notifications. Please try again.' + Retry (không hiện No notifications yet.); Enter Retry -> phục hồi 5 unread",
+      "evidence": "after-noti13-recovered-1280.png, api-db-readback.json",
+      "result": "Đạt"
+    }
+  ]
+}

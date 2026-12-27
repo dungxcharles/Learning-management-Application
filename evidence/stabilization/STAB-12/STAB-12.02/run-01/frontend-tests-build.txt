@@ -1,0 +1,215 @@
+﻿
+=== npm run test:auth ===
+
+> learnclass-frontend@0.1.0 test:auth
+> node --test test/authErrorHandling.test.js
+
+✔ invalid login rejects to the form without clearing session or navigating (5.7156ms)
+✔ a successful retry replaces cached credentials with the returned user (1.4572ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (0.5936ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (0.6619ms)
+✔ a forbidden response preserves the session and exposes its status (0.4932ms)
+✔ a login server failure is propagated without silently logging out (0.7522ms)
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage (0.8674ms)
+✔ logout clears private drafts after invalidating the server session (0.5098ms)
+✔ a failed logout still clears private cache before another account can sign in (1.6004ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3004.7016
+=== npm run test:overview ===
+
+> learnclass-frontend@0.1.0 test:overview
+> node --test test/overviewData.test.js
+
+✔ global order: deadline first, null last, class ascending and resource descending (2.3071ms)
+✔ status and exact link preserve server state without client eligibility calculations (1.0232ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (33.8191ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (0.511ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (0.4021ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (0.3952ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (0.304ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 179.5423
+=== npm run test:stream ===
+
+> learnclass-frontend@0.1.0 test:stream
+> node --test test/streamData.test.js
+
+✔ STREAM-01: real resources keep distinct kind identities and exact read-only targets (2.8635ms)
+✔ STREAM-01: owner Draft rows are not Stream posts; Student eligibility is not broadened (0.1707ms)
+✔ STREAM-02/04: Publish wins over Draft creation; legacy Created never uses Deadline (0.1628ms)
+✔ STREAM-04: equal timestamps use Document, Quiz, Assignment then descending resource ID (0.1721ms)
+✔ STREAM-02: a one-microsecond newer Assignment precedes an older Document (0.1375ms)
+✔ STREAM-01: fresh load requests exactly three sources; real empty is successful empty (0.1584ms)
+✔ STREAM-03: partial failure is explicit and Retry fetches only its failed source (0.3327ms)
+✔ STREAM-03: permission or missing-class errors discard the entire class result (0.55ms)
+✔ STREAM-03: changing class cannot reuse successful sources from the previous class (0.3731ms)
+✔ STREAM-03: aborted delayed responses are rejected rather than becoming visible (0.4205ms)
+✔ STREAM-03: wrong-class payload is a failed source, never leaked or presented as a complete list (0.3461ms)
+✔ STREAM-04: malformed metadata or publication status is an error rather than false Empty (0.2199ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 125.0311
+=== npm run test:documents ===
+
+> learnclass-frontend@0.1.0 test:documents
+> node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js
+
+✔ invalid extension clears a previously selected file (1.4186ms)
+✔ oversized selection clears a previously selected file (0.4101ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (0.2235ms)
+✔ valid selection replaces the previous file and cancel keeps it (1.1245ms)
+✔ one-row menu can extend below the table while remaining inside the viewport (1.4613ms)
+✔ bottom-edge trigger opens the menu above itself (0.2986ms)
+✔ top-edge trigger opens below itself (0.2383ms)
+✔ menus stay within all viewport edges at narrow and desktop sizes (9.133ms)
+✔ oversized overlays receive viewport limits and can scroll within those limits (1.0121ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.0776
+=== npm run test:quiz ===
+
+> learnclass-frontend@0.1.0 test:quiz
+> node --test test/quizAutosaveQueue.test.js test/quizDraftStorage.test.js test/quizSubmitSnapshot.test.js test/quizTimer.test.js test/quizResultAdapter.test.js test/quizEditPolicy.test.js
+
+✔ serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02) (7.0421ms)
+✔ failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02) (0.565ms)
+✔ coalesces rapid A -> B -> C on the same question so only A then C are sent (0.399ms)
+✔ different questions save independently without blocking each other (2.2579ms)
+✔ cancel stops pending queued saves from firing after unmount or lock (0.46ms)
+✔ QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed (0.8743ms)
+✔ QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved (0.2204ms)
+✔ QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange (6.8139ms)
+✔ QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks (0.5668ms)
+✔ QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId (8.05ms)
+✔ QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice (0.6858ms)
+✔ QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas (0.763ms)
+✔ QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully (0.3085ms)
+✔ QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions (2.9229ms)
+✔ QZ-11: deadline lock trusts server time and includes the exact old deadline (0.5035ms)
+✔ QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline (2.9151ms)
+✔ QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score (1.5009ms)
+✔ Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid (0.3345ms)
+✔ QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08) (0.3737ms)
+✔ Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm (0.3308ms)
+✔ Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor (1.2026ms)
+✔ QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view (0.4377ms)
+✔ QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions (1.7895ms)
+✔ Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness (1.4241ms)
+✔ Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers (1.0737ms)
+✔ QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks (0.4341ms)
+✔ QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success (0.637ms)
+✔ QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry (28.7786ms)
+✔ QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft (0.532ms)
+✔ QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic (0.2629ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02) (0.6255ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03) (0.9442ms)
+✔ QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03) (0.5107ms)
+✔ QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue (0.2449ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline (0.2625ms)
+✔ QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE (0.3609ms)
+✔ QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles (11.3526ms)
+✔ QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire (2.0536ms)
+✔ QZ-07.01: formatCountdown handles null and multi-minute values cleanly (0.2838ms)
+✔ QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time (0.4532ms)
+✔ QZ-07.05: formatCountdown guards NaN and non-finite inputs safely (0.1828ms)
+✔ QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops (0.9031ms)
+✔ QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop() (69.4184ms)
+✔ QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED (78.712ms)
+✔ QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll (62.0164ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 496.7407
+=== npm run test:progress ===
+
+> learnclass-frontend@0.1.0 test:progress
+> node --test test/assignmentProgress.test.js test/quizProgress.test.js
+
+✔ the current grade replaces the old result in the roster and statistics (3.2847ms)
+✔ submitted without a grade counts as complete but not as a score (0.3417ms)
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries (1.2292ms)
+✔ LP-01 displays server states and keeps submitted zero distinct from an absent score (3.2242ms)
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector (10.1132ms)
+✔ LP-01 propagates authorization failures and preserves the current Assignment API path (0.9254ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.2273
+=== npm run test:notifications ===
+
+> learnclass-frontend@0.1.0 test:notifications
+> node --test test/notificationData.test.js
+
+✔ NOTI-01/02/03: maps all five backend notification types with English labels and safe target routes (3.1463ms)
+✔ NOTI-03: distinguishes numeric 0 from null/undefined and preserves 0 -> 8 -> 0 as three separate items (0.4199ms)
+✔ NOTI-10 masking: UNAVAILABLE item forces generic title and strips className, target, and scores (0.2042ms)
+✔ Target route builder accepts valid enum/ids and rejects arbitrary URLs or invalid IDs (0.3224ms)
+✔ mergeNotificationPages preserves distinct IDs with identical title/timestamp and avoids duplicate IDs (0.4854ms)
+✔ applyMarkReadResult updates only target item and decrements unreadCount idempotently (0.3414ms)
+✔ malformed API payloads throw explicitly instead of turning into false Empty (0.4836ms)
+✔ NOTI-09: PATCH /read failure keeps read state unchanged and returns English retryable error without leaking Vietnamese (0.6392ms)
+✔ NOTI-10 (404): PATCH /read succeeds then GET /target 404 preserves read state, masks UNAVAILABLE, and maps English message (0.5758ms)
+✔ NOTI-10 (403): lost class access preserves saved read state, masks UNAVAILABLE, and returns pure English 403 message (0.8668ms)
+✔ NOTI-10 (200 & 500): valid target navigates safely; 5xx target failure keeps read state without falsely masking unavailable (0.3924ms)
+✔ NAV-04: stale session guard drops delayed markRead/resolveTarget responses when account changes mid-flight (0.316ms)
+✔ NOTI-13: list network/500/503/malformed errors map to retryable English error and never turn into Empty (0.3578ms)
+✔ NOTI-11: valid Teacher 200 empty response normalizes cleanly as empty with zero unread (0.191ms)
+✔ NOTI-13 & NAV-04: aborted or stale failures during account switch are ignored cleanly (1.1379ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.3123
+=== npm run build ===
+
+> learnclass-frontend@0.1.0 build
+> vite build
+
+[36mvite v5.4.21 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 191 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                 [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2mdist/[22m[35massets/index-Ct70UvH4.css  [39m[1m[2m 34.13 kB[22m[1m[22m[2m │ gzip:   6.07 kB[22m
+[2mdist/[22m[36massets/index-0g75rlNC.js   [39m[1m[33m505.96 kB[39m[22m[2m │ gzip: 145.23 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 3.24s[39m
+=== git diff --check ===

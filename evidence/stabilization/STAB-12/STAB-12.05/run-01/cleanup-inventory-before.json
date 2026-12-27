@@ -1,0 +1,87 @@
+{
+  "dockerContainers": [
+    "learnclass-stab12-pg|Up 47 minutes|127.0.0.1:15443->5432/tcp",
+    "learnclass-stab11-pg|Exited (255) 3 days ago|127.0.0.1:15442->5432/tcp",
+    "learnclass-stab10-05-pg|Exited (255) 3 days ago|127.0.0.1:15441->5432/tcp",
+    "learnclass-stab10-04-pg|Exited (255) 3 days ago|127.0.0.1:15440->5432/tcp",
+    "learnclass-stab10-03-pg|Exited (255) 3 days ago|127.0.0.1:15439->5432/tcp",
+    "learnclass-stab10-02-pg|Exited (255) 3 days ago|127.0.0.1:15438->5432/tcp",
+    "learnclass-stab10-01-pg|Exited (0) 7 days ago|",
+    "learnclass-postgres|Exited (255) 47 minutes ago|0.0.0.0:5432->5432/tcp"
+  ],
+  "dockerVolumes": [
+    "0a65be4edb8b38aeac915df441343ca4e6a978602cd6f43215b255e3d9fca5a5",
+    "0a797f5c623761fd821f5e12cb4353a2b53f092f2fb310d29fa1b39b50334ac2",
+    "1e5f411886d38115459619b4f708cd20a0b9996951daadc31d0bbe877b20584c",
+    "65fb9fdc8a1fb0ec5e67986528ac2cdd38a0ec79806b074c99dd1b7935f84b60",
+    "075df4ef025a1e797f627271bd89dab6c1709e8004ba7be63893999cf3c784fb",
+    "c3947952e59df4854f4901e930bf61df296ef2d49814ee077dba770a19bab3d5",
+    "e1fc20d61a3c815c1cf462d934f85359cd1ac3d05f0ee0f0072394d691423d6a",
+    "learning_management_app_pgdata"
+  ],
+  "testPorts": {
+    "18096": "CLOSED",
+    "18097": "CLOSED",
+    "18098": "CLOSED",
+    "18099": "CLOSED",
+    "18100": "CLOSED",
+    "18101": "CLOSED",
+    "18102": "CLOSED",
+    "15197": "CLOSED",
+    "15198": "CLOSED",
+    "15437": "CLOSED",
+    "15438": "CLOSED",
+    "15439": "CLOSED",
+    "15440": "CLOSED",
+    "15441": "CLOSED",
+    "15442": "CLOSED",
+    "15443": "LISTEN(PID=11888)"
+  },
+  "userPorts": {
+    "5432": "CLOSED",
+    "5433": "LISTEN(PID=7208)",
+    "8080": "CLOSED",
+    "5173": "CLOSED"
+  },
+  "logsDirectories": [
+    "demo-stab09-20261218",
+    "stab10-01",
+    "stab10-02",
+    "stab10-03",
+    "stab10-04",
+    "stab10-05",
+    "stab11-01",
+    "stab11-02",
+    "stab11-03",
+    "stab11-04",
+    "stab12-01",
+    "stab12-02",
+    "stab12-03",
+    "stab12-04",
+    "stab12-05"
+  ],
+  "backendTargetExists": true,
+  "evidenceStabDirectories": [
+    "STAB-01",
+    "STAB-02",
+    "STAB-03",
+    "STAB-04",
+    "STAB-05",
+    "STAB-06",
+    "STAB-07",
+    "STAB-08",
+    "STAB-09",
+    "STAB-10",
+    "STAB-11",
+    "STAB-12",
+    "handoffs",
+    "templates"
+  ],
+  "stab01CleanupReference": {
+    "StoppedDiagnosticPid": 4888,
+    "Reason": "Completed STAB-01 read-only evidence checks"
+  },
+  "logsGitIgnored": true,
+  "businessCodeDiff": "",
+  "capturedAt": "2026-12-27T13:58:00+07:00"
+}

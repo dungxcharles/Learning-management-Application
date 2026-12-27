@@ -1,0 +1,28 @@
+{
+  "capturedAt": "2026-12-27T13:11:00+07:00",
+  "step": "STAB-12.03",
+  "gate": "GATE-STAB-12-03",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "businessCodeDiff": "",
+  "backendDiffSinceA060f32": "",
+  "isolatedDb": "127.0.0.1:15443/learnclass_stab12_03_browser",
+  "isolatedBackend": "127.0.0.1:18102",
+  "isolatedPreview": "http://127.0.0.1:15198",
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "frontendJs": {
+    "file": "index-0g75rlNC.js",
+    "sha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297"
+  },
+  "frontendCss": {
+    "file": "index-Ct70UvH4.css",
+    "sha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+  },
+  "immutableSha256": {
+    "schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "V001": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa",
+    "frontend/package.json": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+  },
+  "note": "Docker Desktop started after blocker-docker.txt; prior DBs & user services untouched."
+}

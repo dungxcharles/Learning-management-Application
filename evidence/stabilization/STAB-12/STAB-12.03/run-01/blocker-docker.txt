@@ -1,0 +1,18 @@
+Timestamp: 2026-12-27T13:09:16+07:00
+Step: STAB-12.03 / GATE-STAB-12-03
+Branch: codex/stab09-complete (HEAD c1f07e1)
+Blocker: Docker Desktop engine is not running (pipe //./pipe/dockerDesktopLinuxEngine not found).
+Command: docker ps --filter "name=learnclass-" --format "{{.Names}}|{{.Status}}|{{.Ports}}"
+Error: error during connect: Get "http://%2F%2F.%2Fpipe%2FdockerDesktopLinuxEngine/v1.51/containers/json?filters=%7B%22name%22%3A%7B%22learnclass-%22%3Atrue%7D%7D": open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.
+Port Status:
+- PORT_5432: CLOSED
+- PORT_5433: LISTEN(PID=7208)
+- PORT_8080: CLOSED
+- PORT_5173: CLOSED
+- PORT_15443: CLOSED
+- PORT_18102: CLOSED
+- PORT_15198: CLOSED
+Impact:
+1. Cannot start/access isolated PostgreSQL 16 container learnclass-stab12-pg (127.0.0.1:15443) to create learnclass_stab12_03_browser for STAB-12.03 live browser acceptance testing.
+2. Cannot run pinned Gotenberg LibreOffice container (--network none) to render report.docx to PDF for headless page inspection.
+Action Required: Please start Docker Desktop on the host, then reply to continue STAB-12.03 and STAB-12.04.

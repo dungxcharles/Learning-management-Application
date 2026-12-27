@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-12-27T13:33:00+07:00",
+  "isolatedDb": "127.0.0.1:15443/learnclass_stab12_03_browser",
+  "isolatedPortsStopped": {
+    "backend18102": false,
+    "preview15198": false
+  },
+  "stab12Pg15443Running": true,
+  "phase2Guards": {
+    "quizAttemptCount": 0,
+    "deletedDocId": 2,
+    "s1DirectDownloadDeletedDoc": 404,
+    "s2RemovedFromClassA": true,
+    "s2DirectDownloadDoc": 403,
+    "s2DirectQuiz": 403
+  },
+  "proxyLoggedRequests": 161,
+  "dbFinalCounts": {
+    "quizAttempts": 0,
+    "teacherANotifications": 0,
+    "s1Read": 3,
+    "s1Unread": 6,
+    "s2Read": 1,
+    "s2Unread": 4,
+    "s3Total": 0
+  }
+}

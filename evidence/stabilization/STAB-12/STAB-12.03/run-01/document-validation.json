@@ -1,0 +1,23 @@
+{
+  "step": "STAB-12.03",
+  "validatedAt": "2026-12-27T13:34:00+07:00",
+  "reportDocxSha256": "1532230ff0ad82bc2419de22ede2d7137491ee9ebc7d44f9dc5f2ac4d52093d6",
+  "reportMdSha256": "4b7194e2ac85dd4a5b5a112340ea158cdc310d9806a7d51480263dd0b2617354",
+  "renderedPdfPages": 6,
+  "renderedPageFiles": [
+    "page-01.png",
+    "page-02.png",
+    "page-03.png",
+    "page-04.png",
+    "page-05.png",
+    "page-06.png"
+  ],
+  "libreOfficeImage": "gotenberg/gotenberg@sha256:b0f364e7dbb06901a48d3663dbd332d0f87d7cdfb45c024a01bba5bb771fdb62",
+  "networkMode": "none",
+  "renderDpi": 150,
+  "embeddedImagesCount": 6,
+  "allEmbeddedImagesMatchOriginals": true,
+  "secretScan": "PASS",
+  "secretScannedFilesCount": 15,
+  "secretHits": 0
+}

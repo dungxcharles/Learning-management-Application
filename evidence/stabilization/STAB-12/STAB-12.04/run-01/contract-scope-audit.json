@@ -1,0 +1,36 @@
+{
+  "step": "STAB-12.04",
+  "gate": "GATE-STAB-12-04",
+  "headCommit": "c1f07e1",
+  "businessCodeDiffEmpty": true,
+  "backendDiffFromA060f32Empty": true,
+  "schemaTablesCount": 14,
+  "schemaTables": [
+    "users",
+    "classes",
+    "class_member",
+    "document",
+    "quiz",
+    "question",
+    "question_option",
+    "quiz_attempt",
+    "quiz_answer",
+    "assignment",
+    "submission",
+    "notification_state",
+    "notification_event",
+    "notification"
+  ],
+  "apiMdHasStab10Handoff": true,
+  "erdMdHasStab10Handoff": true,
+  "uiIndexHasNotificationsPage": true,
+  "notificationControllerMatchesContract": true,
+  "immutableSha256": {
+    "schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "V001": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa",
+    "frontend/package.json": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+  },
+  "contractDriftCount": 0,
+  "status": "Đạt"
+}

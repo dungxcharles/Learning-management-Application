@@ -1,0 +1,35 @@
+{
+  "capturedAt": "2026-12-27T14:01:00+07:00",
+  "step": "STAB-12.06",
+  "gate": "GATE-STAB-12-06",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "businessCodeDiff": "",
+  "backendDiffSinceA060f32": "",
+  "gitDiffCheckExitCode": 0,
+  "immutableSha256MatchStab1201": true,
+  "immutableSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa",
+    "frontend/package.json": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+  },
+  "docsUpdatedIn1206": {
+    "README.md": {
+      "hasFreshSchemaAndV001": true,
+      "hasWriteOnceActivatedAt": true,
+      "hasRestartBackendNote": true,
+      "sha256": "62d327d5f059093c6542cb7544d9e9530b2ddb6b301a907d961e3ffc6596d7f9"
+    },
+    "AGENTS.md": {
+      "hasDbUpgradeAndActivatedAtNote": true,
+      "sha256": "e525d1325c6eca1f270e7538d0c15dcfdb50465fe0e5fb2b11e5f904d3abbc22"
+    }
+  },
+  "contractDocsSynced": {
+    "docs/api.md": true,
+    "docs/erd.md": true,
+    "docs/ui-index.md": true
+  },
+  "status": "Đạt"
+}

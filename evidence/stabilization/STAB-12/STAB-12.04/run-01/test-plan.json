@@ -1,0 +1,9 @@
+{
+  "step": "STAB-12.04",
+  "gate": "GATE-STAB-12-04",
+  "audits": [
+    "Trace all 20 Part A ACs + 4 NFRs to STAB-12.01 (43 TC), STAB-12.02 (BE/FE suites & build), STAB-12.03 (3-viewport real browser)",
+    "Audit Part B exclusions (B07 /documents, B09 /home, B10 /results) and verify no out-of-scope claims (LP, load QA, REL, backlog G)",
+    "Cross-check actual backend/frontend source vs docs/api.md, docs/erd.md, docs/ui-index.md and immutable file hashes"
+  ]
+}

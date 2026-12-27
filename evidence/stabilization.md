@@ -722,3 +722,67 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Kết quả kiểm `GATE-STAB-11-06` (15/15 TC):** **103/103 test frontend Đạt** + `npm run build` sạch; trình duyệt thật 5/5 lượt trên `127.0.0.1:15197 → 18101 / learnclass_stab11_04` (khởi đầu `activated_at = NULL`, tạo Doc/Quiz/Asg/Grade `5/10` trước cutoff → bật cutoff 1 lần → UI `All caught up` `0` backfill → regrade bài cũ `5→9` → `Snew` join `0` backfill & nhận Draft Quiz/Asg Publish sau join → `null→0→8→0` + `0.00`/feedback-only/`11` → chuột Doc + bàn phím Quiz `quiz_attempt=0` + `404` xóa Doc + `403` `S2` mất lớp không logout + `500` Error & bàn phím `Retry` + Teacher empty `0` DB rows + sidebar 4 mục chuột/bàn phím + `AccountMenu` 2 mục + cross-account `403` + revoked JWT `401`) ở đủ 3 viewport **`768×950`** (`rightEdge=720px`), **`1105×900`** (`rightEdge=1041.33px`) và **`1280×900`** (`0` tràn ngang, `0` console/pageerror, `secretScan=PASS`); kết hợp đối chứng tái sử dụng hợp lệ phần backend-only `STAB-10` chốt đủ **15/15 TC** (`TC-STAB-NOTI-01..13` + `TC-STAB-NAV-01` + `TC-STAB-NAV-04`).
 - **Nghiệm thu & tài nguyên:** Task `STAB-11` đạt **6/6 GATE Đạt**; toàn đợt **53/59 GATE**; nghiệm thu **19/20 AC Đạt** (chốt **`AC-NOTI-01..06` Đạt**; **`AC-NAV-01`** đạt shell, global và Notifications, chờ hồi quy cuối `STAB-12`). Backend `18101` và preview `15197` đã dừng sạch; giữ mở `learnclass-stab11-pg` (`15442`) hỗ trợ review; toàn bộ dịch vụ/DB/file người dùng giữ nguyên.
 - **Next action:** DỪNG CHỜ REVIEW của người phụ trách cho `STAB-11.03` và `STAB-11.04` để chốt task `STAB-11` trước khi sang `STAB-12`.
+
+
+---
+
+### <a id="stab12-step01-20261226"></a>STAB-12.01/run-01 — 2026-12-26 23:20 +07:00 (`GATE-STAB-12-01` Đạt)
+- **Nhánh / commit:** `codex/stab09-complete`, `HEAD = c1f07e1` (0 thay đổi mã nghiệp vụ, `git diff a060f32 -- backend/` rỗng).
+- **Phạm vi & môi trường cô lập:** Chạy lại trọn bộ **43/43 TC-STAB** trên bản tích hợp cuối (`learnclass-stab12-pg` `127.0.0.1:15443` với 3 DB riêng `learnclass_stab12_01_fresh`, `_legacy`, `_live`; backend JAR `bd90599f...` cổng `18102` và frontend production preview `index-0g75rlNC.js` cổng `15198` — cả hai đã dừng sạch sau kiểm; toàn bộ dịch vụ người dùng `5432`/`5433`/`8080`/`5173`/`backend/target` & container `STAB-10..11` nguyên vẹn).
+- **Kết quả thực tế:** **43/43 TC-STAB Đạt** ([tc-matrix-43.json](stabilization/STAB-12/STAB-12.01/run-01/tc-matrix-43.json)), gồm migration 2 đường `de88a1c -> V001` khớp 100% 14 bảng & `ddl-auto=validate` 14/14 JPA repo ([migration-validation.json](stabilization/STAB-12/STAB-12.01/run-01/migration-validation.json)), restart cả JVM + PostgreSQL giữ `activated_at` microsecond & `0` backfill ([restart-persistence.json](stabilization/STAB-12/STAB-12.01/run-01/restart-persistence.json)), guard `404`/`403`/`401` & `quiz_attempt=0` ([phase3-guards.json](stabilization/STAB-12/STAB-12.01/run-01/phase3-guards.json)), và 5 lượt trình duyệt thật `1280px` & `768px` (6 ảnh UI host-verified, 0 console/pageerror, 0 lỗi tiếng Việt, `secretScan=PASS`).
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.01/run-01/report.md), [report.docx (8 trang headless)](stabilization/STAB-12/STAB-12.01/run-01/report.docx), [document-validation.json](stabilization/STAB-12/STAB-12.01/run-01/document-validation.json), [STAB-12 README](stabilization/STAB-12/README.md).
+- **Tiến độ:** `STAB-12` **1/6 GATE Đạt**, toàn đợt **54/59 GATE**, giữ nguyên **19/20 AC**; tiếp tục `STAB-12.02` (`GATE-STAB-12-02`) rồi dừng chờ review.
+
+
+---
+
+### <a id="stab12-step02-20261226"></a>STAB-12.02/run-01 — 2026-12-26 23:35 +07:00 (`GATE-STAB-12-02` Đạt — DỪNG CHỜ REVIEW)
+- **Nhánh / commit:** `codex/stab09-complete`, `HEAD = c1f07e1` (0 thay đổi mã nghiệp vụ `backend/src/**` & `frontend/src/**`; `git diff a060f32 -- backend/` rỗng; 4 file bất biến `schema.sql`, `V001`, `pom.xml`, `frontend/package.json` khớp SHA-256).
+- **Kết quả thực tế:**
+  - Backend `cmd /c "mvn -B -o clean verify"` (JDK 17 offline, bản sao `logs/stab12-02/backend-build/` khớp 204/204 file SHA-256, DB riêng `127.0.0.1:15443/learnclass_stab12_02_suite`): **348/348 Đạt** (`0` fail/error/skip, biên dịch sạch không có `"Nothing to compile"`, `ddl-auto=validate` 14 bảng/14 JPA repo, `HHH90003004=false`, [backend-tests-summary.json](stabilization/STAB-12/STAB-12.02/run-01/backend-tests-summary.json)).
+  - Frontend 7 bộ test (`test:auth`, `overview`, `stream`, `documents`, `quiz`, `progress`, `notifications`): **103/103 Đạt** (`0` fail/skip) + `npm run build` exit `0` khớp 100% SHA-256 bundle `STAB-12.01` (`index-0g75rlNC.js`/`index-Ct70UvH4.css`, [frontend-tests-summary.json](stabilization/STAB-12/STAB-12.02/run-01/frontend-tests-summary.json)).
+  - `git diff --check` exit `0`; quét secret trên toàn bộ log Maven, FE, runtime & bằng chứng `STAB-12.02`: `secretScan=PASS` (0 hits).
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.02/run-01/report.md), [report.docx (2 trang headless)](stabilization/STAB-12/STAB-12.02/run-01/report.docx), [document-validation.json](stabilization/STAB-12/STAB-12.02/run-01/document-validation.json), [STAB-12 README](stabilization/STAB-12/README.md).
+- **Tiến độ:** `STAB-12` **2/6 GATE Đạt**, toàn đợt **55/59 GATE**, giữ nguyên **19/20 AC** — **DỪNG CHỜ REVIEW** trước khi sang `STAB-12.03`.
+
+
+---
+
+### <a id="stab12-step03-20261227"></a>STAB-12.03/run-01 — 2026-12-27 13:34 +07:00 (`GATE-STAB-12-03` Đạt)
+- **Nhánh / commit:** `codex/stab09-complete`, `HEAD = c1f07e1` (`0` thay đổi mã nghiệp vụ, `git diff --name-only HEAD -- backend/ frontend/` rỗng).
+- **Môi trường & kết quả:** Chạy trình duyệt thật trên production build cuối `http://127.0.0.1:15198` → `18102` / `learnclass_stab12_03_browser` (đã dừng `18102` & `15198` sau kiểm), đạt **11/11** hạng mục nghiệm thu ở đủ 3 góc độ vai trò (Khách/Ngoài quyền `s3_stab1203`, Teacher Alpha, Student `s1`/`s2`) và đủ **3 viewport `768`/`1105`/`1920`**: `0` tràn ngang (`maxRight <= innerWidth`, `horizontalWheelX=0`), `0` console/pageerror, `0` lỗi tiếng Việt từ backend, bảng Doc 1 dòng mở 3-dot không cắt 4 mục, tên lớp 150 ký tự & file nộp 112 ký tự không chồng lấn, `0/10` khác `null`, `quiz_attempt=0`, `404`/`403` guard không logout, `500`+keyboard `Retry`, race `2500ms` (`net::ERR_ABORTED`, `0` rò dữ liệu), Teacher empty (`0` hàng DB), `secretScan=PASS`.
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.03/run-01/report.md), [report.docx (6 trang headless)](stabilization/STAB-12/STAB-12.03/run-01/report.docx), [browser-acceptance-matrix.json](stabilization/STAB-12/STAB-12.03/run-01/browser-acceptance-matrix.json), [viewport-measurements.json](stabilization/STAB-12/STAB-12.03/run-01/viewport-measurements.json), [document-validation.json](stabilization/STAB-12/STAB-12.03/run-01/document-validation.json).
+- **Tiến độ:** `STAB-12` **3/6 GATE Đạt**, toàn đợt **56/59 GATE**, giữ nguyên **19/20 AC**; tiếp tục `STAB-12.04` (`GATE-STAB-12-04`).
+
+
+---
+
+### <a id="stab12-step04-20261227"></a>STAB-12.04/run-01 — 2026-12-27 13:37 +07:00 (`GATE-STAB-12-04` Đạt — 20/20 AC Phần A Đạt — DỪNG CHỜ REVIEW)
+- **Nhánh / commit:** `codex/stab09-complete`, `HEAD = c1f07e1` (`0` thay đổi mã nghiệp vụ; `businessCodeDiff` & `backendDiffFromA060f32` rỗng).
+- **Kết quả kiểm toán:**
+  - **20/20 AC Phần A & `4/4 NFR` Đạt** ([ac-20-traceability.json](stabilization/STAB-12/STAB-12.04/run-01/ac-20-traceability.json)): đối chiếu đầy đủ từng AC với `STAB-12.01` (`43/43 TC`), `STAB-12.02` (`348/348 BE + 103/103 FE + build`), `STAB-12.03` (trình duyệt thật `768`/`1105`/`1920`); chính thức chốt **`AC-NAV-01` = Đạt** trọn luồng.
+  - **Kiểm soát Phần B (`B07`/`B09`/`B10`) & ngoài phạm vi** ([part-b-scope-audit.json](stabilization/STAB-12/STAB-12.04/run-01/part-b-scope-audit.json)): `0` mục sidebar cho `/documents`, `/home`, `/results` (chỉ redirect qua auth guard về `/classes`), `NotificationBell.jsx` đã gỡ, không tính PASS sửa lỗi cho `B07/B09/B10`, không tuyên bố hoàn tất `LP`/QA tải/`REL`/backlog `G`.
+  - **Rà hợp đồng API/ERD/UI index** ([contract-scope-audit.json](stabilization/STAB-12/STAB-12.04/run-01/contract-scope-audit.json)): `0` sai lệch (`14` bảng `schema.sql`, `3` endpoint Notifications, `docs/api.md`/`docs/erd.md`/`docs/ui-index.md` khớp `c1f07e1`).
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.04/run-01/report.md), [report.docx (3 trang headless)](stabilization/STAB-12/STAB-12.04/run-01/report.docx), [document-validation.json](stabilization/STAB-12/STAB-12.04/run-01/document-validation.json) (`secretScan=PASS`), [STAB-12 README](stabilization/STAB-12/README.md).
+- **Tiến độ:** `STAB-12` **4/6 GATE Đạt**, toàn đợt **57/59 GATE**, **20/20 AC Đạt** (chưa chốt hoàn tất task `STAB-12` vì còn `STAB-12.05` & `STAB-12.06`) — **DỪNG CHỜ REVIEW**.
+
+
+---
+
+### <a id="stab12-step05-20261227"></a>STAB-12.05/run-01 — 2026-12-27 13:59 +07:00 (`GATE-STAB-12-05` Đạt)
+- **Nhánh / commit:** `codex/stab09-complete`, `HEAD = c1f07e1` (`0` thay đổi mã nghiệp vụ).
+- **Kết quả dọn & bảo toàn:** Gỡ tường minh **7/7** container thử STAB (`learnclass-stab10-01..05-pg`, `learnclass-stab11-pg`, `learnclass-stab12-pg` bằng `docker rm -fv` + 7 anonymous volume) và **14/14** thư mục tạm cũ trong `logs/` (`demo-stab09-20261218`, `stab10-01..05`, `stab11-01..04`, `stab12-01..04`); **16/16** cổng thử `CLOSED`; xác minh `learnclass-postgres`, `learning_management_app_pgdata`, Windows PostgreSQL `5433`, `backend/target` và `evidence/stabilization/**` nguyên vẹn 100%; `secretScan=PASS`.
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.05/run-01/report.md), [report.docx (2 trang headless)](stabilization/STAB-12/STAB-12.05/run-01/report.docx), [cleanup-inventory-before.json](stabilization/STAB-12/STAB-12.05/run-01/cleanup-inventory-before.json), [cleanup-inventory-after.json](stabilization/STAB-12/STAB-12.05/run-01/cleanup-inventory-after.json), [document-validation.json](stabilization/STAB-12/STAB-12.05/run-01/document-validation.json).
+- **Tiến độ:** `STAB-12` **5/6 GATE Đạt**, toàn đợt **58/59 GATE**, **20/20 AC Phần A Đạt**; chuyển sang bước cuối `STAB-12.06` (`GATE-STAB-12-06`).
+
+
+---
+
+### <a id="stab12-step06-20261227"></a>STAB-12.06/run-01 — 2026-12-27 14:02 +07:00 (`GATE-STAB-12-06` Đạt — BÀN GIAO CHỐT TOÀN ĐỢT STAB v1.1: `59/59 GATE`, `20/20 AC Phần A` — DỪNG CHỜ REVIEW CUỐI)
+- **Thời điểm & nhánh:** `2026-12-27 14:02 +07:00`, nhánh `codex/stab09-complete`, nền HEAD `c1f07e1` (chưa commit/push/merge).
+- **Đầu ra `STAB-12.06`:**
+  - Cập nhật [README.md](../README.md) (mục Getting Started, Bước 1 & Bước 2: phân biệt DB mới 14 bảng `schema.sql` vs nâng cấp DB dev 11 bảng `V001__stabilization_publish_notifications.sql` `--single-transaction`, lệnh bật 1 lần `notification_state.activated_at`, và nhắc khởi động lại Backend) và [AGENTS.md](../AGENTS.md) (ghi chú DB & Notifications cho AI của các thành viên khác).
+  - Kiểm toán diff cuối ([final-diff-audit.json](stabilization/STAB-12/STAB-12.06/run-01/final-diff-audit.json)): `0` thay đổi mã nghiệp vụ (`backend/src/**`, `frontend/src/**`), `git diff a060f32 -- backend/` rỗng, `git diff --check` exit `0`, 4/4 file bất biến (`schema.sql`, `V001`, `pom.xml`, `frontend/package.json`) khớp SHA-256, `docs/api.md`/`docs/erd.md`/`docs/ui-index.md` đồng bộ, `secretScan=PASS`.
+  - Checklist bàn giao toàn đợt ([final-handover-checklist.json](stabilization/STAB-12/STAB-12.06/run-01/final-handover-checklist.json)): **59/59 GATE Đạt**, **20/20 AC Phần A Đạt**, **4/4 NFR Đạt**; Phần B (`B07/B09/B10`) chỉ rút khỏi đợt (redirect về `/classes`), không tuyên bố `LP`/QA tải/`REL`/backlog `G`.
+- **Hồ sơ:** [report.md](stabilization/STAB-12/STAB-12.06/run-01/report.md), [report.docx (2 trang headless)](stabilization/STAB-12/STAB-12.06/run-01/report.docx), [document-validation.json](stabilization/STAB-12/STAB-12.06/run-01/document-validation.json), [STAB-12 README](stabilization/STAB-12/README.md).
+- **Điều kiện tiếp theo:** **DỪNG CHỜ REVIEW CUỐI** của người phụ trách cho `STAB-12.05` & `STAB-12.06` và quyết định commit/merge nhánh `codex/stab09-complete`.

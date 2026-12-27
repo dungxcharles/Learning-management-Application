@@ -1,0 +1,102 @@
+{
+  "step": "STAB-12.03",
+  "gate": "GATE-STAB-12-03",
+  "headCommit": "c1f07e1",
+  "subagentConversationId": "f3d19c38-c35c-424d-b89f-dbf427e75b03",
+  "hostVerified": true,
+  "totalChecks": 11,
+  "passedChecks": 11,
+  "failedChecks": 0,
+  "consoleErrors": 0,
+  "pageErrors": 0,
+  "items": [
+    {
+      "id": "BA-01",
+      "roleScope": "Khách chưa đăng nhập",
+      "viewports": "1920x1080",
+      "expected": "Truy cập trực tiếp /home, /documents, /results, /classes, /notifications, /classes/1 đều chuyển /login",
+      "actual": "6/6 route chuyển sạch về /login, 0 lộ dữ liệu",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-02",
+      "roleScope": "Ngoài quyền (S3 Lớp B)",
+      "viewports": "1920x1080",
+      "expected": "Truy cập trực tiếp /classes/1 trả 403 không logout; /notifications, /quizzes, /assignments có 0 mục Lớp A",
+      "actual": "Chuyển /403 (Access Forbidden), giữ phiên S3; 0 mục Lớp A trên cả 3 trang",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-03",
+      "roleScope": "Teacher — Shell & Profile",
+      "viewports": "1920 / 1105",
+      "expected": "Sidebar 4 mục đúng thứ tự (chuột + Tab/Enter), AccountMenu 2 mục, 0 chuông mock, /profile tiếng Anh",
+      "actual": "4 mục đúng thứ tự, Tab+Enter mở đủ 4 trang, AccountMenu 2 mục, /profile tiếng Anh",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-04",
+      "roleScope": "Teacher — Lớp tên dài & Doc 1 dòng",
+      "viewports": "1920 / 1105",
+      "expected": "2 tên lớp 150 ký tự (liền & dấu cách) không tràn; bảng Doc 1 dòng mở 3-dot không cắt 4 mục",
+      "actual": "150-char wrap gọn; 3-dot 1 dòng (Download/Preview/Edit/Delete) hiện trọn vẹn trong viewport",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-05",
+      "roleScope": "Teacher — Chấm bài & Khóa trước hạn",
+      "viewports": "1920x1080",
+      "expected": "Tên file 112 ký tự không chồng Score/Feedback/Save; Pre-Deadline Lock Lab khóa nút chấm trước hạn",
+      "actual": "0 chồng lấn (after-teacher-grading-1920.png); Pre-Deadline hiện 'Grading opens after the assignment deadline has passed.'",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-06",
+      "roleScope": "Teacher — Global, Stream & Empty Noti",
+      "viewports": "1920 / 1105 / 768",
+      "expected": "Global lọc lớp + F5; Stream ẩn Draft & hiện Created cho legacy; /notifications rỗng sạch (0 hàng DB)",
+      "actual": "Filter + F5 giữ nguyên; Legacy Created Quiz hiện Created; Teacher /notifications trống sạch (DB=0)",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-07",
+      "roleScope": "Student S1 — Global & Stream (0 khác null)",
+      "viewports": "1105 / 768",
+      "expected": "Ẩn Draft; /assignments phân biệt 0/10 vs Submitted (—) vs 9/10; F5 bền; Stream click mở đúng bài",
+      "actual": "Graded Zero Lab 0/10, Pre-Deadline Submitted (—), Legacy 9/10; F5 giữ nguyên; click mở đúng bài",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-08",
+      "roleScope": "Student S1 — Notifications chuột, phím, F5 & re-login",
+      "viewports": "1105 / 768",
+      "expected": "9 unread -> chuột Kept Doc + Tab/Enter Published Quiz (quiz_attempt=0) -> F5 & re-login giữ Read",
+      "actual": "Classes active, quiz_attempt=0, F5 giữ 7 unread; sau xóa Doc (404) & re-login giữ 6 unread (DB=3R/6U)",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-09",
+      "roleScope": "Target Guard 404 (S1) & 403 (S2)",
+      "viewports": "768x900",
+      "expected": "404 xóa Doc & 403 mất lớp: giữ Read, không logout, mask Content unavailable, banner 100% tiếng Anh, direct 404/403",
+      "actual": "S1: 'This content is no longer available.' (404); S2: 'You no longer have permission to view this content.' (403, giữ phiên, 4 unread); direct download/quiz 404/403",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-10",
+      "roleScope": "Mạng lỗi 500 + Retry bàn phím & Race 2500ms",
+      "viewports": "768x900",
+      "expected": "500 không giả Empty + Tab/Enter Retry phục hồi; S1 chậm 2500ms -> Sign out ngay (ERR_ABORTED) -> Teacher 0 rò",
+      "actual": "500 hiện alert + Retry -> Enter phục hồi 6 unread; S1 abort lúc 802ms -> Teacher chờ 3242ms vẫn 0 rò rỉ",
+      "result": "Đạt"
+    },
+    {
+      "id": "BA-11",
+      "roleScope": "Responsive 3 kích thước & chất lượng UI",
+      "viewports": "768 / 1105 / 1920",
+      "expected": "0 tràn ngang ở cả 3 viewport; 0 console/pageerror; 0 lỗi tiếng Việt từ backend trên UI",
+      "actual": "100% màn hình maxRight <= innerWidth, horizontalWheelX = 0, 0 console/pageerror",
+      "result": "Đạt"
+    }
+  ]
+}

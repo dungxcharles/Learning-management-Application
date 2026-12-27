@@ -1,0 +1,89 @@
+{
+  "capturedAt": "2026-12-27T14:01:00+07:00",
+  "program": "LearnClass Stabilization (STAB v1.1)",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "tasksSummary": [
+    {
+      "task": "STAB-00",
+      "gates": "5/5",
+      "status": "Đạt (tài liệu)"
+    },
+    {
+      "task": "STAB-01",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-02",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-03",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-04",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-05",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-06",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-07",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-08",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-09",
+      "gates": "4/4",
+      "status": "Đạt"
+    },
+    {
+      "task": "STAB-10",
+      "gates": "6/6",
+      "status": "Đạt (đã duyệt & commit a060f32)"
+    },
+    {
+      "task": "STAB-11",
+      "gates": "6/6",
+      "status": "Đạt (đã duyệt & commit c1f07e1)"
+    },
+    {
+      "task": "STAB-12",
+      "gates": "6/6",
+      "status": "Đạt (12.01..04 đã duyệt; 12.05..06 dừng chờ review cuối)"
+    }
+  ],
+  "overallGates": "59/59",
+  "overallPartAAc": "20/20",
+  "overallNfr": "4/4",
+  "partBExclusions": {
+    "B07": "Global Documents (/documents) — rút khỏi đợt, chỉ redirect qua auth guard về /classes",
+    "B09": "Home (/home) — rút khỏi đợt, chỉ redirect qua auth guard về /classes",
+    "B10": "Global Results (/results) — rút khỏi đợt, chỉ redirect qua auth guard về /classes"
+  },
+  "outOfScopeNotClaimed": [
+    "LP",
+    "Load/Performance QA",
+    "REL",
+    "Backlog G"
+  ],
+  "testResourcesCleaned": "7/7 STAB Docker containers (+7 anon volumes) & 14/14 old logs/ temp folders removed; 100% user resources intact",
+  "handoffRule": "No auto commit/push/merge; awaiting reviewer sign-off and merge decision."
+}

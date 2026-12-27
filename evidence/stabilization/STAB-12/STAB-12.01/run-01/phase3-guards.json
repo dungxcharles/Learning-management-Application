@@ -1,0 +1,12 @@
+{
+  "quizAttemptsAfterKeyboardNav": 0,
+  "deletedDocId": 2,
+  "s1DirectDownloadDeletedDocStatus": 404,
+  "s2RemovedFromClassA": true,
+  "s2DirectDownloadDocStatus": 403,
+  "s2DirectQuizStatus": 403,
+  "s0LogoutRevokedJwtNotificationsStatus": 401,
+  "s0LogoutRevokedJwtClassesStatus": 401,
+  "s0PasswordChangeStatus": 200,
+  "s0OldJwtAfterPasswordChangeStatus": 401
+}

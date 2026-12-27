@@ -1,0 +1,10 @@
+{
+  "step": "STAB-12.06",
+  "gate": "GATE-STAB-12-06",
+  "tasks": [
+    "Update README.md (Getting Started Step 1 & 2) with 14-table fresh schema.sql vs 11-table V001 upgrade + write-once notification_state.activated_at + backend restart note",
+    "Update AGENTS.md (under Khởi chạy trước khi kiểm ứng dụng) with concise DB upgrade & activated_at guidance for team AI agents",
+    "Audit final git diff, immutability hashes, git diff --check, API/ERD/UI-index sync, secret scan",
+    "Produce final-diff-audit.json, final-handover-checklist.json, report.md, headless report.docx, document-validation.json, and close 59/59 GATE & 20/20 Part A AC"
+  ]
+}

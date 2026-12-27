@@ -1,0 +1,41 @@
+{
+  "step": "STAB-12.05",
+  "gate": "GATE-STAB-12-05",
+  "removeContainersExplicit": [
+    "learnclass-stab10-01-pg",
+    "learnclass-stab10-02-pg",
+    "learnclass-stab10-03-pg",
+    "learnclass-stab10-04-pg",
+    "learnclass-stab10-05-pg",
+    "learnclass-stab11-pg",
+    "learnclass-stab12-pg"
+  ],
+  "removeLogDirsExplicit": [
+    "demo-stab09-20261218",
+    "stab10-01",
+    "stab10-02",
+    "stab10-03",
+    "stab10-04",
+    "stab10-05",
+    "stab11-01",
+    "stab11-02",
+    "stab11-03",
+    "stab11-04",
+    "stab12-01",
+    "stab12-02",
+    "stab12-03",
+    "stab12-04"
+  ],
+  "preserveMandatory": [
+    "Docker container: learnclass-postgres",
+    "Docker volume: learning_management_app_pgdata",
+    "Windows PostgreSQL port 5433",
+    "backend/target",
+    "All repo source & evidence/stabilization/STAB-01..12/**"
+  ],
+  "prohibited": [
+    "docker volume prune",
+    "guessing unknown PIDs",
+    "broad glob deletion"
+  ]
+}

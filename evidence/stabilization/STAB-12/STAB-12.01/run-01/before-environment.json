@@ -1,0 +1,48 @@
+{
+  "capturedAt": "2026-12-26T22:59:24+07:00",
+  "step": "STAB-12.01",
+  "gate": "GATE-STAB-12-01",
+  "branch": "codex/stab09-complete",
+  "head": "c1f07e1",
+  "workingTreeCleanBeforeRun": false,
+  "backendDiffFromA060f32Empty": true,
+  "backendSourceFilesMatched": 204,
+  "backendJar": "logs/stab12-01/backend-build/target/learnclass-backend-0.1.0-SNAPSHOT.jar",
+  "backendJarSha256": "bd90599f3d34cc21233e60d24476531b8ef47ed01a14589f051e7540fc0cae0f",
+  "frontendProductionBundle": {
+    "jsFile": "index-0g75rlNC.js",
+    "jsSha256": "45d54bc5a97662e55464b9da875f89a51c5d697c121c63851921b1ac6414b297",
+    "cssFile": "index-Ct70UvH4.css",
+    "cssSha256": "1ae190e3127446fb4c1bc6476acb9ea7f8a5cf24707d234896dedf9d1cb2a017"
+  },
+  "immutableContracts": {
+    "schemaSqlSha256": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "v001MigrationSha256": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backendPomSha256": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa",
+    "frontendPackageJsonSha256": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+  },
+  "isolatedStab12Resources": {
+    "postgresContainer": "learnclass-stab12-pg",
+    "postgresPort": "127.0.0.1:15443",
+    "databases": [
+      "learnclass_stab12_01_fresh",
+      "learnclass_stab12_01_legacy",
+      "learnclass_stab12_01_live",
+      "learnclass_stab12_02_suite"
+    ],
+    "backendPort": "127.0.0.1:18102",
+    "frontendPreviewPort": "127.0.0.1:15198",
+    "fixturePrefix": "*_stab12_*"
+  },
+  "userResourcesPreserved": {
+    "learnclassPostgres5432": "Up (untouched)",
+    "windowsPostgres5433": "PID=7208 (untouched)",
+    "userBackend8080": "PID=6968 (untouched)",
+    "userFrontend5173": "PID=2112 (untouched)",
+    "backendTarget": "untouched",
+    "priorContainers": [
+      "learnclass-stab10-01..05-pg",
+      "learnclass-stab11-pg"
+    ]
+  }
+}

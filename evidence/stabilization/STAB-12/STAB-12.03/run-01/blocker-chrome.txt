@@ -1,0 +1,8 @@
+Timestamp: 2026-12-27T13:13:20+07:00
+Step: STAB-12.03 / GATE-STAB-12-03
+Blocker: Google Chrome DevToolsActivePort not found at C:\Users\owner\AppData\Local\Google\Chrome\User Data\DevToolsActivePort (Chrome not running / remote debugging not active after restart).
+Environment Ready:
+- learnclass-stab12-pg (127.0.0.1:15443) + learnclass_stab12_03_browser seeded (SEED_1203_PASS)
+- Backend JAR 127.0.0.1:18102 running
+- Production preview 127.0.0.1:15198 running
+Action Required: Please open Google Chrome with remote debugging active, then reply to continue STAB-12.03 browser verification.

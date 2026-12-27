@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-26T23:34:00+07:00",
+  "branch": "codex/stab09-complete",
+  "headCommit": "c1f07e1",
+  "backendDiffSinceA060f32": "",
+  "businessCodeDiff": "",
+  "immutableSha256": {
+    "backend/src/main/resources/schema.sql": "ab72c28ea45bbafca395a1255ef38f7466bd9f181c5ab74db7f5c804364ddb1f",
+    "backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql": "352d5cd1034af2ad7508bc7e7d7af1c5649cc1ca1059f9c429f1014791bfbab1",
+    "backend/pom.xml": "e53aa45c0593241bc21e038724f55808efb2dccf46d2f4cc4d301cbe66d5b6aa",
+    "frontend/package.json": "a64a8431172c89f454b64f8c12eea708b048ad4bd15590f084f442efa632b7d1"
+  },
+  "isolatedPortsStopped": {
+    "backend18102Listening": false,
+    "preview15198Listening": false
+  },
+  "stab12Pg15443Running": true,
+  "userServicesUntouched": {
+    "postgres5432": true,
+    "postgres5433": true,
+    "backend8080": true,
+    "frontend5173": false
+  }
+}

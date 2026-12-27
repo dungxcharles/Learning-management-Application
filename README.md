@@ -59,10 +59,24 @@ docker compose up -d postgres
 docker compose ps        # chờ trạng thái "healthy" (container: learnclass-postgres)
 ```
 
-Áp dụng schema lần đầu (chỉ cần 1 lần cho DB mới, chạy lại được nhờ IF NOT EXISTS):
+Áp dụng schema / nâng cấp DB theo đúng hiện trạng máy của bạn:
+
+* **Trường hợp 1 — DB mới (chưa có bảng):** áp dụng `schema.sql` (đủ 14 bảng hiện hành, chạy lại được nhờ `IF NOT EXISTS`):
 
 ```bash
 docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
+```
+
+* **Trường hợp 2 — DB dev cũ (chỉ có 11 bảng trước đợt STAB):** nâng cấp giữ nguyên dữ liệu hiện có trong 1 giao dịch duy nhất:
+
+```bash
+docker exec -i learnclass-postgres psql -U learnclass -d learnclass -v ON_ERROR_STOP=1 --single-transaction < backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql
+```
+
+* **Kích hoạt Notifications 1 lần (write-once cutoff):** mặc định `notification_state.activated_at` là `NULL` để không tạo thông báo bù cho dữ liệu cũ; chạy đúng 1 lần lệnh sau để bắt đầu sinh thông báo cho các sự kiện mới (sau khi bật, trigger DB không cho sửa hoặc xóa lại):
+
+```bash
+docker exec -i learnclass-postgres psql -U learnclass -d learnclass -c "UPDATE notification_state SET activated_at = clock_timestamp() WHERE id = 1 AND activated_at IS NULL;"
 ```
 
 Tạo database test tách biệt cho `mvn test` (chỉ cần 1 lần, không làm mất dữ liệu dev trong DB `learnclass`; `schema.sql` sẽ tự áp dụng khi chạy test):
@@ -72,6 +86,8 @@ docker exec -i learnclass-postgres psql -U learnclass -d postgres -c "CREATE DAT
 ```
 
 ### Bước 2 — Chạy Backend (terminal 1)
+
+*(Sau khi pull code mới hoặc nâng cấp DB, hãy khởi động lại Backend để đảm bảo chạy đúng bản mới nhất.)*
 
 ```bash
 cd backend

@@ -1,0 +1,84 @@
+{
+  "dockerContainers": [
+    "learnclass-postgres|Exited (255) 47 minutes ago|0.0.0.0:5432->5432/tcp"
+  ],
+  "dockerVolumes": [
+    "learning_management_app_pgdata"
+  ],
+  "testPorts": {
+    "18096": "CLOSED",
+    "18097": "CLOSED",
+    "18098": "CLOSED",
+    "18099": "CLOSED",
+    "18100": "CLOSED",
+    "18101": "CLOSED",
+    "18102": "CLOSED",
+    "15197": "CLOSED",
+    "15198": "CLOSED",
+    "15437": "CLOSED",
+    "15438": "CLOSED",
+    "15439": "CLOSED",
+    "15440": "CLOSED",
+    "15441": "CLOSED",
+    "15442": "CLOSED",
+    "15443": "CLOSED"
+  },
+  "userPorts": {
+    "5432": "CLOSED",
+    "5433": "LISTEN(PID=7208)",
+    "8080": "CLOSED",
+    "5173": "CLOSED"
+  },
+  "logsDirectories": [
+    "stab12-05"
+  ],
+  "backendTargetExists": true,
+  "evidenceStabDirectories": [
+    "STAB-01",
+    "STAB-02",
+    "STAB-03",
+    "STAB-04",
+    "STAB-05",
+    "STAB-06",
+    "STAB-07",
+    "STAB-08",
+    "STAB-09",
+    "STAB-10",
+    "STAB-11",
+    "STAB-12",
+    "handoffs",
+    "templates"
+  ],
+  "stab01CleanupReference": {
+    "StoppedDiagnosticPid": 4888,
+    "Reason": "Completed STAB-01 read-only evidence checks"
+  },
+  "logsGitIgnored": true,
+  "businessCodeDiff": "",
+  "capturedAt": "2026-12-27T13:58:30+07:00",
+  "removedContainers": [
+    "learnclass-stab10-01-pg",
+    "learnclass-stab10-02-pg",
+    "learnclass-stab10-03-pg",
+    "learnclass-stab10-04-pg",
+    "learnclass-stab10-05-pg",
+    "learnclass-stab11-pg",
+    "learnclass-stab12-pg"
+  ],
+  "removedLogDirs": [
+    "demo-stab09-20261218",
+    "stab10-01",
+    "stab10-02",
+    "stab10-03",
+    "stab10-04",
+    "stab10-05",
+    "stab11-01",
+    "stab11-02",
+    "stab11-03",
+    "stab11-04",
+    "stab12-01",
+    "stab12-02",
+    "stab12-03",
+    "stab12-04"
+  ]
+}

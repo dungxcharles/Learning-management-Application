@@ -1,0 +1,31 @@
+{
+  "step": "STAB-12.02",
+  "gate": "GATE-STAB-12-02",
+  "checks": [
+    {
+      "id": "BE-SUITE",
+      "command": "cmd /c \"mvn -B -o clean verify\"",
+      "expected": "348/348 PASS, 0 fail/error/skip, clean compile (no 'Nothing to compile'), ddl-auto=validate 14 tables/14 repos, HHH90003004=false"
+    },
+    {
+      "id": "FE-SUITES",
+      "command": "npm run test:auth && test:overview && test:stream && test:documents && test:quiz && test:progress && test:notifications",
+      "expected": "103/103 PASS across all 7 scripts, 0 fail/skip"
+    },
+    {
+      "id": "FE-BUILD",
+      "command": "npm run build",
+      "expected": "Exit 0, production bundle SHA-256 matches STAB-12.01 (index-0g75rlNC.js / index-Ct70UvH4.css)"
+    },
+    {
+      "id": "GIT-DIFF-CHECK",
+      "command": "git diff --check",
+      "expected": "Exit 0, no whitespace/conflict errors"
+    },
+    {
+      "id": "SECRET-SCAN",
+      "command": "Regex scan across Maven, frontend, runtime, and STAB-12.02 evidence logs",
+      "expected": "0 secret hits (secretScan=PASS)"
+    }
+  ]
+}

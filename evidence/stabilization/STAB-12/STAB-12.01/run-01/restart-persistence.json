@@ -1,0 +1,10 @@
+{
+  "jvmAndPostgresRestarted": true,
+  "activatedAtBefore": "2026-12-26T16:07:20.406865Z",
+  "activatedAtAfter": "2026-12-26T16:07:20.406865Z",
+  "microsecondMatch": true,
+  "s1UnreadAfterRestart": 8,
+  "snewUnreadAfterRestart": 2,
+  "teacherAUnreadAfterRestart": 0,
+  "backfillAfterRestart": 0
+}

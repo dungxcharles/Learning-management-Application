@@ -1,0 +1,244 @@
+{
+  "step": "STAB-12.04",
+  "gate": "GATE-STAB-12-04",
+  "headCommit": "c1f07e1",
+  "totalPartAAc": 20,
+  "passedPartAAc": 20,
+  "acNav01PromotedToPass": true,
+  "acceptanceCriteria": [
+    {
+      "ac": "AC-STAB-01",
+      "summary": "Đăng nhập lỗi tiếng Anh chung, giữ form, 401/403, đăng nhập hợp lệ",
+      "tcCodes": [
+        "TC-STAB-AUTH-01",
+        "TC-STAB-AUTH-02",
+        "TC-STAB-AUTH-03",
+        "TC-STAB-AUTH-04"
+      ],
+      "evidence": "STAB-12.01/run-01/after-auth-nav02-classes-1280.png, STAB-12.02 (test:auth=9/9), STAB-12.03 BA-01/BA-02",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-02",
+      "summary": "Đăng ký trùng username (thường & hoa-thường) lỗi tiếng Anh đúng trường",
+      "tcCodes": [
+        "TC-STAB-AUTH-05"
+      ],
+      "evidence": "STAB-12.01/run-01/api-db-readback.json, STAB-12.01/run-01/browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-03",
+      "summary": "Form tạo lớp dùng 100% nhãn tiếng Anh & hỗ trợ bàn phím",
+      "tcCodes": [
+        "TC-STAB-UI-01"
+      ],
+      "evidence": "STAB-12.01/run-01/browser-verification.json, STAB-12.03/run-01/browser-acceptance-matrix.json (BA-03/04)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-04",
+      "summary": "Modal Upload/Edit Document tiếng Anh; sửa metadata bảo toàn SHA-256 PDF",
+      "tcCodes": [
+        "TC-STAB-UI-02"
+      ],
+      "evidence": "STAB-12.01/run-01/api-db-readback.json, STAB-12.02 (test:documents=9/9)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-05",
+      "summary": "Menu 3 chấm tài liệu (kể cả bảng 1 dòng) không cắt viewport & xóa hợp lệ",
+      "tcCodes": [
+        "TC-STAB-UI-04",
+        "TC-STAB-UI-05"
+      ],
+      "evidence": "STAB-12.01/run-01/phase3-guards.json, STAB-12.03/run-01/viewport-measurements.json (1-row 3-dot at 1920 & 1105)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-06",
+      "summary": "Tên lớp 150 ký tự (có và không khoảng trắng) không tràn hay che nút",
+      "tcCodes": [
+        "TC-STAB-UI-06"
+      ],
+      "evidence": "STAB-12.01/run-01/after-auth-nav02-classes-1280.png, after-tablet-768-classes.png, STAB-12.03 BA-04 (1920/1105/768)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-08",
+      "summary": "Trang /quizzes toàn cục đúng dữ liệu, quyền, filter, F5, ẩn Draft với Student",
+      "tcCodes": [
+        "TC-STAB-GLOBAL-01",
+        "TC-STAB-GLOBAL-02",
+        "TC-STAB-GLOBAL-03",
+        "TC-STAB-GLOBAL-04",
+        "TC-STAB-GLOBAL-05"
+      ],
+      "evidence": "STAB-12.01/run-01/tc-matrix-43.json, STAB-12.02 (test:overview=7/7, test:quiz=45/45), STAB-12.03 BA-06/07",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-AS-GLOBAL-01",
+      "summary": "Trang /assignments toàn cục: 0/10 khác null, filter, F5, quyền, trạng thái thật",
+      "tcCodes": [
+        "TC-STAB-GLOBAL-01",
+        "TC-STAB-GLOBAL-02",
+        "TC-STAB-GLOBAL-03",
+        "TC-STAB-GLOBAL-04",
+        "TC-STAB-GLOBAL-05"
+      ],
+      "evidence": "STAB-12.01/run-01/tc-matrix-43.json, STAB-12.02 (test:overview=7/7), STAB-12.03 BA-06/07 (0/10 vs Submitted)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-11",
+      "summary": "Tab Stream dùng dữ liệu thật đã Publish, ẩn Draft, nhãn Published/Posted/Created (legacy NULL), click mở đúng đích",
+      "tcCodes": [
+        "TC-STAB-STREAM-01",
+        "TC-STAB-STREAM-02",
+        "TC-STAB-STREAM-03",
+        "TC-STAB-STREAM-04"
+      ],
+      "evidence": "STAB-12.01/run-01/tc-matrix-43.json, STAB-12.02 (test:stream=12/12), STAB-12.03 BA-06/07 (1920/1105/768)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-12",
+      "summary": "Form New/Edit Assignment tiếng Anh, chỉ rõ GMT+7, bảo toàn deadline microsecond",
+      "tcCodes": [
+        "TC-STAB-UI-03"
+      ],
+      "evidence": "STAB-12.01/run-01/api-db-readback.json, STAB-12.01/run-01/browser-verification.json",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-STAB-13",
+      "summary": "Màn chấm bài: tên file >=111 ký tự không chồng lấn, khóa trước hạn, tải trước chấm, 0->8, 400/403/409",
+      "tcCodes": [
+        "TC-STAB-UI-07",
+        "TC-STAB-UI-08",
+        "TC-STAB-UI-09"
+      ],
+      "evidence": "STAB-12.01/run-01/after-grading-long-filename-1280.png, STAB-12.03/run-01/after-teacher-grading-1920.png (BA-05)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NAV-01",
+      "summary": "Sidebar đúng 4 mục Notifications -> Classes -> Quizzes -> Assignments trọn luồng (chuột + bàn phím) ở 768/1105/1920, không chuông mock",
+      "tcCodes": [
+        "TC-STAB-NAV-01"
+      ],
+      "evidence": "STAB-12.01/run-01/tc-matrix-43.json, STAB-12.02 (103/103 FE), STAB-12.03 BA-03/06/07/08/11 (768/1105/1920) — CHỐT ĐẠT TOÀN LUỒNG",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NAV-02",
+      "summary": "3 URL cũ (/home, /documents, /results) redirect qua auth guard về /classes",
+      "tcCodes": [
+        "TC-STAB-NAV-02"
+      ],
+      "evidence": "STAB-12.01/run-01/after-auth-nav02-classes-1280.png, STAB-12.03 BA-01",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NAV-03",
+      "summary": "AccountMenu 2 mục (View profile, Sign out), /profile & đổi mật khẩu hủy JWT cũ (401)",
+      "tcCodes": [
+        "TC-STAB-NAV-03"
+      ],
+      "evidence": "STAB-12.01/run-01/phase3-guards.json, STAB-12.03 BA-03",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-01",
+      "summary": "Phát sinh đúng sự kiện Upload Doc, Publish Quiz/Asg, Grade null->0->8->0; không phát cho Draft/edit/cùng điểm/lỗi",
+      "tcCodes": [
+        "TC-STAB-NOTI-01",
+        "TC-STAB-NOTI-02",
+        "TC-STAB-NOTI-03",
+        "TC-STAB-NOTI-04",
+        "TC-STAB-NOTI-08"
+      ],
+      "evidence": "STAB-12.01/run-01/after-s1-noti-flow-1280.png, STAB-12.02 (348/348 BE + 15/15 test:notifications), STAB-12.03 BA-08",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-02",
+      "summary": "Cutoff 0 backfill, restart JVM+PG giữ activated_at microsecond, trigger 23514, regrade bài cũ, biên Snew join",
+      "tcCodes": [
+        "TC-STAB-NOTI-06",
+        "TC-STAB-NOTI-07",
+        "TC-STAB-DATA-02"
+      ],
+      "evidence": "STAB-12.01/run-01/migration-validation.json, restart-persistence.json, STAB-12.02 (348/348 BE)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-03",
+      "summary": "Mark-read chuột & bàn phím bền vững DB/F5/re-login, phân biệt Loading/Error+Retry/Empty",
+      "tcCodes": [
+        "TC-STAB-NOTI-09",
+        "TC-STAB-NOTI-13"
+      ],
+      "evidence": "STAB-12.01/run-01/after-noti13-recovered-1280.png, STAB-12.03/run-01/after-s1-notifications-1105.png, after-s1-retry-recovered-768.png",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-04",
+      "summary": "Mở đúng đích (Classes active, quiz_attempt=0); 404 xóa & 403 mất lớp giữ Read, không logout, mask Content unavailable, banner tiếng Anh",
+      "tcCodes": [
+        "TC-STAB-NOTI-10"
+      ],
+      "evidence": "STAB-12.01/run-01/phase3-guards.json, STAB-12.03/run-01/after-s2-guard-403-768.png (BA-09)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-05",
+      "summary": "Nguyên tử/rollback/dedup, cô lập tài khoản S1/S2/S3, cross-account 403, race api_aborted 0 rò rỉ",
+      "tcCodes": [
+        "TC-STAB-NOTI-05",
+        "TC-STAB-NOTI-08",
+        "TC-STAB-NOTI-12",
+        "TC-STAB-NAV-04"
+      ],
+      "evidence": "STAB-12.01/run-01/api-db-readback.json, STAB-12.02 (348/348 BE), STAB-12.03/run-01/after-teacher-race-clean-768.png (BA-10)",
+      "result": "Đạt"
+    },
+    {
+      "ac": "AC-NOTI-06",
+      "summary": "Teacher luôn 200 rỗng (0 DB rows), gỡ hoàn toàn NotificationBell mock, phân tách Loading/Error/Empty",
+      "tcCodes": [
+        "TC-STAB-NOTI-11",
+        "TC-STAB-NOTI-13"
+      ],
+      "evidence": "STAB-12.01/run-01/after-teacher-empty-noti11-1280.png, STAB-12.03/run-01/after-teacher-race-clean-768.png (BA-06/10)",
+      "result": "Đạt"
+    }
+  ],
+  "nfrs": [
+    {
+      "nfr": "NFR-STAB-01",
+      "summary": "UI 100% tiếng Anh (không rò raw tiếng Việt backend), không icon library, không hex trong notifications.css",
+      "evidence": "STAB-12.01/02/03 (0 lỗi tiếng Việt trên UI; 103/103 FE tests)",
+      "result": "Đạt"
+    },
+    {
+      "nfr": "NFR-STAB-02",
+      "summary": "Dữ liệu thật từ API/PostgreSQL, 0 mock/fallback trong luồng sản phẩm, ORM ddl-auto=validate 14 bảng",
+      "evidence": "STAB-12.01 migration-validation.json, STAB-12.02 348/348 BE",
+      "result": "Đạt"
+    },
+    {
+      "nfr": "NFR-STAB-03",
+      "summary": "Bảo mật phiên/JWT, không lộ secret trong log/bằng chứng, cô lập môi trường thử & tài nguyên người dùng",
+      "evidence": "STAB-12.01/02/03 secretScan=PASS, TC-STAB-BASE-01",
+      "result": "Đạt"
+    },
+    {
+      "nfr": "NFR-STAB-04",
+      "summary": "Responsive 768/1105/1920 (0 tràn ngang), chuột & bàn phím, phân biệt Loading/Error+Retry/Empty",
+      "evidence": "STAB-12.03 viewport-measurements.json (0 overflow ở cả 3 viewport)",
+      "result": "Đạt"
+    }
+  ]
+}
