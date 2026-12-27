@@ -11,10 +11,13 @@ export default function Layout() {
   const location = useLocation()
 
   const navigation = [
+    { path: '/home', label: 'Home', asset: 'nav-home' },
     { path: '/notifications', label: 'Notifications', asset: 'ui-bell' },
     { path: '/classes', label: 'Classes', asset: 'nav-classes' },
+    { path: '/documents', label: 'Documents', asset: 'nav-documents' },
     { path: '/quizzes', label: 'Quizzes', asset: 'nav-quizzes' },
     { path: '/assignments', label: 'Assignments', asset: 'nav-assignments' },
+    { path: '/results', label: 'Results', asset: 'nav-results' },
   ]
 
   return (

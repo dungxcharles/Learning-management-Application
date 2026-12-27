@@ -1,90 +1,110 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Loading from '../components/Loading.jsx'
 import EmptyState from '../components/EmptyState.jsx'
-import AssetImage from '../components/AssetImage.jsx'
-import { legacyOverviewService as overviewService } from '../services/legacyOverviewService.js'
 import { authService } from '../services/authService.js'
+import { overviewService } from '../services/overviewService.js'
+import { buildHomeOverview } from '../services/overviewHomeData.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { STRINGS } from '../constants/strings.js'
+import '../styles/globalResources.css'
 
-function formatDateTime(isoStr) {
-  if (!isoStr) return '—'
-  const d = new Date(isoStr)
-  return d.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
-
-function formatDateGroup(isoStr) {
-  if (!isoStr) return 'Earlier'
-  const d = new Date(isoStr)
-  const now = new Date()
-
-  const isToday =
-    d.getDate() === now.getDate() &&
-    d.getMonth() === now.getMonth() &&
-    d.getFullYear() === now.getFullYear()
-
-  if (isToday) return STRINGS.stream?.today || 'Today'
-
-  const yesterday = new Date(now)
-  yesterday.setDate(now.getDate() - 1)
-  const isYesterday =
-    d.getDate() === yesterday.getDate() &&
-    d.getMonth() === yesterday.getMonth() &&
-    d.getFullYear() === yesterday.getFullYear()
-
-  if (isYesterday) return STRINGS.stream?.yesterday || 'Yesterday'
-
-  return d.toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
-  })
-}
+const KIND_LABEL = { DOCUMENT: 'Document', QUIZ: 'Quiz', ASSIGNMENT: 'Assignment' }
+const SOURCE_LABEL = { documents: 'Documents', quizzes: 'Quizzes', assignments: 'Assignments' }
 
 /**
- * HomePage — FE-PL-09, FE-D-12
- * Global home page showing Recent Activity (top 15) and Upcoming Deadlines (top 6) across user classes.
- * No charts, no statistics.
+ * HomePage — PB-01.03 (B09)
+ * Global home page showing Recent Activity (top 15, STAB-09 ordering) and
+ * Upcoming Deadlines (top 6, serverTime-based) from authorized class APIs.
  */
 export default function HomePage() {
-  const navigate = useNavigate()
-  const [data, setData] = useState({ activity: [], deadlines: [] })
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(null)
-  const [retryCounter, setRetryCounter] = useState(0)
+  useDocumentTitle(STRINGS.overview?.home?.title || 'Home')
+  const [user, setUser] = useState(authService.getCurrentUser)
+  const scope = `${user?.id}:${user?.role}:${localStorage.getItem('jwt') || ''}`
+  const scopeNow = () => {
+    const current = authService.getCurrentUser()
+    return `${current?.id}:${current?.role}:${localStorage.getItem('jwt') || ''}`
+  }
+
+  const [classesState, setClassesState] = useState(null)
+  const [result, setResult] = useState(null)
+  const [retry, setRetry] = useState(0)
+  const [classRetry, setClassRetry] = useState(0)
+  const [accessNotice, setAccessNotice] = useState(null)
+
+  const deniedClasses = useRef(null)
+  const generation = useRef(0)
+  const previous = useRef(null)
+
+  useEffect(() => authService.subscribe(setUser), [])
 
   useEffect(() => {
-    let cancelled = false
-    const loadData = async () => {
-      try {
-        setLoading(true)
-        setLoadError(null)
-        const res = await overviewService.getHome()
-        if (!cancelled) {
-          setData(res)
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setLoadError(err.message || 'Failed to load home overview.')
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
+    const controller = new AbortController()
+    setClassesState(null)
+    setResult(null)
+    previous.current = null
+    const denied = deniedClasses.current?.scope === scope ? deniedClasses.current.ids : []
+    setAccessNotice((notice) => (notice?.scope === scope ? notice : null))
+
+    overviewService.getUserClasses({ signal: controller.signal }).then((classes) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        const list = Array.isArray(classes) ? classes.filter((cls) => !denied.includes(cls.id)) : []
+        setClassesState({ scope, classes: list })
+        deniedClasses.current = null
       }
-    }
-    loadData()
-    return () => {
-      cancelled = true
-    }
-  }, [retryCounter])
+    }).catch((error) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        setClassesState({ scope, error })
+      }
+    })
+
+    return () => controller.abort()
+  }, [scope, classRetry])
+
+  useEffect(() => {
+    if (classesState?.scope !== scope || !classesState.classes) return
+    const controller = new AbortController()
+    const version = ++generation.current
+    const oldBatches = previous.current?.scope === scope ? previous.current.batches : []
+
+    setResult(null)
+    overviewService.getHomeSources(classesState.classes, {
+      signal: controller.signal,
+      previousBatches: oldBatches,
+    }).then((batches) => {
+      if (controller.signal.aborted || version !== generation.current || scopeNow() !== scope) return
+      const forbidden = [...new Set(
+        batches.filter((batch) => batch.error?.status === 403).map((batch) => batch.classId),
+      )]
+      if (forbidden.length) {
+        deniedClasses.current = { scope, ids: forbidden }
+        previous.current = null
+        setResult(null)
+        setClassesState(null)
+        setAccessNotice({ scope, message: 'Your class access has changed.' })
+        setClassRetry((n) => n + 1)
+        return
+      }
+      previous.current = { scope, batches }
+      setResult({ scope, batches })
+    }).catch(() => {
+      if (!controller.signal.aborted && version === generation.current && scopeNow() === scope) {
+        setResult({ scope, error: 'Unable to load home overview.', batches: [] })
+      }
+    })
+
+    return () => controller.abort()
+  }, [classesState, scope, retry])
+
+  const current = result?.scope === scope ? result : null
+  const classError = classesState?.scope === scope ? classesState.error : null
+  const overview = buildHomeOverview(current?.batches || [], user?.role)
+  const loading = !classError && !current
+  const hasFullError = Boolean(classError || current?.error)
+  const hasPartialError = overview.failures.length > 0
 
   return (
     <PagePanel>
@@ -93,258 +113,150 @@ export default function HomePage() {
         subtitle="Overview of recent activity and upcoming deadlines across your classes."
       />
 
+      {accessNotice?.scope === scope && <p role="status">{accessNotice.message}</p>}
+
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0' }}>
+        <div role="status" style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common?.loading || 'Loading...'} />
         </div>
-      ) : loadError ? (
-        <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
-          <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
-            {loadError}
-          </p>
+      ) : hasFullError ? (
+        <div role="alert" className="global-message">
+          <p>{current?.error || 'Unable to load home overview.'}</p>
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={() => setRetryCounter((c) => c + 1)}
+            onClick={() => (classError ? setClassRetry((n) => n + 1) : setRetry((n) => n + 1))}
           >
             Retry
           </button>
         </div>
       ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: 'var(--space-6)',
-            alignItems: 'start',
-          }}
-        >
-          {/* Section 1: Recent Activity */}
-          <div className="content-card" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-3)' }}>
-              <h2 style={{ fontSize: '16px', fontWeight: 700, margin: 0 }}>
-                {STRINGS.overview?.home?.recentActivity || 'Recent activity'}
-              </h2>
-              <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
-                {data.activity.length} recent
-              </span>
-            </div>
-
-            {data.activity.length === 0 ? (
-              <EmptyState
-                message={
-                  authService.getCurrentUser()?.role === 'TEACHER'
-                    ? 'No recent activity yet. Create a class to get started.'
-                    : 'No recent activity yet. Join a class with a code to get started.'
-                }
-                slot="empty-stream"
-                action={
-                  <Link to="/classes" className="btn btn-secondary">
-                    Go to Classes
-                  </Link>
-                }
-              />
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                {data.activity.map((ev) => {
-                  const typeLabel =
-                    ev.type === 'document'
-                      ? 'Document'
-                      : ev.type === 'quiz'
-                      ? 'Quiz'
-                      : 'Assignment'
-
-                  return (
-                    <div
-                      key={`${ev.type}-${ev.id}`}
-                      onClick={() => navigate(ev.targetPath)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault()
-                          navigate(ev.targetPath)
-                        }
-                      }}
-                      style={{
-                        padding: 'var(--space-3) var(--space-4)',
-                        borderRadius: 'var(--radius-md)',
-                        border: '1px solid var(--color-border)',
-                        backgroundColor: 'var(--color-bg)',
-                        cursor: 'pointer',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        gap: 'var(--space-1)',
-                        transition: 'border-color var(--dur-fast), background-color var(--dur-fast)',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'var(--color-surface-subtle)'
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'var(--color-bg)'
-                      }}
-                    >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', minWidth: 0 }}>
-                        <span
-                          style={{
-                            fontSize: '11px',
-                            fontWeight: 700,
-                            padding: '2px 8px',
-                            borderRadius: 'var(--radius-sm)',
-                            backgroundColor: 'var(--color-surface-subtle)',
-                            color: 'var(--color-text-muted)',
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {ev.className}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '11px',
-                            fontWeight: 600,
-                            color: 'var(--color-text-muted)',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.04em',
-                          }}
-                        >
-                          {typeLabel}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '12px',
-                            color: 'var(--color-text-muted)',
-                            marginLeft: 'auto',
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {formatDateGroup(ev.postedAt)}
-                        </span>
-                      </div>
-
-                      <div
-                        style={{
-                          fontSize: '14px',
-                          fontWeight: 600,
-                          color: 'var(--color-text)',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {ev.title}
-                      </div>
-
-                      <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
-                        Posted by {ev.authorName}
-                      </div>
-                    </div>
-                  )
-                })}
-              </div>
-            )}
-          </div>
-
-          {/* Section 2: Upcoming Deadlines */}
-          <div className="content-card" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--color-border)', paddingBottom: 'var(--space-3)' }}>
-              <h2 style={{ fontSize: '16px', fontWeight: 700, margin: 0 }}>
-                {STRINGS.overview?.home?.upcomingDeadlines || 'Upcoming deadlines'}
-              </h2>
-              <span style={{ fontSize: '13px', color: 'var(--color-text-muted)' }}>
-                {data.deadlines.length} due
-              </span>
-            </div>
-
-            {data.deadlines.length === 0 ? (
-              <div
-                style={{
-                  textAlign: 'center',
-                  padding: 'var(--space-8) var(--space-4)',
-                  color: 'var(--color-text-muted)',
-                  fontSize: '14px',
-                }}
-              >
-                {STRINGS.overview?.home?.noDeadlines || 'No upcoming deadlines.'}
-              </div>
-            ) : (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
-                {data.deadlines.map((item) => (
-                  <div
-                    key={`${item.type}-${item.id}`}
-                    onClick={() => navigate(item.targetPath)}
-                    role="button"
-                    tabIndex={0}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault()
-                        navigate(item.targetPath)
-                      }
-                    }}
-                    style={{
-                      padding: 'var(--space-3) var(--space-4)',
-                      borderRadius: 'var(--radius-md)',
-                      border: '1px solid var(--color-border)',
-                      backgroundColor: 'var(--color-bg)',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      gap: 'var(--space-1)',
-                      transition: 'border-color var(--dur-fast), background-color var(--dur-fast)',
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.backgroundColor = 'var(--color-surface-subtle)'
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.backgroundColor = 'var(--color-bg)'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-                      <span
-                        style={{
-                          fontSize: '11px',
-                          fontWeight: 700,
-                          padding: '2px 8px',
-                          borderRadius: 'var(--radius-sm)',
-                          backgroundColor: 'var(--color-surface-subtle)',
-                          color: 'var(--color-text-muted)',
-                        }}
-                      >
-                        {item.className}
-                      </span>
-                      <span
-                        style={{
-                          fontSize: '11px',
-                          fontWeight: 600,
-                          color: 'var(--color-text-muted)',
-                          textTransform: 'uppercase',
-                        }}
-                      >
-                        {item.type}
-                      </span>
-                    </div>
-
-                    <div
-                      style={{
-                        fontSize: '14px',
-                        fontWeight: 600,
-                        color: 'var(--color-text)',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {item.title}
-                    </div>
-
-                    <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>
-                      Due: {formatDateTime(item.deadline)}
-                    </div>
-                  </div>
+        <>
+          {hasPartialError && (
+            <div role="alert" className="global-message">
+              <p>
+                {overview.activity.length > 0 || overview.deadlines.length > 0
+                  ? 'Partial results. Some class sections could not be loaded.'
+                  : 'Unable to load home overview.'}
+              </p>
+              <ul aria-label="Class sections that could not be loaded">
+                {overview.failures.map((batch) => (
+                  <li key={batch.key}>
+                    {batch.className} — {SOURCE_LABEL[batch.source] || batch.source}
+                  </li>
                 ))}
+              </ul>
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setRetry((n) => n + 1)}
+              >
+                Retry
+              </button>
+            </div>
+          )}
+
+          <div className="home-grid">
+            {/* Section 1: Recent Activity */}
+            <section className="content-card home-section" aria-labelledby="home-recent-heading">
+              <div className="home-section-header">
+                <h2 id="home-recent-heading">
+                  {STRINGS.overview?.home?.recentActivity || 'Recent activity'}
+                </h2>
+                <span className="home-section-count">{overview.activity.length} recent</span>
               </div>
-            )}
+
+              {overview.activity.length === 0 ? (
+                overview.hasActivityFailure ? (
+                  <p className="home-empty-inline" role="status">
+                    Recent activity could not be loaded. Use Retry above to try again.
+                  </p>
+                ) : (
+                  <EmptyState
+                    message={
+                      user?.role === 'TEACHER'
+                        ? 'No recent activity yet. Create a class to get started.'
+                        : 'No recent activity yet. Join a class with a code to get started.'
+                    }
+                    slot="empty-stream"
+                    action={
+                      <Link to="/classes" className="btn btn-secondary">
+                        Go to Classes
+                      </Link>
+                    }
+                  />
+                )
+              ) : (
+                <ul className="home-list" aria-label="Recent activity">
+                  {overview.activity.map((ev) => {
+                    const typeLabel = KIND_LABEL[ev.kind] || ev.kind
+                    return (
+                      <li key={ev.key}>
+                        <Link
+                          to={ev.targetPath}
+                          className="home-item-link"
+                          aria-label={`Open ${typeLabel} ${ev.title} in ${ev.className}`}
+                        >
+                          <div className="home-item-meta">
+                            <span className="home-class-pill">{ev.className}</span>
+                            <span className="home-kind-label">{typeLabel}</span>
+                          </div>
+                          <div className="home-item-title">{ev.title}</div>
+                          <div className="home-item-sub">
+                            {ev.timeLabel}: <time dateTime={ev.occurredAt}>{formatDateTimeGmt7(ev.occurredAt)} GMT+7</time>
+                          </div>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
+
+            {/* Section 2: Upcoming Deadlines */}
+            <section className="content-card home-section" aria-labelledby="home-deadlines-heading">
+              <div className="home-section-header">
+                <h2 id="home-deadlines-heading">
+                  {STRINGS.overview?.home?.upcomingDeadlines || 'Upcoming deadlines'}
+                </h2>
+                <span className="home-section-count">{overview.deadlines.length} due</span>
+              </div>
+
+              {overview.deadlines.length === 0 ? (
+                overview.hasDeadlineFailure ? (
+                  <p className="home-empty-inline" role="status">
+                    Upcoming deadlines could not be loaded. Use Retry above to try again.
+                  </p>
+                ) : (
+                  <p className="home-empty-inline">
+                    {STRINGS.overview?.home?.noDeadlines || 'No upcoming deadlines.'}
+                  </p>
+                )
+              ) : (
+                <ul className="home-list" aria-label="Upcoming deadlines">
+                  {overview.deadlines.map((item) => (
+                    <li key={item.key}>
+                      <Link
+                        to={item.targetPath}
+                        className="home-item-link"
+                        aria-label={`Open ${item.typeLabel} ${item.title} in ${item.className}`}
+                      >
+                        <div className="home-item-meta">
+                          <span className="home-class-pill">{item.className}</span>
+                          <span className="home-kind-label">{item.typeLabel}</span>
+                        </div>
+                        <div className="home-item-title">{item.title}</div>
+                        <div className="home-item-sub">
+                          Due: <time dateTime={item.deadline}>{formatDateTimeGmt7(item.deadline)} GMT+7</time>
+                        </div>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
           </div>
-        </div>
+        </>
       )}
     </PagePanel>
   )

@@ -1,72 +1,143 @@
-import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
-import DocumentList from '../components/DocumentList.jsx'
 import Loading from '../components/Loading.jsx'
 import EmptyState from '../components/EmptyState.jsx'
-import { legacyOverviewService as overviewService } from '../services/legacyOverviewService.js'
+import AssetImage from '../components/AssetImage.jsx'
+import { getFileSlot } from '../components/FileChip.jsx'
+import { authService } from '../services/authService.js'
+import { overviewService } from '../services/overviewService.js'
+import { documentService } from '../services/documentService.js'
+import {
+  mergeDocumentBatches,
+  filterDocumentBatches,
+  formatDocumentSize,
+} from '../services/overviewDocumentsData.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
+import { useToast } from '../context/ToastContext.jsx'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { STRINGS } from '../constants/strings.js'
+import '../styles/globalResources.css'
 
 /**
- * OverviewDocumentsPage — FE-PL-09, FE-D-12
- * Global read-only documents list aggregated across all user classes with class filter dropdown.
+ * OverviewDocumentsPage — PB-01.02 (B07)
+ * Global documents list aggregated from authorized class APIs with class filter,
+ * bounded concurrency fan-out (<= 4), JWT download, deep-link into class, and Retry.
  */
 export default function OverviewDocumentsPage() {
-  const [classes, setClasses] = useState([])
-  const [selectedClassId, setSelectedClassId] = useState('')
-  const [documents, setDocuments] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(null)
-  const [retryCounter, setRetryCounter] = useState(0)
+  useDocumentTitle(STRINGS.overview?.documents?.title || 'Documents')
+  const { showToast } = useToast()
+  const [params, setParams] = useSearchParams()
+  const selected = params.get('classId') || ''
 
-  // Load user classes once
-  useEffect(() => {
-    let cancelled = false
-    const loadClasses = async () => {
-      try {
-        const clsList = await overviewService.getUserClasses()
-        if (!cancelled) {
-          setClasses(clsList)
-        }
-      } catch (err) {
-        // Handled silently or logged
-      }
-    }
-    loadClasses()
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const [user, setUser] = useState(authService.getCurrentUser)
+  const scope = `${user?.id}:${user?.role}:${localStorage.getItem('jwt') || ''}`
+  const scopeNow = () => {
+    const current = authService.getCurrentUser()
+    return `${current?.id}:${current?.role}:${localStorage.getItem('jwt') || ''}`
+  }
 
-  // Load documents whenever selectedClassId or retryCounter changes
+  const [classesState, setClassesState] = useState(null)
+  const [result, setResult] = useState(null)
+  const [retry, setRetry] = useState(0)
+  const [classRetry, setClassRetry] = useState(0)
+  const [accessNotice, setAccessNotice] = useState(null)
+  const [downloadingId, setDownloadingId] = useState(null)
+
+  const deniedClasses = useRef(null)
+  const generation = useRef(0)
+  const previous = useRef(null)
+  const key = `${scope}:documents:${selected}`
+
+  useEffect(() => authService.subscribe(setUser), [])
+
   useEffect(() => {
-    let cancelled = false
-    const loadDocs = async () => {
-      try {
-        setLoading(true)
-        setLoadError(null)
-        const docs = await overviewService.getAllDocuments({
-          classId: selectedClassId || undefined,
-        })
-        if (!cancelled) {
-          setDocuments(docs)
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setLoadError(err.message || 'Failed to load documents.')
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
+    const controller = new AbortController()
+    setClassesState(null)
+    setResult(null)
+    previous.current = null
+    const denied = deniedClasses.current?.scope === scope ? deniedClasses.current.ids : []
+    setAccessNotice((notice) => (notice?.scope === scope ? notice : null))
+
+    overviewService.getUserClasses({ signal: controller.signal }).then((classes) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        const list = Array.isArray(classes) ? classes.filter((cls) => !denied.includes(cls.id)) : []
+        setClassesState({ scope, classes: list })
+        deniedClasses.current = null
       }
+    }).catch((error) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        setClassesState({ scope, error })
+      }
+    })
+
+    return () => controller.abort()
+  }, [scope, classRetry])
+
+  useEffect(() => {
+    if (classesState?.scope !== scope || !classesState.classes) return
+    const controller = new AbortController()
+    const version = ++generation.current
+    const targetClasses = selected
+      ? classesState.classes.filter((cls) => String(cls.id) === selected)
+      : classesState.classes
+
+    if (selected && targetClasses.length === 0) {
+      setResult({ key, error: 'This class is no longer available.', batches: [] })
+      return () => controller.abort()
     }
-    loadDocs()
-    return () => {
-      cancelled = true
+
+    const old = previous.current?.key === key ? previous.current.batches : []
+    const failedIds = old.filter((batch) => batch.error).map((batch) => batch.classId)
+    const needed = failedIds.length
+      ? targetClasses.filter((cls) => failedIds.includes(cls.id))
+      : targetClasses
+
+    setResult(null)
+    overviewService.getDocuments(needed, controller.signal).then((batches) => {
+      if (controller.signal.aborted || version !== generation.current || scopeNow() !== scope) return
+      const forbidden = batches.filter((batch) => batch.error?.status === 403).map((batch) => batch.classId)
+      if (forbidden.length) {
+        deniedClasses.current = { scope, ids: forbidden }
+        previous.current = null
+        setResult(null)
+        setClassesState(null)
+        setAccessNotice({ scope, message: 'Your class access has changed.' })
+        if (forbidden.some((id) => String(id) === selected)) setParams({}, { replace: true })
+        setClassRetry((n) => n + 1)
+        return
+      }
+      const merged = mergeDocumentBatches(old, batches, needed)
+      previous.current = { key, batches: merged }
+      setResult({ key, batches: merged })
+    }).catch(() => {
+      if (!controller.signal.aborted && version === generation.current && scopeNow() === scope) {
+        setResult({ key, error: 'Unable to load documents.', batches: [] })
+      }
+    })
+
+    return () => controller.abort()
+  }, [classesState, scope, selected, retry, key, setParams])
+
+  const handleDownload = async (doc) => {
+    if (downloadingId === doc.id) return
+    setDownloadingId(doc.id)
+    try {
+      await documentService.downloadDocument(doc)
+    } catch {
+      showToast({ type: 'error', message: STRINGS.documents.errors.downloadFailed })
+    } finally {
+      setDownloadingId(null)
     }
-  }, [selectedClassId, retryCounter])
+  }
+
+  const current = result?.key === key ? result : null
+  const classes = classesState?.scope === scope ? classesState.classes || [] : []
+  const classError = classesState?.scope === scope ? classesState.error : null
+  const { items: documents, failures } = filterDocumentBatches(current?.batches || [], selected)
+  const loading = !classError && !current
+  const hasError = Boolean(classError || current?.error || failures.length > 0)
 
   const classFilterSelect = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -76,14 +147,15 @@ export default function OverviewDocumentsPage() {
       <select
         id="overview-class-filter"
         className="form-input"
-        value={selectedClassId}
-        onChange={(e) => setSelectedClassId(e.target.value)}
+        value={selected}
+        disabled={!classesState?.classes}
+        onChange={(event) => setParams(event.target.value ? { classId: event.target.value } : {})}
         style={{ minWidth: '180px', height: 'var(--control-height)' }}
       >
         <option value="">{STRINGS.overview?.documents?.allClasses || 'All classes'}</option>
-        {classes.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
+        {classes.map((cls) => (
+          <option key={cls.id} value={cls.id}>
+            {cls.name}
           </option>
         ))}
       </select>
@@ -94,31 +166,52 @@ export default function OverviewDocumentsPage() {
     <PagePanel>
       <PageHeader
         title={STRINGS.overview?.documents?.title || 'Documents'}
-        subtitle="Shared documents across all your enrolled and teaching classes."
+        subtitle="Shared documents across your classes."
         actions={classFilterSelect}
       />
 
-      {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0' }}>
+      {accessNotice?.scope === scope && <p role="status">{accessNotice.message}</p>}
+
+      {loading && (
+        <div role="status" style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common?.loading || 'Loading...'} />
         </div>
-      ) : loadError ? (
-        <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
-          <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
-            {loadError}
+      )}
+
+      {hasError && (
+        <div role="alert" className="global-message">
+          <p>
+            {documents.length > 0
+              ? 'Partial results. Some classes could not be loaded.'
+              : current?.error || 'Unable to load documents.'}
           </p>
+          {failures.length > 0 && (
+            <ul aria-label="Classes that could not be loaded">
+              {failures.map((batch) => (
+                <li key={batch.classId}>{batch.className}</li>
+              ))}
+            </ul>
+          )}
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={() => setRetryCounter((c) => c + 1)}
+            onClick={() => (classError ? setClassRetry((n) => n + 1) : setRetry((n) => n + 1))}
           >
             Retry
           </button>
         </div>
-      ) : documents.length === 0 ? (
+      )}
+
+      {!loading && !hasError && documents.length === 0 && (
         <EmptyState
           variant="hero"
-          message={STRINGS.overview?.documents?.noDocuments || 'No documents shared across your classes yet.'}
+          message={
+            classes.length === 0
+              ? 'You have no classes yet.'
+              : selected
+                ? 'No documents found for this class.'
+                : STRINGS.overview?.documents?.noDocuments || 'No documents shared across your classes yet.'
+          }
           slot="empty-documents"
           action={
             <Link to="/classes" className="btn btn-secondary">
@@ -126,12 +219,69 @@ export default function OverviewDocumentsPage() {
             </Link>
           }
         />
-      ) : (
-        <DocumentList
-          documents={documents}
-          showClass={true}
-          canManage={false}
-        />
+      )}
+
+      {documents.length > 0 && (
+        <div className="table-card global-table-scroll">
+          <table className="data-table global-table">
+            <thead>
+              <tr>
+                <th>{STRINGS.documents?.columns?.name || 'Name'}</th>
+                <th>Class</th>
+                <th>Posted (GMT+7)</th>
+                <th>{STRINGS.documents?.columns?.size || 'Size'}</th>
+                <th className="global-align-right">{STRINGS.common?.actions || 'Actions'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {documents.map((doc) => {
+                const filename = doc.originalFileName || doc.title
+                const slot = getFileSlot(filename)
+                const isDownloading = downloadingId === doc.id
+
+                return (
+                  <tr key={`${doc.classId}:${doc.id}`}>
+                    <td>
+                      <div className="global-doc-cell">
+                        <span className="global-doc-icon">
+                          <AssetImage slot={slot} width={20} height={20} alt="" />
+                        </span>
+                        <div className="global-doc-body">
+                          <Link
+                            to={doc.targetPath}
+                            className="global-doc-title-link"
+                            aria-label={`Open ${doc.title} in ${doc.className}`}
+                          >
+                            {doc.title}
+                          </Link>
+                          {doc.description && <span className="global-doc-meta">{doc.description}</span>}
+                          <span className="global-doc-meta">
+                            {filename}
+                            {doc.fileType ? ` · ${doc.fileType}` : ''}
+                          </span>
+                        </div>
+                      </div>
+                    </td>
+                    <td>{doc.className}</td>
+                    <td className="global-nowrap">{formatDateTimeGmt7(doc.createdAt)}</td>
+                    <td className="global-nowrap">{formatDocumentSize(doc.fileSize)}</td>
+                    <td className="global-align-right global-nowrap">
+                      <button
+                        type="button"
+                        className="btn btn-secondary"
+                        disabled={isDownloading}
+                        aria-label={`Download ${doc.title}`}
+                        onClick={() => handleDownload(doc)}
+                      >
+                        {isDownloading ? 'Downloading...' : STRINGS.documents?.downloadBtn || 'Download'}
+                      </button>
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
     </PagePanel>
   )

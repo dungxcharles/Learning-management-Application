@@ -1,10 +1,94 @@
 .global-filter { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
 .global-filter select { width: min(320px, 100%); }
-.global-message { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin: 16px 0; }
+.global-message { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin: 16px 0; background-color: var(--color-danger-bg); color: var(--color-text); }
+.global-message p { margin: 0 0 8px; color: var(--color-danger); font-weight: 600; }
+.global-message ul { margin: 0 0 12px; padding-left: 20px; }
 .global-message li { overflow-wrap: anywhere; }
 .global-table-scroll { overflow-x: auto; max-width: 100%; }
 .global-table { width: 100%; min-width: 580px; }
 .global-table th { text-align: left; }
 .global-table td { overflow-wrap: anywhere; }
 .global-table a { font-weight: 600; }
+.global-table th.global-align-right,
+.global-table td.global-align-right { text-align: right; }
 .global-quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+.global-doc-cell { display: flex; align-items: flex-start; gap: var(--space-3); min-width: 0; }
+.global-doc-icon { flex-shrink: 0; display: inline-flex; margin-top: 2px; }
+.global-doc-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.global-doc-title-link { color: var(--color-text); font-weight: 600; font-size: 14px; text-decoration: none; overflow-wrap: anywhere; }
+.global-doc-title-link:hover,
+.global-doc-title-link:focus-visible { color: var(--color-accent); text-decoration: underline; outline-offset: 2px; }
+.global-doc-meta { color: var(--color-text-muted); font-size: 12px; overflow-wrap: anywhere; }
+.global-nowrap { white-space: nowrap; }
+
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-6);
+  align-items: start;
+}
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: 0;
+  min-width: 0;
+}
+.home-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: var(--space-3);
+}
+.home-section-header h2 { font-size: 16px; font-weight: 700; margin: 0; }
+.home-section-count { font-size: 13px; color: var(--color-text-muted); white-space: nowrap; }
+.home-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.home-item-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.home-item-link:hover,
+.home-item-link:focus-visible {
+  background-color: var(--color-surface-subtle);
+  border-color: var(--color-border-hover);
+  text-decoration: none;
+}
+.home-item-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+.home-item-meta { display: flex; align-items: center; gap: var(--space-2); flex-wrap: wrap; min-width: 0; }
+.home-class-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-muted);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.home-kind-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.home-item-title { font-size: 14px; font-weight: 600; color: var(--color-text); overflow-wrap: anywhere; }
+.home-item-sub { font-size: 12px; color: var(--color-text-muted); overflow-wrap: anywhere; }
+.home-empty-inline { text-align: center; padding: var(--space-8) var(--space-4); color: var(--color-text-muted); font-size: 14px; margin: 0; }
+
+.global-results-awaiting { color: var(--color-text-muted); font-weight: 500; font-style: italic; font-size: 13px; }
+.global-results-score { font-weight: 700; font-size: 14px; }

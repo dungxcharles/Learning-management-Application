@@ -1,5 +1,8 @@
 import api from '../api/axios.js'
 import { collectResources } from './overviewData.js'
+import { collectOverviewDocuments } from './overviewDocumentsData.js'
+import { collectHomeSources } from './overviewHomeData.js'
+import { collectStudentResults, collectTeacherResults } from './overviewResultsData.js'
 
 // Production global lists: real authorized API data only; no mock or fallback.
 export const overviewService = {
@@ -11,5 +14,39 @@ export const overviewService = {
     return collectResources(classes, async (id) => {
       return (await api.get(`/classes/${id}/${kind}`, { signal })).data
     }, signal)
+  },
+  async getDocuments(classes, signal) {
+    return collectOverviewDocuments(classes, async (id, requestSignal) => {
+      return (await api.get(`/classes/${id}/documents`, { signal: requestSignal })).data
+    }, signal)
+  },
+  async getHomeSources(classes, { signal, previousBatches } = {}) {
+    return collectHomeSources(classes, async (classId, source, requestSignal) => {
+      return (await api.get(`/classes/${classId}/${source}`, { signal: requestSignal })).data
+    }, { signal, previousBatches })
+  },
+  async getStudentResults(classes, { signal, previous } = {}) {
+    return collectStudentResults(
+      classes,
+      {
+        readResource: async (classId, source, requestSignal) =>
+          (await api.get(`/classes/${classId}/${source}`, { signal: requestSignal })).data,
+        readAttemptResult: async (attemptId, requestSignal) =>
+          (await api.get(`/attempts/${attemptId}`, { signal: requestSignal })).data,
+      },
+      { signal, previous },
+    )
+  },
+  async getTeacherResults(classes, { signal, previous } = {}) {
+    return collectTeacherResults(
+      classes,
+      {
+        readResource: async (classId, source, requestSignal) =>
+          (await api.get(`/classes/${classId}/${source}`, { signal: requestSignal })).data,
+        readProgress: async (classId, type, id, requestSignal) =>
+          (await api.get(`/classes/${classId}/progress`, { params: { type, id }, signal: requestSignal })).data,
+      },
+      { signal, previous },
+    )
   },
 }
