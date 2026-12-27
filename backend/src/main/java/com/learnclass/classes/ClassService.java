@@ -10,6 +10,7 @@ import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.DbClock;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
@@ -55,6 +56,7 @@ public class ClassService {
     private final JdbcTemplate jdbcTemplate;
     private final TransactionTemplate txTemplate;
     private final DbClock dbClock;
+    private final NotificationProducer notificationProducer;
 
     public ClassService(ClassRepository classRepository,
                         ClassMemberRepository memberRepository,
@@ -62,7 +64,8 @@ public class ClassService {
                         UserRepository userRepository,
                         JdbcTemplate jdbcTemplate,
                         PlatformTransactionManager txManager,
-                        DbClock dbClock) {
+                        DbClock dbClock,
+                        NotificationProducer notificationProducer) {
         this.classRepository = classRepository;
         this.memberRepository = memberRepository;
         this.userHiddenClassRepository = userHiddenClassRepository;
@@ -70,6 +73,7 @@ public class ClassService {
         this.jdbcTemplate = jdbcTemplate;
         this.txTemplate = new TransactionTemplate(txManager);
         this.dbClock = dbClock;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional
@@ -156,6 +160,7 @@ public class ClassService {
                 Instant serverJoinedAt = dbClock.now();
                 ClassMember m = memberRepository.saveAndFlush(
                         new ClassMember(lockedClass.getId(), student.getId(), serverJoinedAt));
+                notificationProducer.onClassMemberJoined(m, lockedClass, student);
                 return JoinClassResponse.of(lockedClass, m);
             });
         } catch (DataIntegrityViolationException e) {

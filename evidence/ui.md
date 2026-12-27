@@ -602,3 +602,20 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** `PB-05` (Notifications mở rộng) & `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-04`.
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-04` (`3/3 GATE`, `AC-PB-G08`) trước khi mở `PB-05`.
 - **Bảng tra:** Đã cập nhật `ClassListPage.jsx`, `classService.js` và bổ sung mục `PB-04` vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 22:34 (UTC+07:00) — PB-05 (Notifications mở rộng: Sự kiện Teacher in-app & `Mark all as read`)
+- **Nhánh:** `feat/remaining` (nền HEAD `d56b368` đã chốt `PB-04`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-05.04`: cập nhật `frontend/src/services/notificationService.js` (thêm `markAllAsRead({ signal })` gọi `PATCH /notifications/read-all` không truyền body), `frontend/src/services/notificationData.js` (bổ sung `ASSIGNMENT_SUBMITTED`, `CLASS_MEMBER_JOINED`, `CLASS` target → `/classes/{id}/members`, `normalizeNotificationReadAllResponse`, `applyMarkAllReadResult` bảo toàn `readAt` cũ, `executeMarkAllReadFlow`, ánh xạ lỗi `markAll` 100% tiếng Anh), `frontend/src/pages/NotificationsPage.jsx` & `frontend/src/styles/notifications.css` (hiển thị unread pill + nút **Mark all as read** cho cả Student & Teacher, disable khi `unreadCount === 0` hoặc đang gọi API, chặn double-click, giữ nguyên trạng thái unread + alert lỗi tiếng Anh khi HTTP `500`, `AbortController` + guard phiên chống rò state khi đổi tài khoản, 0 mã hex, 0 icon library).
+  - Xác nhận `frontend/src/components/class/AssignmentsTab.jsx` đã mở đúng `AssignmentSubmissionsView` khi Teacher truy cập `/classes/{id}/assignments?assignmentId={id}` cho Assignment `PUBLISHED` (không cần sửa thêm).
+  - Mở rộng `frontend/test/notificationData.test.js` (+3 nhóm test kiểm 2 event Teacher mới, `CLASS → members`, masking `UNAVAILABLE`, `applyMarkAllReadResult`, `executeMarkAllReadFlow` khi `unreadCount=0` / `500` / stale / thành công, `0` chuỗi tiếng Việt).
+- **Phép kiểm và kết quả:**
+  - `npm run test:notifications`: **18/18 PASS** ([frontend-test-notifications.log](test-logs/part-b-pb-05/frontend-test-notifications.log)).
+  - `npm run test:all`: **142/142 PASS** ([frontend-test-all.log](test-logs/part-b-pb-05/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BJe1mZlF.js`, `index-lvqsOeM5.css`, [frontend-build.log](test-logs/part-b-pb-05/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15205`, `TC-PB-13` & `TC-PB-14`, 19/19 bước Đạt, `1280×900` & `768×900` 0 tràn ngang, 100% tiếng Anh, `0` console error / `0` pageerror JS): S1 bấm **Mark all as read** gặp `500` giả lập giữ nguyên `3 unread` + hiện alert tiếng Anh, bấm `Retry` thành công (`All caught up`, button `disabled`, bền sau `F5` & đăng xuất/đăng nhập lại); S2 vẫn giữ `2 unread` cách ly hoàn toàn; Teacher A thấy đủ 4 mục (`ASSIGNMENT_SUBMITTED`, `CLASS_MEMBER_JOINED` S2 & S1, và mục lớp đã xóa `Content unavailable`), bấm `Student Two` mở `/classes/1/members`, bấm `Lab 1 PB05` mở `/classes/1/assignments?assignmentId=1` (`Submissions: Lab 1 PB05` hiện `s2_v2.pdf`), bấm `Content unavailable` trả `404` hiện cảnh báo tiếng Anh & giữ `Read`, kích hoạt **Mark all as read** bằng bàn phím (`Enter`) chuyển `All caught up` + `disabled`, bền sau `F5`. Ảnh host-verified: [browser-pb05-teacher-final.png](test-logs/part-b-pb-05/browser-pb05-teacher-final.png), proxy log: [live-proxy.log](test-logs/part-b-pb-05/live-proxy.log).
+- **Chưa làm hoặc chưa chạy:** `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-05`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-05` (`4/4 GATE`, `AC-PB-NOTI-01`, `AC-PB-NOTI-02`) trước khi mở `PB-06`.
+- **Bảng tra:** Đã bổ sung mục `PB-05` (3 dòng) vào [docs/ui-index.md](../docs/ui-index.md).

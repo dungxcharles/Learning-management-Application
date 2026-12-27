@@ -246,10 +246,10 @@ class NotificationStorageAndApiIntegrationTest {
         assertEquals(HttpStatus.OK, cursorResp.getStatusCode());
         assertEquals(List.of(), cursorResp.getBody().get("items"));
 
-        // Teacher cannot mark-read existing or non-existent notifications (always 403)
+        // Teacher cannot mark-read another user's notification (403); non-existent ID returns 404 (PB-05.02)
         assertEquals(HttpStatus.FORBIDDEN,
                 exchange(HttpMethod.PATCH, "/notifications/" + s1Noti.getId() + "/read", teacherToken, Map.of("recipientId", s1Id)).getStatusCode());
-        assertEquals(HttpStatus.FORBIDDEN,
+        assertEquals(HttpStatus.NOT_FOUND,
                 exchange(HttpMethod.PATCH, "/notifications/99999999/read", teacherToken, null).getStatusCode());
         assertNull(notificationRepository.findById(s1Noti.getId()).orElseThrow().getReadAt());
     }

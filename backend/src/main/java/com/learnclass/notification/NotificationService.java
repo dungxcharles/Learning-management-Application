@@ -109,10 +109,7 @@ public class NotificationService {
         NotificationCursor cursor = parseOptionalCursor(cursorParam);
         Instant serverTime = fetchServerTime();
 
-        if (currentUser.getRole() == Role.TEACHER) {
-            return new NotificationListResponse(List.of(), 0L, null, serverTime);
-        }
-        if (currentUser.getRole() != Role.STUDENT) {
+        if (currentUser.getRole() != Role.STUDENT && currentUser.getRole() != Role.TEACHER) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền truy cập thông báo");
         }
 
@@ -133,14 +130,14 @@ public class NotificationService {
                         page.get(page.size() - 1).getId())
                 : null;
 
-        List<NotificationItemResponse> items = projectItems(page, recipientId);
+        List<NotificationItemResponse> items = projectItems(page, recipientId, currentUser.getRole());
         return new NotificationListResponse(items, unreadCount, nextCursor, serverTime);
     }
 
     @Transactional
     public NotificationReadResponse markRead(Long id) {
         User currentUser = CurrentUser.get();
-        if (currentUser.getRole() != Role.STUDENT) {
+        if (currentUser.getRole() != Role.STUDENT && currentUser.getRole() != Role.TEACHER) {
             throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền đánh dấu thông báo này");
         }
         if (id == null || id <= 0) {
@@ -168,6 +165,23 @@ public class NotificationService {
     }
 
     /**
+     * PB-05.03 (AC-PB-NOTI-02): {@code PATCH /api/v1/notifications/read-all}.
+     * Marks all currently unread notifications belonging to the authenticated user (Student or Teacher)
+     * in one transaction without overwriting existing {@code read_at} timestamps or touching other accounts.
+     */
+    @Transactional
+    public NotificationReadAllResponse markAllRead() {
+        User currentUser = CurrentUser.get();
+        if (currentUser.getRole() != Role.STUDENT && currentUser.getRole() != Role.TEACHER) {
+            throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền đánh dấu thông báo");
+        }
+        int updatedCount = notificationRepository.markAllReadForRecipient(currentUser.getId());
+        long unreadCount = notificationRepository.countByRecipientIdAndReadAtIsNull(currentUser.getId());
+        Instant serverTime = fetchServerTime();
+        return new NotificationReadAllResponse(updatedCount, unreadCount, serverTime);
+    }
+
+    /**
      * STAB-10.04 (contract STAB-06.02): {@code GET /api/v1/notifications/{id}/target}.
      *
      * <p>Shares {@link #evaluateTargetAccess} with {@link #list} so list availability
@@ -178,7 +192,8 @@ public class NotificationService {
     @Transactional(readOnly = true)
     public NotificationTargetResponse resolveTarget(Long id) {
         User currentUser = CurrentUser.get();
-        if (currentUser.getRole() != Role.STUDENT) {
+        Role recipientRole = currentUser.getRole();
+        if (recipientRole != Role.STUDENT && recipientRole != Role.TEACHER) {
             throw new BusinessException(403, "FORBIDDEN", GENERIC_FORBIDDEN_MESSAGE);
         }
         if (id == null || id <= 0) {
@@ -199,7 +214,7 @@ public class NotificationService {
         Map<Long, ClassMember> memberships = new HashMap<>();
         if (eventClassId != null) {
             classRepository.findById(eventClassId).ifPresent(c -> classes.put(c.getId(), c));
-            if (classes.containsKey(eventClassId)) {
+            if (recipientRole == Role.STUDENT && classes.containsKey(eventClassId)) {
                 classMemberRepository.findByClassIdAndStudentId(eventClassId, recipientId)
                         .ifPresent(m -> memberships.put(eventClassId, m));
             }
@@ -210,18 +225,10 @@ public class NotificationService {
         Map<Long, Assignment> assignments = Map.of();
         Map<Long, Submission> submissions = Map.of();
 
-        if (eventClassId != null && classes.containsKey(eventClassId) && memberships.containsKey(eventClassId)) {
-            switch (event.getType()) {
-                case DOCUMENT_UPLOADED -> documents = documentRepository.findById(event.getTargetId())
-                        .map(d -> Map.of(d.getId(), d))
-                        .orElse(Map.of());
-                case QUIZ_PUBLISHED -> quizzes = quizRepository.findById(event.getTargetId())
-                        .map(q -> Map.of(q.getId(), q))
-                        .orElse(Map.of());
-                case ASSIGNMENT_PUBLISHED -> assignments = assignmentRepository.findById(event.getTargetId())
-                        .map(a -> Map.of(a.getId(), a))
-                        .orElse(Map.of());
-                case ASSIGNMENT_GRADED, ASSIGNMENT_GRADE_UPDATED -> {
+        Clazz loadedClass = eventClassId == null ? null : classes.get(eventClassId);
+        if (loadedClass != null) {
+            if (recipientRole == Role.TEACHER && recipientId.equals(loadedClass.getTeacherId())) {
+                if (event.getType() == NotificationType.ASSIGNMENT_SUBMITTED) {
                     submissions = submissionRepository.findById(event.getSourceId())
                             .map(s -> Map.of(s.getId(), s))
                             .orElse(Map.of());
@@ -229,11 +236,34 @@ public class NotificationService {
                             .map(a -> Map.of(a.getId(), a))
                             .orElse(Map.of());
                 }
+            } else if (recipientRole == Role.STUDENT && memberships.containsKey(eventClassId)) {
+                switch (event.getType()) {
+                    case DOCUMENT_UPLOADED -> documents = documentRepository.findById(event.getTargetId())
+                            .map(d -> Map.of(d.getId(), d))
+                            .orElse(Map.of());
+                    case QUIZ_PUBLISHED -> quizzes = quizRepository.findById(event.getTargetId())
+                            .map(q -> Map.of(q.getId(), q))
+                            .orElse(Map.of());
+                    case ASSIGNMENT_PUBLISHED -> assignments = assignmentRepository.findById(event.getTargetId())
+                            .map(a -> Map.of(a.getId(), a))
+                            .orElse(Map.of());
+                    case ASSIGNMENT_GRADED, ASSIGNMENT_GRADE_UPDATED -> {
+                        submissions = submissionRepository.findById(event.getSourceId())
+                                .map(s -> Map.of(s.getId(), s))
+                                .orElse(Map.of());
+                        assignments = assignmentRepository.findById(event.getTargetId())
+                                .map(a -> Map.of(a.getId(), a))
+                                .orElse(Map.of());
+                    }
+                    case ASSIGNMENT_SUBMITTED, CLASS_MEMBER_JOINED -> {
+                        // Teacher-only events: rejected as 403 in evaluateTargetAccess.
+                    }
+                }
             }
         }
 
         TargetAccessDecision decision = evaluateTargetAccess(
-                event, recipientId, documents, quizzes, assignments, submissions, classes, memberships);
+                event, recipientId, recipientRole, documents, quizzes, assignments, submissions, classes, memberships);
         return switch (decision.status()) {
             case AVAILABLE -> new NotificationTargetResponse(
                     event.getTargetType(),
@@ -270,7 +300,7 @@ public class NotificationService {
         return dbTime != null ? dbTime.toInstant() : Instant.now();
     }
 
-    private List<NotificationItemResponse> projectItems(List<Notification> page, Long recipientId) {
+    private List<NotificationItemResponse> projectItems(List<Notification> page, Long recipientId, Role recipientRole) {
         if (page.isEmpty()) {
             return List.of();
         }
@@ -286,9 +316,12 @@ public class NotificationService {
                 case DOCUMENT_UPLOADED -> documentIds.add(event.getTargetId());
                 case QUIZ_PUBLISHED -> quizIds.add(event.getTargetId());
                 case ASSIGNMENT_PUBLISHED -> assignmentIds.add(event.getTargetId());
-                case ASSIGNMENT_GRADED, ASSIGNMENT_GRADE_UPDATED -> {
+                case ASSIGNMENT_GRADED, ASSIGNMENT_GRADE_UPDATED, ASSIGNMENT_SUBMITTED -> {
                     submissionIds.add(event.getSourceId());
                     assignmentIds.add(event.getTargetId());
+                }
+                case CLASS_MEMBER_JOINED -> {
+                    // Target class is collected via event.getClassId() below.
                 }
             }
         }
@@ -326,13 +359,16 @@ public class NotificationService {
                         .collect(Collectors.toMap(Clazz::getId, Function.identity()));
 
         Map<Long, ClassMember> memberships = new HashMap<>();
-        for (ClassMember member : classMemberRepository.findByStudentIdOrderByJoinedAtDesc(recipientId)) {
-            memberships.put(member.getClassId(), member);
+        if (recipientRole == Role.STUDENT) {
+            for (ClassMember member : classMemberRepository.findByStudentIdOrderByJoinedAtDesc(recipientId)) {
+                memberships.put(member.getClassId(), member);
+            }
         }
 
         List<NotificationItemResponse> result = new ArrayList<>(page.size());
         for (Notification notification : page) {
-            result.add(toItemResponse(notification, recipientId, documents, quizzes, assignments, submissions, classes, memberships));
+            result.add(toItemResponse(
+                    notification, recipientId, recipientRole, documents, quizzes, assignments, submissions, classes, memberships));
         }
         return result;
     }
@@ -340,6 +376,7 @@ public class NotificationService {
     private NotificationItemResponse toItemResponse(
             Notification notification,
             Long recipientId,
+            Role recipientRole,
             Map<Long, Document> documents,
             Map<Long, Quiz> quizzes,
             Map<Long, Assignment> assignments,
@@ -352,7 +389,7 @@ public class NotificationService {
         boolean read = readAt != null;
 
         TargetAccessDecision decision = evaluateTargetAccess(
-                event, recipientId, documents, quizzes, assignments, submissions, classes, memberships);
+                event, recipientId, recipientRole, documents, quizzes, assignments, submissions, classes, memberships);
         if (decision.status() != TargetAccessStatus.AVAILABLE) {
             return new NotificationItemResponse(
                     notification.getId(),
@@ -393,6 +430,7 @@ public class NotificationService {
     private TargetAccessDecision evaluateTargetAccess(
             NotificationEvent event,
             Long recipientId,
+            Role recipientRole,
             Map<Long, Document> documents,
             Map<Long, Quiz> quizzes,
             Map<Long, Assignment> assignments,
@@ -408,6 +446,35 @@ public class NotificationService {
         if (clazz == null) {
             return TargetAccessDecision.notFound();
         }
+
+        if (recipientRole == Role.TEACHER) {
+            // Check class ownership BEFORE resource existence so non-owner teachers never get a resource oracle.
+            if (!recipientId.equals(clazz.getTeacherId())) {
+                return TargetAccessDecision.forbidden();
+            }
+            return switch (event.getType()) {
+                case ASSIGNMENT_SUBMITTED -> {
+                    Assignment assignment = assignments.get(event.getTargetId());
+                    Submission submission = submissions.get(event.getSourceId());
+                    if (assignment == null
+                            || !eventClassId.equals(assignment.getClassId())
+                            || submission == null
+                            || !event.getTargetId().equals(submission.getAssignmentId())) {
+                        yield TargetAccessDecision.notFound();
+                    }
+                    yield TargetAccessDecision.available(clazz);
+                }
+                case CLASS_MEMBER_JOINED -> {
+                    if (!eventClassId.equals(event.getTargetId())) {
+                        yield TargetAccessDecision.notFound();
+                    }
+                    yield TargetAccessDecision.available(clazz);
+                }
+                case DOCUMENT_UPLOADED, QUIZ_PUBLISHED, ASSIGNMENT_PUBLISHED,
+                        ASSIGNMENT_GRADED, ASSIGNMENT_GRADE_UPDATED -> TargetAccessDecision.forbidden();
+            };
+        }
+
         // Check class membership BEFORE resource existence so a student who lost class
         // access always receives 403 FORBIDDEN (no resource-existence oracle).
         ClassMember member = memberships.get(eventClassId);
@@ -460,6 +527,7 @@ public class NotificationService {
                 }
                 yield TargetAccessDecision.available(clazz);
             }
+            case ASSIGNMENT_SUBMITTED, CLASS_MEMBER_JOINED -> TargetAccessDecision.forbidden();
         };
     }
 }

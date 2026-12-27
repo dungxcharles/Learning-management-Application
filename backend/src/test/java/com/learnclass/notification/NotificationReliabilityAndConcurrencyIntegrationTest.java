@@ -352,7 +352,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
                 multipartReq(HttpMethod.POST, "/classes/" + classId + "/documents", teacherToken, upload1).getStatusCode());
 
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM document WHERE class_id = ?", Integer.class, classId));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ?", Integer.class, classId));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ? AND source_type = 'DOCUMENT'", Integer.class, classId));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id IN (?, ?)", Integer.class, s1Id, s2Id));
         assertEquals(filesBefore, snapshotStorageFiles(), "Orphan physical file must be deleted on rollback");
         assertEquals(0, listItems(s1Token).size());
@@ -371,7 +371,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
                 multipartReq(HttpMethod.POST, "/classes/" + classId + "/documents", teacherToken, upload2).getStatusCode());
 
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM document WHERE class_id = ?", Integer.class, classId));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ?", Integer.class, classId));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ? AND source_type = 'DOCUMENT'", Integer.class, classId));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id IN (?, ?)", Integer.class, s1Id, s2Id));
         assertEquals(filesBefore, snapshotStorageFiles(), "Orphan physical file must be deleted on late pre-commit rollback");
         assertEquals(0, listItems(s1Token).size());
@@ -392,7 +392,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
                 jsonReq(HttpMethod.POST, "/quizzes/" + quizId + "/publish", teacherToken, null).getStatusCode());
         assertEquals("DRAFT", jdbc.queryForObject("SELECT status FROM quiz WHERE id = ?", String.class, quizId));
         assertNull(dbInstant("SELECT published_at FROM quiz WHERE id = ?", quizId));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ?", Integer.class, classId));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ? AND source_type IN ('QUIZ', 'ASSIGNMENT')", Integer.class, classId));
 
         // 2b. Late pre-commit fault (after event + notifications written) on Quiz & Assignment Publish
         reset(eventStore);
@@ -411,7 +411,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         assertEquals("DRAFT", jdbc.queryForObject("SELECT status FROM assignment WHERE id = ?", String.class, asgId));
         assertNull(dbInstant("SELECT published_at FROM assignment WHERE id = ?", asgId));
 
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ?", Integer.class, classId));
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event WHERE class_id = ? AND source_type IN ('QUIZ', 'ASSIGNMENT')", Integer.class, classId));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id IN (?, ?)", Integer.class, s1Id, s2Id));
         assertEquals(0, listItems(s1Token).size());
 
@@ -463,7 +463,8 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         assertNull(afterFail1.getGradedAt());
         assertEquals(0L, afterFail1.getGradeRevision());
         assertEquals(0, jdbc.queryForObject(
-                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ?", Integer.class, subId));
+                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ? AND event_family = 'GRADE_CHANGED'",
+                Integer.class, subId));
 
         // 3b. Real grading null -> 8.00 commits cleanly (rev=1)
         reset(eventStore);
@@ -483,7 +484,8 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         assertEquals("First valid grade", afterFail2.getFeedback());
         assertEquals(1L, afterFail2.getGradeRevision());
         assertEquals(1, jdbc.queryForObject(
-                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ?", Integer.class, subId));
+                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ? AND event_family = 'GRADE_CHANGED'",
+                Integer.class, subId));
         // S1 sees only ASSIGNMENT_PUBLISHED + ASSIGNMENT_GRADED(8.00)
         assertEquals(2, listItems(s1Token).size());
     }
@@ -628,7 +630,8 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
 
         assertEquals(3L, submissions.findById(subId).orElseThrow().getGradeRevision());
         assertEquals(3, jdbc.queryForObject(
-                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ?", Integer.class, subId));
+                "SELECT COUNT(*) FROM notification_event WHERE source_type='SUBMISSION' AND source_id = ? AND event_family = 'GRADE_CHANGED'",
+                Integer.class, subId));
 
         List<Map<String, Object>> s1Items = listItems(s1Token);
         // 2 docs + 1 asg publish + 3 grade events = 6 distinct items

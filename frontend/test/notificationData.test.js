@@ -1,10 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  NOTIFICATION_TARGET_KINDS,
+  NOTIFICATION_TYPES,
   UNAVAILABLE_TITLE,
+  applyMarkAllReadResult,
   applyMarkReadResult,
   buildNotificationAriaLabel,
   buildNotificationTargetPath,
+  executeMarkAllReadFlow,
   executeNotificationOpenFlow,
   formatScoreValue,
   isAbortError,
@@ -13,6 +17,7 @@ import {
   mergeNotificationPages,
   normalizeNotificationItem,
   normalizeNotificationListResponse,
+  normalizeNotificationReadAllResponse,
 } from '../src/services/notificationData.js'
 
 const ts = (sec) => `2026-12-20T15:40:${String(sec).padStart(2, '0')}.123456Z`
@@ -584,4 +589,196 @@ test('NOTI-13 & NAV-04: aborted or stale failures during account switch are igno
   })
   assert.equal(outcome.status, 'STALE')
   assert.equal(outcome.readResult, null)
+})
+
+test('PB-05 (AC-PB-NOTI-01): supports Teacher ASSIGNMENT_SUBMITTED and CLASS_MEMBER_JOINED with English copy, CLASS -> members route, and UNAVAILABLE masking', () => {
+  assert.equal(NOTIFICATION_TYPES.length, 7)
+  assert.equal(NOTIFICATION_TYPES.includes('ASSIGNMENT_SUBMITTED'), true)
+  assert.equal(NOTIFICATION_TYPES.includes('CLASS_MEMBER_JOINED'), true)
+  assert.equal(NOTIFICATION_TARGET_KINDS.includes('CLASS'), true)
+
+  const list = normalizeNotificationListResponse({
+    unreadCount: 2,
+    nextCursor: null,
+    serverTime: ts(59),
+    items: [
+      {
+        id: 202,
+        type: 'ASSIGNMENT_SUBMITTED',
+        occurredAt: ts(45),
+        readAt: null,
+        read: false,
+        targetState: 'AVAILABLE',
+        title: 'Assignment 1',
+        className: 'Class A',
+        target: { kind: 'ASSIGNMENT', classId: 10, resourceId: 30 },
+        scoreBefore: null,
+        scoreAfter: null,
+      },
+      {
+        id: 201,
+        type: 'CLASS_MEMBER_JOINED',
+        occurredAt: ts(40),
+        readAt: null,
+        read: false,
+        targetState: 'AVAILABLE',
+        title: 'Student One',
+        className: 'Class A',
+        target: { kind: 'CLASS', classId: 10, resourceId: 10 },
+        scoreBefore: null,
+        scoreAfter: null,
+      },
+      {
+        id: 200,
+        type: 'CLASS_MEMBER_JOINED',
+        occurredAt: ts(30),
+        readAt: ts(35),
+        read: true,
+        targetState: 'UNAVAILABLE',
+        title: 'Should Be Masked',
+        className: 'Deleted Class',
+        target: { kind: 'CLASS', classId: 99, resourceId: 99 },
+        scoreBefore: null,
+        scoreAfter: null,
+      },
+    ],
+  })
+
+  assert.equal(list.items[0].badge, 'Submission')
+  assert.equal(list.items[0].summary, 'Student submitted assignment')
+  assert.equal(list.items[0].asset, 'nav-assignments')
+  assert.equal(list.items[0].targetPath, '/classes/10/assignments?assignmentId=30')
+  assert.equal(/[^\x00-\x7F]/.test(list.items[0].badge + list.items[0].summary), false)
+
+  assert.equal(list.items[1].badge, 'New Member')
+  assert.equal(list.items[1].summary, 'Student joined class')
+  assert.equal(list.items[1].asset, 'nav-members')
+  assert.equal(list.items[1].targetPath, '/classes/10/members')
+  assert.equal(/[^\x00-\x7F]/.test(list.items[1].badge + list.items[1].summary), false)
+
+  assert.equal(list.items[2].unavailable, true)
+  assert.equal(list.items[2].title, UNAVAILABLE_TITLE)
+  assert.equal(list.items[2].className, null)
+  assert.equal(list.items[2].target, null)
+  assert.equal(list.items[2].targetPath, null)
+  assert.equal(list.items[2].read, true)
+  assert.equal(list.items[2].readAt, ts(35))
+
+  // Safe CLASS route validation rejects invalid classId / resourceId
+  assert.equal(buildNotificationTargetPath({ kind: 'CLASS', classId: 10, resourceId: 10 }), '/classes/10/members')
+  assert.equal(buildNotificationTargetPath({ kind: 'CLASS', classId: 0, resourceId: 10 }), null)
+  assert.equal(buildNotificationTargetPath({ kind: 'CLASS', classId: 10, resourceId: 0 }), null)
+  assert.equal(buildNotificationTargetPath({ kind: 'CLASS', classId: '10/evil', resourceId: 10 }), null)
+})
+
+test('PB-05 (AC-PB-NOTI-02): normalizeNotificationReadAllResponse and applyMarkAllReadResult preserve prior readAt and zero unreadCount', () => {
+  const readAll = normalizeNotificationReadAllResponse({
+    updatedCount: 2,
+    unreadCount: 0,
+    serverTime: ts(55),
+  })
+  assert.deepEqual(readAll, { updatedCount: 2, unreadCount: 0, serverTime: ts(55) })
+
+  assert.throws(() => normalizeNotificationReadAllResponse(null))
+  assert.throws(() => normalizeNotificationReadAllResponse({ updatedCount: -1, unreadCount: 0 }))
+  assert.throws(() => normalizeNotificationReadAllResponse({ updatedCount: 1, unreadCount: -1 }))
+
+  const initial = normalizeNotificationListResponse({
+    unreadCount: 2,
+    nextCursor: null,
+    serverTime: ts(40),
+    items: [
+      {
+        id: 303,
+        type: 'DOCUMENT_UPLOADED',
+        occurredAt: ts(30),
+        readAt: null,
+        read: false,
+        targetState: 'AVAILABLE',
+        title: 'Unread 2',
+        className: 'Class A',
+        target: { kind: 'DOCUMENT', classId: 1, resourceId: 3 },
+      },
+      {
+        id: 302,
+        type: 'QUIZ_PUBLISHED',
+        occurredAt: ts(20),
+        readAt: null,
+        read: false,
+        targetState: 'AVAILABLE',
+        title: 'Unread 1',
+        className: 'Class A',
+        target: { kind: 'QUIZ', classId: 1, resourceId: 2 },
+      },
+      {
+        id: 301,
+        type: 'DOCUMENT_UPLOADED',
+        occurredAt: ts(10),
+        readAt: '2026-12-20T15:40:15.654321Z',
+        read: true,
+        targetState: 'AVAILABLE',
+        title: 'Already Read',
+        className: 'Class A',
+        target: { kind: 'DOCUMENT', classId: 1, resourceId: 1 },
+      },
+    ],
+  })
+
+  const updated = applyMarkAllReadResult(initial, readAll)
+  assert.equal(updated.unreadCount, 0)
+  assert.equal(updated.items[0].read, true)
+  assert.equal(updated.items[0].readAt, ts(55))
+  assert.equal(updated.items[1].read, true)
+  assert.equal(updated.items[1].readAt, ts(55))
+  // Already-read item preserves its original microsecond readAt unchanged
+  assert.equal(updated.items[2].read, true)
+  assert.equal(updated.items[2].readAt, '2026-12-20T15:40:15.654321Z')
+})
+
+test('PB-05 (AC-PB-NOTI-02): executeMarkAllReadFlow handles unreadCount=0 no-op, 500 error (pure English, state unchanged), stale guard, and success', async () => {
+  let called = false
+  const noop = await executeMarkAllReadFlow({
+    unreadCount: 0,
+    markAllAsRead: async () => {
+      called = true
+      return { updatedCount: 0, unreadCount: 0, serverTime: ts(50) }
+    },
+  })
+  assert.equal(noop.status, 'NOOP')
+  assert.equal(called, false)
+
+  const failOutcome = await executeMarkAllReadFlow({
+    unreadCount: 3,
+    markAllAsRead: async () => {
+      const err = new Error('Lỗi hệ thống khi cập nhật')
+      err.status = 500
+      throw err
+    },
+  })
+  assert.equal(failOutcome.status, 'ERROR')
+  assert.equal(failOutcome.result, null)
+  assert.equal(failOutcome.error.code, 'MARK_ALL_FAILED')
+  assert.equal(failOutcome.error.retryable, true)
+  assert.equal(failOutcome.error.message, 'Could not mark all notifications as read. Please try again.')
+  assert.equal(/[^\x00-\x7F]/.test(failOutcome.error.message), false)
+
+  let switched = false
+  const staleOutcome = await executeMarkAllReadFlow({
+    unreadCount: 2,
+    markAllAsRead: async () => {
+      switched = true
+      return { updatedCount: 2, unreadCount: 0, serverTime: ts(51) }
+    },
+    isStale: () => switched,
+  })
+  assert.equal(staleOutcome.status, 'STALE')
+  assert.equal(staleOutcome.result, null)
+
+  const okOutcome = await executeMarkAllReadFlow({
+    unreadCount: 2,
+    markAllAsRead: async () => ({ updatedCount: 2, unreadCount: 0, serverTime: ts(52) }),
+  })
+  assert.equal(okOutcome.status, 'SUCCESS')
+  assert.equal(okOutcome.result.updatedCount, 2)
+  assert.equal(okOutcome.result.unreadCount, 0)
 })

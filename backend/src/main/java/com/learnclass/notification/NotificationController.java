@@ -36,6 +36,11 @@ public class NotificationController {
         return notificationService.list(limit, cursor);
     }
 
+    @PatchMapping("/read-all")
+    public NotificationReadAllResponse markAllRead() {
+        return notificationService.markAllRead();
+    }
+
     @PatchMapping("/{id}/read")
     public NotificationReadResponse markRead(@PathVariable("id") Long id) {
         return notificationService.markRead(id);

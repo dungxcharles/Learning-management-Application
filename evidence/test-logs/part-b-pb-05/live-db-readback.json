@@ -1,0 +1,30 @@
+{
+  "status": "POST_VERIFY_PB05_PASS",
+  "t0Before": "2026-12-27T15:29:53.655155Z",
+  "t0AfterDb": "2026-12-27T15:29:53.655155Z",
+  "t0MicrosecondPreserved": true,
+  "dbUnreadCountsAfterBrowser": {
+    "s1": 0,
+    "s2": 2,
+    "teacherA": 0
+  },
+  "dbRowsAfterBrowser": [
+    "3|s1_pb05|DOCUMENT_UPLOADED|2026-12-27T15:29:53.655155Z",
+    "4|s1_pb05|DOCUMENT_UPLOADED|2026-12-27T15:31:09.904333Z",
+    "6|s1_pb05|ASSIGNMENT_PUBLISHED|2026-12-27T15:31:09.904399Z",
+    "8|s1_pb05|DOCUMENT_UPLOADED|2026-12-27T15:31:09.904411Z",
+    "7|s2_pb05|ASSIGNMENT_PUBLISHED|NULL",
+    "9|s2_pb05|DOCUMENT_UPLOADED|NULL",
+    "1|teachera_pb05|CLASS_MEMBER_JOINED|2026-12-27T15:32:41.527574Z",
+    "2|teachera_pb05|CLASS_MEMBER_JOINED|2026-12-27T15:32:34.492616Z",
+    "5|teachera_pb05|CLASS_MEMBER_JOINED|2026-12-27T15:32:06.373345Z",
+    "10|teachera_pb05|ASSIGNMENT_SUBMITTED|2026-12-27T15:32:20.608293Z"
+  ],
+  "afterNewDocForS1": {
+    "totalItems": 5,
+    "unreadCount": 1,
+    "newestTitle": "Post ReadAll Doc PB05",
+    "newestRead": false,
+    "priorAllRead": true
+  }
+}

@@ -4,5 +4,6 @@ public enum NotificationSourceType {
     DOCUMENT,
     QUIZ,
     ASSIGNMENT,
-    SUBMISSION
+    SUBMISSION,
+    CLASS_MEMBER
 }

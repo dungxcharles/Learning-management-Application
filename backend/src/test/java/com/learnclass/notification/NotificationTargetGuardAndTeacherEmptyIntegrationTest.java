@@ -259,14 +259,16 @@ class NotificationTargetGuardAndTeacherEmptyIntegrationTest {
         }
     }
 
-    // ==================== 1. TC-STAB-NOTI-11 (API): Teacher Always Empty & 403 Guards ====================
+    // ==================== 1. PB-05.02 (updated from TC-STAB-NOTI-11): Teacher Events, Target Guard, Masking & Isolation ====================
 
     @Test
-    void tcNoti11TeacherAlwaysEmptyAfterAllStudentAndTeacherActionsAndForbiddenOnTargetAndRead() {
+    @SuppressWarnings("unchecked")
+    void tcNoti11TeacherReceivesOnlyStudentJoinAndFirstSubmitWithTargetGuardMaskingAndZeroSelfNotify() {
         Actor teacher = register("t11t", Role.TEACHER);
+        Actor otherTeacher = register("t11tb", Role.TEACHER);
         Actor s1 = register("t11s", Role.STUDENT);
 
-        ResponseEntity<Map> cls = jsonReq(HttpMethod.POST, "/classes", teacher.token(), Map.of("name", "Teacher Empty Class"));
+        ResponseEntity<Map> cls = jsonReq(HttpMethod.POST, "/classes", teacher.token(), Map.of("name", "Teacher Notification Class"));
         assertEquals(HttpStatus.CREATED, cls.getStatusCode());
         long classId = ((Number) cls.getBody().get("id")).longValue();
         String joinCode = (String) cls.getBody().get("joinCode");
@@ -298,21 +300,84 @@ class NotificationTargetGuardAndTeacherEmptyIntegrationTest {
         assertEquals(HttpStatus.OK, jsonReq(HttpMethod.PUT, "/submissions/" + subId + "/grade", teacher.token(),
                 Map.of("fileVersion", fv, "score", 9, "feedback", "g2")).getStatusCode());
 
-        // Teacher GET /notifications -> 200 empty, 0 DB rows for teacher
+        // PB-05 (PB-D-04): Teacher receives exact 2 events (1 ASSIGNMENT_SUBMITTED + 1 CLASS_MEMBER_JOINED),
+        // 0 events for file replace and 0 self-notifications for Teacher's own Upload/Publish/Grade/Regrade.
         ResponseEntity<Map> teacherList = jsonReq(HttpMethod.GET, "/notifications?limit=20", teacher.token(), null);
         assertEquals(HttpStatus.OK, teacherList.getStatusCode());
-        assertEquals(List.of(), teacherList.getBody().get("items"));
-        assertEquals(0, ((Number) teacherList.getBody().get("unreadCount")).intValue());
+        List<Map<String, Object>> tItems = (List<Map<String, Object>>) teacherList.getBody().get("items");
+        assertEquals(2, tItems.size());
+        assertEquals(2, ((Number) teacherList.getBody().get("unreadCount")).intValue());
         assertNull(teacherList.getBody().get("nextCursor"));
         assertNotNull(teacherList.getBody().get("serverTime"));
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, teacher.id()));
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, teacher.id()));
 
-        // Teacher GET /target & PATCH /read -> 403 for BOTH existing S1 notification ID AND non-existing ID (no oracle)
+        Map<String, Object> subItem = tItems.stream()
+                .filter(i -> "ASSIGNMENT_SUBMITTED".equals(i.get("type"))).findFirst().orElseThrow();
+        Map<String, Object> joinItem = tItems.stream()
+                .filter(i -> "CLASS_MEMBER_JOINED".equals(i.get("type"))).findFirst().orElseThrow();
+        long subNotiId = ((Number) subItem.get("id")).longValue();
+        long joinNotiId = ((Number) joinItem.get("id")).longValue();
+
+        // Teacher can mark-read and resolve both own targets (ASSIGNMENT & CLASS)
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.PATCH, "/notifications/" + subNotiId + "/read", teacher.token(), null).getStatusCode());
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.PATCH, "/notifications/" + joinNotiId + "/read", teacher.token(), null).getStatusCode());
+        ResponseEntity<Map> subTarget = jsonReq(HttpMethod.GET, "/notifications/" + subNotiId + "/target", teacher.token(), null);
+        assertEquals(HttpStatus.OK, subTarget.getStatusCode());
+        assertEquals("ASSIGNMENT", subTarget.getBody().get("kind"));
+        assertEquals(classId, ((Number) subTarget.getBody().get("classId")).longValue());
+        assertEquals(asgId, ((Number) subTarget.getBody().get("resourceId")).longValue());
+
+        ResponseEntity<Map> joinTarget = jsonReq(HttpMethod.GET, "/notifications/" + joinNotiId + "/target", teacher.token(), null);
+        assertEquals(HttpStatus.OK, joinTarget.getStatusCode());
+        assertEquals("CLASS", joinTarget.getBody().get("kind"));
+        assertEquals(classId, ((Number) joinTarget.getBody().get("classId")).longValue());
+        assertEquals(classId, ((Number) joinTarget.getBody().get("resourceId")).longValue());
+
+        // Cross-account guards PRESERVED 100%:
+        // - Teacher A cannot read/resolve S1's notifications (403); non-existing ID returns 404 generic
+        // - Outsider Teacher B sees 0 notifications and gets 403 on Teacher A's notification IDs
         long s1NotiId = ((Number) listItems(s1.token()).get(0).get("id")).longValue();
         assertEquals(HttpStatus.FORBIDDEN, jsonReq(HttpMethod.GET, "/notifications/" + s1NotiId + "/target", teacher.token(), null).getStatusCode());
-        assertEquals(HttpStatus.FORBIDDEN, jsonReq(HttpMethod.GET, "/notifications/999999999/target", teacher.token(), null).getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, jsonReq(HttpMethod.GET, "/notifications/999999999/target", teacher.token(), null).getStatusCode());
         assertEquals(HttpStatus.FORBIDDEN, jsonReq(HttpMethod.PATCH, "/notifications/" + s1NotiId + "/read", teacher.token(), null).getStatusCode());
-        assertEquals(HttpStatus.FORBIDDEN, jsonReq(HttpMethod.PATCH, "/notifications/999999999/read", teacher.token(), null).getStatusCode());
+        assertEquals(HttpStatus.NOT_FOUND, jsonReq(HttpMethod.PATCH, "/notifications/999999999/read", teacher.token(), null).getStatusCode());
+
+        assertEquals(0, listItems(otherTeacher.token()).size());
+        ResponseEntity<Map> tbTarget = jsonReq(HttpMethod.GET, "/notifications/" + subNotiId + "/target", otherTeacher.token(), null);
+        assertEquals(HttpStatus.FORBIDDEN, tbTarget.getStatusCode());
+        assertNoForbiddenMetadata(tbTarget.getBody(), "Teacher Self Asg", "Teacher Notification Class");
+        assertEquals(HttpStatus.FORBIDDEN, jsonReq(HttpMethod.PATCH, "/notifications/" + subNotiId + "/read", otherTeacher.token(), null).getStatusCode());
+
+        // Deleted class masking for Teacher CLASS_MEMBER_JOINED notification: UNAVAILABLE + 404 generic + read_at preserved
+        ResponseEntity<Map> clsDel = jsonReq(HttpMethod.POST, "/classes", teacher.token(), Map.of("name", "Ephemeral Teacher Class"));
+        long delClassId = ((Number) clsDel.getBody().get("id")).longValue();
+        String delJoinCode = (String) clsDel.getBody().get("joinCode");
+        createdClassIds.add(delClassId);
+        Actor sTemp = register("t11st", Role.STUDENT);
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.POST, "/classes/join", sTemp.token(), Map.of("joinCode", delJoinCode)).getStatusCode());
+        long delJoinNotiId = ((Number) listItems(teacher.token()).stream()
+                .filter(i -> "CLASS_MEMBER_JOINED".equals(i.get("type"))
+                        && "Ephemeral Teacher Class".equals(i.get("className")))
+                .findFirst().orElseThrow().get("id")).longValue();
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.PATCH, "/notifications/" + delJoinNotiId + "/read", teacher.token(), null).getStatusCode());
+        Instant delJoinReadAt = dbInstant("SELECT read_at FROM notification WHERE id = ?", delJoinNotiId);
+        assertNotNull(delJoinReadAt);
+
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.POST, "/classes/" + delClassId + "/leave", sTemp.token(), null).getStatusCode());
+        assertEquals(HttpStatus.OK, jsonReq(HttpMethod.DELETE, "/classes/" + delClassId, teacher.token(), null).getStatusCode());
+
+        Map<String, Object> maskedJoin = listItems(teacher.token()).stream()
+                .filter(i -> ((Number) i.get("id")).longValue() == delJoinNotiId).findFirst().orElseThrow();
+        assertEquals("UNAVAILABLE", maskedJoin.get("targetState"));
+        assertEquals("Content unavailable", maskedJoin.get("title"));
+        assertNull(maskedJoin.get("className"));
+        assertNull(maskedJoin.get("target"));
+        assertNoForbiddenMetadata(maskedJoin, "Ephemeral Teacher Class", sTemp.username());
+
+        ResponseEntity<Map> delJoinTarget = jsonReq(HttpMethod.GET, "/notifications/" + delJoinNotiId + "/target", teacher.token(), null);
+        assertEquals(HttpStatus.NOT_FOUND, delJoinTarget.getStatusCode());
+        assertEquals(NotificationService.GENERIC_NOT_FOUND_MESSAGE, delJoinTarget.getBody().get("message"));
+        assertEquals(delJoinReadAt, dbInstant("SELECT read_at FROM notification WHERE id = ?", delJoinNotiId));
     }
 
     // ==================== 2. TC-STAB-NOTI-10 (API): Target Resolution, Auth, Deleted, Lost Membership & No Oracle ====================

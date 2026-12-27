@@ -2,6 +2,17 @@
  * STRICT RULE: Zero hex color codes. All colors use var(--color-*) from tokens.css.
  */
 
+.notifications-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.notifications-mark-all-btn {
+  white-space: nowrap;
+}
+
 .notifications-unread-pill {
   display: inline-flex;
   align-items: center;
