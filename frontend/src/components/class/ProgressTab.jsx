@@ -207,11 +207,7 @@ export default function ProgressTab({ classId }) {
           </select>
         </div>
       ) : (
-        <div className="content-card" style={{ textAlign: 'center', padding: '32px' }}>
-          <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
-            No {activeType} available in this class.
-          </p>
-        </div>
+        <EmptyState message={`No ${activeType} available in this class.`} slot="empty-progress" />
       )}
 
       {!selectedId ? null : loadError ? (

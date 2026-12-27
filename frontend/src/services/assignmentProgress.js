@@ -6,20 +6,28 @@ const STATUS_LABELS = {
   MISSING: 'Missing',
 }
 
-// LP-02: maps GET /classes/{classId}/progress?type=assignment&id={assignmentId},
-// sharing submission, processing, and grading state with AS-06/07/08.
+export function formatStatScore(value) {
+  if (value === null || value === undefined) return '—'
+  const numeric = Number(value)
+  return Number.isFinite(numeric) ? numeric.toFixed(2) : '—'
+}
+
+function requireServerStats(response) {
+  if (!response?.stats || typeof response.stats !== 'object') {
+    throw new Error('Progress response is missing server stats.')
+  }
+  return response.stats
+}
+
+// LP-02/03/04: maps GET /classes/{classId}/progress?type=assignment&id={assignmentId},
+// reading completion counts and score statistics directly from server stats.
 export function buildAssignmentProgress(response) {
+  const stats = requireServerStats(response)
   const rows = Array.isArray(response?.students) ? response.students : []
-  const scored = []
-  let submittedCount = 0
-  let gradedCount = 0
   const students = rows.map((row) => {
-    if (row.status === 'SUBMITTED' || row.status === 'GRADED') submittedCount++
-    if (row.status === 'GRADED') gradedCount++
     const numericScore = row.status === 'GRADED' && row.score !== null && row.score !== undefined
       ? Number(row.score)
       : null
-    if (numericScore !== null) scored.push(Math.round(numericScore * 100))
     return {
       studentId: row.studentId ?? null,
       username: row.username,
@@ -36,23 +44,19 @@ export function buildAssignmentProgress(response) {
       gradedAt: row.gradedAt ?? null,
     }
   })
-  const toComplete = rows.length
-  const completed = submittedCount
-  const average = scored.length ? (Math.round(scored.reduce((sum, cents) => sum + cents, 0) / scored.length) / 100).toFixed(2) : '—'
-  const highest = scored.length ? (Math.max(...scored) / 100).toFixed(2) : '—'
-  const lowest = scored.length ? (Math.min(...scored) / 100).toFixed(2) : '—'
-  // Fill the existing cards from this roster; LP-03/04 server stats sign-off remains separate.
+
   return {
     item: response.item,
     serverTime: response.serverTime ?? null,
-    toComplete,
-    completed,
-    notCompleted: toComplete - completed,
-    average,
-    highest,
-    lowest,
-    gradedCount,
-    submittedCount,
+    stats,
+    toComplete: stats.eligible,
+    completed: stats.completed,
+    notCompleted: stats.incomplete,
+    submittedCount: stats.submitted ?? stats.completed,
+    gradedCount: stats.graded ?? 0,
+    average: formatStatScore(stats.average),
+    highest: formatStatScore(stats.max),
+    lowest: formatStatScore(stats.min),
     students,
   }
 }

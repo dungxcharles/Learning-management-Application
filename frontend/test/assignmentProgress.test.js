@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildAssignmentProgress } from '../src/services/assignmentProgress.js'
+import { buildAssignmentProgress, formatStatScore } from '../src/services/assignmentProgress.js'
 import { formatDateTimeGmt7 } from '../src/utils/dateTime.js'
 
 const item = { id: 3, classId: 10, title: 'Essay', type: 'assignment', deadline: '2026-12-05T00:00:00Z' }
@@ -14,19 +14,29 @@ const rows = [
   {
     studentId: 102, username: 'b', displayName: 'Student B', joinedAt: '2026-12-01T01:00:00Z',
     status: 'GRADED', submissionId: 502, submittedAt: '2026-12-04T01:00:00Z',
-    onTimeProcessing: false, score: 6, feedback: null, gradedAt: '2026-12-05T01:10:00Z',
+    onTimeProcessing: false, score: 0, feedback: null, gradedAt: '2026-12-05T01:10:00Z',
   },
   {
     studentId: 103, username: 'c', displayName: 'Student C', joinedAt: '2026-12-01T02:00:00Z',
+    status: 'SUBMITTED', submissionId: 503, submittedAt: '2026-12-04T02:00:00Z',
+    onTimeProcessing: false, score: null, feedback: null, gradedAt: null,
+  },
+  {
+    studentId: 104, username: 'd', displayName: 'Student D', joinedAt: '2026-12-01T03:00:00Z',
     status: 'MISSING', submissionId: null, submittedAt: null,
     onTimeProcessing: false, score: null, feedback: null, gradedAt: null,
   },
 ]
 
-test('LP-02 maps all four Assignment statuses plus on-time PROCESSING and keeps 0 distinct from null', () => {
+test('LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats directly without JS recomputation', () => {
+  const stats = {
+    eligible: 5, completed: 2, incomplete: 3, submitted: 2, graded: 1,
+    average: 0, max: 0, min: 0,
+  }
   const response = {
     item,
     serverTime,
+    stats,
     students: [
       {
         studentId: 1, username: 'ns', displayName: 'Not Sub', joinedAt: '2026-12-01T00:00:00Z',
@@ -59,6 +69,7 @@ test('LP-02 maps all four Assignment statuses plus on-time PROCESSING and keeps 
   const progress = buildAssignmentProgress(response)
   assert.equal(progress.item, item)
   assert.equal(progress.serverTime, serverTime)
+  assert.equal(progress.stats, stats)
   assert.deepEqual(
     progress.students.map((s) => s.status),
     ['Not Submitted', 'Processing', 'Submitted', 'Graded', 'Missing'],
@@ -75,41 +86,76 @@ test('LP-02 maps all four Assignment statuses plus on-time PROCESSING and keeps 
   assert.equal(progress.students[1].rawStatus, 'PROCESSING')
   assert.equal(progress.students[3].feedback, 'Needs work')
   assert.equal(progress.students[3].gradedAt, '2026-12-05T01:30:00Z')
-  // PROCESSING (uncommitted first upload) must not count toward completed/submitted.
   assert.deepEqual([progress.toComplete, progress.completed, progress.notCompleted, progress.submittedCount, progress.gradedCount], [5, 2, 3, 2, 1])
   assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0.00', '0.00', '0.00'])
 })
 
-test('the current grade replaces the old result in the roster and statistics', () => {
-  const before = buildAssignmentProgress({ item, serverTime, students: rows })
-  assert.equal(before.average, '7.00')
-  const updated = buildAssignmentProgress({
+test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash', () => {
+  const scored = buildAssignmentProgress({
     item,
     serverTime,
-    students: [{ ...rows[0], score: 0, feedback: 'New feedback' }, ...rows.slice(1)],
+    stats: { eligible: 4, completed: 3, incomplete: 1, submitted: 3, graded: 2, average: 4, max: 8, min: 0 },
+    students: rows,
   })
-  assert.deepEqual([updated.toComplete, updated.completed, updated.gradedCount], [3, 2, 2])
-  assert.equal(updated.students[0].score, '0.00')
-  assert.equal(updated.students[0].numericScore, 0)
-  assert.equal(updated.students[0].feedback, 'New feedback')
-  assert.deepEqual([updated.average, updated.highest, updated.lowest], ['3.00', '6.00', '0.00'])
-  assert.equal(updated.students[2].score, '—')
-  assert.equal(updated.students[2].numericScore, null)
+  assert.deepEqual([scored.toComplete, scored.completed, scored.notCompleted, scored.submittedCount, scored.gradedCount], [4, 3, 1, 3, 2])
+  assert.deepEqual([scored.average, scored.highest, scored.lowest], ['4.00', '8.00', '0.00'])
+  assert.equal(scored.students[1].score, '0.00')
+  assert.equal(scored.students[2].score, '—')
+  assert.equal(scored.students[3].score, '—')
+
+  // Uses server-computed stats directly (e.g. HALF_UP 3.34), never recalculating with JS float math.
+  const serverAuthoritative = buildAssignmentProgress({
+    item,
+    serverTime,
+    stats: { eligible: 10, completed: 7, incomplete: 3, submitted: 7, graded: 2, average: 3.34, max: 6.67, min: 0 },
+    students: [],
+  })
+  assert.deepEqual([serverAuthoritative.toComplete, serverAuthoritative.completed, serverAuthoritative.notCompleted, serverAuthoritative.submittedCount, serverAuthoritative.gradedCount], [10, 7, 3, 7, 2])
+  assert.deepEqual([serverAuthoritative.average, serverAuthoritative.highest, serverAuthoritative.lowest], ['3.34', '6.67', '0.00'])
+
+  const unscored = buildAssignmentProgress({
+    item,
+    serverTime,
+    stats: { eligible: 2, completed: 1, incomplete: 1, submitted: 1, graded: 0, average: null, max: null, min: null },
+    students: [rows[2], rows[3]],
+  })
+  assert.deepEqual([unscored.average, unscored.highest, unscored.lowest], ['—', '—', '—'])
+  assert.equal(formatStatScore(0), '0.00')
+  assert.equal(formatStatScore(null), '—')
+  assert.equal(formatStatScore(undefined), '—')
+
+  assert.throws(() => buildAssignmentProgress({ item, serverTime, students: rows }), /missing server stats/)
 })
 
-test('submitted without a grade counts as complete but not as a score, and empty roster yields dashes', () => {
-  const progress = buildAssignmentProgress({
+test('TC-LP-03-02 reflects server completion counts before and after in-flight PROCESSING commits', () => {
+  const whileProcessing = buildAssignmentProgress({
     item,
     serverTime,
-    students: [{ ...rows[0], status: 'SUBMITTED', score: null, gradedAt: null }, rows[2]],
+    stats: { eligible: 10, completed: 6, incomplete: 4, submitted: 6, graded: 2, average: 8.5, max: 9.5, min: 7.5 },
+    students: [{
+      studentId: 201, username: 'inflight', displayName: 'In Flight', joinedAt: '2026-12-01T00:00:00Z',
+      status: 'PROCESSING', submissionId: null, submittedAt: null,
+      onTimeProcessing: true, score: null, feedback: null, gradedAt: null,
+    }],
   })
-  assert.deepEqual([progress.completed, progress.gradedCount, progress.submittedCount], [1, 0, 1])
-  assert.deepEqual([progress.average, progress.highest, progress.lowest], ['—', '—', '—'])
+  assert.deepEqual([whileProcessing.toComplete, whileProcessing.completed, whileProcessing.notCompleted, whileProcessing.submittedCount, whileProcessing.gradedCount], [10, 6, 4, 6, 2])
+  assert.deepEqual([whileProcessing.average, whileProcessing.highest, whileProcessing.lowest], ['8.50', '9.50', '7.50'])
+  assert.equal(whileProcessing.students[0].status, 'Processing')
+  assert.equal(whileProcessing.students[0].onTimeProcessing, true)
 
-  const empty = buildAssignmentProgress({ item, serverTime, students: [] })
-  assert.deepEqual(empty.students, [])
-  assert.deepEqual([empty.toComplete, empty.completed, empty.notCompleted], [0, 0, 0])
-  assert.deepEqual([empty.average, empty.highest, empty.lowest], ['—', '—', '—'])
+  const afterCommit = buildAssignmentProgress({
+    item,
+    serverTime,
+    stats: { eligible: 10, completed: 7, incomplete: 3, submitted: 7, graded: 2, average: 8.5, max: 9.5, min: 7.5 },
+    students: [{
+      studentId: 201, username: 'inflight', displayName: 'In Flight', joinedAt: '2026-12-01T00:00:00Z',
+      status: 'SUBMITTED', submissionId: 601, submittedAt: '2026-12-04T23:59:00Z',
+      onTimeProcessing: false, score: null, feedback: null, gradedAt: null,
+    }],
+  })
+  assert.deepEqual([afterCommit.toComplete, afterCommit.completed, afterCommit.notCompleted, afterCommit.submittedCount, afterCommit.gradedCount], [10, 7, 3, 7, 2])
+  assert.deepEqual([afterCommit.average, afterCommit.highest, afterCommit.lowest], ['8.50', '9.50', '7.50'])
+  assert.equal(afterCommit.students[0].status, 'Submitted')
 })
 
 test('progress timestamps stay in GMT+7 across device timezones and year boundaries', () => {

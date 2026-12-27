@@ -5,10 +5,10 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * LP-02: current eligible Assignment roster; shares submission & grading source with AS-06/07/08.
+ * LP-02/LP-03/LP-04: current eligible Assignment roster + server stats; shares submission & grading source with AS-06/07/08.
  * Never exposes physical storage paths or user credentials.
  */
-public record AssignmentProgressResponse(Item item, Instant serverTime, List<Student> students) {
+public record AssignmentProgressResponse(Item item, Instant serverTime, ProgressStats stats, List<Student> students) {
     public record Item(Long id, Long classId, String title, String type, Instant deadline) {}
 
     public record Student(

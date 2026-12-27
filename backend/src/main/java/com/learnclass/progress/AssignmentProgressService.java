@@ -15,6 +15,7 @@ import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.progress.dto.AssignmentProgressResponse;
+import com.learnclass.progress.dto.ProgressStats;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
@@ -124,6 +125,7 @@ public class AssignmentProgressService {
                     .toList();
         }
 
+        ProgressStats stats = ProgressStatsCalculator.forAssignment(rows);
         return new AssignmentProgressResponse(
                 new AssignmentProgressResponse.Item(
                         assignment.getId(),
@@ -133,6 +135,7 @@ public class AssignmentProgressService {
                         deadline
                 ),
                 serverNow,
+                stats,
                 rows
         );
     }

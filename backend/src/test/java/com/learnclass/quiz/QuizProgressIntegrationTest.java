@@ -203,4 +203,98 @@ class QuizProgressIntegrationTest {
             assertEquals(HttpStatus.BAD_REQUEST, getPath(ownerToken, "/classes/" + clazz.getId() + "/progress" + query).getStatusCode());
         }
     }
+
+    @Test void tcLp0301QuizCompletionStatsExcludeLateJoinersAndInProgressAttempts() {
+        Instant deadline = quiz.getDeadline();
+        // setUp already enrolled 1 eligible student; add 9 more eligible (last at exact boundary) + 1 late (+1us).
+        List<User> eligibleStudents = new ArrayList<>();
+        eligibleStudents.add(student);
+        for (int i = 0; i < 9; i++) {
+            register(Role.STUDENT);
+            User u = fixtureUsers.get(fixtureUsers.size() - 1);
+            Instant joinedAt = (i == 8) ? deadline : deadline.minusSeconds(3600L - i);
+            members.saveAndFlush(new ClassMember(clazz.getId(), u.getId(), joinedAt));
+            eligibleStudents.add(u);
+        }
+        register(Role.STUDENT);
+        User lateStudent = fixtureUsers.get(fixtureUsers.size() - 1);
+        members.saveAndFlush(new ClassMember(clazz.getId(), lateStudent.getId(), deadline.plus(1, ChronoUnit.MICROS)));
+
+        // 6 SUBMITTED attempts + 1 IN_PROGRESS attempt + 3 NOT_STARTED.
+        for (int i = 0; i < 6; i++) {
+            QuizAttempt done = openAttempt(eligibleStudents.get(i), deadline);
+            done.setStatus(QuizAttemptStatus.SUBMITTED);
+            done.setScore(new BigDecimal("8.00"));
+            done.setSubmitTime(deadline.minusSeconds(60));
+            attempts.saveAndFlush(done);
+        }
+        openAttempt(eligibleStudents.get(6), deadline); // remains IN_PROGRESS
+
+        ResponseEntity<Map> res = get(ownerToken, clazz.getId(), quiz.getId());
+        assertEquals(HttpStatus.OK, res.getStatusCode());
+        assertEquals(10, ((List<?>) res.getBody().get("students")).size());
+        Map<?, ?> stats = (Map<?, ?>) res.getBody().get("stats");
+        assertNotNull(stats);
+        assertEquals(10, ((Number) stats.get("eligible")).intValue());
+        assertEquals(6, ((Number) stats.get("completed")).intValue());
+        assertEquals(4, ((Number) stats.get("incomplete")).intValue());
+        assertNull(stats.get("submitted"));
+        assertNull(stats.get("graded"));
+        assertEquals(0, new BigDecimal(stats.get("average").toString()).compareTo(new BigDecimal("8.00")));
+        assertEquals(0, new BigDecimal(stats.get("max").toString()).compareTo(new BigDecimal("8.00")));
+        assertEquals(0, new BigDecimal(stats.get("min").toString()).compareTo(new BigDecimal("8.00")));
+    }
+
+    @Test void tcLp0402QuizScoreStatsUseHalfUpIncludeZeroExcludeNonSubmittedAndReturnNullWhenEmpty() {
+        Instant deadline = quiz.getDeadline();
+        User s2 = additionalMember();
+        User s3 = additionalMember();
+        User s4 = additionalMember();
+
+        // student -> SUBMITTED 0.00; s2 -> SUBMITTED 6.67; s3 -> IN_PROGRESS; s4 -> NOT_STARTED
+        QuizAttempt a1 = openAttempt(student, deadline);
+        a1.setStatus(QuizAttemptStatus.SUBMITTED);
+        a1.setScore(new BigDecimal("0.00"));
+        a1.setSubmitTime(deadline.minusSeconds(120));
+        attempts.saveAndFlush(a1);
+
+        QuizAttempt a2 = openAttempt(s2, deadline);
+        a2.setStatus(QuizAttemptStatus.SUBMITTED);
+        a2.setScore(new BigDecimal("6.67"));
+        a2.setSubmitTime(deadline.minusSeconds(90));
+        attempts.saveAndFlush(a2);
+
+        openAttempt(s3, deadline); // IN_PROGRESS (must not enter denominator)
+
+        ResponseEntity<Map> res = get(ownerToken, clazz.getId(), quiz.getId());
+        assertEquals(HttpStatus.OK, res.getStatusCode());
+        Map<?, ?> stats = (Map<?, ?>) res.getBody().get("stats");
+        assertEquals(4, ((Number) stats.get("eligible")).intValue());
+        assertEquals(2, ((Number) stats.get("completed")).intValue());
+        assertEquals(2, ((Number) stats.get("incomplete")).intValue());
+        assertNull(stats.get("submitted"));
+        assertNull(stats.get("graded"));
+        assertEquals(0, new BigDecimal(stats.get("average").toString()).compareTo(new BigDecimal("3.34")));
+        assertEquals(0, new BigDecimal(stats.get("max").toString()).compareTo(new BigDecimal("6.67")));
+        assertEquals(0, new BigDecimal(stats.get("min").toString()).compareTo(new BigDecimal("0.00")));
+
+        // Second published quiz with 0 submitted attempts -> average/max/min must all be null.
+        Quiz emptyQuiz = quizzes.saveAndFlush(new Quiz(clazz.getId(), "LP04 Empty Scores Quiz", null,
+                deadline, 30, false, false));
+        emptyQuiz.setStatus(QuizStatus.PUBLISHED);
+        emptyQuiz = quizzes.saveAndFlush(emptyQuiz);
+        attempts.saveAndFlush(new QuizAttempt(emptyQuiz.getId(), s3.getId(), deadline.minusSeconds(300), deadline, "[]"));
+
+        ResponseEntity<Map> unscoredRes = get(ownerToken, clazz.getId(), emptyQuiz.getId());
+        assertEquals(HttpStatus.OK, unscoredRes.getStatusCode());
+        Map<?, ?> unscoredStats = (Map<?, ?>) unscoredRes.getBody().get("stats");
+        assertEquals(4, ((Number) unscoredStats.get("eligible")).intValue());
+        assertEquals(0, ((Number) unscoredStats.get("completed")).intValue());
+        assertEquals(4, ((Number) unscoredStats.get("incomplete")).intValue());
+        assertNull(unscoredStats.get("submitted"));
+        assertNull(unscoredStats.get("graded"));
+        assertNull(unscoredStats.get("average"));
+        assertNull(unscoredStats.get("max"));
+        assertNull(unscoredStats.get("min"));
+    }
 }

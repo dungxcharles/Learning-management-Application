@@ -1,0 +1,18 @@
+     kind      | id | item_id | username |   status    | score 
+---------------+----+---------+----------+-------------+-------
+ QUIZ_ATTEMPTS |  1 |       1 | s1_w1    | SUBMITTED   |  0.00
+ QUIZ_ATTEMPTS |  2 |       1 | s2_w1    | SUBMITTED   |  6.67
+ QUIZ_ATTEMPTS |  3 |       1 | s3_w1    | IN_PROGRESS |      
+(3 rows)
+
+    kind     | id | item_id | username | score |        feedback        
+-------------+----+---------+----------+-------+------------------------
+ SUBMISSIONS |  1 |       1 | s1_w1    |       | 
+ SUBMISSIONS |  2 |       1 | s2_w1    |       | 
+ SUBMISSIONS |  7 |       1 | s3_w1    |       | 
+ SUBMISSIONS |  3 |       2 | s1_w1    |  0.00 | Zero baseline.
+ SUBMISSIONS |  4 |       2 | s2_w1    | 10.00 | Updated to full marks.
+ SUBMISSIONS |  5 |       2 | s3_w1    |       | 
+ SUBMISSIONS |  6 |       3 | s1_w1    |       | 
+(7 rows)
+

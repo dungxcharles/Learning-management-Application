@@ -1,25 +1,37 @@
-import { buildAssignmentProgress } from './assignmentProgress.js'
+import { buildAssignmentProgress, formatStatScore } from './assignmentProgress.js'
 
 const STATUS_LABELS = {
   NOT_STARTED: 'Not Started', IN_PROGRESS: 'In Progress', SUBMITTED: 'Submitted', EXPIRED: 'Expired',
 }
 
+// LP-01/03/04: maps GET /classes/{classId}/progress?type=quiz&id={quizId},
+// reading completion counts and score statistics directly from server stats.
 export function buildQuizProgress(response) {
-  const scored = []
-  const students = response.students.map((row) => {
+  if (!response?.stats || typeof response.stats !== 'object') {
+    throw new Error('Progress response is missing server stats.')
+  }
+  const { stats } = response
+  const rows = Array.isArray(response?.students) ? response.students : []
+  const students = rows.map((row) => {
     const numericScore = row.status === 'SUBMITTED' && row.score != null ? Number(row.score) : null
-    if (numericScore != null) scored.push(Math.round(numericScore * 100))
-    return { ...row, status: STATUS_LABELS[row.status], numericScore,
-      score: numericScore == null ? '—' : numericScore.toFixed(2) }
+    return {
+      ...row,
+      status: STATUS_LABELS[row.status] || row.status,
+      numericScore,
+      score: numericScore == null ? '—' : numericScore.toFixed(2),
+    }
   })
-  const completed = response.students.filter((row) => row.status === 'SUBMITTED').length
-  // Fill the existing cards from this roster; LP-03/04 sign-off remains separate.
   return {
-    item: response.item, serverTime: response.serverTime, students,
-    toComplete: students.length, completed, notCompleted: students.length - completed,
-    average: scored.length ? (Math.round(scored.reduce((sum, value) => sum + value, 0) / scored.length) / 100).toFixed(2) : '—',
-    highest: scored.length ? (Math.max(...scored) / 100).toFixed(2) : '—',
-    lowest: scored.length ? (Math.min(...scored) / 100).toFixed(2) : '—',
+    item: response.item,
+    serverTime: response.serverTime ?? null,
+    stats,
+    students,
+    toComplete: stats.eligible,
+    completed: stats.completed,
+    notCompleted: stats.incomplete,
+    average: formatStatScore(stats.average),
+    highest: formatStatScore(stats.max),
+    lowest: formatStatScore(stats.min),
   }
 }
 
@@ -43,7 +55,7 @@ export function createProgressReader(source) {
     async getItemProgress(classId, itemId, itemType = 'quiz') {
       if (itemType === 'quiz') {
         const response = await source.readQuizProgress(classId, itemId)
-        if (String(response.item.classId) !== String(classId) || String(response.item.id) !== String(itemId)) throw notFound()
+        if (!response?.item || String(response.item.classId) !== String(classId) || String(response.item.id) !== String(itemId)) throw notFound()
         return buildQuizProgress(response)
       }
       if (itemType === 'assignment') {

@@ -461,4 +461,143 @@ class AssignmentProgressIntegrationTest {
         assertEquals("SUBMITTED", studentsAfterRegrade.get(2).get("status"));
         assertNull(studentsAfterRegrade.get(2).get("score"));
     }
+
+    @Test
+    void tcLp0302AssignmentStatsExcludeProcessingUntilPersistedAndMatchTenEligibleRoster() {
+        // Class starts with 2 eligible members (studentA, studentB). Add 8 more eligible (1 at exact boundary) + 1 late (+1us).
+        List<String> extraTokens = new ArrayList<>();
+        List<User> extraUsers = new ArrayList<>();
+        for (int i = 0; i < 8; i++) {
+            extraTokens.add(register(Role.STUDENT, "Eligible " + i));
+            User u = fixtureUsers.get(fixtureUsers.size() - 1);
+            extraUsers.add(u);
+            Instant joinedAt = (i == 7) ? deadline : deadline.minusSeconds(50L - i);
+            members.saveAndFlush(new ClassMember(clazz.getId(), u.getId(), joinedAt));
+        }
+        register(Role.STUDENT, "Late Joiner");
+        User lateStudent = fixtureUsers.get(fixtureUsers.size() - 1);
+        members.saveAndFlush(new ClassMember(clazz.getId(), lateStudent.getId(), deadline.plus(1, ChronoUnit.MICROS)));
+
+        // Persist 6 submissions: studentA, studentB, and extraUsers[0..3].
+        List<String> submitterTokens = List.of(
+                studentAToken, studentBToken,
+                extraTokens.get(0), extraTokens.get(1), extraTokens.get(2), extraTokens.get(3));
+        List<Long> subIds = new ArrayList<>();
+        for (int i = 0; i < submitterTokens.size(); i++) {
+            ResponseEntity<Map> res = uploadSubmission(submitterTokens.get(i), publishedAssignment.getId(),
+                    ("%PDF-1.4\nsub-" + i).getBytes(), "sub-" + i + ".pdf");
+            assertEquals(HttpStatus.CREATED, res.getStatusCode());
+            subIds.add(((Number) res.getBody().get("id")).longValue());
+        }
+
+        // Grade 2 of the 6 submissions directly in DB (7.50 and 9.50) to keep deadline open for the 7th in-flight upload.
+        Instant gradedAt = Instant.now().truncatedTo(ChronoUnit.MICROS);
+        jdbc.update("UPDATE submission SET score = ?, feedback = ?, graded_at = ? WHERE id = ?",
+                new BigDecimal("7.50"), "Solid", Timestamp.from(gradedAt), subIds.get(0));
+        jdbc.update("UPDATE submission SET score = ?, feedback = ?, graded_at = ? WHERE id = ?",
+                new BigDecimal("9.50"), "Excellent", Timestamp.from(gradedAt), subIds.get(1));
+
+        // 7th student (extraUsers[4]) has an in-flight on-time first upload (PROCESSING, not yet saved in DB).
+        User seventh = extraUsers.get(4);
+        String seventhToken = extraTokens.get(4);
+        try (var ignored = processing.registerAt(publishedAssignment.getId(), seventh.getId(), deadline)) {
+            ResponseEntity<Map> whileProcessing = getProgress(ownerToken, clazz.getId(), publishedAssignment.getId());
+            assertEquals(HttpStatus.OK, whileProcessing.getStatusCode());
+            Map<?, ?> stats = (Map<?, ?>) whileProcessing.getBody().get("stats");
+            assertEquals(10, ((Number) stats.get("eligible")).intValue());
+            assertEquals(6, ((Number) stats.get("completed")).intValue());
+            assertEquals(4, ((Number) stats.get("incomplete")).intValue());
+            assertEquals(6, ((Number) stats.get("submitted")).intValue());
+            assertEquals(2, ((Number) stats.get("graded")).intValue());
+            assertEquals(0, new BigDecimal(stats.get("average").toString()).compareTo(new BigDecimal("8.50")));
+            assertEquals(0, new BigDecimal(stats.get("max").toString()).compareTo(new BigDecimal("9.50")));
+            assertEquals(0, new BigDecimal(stats.get("min").toString()).compareTo(new BigDecimal("7.50")));
+        }
+
+        // Once the 7th submission commits, completed & submitted increment 6 -> 7 while incomplete drops 4 -> 3.
+        ResponseEntity<Map> seventhUpload = uploadSubmission(seventhToken, publishedAssignment.getId(),
+                "%PDF-1.4\nsub-7".getBytes(), "sub-7.pdf");
+        assertEquals(HttpStatus.CREATED, seventhUpload.getStatusCode());
+
+        ResponseEntity<Map> afterCommit = getProgress(ownerToken, clazz.getId(), publishedAssignment.getId());
+        assertEquals(HttpStatus.OK, afterCommit.getStatusCode());
+        Map<?, ?> updatedStats = (Map<?, ?>) afterCommit.getBody().get("stats");
+        assertEquals(10, ((Number) updatedStats.get("eligible")).intValue());
+        assertEquals(7, ((Number) updatedStats.get("completed")).intValue());
+        assertEquals(3, ((Number) updatedStats.get("incomplete")).intValue());
+        assertEquals(7, ((Number) updatedStats.get("submitted")).intValue());
+        assertEquals(2, ((Number) updatedStats.get("graded")).intValue());
+        assertEquals(0, new BigDecimal(updatedStats.get("average").toString()).compareTo(new BigDecimal("8.50")));
+    }
+
+    @Test
+    void tcLp0401AssignmentScoreStatsIncludeZeroExcludeUngradedAndMissingAndReturnNullWhenUnscored() {
+        String studentCToken = register(Role.STUDENT, "Student Gamma");
+        User studentC = fixtureUsers.get(fixtureUsers.size() - 1);
+        register(Role.STUDENT, "Student Delta");
+        User studentD = fixtureUsers.get(fixtureUsers.size() - 1);
+
+        members.saveAndFlush(new ClassMember(clazz.getId(), studentC.getId(), deadline.minusSeconds(30)));
+        members.saveAndFlush(new ClassMember(clazz.getId(), studentD.getId(), deadline.minusSeconds(20)));
+
+        // Student A, B, C submit; Student D does not submit (will become MISSING after deadline).
+        Long subAId = ((Number) uploadSubmission(studentAToken, publishedAssignment.getId(),
+                "%PDF-1.4\nA".getBytes(), "a.pdf").getBody().get("id")).longValue();
+        Long subBId = ((Number) uploadSubmission(studentBToken, publishedAssignment.getId(),
+                "%PDF-1.4\nB".getBytes(), "b.pdf").getBody().get("id")).longValue();
+        uploadSubmission(studentCToken, publishedAssignment.getId(), "%PDF-1.4\nC".getBytes(), "c.pdf");
+
+        // Second published assignment has 1 ungraded submission and 0 graded submissions.
+        Assignment unscoredAssignment = createPublishedAssignment(clazz.getId(), "LP04 Unscored Essay", deadline);
+        uploadSubmission(studentAToken, unscoredAssignment.getId(), "%PDF-1.4\nunscored".getBytes(), "unscored.pdf");
+
+        Instant pastDeadline = Instant.now().minusSeconds(60).truncatedTo(ChronoUnit.MICROS);
+        jdbc.update("UPDATE assignment SET deadline = ? WHERE id = ?", Timestamp.from(pastDeadline), publishedAssignment.getId());
+        jdbc.update("UPDATE class_member SET joined_at = ? WHERE class_id = ?",
+                Timestamp.from(pastDeadline.minusSeconds(120)), clazz.getId());
+
+        Map[] teacherRows = listTeacherSubmissions(ownerToken, publishedAssignment.getId());
+        String versionA = Arrays.stream(teacherRows)
+                .filter(row -> subAId.equals(row.get("submissionId") == null ? null : ((Number) row.get("submissionId")).longValue()))
+                .map(row -> (String) row.get("fileVersion")).findFirst().orElseThrow();
+        String versionB = Arrays.stream(teacherRows)
+                .filter(row -> subBId.equals(row.get("submissionId") == null ? null : ((Number) row.get("submissionId")).longValue()))
+                .map(row -> (String) row.get("fileVersion")).findFirst().orElseThrow();
+
+        assertEquals(HttpStatus.OK, gradeSubmission(ownerToken, subAId, versionA, BigDecimal.ZERO, "Zero score").getStatusCode());
+        assertEquals(HttpStatus.OK, gradeSubmission(ownerToken, subBId, versionB, new BigDecimal("8.00"), "Eight score").getStatusCode());
+
+        // Scored assignment: [0, 8] + 1 SUBMITTED ungraded + 1 MISSING -> average=4.00, max=8.00, min=0.00.
+        ResponseEntity<Map> scoredRes = getProgress(ownerToken, clazz.getId(), publishedAssignment.getId());
+        assertEquals(HttpStatus.OK, scoredRes.getStatusCode());
+        Map<?, ?> stats = (Map<?, ?>) scoredRes.getBody().get("stats");
+        assertEquals(4, ((Number) stats.get("eligible")).intValue());
+        assertEquals(3, ((Number) stats.get("completed")).intValue());
+        assertEquals(1, ((Number) stats.get("incomplete")).intValue());
+        assertEquals(3, ((Number) stats.get("submitted")).intValue());
+        assertEquals(2, ((Number) stats.get("graded")).intValue());
+        assertEquals(0, new BigDecimal(stats.get("average").toString()).compareTo(new BigDecimal("4.00")));
+        assertEquals(0, new BigDecimal(stats.get("max").toString()).compareTo(new BigDecimal("8.00")));
+        assertEquals(0, new BigDecimal(stats.get("min").toString()).compareTo(new BigDecimal("0.00")));
+
+        // Updating B's score 8 -> 0 must update stats immediately to 0.00 / 0.00 / 0.00.
+        assertEquals(HttpStatus.OK, gradeSubmission(ownerToken, subBId, versionB, BigDecimal.ZERO, "Now zero").getStatusCode());
+        Map<?, ?> regradedStats = (Map<?, ?>) getProgress(ownerToken, clazz.getId(), publishedAssignment.getId()).getBody().get("stats");
+        assertEquals(0, new BigDecimal(regradedStats.get("average").toString()).compareTo(new BigDecimal("0.00")));
+        assertEquals(0, new BigDecimal(regradedStats.get("max").toString()).compareTo(new BigDecimal("0.00")));
+        assertEquals(0, new BigDecimal(regradedStats.get("min").toString()).compareTo(new BigDecimal("0.00")));
+
+        // Unscored assignment: average/max/min must all be null (never 0).
+        ResponseEntity<Map> unscoredRes = getProgress(ownerToken, clazz.getId(), unscoredAssignment.getId());
+        assertEquals(HttpStatus.OK, unscoredRes.getStatusCode());
+        Map<?, ?> unscoredStats = (Map<?, ?>) unscoredRes.getBody().get("stats");
+        assertEquals(4, ((Number) unscoredStats.get("eligible")).intValue());
+        assertEquals(1, ((Number) unscoredStats.get("completed")).intValue());
+        assertEquals(3, ((Number) unscoredStats.get("incomplete")).intValue());
+        assertEquals(1, ((Number) unscoredStats.get("submitted")).intValue());
+        assertEquals(0, ((Number) unscoredStats.get("graded")).intValue());
+        assertNull(unscoredStats.get("average"));
+        assertNull(unscoredStats.get("max"));
+        assertNull(unscoredStats.get("min"));
+    }
 }

@@ -8,22 +8,22 @@
 
 | Wave | Task / File GATE | Số GATE bắt buộc | Đã đạt | Trạng thái | Actual / Bằng chứng hoặc điều kiện còn thiếu |
 |---|---|---:|---:|---|---|
-| Wave 1 | [LP-02..LP-04 — Tiến độ Assignment & Thống kê Server](gates/wave1-lp-02-04.md) | 5 | 2 | Đang thực hiện (`LP-02` Đạt; chờ `LP-03`/`LP-04`) | **`GATE-LP-02-01` Đạt** (`mvn -B -o clean verify` 355/355, `AssignmentProgressIntegrationTest` 5/5, `QuizProgressIntegrationTest` 5/5, `ddl-auto=validate`, `HHH90003004=0`) & **`GATE-LP-02-02` Đạt** (FE `test:progress` 7/7, `test:all` 108/108, `npm run build`, trình duyệt thật `TC-LP-02-01` 1280px/768px/F5/Processing/regrade `8→0`, 0 console/pageerror). Bằng chứng: [evidence/sprint-3.md](../../../evidence/sprint-3.md), [evidence/test-logs/sprint-3-lp-02/](../../../evidence/test-logs/sprint-3-lp-02/). `GATE-LP-03-01`, `GATE-LP-04-01`, `GATE-LP-04-02`: **Chưa chạy**. |
-| Wave 2 | [PB-01 — Sidebar 7 mục & B07/B09/B10](gates/pb-01-nav-and-globals.md) | 4 | 0 | Chưa chạy | Chờ hoàn tất Wave 1 (`LP-02..04`). |
+| Wave 1 | [LP-02..LP-04 — Tiến độ Assignment & Thống kê Server](gates/wave1-lp-02-04.md) | 5 | 5 | Đạt (chờ review chốt Wave 1) | **`5/5 GATE` Đạt (`GATE-LP-02-01/02` đã chốt; `GATE-LP-03-01`, `GATE-LP-04-01/02` Đạt):** Backend `mvn -B -o clean verify` **362/362 PASS** (`ProgressStatsCalculatorTest` 3/3, `AssignmentProgressIntegrationTest` 7/7, `QuizProgressIntegrationTest` 7/7, `ddl-auto=validate`, `HHH90003004=0`), Frontend `test:progress` **7/7**, `test:all` **108/108**, `npm run build` sạch (`index-CNRYdY-E.js`), trình duyệt thật đạt trọn `TC-LP-02-01`, `TC-LP-03-01/02`, `TC-LP-04-01/02`, `TC-FE-PRG-01-01..03` (`1280px`/`768px`, `F5`, `0` console/pageerror). Bằng chứng: [evidence/sprint-3.md](../../../evidence/sprint-3.md), [LP-02 logs](../../../evidence/test-logs/sprint-3-lp-02/), [LP-03/04 logs](../../../evidence/test-logs/sprint-3-lp-03-04/). |
+| Wave 2 | [PB-01 — Sidebar 7 mục & B07/B09/B10](gates/pb-01-nav-and-globals.md) | 4 | 0 | Chưa chạy | Chờ Supervisor duyệt chốt Wave 1 (`LP-02..04`). |
 | Wave 2 | [PB-02 — Gói UI/UX Polish](gates/pb-02-ui-polish.md) | 4 | 0 | Chưa chạy | Chờ hoàn tất `PB-01`. |
 | Wave 3 | [PB-03 — Migration V002 gọn (15 bảng)](gates/pb-03-v002-migration.md) | 3 | 0 | Chưa chạy | Chờ hoàn tất `PB-02`. |
 | Wave 3 | [PB-04 — G08 Hide lớp cá nhân & bố cục lớp](gates/pb-04-hide-classes.md) | 3 | 0 | Chưa chạy | Chờ hoàn tất `PB-03`. |
 | Wave 3 | [PB-05 — Notifications mở rộng (Teacher + Read all)](gates/pb-05-notifications-ext.md) | 4 | 0 | Chưa chạy | Chờ hoàn tất `PB-03`. |
 | Wave 3 | [PB-06 — G07, G06, G11 (Preview/Batch), G02 (390px)](gates/pb-06-ext-mobile.md) | 4 | 0 | Chưa chạy | Chờ hoàn tất `PB-04` và `PB-05`. |
-| **Tổng** | **Wave 1–3 (`LP-02..04` + `PB-01..06`)** | **27** | **2** | **Đang thực hiện** | `GATE-LP-02-01` & `GATE-LP-02-02` Đạt (chờ review Supervisor); 25 GATE còn lại Chưa chạy. |
+| **Tổng** | **Wave 1–3 (`LP-02..04` + `PB-01..06`)** | **27** | **5** | **Đang thực hiện** | Wave 1 đạt `5/5 GATE` (chờ review chốt); 22 GATE Wave 2–3 `Chưa chạy`. |
 
 ## 2. Nghiệm thu 23 AC ứng dụng (`LP-02..04` + Phần B)
 
 | AC | Nhóm / Task | Trạng thái | Bằng chứng / Điều kiện |
 |---|---|---|---|
-| `AC-LP-02` | Wave 1 · `LP-02` | Đạt | `GATE-LP-02-01` & `GATE-LP-02-02` Đạt, `TC-LP-02-01` Đạt trình duyệt thật ([evidence/sprint-3.md](../../../evidence/sprint-3.md), [evidence/test-logs/sprint-3-lp-02/](../../../evidence/test-logs/sprint-3-lp-02/)). Chờ review Supervisor. |
-| `AC-LP-03` | Wave 1 · `LP-03` | Chưa chạy | Chờ `GATE-LP-03-01` & `TC-LP-03-01/02`. |
-| `AC-LP-04` | Wave 1 · `LP-04` | Chưa chạy | Chờ `GATE-LP-04-01..02` & `TC-LP-04-01/02`, `TC-FE-PRG-01-01..03`. |
+| `AC-LP-02` | Wave 1 · `LP-02` | Đạt | Supervisor đã chốt Đạt (`GATE-LP-02-01` & `GATE-LP-02-02`, `TC-LP-02-01` — [evidence/sprint-3.md](../../../evidence/sprint-3.md), [LP-02 logs](../../../evidence/test-logs/sprint-3-lp-02/)). |
+| `AC-LP-03` | Wave 1 · `LP-03` | Đạt | `GATE-LP-03-01` Đạt, `TC-LP-03-01/02` Đạt BE/FE/trình duyệt thật ([evidence/sprint-3.md](../../../evidence/sprint-3.md), [LP-03/04 logs](../../../evidence/test-logs/sprint-3-lp-03-04/)). Chờ review Supervisor. |
+| `AC-LP-04` | Wave 1 · `LP-04` | Đạt | `GATE-LP-04-01` & `GATE-LP-04-02` Đạt, `TC-LP-04-01/02` & `TC-FE-PRG-01-01..03` Đạt BE/FE/trình duyệt thật ([evidence/sprint-3.md](../../../evidence/sprint-3.md), [LP-03/04 logs](../../../evidence/test-logs/sprint-3-lp-03-04/)). Chờ review Supervisor. |
 | `AC-PB-NAV-01` | Wave 2 · `PB-01` | Chưa chạy | Chờ `GATE-PB-01-01` & `TC-PB-01`. |
 | `AC-PB-NAV-02` | Wave 2 · `PB-01` | Chưa chạy | Chờ `GATE-PB-01-01` & `TC-PB-01`. |
 | `AC-PB-B07` | Wave 2 · `PB-01` | Chưa chạy | Chờ `GATE-PB-01-02` & `TC-PB-02`. |

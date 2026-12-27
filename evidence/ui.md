@@ -530,3 +530,20 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** `LP-03` & `LP-04` (`stats` tính từ server), Wave 2/3 (`PB-01..06`) — ngoài phạm vi `LP-02`.
 - **Điều kiện để tiếp tục / Next action:** Chờ Supervisor review `LP-02` (`GATE-LP-02-01`, `GATE-LP-02-02`, `AC-LP-02`) trước khi triển khai `LP-03`.
 - **Bảng tra:** Đã cập nhật `ProgressTab.jsx`, `services/quizProgress.js`, `services/progressService.js`, `services/assignmentProgress.js` trong [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 20:37 (UTC+07:00) — LP-03 & LP-04 (ProgressTab đọc trực tiếp `stats` server — Hoàn tất Wave 1)
+- **Nhánh:** `feat/remaining` (chưa commit/push/merge).
+- **Đã làm:**
+  - `frontend/src/services/assignmentProgress.js` & `frontend/src/services/quizProgress.js`: đọc trực tiếp `response.stats` (`eligible`, `completed`, `incomplete`, `submitted`, `graded`, `average`, `max`, `min`) từ backend làm nguồn sự thật duy nhất (loại bỏ hoàn toàn tính trung bình/max/min/completed bằng float JS ở client); bổ sung `formatStatScore` chuẩn `null → "—"` và số kể cả `0 → "0.00"`.
+  - `frontend/src/components/class/ProgressTab.jsx`: dùng `EmptyState` (`slot="empty-progress"`) đồng nhất cho cả sub-tab rỗng (`No assignments/quizzes available in this class.`), giữ 6 thẻ thống kê + dòng `Graded: X / Submitted: Y` cho Assignment, 100% chữ tiếng Anh, không dùng icon library.
+  - `frontend/test/assignmentProgress.test.js` & `frontend/test/quizProgress.test.js`: kiểm đọc trực tiếp `response.stats` (`3.34`, `4.00`, `0.00`, `"—"`, `TC-LP-03-02` trước/sau commit `PROCESSING`, ném lỗi nếu thiếu `response.stats`, giữ kiểm `GMT+7` ở 3 múi giờ `TZ`).
+- **Phép kiểm và kết quả:**
+  - `npm run test:progress`: **7/7 PASS** ([frontend-progress.txt](test-logs/sprint-3-lp-03-04/frontend-progress.txt)).
+  - `npm run test:all`: **108/108 PASS** ([frontend-test-all.txt](test-logs/sprint-3-lp-03-04/frontend-test-all.txt)).
+  - `npm run build`: **PASS** (`index-CNRYdY-E.js`, [frontend-build.txt](test-logs/sprint-3-lp-03-04/frontend-build.txt)).
+  - Trình duyệt thật trên production build (`http://127.0.0.1:15200`, `0` console error / `0` pageerror, 100% tiếng Anh): Đạt `TC-LP-03-01` & `TC-LP-04-02` (Quiz `[0, 6.67]` → `3.34 / 6.67 / 0.00`, loại `In Progress` & vào muộn), `TC-LP-03-02` (`PROCESSING` chưa cộng `Completed 2`, sau commit tăng `Completed 3`), `TC-LP-04-01` & `TC-FE-PRG-01-02` (Assignment `[0, 8]` → `4.00 / 8.00 / 0.00`, sửa `8→10` cập nhật đồng thời bảng & 6 thẻ `5.00 / 10.00 / 0.00`, giữ sau `F5`), `TC-FE-PRG-01-01` (bài chưa có điểm hiện `—`), `TC-FE-PRG-01-03` (3 tình huống Empty State), bố cục `1280×900` & `768×900` (`753px <= 768px`, 0 tràn ngang). Ảnh host-verified: [01-asg-processing-not-counted-1280.png](test-logs/sprint-3-lp-03-04/01-asg-processing-not-counted-1280.png), [02-quiz-stats-334-1280.png](test-logs/sprint-3-lp-03-04/02-quiz-stats-334-1280.png), [03-asg-scored-regrade-500-1280.png](test-logs/sprint-3-lp-03-04/03-asg-scored-regrade-500-1280.png), [04-asg-scored-regrade-500-768.png](test-logs/sprint-3-lp-03-04/04-asg-scored-regrade-500-768.png).
+- **Chưa làm hoặc chưa chạy:** Wave 2–3 (`PB-01..06`, gồm `ResultsPage.jsx`, `Layout.jsx`, `routes.jsx`) — ngoài phạm vi Wave 1.
+- **Điều kiện để tiếp tục / Next action:** Chờ Supervisor review chốt Wave 1 (`5/5 GATE`, `AC-LP-02..04`) trước khi mở Wave 2 (`PB-01`).
+- **Bảng tra:** Đã cập nhật `ProgressTab.jsx`, `services/quizProgress.js`, `services/progressService.js`, `services/assignmentProgress.js` trong [docs/ui-index.md](../docs/ui-index.md).
