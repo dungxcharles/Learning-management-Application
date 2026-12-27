@@ -61,6 +61,14 @@ export const documentService = {
     return { success: true }
   },
 
+  async fetchDocumentBlob(docId, { signal } = {}) {
+    const response = await api.get(`/documents/${docId}/download`, {
+      responseType: 'blob',
+      signal,
+    })
+    return response.data
+  },
+
   async downloadDocument(doc) {
     const response = await api.get(`/documents/${doc.id}/download`, { responseType: 'blob' })
     const blobUrl = URL.createObjectURL(response.data)

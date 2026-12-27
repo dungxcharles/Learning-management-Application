@@ -1,5 +1,6 @@
 import api from '../api/axios.js'
 import { collectResources } from './overviewData.js'
+import { collectReadyToGradeProgress } from './globalStatusFilter.js'
 import { collectOverviewDocuments } from './overviewDocumentsData.js'
 import { collectHomeSources } from './overviewHomeData.js'
 import { collectStudentResults, collectTeacherResults } from './overviewResultsData.js'
@@ -9,11 +10,26 @@ export const overviewService = {
   async getUserClasses(options = {}) {
     return (await api.get('/classes', options)).data
   },
+  async getServerTime(signal) {
+    const { data } = await api.get('/notifications', { params: { limit: 1 }, signal })
+    return typeof data?.serverTime === 'string' && data.serverTime ? data.serverTime : null
+  },
   async getResources(kind, classes, signal) {
     if (!['quizzes', 'assignments'].includes(kind)) throw new Error('Invalid resource type')
     return collectResources(classes, async (id) => {
       return (await api.get(`/classes/${id}/${kind}`, { signal })).data
     }, signal)
+  },
+  async getReadyToGradeProgress(assignments, { signal, previousMap, serverTime } = {}) {
+    return collectReadyToGradeProgress(
+      assignments,
+      async (classId, assignmentId, requestSignal) =>
+        (await api.get(`/classes/${classId}/progress`, {
+          params: { type: 'assignment', id: assignmentId },
+          signal: requestSignal,
+        })).data,
+      { signal, previousMap, serverTime },
+    )
   },
   async getDocuments(classes, signal) {
     return collectOverviewDocuments(classes, async (id, requestSignal) => {

@@ -1,0 +1,158 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import {
+  DOCUMENT_PREVIEW_KINDS,
+  createBlobUrlManager,
+  deriveBatchDocumentTitle,
+  getDocumentPreviewKind,
+  mapDocumentPreviewError,
+  runSequentialDocumentBatchUpload,
+  validateBatchDocumentFiles,
+} from '../src/components/documentPreviewAndBatch.js'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+
+test('PB-06.03 (G11): getDocumentPreviewKind classifies TXT, PDF, DOCX from fileType or filename', () => {
+  assert.equal(getDocumentPreviewKind({ fileType: 'TXT', originalFilename: 'notes.txt' }), DOCUMENT_PREVIEW_KINDS.TXT)
+  assert.equal(getDocumentPreviewKind({ fileType: 'pdf', originalFilename: 'slides.v2.pdf' }), DOCUMENT_PREVIEW_KINDS.PDF)
+  assert.equal(getDocumentPreviewKind({ fileType: 'DOCX', originalFilename: 'report.docx' }), DOCUMENT_PREVIEW_KINDS.DOCX)
+  assert.equal(getDocumentPreviewKind({ originalFileName: 'README.TXT' }), DOCUMENT_PREVIEW_KINDS.TXT)
+  assert.equal(getDocumentPreviewKind({ originalFileName: 'handout.pdf' }), DOCUMENT_PREVIEW_KINDS.PDF)
+  assert.equal(getDocumentPreviewKind({ originalFileName: 'spec.docx' }), DOCUMENT_PREVIEW_KINDS.DOCX)
+  assert.equal(getDocumentPreviewKind({ originalFileName: 'image.png' }), DOCUMENT_PREVIEW_KINDS.OTHER)
+})
+
+test('PB-06.03 (G11): mapDocumentPreviewError returns pure English messages for 403/404/network without Vietnamese leakage', () => {
+  const err403 = mapDocumentPreviewError({ status: 403, message: 'Không có quyền truy cập' })
+  assert.equal(err403.code, 'PREVIEW_FORBIDDEN')
+  assert.equal(err403.retryable, false)
+  assert.equal(/[^\x00-\x7F]/.test(err403.message), false)
+
+  const err404 = mapDocumentPreviewError({ response: { status: 404 }, message: 'Không tìm thấy tài liệu' })
+  assert.equal(err404.code, 'PREVIEW_NOT_FOUND')
+  assert.equal(err404.retryable, false)
+  assert.equal(/[^\x00-\x7F]/.test(err404.message), false)
+
+  const err500 = mapDocumentPreviewError({ status: 500, message: 'Lỗi máy chủ' })
+  assert.equal(err500.code, 'PREVIEW_LOAD_FAILED')
+  assert.equal(err500.retryable, true)
+  assert.equal(/[^\x00-\x7F]/.test(err500.message), false)
+})
+
+test('PB-06.03 (G11): createBlobUrlManager revokes previous URL on replace and on close/unmount (zero leak)', () => {
+  const created = []
+  const revoked = []
+  let seq = 0
+  const fakeUrlApi = {
+    createObjectURL: () => {
+      const url = `blob:test-${++seq}`
+      created.push(url)
+      return url
+    },
+    revokeObjectURL: (url) => {
+      revoked.push(url)
+    },
+  }
+
+  const manager = createBlobUrlManager(fakeUrlApi)
+  const first = manager.replace({ size: 10 })
+  assert.equal(first, 'blob:test-1')
+  assert.equal(manager.current(), 'blob:test-1')
+  assert.deepEqual(revoked, [])
+
+  const second = manager.replace({ size: 20 })
+  assert.equal(second, 'blob:test-2')
+  assert.deepEqual(revoked, ['blob:test-1'])
+
+  manager.revoke()
+  manager.revoke() // idempotent double revoke
+  assert.equal(manager.current(), null)
+  assert.deepEqual(revoked, ['blob:test-1', 'blob:test-2'])
+  assert.equal(revoked.length, created.length)
+})
+
+test('PB-06.03 (G11): batch upload validates files independently and uploads valid files strictly sequentially without aborting on invalid file', async () => {
+  assert.equal(deriveBatchDocumentTitle('Lecture.01.pdf'), 'Lecture.01')
+  assert.equal(deriveBatchDocumentTitle('a.txt'), 'a.txt')
+
+  const files = [
+    { name: 'Notes_Week1.txt', size: 120 },
+    { name: 'diagram.png', size: 512 },
+    { name: 'Huge_Deck.pdf', size: 10 * 1024 * 1024 + 1 },
+    { name: 'Chapter.02.pdf', size: 2048 },
+  ]
+
+  const preview = validateBatchDocumentFiles(files)
+  assert.deepEqual(preview.map((x) => x.valid), [true, false, false, true])
+  assert.equal(preview[1].errorCode, 'fileTypeInvalid')
+  assert.equal(preview[2].errorCode, 'fileSizeExceeded')
+
+  let active = 0
+  let peak = 0
+  const uploadedOrder = []
+  const report = await runSequentialDocumentBatchUpload({
+    files,
+    description: 'Week 1 bundle',
+    uploadOne: async ({ title, description, file }) => {
+      active++
+      peak = Math.max(peak, active)
+      uploadedOrder.push({ title, description, name: file.name })
+      await new Promise((r) => setTimeout(r, 3))
+      active--
+      return { id: uploadedOrder.length, title, originalFilename: file.name }
+    },
+  })
+
+  assert.equal(peak, 1) // strictly sequential
+  assert.equal(report.total, 4)
+  assert.equal(report.succeeded.length, 2)
+  assert.equal(report.failed.length, 2)
+  assert.deepEqual(uploadedOrder, [
+    { title: 'Notes_Week1', description: 'Week 1 bundle', name: 'Notes_Week1.txt' },
+    { title: 'Chapter.02', description: 'Week 1 bundle', name: 'Chapter.02.pdf' },
+  ])
+  assert.equal(report.results[0].status, 'succeeded')
+  assert.equal(report.results[1].status, 'failed')
+  assert.equal(report.results[1].errorCode, 'fileTypeInvalid')
+  assert.equal(report.results[2].status, 'failed')
+  assert.equal(report.results[2].errorCode, 'fileSizeExceeded')
+  assert.equal(report.results[3].status, 'succeeded')
+})
+
+test('PB-06.03 (G11): server error on one valid file does not prevent uploading remaining valid files', async () => {
+  const files = [
+    { name: 'First_File.txt', size: 50 },
+    { name: 'Second_File.pdf', size: 100 },
+  ]
+  const report = await runSequentialDocumentBatchUpload({
+    files,
+    uploadOne: async ({ file }) => {
+      if (file.name === 'First_File.txt') {
+        const err = new Error('Too large')
+        err.status = 413
+        throw err
+      }
+      return { id: 99, title: 'Second_File', originalFilename: file.name }
+    },
+  })
+
+  assert.equal(report.succeeded.length, 1)
+  assert.equal(report.failed.length, 1)
+  assert.equal(report.failed[0].fileName, 'First_File.txt')
+  assert.equal(report.failed[0].errorMessage, 'File size must not exceed 10 MB.')
+  assert.equal(report.succeeded[0].fileName, 'Second_File.pdf')
+})
+
+test('PB-06.03 (G11): DocumentPreviewModal has zero dangerouslySetInnerHTML, zero Sample Content, and revokes ObjectURLs', () => {
+  const modalSource = fs.readFileSync(
+    path.resolve(__dirname, '../src/components/DocumentPreviewModal.jsx'),
+    'utf8',
+  )
+  assert.equal(modalSource.includes('dangerouslySetInnerHTML'), false)
+  assert.equal(/sample content|simulated preview/i.test(modalSource), false)
+  assert.equal(modalSource.includes('createBlobUrlManager'), true)
+  assert.equal(modalSource.includes('manager.revoke()'), true)
+})

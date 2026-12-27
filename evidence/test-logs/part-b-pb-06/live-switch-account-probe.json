@@ -1,0 +1,10 @@
+{
+  "probes": [
+    {
+      "timestamp": "2026-12-27T18:51:41.627Z",
+      "endpoint": "GET /api/v1/users/me",
+      "revokedJwtProbeStatus": 401,
+      "probedAfterLogout": true
+    }
+  ]
+}

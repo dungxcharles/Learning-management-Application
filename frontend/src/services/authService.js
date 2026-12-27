@@ -111,6 +111,12 @@ export const authService = {
     }
   },
 
+  // PB-06.02 (G06) — Switch account strictly executes AU-03 server logout + full session wipe.
+  // Never stores parallel JWTs or retains previous account cache.
+  async switchAccount() {
+    return this.logout()
+  },
+
   // Chỉ còn cho trang /demo-states: đăng nhập tài khoản demo thật (demo_teacher/demo_student).
   async loginAs(username) {
     return this.login(username, DEMO_PASSWORD)

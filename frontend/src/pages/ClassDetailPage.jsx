@@ -166,7 +166,7 @@ export default function ClassDetailPage() {
         backTo="/classes"
         actions={
           isTeacher ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
               {cls.code && (
                 <div
                   style={{

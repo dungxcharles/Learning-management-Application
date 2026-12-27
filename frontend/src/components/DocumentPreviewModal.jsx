@@ -1,6 +1,14 @@
-import { useEffect } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { STRINGS } from '../constants/strings.js'
 import { formatDateTimeGmt7 } from '../utils/dateTime.js'
+import { documentService } from '../services/documentService.js'
+import Loading from './Loading.jsx'
+import {
+  DOCUMENT_PREVIEW_KINDS,
+  createBlobUrlManager,
+  getDocumentPreviewKind,
+  mapDocumentPreviewError,
+} from './documentPreviewAndBatch.js'
 
 function formatFileSize(bytes) {
   const numeric = Number(bytes)
@@ -12,14 +20,33 @@ function formatFileSize(bytes) {
   return `${(numeric / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
 }
 
+function isAbort(err) {
+  return Boolean(err && (err.name === 'AbortError' || err.name === 'CanceledError' || err.code === 'ERR_CANCELED'))
+}
+
 /**
- * DocumentPreviewModal — FE-PL-05, PB-02.03 (G11-lite)
- * Displays truthful document metadata (original filename, type, size, posted GMT+7,
- * optional description) and Download action.
+ * DocumentPreviewModal — PB-06.03 (G11 medium)
+ * - TXT: fetches real blob via JWT and renders safe escaped React text inside <pre> (zero XSS).
+ * - PDF: fetches real blob via JWT, renders Blob URL in <iframe>, revokes ObjectURL on close/switch/unmount.
+ * - DOCX: renders truthful metadata + Download button (zero placeholder preview text, zero DOCX converter).
  */
 export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
+  const [loading, setLoading] = useState(false)
+  const [textContent, setTextContent] = useState(null)
+  const [pdfUrl, setPdfUrl] = useState(null)
+  const [previewError, setPreviewError] = useState(null)
+  const [retryTick, setRetryTick] = useState(0)
+  const blobManagerRef = useRef(null)
+
+  if (!blobManagerRef.current) {
+    blobManagerRef.current = createBlobUrlManager()
+  }
+
+  const previewKind = doc ? getDocumentPreviewKind(doc) : DOCUMENT_PREVIEW_KINDS.OTHER
+  const supportsInlinePreview = previewKind === DOCUMENT_PREVIEW_KINDS.TXT || previewKind === DOCUMENT_PREVIEW_KINDS.PDF
+
   useEffect(() => {
-    if (!open) return
+    if (!open) return undefined
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
         onClose()
@@ -29,74 +56,139 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [open, onClose])
 
+  useEffect(() => {
+    const manager = blobManagerRef.current
+    manager.revoke()
+    setPdfUrl(null)
+    setTextContent(null)
+    setPreviewError(null)
+
+    if (!open || !doc?.id || !supportsInlinePreview) {
+      setLoading(false)
+      return () => {
+        manager.revoke()
+      }
+    }
+
+    const controller = new AbortController()
+    let active = true
+    setLoading(true)
+
+    documentService.fetchDocumentBlob(doc.id, { signal: controller.signal })
+      .then(async (blob) => {
+        if (!active || controller.signal.aborted) return
+        if (previewKind === DOCUMENT_PREVIEW_KINDS.TXT) {
+          const text = await blob.text()
+          if (!active || controller.signal.aborted) return
+          setTextContent(text)
+        } else if (previewKind === DOCUMENT_PREVIEW_KINDS.PDF) {
+          const pdfBlob = blob.type === 'application/pdf'
+            ? blob
+            : new Blob([blob], { type: 'application/pdf' })
+          const nextUrl = manager.replace(pdfBlob)
+          setPdfUrl(nextUrl)
+        }
+      })
+      .catch((err) => {
+        if (!active || controller.signal.aborted || isAbort(err)) return
+        setPreviewError(mapDocumentPreviewError(err))
+      })
+      .finally(() => {
+        if (active && !controller.signal.aborted) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      active = false
+      controller.abort()
+      manager.revoke()
+    }
+  }, [open, doc?.id, previewKind, supportsInlinePreview, retryTick])
+
   if (!open || !doc) return null
 
   const filename = doc.originalFilename || doc.originalFileName || doc.title
-  const fileType = doc.fileType ? String(doc.fileType).toUpperCase() : '—'
+  const fileType = doc.fileType ? String(doc.fileType).toUpperCase() : previewKind
   const postedAt = formatDateTimeGmt7(doc.createdAt || doc.uploadedAt)
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
-        className="modal"
+        className={`modal doc-preview-modal ${supportsInlinePreview ? 'doc-preview-modal--wide' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="doc-preview-title"
-        style={{ maxWidth: '560px', width: '100%' }}
         onClick={(e) => e.stopPropagation()}
       >
         <h3 id="doc-preview-title" className="modal-title" style={{ wordBreak: 'break-word' }}>
           {doc.title || filename}
         </h3>
 
-        <dl
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'minmax(110px, auto) 1fr',
-            gap: 'var(--space-2) var(--space-4)',
-            backgroundColor: 'var(--color-surface-subtle)',
-            border: '1px solid var(--color-border)',
-            borderRadius: 'var(--radius-md)',
-            padding: 'var(--space-4)',
-            fontSize: '13px',
-            margin: '0 0 var(--space-4)',
-          }}
-        >
-          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.file}</dt>
-          <dd style={{ margin: 0, color: 'var(--color-text)', overflowWrap: 'anywhere' }}>{filename}</dd>
+        <dl className="doc-preview-meta">
+          <dt>{STRINGS.common.file}</dt>
+          <dd>{filename}</dd>
 
-          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.type}</dt>
-          <dd style={{ margin: 0, color: 'var(--color-text)' }}>{fileType}</dd>
+          <dt>{STRINGS.common.type}</dt>
+          <dd>{fileType}</dd>
 
-          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.size}</dt>
-          <dd style={{ margin: 0, color: 'var(--color-text)' }}>{formatFileSize(doc.fileSizeBytes ?? doc.fileSize)}</dd>
+          <dt>{STRINGS.common.size}</dt>
+          <dd>{formatFileSize(doc.fileSizeBytes ?? doc.fileSize)}</dd>
 
-          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>Posted (GMT+7)</dt>
-          <dd style={{ margin: 0, color: 'var(--color-text)' }}>
-            {postedAt === '—' ? '—' : `${postedAt} GMT+7`}
-          </dd>
+          <dt>Posted (GMT+7)</dt>
+          <dd>{postedAt === '—' ? '—' : `${postedAt} GMT+7`}</dd>
 
           {doc.description && (
             <>
-              <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>
-                {STRINGS.documents.descriptionLabel}
-              </dt>
-              <dd style={{ margin: 0, color: 'var(--color-text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                {doc.description}
-              </dd>
+              <dt>{STRINGS.documents.descriptionLabel}</dt>
+              <dd style={{ whiteSpace: 'pre-wrap' }}>{doc.description}</dd>
             </>
           )}
         </dl>
 
-        <p
-          style={{
-            fontSize: '12px',
-            color: 'var(--color-text-muted)',
-            margin: '0 0 var(--space-5)',
-          }}
-        >
-          {STRINGS.documents.previewNote}
-        </p>
+        {supportsInlinePreview ? (
+          <div className="doc-preview-surface" data-preview-kind={previewKind}>
+            {loading && (
+              <div className="doc-preview-loading" role="status">
+                <Loading label="Loading preview..." />
+              </div>
+            )}
+
+            {!loading && previewError && (
+              <div className="doc-preview-error" role="alert">
+                <p>{previewError.message}</p>
+                {previewError.retryable && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => setRetryTick((n) => n + 1)}
+                  >
+                    Retry
+                  </button>
+                )}
+              </div>
+            )}
+
+            {!loading && !previewError && previewKind === DOCUMENT_PREVIEW_KINDS.TXT && textContent !== null && (
+              <pre className="doc-preview-text" data-testid="doc-preview-txt">{textContent}</pre>
+            )}
+
+            {!loading && !previewError && previewKind === DOCUMENT_PREVIEW_KINDS.PDF && pdfUrl && (
+              <iframe
+                className="doc-preview-pdf"
+                src={pdfUrl}
+                title={`PDF preview of ${filename}`}
+                data-testid="doc-preview-pdf"
+              />
+            )}
+          </div>
+        ) : (
+          <p className="doc-preview-note">
+            {previewKind === DOCUMENT_PREVIEW_KINDS.DOCX
+              ? 'In-browser preview is available for TXT and PDF files. Download this DOCX file to view its full contents.'
+              : STRINGS.documents.previewNote}
+          </p>
+        )}
 
         <div className="modal-actions">
           <button

@@ -619,3 +619,24 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-05`.
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-05` (`4/4 GATE`, `AC-PB-NOTI-01`, `AC-PB-NOTI-02`) trước khi mở `PB-06`.
 - **Bảng tra:** Đã bổ sung mục `PB-05` (3 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-28 01:56 (UTC+07:00) — PB-06 (G07 Trạng thái nâng cao, G06 Switch account & Profile, G11 Preview TXT/PDF & Multi-Upload, G02 Mobile 390×844)
+- **Nhánh:** `feat/remaining` (nền HEAD `c33c75b` đã chốt `PB-05`; thuần Frontend, `0` sửa `backend/**`, `0` dependency/icon library mới, `ZERO_HEX_PASS`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-06.01` (`G07`): tạo `frontend/src/services/globalStatusFilter.js` & `frontend/test/globalStatusFilter.test.js`, cập nhật `GlobalResourcesPage.jsx`, `overviewService.js`, `globalResources.css` và script `"test:overview"` — bộ lọc nhóm trạng thái theo `serverTime` UTC microsecond (0 `Date.now()`), Student (`All`/`Upcoming`/`Past due`/`Submitted / Returned`), Teacher (`All`/`Upcoming`/`Ready to grade` từ `LP-02..04` chỉ cho Assignment quá hạn concurrency `<= 4` + `AbortController`/`Draft`/`Past due`), kết hợp lọc lớp và đồng bộ URL `?classId=&status=` bền sau `F5`.
+  - `PB-06.02` (`G06`): cập nhật `AccountMenu.jsx` (thêm **Switch account** chuột & bàn phím giữa 3 mục menu), `authService.js` (`switchAccount` gọi `AU-03` logout + `clearSessionStorage()`, 0 JWT song song), `ProfilePage.jsx` & `strings.js` (ánh xạ 100% lỗi xác thực/đổi mật khẩu sang tiếng Anh, giữ nguyên `AU-05`/`AU-06`), mở rộng `frontend/test/authErrorHandling.test.js`.
+  - `PB-06.03` (`G11`): tạo `frontend/src/components/documentPreviewAndBatch.js` & `frontend/test/documentPreviewAndBatch.test.js`, cập nhật `documentService.js` (`fetchDocumentBlob`), `DocumentPreviewModal.jsx` (`.txt` render React `<pre>` escape chống XSS, `.pdf` render `<iframe>` Blob URL + `URL.revokeObjectURL` khi đóng/unmount, `.docx` metadata + Download không sample giả, `403` không logout), `AttachButton.jsx` (`multiple`) & `DocumentsTab.jsx` (batch upload tuần tự báo kết quả độc lập từng file, giữ nguyên autofill 1 file `PB-02`), cập nhật script `"test:documents"`.
+  - `PB-06.04` (`G02`): cập nhật `Layout.jsx` (mobile off-canvas drawer `<= 767px` có nút `Menu` `aria-expanded`/`aria-controls`, đóng bằng Close/backdrop/`Escape` trả focus & tự đóng khi đổi route), `ClassDetailPage.jsx`, `app.css`, `globalResources.css`, `index.css` (`ZERO_HEX_PASS`, chỉ dùng `var(--*)`, `.table-card` cuộn ngang gọn trên mobile, bảo toàn 100% `768`/`1105`/`1920`).
+- **Phép kiểm và kết quả:**
+  - `npm run test:overview`: **26/26 PASS** ([frontend-test-overview.log](test-logs/part-b-pb-06/frontend-test-overview.log)).
+  - `npm run test:auth`: **10/10 PASS** ([frontend-test-auth.log](test-logs/part-b-pb-06/frontend-test-auth.log)).
+  - `npm run test:documents`: **15/15 PASS** ([frontend-test-documents.log](test-logs/part-b-pb-06/frontend-test-documents.log)).
+  - `npm run test:all`: **153/153 PASS** ([frontend-test-all.log](test-logs/part-b-pb-06/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-YOgVs-3t.js`, `index-JuXRMxsL.css`, [frontend-build.log](test-logs/part-b-pb-06/frontend-build.log)).
+  - Đo tự động DOM 12 nhóm màn hình (`17` route) × `4` viewport (`390×844`, `768×900`, `1105×900`, `1920×1080`): **68/68 PASS** (`overflowPx = 0`, `0` console error, `0` pageerror — [viewport-12x4-measurements.json](test-logs/part-b-pb-06/viewport-12x4-measurements.json)).
+  - Trình duyệt thật tương tác (`http://127.0.0.1:15206`, `TC-PB-15..18`, **17/17 bước Đạt**, `0` JS console/pageerror): Đạt trọn lọc trạng thái Student/Teacher + `F5`, **Switch account** (`JWT1` nhận `401`), `/profile` tiếng Anh + `AU-05/06`, Preview `.txt` chống XSS / `.pdf` `blob:` / `.docx` metadata / `403` không logout / `404`, batch upload 3 file (`2` thành công + `1` `.png` báo lỗi riêng), và Sidebar drawer `390×844` (chuột/`Escape`/tự đóng khi đổi trang). Ảnh host-verified `390×844`: [browser-pb06-mobile-390.png](test-logs/part-b-pb-06/browser-pb06-mobile-390.png).
+- **Chưa làm hoặc chưa chạy:** `QA-01`, `QA-02`, `REL-01` (giai đoạn sau Wave 3 — không tuyên bố đạt từ `PB-06`).
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-06` (`4/4 GATE`) & khép Wave 3 (`27/27 GATE`, `23/23 AC`).
+- **Bảng tra:** Đã bổ sung mục `PB-06` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).

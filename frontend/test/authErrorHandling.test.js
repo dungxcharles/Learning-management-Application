@@ -131,3 +131,45 @@ test('a failed logout still clears private cache before another account can sign
   assert.equal(values.has('learnclass_auth_user'), false)
   assert.equal(values.has(draftKey), false)
 })
+
+test('PB-06.02 (G06): switchAccount invokes AU-03 logout, wipes previous session/drafts, and leaves zero parallel JWTs', async () => {
+  const draftKey = 'learnclass:quiz-draft:s1:q9:a4'
+  let logoutCalled = false
+  const values = setup((config) => {
+    if (config.url === '/auth/logout') {
+      logoutCalled = true
+      assert.equal(config.headers.Authorization, 'Bearer previous-token')
+      return { config, status: 200, statusText: 'OK', headers: {}, data: null }
+    }
+    if (config.url === '/auth/login') {
+      assert.equal(values.has('jwt'), false)
+      return {
+        config,
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        data: { accessToken: 'teacher-jwt', user: { id: 99, username: 'teacher_a', role: 'TEACHER' } },
+      }
+    }
+    throw new Error(`Unexpected request: ${config.url}`)
+  }, [[draftKey, '{"pending":{"1":"2"}}'], ['preferred-theme', 'light']])
+
+  const observedUsers = []
+  const unsubscribe = authService.subscribe((u) => observedUsers.push(u))
+  try {
+    await authService.switchAccount()
+    assert.equal(logoutCalled, true)
+    assert.equal(values.has('jwt'), false)
+    assert.equal(values.has('learnclass_auth_user'), false)
+    assert.equal(values.has(draftKey), false)
+    assert.equal(values.get('preferred-theme'), 'light')
+    assert.equal(observedUsers[0], null)
+
+    const nextUser = await authService.login('teacher_a', 'secret123')
+    assert.equal(nextUser.username, 'teacher_a')
+    assert.equal(values.get('jwt'), 'teacher-jwt')
+    assert.equal([...values.keys()].filter((k) => k.toLowerCase().includes('jwt')).length, 1)
+  } finally {
+    unsubscribe()
+  }
+})
