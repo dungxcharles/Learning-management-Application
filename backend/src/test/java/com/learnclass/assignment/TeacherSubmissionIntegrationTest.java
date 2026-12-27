@@ -316,4 +316,52 @@ class TeacherSubmissionIntegrationTest {
         Submission unchanged = submissions.findById(id).orElseThrow();
         assertNull(unchanged.getScore()); assertNull(unchanged.getFeedback()); assertNull(unchanged.getGradedAt());
     }
+
+    @Test void listExposesFileVersionForDirectGradingAndPreserves409Conflict() {
+        Long id = ((Number) upload(new byte[]{7, 8, 9}, "direct.pdf").getBody().get("id")).longValue();
+        String downloadHeaderVersion = download(id, ownerToken, byte[].class).getHeaders().getFirst("X-Submission-File-Version");
+        String storedPath = submissions.findById(id).orElseThrow().getStoredFilePath();
+
+        assignment.updateDraft(assignment.getTitle(), assignment.getInstructions(), Instant.now().minusSeconds(10));
+        assignments.saveAndFlush(assignment);
+        jdbc.update("UPDATE class_member SET joined_at = ? WHERE class_id = ? AND student_id = ?",
+                java.sql.Timestamp.from(Instant.now().minusSeconds(30)), clazz.getId(), before.getId());
+        jdbc.update("UPDATE class_member SET joined_at = ? WHERE class_id = ? AND student_id = ?",
+                java.sql.Timestamp.from(Instant.now().minusSeconds(30)), clazz.getId(), atDeadline.getId());
+
+        Map[] rows = list(ownerToken).getBody();
+        assertNotNull(rows);
+        Map submittedRow = Arrays.stream(rows)
+                .filter(row -> id.equals(row.get("submissionId") == null ? null : ((Number) row.get("submissionId")).longValue()))
+                .findFirst().orElseThrow();
+        Map missingRow = Arrays.stream(rows)
+                .filter(row -> row.get("submissionId") == null)
+                .findFirst().orElseThrow();
+
+        String listedVersion = (String) submittedRow.get("fileVersion");
+        assertNotNull(listedVersion);
+        assertTrue(listedVersion.matches("[0-9a-f]{64}"), "fileVersion must be 64 lowercase hex chars");
+        assertEquals(downloadHeaderVersion, listedVersion);
+        assertNull(missingRow.get("fileVersion"));
+        assertFalse(submittedRow.toString().contains(storedPath), "Physical storage path must never leak");
+
+        // Grade directly (8) and update (8 -> 9) using listed fileVersion WITHOUT calling /download
+        ResponseEntity<Map> firstGrade = grade(id, ownerToken, listedVersion, new BigDecimal("8"), "First direct grade");
+        assertEquals(HttpStatus.OK, firstGrade.getStatusCode());
+        assertEquals(0, new BigDecimal(firstGrade.getBody().get("score").toString()).compareTo(new BigDecimal("8")));
+
+        ResponseEntity<Map> secondGrade = grade(id, ownerToken, listedVersion, new BigDecimal("9"), "Updated without redownload");
+        assertEquals(HttpStatus.OK, secondGrade.getStatusCode());
+        assertEquals(0, new BigDecimal(secondGrade.getBody().get("score").toString()).compareTo(new BigDecimal("9")));
+        assertEquals("Updated without redownload", secondGrade.getBody().get("feedback"));
+
+        // If submission file changes on server, grading with old listedVersion MUST still return 409 SUBMISSION_CHANGED
+        Submission sub = submissions.findById(id).orElseThrow();
+        sub.replaceFile(new StoredFile("replaced-" + UUID.randomUUID() + ".pdf", "replaced.pdf", 3L, "application/pdf"), Instant.now());
+        submissions.saveAndFlush(sub);
+
+        ResponseEntity<Map> conflict = grade(id, ownerToken, listedVersion, new BigDecimal("10"), "Stale attempt");
+        assertEquals(HttpStatus.CONFLICT, conflict.getStatusCode());
+        assertEquals("SUBMISSION_CHANGED", conflict.getBody().get("errorCode"));
+    }
 }

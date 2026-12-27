@@ -74,7 +74,8 @@ class SubmissionService {
                             submission == null ? null : submission.getOriginalFileName(),
                             submission == null ? null : submission.getSubmittedAt(), onTimeProcessing,
                             submission == null ? null : submission.getScore(), submission == null ? null : submission.getFeedback(),
-                            submission == null ? null : submission.getGradedAt());
+                            submission == null ? null : submission.getGradedAt(),
+                            submission == null ? null : SubmissionFileVersion.of(submission));
                 }).toList();
     }
 

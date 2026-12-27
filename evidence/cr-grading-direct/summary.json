@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-27T15:54:00+07:00",
+  "branch": "codex/stab09-complete",
+  "backend": {
+    "testsRun": 350,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "nothingToCompile": false,
+    "hhh90003004": false,
+    "jpaRepos": 14
+  },
+  "frontend": {
+    "scripts": 8,
+    "totalPass": 107,
+    "totalFail": 0,
+    "totalSkipped": 0,
+    "buildExit": 0
+  },
+  "schemaAndV001Sha256Unchanged": true,
+  "gitDiffCheckExit": 0,
+  "dockerContainersAfterCleanup": [
+    "learnclass-postgres"
+  ],
+  "dockerVolumesAfterCleanup": [
+    "learning_management_app_pgdata"
+  ],
+  "secretScan": "PASS"
+}

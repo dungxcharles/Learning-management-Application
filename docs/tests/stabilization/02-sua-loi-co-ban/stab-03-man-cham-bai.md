@@ -17,6 +17,7 @@
 - **Đối chứng:** TC-STAB-UI-08.
 - **Cách kiểm:** Trước/sau hạn, tải file hiện hành, chấm 0→8; đọc Student/Progress; gửi -1/10.01/7.125 và account ngoài quyền.
 - **Mong đợi để Đạt:** Khóa trước hạn; điểm hợp lệ lưu đúng, 0 khác null; điểm sai 400, sai quyền 403; không bỏ điều kiện tải trước chấm.
+- **Ghi chú CR sau STAB v1.1 (2026-12-27):** Theo CR đã duyệt, `GET /api/v1/assignments/{id}/submissions` trả thêm `fileVersion` (64-hex SHA-256 nội bộ), bỏ điều kiện ép tải lại file trước khi chấm lần đầu và sửa điểm sau F5/rời trang; vẫn giữ chặt khóa trước hạn (`400 GRADING_NOT_OPEN`), `fileVersion` chống ghi đè (`409 SUBMISSION_CHANGED` / `SUBMISSION_PROCESSING`), validation điểm (`400`) và quyền (`401`/`403`).
 
 ## GATE-STAB-03-03 — Pending, stale và thông báo
 

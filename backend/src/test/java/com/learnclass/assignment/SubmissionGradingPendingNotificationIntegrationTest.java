@@ -163,4 +163,42 @@ class SubmissionGradingPendingNotificationIntegrationTest {
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event", Integer.class));
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification", Integer.class));
     }
+
+    @Test
+    @SuppressWarnings("rawtypes")
+    void directGradingAndRegradingFromListedFileVersionEmitsGradedAndGradeUpdatedNotifications() {
+        HttpHeaders headers = new HttpHeaders();
+        headers.setBearerAuth(teacherToken);
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        ResponseEntity<Map[]> listResp = rest.exchange(
+                "http://localhost:" + port + "/api/v1/assignments/" + assignmentId + "/submissions",
+                HttpMethod.GET,
+                new HttpEntity<>(headers),
+                Map[].class);
+        assertEquals(HttpStatus.OK, listResp.getStatusCode());
+        assertNotNull(listResp.getBody());
+        assertEquals(1, listResp.getBody().length);
+        String listedFileVersion = (String) listResp.getBody()[0].get("fileVersion");
+        assertNotNull(listedFileVersion);
+        assertTrue(listedFileVersion.matches("[0-9a-f]{64}"));
+
+        ResponseEntity<Map> grade1 = rest.exchange(
+                "http://localhost:" + port + "/api/v1/submissions/" + submissionId + "/grade",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("fileVersion", listedFileVersion, "score", 8, "feedback", "Initial"), headers),
+                Map.class);
+        assertEquals(HttpStatus.OK, grade1.getStatusCode());
+
+        ResponseEntity<Map> grade2 = rest.exchange(
+                "http://localhost:" + port + "/api/v1/submissions/" + submissionId + "/grade",
+                HttpMethod.PUT,
+                new HttpEntity<>(Map.of("fileVersion", listedFileVersion, "score", 9, "feedback", "Revised"), headers),
+                Map.class);
+        assertEquals(HttpStatus.OK, grade2.getStatusCode());
+
+        var types = jdbc.queryForList("SELECT type FROM notification_event ORDER BY id ASC", String.class);
+        assertEquals(java.util.List.of("ASSIGNMENT_GRADED", "ASSIGNMENT_GRADE_UPDATED"), types);
+        assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, studentId));
+    }
 }

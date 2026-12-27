@@ -8,6 +8,12 @@ import AssetImage from '../AssetImage.jsx'
 import FieldError from '../FieldError.jsx'
 import { getFileSlot } from '../FileChip.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
+import {
+  clearRowState,
+  getGradingLockReason,
+  resolveSubmissionFileVersion,
+  updateGradingFormField,
+} from '../../services/assignmentGrading.js'
 
 function gmt7(value) {
   if (!value) return '—'
@@ -29,7 +35,7 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [forms, setForms] = useState({})
-  const [openedVersions, setOpenedVersions] = useState({})
+  const [downloadedVersions, setDownloadedVersions] = useState({})
   const [messages, setMessages] = useState({})
   const [savingId, setSavingId] = useState(null)
   const requestSequence = useRef(0)
@@ -65,20 +71,17 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
   async function download(row) {
     try {
       const version = await assignmentService.downloadTeacherSubmission(row)
-      setOpenedVersions((previous) => ({ ...previous, [row.id]: version }))
+      setDownloadedVersions((previous) => ({ ...previous, [row.id]: version }))
+      setForms((previous) => (
+        previous[row.id] ? { ...previous, [row.id]: { ...previous[row.id], fileVersion: version } } : previous
+      ))
       setMessages((previous) => ({ ...previous, [row.id]: '' }))
     }
     catch { showToast({ type: 'error', message: STRINGS.assignments.downloadSubmissionFailed }) }
   }
 
   function lockReason(row) {
-    if (row.onTimeProcessing) return STRINGS.assignments.gradingProcessing
-    if (!row.submissionId) return STRINGS.assignments.gradingNoSubmission
-    if (!assignment?.serverTime || !assignment?.deadline || Date.parse(assignment.serverTime) <= Date.parse(assignment.deadline)) {
-      return STRINGS.assignments.gradingLockedBeforeDeadline
-    }
-    if (!openedVersions[row.id]) return STRINGS.assignments.gradingDownloadFirst
-    return ''
+    return getGradingLockReason(row, assignment, STRINGS.assignments)
   }
 
   async function saveGrade(row) {
@@ -89,19 +92,20 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
     if (!/^\d+(?:\.\d{1,2})?$/.test(score) || Number(score) > 10) message = STRINGS.assignments.gradingInvalid
     else if (form.feedback.length > 5000) message = STRINGS.assignments.gradingFeedbackTooLong
     if (message) { setMessages((previous) => ({ ...previous, [row.id]: message })); return }
+    const fileVersion = resolveSubmissionFileVersion(forms[row.id], downloadedVersions[row.id], row)
     setSavingId(row.id)
     try {
-      await assignmentService.gradeCurrentSubmission(row.submissionId, openedVersions[row.id], Number(score), form.feedback || null)
+      await assignmentService.gradeCurrentSubmission(row.submissionId, fileVersion, Number(score), form.feedback || null)
       setMessages((previous) => ({ ...previous, [row.id]: '' }))
       showToast({ type: 'success', message: STRINGS.assignments.gradingSuccess })
-      setForms((previous) => { const next = { ...previous }; delete next[row.id]; return next })
+      setForms((previous) => clearRowState(previous, row.id))
       await load(true)
     } catch (err) {
       if (err.status === 409) {
         const conflict = err.code === 'SUBMISSION_PROCESSING' ? STRINGS.assignments.gradingConflictProcessing
           : STRINGS.assignments.gradingConflictChanged
-        setOpenedVersions((previous) => ({ ...previous, [row.id]: null }))
-        setForms((previous) => ({ ...previous, [row.id]: { score: '', feedback: '' } }))
+        setDownloadedVersions((previous) => clearRowState(previous, row.id))
+        setForms((previous) => clearRowState(previous, row.id))
         setMessages((previous) => ({ ...previous, [row.id]: conflict }))
         await load(true)
       } else {
@@ -141,11 +145,11 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
           <td><input type="text" inputMode="decimal"
             className="form-input" style={{ width: '90px' }} aria-label={`${STRINGS.assignments.gradingScore} ${row.displayName}`}
             disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.score ?? (row.score == null ? '' : Number(row.score).toFixed(2))}
-            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: event.target.value, feedback: previous[row.id]?.feedback ?? row.feedback ?? '' } }))} /></td>
+            onChange={(event) => setForms((previous) => updateGradingFormField(previous, downloadedVersions, row, 'score', event.target.value))} /></td>
           <td><textarea className="form-input" style={{ width: '100%', minHeight: '64px', boxSizing: 'border-box', resize: 'vertical' }}
             aria-label={`${STRINGS.assignments.gradingFeedback} ${row.displayName}`} maxLength={5000}
             disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.feedback ?? row.feedback ?? ''}
-            onChange={(event) => setForms((previous) => ({ ...previous, [row.id]: { score: previous[row.id]?.score ?? (row.score == null ? '' : String(row.score)), feedback: event.target.value } }))} /></td>
+            onChange={(event) => setForms((previous) => updateGradingFormField(previous, downloadedVersions, row, 'feedback', event.target.value))} /></td>
           <td><button type="button" className="btn btn-primary"
             disabled={Boolean(lockReason(row)) || savingId !== null} onClick={() => saveGrade(row)}>
             {STRINGS.assignments.saveGradeBtn}</button>
