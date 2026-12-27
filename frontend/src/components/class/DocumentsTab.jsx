@@ -10,6 +10,7 @@ import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
 import FileChip from '../FileChip.jsx'
+import { resolveDocumentTitleOnFileSelect } from '../documentFileSelection.js'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 
@@ -36,6 +37,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const [showModal, setShowModal] = useState(false)
   const [editingDoc, setEditingDoc] = useState(null)
   const [title, setTitle] = useState('')
+  const [titleManuallyEdited, setTitleManuallyEdited] = useState(false)
   const [description, setDescription] = useState('')
   const [selectedFile, setSelectedFile] = useState(null)
   const [submitting, setSubmitting] = useState(false)
@@ -65,6 +67,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const openUploadModal = () => {
     setEditingDoc(null)
     setTitle('')
+    setTitleManuallyEdited(false)
     setDescription('')
     setSelectedFile(null)
     setError('')
@@ -75,6 +78,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const openEditModal = (doc) => {
     setEditingDoc(doc)
     setTitle(doc.title)
+    setTitleManuallyEdited(Boolean(doc.title?.trim()))
     setDescription(doc.description || '')
     setSelectedFile(null)
     setError('')
@@ -213,7 +217,11 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   type="text"
                   className="form-input"
                   value={title}
-                  onChange={(e) => setTitle(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value
+                    setTitle(next)
+                    setTitleManuallyEdited(next.trim().length > 0)
+                  }}
                   disabled={submitting}
                   required
                 />
@@ -243,8 +251,12 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   existingFileName={editingDoc ? (editingDoc.originalFilename || editingDoc.title) : undefined}
                   onSelect={(file) => {
                     setSelectedFile(file)
-                    if (file && !title && !editingDoc) {
-                      setTitle(file.name.replace(/\.[^/.]+$/, ''))
+                    if (file) {
+                      setTitle((current) => resolveDocumentTitleOnFileSelect({
+                        currentTitle: current,
+                        titleManuallyEdited,
+                        fileName: file.name,
+                      }))
                     }
                   }}
                   onValidationChange={(message) => {

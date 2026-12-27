@@ -40,7 +40,7 @@ export default function LoginPage() {
     } catch (err) {
       setGeneralError(err.status === 401 && err.code === 'AUTH_INVALID'
         ? STRINGS.auth.errors.invalidCredentials
-        : err.message || STRINGS.auth.errors.invalidCredentials)
+        : STRINGS.auth.errors.loginFailed)
     } finally {
       setLoading(false)
     }

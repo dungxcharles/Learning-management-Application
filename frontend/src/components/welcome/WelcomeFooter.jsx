@@ -1,19 +1,35 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import AssetImage from '../AssetImage.jsx'
 import { STRINGS } from '../../constants/strings.js'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * WelcomeFooter — ui-spec §6.1 (FE-WEL-06)
- * Footer with brand, product navigation links, and account shortcuts.
+ * WelcomeFooter — ui-spec §6.1 (FE-WEL-06, PB-02.01 G01)
+ * Footer with brand scroll-to-top link, product navigation links, and account shortcuts.
  */
 export default function WelcomeFooter() {
   const { productTitle, accountTitle, links } = STRINGS.welcome.footer
+  const location = useLocation()
+  const prefersReducedMotion = usePrefersReducedMotion()
+
+  const getScrollBehavior = () => {
+    const reduced = prefersReducedMotion
+      || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+    return reduced ? 'auto' : 'smooth'
+  }
+
+  const handleBrandClick = (e) => {
+    if (location.pathname === '/') {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() })
+    }
+  }
 
   const scrollToSection = (e, id) => {
     e.preventDefault()
     const element = document.getElementById(id)
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+      element.scrollIntoView({ behavior: getScrollBehavior() })
     }
   }
 
@@ -39,12 +55,23 @@ export default function WelcomeFooter() {
       >
         {/* Brand Info */}
         <div style={{ maxWidth: '360px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', marginBottom: 'var(--space-3)' }}>
+          <Link
+            to="/"
+            className="welcome-footer-brand"
+            onClick={handleBrandClick}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 'var(--space-2)',
+              marginBottom: 'var(--space-3)',
+              textDecoration: 'none',
+            }}
+          >
             <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
             <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--color-text)' }}>
               {STRINGS.brand.name}
             </span>
-          </div>
+          </Link>
           <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
             {STRINGS.brand.tagline}
           </p>

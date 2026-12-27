@@ -76,20 +76,5 @@ export const documentService = {
   openDocument(doc) {
     return this.downloadDocument(doc)
   },
-
-  getPreview(doc) {
-    const ext = (doc.fileType || '').toLowerCase()
-    const sizeStr = doc.fileSizeBytes
-      ? `${(doc.fileSizeBytes / 1024).toFixed(1)} KB`
-      : 'Unknown size'
-
-    return `--- Document Preview: ${doc.originalFilename || doc.title} ---
-Type: ${ext.toUpperCase()} | Size: ${sizeStr}
-Uploaded: ${doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString('en-US') : '—'}
-
-${doc.description ? `Description:\n${doc.description}\n\n` : ''}Sample Content:
-This is a sample preview of "${doc.title}". In this learning management application prototype, full document rendering is simulated.
-Course materials, lecture notes, and assignments are securely managed and accessible to enrolled members.`
-  },
 }
 

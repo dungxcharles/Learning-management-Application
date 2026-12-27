@@ -1,5 +1,5 @@
--- LearnClass baseline schema plus approved STAB-06 additions (2026-12-09).
--- Fresh databases only; upgrade existing 11-table databases explicitly with db/migration/V001.
+-- LearnClass canonical 15-table schema (baseline + STAB-06 V001 + PART-B PB-03 V002).
+-- Fresh databases only; upgrade existing 11-table DBs with V001, then 14-table DBs with V002 explicitly.
 -- No automatic application-startup migration, no Publish/history/cutoff backfill.
 -- All timestamps are TIMESTAMPTZ stored in UTC (Spec §5.2); UI renders GMT+7.
 -- Score columns NUMERIC(4,2): thang 10, HALF_UP to 2 decimals (Spec §5.1, U-13).
@@ -199,9 +199,13 @@ CREATE TABLE IF NOT EXISTS notification_event (
            AND source_version=1 AND target_type='ASSIGNMENT' AND target_id=source_id)
        OR (type IN ('ASSIGNMENT_GRADED','ASSIGNMENT_GRADE_UPDATED') AND source_type='SUBMISSION'
            AND event_family='GRADE_CHANGED' AND target_type='ASSIGNMENT')
+       OR (type='ASSIGNMENT_SUBMITTED' AND source_type='SUBMISSION' AND event_family='SUBMITTED'
+           AND source_version=1 AND target_type='ASSIGNMENT')
+       OR (type='CLASS_MEMBER_JOINED' AND source_type='CLASS_MEMBER' AND event_family='JOINED'
+           AND source_version=1 AND target_type='CLASS')
     ),
     CONSTRAINT ck_notification_event_scores CHECK (
-       (type IN ('DOCUMENT_UPLOADED','QUIZ_PUBLISHED','ASSIGNMENT_PUBLISHED')
+       (type IN ('DOCUMENT_UPLOADED','QUIZ_PUBLISHED','ASSIGNMENT_PUBLISHED','ASSIGNMENT_SUBMITTED','CLASS_MEMBER_JOINED')
            AND score_before IS NULL AND score_after IS NULL)
        OR (type='ASSIGNMENT_GRADED' AND score_before IS NULL AND score_after IS NOT NULL
            AND score_after BETWEEN 0 AND 10)
@@ -221,3 +225,13 @@ CREATE INDEX IF NOT EXISTS idx_notification_recipient_id ON notification(recipie
 CREATE INDEX IF NOT EXISTS idx_notification_recipient_read ON notification(recipient_id,read_at);
 CREATE INDEX IF NOT EXISTS idx_notification_event_occurred ON notification_event(occurred_at DESC,id);
 -- END STAB06 NOTIFICATION DDL.
+
+-- BEGIN PART-B V002 DDL (same definitions as V002__part_b_hide_and_notifications.sql).
+CREATE TABLE IF NOT EXISTS user_hidden_class (
+    user_id BIGINT NOT NULL REFERENCES users(id),
+    class_id BIGINT NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
+    hidden_at TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
+    PRIMARY KEY (user_id, class_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_hidden_class_class_id ON user_hidden_class(class_id);
+-- END PART-B V002 DDL.

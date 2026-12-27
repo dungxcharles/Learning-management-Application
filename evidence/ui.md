@@ -566,3 +566,22 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** `PB-02..06` (`G01..G13`, `V002`, `G08`, Notifications mở rộng, Mobile `390px`) — ngoài phạm vi `PB-01`.
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-01` (`4/4 GATE`, 5 AC) trước khi mở `PB-02`.
 - **Bảng tra:** Đã cập nhật `Layout.jsx` và bổ sung mục `PB-01` (8 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 21:25 (UTC+07:00) — PB-02 (Gói UI/UX Polish không đổi Schema: G01, G03, G04, G05, G11-nhẹ, G12-nhẹ, G13)
+- **Nhánh:** `feat/remaining` (nền HEAD `4993a97`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-02.01` (`G01`, `G03`): `WelcomeNavbar.jsx`, `WelcomeFooter.jsx`, `Layout.jsx` — bấm logo trên Welcome (`/`) hoặc cùng route cuộn về `top: 0` tôn trọng `prefers-reduced-motion` (`auto`/`smooth`); giữ **Get started** → `/register` & **Sign in** → `/login`.
+  - `PB-02.02` (`G04`, `G05`): thay chữ tiếng Việt trong `public/assets/auth/hero.svg` sang tiếng Anh; chuyển `RegisterPage.jsx` dùng chung `AuthSplitLayout` với `LoginPage.jsx`, bổ sung 2 nút Show/Hide độc lập (`aria-label`/`aria-pressed`, chuột & bàn phím, không mất giá trị nhập), ánh xạ 100% lỗi xác thực sang tiếng Anh, bảo toàn trọn `STAB-02`.
+  - `PB-02.03` (`G11-nhẹ`): thêm `stripFileExtension` & `resolveDocumentTitleOnFileSelect` vào `documentFileSelection.js`, nối vào `DocumentsTab.jsx` (chỉ autofill khi trống/chưa sửa tay, không ghi đè tiêu đề đã sửa tay); thay `DocumentPreviewModal.jsx` thành metadata trung thực (`GMT+7`) + nút Download, gỡ hoàn toàn `getPreview`/`Sample Content` khỏi `documentService.js`/`strings.js`; viết `frontend/test/documentAutofill.test.js`.
+  - `PB-02.04` (`G12-nhẹ`, `G13`): thêm `assignmentSavePublish.js` (`createSaveAndPublishCoordinator`, `resolveAssignmentDeadline` giữ UTC microsecond) & nút **Save & Publish** chống tạo trùng Draft / chặn double-submit vào `AssignmentsTab.jsx` (giữ khóa `AS-09`); thêm `quizPresets.js` (`15/30/45/60/90` phút, nhập tay `1..180`, khóa `QZ-11`, nhãn `GMT+7`) vào `QuizzesTab.jsx`; viết `frontend/test/assignmentSavePublish.test.js`, `frontend/test/quizPresets.test.js` và thêm script `"test:polish"` vào `frontend/package.json` (`0` dependency mới).
+- **Phép kiểm và kết quả:**
+  - `npm run test:polish`: **12/12 PASS** ([frontend-test-polish.log](test-logs/part-b-pb-02/frontend-test-polish.log)).
+  - `npm run test:auth`: **9/9 PASS** ([frontend-test-auth.log](test-logs/part-b-pb-02/frontend-test-auth.log)).
+  - `npm run test:all`: **135/135 PASS** ([frontend-test-all.log](test-logs/part-b-pb-02/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BzWrwnh6.js`, `index-BFbk0Cpz.css`, [frontend-build.log](test-logs/part-b-pb-02/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15202`, `TC-PB-06..10` + `STAB-02`/`AS-09`/`QZ-11`, `0` console error / `0` pageerror, `1280×900` & `768×900` 0 tràn ngang) & DB readback ([db-readback.txt](test-logs/part-b-pb-02/db-readback.txt)) Đạt toàn bộ. Bằng chứng: [evidence/test-logs/part-b-pb-02/](test-logs/part-b-pb-02/).
+- **Chưa làm hoặc chưa chạy:** Wave 3 (`PB-03..06`: migration `V002`, `G08` Hide lớp, Notifications mở rộng, `G07/G06/G11-thật/G02-390px`) — ngoài phạm vi `PB-02`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-02` & khép Wave 2 (`8/8 GATE`) trước khi mở Wave 3 (`PB-03`).
+- **Bảng tra:** Đã cập nhật `RegisterPage.jsx` và bổ sung mục `PB-02` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).

@@ -1,0 +1,77 @@
+{
+  "activatedAt": "2026-12-14 15:00:00.987654+07",
+  "notificationEventCount": 2,
+  "notificationCount": 3,
+  "tables": {
+    "assignment": {
+      "rows": 1,
+      "md5": "0dbe202b33cfb17aed40afcdfe1397f3",
+      "sha256": "5a217546a49cf5e4471eb85bf874ab01499206b9129857c97199ad79330fb1e9"
+    },
+    "class_member": {
+      "rows": 2,
+      "md5": "e7f6d980b7c85178c81623c7723ef846",
+      "sha256": "2fe64fe5f9d444a037b08a08381907369944d27d61bc1f728f85db7ebd36b272"
+    },
+    "classes": {
+      "rows": 2,
+      "md5": "cc557bd925819636b08dfc31f4e0f7be",
+      "sha256": "8644746a5e12815c1f7a3238a3c31b48a82410818f207dd6949e24ebfee0ba25"
+    },
+    "document": {
+      "rows": 1,
+      "md5": "ebeea9f48429b4e3b6a533a1f6855aeb",
+      "sha256": "c25170e492206201e13ce9cc929148ab9c1fd56523a75b8b282eec321c75ffc4"
+    },
+    "notification": {
+      "rows": 3,
+      "md5": "f92863ea23318965e03db119d57326c9",
+      "sha256": "424efa5156e84b1187c7eb70fcdd93c33bad43c9da6548f4599479dc86ae1fad"
+    },
+    "notification_event": {
+      "rows": 2,
+      "md5": "80fbf54c39af5e80413d873e99b50c50",
+      "sha256": "d38b3508b0215f3f33625f1c888d139f6b51d690d88740c08e26b035b1298701"
+    },
+    "notification_state": {
+      "rows": 1,
+      "md5": "94589c2c6ccf05cd6fd2372bf80a7169",
+      "sha256": "feb7ac3142de2ff028bee7adae6c7a51e700f681647b2de972e32a7ba969c6d8"
+    },
+    "question": {
+      "rows": 1,
+      "md5": "89c65d6ce0e83e383cf5184ba1a41565",
+      "sha256": "61360db71049a6dd44785655974e92b07a5fd9c8d9ec62a6022264205998d0c0"
+    },
+    "question_option": {
+      "rows": 2,
+      "md5": "a3fa61dd51590080c97ffb4f66dce431",
+      "sha256": "5a0286753fa751fc566a9dc37856df61bc98c5643f5348c8f2a639611131e93d"
+    },
+    "quiz": {
+      "rows": 2,
+      "md5": "580b5d47e17d039e0ece4b357fba81b3",
+      "sha256": "13d64f3cae4db40b84e918935f6a4102f226fa8ca800eb490544950c27bace4d"
+    },
+    "quiz_answer": {
+      "rows": 1,
+      "md5": "ff648823d454721f994bc91b10021b7c",
+      "sha256": "c4950d623242bb467fdb5b36b861d1660f04fd8052b231b3707c976293347228"
+    },
+    "quiz_attempt": {
+      "rows": 1,
+      "md5": "ded1eb88693dd7d4b99b0c383bbd1e4c",
+      "sha256": "e9f610d986e54c0aeb5ac0899a79233da5393a965b31838bee59fc153f3da9f6"
+    },
+    "submission": {
+      "rows": 1,
+      "md5": "d5d48593b7128bf9c13c3bfe54e0b835",
+      "sha256": "3842949e256006684efbdd7f270ecded3c467d0aad40cdb8283fac2133c4ea42"
+    },
+    "users": {
+      "rows": 3,
+      "md5": "f5d8152754c86dc8914b236c9d1ff96a",
+      "sha256": "acb42d5a6dc0374bfe2de94a34b01853a2343b5f43b31f7e75f9800be497b110"
+    }
+  }
+}

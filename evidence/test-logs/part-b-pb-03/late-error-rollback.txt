@@ -1,0 +1,10 @@
+ pg_advisory_xact_lock 
+-----------------------
+ 
+(1 row)
+
+DO
+LOCK TABLE
+ALTER TABLE
+CREATE TABLE
+ERROR:  relation "idx_user_hidden_class_class_id" already exists

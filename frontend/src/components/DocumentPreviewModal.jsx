@@ -1,18 +1,21 @@
 import { useEffect } from 'react'
-import { documentService } from '../services/documentService.js'
 import { STRINGS } from '../constants/strings.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
 
 function formatFileSize(bytes) {
-  if (!bytes) return '0 B'
+  const numeric = Number(bytes)
+  if (!Number.isFinite(numeric) || numeric <= 0) return '0 B'
   const k = 1024
   const sizes = ['B', 'KB', 'MB', 'GB']
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
+  const i = Math.min(sizes.length - 1, Math.floor(Math.log(numeric) / Math.log(k)))
+  if (i === 0) return `${numeric} B`
+  return `${(numeric / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
 }
 
 /**
- * DocumentPreviewModal — FE-PL-05, INDEX.md
- * Accessible preview modal showing document metadata and generated prototype content.
+ * DocumentPreviewModal — FE-PL-05, PB-02.03 (G11-lite)
+ * Displays truthful document metadata (original filename, type, size, posted GMT+7,
+ * optional description) and Download action.
  */
 export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
   useEffect(() => {
@@ -28,8 +31,9 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
 
   if (!open || !doc) return null
 
-  const filename = doc.originalFilename || doc.title
-  const previewText = documentService.getPreview(doc)
+  const filename = doc.originalFilename || doc.originalFileName || doc.title
+  const fileType = doc.fileType ? String(doc.fileType).toUpperCase() : '—'
+  const postedAt = formatDateTimeGmt7(doc.createdAt || doc.uploadedAt)
 
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
@@ -38,60 +42,61 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="doc-preview-title"
-        style={{ maxWidth: '640px', width: '100%' }}
+        style={{ maxWidth: '560px', width: '100%' }}
         onClick={(e) => e.stopPropagation()}
       >
         <h3 id="doc-preview-title" className="modal-title" style={{ wordBreak: 'break-word' }}>
-          {filename}
+          {doc.title || filename}
         </h3>
 
-        <div
+        <dl
           style={{
-            fontSize: '12px',
-            color: 'var(--color-text-muted)',
-            marginBottom: 'var(--space-4)',
-          }}
-        >
-          <span>{formatFileSize(doc.fileSizeBytes)}</span>
-          <span> • </span>
-          <span>
-            {doc.uploadedAt ? new Date(doc.uploadedAt).toLocaleDateString('en-US') : '—'}
-          </span>
-          {doc.description && (
-            <div style={{ marginTop: '4px', fontStyle: 'italic' }}>
-              {doc.description}
-            </div>
-          )}
-        </div>
-
-        <div
-          style={{
+            display: 'grid',
+            gridTemplateColumns: 'minmax(110px, auto) 1fr',
+            gap: 'var(--space-2) var(--space-4)',
             backgroundColor: 'var(--color-surface-subtle)',
             border: '1px solid var(--color-border)',
             borderRadius: 'var(--radius-md)',
             padding: 'var(--space-4)',
-            fontFamily: 'var(--font-mono)',
             fontSize: '13px',
-            lineHeight: 1.6,
-            color: 'var(--color-text)',
-            maxHeight: '300px',
-            overflowY: 'auto',
-            whiteSpace: 'pre-wrap',
-            marginBottom: 'var(--space-2)',
+            margin: '0 0 var(--space-4)',
           }}
         >
-          {previewText}
-        </div>
+          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.file}</dt>
+          <dd style={{ margin: 0, color: 'var(--color-text)', overflowWrap: 'anywhere' }}>{filename}</dd>
 
-        <div
+          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.type}</dt>
+          <dd style={{ margin: 0, color: 'var(--color-text)' }}>{fileType}</dd>
+
+          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>{STRINGS.common.size}</dt>
+          <dd style={{ margin: 0, color: 'var(--color-text)' }}>{formatFileSize(doc.fileSizeBytes ?? doc.fileSize)}</dd>
+
+          <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>Posted (GMT+7)</dt>
+          <dd style={{ margin: 0, color: 'var(--color-text)' }}>
+            {postedAt === '—' ? '—' : `${postedAt} GMT+7`}
+          </dd>
+
+          {doc.description && (
+            <>
+              <dt style={{ fontWeight: 600, color: 'var(--color-text-muted)' }}>
+                {STRINGS.documents.descriptionLabel}
+              </dt>
+              <dd style={{ margin: 0, color: 'var(--color-text)', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                {doc.description}
+              </dd>
+            </>
+          )}
+        </dl>
+
+        <p
           style={{
-            fontSize: '11px',
-            color: 'var(--color-text-faint)',
-            marginBottom: 'var(--space-6)',
+            fontSize: '12px',
+            color: 'var(--color-text-muted)',
+            margin: '0 0 var(--space-5)',
           }}
         >
-          {STRINGS.documents.previewSample}
-        </div>
+          {STRINGS.documents.previewNote}
+        </p>
 
         <div className="modal-actions">
           <button
@@ -99,7 +104,7 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
             className="btn btn-secondary"
             onClick={onClose}
           >
-            Close
+            {STRINGS.common.close}
           </button>
           <button
             type="button"
@@ -109,7 +114,7 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
               onClose()
             }}
           >
-            {STRINGS.documents.menu.open}
+            {STRINGS.documents.downloadBtn}
           </button>
         </div>
       </div>

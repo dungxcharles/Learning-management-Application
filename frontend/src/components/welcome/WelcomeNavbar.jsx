@@ -1,20 +1,36 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import AssetImage from '../AssetImage.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { authService } from '../../services/authService.js'
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * WelcomeNavbar — ui-spec §6.1 (FE-WEL-01)
- * Sticky navbar for the landing page with anchor navigation and auth state check.
+ * WelcomeNavbar — ui-spec §6.1 (FE-WEL-01, PB-02.01 G01/G03)
+ * Sticky navbar for the landing page with brand scroll-to-top, anchor navigation, and auth state check.
  */
 export default function WelcomeNavbar() {
   const currentUser = authService.getCurrentUser()
+  const location = useLocation()
+  const prefersReducedMotion = usePrefersReducedMotion()
+
+  const getScrollBehavior = () => {
+    const reduced = prefersReducedMotion
+      || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+    return reduced ? 'auto' : 'smooth'
+  }
+
+  const handleBrandClick = (e) => {
+    if (location.pathname === '/') {
+      e.preventDefault()
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() })
+    }
+  }
 
   const scrollToSection = (e, id) => {
     e.preventDefault()
     const element = document.getElementById(id)
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+      element.scrollIntoView({ behavior: getScrollBehavior() })
     }
   }
 
@@ -38,6 +54,7 @@ export default function WelcomeNavbar() {
       <Link
         to="/"
         className="welcome-brand"
+        onClick={handleBrandClick}
         style={{
           display: 'flex',
           alignItems: 'center',
