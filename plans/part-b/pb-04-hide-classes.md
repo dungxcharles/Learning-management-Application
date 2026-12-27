@@ -9,7 +9,7 @@
 
 ## 1. Phạm vi
 
-- Backend: `UserHiddenClass`, `UserHiddenClassId`, `UserHiddenClassRepository`, `ClassService`, `ClassController`, `ClassResponse` trong `backend/src/main/java/com/learnclass/classes/`
+- Backend: `UserHiddenClass`, `UserHiddenClassId`, `UserHiddenClassRepository`, `ClassService`, `ClassController`, `ClassListItemResponse` & `ClassResponse` trong `backend/src/main/java/com/learnclass/classes/`
 - Backend test: `backend/src/test/java/com/learnclass/classes/ClassVisibilityIntegrationTest.java`
 - Frontend: `frontend/src/services/classService.js`, module pure-logic `frontend/src/services/classVisibility.js`, `frontend/src/pages/ClassListPage.jsx`, `frontend/src/styles/classNames.css`
 - Frontend test: `frontend/test/classVisibility.test.js` + script trong `frontend/package.json`
@@ -20,7 +20,7 @@ Không làm Archive toàn lớp (`V003`), không thay đổi quyền truy cập 
 
 | Step | Việc thực hiện | Kết quả để review | Test bắt buộc trước khi qua step |
 |---|---|---|---|
-| `PB-04.01` | Triển khai entity/repository `user_hidden_class` và 3 hành vi API: `GET /classes?includeHidden=false\|true` (thêm field `hidden`), `POST /classes/{id}/hide` (`204` idempotent), `DELETE /classes/{id}/hide` (`204` idempotent) kèm kiểm quyền `401`/`403`/`404`; viết `ClassVisibilityIntegrationTest.java`. | Ẩn lớp chỉ ảnh hưởng chính user gọi, người khác vẫn thấy; `CL-05` xóa lớp rỗng đã ẩn trả `204`; 401/403/404 chuẩn hợp đồng. | `GATE-PB-04-01` |
+| `PB-04.01` | Triển khai entity/repository `user_hidden_class` và 3 hành vi API: `GET /classes?includeHidden=false\|true` (thêm field `hidden` vào `ClassListItemResponse` & `ClassResponse`), `POST /classes/{id}/hide` (`204` idempotent), `DELETE /classes/{id}/hide` (`204` idempotent) kèm kiểm quyền `401`/`403`/`404`; viết `ClassVisibilityIntegrationTest.java`. | Ẩn lớp chỉ ảnh hưởng chính user gọi, người khác vẫn thấy; `CL-05` xóa lớp rỗng đã ẩn giữ nguyên `200 OK` và tự dọn `user_hidden_class`; 401/403/404 chuẩn hợp đồng. | `GATE-PB-04-01` |
 | `PB-04.02` | Nối UI trên `ClassListPage.jsx` & `classService.js`: nút Hide/Unhide, mục/bộ lọc **Hidden classes**, hiển thị `Description` gọn không tràn (kèm tên lớp 150 ký tự), tách hàm thuần `classVisibility.js` và viết `classVisibility.test.js`. | Trạng thái ẩn giữ sau F5/relogin, xóa sạch khi đổi tài khoản; chuột & bàn phím dùng được ở `768`/`1280`. | `GATE-PB-04-02` |
 | `PB-04.03` | Chạy full backend `mvn clean verify` (`ddl-auto=validate` 15 bảng), toàn bộ frontend tests + `npm run build`, và kiểm trình duyệt thật `TC-PB-12` cho Teacher A, Student S1, Student S2, Teacher B. | `TC-PB-12` Đạt 100%, 0 regression trên `CL-01..06`, `STAB-05` và `PB-01`. | `GATE-PB-04-03` |
 

@@ -34,7 +34,7 @@
 
 | Mã TC | Chuẩn bị / thao tác | Kết quả mong đợi |
 |---|---|---|
-| `TC-PB-12` | Teacher A (lớp rỗng R, lớp A có S1 & S2), Teacher B ngoài lớp; S1 Hide Lớp A (F5 + relogin), kiểm S2 & Teacher A; Teacher B gọi Hide Lớp A; Teacher A Hide lớp rỗng R rồi xóa lớp R (`CL-05`); S1 mở Hidden classes và Unhide. | S1 không thấy Lớp A ở danh sách chính, thấy ở Hidden classes và Unhide được, bền sau F5/relogin; S2 & Teacher A không bị ảnh hưởng; Teacher B bị `403`; Teacher A xóa lớp rỗng R đã ẩn thành công (`204`); `Description` dài & tên 150 ký tự hiển thị gọn không tràn ở `768`/`1280`. |
+| `TC-PB-12` | Teacher A (lớp rỗng R, lớp A có S1 & S2), Teacher B ngoài lớp; S1 Hide Lớp A (F5 + relogin), kiểm S2 & Teacher A; Teacher B gọi Hide Lớp A; Teacher A Hide lớp rỗng R rồi xóa lớp R (`CL-05`); S1 mở Hidden classes và Unhide. | S1 không thấy Lớp A ở danh sách chính, thấy ở Hidden classes và Unhide được, bền sau F5/relogin; S2 & Teacher A không bị ảnh hưởng; Teacher B bị `403`; Teacher A xóa lớp rỗng R đã ẩn thành công (`200 OK` theo `CL-05`); `Description` dài & tên 150 ký tự hiển thị gọn không tràn ở `768`/`1280`. |
 
 ## 5. Notifications mở rộng (`PB-05`)
 

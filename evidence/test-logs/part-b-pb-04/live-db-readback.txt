@@ -1,0 +1,12 @@
+ id | name_len |             name_prefix             
+----+----------+-------------------------------------
+  1 |       28 | Software Engineering Class A
+  3 |      150 | ClassLong150_XXXXXXXXXXXXXXXXXXXXXX
+  4 |       25 | Teacher B Private Class C
+(3 rows)
+
+ hidden_rows_after 
+-------------------
+                 0
+(1 row)
+

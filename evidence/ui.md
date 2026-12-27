@@ -585,3 +585,20 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** Wave 3 (`PB-03..06`: migration `V002`, `G08` Hide lớp, Notifications mở rộng, `G07/G06/G11-thật/G02-390px`) — ngoài phạm vi `PB-02`.
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-02` & khép Wave 2 (`8/8 GATE`) trước khi mở Wave 3 (`PB-03`).
 - **Bảng tra:** Đã cập nhật `RegisterPage.jsx` và bổ sung mục `PB-02` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+
+---
+
+### 2026-12-27 21:58 (UTC+07:00) — PB-04 (G08: Hide lớp cá nhân, danh sách lớp ẩn & bố cục Description)
+- **Nhánh:** `feat/remaining` (nền HEAD `e472277` + 4 đính chính `CL-05` của Supervisor; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-04.02`: cập nhật `frontend/src/services/classService.js` (`getClasses({ includeHidden, signal })`, `hideClass`, `unhideClass`), tách pure-logic `frontend/src/services/classVisibility.js`, bổ sung chuỗi tiếng Anh `STRINGS.classes` trong `constants/strings.js`, cập nhật `ClassListPage.jsx` & `classNames.css` (bộ lọc **Active classes** / **Hidden classes**, nút **Hide** / **Unhide** thao tác chuột & bàn phím không lồng `<button>` trong `<a>`, hiển thị gọn `Description` 2 dòng kết hợp bảo toàn tên lớp 150 ký tự không khoảng trắng `STAB-05`, reset state + `AbortController` khi đổi tài khoản, phân biệt `Loading`/`Error+Retry`/`Empty`).
+  - Viết `frontend/test/classVisibility.test.js` và thêm script `"test:classes": "node --test test/classVisibility.test.js"` vào `frontend/package.json` (`0` dependency mới).
+- **Phép kiểm và kết quả:**
+  - `npm run test:classes`: **4/4 PASS** ([frontend-test-classes.log](test-logs/part-b-pb-04/frontend-test-classes.log)).
+  - `npm run test:all`: **139/139 PASS** ([frontend-test-all.log](test-logs/part-b-pb-04/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BmrtVUcz.js`, `index-B416l9bg.css`, [frontend-build.log](test-logs/part-b-pb-04/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15204`, `TC-PB-12`, 100% tiếng Anh, `0` console error trong HUD): S1 Hide Lớp A bằng bàn phím (`Enter`), bền sau `F5` & đăng xuất/đăng nhập lại, truy cập trực tiếp `/classes/1/stream` vẫn `200`, S2 & Teacher A không bị ảnh hưởng (cách ly tài khoản sạch), Teacher A kiểm 150 ký tự + `Description` dài ở `1280×900` & `768×900` (0 tràn ngang, 0 chồng nút Code/Hide/Enter), Teacher A Hide lớp rỗng R rồi xóa lớp R (`CL-05` `DELETE /api/v1/classes/2 -> 200`), S1 Unhide Lớp A bền sau `F5`. Ảnh host-verified: [pb04-s1-1280-unhidden-host-verified.png](test-logs/part-b-pb-04/pb04-s1-1280-unhidden-host-verified.png), proxy log: [preview-proxy.log](test-logs/part-b-pb-04/preview-proxy.log).
+- **Chưa làm hoặc chưa chạy:** `PB-05` (Notifications mở rộng) & `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-04`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-04` (`3/3 GATE`, `AC-PB-G08`) trước khi mở `PB-05`.
+- **Bảng tra:** Đã cập nhật `ClassListPage.jsx`, `classService.js` và bổ sung mục `PB-04` vào [docs/ui-index.md](../docs/ui-index.md).

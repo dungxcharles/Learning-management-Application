@@ -43,8 +43,21 @@ public class ClassController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ClassListItemResponse>> list() {
-        return ResponseEntity.ok(classService.listClasses());
+    public ResponseEntity<List<ClassListItemResponse>> list(
+            @RequestParam(name = "includeHidden", defaultValue = "false") boolean includeHidden) {
+        return ResponseEntity.ok(classService.listClasses(includeHidden));
+    }
+
+    @PostMapping("/{id}/hide")
+    public ResponseEntity<Void> hide(@PathVariable Long id) {
+        classService.hideClass(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping("/{id}/hide")
+    public ResponseEntity<Void> unhide(@PathVariable Long id) {
+        classService.unhideClass(id);
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")

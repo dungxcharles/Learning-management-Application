@@ -15,6 +15,7 @@
     "test:progress": "node --test test/assignmentProgress.test.js test/quizProgress.test.js",
     "test:grading": "node --test test/assignmentGrading.test.js",
     "test:polish": "node --test test/documentAutofill.test.js test/assignmentSavePublish.test.js test/quizPresets.test.js",
+    "test:classes": "node --test test/classVisibility.test.js",
     "test:all": "node --test test/*.test.js",
     "preview": "vite preview"
   },

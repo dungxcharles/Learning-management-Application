@@ -11,7 +11,7 @@
 - **Đối chứng:** `TC-PB-12` (API); `AC-PB-G08`; `CL-05`.
 - **Code test bắt buộc:** `backend/src/test/java/com/learnclass/classes/ClassVisibilityIntegrationTest.java`.
 - **Cách kiểm:** Kiểm qua HTTP thật: `POST /classes/{id}/hide` & `DELETE /classes/{id}/hide` gọi lặp 2 lần (idempotent `204`); khách (`401`), Teacher B ngoài lớp & S3 ngoài lớp (`403`), lớp không tồn tại (`404`); S1 ẩn Lớp A → `GET /classes` của S1 ẩn Lớp A, `includeHidden=true` trả đủ kèm `hidden=true`, S2 & Teacher A vẫn thấy Lớp A, S1 gọi `GET /classes/{id}` trực tiếp vẫn `200`; Teacher A ẩn lớp rỗng R rồi gọi `DELETE /classes/{R}` (`CL-05`).
-- **Mong đợi để Đạt:** 100% assertion PASS; cách ly hoàn toàn giữa các tài khoản; xóa lớp rỗng đã ẩn trả `204` và tự dọn dòng trong `user_hidden_class`.
+- **Mong đợi để Đạt:** 100% assertion PASS; cách ly hoàn toàn giữa các tài khoản; xóa lớp rỗng đã ẩn giữ nguyên `200 OK` theo `CL-05` và tự dọn dòng trong `user_hidden_class`.
 
 ## GATE-PB-04-02 — Giao diện `/classes`, Hidden classes & Bố cục Description
 

@@ -1,0 +1,23 @@
+{
+  "classA": {
+    "id": 1,
+    "name": "Software Engineering Class A",
+    "joinCode": "PTAXY7"
+  },
+  "classR": {
+    "id": 2,
+    "name": "Empty Class R PB04",
+    "joinCode": "F20RJ0"
+  },
+  "classL": {
+    "id": 3,
+    "nameLength": 150,
+    "joinCode": "28ORGR"
+  },
+  "classC": {
+    "id": 4,
+    "name": "Teacher B Private Class C"
+  },
+  "teacherBHideClassAStatus": 403,
+  "teacherBHideClassAErrorCode": "FORBIDDEN"
+}
