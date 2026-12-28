@@ -1,0 +1,49 @@
+{
+  "task": "QA-02",
+  "tcCode": "TC-QA-02-01",
+  "specReference": "Spec.md §10.1 (NFR-10)",
+  "generatedAt": "2026-12-28T13:46:00+07:00",
+  "branch": "feat/remaining",
+  "baseCommit": "b83ae9a (+ DEF-QA01-01 FE fix closed in QA-01)",
+  "codeChangesInQa02": 0,
+  "hostMachine": {
+    "os": "Linux archlinux 7.3.11-arch1-2 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux",
+    "cpuCores": 16,
+    "memoryTotal": "19 GiB",
+    "memoryAvailableBeforeRun": "13 GiB",
+    "swapTotal": "4.0 GiB",
+    "networkTopology": "Localhost loopback (127.0.0.1)"
+  },
+  "runtimeStack": {
+    "jdk": "OpenJDK 21.0.13.1 (64-Bit Server VM, mixed mode, sharing)",
+    "postgresql": "PostgreSQL 18.7 (UTF8, template0, LOCALE C, 15 tables from schema.sql, notification_state.activated_at enabled once)",
+    "backendJar": "backend/target/learnclass-backend-0.1.0-SNAPSHOT.jar",
+    "backendJarSha256": "7fb863b57f3a23ed3716b3e2eea718fbf1ea0963e59a1573d0292cc0f373c174",
+    "frontendBuild": "dist/assets/index-eUadEYqz.js (574.54 kB) / dist/assets/index-JuXRMxsL.css (49.71 kB)",
+    "loadGenerator": "Python 3.14.10 stdlib (concurrent.futures + http.client, zero external dependencies)",
+    "nodeRuntimeForPreviewProxy": "Node.js v26.15.1"
+  },
+  "serverConfiguration": {
+    "springJpaHibernateDdlAuto": "validate",
+    "springJpaOpenInView": false,
+    "multipartMaxFileSize": "10MB (10,485,760 bytes hard limit)",
+    "multipartMaxRequestSize": "12MB",
+    "tomcatDefaults": "Spring Boot default embedded Tomcat (max-threads=200, accept-count=100, max-connections=8192)",
+    "hikariCpDefaults": "Spring Boot default HikariCP (maximum-pool-size=10, connection-timeout=30000ms)",
+    "postgresqlMaxConnections": "default (100)",
+    "isolatedPorts": {
+      "postgresql": 15456,
+      "backend": 18131,
+      "previewProxy": 15209
+    },
+    "isolatedStorageDir": "/tmp/learnclass_qa02_storage"
+  },
+  "nfr10Criteria": {
+    "concurrentUsers": 50,
+    "phase1StandardApiP95ThresholdMs": 1500,
+    "phase1MinRequests": 500,
+    "phase2FileBytes": 10400000,
+    "phase2TransferP95ThresholdMs": 5000,
+    "maxAllowedServerErrors": 0
+  }
+}

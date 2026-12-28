@@ -1,0 +1,243 @@
+{
+  "phase": "Phase 1 \u2014 50 Concurrent Users Mixed Standard API Workload",
+  "concurrentUsers": 50,
+  "roles": {
+    "teachers": 2,
+    "students": 48
+  },
+  "thresholdP95Ms": 1500,
+  "overall": {
+    "count": 626,
+    "successCount": 626,
+    "errors": {
+      "total": 0,
+      "http4xxUnexpected": 0,
+      "http5xx": 0,
+      "connectionOrTimeout": 0
+    },
+    "statusCounts": {
+      "200": 626
+    },
+    "minMs": 3.08,
+    "meanMs": 22.7,
+    "p50Ms": 19.24,
+    "p95Ms": 50.9,
+    "p99Ms": 79.59,
+    "maxMs": 106.64,
+    "wallSeconds": 0.389,
+    "rps": 1607.61
+  },
+  "byEndpoint": {
+    "GET /classes": {
+      "count": 58,
+      "successCount": 58,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 58
+      },
+      "minMs": 3.08,
+      "meanMs": 15.1,
+      "p50Ms": 13.77,
+      "p95Ms": 28.55,
+      "p99Ms": 55.49,
+      "maxMs": 55.49
+    },
+    "GET /classes/{id}/assignments": {
+      "count": 48,
+      "successCount": 48,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 48
+      },
+      "minMs": 5.89,
+      "meanMs": 21.95,
+      "p50Ms": 22.23,
+      "p95Ms": 36.46,
+      "p99Ms": 44.09,
+      "maxMs": 44.09
+    },
+    "GET /classes/{id}/documents": {
+      "count": 96,
+      "successCount": 96,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 96
+      },
+      "minMs": 6.73,
+      "meanMs": 19.29,
+      "p50Ms": 17.67,
+      "p95Ms": 32.54,
+      "p99Ms": 47.12,
+      "maxMs": 47.12
+    },
+    "GET /classes/{id}/members": {
+      "count": 10,
+      "successCount": 10,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 10
+      },
+      "minMs": 3.5,
+      "meanMs": 13.71,
+      "p50Ms": 11.12,
+      "p95Ms": 47.77,
+      "p99Ms": 47.77,
+      "maxMs": 47.77
+    },
+    "GET /classes/{id}/progress (assignment)": {
+      "count": 10,
+      "successCount": 10,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 10
+      },
+      "minMs": 3.97,
+      "meanMs": 12.19,
+      "p50Ms": 6.08,
+      "p95Ms": 34.65,
+      "p99Ms": 34.65,
+      "maxMs": 34.65
+    },
+    "GET /classes/{id}/progress (quiz)": {
+      "count": 10,
+      "successCount": 10,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 10
+      },
+      "minMs": 4.88,
+      "meanMs": 16.15,
+      "p50Ms": 9.29,
+      "p95Ms": 40.53,
+      "p99Ms": 40.53,
+      "maxMs": 40.53
+    },
+    "GET /classes/{id}/quizzes": {
+      "count": 96,
+      "successCount": 96,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 96
+      },
+      "minMs": 6.49,
+      "meanMs": 20.67,
+      "p50Ms": 17.8,
+      "p95Ms": 40.82,
+      "p99Ms": 45.88,
+      "maxMs": 45.88
+    },
+    "GET /notifications?limit=20": {
+      "count": 106,
+      "successCount": 106,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 106
+      },
+      "minMs": 3.84,
+      "meanMs": 18.3,
+      "p50Ms": 16.79,
+      "p95Ms": 34.36,
+      "p99Ms": 43.63,
+      "maxMs": 57.65
+    },
+    "GET /users/me": {
+      "count": 48,
+      "successCount": 48,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 48
+      },
+      "minMs": 3.34,
+      "meanMs": 9.47,
+      "p50Ms": 9.14,
+      "p95Ms": 17.92,
+      "p99Ms": 21.2,
+      "maxMs": 21.2
+    },
+    "POST /quizzes/{id}/attempts": {
+      "count": 48,
+      "successCount": 48,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 48
+      },
+      "minMs": 13.69,
+      "meanMs": 46.68,
+      "p50Ms": 44.55,
+      "p95Ms": 83.15,
+      "p99Ms": 106.64,
+      "maxMs": 106.64
+    },
+    "PUT /attempts/{id}/answers/{qId}": {
+      "count": 96,
+      "successCount": 96,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 96
+      },
+      "minMs": 4.47,
+      "meanMs": 35.28,
+      "p50Ms": 33.92,
+      "p95Ms": 61.82,
+      "p99Ms": 100.46,
+      "maxMs": 100.46
+    }
+  },
+  "nfr10Pass": true,
+  "fixtureSetupSeconds": 0.93
+}

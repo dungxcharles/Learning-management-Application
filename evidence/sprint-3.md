@@ -371,3 +371,41 @@ Nạp `. C:\LMS-SE\.tools\learnclass-env.ps1`; backend dùng `$env:DB_HOST='127.
     - Student bấm **Leave Class** lớp đã có hoạt động (`409 MEMBER_HAS_ACTIVITY`): toast hiển thị `"You cannot leave this class because you already have quiz attempts or assignment submissions."`, học sinh vẫn thuộc lớp ([ảnh sau sửa](test-logs/sprint-3-qa-01/qa01-def01-after-leave-class-409-1280.png); giữ nguyên ảnh trước sửa [qa01-step8-leave-class-409-1280.png](test-logs/sprint-3-qa-01/qa01-step8-leave-class-409-1280.png) để đối chiếu trước–sau).
   - Dọn dẹp & kiểm soát diff: đã dừng sạch 3 daemon thử (`15455`, `18130`, `15208` → `ALL_QA01_DEF01_PORTS_CLOSED`), xóa sạch `/tmp/learnclass_qa01_def01_*`, `QA01_DEF01_SECRET_SCAN_PASS`, `git diff --stat -- backend/` rỗng, `git diff --stat -- frontend/package.json` rỗng, `git diff --check` exit `0`.
 - **Trạng thái `QA-01` sau khi đóng `DEF-QA01-01`:** **`QA-01.01`..`QA-01.05` & `TC-QA-01-01` Đạt (`0` defect mở trên màn hình sản phẩm)**; `TC-QA-01-02` Đạt trên Chromium/webview (`68/68` ô 4 viewport + 100% tiếng Anh màn hình sản phẩm), giữ trung thực **`Chưa chạy`** cho `NFR-10` (thuộc `QA-02`), Microsoft Edge và Mozilla Firefox. Dừng chờ Supervisor review chốt `QA-01` trước khi mở `QA-02`.
+
+## QA-02 — Xác nhận hiệu năng MVP theo `NFR-10` (`TC-QA-02-01`) (2026-12-28 13:53 UTC+07:00)
+
+- **Nhánh / phạm vi:** `feat/remaining` (nền `b83ae9a` + bản sửa `DEF-QA01-01` đã chốt `QA-01`; **`0` thay đổi mã nguồn ứng dụng** trong suốt `QA-02`; chưa commit/push/merge; chưa chuyển `REL-01`).
+- **Môi trường đo cô lập (`QA-02.01` & `QA-02.02`, [environment.json](test-logs/sprint-3-qa-02/environment.json)):**
+  - Phần cứng/OS: Linux Arch `7.3.11` x86_64, **16 CPU cores**, **19 GiB RAM** (`13 GiB` available), loopback `127.0.0.1`.
+  - Phần mềm: OpenJDK `21.0.13.1`, PostgreSQL `18.7` (`UTF8`, `template0`, `LOCALE 'C'`, 15 bảng `schema.sql`, `max_connections=100`, `notification_state.activated_at` bật 1 lần, cổng `15456`), Backend production JAR `7fb863b5...` (`ddl-auto=validate`, `open-in-view=false`, HikariCP default pool `10`, Tomcat default max-threads `200`, storage `/tmp/learnclass_qa02_storage`, cổng `18131`), Frontend production bundle `index-eUadEYqz.js` qua preview proxy (`15209`).
+  - Công cụ tải tái lập (0 dependency ngoài): Python 3.14 stdlib (`concurrent.futures` + `http.client`) tại [load_test_qa02.py](test-logs/sprint-3-qa-02/load_test_qa02.py).
+  - Fixture thật 50 người dùng (2 lớp học đồng thời): **2 Teacher** (`perf_t1`, `perf_t2`) + **48 Student** (`perf_s01`..`perf_s48`, chia 24 em Lớp A + 24 em Lớp B); mỗi lớp có 1 tài liệu nhỏ + 1 tài liệu PDF hợp lệ đúng **`10,400,000` bytes**, 1 Quiz 3 câu đã Publish (trộn câu & lựa chọn), 1 Assignment đã Publish còn hạn. DB sau pha đo xác nhận `USERS=50, CLASSES=2, MEMBERS=48, ATTEMPTS=48, SUBS_10MB=13, DOCS_10MB=2`.
+- **Kết quả đo thực tế (`QA-02.03`):**
+  1. **Pha 1 — Tải hỗn hợp 50 người dùng đồng thời (`>= 500` request, ngưỡng `p95 < 1,500 ms`, [phase1-50users-api.json](test-logs/sprint-3-qa-02/phase1-50users-api.json)) — Đạt:**
+     - Tổng hợp: **`626/626` HTTP `200` (`0` lỗi 4xx/5xx/timeout)** trong `0.389 s` (**`1,607.61 RPS`**); `min = 3.08 ms`, `mean = 22.70 ms`, `p50 = 19.24 ms`, **`p95 = 50.90 ms`** (`< 1,500 ms`), `p99 = 79.59 ms`, `max = 106.64 ms`.
+     - Chi tiết theo nhóm endpoint (`p95 / max`, tất cả `0` lỗi):
+       - `GET /users/me` (`48` req): `p95 = 17.92 ms` / `max = 21.20 ms`
+       - `GET /classes` (`58` req): `p95 = 28.55 ms` / `max = 55.49 ms`
+       - `GET /classes/{id}/documents` (`96` req): `p95 = 32.54 ms` / `max = 47.12 ms`
+       - `GET /classes/{id}/quizzes` (`96` req): `p95 = 40.82 ms` / `max = 45.88 ms`
+       - `GET /classes/{id}/assignments` (`48` req): `p95 = 36.46 ms` / `max = 44.09 ms`
+       - `GET /notifications?limit=20` (`106` req): `p95 = 34.36 ms` / `max = 57.65 ms`
+       - `GET /classes/{id}/members` (`10` req): `p95 = 47.77 ms` / `max = 47.77 ms`
+       - `GET /classes/{id}/progress (quiz)` (`10` req): `p95 = 40.53 ms` / `max = 40.53 ms`
+       - `GET /classes/{id}/progress (assignment)` (`10` req): `p95 = 34.65 ms` / `max = 34.65 ms`
+       - `POST /quizzes/{id}/attempts` (`48` req): `p95 = 83.15 ms` / `max = 106.64 ms`
+       - `PUT /attempts/{id}/answers/{qId}` (`96` req): `p95 = 61.82 ms` / `max = 100.46 ms`
+  2. **Pha 2 — Truyền file `10,400,000` bytes (`~9.92 MiB`, ngưỡng `p95 < 5,000 ms`, [phase2-10mb-transfer.json](test-logs/sprint-3-qa-02/phase2-10mb-transfer.json)) — Đạt:**
+     - **Download 10 MB (`GET /documents/{id}/download`, 100% khớp `10,400,000` bytes & SHA-256):**
+       - Đơn lẻ (3 lần): `0` lỗi, **`p95 = 16.94 ms`** (`max = 16.94 ms`).
+       - Đồng thời 10 Student: `0` lỗi, **`p95 = 80.35 ms`** (`max = 80.35 ms`, `wall = 0.088 s`).
+     - **Upload 10 MB (`POST /assignments/{id}/submission`, 100% HTTP `201 Created`):**
+       - Đơn lẻ (3 lần): `0` lỗi, **`p95 = 43.65 ms`** (`max = 43.65 ms`).
+       - Đồng thời 10 Student: `0` lỗi, **`p95 = 89.58 ms`** (`max = 89.58 ms`).
+     - **Kiểm tra đĩa vật lý:** `/tmp/learnclass_qa02_storage` có đúng **`15/15` tệp kích thước `10,400,000` bytes** (`2` tài liệu + `13` bài nộp; tổng 17 tệp tính cả 2 syllabus nhỏ).
+  3. **Pha 3 — Trình duyệt thật đa lớp Phần B & tải file 10 MB qua UI ([phase3-browser-timing.json](test-logs/sprint-3-qa-02/phase3-browser-timing.json), [phase3-proxy.log](test-logs/sprint-3-qa-02/phase3-proxy.log), [qa02-phase3-browser-1280.png](test-logs/sprint-3-qa-02/qa02-phase3-browser-1280.png)) — Đạt:**
+     - Thêm lớp thứ 2 (`QA02 Perf Class A2`) cho `perf_t1` & `perf_s01` để đo fan-out đa lớp thật qua 5 trang `/home`, `/documents`, `/quizzes`, `/assignments`, `/results` trên bản build `index-eUadEYqz.js` (`http://127.0.0.1:15209`, `0` console error / `0` pageerror).
+     - Tổng **`52/52` HTTP `200`** (`28` request phiên Teacher + `24` request phiên Student): `51` API thường có `min = 2.66 ms`, `mean = 6.86 ms`, **`max = 60.33 ms`** (`< 1,500 ms`); lượt tải file `10,400,000` bytes qua nút Download trên `/documents` (`GET /api/v1/documents/2/download`) đạt **`22.66 ms`** (`< 5,000 ms`).
+  4. **Kiểm log Backend ([backend-qa02.log](test-logs/sprint-3-qa-02/backend-qa02.log)):** `0` lỗi `ERROR`/Exception/deadlock/HikariCP pool exhaustion, `HHH90003004=0` (đã che mật khẩu tạm Spring).
+- **Lưu ý giới hạn môi trường đo (`QA-02.04`):** Phép đo chạy trên loopback cục bộ `127.0.0.1` (độ trễ mạng ~0 ms, băng thông đĩa SSD/RAM cục bộ); độ trễ truyền file 10 MB thực tế qua WAN/LAN phụ thuộc băng thông mạng triển khai (ví dụ mạng `100 Mbps` cần tối thiểu `~0.83 s` truyền tải thuần, vẫn còn dư biên lớn dưới ngưỡng `5.0 s` của `NFR-10`). Không phát hiện nút cổ chai ở tầng ứng dụng hay HikariCP/PostgreSQL tại tải 50 người dùng đồng thời.
+- **Dọn dẹp & Kết luận:** Đã dừng sạch 3 daemon thử (`15456`, `18131`, `15209` → `ALL_QA02_TEST_PORTS_CLOSED`), xóa sạch `/tmp/learnclass_qa02_*` (`TEMP_LEFTOVERS: 0`), `QA02_SECRET_SCAN_PASS`, `git diff --stat -- backend/` & `frontend/package.json` rỗng, `git diff --check` exit `0`, bảo toàn 100% DB dev và dịch vụ người dùng. **`QA-02` (`TC-QA-02-01` & `NFR-10`) Đạt trên môi trường chuẩn hóa 50 người dùng đồng thời.** Giữ `REL-01` là `Chưa chạy`; dừng chờ Supervisor review chốt `QA-02`.
