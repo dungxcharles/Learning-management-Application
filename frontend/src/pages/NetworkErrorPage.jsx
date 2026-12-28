@@ -18,9 +18,13 @@ export default function NetworkErrorPage() {
     setRetrying(true)
     setTimeout(() => {
       setRetrying(false)
-      showToast({ type: 'info', message: 'Connection restored. Returning to Demo States...' })
-      navigate('/demo-states')
-    }, 700)
+      showToast({ type: 'info', message: 'Reconnecting to LearnClass...' })
+      if (window.history.length > 1) {
+        navigate(-1)
+      } else {
+        navigate('/classes')
+      }
+    }, 400)
   }
 
   return (
@@ -62,9 +66,15 @@ export default function NetworkErrorPage() {
         >
           {retrying ? 'Connecting...' : STRINGS.system.pageNetwork.action}
         </button>
-        <Link to="/demo-states" className="btn btn-secondary">
-          Back to Demo States
-        </Link>
+        {import.meta.env.DEV ? (
+          <Link to="/demo-states" className="btn btn-secondary">
+            Back to Demo States
+          </Link>
+        ) : (
+          <Link to="/classes" className="btn btn-secondary">
+            Go to Classes
+          </Link>
+        )}
       </div>
     </div>
   )

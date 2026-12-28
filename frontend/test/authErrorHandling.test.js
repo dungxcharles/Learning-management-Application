@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { AxiosError } from 'axios'
 import api from '../src/api/axios.js'
-import { authService } from '../src/services/authService.js'
+import { authService, resolvePostLoginRedirect } from '../src/services/authService.js'
 
 function setup(adapter, cachedEntries = []) {
   const values = new Map([['jwt', 'previous-token'], ['learnclass_auth_user', '{"id":7}'], ...cachedEntries])
@@ -172,4 +172,23 @@ test('PB-06.02 (G06): switchAccount invokes AU-03 logout, wipes previous session
   } finally {
     unsubscribe()
   }
+})
+
+test('GK-06: resolvePostLoginRedirect preserves query string on deep links and rejects unsafe targets', () => {
+  assert.equal(
+    resolvePostLoginRedirect({ pathname: '/classes/1/progress', search: '?type=assignment&id=1' }),
+    '/classes/1/progress?type=assignment&id=1',
+  )
+  assert.equal(
+    resolvePostLoginRedirect({ pathname: '/assignments', search: '?classId=1&status=past_due' }),
+    '/assignments?classId=1&status=past_due',
+  )
+  assert.equal(
+    resolvePostLoginRedirect({ pathname: '/home', search: '' }),
+    '/home',
+  )
+  assert.equal(resolvePostLoginRedirect(undefined), '/classes')
+  assert.equal(resolvePostLoginRedirect(null), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '//evil.example/phish', search: '?a=1' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: 'https://evil.example', search: '' }), '/classes')
 })

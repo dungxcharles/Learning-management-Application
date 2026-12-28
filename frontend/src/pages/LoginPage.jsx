@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { authService } from '../services/authService.js'
+import { authService, resolvePostLoginRedirect } from '../services/authService.js'
 import AssetImage from '../components/AssetImage.jsx'
 import AuthSplitLayout from '../components/AuthSplitLayout.jsx'
 import Loading from '../components/Loading.jsx'
@@ -16,7 +16,7 @@ export default function LoginPage() {
   useDocumentTitle(STRINGS.auth.signInTitle || 'Sign in')
   const navigate = useNavigate()
   const location = useLocation()
-  const from = location.state?.from?.pathname || '/classes'
+  const from = resolvePostLoginRedirect(location.state?.from)
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')

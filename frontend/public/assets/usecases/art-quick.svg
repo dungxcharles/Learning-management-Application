@@ -19,19 +19,19 @@
   <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
   <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
   <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
-  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">Kiểm tra nhanh 5 phút — Chương 4</text>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">5-Minute Quick Quiz — Chapter 4</text>
   <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
-  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">04:32 còn lại</text>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">04:32 remaining</text>
   <!-- Progress Bar -->
   <rect x="110" y="130" width="740" height="10" rx="5" fill="#E5E7EB"/>
   <rect x="110" y="130" width="444" height="10" rx="5" fill="#FF6B00"/>
-  <text x="110" y="165" font-size="13" font-weight="700" fill="#FF6B00">CÂU HỎI 6 / 10</text>
-  <text x="850" y="165" font-size="13" font-weight="600" fill="#10B981" text-anchor="end">● Đã tự động lưu</text>
+  <text x="110" y="165" font-size="13" font-weight="700" fill="#FF6B00">QUESTION 6 / 10</text>
+  <text x="850" y="165" font-size="13" font-weight="600" fill="#10B981" text-anchor="end">● Autosaved</text>
 
   <!-- Question Card -->
   <rect x="110" y="182" width="740" height="285" rx="14" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="1.5"/>
-  <text x="140" y="220" font-size="18" font-weight="700" fill="#1F2937">Giao thức nào hoạt động ở tầng Giao vận (Transport Layer) đảm bảo</text>
-  <text x="140" y="245" font-size="18" font-weight="700" fill="#1F2937">truyền dữ liệu tin cậy và đúng thứ tự gói tin?</text>
+  <text x="140" y="220" font-size="18" font-weight="700" fill="#1F2937">Which Transport Layer protocol guarantees reliable,</text>
+  <text x="140" y="245" font-size="18" font-weight="700" fill="#1F2937">in-order delivery of packets across the network?</text>
 
   <!-- Option A -->
   <rect x="140" y="270" width="330" height="54" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
@@ -56,7 +56,7 @@
 
   <!-- Bottom Action Bar -->
   <rect x="110" y="485" width="120" height="38" rx="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
-  <text x="170" y="509" font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">← Câu trước</text>
+  <text x="170" y="509" font-size="14" font-weight="600" fill="#1F2937" text-anchor="middle">← Previous</text>
   <rect x="710" y="485" width="140" height="38" rx="9" fill="#FF6B00"/>
-  <text x="780" y="509" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Câu tiếp theo →</text>
+  <text x="780" y="509" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="middle">Next →</text>
 </svg>

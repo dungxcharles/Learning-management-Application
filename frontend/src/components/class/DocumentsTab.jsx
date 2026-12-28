@@ -373,7 +373,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   accept=".pdf,.docx,.txt"
                   maxSizeMB={10}
                   helper={editingDoc
-                    ? (STRINGS.documents.supportedFormats || 'Supported formats: PDF, DOCX, TXT. Maximum size: 10 MB.')
+                    ? STRINGS.documents.hint
                     : 'Select one or multiple files (PDF, DOCX, TXT, max 10 MB each).'}
                   disabled={submitting}
                 />
@@ -466,8 +466,8 @@ export default function DocumentsTab({ classId, isTeacher }) {
       {/* Delete Confirmation */}
       <ConfirmModal
         open={Boolean(deleteTarget)}
-        title={STRINGS.documents.deleteModalTitle}
-        message={STRINGS.documents.deleteModalMsg}
+        title={STRINGS.documents.deleteConfirmTitle}
+        message={STRINGS.documents.deleteConfirmMsg}
         confirmLabel={STRINGS.common.delete}
         cancelLabel={STRINGS.common.cancel}
         danger

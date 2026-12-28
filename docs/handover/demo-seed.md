@@ -45,7 +45,7 @@ Chuẩn bị 5 tệp cục bộ hợp lệ trên máy demo:
 
 | Bước | Thao tác đề xuất | Dữ liệu mẫu gợi ý | Kết quả xác minh |
 |---:|---|---|---|
-| 1 | Đăng ký 3 tài khoản qua `/register` | `demo_teacher` (`Teacher`), `demo_student_a` (`Student`), `demo_student_b` (`Student`) — mật khẩu tùy chọn (≥ 8 ký tự) | Mỗi tài khoản đăng nhập đúng vai trò; DB lưu BCrypt `$2a$` |
+| 1 | Đăng ký 3 tài khoản qua `/register` | `demo_teacher` (`Teacher`), `demo_student_a` (`Student`), `demo_student_b` (`Student`) — mật khẩu tùy chọn (6–72 ký tự theo Spec.md §5.1) | Mỗi tài khoản đăng nhập đúng vai trò; DB lưu BCrypt `$2a$` |
 | 2 | Teacher tạo lớp & 2 Student tham gia | Tên lớp: `SE Demo Class`, mô tả tùy chọn; Student A nhập `Join Code` chữ thường, Student B nhập chữ hoa | Cả 2 Student thuộc lớp trước hạn Quiz & Assignment; Teacher nhận 2 thông báo `CLASS_MEMBER_JOINED` |
 | 3 | Teacher đăng tài liệu & Student A tải | Upload `lecture_notes.pdf` tại tab **Documents** | Student A tải đúng file gốc; có thể xem trước `.pdf` trực tiếp qua JWT |
 | 4 | Quiz trộn đề + Autosave + `F5` + Nộp thủ công | Tạo Quiz `Demo Shuffled Quiz` (≥ 2 câu, 4 đáp án, bật **Shuffle questions** & **Shuffle options**, hạn tương lai) → Publish | Student A chọn đáp án, đợi *"All changes saved"*, bấm `F5` (thứ tự đề & đáp án giữ nguyên), đổi đáp án trên màn hình và nộp → điểm tính theo đáp án mới; chi tiết khóa trước `Deadline + 5s` (`QZ-10`) |

@@ -280,7 +280,7 @@ export default function ClassDetailPage() {
             <form onSubmit={handleEditSubmit}>
               <div className="form-group">
                 <label htmlFor="edit-name" className="form-label">
-                  {STRINGS.classes.nameLabel} *
+                  {STRINGS.classes.classNameLabel} *
                 </label>
                 <input
                   id="edit-name"
@@ -295,7 +295,7 @@ export default function ClassDetailPage() {
 
               <div className="form-group">
                 <label htmlFor="edit-desc" className="form-label">
-                  {STRINGS.classes.descLabel}
+                  {STRINGS.classes.descriptionLabel}
                 </label>
                 <textarea
                   id="edit-desc"
@@ -332,8 +332,8 @@ export default function ClassDetailPage() {
       {/* Delete Class Confirmation (Teacher) */}
       <ConfirmModal
         open={showDeleteModal}
-        title={STRINGS.classes.deleteModalTitle}
-        message={STRINGS.classes.deleteModalMsg}
+        title={STRINGS.classes.deleteClassConfirmTitle}
+        message={STRINGS.classes.deleteClassConfirmMsg}
         confirmLabel={STRINGS.common.delete}
         cancelLabel={STRINGS.common.cancel}
         danger
@@ -345,8 +345,8 @@ export default function ClassDetailPage() {
       {/* Leave Class Confirmation (Student) */}
       <ConfirmModal
         open={showLeaveModal}
-        title={STRINGS.classes.leaveModalTitle}
-        message={STRINGS.classes.leaveModalMsg}
+        title={STRINGS.classes.leaveClassConfirmTitle}
+        message={STRINGS.classes.leaveClassConfirmMsg}
         confirmLabel="Leave"
         cancelLabel={STRINGS.common.cancel}
         danger

@@ -19,49 +19,49 @@
   <circle cx="100" cy="80" r="6" fill="#FCA5A5"/>
   <circle cx="120" cy="80" r="6" fill="#FCD34D"/>
   <circle cx="140" cy="80" r="6" fill="#86EFAC"/>
-  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">CS302 — Lập trình Web & Hệ thống</text>
+  <text x="175" y="85" font-size="14" font-weight="600" fill="#1F2937">CS302 — Web &amp; Systems Programming</text>
   <rect x="730" y="67" width="135" height="26" rx="13" fill="#FFF0E5"/>
-  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">Tuần học 08</text>
+  <text x="797" y="84" font-size="12" font-weight="700" fill="#D44B00" text-anchor="middle">Week 08</text>
   <!-- Left Sidebar Navigation -->
   <rect x="95" y="128" width="180" height="390" rx="12" fill="#F9FAFB"/>
   <rect x="110" y="146" width="150" height="38" rx="8" fill="#FF6B00"/>
-  <text x="130" y="170" font-size="13" font-weight="700" fill="#FFFFFF">Tuần 08 (Hiện tại)</text>
+  <text x="130" y="170" font-size="13" font-weight="700" fill="#FFFFFF">Week 08 (Current)</text>
   <rect x="110" y="196" width="150" height="36" rx="8" fill="#FFFFFF"/>
-  <text x="130" y="219" font-size="13" font-weight="500" fill="#6B7280">Tuần 07: REST API</text>
+  <text x="130" y="219" font-size="13" font-weight="500" fill="#6B7280">Week 07: REST API</text>
   <rect x="110" y="242" width="150" height="36" rx="8" fill="#FFFFFF"/>
-  <text x="130" y="265" font-size="13" font-weight="500" fill="#6B7280">Tuần 06: Database</text>
+  <text x="130" y="265" font-size="13" font-weight="500" fill="#6B7280">Week 06: Database</text>
   <rect x="110" y="288" width="150" height="36" rx="8" fill="#FFFFFF"/>
-  <text x="130" y="311" font-size="13" font-weight="500" fill="#6B7280">Tuần 05: Frontend</text>
+  <text x="130" y="311" font-size="13" font-weight="500" fill="#6B7280">Week 05: Frontend</text>
 
   <!-- Main Content Stream -->
   <rect x="295" y="128" width="570" height="84" rx="12" fill="#FF6B00"/>
-  <text x="322" y="164" font-size="20" font-weight="700" fill="#FFFFFF">Tuần 08: Kiến trúc Microservices &amp; Docker</text>
-  <text x="322" y="190" font-size="13" fill="#FFF0E5">Giảng viên: TS. Nguyễn Văn An • Mã lớp: CLS-892</text>
+  <text x="322" y="164" font-size="20" font-weight="700" fill="#FFFFFF">Week 08: Microservices &amp; Docker</text>
+  <text x="322" y="190" font-size="13" fill="#FFF0E5">Instructor: Dr. Alex Nguyen • Join Code: CLS892</text>
 
   <!-- Material Card 1 -->
   <rect x="295" y="228" width="570" height="82" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
   <rect x="315" y="246" width="46" height="46" rx="10" fill="#FFF0E5"/>
   <text x="338" y="274" font-size="13" font-weight="800" fill="#FF6B00" text-anchor="middle">PDF</text>
-  <text x="378" y="265" font-size="15" font-weight="700" fill="#1F2937">Slide bài giảng Chương 8 — Containerization.pdf</text>
-  <text x="378" y="288" font-size="13" fill="#6B7280">Đăng lúc 08:30 Thứ Hai • 2.4 MB</text>
+  <text x="378" y="265" font-size="15" font-weight="700" fill="#1F2937">Chapter 8 Lecture Slides — Containerization.pdf</text>
+  <text x="378" y="288" font-size="13" fill="#6B7280">Posted Mon 08:30 • 2.4 MB</text>
   <rect x="765" y="253" width="80" height="32" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
-  <text x="805" y="273" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Tải về</text>
+  <text x="805" y="273" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Download</text>
 
   <!-- Material Card 2 -->
   <rect x="295" y="326" width="570" height="82" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
   <rect x="315" y="344" width="46" height="46" rx="10" fill="#DBEAFE"/>
   <text x="338" y="372" font-size="12" font-weight="800" fill="#2563EB" text-anchor="middle">DOCX</text>
-  <text x="378" y="363" font-size="15" font-weight="700" fill="#1F2937">Hướng dẫn thực hành Docker Compose.docx</text>
-  <text x="378" y="386" font-size="13" fill="#6B7280">Đăng lúc 09:00 Thứ Hai • Tài liệu Lab</text>
+  <text x="378" y="363" font-size="15" font-weight="700" fill="#1F2937">Docker Compose Lab Guide.docx</text>
+  <text x="378" y="386" font-size="13" fill="#6B7280">Posted Mon 09:00 • Lab Material</text>
   <rect x="765" y="351" width="80" height="32" rx="8" fill="#F9FAFB" stroke="#E5E7EB"/>
-  <text x="805" y="371" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Tải về</text>
+  <text x="805" y="371" font-size="12" font-weight="600" fill="#1F2937" text-anchor="middle">Download</text>
 
   <!-- Quiz Card 3 -->
   <rect x="295" y="424" width="570" height="82" rx="12" fill="#FFF0E5" stroke="#FFB380" stroke-width="1.5"/>
   <rect x="315" y="442" width="46" height="46" rx="10" fill="#FF6B00"/>
   <text x="338" y="470" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle">QUIZ</text>
-  <text x="378" y="461" font-size="15" font-weight="700" fill="#1F2937">Kiểm tra nhanh cuối buổi (10 câu — 10 phút)</text>
-  <text x="378" y="484" font-size="13" fill="#D44B00">Hạn chót: 17:00 hôm nay</text>
+  <text x="378" y="461" font-size="15" font-weight="700" fill="#1F2937">End-of-Class Quick Quiz (10 questions — 10 min)</text>
+  <text x="378" y="484" font-size="13" fill="#D44B00">Due: 17:00 today</text>
   <rect x="755" y="449" width="90" height="32" rx="8" fill="#FF6B00"/>
-  <text x="800" y="469" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Làm bài</text>
+  <text x="800" y="469" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">Start Quiz</text>
 </svg>

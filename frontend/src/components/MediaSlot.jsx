@@ -18,8 +18,12 @@ export default function MediaSlot({
   const meta = ASSET_MANIFEST[slot]
 
   useEffect(() => {
+    setFailed(false)
+  }, [slot])
+
+  useEffect(() => {
     const video = videoRef.current
-    if (!video || failed) return
+    if (!video || failed || meta?.type !== 'video') return
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -36,7 +40,7 @@ export default function MediaSlot({
 
     observer.observe(video)
     return () => observer.disconnect()
-  }, [failed, slot])
+  }, [failed, slot, meta?.type])
 
   const computedStyle = {
     aspectRatio: meta?.aspect || '16/10',
@@ -44,7 +48,7 @@ export default function MediaSlot({
     ...style,
   }
 
-  if (!meta || failed) {
+  if (!meta || !meta.src || failed) {
     const slotName = slot?.replace(/^media-/, '') || slot
     return (
       <div
@@ -65,10 +69,27 @@ export default function MediaSlot({
           ...computedStyle,
         }}
         role="region"
-        aria-label={title || `Video: ${slotName}`}
+        aria-label={title || `Preview: ${slotName}`}
       >
-        <span>Video: {slotName}</span>
+        <span>Preview: {slotName}</span>
       </div>
+    )
+  }
+
+  if (meta.type === 'image') {
+    return (
+      <img
+        src={meta.src}
+        alt={title || slot}
+        className={`media-image ${className}`}
+        style={{
+          borderRadius: 'var(--radius-md)',
+          objectFit: 'cover',
+          display: 'block',
+          ...computedStyle,
+        }}
+        onError={() => setFailed(true)}
+      />
     )
   }
 
@@ -89,7 +110,7 @@ export default function MediaSlot({
       onError={() => setFailed(true)}
       title={title}
     >
-      <source src={meta.src} type="video/mp4" />
+      <source src={meta.src} type="video/mp4" onError={() => setFailed(true)} />
     </video>
   )
 }
