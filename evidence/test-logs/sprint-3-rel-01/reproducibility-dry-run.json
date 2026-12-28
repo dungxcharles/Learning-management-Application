@@ -1,0 +1,27 @@
+{
+  "task": "REL-01.02",
+  "generatedAt": "2026-12-28T14:50:00+07:00",
+  "database": {
+    "name": "learnclass_rel01_verify",
+    "encoding": "UTF8",
+    "tableCount": 15,
+    "notificationActivatedAt": "2026-12-28 14:49:32.08985+07",
+    "notificationActivatedAtSet": true
+  },
+  "backend": {
+    "ddlAutoValidateStarted": true,
+    "registerStatus": 201,
+    "loginStatus": 200,
+    "createClassStatus": 201,
+    "listClassesIncludeHiddenStatus": 200,
+    "listClassesCount": 1,
+    "firstClassHasHiddenField": true,
+    "notificationsStatus": 200
+  },
+  "frontend": {
+    "buildSucceeded": true,
+    "serveIndexStatus": 200,
+    "containsRootDiv": true
+  },
+  "allChecksPassed": true
+}

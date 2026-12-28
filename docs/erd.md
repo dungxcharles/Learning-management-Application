@@ -1,6 +1,6 @@
 # LearnClass — ERD & Data Model (Spec.md §8.1, Baseline v2.0)
 
-Canonical DDL: `backend/src/main/resources/schema.sql` (11 tables, all UNIQUE constraints, JSONB `presentation_order`). This document is the design view.
+Canonical DDL: `backend/src/main/resources/schema.sql` (**15 tables** hiện hành = 11 bảng baseline MVP dưới đây + 3 bảng Notifications `V001` + bảng `user_hidden_class` `V002`; toàn bộ `UNIQUE`, `CHECK`, `TRIGGER` và JSONB `presentation_order`). Các phần thiết kế lịch sử STAB-06 và Wave 0 được giữ nguyên để truy vết.
 
 ## Entity relationship diagram
 
@@ -297,3 +297,9 @@ Không thêm cột mới vào `notification_event` hay `notification`. Migration
 - **Harness 2 đường (`GATE-PB-03-02`):** `docs/tests/part-b/harness/v002/verify_v002_migration.py` đạt **27/27 PASS** trên 3 DB UTF-8 cô lập (`learnclass_pb03_clean_run1`, `learnclass_pb03_legacy_run1`, `learnclass_pb03_guard_run1`): đúng 15 `BASE TABLE`, `shape()` (columns/constraints/indexes/triggers/functions) khớp 100% (raw catalog `59834` byte trùng từng byte), dữ liệu & MD5/SHA-256 14 bảng cũ + `notification_state.activated_at` (`2026-12-14 15:00:00.987654+07`) nguyên vẹn tới microsecond, `0` backfill (`notification_event=2`, `notification=3`), `user_hidden_class=0`, replay lần 2 bị từ chối và xung đột DDL muộn (`idx_user_hidden_class_class_id`) trên `guard` rollback 100%.
 - **Ràng buộc SQL, Hibernate `ddl-auto=validate` & Full Backend Suite (`GATE-PB-03-03`):** `verify_v002_constraints.py` đạt **37/37 PASS** (PK `23505`, `ON CONFLICT DO NOTHING`, `ON DELETE CASCADE` khi xóa lớp rỗng `CL-05`, 2 nhánh Teacher `ASSIGNMENT_SUBMITTED` & `CLASS_MEMBER_JOINED` hợp lệ & từ chối mọi biến thể sai `23514`, bảo toàn 5 nhánh Student cũ và trigger write-once `notification_state`); Hibernate `ddl-auto=validate` khởi động sạch trên cả 2 DB 15 bảng (`clean` và `legacy`); full backend `mvn -B -o clean verify` trên DB UTF-8 15 bảng cô lập đạt **362/362 PASS** (`0` fail/error/skip, `HHH90003004=0`).
 - **Ranh giới:** Chỉ chốt `AC-PB-DB-01` (`PB-03`); chưa bao gồm API/producer `PB-04` (`G08`) hay `PB-05` (`Notifications mở rộng`). Bằng chứng lưu tại `evidence/test-logs/part-b-pb-03/`.
+
+### 5. Đối chiếu ERD & Schema thực tế mốc bàn giao tuần 16 (`REL-01.03` — 28/12/2026)
+
+- **15 bảng thực tế trong `backend/src/main/resources/schema.sql`:** `users`, `classes`, `class_member`, `document`, `quiz`, `question`, `question_option`, `quiz_attempt`, `quiz_answer`, `assignment`, `submission`, `notification_state`, `notification_event`, `notification`, `user_hidden_class`.
+- **Ánh xạ ORM & runtime đã chốt toàn bộ Wave 3 (`PB-04` `d56b368`, `PB-05` `c33c75b`, `QA-01`, `QA-02`):** 15/15 JPA repository (gồm `UserHiddenClass` / `UserHiddenClassRepository` và đủ 7 loại `NotificationType` khớp 100% `ck_notification_event_identity` & `ck_notification_event_scores`) đều vượt qua Hibernate `spring.jpa.hibernate.ddl-auto=validate` (`0` lỗi schema, `HHH90003004=0`).
+- **Đường nâng cấp dữ liệu đã kiểm chứng:** DB mới áp trực tiếp `schema.sql` (15 bảng); DB 11 bảng áp `V001` → `V002`; DB 14 bảng áp `V002` (`--single-transaction -v ON_ERROR_STOP=1`). `0` sai lệch giữa ERD, `schema.sql`, `V001`/`V002` và runtime (`evidence/test-logs/sprint-3-rel-01/contract-sync-audit.json`).

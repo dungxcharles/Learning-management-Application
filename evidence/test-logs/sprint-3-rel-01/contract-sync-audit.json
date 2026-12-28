@@ -1,0 +1,178 @@
+{
+  "task": "REL-01.03",
+  "generatedAt": "2026-12-28T14:48:30+07:00",
+  "controllerCount": 9,
+  "totalEndpoints": 51,
+  "controllers": [
+    {
+      "file": "backend/src/main/java/com/learnclass/assignment/AssignmentController.java",
+      "basePath": "",
+      "endpointCount": 11,
+      "endpoints": [
+        "PUT /api/v1/submissions/{id}/grade",
+        "POST /api/v1/assignments/{id}/submission",
+        "GET /api/v1/submissions/{id}/download",
+        "GET /api/v1/assignments/{id}/submissions",
+        "GET /api/v1/classes/{classId}/assignments",
+        "GET /api/v1/assignments/{id}",
+        "POST /api/v1/assignments/{id}/publish",
+        "GET /api/v1/assignments/{id}/attachment/download",
+        "PUT /api/v1/assignments/{id}",
+        "DELETE /api/v1/assignments/{id}",
+        "POST /api/v1/classes/{classId}/assignments"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/classes/ClassController.java",
+      "basePath": "/classes",
+      "endpointCount": 11,
+      "endpoints": [
+        "POST /api/v1/classes",
+        "GET /api/v1/classes",
+        "POST /api/v1/classes/{id}/hide",
+        "DELETE /api/v1/classes/{id}/hide",
+        "GET /api/v1/classes/{id}",
+        "PUT /api/v1/classes/{id}",
+        "GET /api/v1/classes/{id}/members",
+        "POST /api/v1/classes/join",
+        "POST /api/v1/classes/{id}/leave",
+        "DELETE /api/v1/classes/{id}/members/{studentId}",
+        "DELETE /api/v1/classes/{id}"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/document/DocumentController.java",
+      "basePath": "",
+      "endpointCount": 5,
+      "endpoints": [
+        "GET /api/v1/classes/{classId}/documents",
+        "POST /api/v1/classes/{classId}/documents",
+        "GET /api/v1/documents/{documentId}/download",
+        "PUT /api/v1/documents/{documentId}",
+        "DELETE /api/v1/documents/{documentId}"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/notification/NotificationController.java",
+      "basePath": "/notifications",
+      "endpointCount": 4,
+      "endpoints": [
+        "GET /api/v1/notifications",
+        "PATCH /api/v1/notifications/read-all",
+        "PATCH /api/v1/notifications/{id}/read",
+        "GET /api/v1/notifications/{id}/target"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/progress/ProgressController.java",
+      "basePath": "",
+      "endpointCount": 1,
+      "endpoints": [
+        "GET /api/v1/classes/{classId}/progress"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/quiz/QuizAttemptController.java",
+      "basePath": "",
+      "endpointCount": 5,
+      "endpoints": [
+        "POST /api/v1/quizzes/{quizId}/attempts",
+        "PUT /api/v1/attempts/{attemptId}/answers/{questionId}",
+        "POST /api/v1/attempts/{attemptId}/submit",
+        "GET /api/v1/attempts/{attemptId}",
+        "GET /api/v1/quizzes/{quizId}/attempts"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/quiz/QuizController.java",
+      "basePath": "",
+      "endpointCount": 8,
+      "endpoints": [
+        "GET /api/v1/classes/{classId}/quizzes",
+        "POST /api/v1/classes/{classId}/quizzes",
+        "GET /api/v1/quizzes/{quizId}",
+        "PUT /api/v1/quizzes/{quizId}",
+        "DELETE /api/v1/quizzes/{quizId}",
+        "GET /api/v1/quizzes/{quizId}/questions",
+        "PUT /api/v1/quizzes/{quizId}/questions",
+        "POST /api/v1/quizzes/{quizId}/publish"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/user/AuthController.java",
+      "basePath": "/auth",
+      "endpointCount": 3,
+      "endpoints": [
+        "POST /api/v1/auth/register",
+        "POST /api/v1/auth/login",
+        "POST /api/v1/auth/logout"
+      ]
+    },
+    {
+      "file": "backend/src/main/java/com/learnclass/user/UserController.java",
+      "basePath": "/users",
+      "endpointCount": 3,
+      "endpoints": [
+        "GET /api/v1/users/me",
+        "PUT /api/v1/users/me",
+        "PUT /api/v1/users/me/password"
+      ]
+    }
+  ],
+  "schemaTableCount": 15,
+  "schemaTables": [
+    "users",
+    "classes",
+    "class_member",
+    "document",
+    "quiz",
+    "question",
+    "question_option",
+    "quiz_attempt",
+    "quiz_answer",
+    "assignment",
+    "submission",
+    "notification_state",
+    "notification_event",
+    "notification",
+    "user_hidden_class"
+  ],
+  "jpaRepositoryCount": 15,
+  "jpaRepositories": [
+    "backend/src/main/java/com/learnclass/assignment/AssignmentRepository.java",
+    "backend/src/main/java/com/learnclass/assignment/SubmissionRepository.java",
+    "backend/src/main/java/com/learnclass/classes/ClassMemberRepository.java",
+    "backend/src/main/java/com/learnclass/classes/ClassRepository.java",
+    "backend/src/main/java/com/learnclass/classes/UserHiddenClassRepository.java",
+    "backend/src/main/java/com/learnclass/document/DocumentRepository.java",
+    "backend/src/main/java/com/learnclass/notification/NotificationEventRepository.java",
+    "backend/src/main/java/com/learnclass/notification/NotificationRepository.java",
+    "backend/src/main/java/com/learnclass/notification/NotificationStateRepository.java",
+    "backend/src/main/java/com/learnclass/quiz/QuestionOptionRepository.java",
+    "backend/src/main/java/com/learnclass/quiz/QuestionRepository.java",
+    "backend/src/main/java/com/learnclass/quiz/QuizAnswerRepository.java",
+    "backend/src/main/java/com/learnclass/quiz/QuizAttemptRepository.java",
+    "backend/src/main/java/com/learnclass/quiz/QuizRepository.java",
+    "backend/src/main/java/com/learnclass/user/UserRepository.java"
+  ],
+  "immutableFileSha256": {
+    "schema.sql": "baa7c1cf08cd416ebc97b39ce0ac0e47ca35500b7701b0c57145741befc55774",
+    "V001": "e92ec0e92679109ab929b401bea36ff23c2a03e95c3a0919192531b5d53be8a7",
+    "V002": "c4bc4e4d9bdbfc0726667a2d64fc646bd5a25114c1b1fa62914c18d2ddf2e8eb"
+  },
+  "verifiedSyncedPoints": [
+    "GET /api/v1/classes?includeHidden=false|true returns List<ClassListItemResponse> with boolean hidden (U-14 joinCode hidden for Students via @JsonInclude(NON_NULL))",
+    "POST/PUT /api/v1/classes returns ClassResponse with boolean hidden; GET /api/v1/classes/{id} keeps baseline ClassDetailResponse",
+    "POST/DELETE /api/v1/classes/{id}/hide returns 204 No Content (idempotent); DELETE /api/v1/classes/{id} returns 200 OK (CL-05) and cascades user_hidden_class",
+    "GET /api/v1/classes/{classId}/progress?type=quiz|assignment&id={itemId} returns unified stats object (ProgressStatsCalculator BigDecimal HALF_UP scale 2)",
+    "PATCH /api/v1/notifications/read-all returns 200 OK {updatedCount, unreadCount: 0, serverTime}; GET/PATCH/target work for both Student and Teacher",
+    "15 tables in schema.sql match V001+V002 and pass Hibernate ddl-auto=validate across all 15 JPA repositories"
+  ],
+  "discrepanciesFoundAndFixedInDocs": [
+    "Updated docs/api.md header, CL table, LP status, and appended §PART-B.4 final sync summary",
+    "Updated docs/erd.md header (11 -> 15 tables note) and appended §PART-B.5 final sync summary",
+    "Updated README.md Class Management (U-14) and DB setup instructions (15 tables + V001/V002 paths)",
+    "Rewrote frontend/README.md removing obsolete mock prototype accounts/URLs"
+  ],
+  "status": "Đạt"
+}
