@@ -140,6 +140,18 @@ class UserProfileIntegrationTest {
         assert400(token, "x".repeat(101)); // 101 ký tự
     }
 
+    @Test
+    void deleteMeWithValidJwtReturns405MethodNotAllowed() {
+        String token = seedAndLogin();
+        ResponseEntity<Map> res = rest.exchange(base() + "/users/me", HttpMethod.DELETE,
+                new HttpEntity<>(bearerJson(token)), Map.class);
+        assertEquals(405, res.getStatusCode().value());
+        assertNotNull(res.getBody());
+        assertEquals(405, ((Number) res.getBody().get("status")).intValue());
+        assertEquals("METHOD_NOT_ALLOWED", res.getBody().get("errorCode"));
+        assertEquals("Phương thức HTTP không được hỗ trợ", res.getBody().get("message"));
+    }
+
     private void assert400(String token, String displayName) {
         String body = displayName == null ? "{}" : "{\"displayName\":" + quote(displayName) + "}";
         ResponseEntity<String> res = rest.exchange(base() + "/users/me", HttpMethod.PUT,
