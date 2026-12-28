@@ -9,12 +9,15 @@ export const NOTIFICATION_TYPES = Object.freeze([
   'ASSIGNMENT_PUBLISHED',
   'ASSIGNMENT_GRADED',
   'ASSIGNMENT_GRADE_UPDATED',
+  'ASSIGNMENT_SUBMITTED',
+  'CLASS_MEMBER_JOINED',
 ])
 
 export const NOTIFICATION_TARGET_KINDS = Object.freeze([
   'DOCUMENT',
   'QUIZ',
   'ASSIGNMENT',
+  'CLASS',
 ])
 
 export const NOTIFICATION_TARGET_STATES = Object.freeze([
@@ -54,6 +57,18 @@ export const NOTIFICATION_TYPE_META = Object.freeze({
     summary: 'Assignment grade updated',
     variant: 'success',
     asset: 'ui-edit',
+  },
+  ASSIGNMENT_SUBMITTED: {
+    badge: 'Submission',
+    summary: 'Student submitted assignment',
+    variant: 'accent',
+    asset: 'nav-assignments',
+  },
+  CLASS_MEMBER_JOINED: {
+    badge: 'New Member',
+    summary: 'Student joined class',
+    variant: 'info',
+    asset: 'nav-members',
   },
 })
 
@@ -101,11 +116,14 @@ export function formatScoreValue(value) {
  */
 export function buildNotificationTargetPath(target) {
   if (!target || typeof target !== 'object') return null
-  const mapping = TARGET_ROUTE_SEGMENT[target.kind]
-  if (!mapping) return null
   const classId = parsePositiveId(target.classId)
   const resourceId = parsePositiveId(target.resourceId)
   if (!classId || !resourceId) return null
+  if (target.kind === 'CLASS') {
+    return `/classes/${classId}/members`
+  }
+  const mapping = TARGET_ROUTE_SEGMENT[target.kind]
+  if (!mapping) return null
   return `/classes/${classId}/${mapping.segment}?${mapping.param}=${resourceId}`
 }
 
@@ -224,6 +242,25 @@ export function normalizeNotificationListResponse(payload) {
   return { items, unreadCount, nextCursor, serverTime }
 }
 
+export function normalizeNotificationReadAllResponse(payload) {
+  if (!payload || typeof payload !== 'object') {
+    throw new Error('Invalid mark-all-read response')
+  }
+  const updatedCount = Number(payload.updatedCount)
+  const unreadCount = Number(payload.unreadCount)
+  if (!Number.isSafeInteger(updatedCount) || updatedCount < 0) {
+    throw new Error('Invalid updatedCount in mark-all-read response')
+  }
+  if (!Number.isSafeInteger(unreadCount) || unreadCount < 0) {
+    throw new Error('Invalid unreadCount in mark-all-read response')
+  }
+  const serverTime = typeof payload.serverTime === 'string' && Number.isFinite(Date.parse(payload.serverTime))
+    ? payload.serverTime
+    : null
+
+  return { updatedCount, unreadCount, serverTime }
+}
+
 /**
  * Appends next-page items while preserving backend keyset order and never merging distinct IDs.
  */
@@ -259,6 +296,32 @@ export function applyMarkReadResult(state, readResult) {
     ? Math.max(0, state.unreadCount - 1)
     : state.unreadCount
   return { ...state, items, unreadCount }
+}
+
+/**
+ * Applies a server PATCH /notifications/read-all response to loaded items.
+ * Preserves existing readAt timestamps on already-read items and stamps only unread items.
+ */
+export function applyMarkAllReadResult(state, readAllResult) {
+  if (!state || !readAllResult) return state
+  const stampedAt = readAllResult.serverTime ?? null
+  const items = state.items.map((item) => {
+    if (item.read) return item
+    return {
+      ...item,
+      read: true,
+      readAt: item.readAt ?? stampedAt,
+    }
+  })
+  const unreadCount = Number.isSafeInteger(readAllResult.unreadCount) && readAllResult.unreadCount >= 0
+    ? readAllResult.unreadCount
+    : 0
+  return {
+    ...state,
+    items,
+    unreadCount,
+    serverTime: stampedAt ?? state.serverTime,
+  }
 }
 
 /**
@@ -322,6 +385,23 @@ export function mapNotificationActionError(error, phase = 'target') {
     return {
       code: 'READ_FAILED',
       message: 'Could not mark this notification as read. Please try again.',
+      markUnavailable: false,
+      retryable: true,
+    }
+  }
+
+  if (phase === 'markAll') {
+    if (status === 403) {
+      return {
+        code: 'MARK_ALL_FORBIDDEN',
+        message: 'You do not have permission to update notifications.',
+        markUnavailable: false,
+        retryable: false,
+      }
+    }
+    return {
+      code: 'MARK_ALL_FAILED',
+      message: 'Could not mark all notifications as read. Please try again.',
       markUnavailable: false,
       retryable: true,
     }
@@ -437,6 +517,38 @@ export async function executeNotificationOpenFlow({
       status: 'TARGET_ERROR',
       readResult,
       error: mapNotificationActionError(error, 'target'),
+    }
+  }
+}
+
+/**
+ * Contract-compliant Mark all as read flow (docs/api.md §PART-B.3):
+ * 1. No-op when unreadCount <= 0.
+ * 2. PATCH /notifications/read-all; on error keep state unchanged and return English message.
+ * 3. Drop delayed responses when isStale() becomes true (account switch, logout, unmount).
+ */
+export async function executeMarkAllReadFlow({
+  unreadCount,
+  markAllAsRead,
+  isStale = () => false,
+}) {
+  if (!Number.isSafeInteger(unreadCount) || unreadCount <= 0) {
+    return { status: 'NOOP', result: null }
+  }
+  try {
+    const result = await markAllAsRead()
+    if (isStale()) {
+      return { status: 'STALE', result: null }
+    }
+    return { status: 'SUCCESS', result }
+  } catch (error) {
+    if (isStale() || isAbortError(error)) {
+      return { status: 'STALE', result: null }
+    }
+    return {
+      status: 'ERROR',
+      result: null,
+      error: mapNotificationActionError(error, 'markAll'),
     }
   }
 }

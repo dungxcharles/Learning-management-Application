@@ -6,6 +6,8 @@ import com.learnclass.classes.ClassMember;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.common.CurrentUser;
+import com.learnclass.progress.ProgressStatsCalculator;
+import com.learnclass.progress.dto.ProgressStats;
 import com.learnclass.quiz.dto.QuizProgressResponse;
 import com.learnclass.quiz.dto.QuizResponse;
 import com.learnclass.user.Role;
@@ -74,7 +76,8 @@ public class QuizProgressService {
                     m.getJoinedAt(), state.studentStatus(), state.attemptId(), state.score(), state.effectiveEndTime(),
                     latest == null ? null : latest.getSubmitTime());
         }).toList();
+        ProgressStats stats = ProgressStatsCalculator.forQuiz(rows);
         return new QuizProgressResponse(new QuizProgressResponse.Item(quiz.getId(), classId, quiz.getTitle(),
-                "quiz", quiz.getDeadline()), serverNow, rows);
+                "quiz", quiz.getDeadline()), serverNow, stats, rows);
     }
 }

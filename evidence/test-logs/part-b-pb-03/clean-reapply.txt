@@ -1,0 +1,64 @@
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+INSERT 0 0
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+NOTICE:  relation "users" already exists, skipping
+NOTICE:  relation "classes" already exists, skipping
+NOTICE:  relation "class_member" already exists, skipping
+NOTICE:  relation "document" already exists, skipping
+NOTICE:  relation "quiz" already exists, skipping
+NOTICE:  relation "question" already exists, skipping
+NOTICE:  relation "question_option" already exists, skipping
+NOTICE:  relation "quiz_attempt" already exists, skipping
+NOTICE:  relation "quiz_answer" already exists, skipping
+NOTICE:  relation "assignment" already exists, skipping
+NOTICE:  relation "submission" already exists, skipping
+NOTICE:  relation "idx_class_member_student" already exists, skipping
+NOTICE:  relation "idx_document_class" already exists, skipping
+NOTICE:  relation "idx_quiz_class" already exists, skipping
+NOTICE:  relation "idx_question_quiz" already exists, skipping
+NOTICE:  relation "idx_option_question" already exists, skipping
+NOTICE:  relation "idx_attempt_student" already exists, skipping
+NOTICE:  relation "idx_answer_attempt" already exists, skipping
+NOTICE:  relation "idx_assignment_class" already exists, skipping
+NOTICE:  relation "idx_submission_assignment" already exists, skipping
+NOTICE:  relation "idx_submission_student" already exists, skipping
+NOTICE:  relation "notification_state" already exists, skipping
+NOTICE:  relation "notification_event" already exists, skipping
+NOTICE:  relation "notification" already exists, skipping
+NOTICE:  relation "idx_notification_recipient_id" already exists, skipping
+NOTICE:  relation "idx_notification_recipient_read" already exists, skipping
+NOTICE:  relation "idx_notification_event_occurred" already exists, skipping
+NOTICE:  relation "user_hidden_class" already exists, skipping
+NOTICE:  relation "idx_user_hidden_class_class_id" already exists, skipping

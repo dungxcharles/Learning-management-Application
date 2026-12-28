@@ -16,6 +16,21 @@ import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D']
 
+function mapQuizResultError(err, fallback) {
+  const status = err?.status ?? err?.response?.status ?? null
+  const code = String(err?.code || err?.errorCode || '').toUpperCase()
+  if (status === 403 || code === 'FORBIDDEN') {
+    return 'You do not have permission to view these quiz results.'
+  }
+  if (status === 404 || code === 'NOT_FOUND') {
+    return 'Quiz results were not found.'
+  }
+  if (code === 'ERR_NETWORK' || code === 'ECONNABORTED' || (!status && err?.request)) {
+    return 'Unable to reach the server. Please check your connection and try again.'
+  }
+  return fallback
+}
+
 function formatTimeTaken(startedAt, submittedAt) {
   if (!startedAt || !submittedAt) return '—'
   const diffSecs = Math.max(0, Math.floor((new Date(submittedAt) - new Date(startedAt)) / 1000))
@@ -155,7 +170,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
       } catch (err) {
         if (!mounted) return
         if (!isTeacher) setStudentResult(null)
-        showToast({ type: 'error', message: err.message || 'Failed to load results.' })
+        showToast({ type: 'error', message: mapQuizResultError(err, 'Failed to load quiz results.') })
       } finally {
         if (mounted) setLoading(false)
       }
@@ -178,7 +193,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
       setSelectedTeacherDetail(detail)
     } catch (err) {
       if (!mountedRef.current || detailRequestIdRef.current !== reqId) return
-      showToast({ type: 'error', message: err.message || 'Failed to load attempt details.' })
+      showToast({ type: 'error', message: mapQuizResultError(err, 'Failed to load attempt details.') })
       setSelectedTeacherAttempt(null)
     } finally {
       if (mountedRef.current && detailRequestIdRef.current === reqId) {

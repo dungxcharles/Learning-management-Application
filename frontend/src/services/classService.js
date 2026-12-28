@@ -11,15 +11,34 @@ import { authService } from './authService.js'
 
 function adaptClass(c, currentUser) {
   const isTeacher = currentUser?.role === 'TEACHER' && c.teacherId === currentUser.id
-  return { ...c, code: c.joinCode ?? null, isTeacher }
+  return { ...c, code: c.joinCode ?? null, isTeacher, hidden: Boolean(c.hidden) }
 }
 
 export const classService = {
-  // CL-02.01 — GET /classes (Teacher: lớp sở hữu kèm joinCode / Student: lớp đã join, không joinCode)
-  async getClasses() {
-    const res = await api.get('/classes')
+  // CL-02.01 & PB-04 (G08) — GET /classes?includeHidden=false|true
+  async getClasses({ includeHidden = false, signal } = {}) {
+    const config = {}
+    if (includeHidden) {
+      config.params = { includeHidden: true }
+    }
+    if (signal) {
+      config.signal = signal
+    }
+    const res = await api.get('/classes', Object.keys(config).length ? config : undefined)
     const currentUser = authService.getCurrentUser()
     return res.data.map((c) => adaptClass(c, currentUser))
+  },
+
+  // PB-04 (G08) — POST /classes/{id}/hide (idempotent 204)
+  async hideClass(classId) {
+    await api.post(`/classes/${classId}/hide`)
+    return { success: true }
+  },
+
+  // PB-04 (G08) — DELETE /classes/{id}/hide (idempotent 204)
+  async unhideClass(classId) {
+    await api.delete(`/classes/${classId}/hide`)
+    return { success: true }
   },
 
   // CL-02.02 — GET /classes/{id} (owner đủ joinCode; student member không có joinCode)

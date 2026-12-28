@@ -10,13 +10,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /** Tracks requests until their database transaction completes, including concurrent attempts. */
 @Component
-class SubmissionProcessingRegistry {
+public class SubmissionProcessingRegistry {
     private record Key(long assignmentId, long studentId) {}
     private static final class Gate { int users; }
     private final Map<Key, Map<Object, Instant>> pending = new HashMap<>();
     private final ConcurrentHashMap<Key, Gate> gates = new ConcurrentHashMap<>();
 
-    interface Registration extends AutoCloseable { @Override void close(); }
+    public interface Registration extends AutoCloseable { @Override void close(); }
     record Received(SubmissionReceipt receipt, Registration registration) implements AutoCloseable {
         @Override public void close() { registration.close(); }
     }
@@ -64,7 +64,11 @@ class SubmissionProcessingRegistry {
         return () -> finish(key, token);
     }
 
-    synchronized boolean hasOnTime(long assignmentId, long studentId, Instant deadline) {
+    public synchronized Registration registerAt(long assignmentId, long studentId, Instant receivedAt) {
+        return register(assignmentId, studentId, new SubmissionReceipt(receivedAt));
+    }
+
+    public synchronized boolean hasOnTime(long assignmentId, long studentId, Instant deadline) {
         if (deadline == null) return false;
         Map<Object, Instant> attempts = pending.get(new Key(assignmentId, studentId));
         return attempts != null && attempts.values().stream().anyMatch(time -> time == null || !time.isAfter(deadline));

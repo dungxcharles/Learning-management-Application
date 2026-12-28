@@ -2,6 +2,7 @@ import api from '../api/axios.js'
 import {
   buildNotificationTargetPath,
   normalizeNotificationListResponse,
+  normalizeNotificationReadAllResponse,
 } from './notificationData.js'
 
 function requirePositiveId(id) {
@@ -42,6 +43,15 @@ export const notificationService = {
       readAt,
       read: Boolean(data?.read === true || readAt !== null),
     }
+  },
+
+  /**
+   * PATCH /api/v1/notifications/read-all
+   * Sends no body; backend marks all unread notifications for the active JWT user.
+   */
+  async markAllAsRead({ signal } = {}) {
+    const { data } = await api.patch('/notifications/read-all', undefined, { signal })
+    return normalizeNotificationReadAllResponse(data)
   },
 
   /**

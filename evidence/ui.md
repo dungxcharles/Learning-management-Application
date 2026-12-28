@@ -510,3 +510,133 @@ run-02 Word4/4trang đã kiểm/gửi;5/5 kiểm,Teacher cold4/warm3 vàStudent 
 Bước09.04 Đạt73/73browser,36/36API/DB/file/source,9/9Publish targeted và88/88frontend/build;12viewlayout/24assertion nằm trong73. Word11/11trang đã kiểm/gửi,đủ5Word cho09.01..04 gồm02bổsungproduction. Hồ sơ `evidence/stabilization/STAB-09/README.md`;09đạt4/4,AC-STAB-11 Đạt,toànđợt41/59GATE và13/20AC.
 
 Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. FixtureQA có1AttemptQuiz6 mới doStart/Submit chủđộng,2Submission giữNULL/8;titleDoc6đãkhôi phục,8file vàDatabase4/Doc5củauser giữ. Ghi nhận riêngprobeAX-spacing,giữraw;không đổiexpected sảnphẩm. QA logout,tabQA đóng,viewportreset,proxynormal;giữruntimeQA08/09 vàdữliệu. Testtay tại http://localhost:15196/;chưa10/commit/push vàkhông ghiuserđãduyệt tay.
+
+---
+
+### 2026-12-27 20:16 (UTC+07:00) — LP-02.04 (ProgressTab nối endpoint Assignment hợp nhất `GET /classes/{classId}/progress?type=assignment&id=...`)
+- **Nhánh:** `feat/remaining` (nền `main` `1c5194f` + Wave 0; chưa commit/push/merge).
+- **Đã làm:**
+  - `frontend/src/services/progressService.js`: thay `readAssignment` + `listTeacherSubmissions` bằng `readAssignmentProgress` gọi `GET /classes/{classId}/progress?type=assignment&id={assignmentId}`.
+  - `frontend/src/services/quizProgress.js`: định tuyến `itemType === 'assignment'` sang `readAssignmentProgress`, kiểm phạm vi `classId`/`id`/`type`, giữ nguyên luồng Quiz `LP-01`.
+  - `frontend/src/services/assignmentProgress.js`: ánh xạ payload hợp nhất `{ item, serverTime, students }` với đủ 4 trạng thái + `PROCESSING`/`onTimeProcessing`, giữ điểm `0` khác `null`, bảo toàn `feedback`, `gradedAt`, `submittedAt`.
+  - `frontend/src/components/class/ProgressTab.jsx`: hiển thị badge `Processing` kèm thông báo tiếng Anh `STRINGS.assignments.gradingProcessing` khi `onTimeProcessing`/`PROCESSING`, wrap cột Feedback (`overflowWrap: 'anywhere'`), giữ `GMT+7` và `0.00` khác `—`, không dùng icon library, 100% tiếng Anh.
+  - `frontend/package.json`: bổ sung `"test:all": "node --test test/*.test.js"` (0 dependency mới).
+  - `frontend/test/assignmentProgress.test.js` & `frontend/test/quizProgress.test.js`: kiểm mapping endpoint mới, `PROCESSING`, `0` vs `null`, sửa điểm `8 → 0`, giữ kiểm `GMT+7` ở 3 múi giờ `TZ` và hồi quy `LP-01`.
+- **Phép kiểm và kết quả:**
+  - `npm run test:progress`: **7/7 PASS** ([frontend-progress.txt](test-logs/sprint-3-lp-02/frontend-progress.txt)).
+  - `npm run test:all`: **108/108 PASS** ([frontend-test-all.txt](test-logs/sprint-3-lp-02/frontend-test-all.txt)).
+  - `npm run build`: **PASS** (`index-DyHBOTVX.js`, [frontend-build.txt](test-logs/sprint-3-lp-02/frontend-build.txt)).
+  - Trình duyệt thật (`TC-LP-02-01` trên production build `http://127.0.0.1:15199`, `0` console error / `0` pageerror): Đạt đủ hồi quy Quiz `LP-01`, trước hạn (`Not Submitted` / `Submitted` GMT+7 / `Processing` thật + thông báo), chuyển `Processing → Submitted` sau commit, sau hạn (`Missing` / `Submitted` / `Graded`, loại học sinh vào sau hạn `+1µs`), sửa điểm `8.00 → 0.00` + Feedback phản ánh ngay và bền sau `F5`; kiểm bố cục `1280×900` (`1265.25px <= 1280px`) & `768×900` (`753px <= 768px`, bảng cuộn trong `.table-card`, 0 tràn ngang). Ảnh host-verified: [01-before-deadline-processing-1280.png](test-logs/sprint-3-lp-02/01-before-deadline-processing-1280.png), [02-after-deadline-regrade-zero-f5-1280.png](test-logs/sprint-3-lp-02/02-after-deadline-regrade-zero-f5-1280.png), [03-after-deadline-regrade-zero-768.png](test-logs/sprint-3-lp-02/03-after-deadline-regrade-zero-768.png). Log proxy: [proxy-requests.log](test-logs/sprint-3-lp-02/proxy-requests.log).
+- **Chưa làm hoặc chưa chạy:** `LP-03` & `LP-04` (`stats` tính từ server), Wave 2/3 (`PB-01..06`) — ngoài phạm vi `LP-02`.
+- **Điều kiện để tiếp tục / Next action:** Chờ Supervisor review `LP-02` (`GATE-LP-02-01`, `GATE-LP-02-02`, `AC-LP-02`) trước khi triển khai `LP-03`.
+- **Bảng tra:** Đã cập nhật `ProgressTab.jsx`, `services/quizProgress.js`, `services/progressService.js`, `services/assignmentProgress.js` trong [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 20:37 (UTC+07:00) — LP-03 & LP-04 (ProgressTab đọc trực tiếp `stats` server — Hoàn tất Wave 1)
+- **Nhánh:** `feat/remaining` (chưa commit/push/merge).
+- **Đã làm:**
+  - `frontend/src/services/assignmentProgress.js` & `frontend/src/services/quizProgress.js`: đọc trực tiếp `response.stats` (`eligible`, `completed`, `incomplete`, `submitted`, `graded`, `average`, `max`, `min`) từ backend làm nguồn sự thật duy nhất (loại bỏ hoàn toàn tính trung bình/max/min/completed bằng float JS ở client); bổ sung `formatStatScore` chuẩn `null → "—"` và số kể cả `0 → "0.00"`.
+  - `frontend/src/components/class/ProgressTab.jsx`: dùng `EmptyState` (`slot="empty-progress"`) đồng nhất cho cả sub-tab rỗng (`No assignments/quizzes available in this class.`), giữ 6 thẻ thống kê + dòng `Graded: X / Submitted: Y` cho Assignment, 100% chữ tiếng Anh, không dùng icon library.
+  - `frontend/test/assignmentProgress.test.js` & `frontend/test/quizProgress.test.js`: kiểm đọc trực tiếp `response.stats` (`3.34`, `4.00`, `0.00`, `"—"`, `TC-LP-03-02` trước/sau commit `PROCESSING`, ném lỗi nếu thiếu `response.stats`, giữ kiểm `GMT+7` ở 3 múi giờ `TZ`).
+- **Phép kiểm và kết quả:**
+  - `npm run test:progress`: **7/7 PASS** ([frontend-progress.txt](test-logs/sprint-3-lp-03-04/frontend-progress.txt)).
+  - `npm run test:all`: **108/108 PASS** ([frontend-test-all.txt](test-logs/sprint-3-lp-03-04/frontend-test-all.txt)).
+  - `npm run build`: **PASS** (`index-CNRYdY-E.js`, [frontend-build.txt](test-logs/sprint-3-lp-03-04/frontend-build.txt)).
+  - Trình duyệt thật trên production build (`http://127.0.0.1:15200`, `0` console error / `0` pageerror, 100% tiếng Anh): Đạt `TC-LP-03-01` & `TC-LP-04-02` (Quiz `[0, 6.67]` → `3.34 / 6.67 / 0.00`, loại `In Progress` & vào muộn), `TC-LP-03-02` (`PROCESSING` chưa cộng `Completed 2`, sau commit tăng `Completed 3`), `TC-LP-04-01` & `TC-FE-PRG-01-02` (Assignment `[0, 8]` → `4.00 / 8.00 / 0.00`, sửa `8→10` cập nhật đồng thời bảng & 6 thẻ `5.00 / 10.00 / 0.00`, giữ sau `F5`), `TC-FE-PRG-01-01` (bài chưa có điểm hiện `—`), `TC-FE-PRG-01-03` (3 tình huống Empty State), bố cục `1280×900` & `768×900` (`753px <= 768px`, 0 tràn ngang). Ảnh host-verified: [01-asg-processing-not-counted-1280.png](test-logs/sprint-3-lp-03-04/01-asg-processing-not-counted-1280.png), [02-quiz-stats-334-1280.png](test-logs/sprint-3-lp-03-04/02-quiz-stats-334-1280.png), [03-asg-scored-regrade-500-1280.png](test-logs/sprint-3-lp-03-04/03-asg-scored-regrade-500-1280.png), [04-asg-scored-regrade-500-768.png](test-logs/sprint-3-lp-03-04/04-asg-scored-regrade-500-768.png).
+- **Chưa làm hoặc chưa chạy:** Wave 2–3 (`PB-01..06`, gồm `ResultsPage.jsx`, `Layout.jsx`, `routes.jsx`) — ngoài phạm vi Wave 1.
+- **Điều kiện để tiếp tục / Next action:** Chờ Supervisor review chốt Wave 1 (`5/5 GATE`, `AC-LP-02..04`) trước khi mở Wave 2 (`PB-01`).
+- **Bảng tra:** Đã cập nhật `ProgressTab.jsx`, `services/quizProgress.js`, `services/progressService.js`, `services/assignmentProgress.js` trong [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 21:05 (UTC+07:00) — PB-01 (Sidebar 7 mục & Khôi phục B07 Documents, B09 Home, B10 Results)
+- **Nhánh:** `feat/remaining` (nền HEAD `4e8e83d`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-01.01`: cập nhật `frontend/src/components/Layout.jsx` (7 mục Sidebar theo đúng thứ tự `Home → Notifications → Classes → Documents → Quizzes → Assignments → Results`, dùng `AssetImage`, `aria-current="page"`, active `Classes` cho `/classes` & `/classes/:id/*`) và `frontend/src/routes.jsx` (mở lại `/home`, `/documents`, `/results` dưới `RequireAuth`, giữ `/classes` là trang mặc định sau đăng nhập).
+  - `PB-01.02` (`B07`): thêm `frontend/src/services/overviewDocumentsData.js`, mở rộng `frontend/src/services/overviewService.js`, nối `frontend/src/pages/OverviewDocumentsPage.jsx` dùng 100% API thật (`GET /classes` → fan-out `<= 4` `/classes/{id}/documents`), lọc lớp `?classId=`, tải file JWT qua `documentService.downloadDocument`, deep-link `/classes/{id}/documents?documentId=...`, `GMT+7`, `AbortController` + guard phiên, phân biệt `Loading`/`Empty`/`Error + Retry`; viết `frontend/test/overviewDocumentsData.test.js`.
+  - `PB-01.03` (`B09`): thêm `frontend/src/services/overviewHomeData.js` (tái dùng `projectStreamSource` & `sortStreamEvents` của `STAB-09`), mở rộng `overviewService.js`, nối `frontend/src/pages/HomePage.jsx` hiển thị Recent Activity (tối đa 15 theo `publishedAt ?? createdAt`, legacy `Created`, loại `DRAFT`) và Upcoming Deadlines (tối đa 6 `PUBLISHED` có `deadline > serverTime`, Student loại `SUBMITTED`/`GRADED`), giờ `GMT+7`, thẻ `<Link>` chuột & bàn phím; viết `frontend/test/overviewHomeData.test.js`.
+  - `PB-01.04` (`B10`): thêm `frontend/src/services/overviewResultsData.js`, mở rộng `overviewService.js`, nối `frontend/src/pages/ResultsPage.jsx` (Student: Quiz `SUBMITTED` gồm `0.00` + `submitTime` từ `/attempts/{id}` & Assignment `ownSubmission` phân biệt `Awaiting grade` vs điểm gồm `0.00`; Teacher: gọi `GET /classes/{id}/progress?type=quiz|assignment&id=...` đọc trực tiếp `stats.completed`, `stats.eligible`, `stats.average` từ `LP-01..04`, cấm tính lại ở client); gỡ sạch mọi import `legacyOverviewService.js`/`legacyStreamService.js`/`mock/db.js` khỏi các trang sản phẩm; mở rộng `frontend/src/styles/globalResources.css` (0 mã hex, 100% token `var(--*)`); cập nhật `"test:overview"` trong `frontend/package.json` (0 dependency mới); viết `frontend/test/overviewResultsData.test.js`.
+- **Phép kiểm và kết quả:**
+  - `npm run test:overview`: **22/22 PASS** ([frontend-test-overview.log](test-logs/part-b-pb-01/frontend-test-overview.log)).
+  - `npm run test:all`: **123/123 PASS** ([frontend-test-all.log](test-logs/part-b-pb-01/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BUC_J_qP.js`, `index-DL7ZWyxE.css`, [frontend-build.log](test-logs/part-b-pb-01/frontend-build.log)).
+  - Kiểm `grep` nguồn & bundle sản phẩm: `0` tham chiếu `legacyOverviewService`/`legacyStreamService`/`mock/db.js`.
+  - Trình duyệt thật (`http://127.0.0.1:15201`, `TC-PB-01..05`, `0` console error / `0` pageerror, 100% tiếng Anh): Đạt trọn Guest guard `/home`/`/documents`/`/results` → `/login`, Sidebar 7 mục chuột & bàn phím, S1 & Teacher A `/documents` (tải file `200` `101 B`, lỗi 1 lớp `500` không giả Empty + `Retry` chỉ gọi lại 1 lớp lỗi, hủy race `AbortController` sau `286ms`), `/home` (Recent activity `Created`/`Published`/`Posted` + 0 Draft + Upcoming deadlines loại bài S1 đã nộp + `F5`), `/results` (S1 `0.00` khác `Awaiting grade` + `8.50` + `GMT+7`; Teacher khớp 1-1 `ProgressTab` `LP-01..04`), bố cục `1280×900` & `768×900` (`753px <= 768px`, 0 tràn ngang). Bằng chứng: [evidence/test-logs/part-b-pb-01/](test-logs/part-b-pb-01/).
+- **Chưa làm hoặc chưa chạy:** `PB-02..06` (`G01..G13`, `V002`, `G08`, Notifications mở rộng, Mobile `390px`) — ngoài phạm vi `PB-01`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-01` (`4/4 GATE`, 5 AC) trước khi mở `PB-02`.
+- **Bảng tra:** Đã cập nhật `Layout.jsx` và bổ sung mục `PB-01` (8 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 21:25 (UTC+07:00) — PB-02 (Gói UI/UX Polish không đổi Schema: G01, G03, G04, G05, G11-nhẹ, G12-nhẹ, G13)
+- **Nhánh:** `feat/remaining` (nền HEAD `4993a97`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-02.01` (`G01`, `G03`): `WelcomeNavbar.jsx`, `WelcomeFooter.jsx`, `Layout.jsx` — bấm logo trên Welcome (`/`) hoặc cùng route cuộn về `top: 0` tôn trọng `prefers-reduced-motion` (`auto`/`smooth`); giữ **Get started** → `/register` & **Sign in** → `/login`.
+  - `PB-02.02` (`G04`, `G05`): thay chữ tiếng Việt trong `public/assets/auth/hero.svg` sang tiếng Anh; chuyển `RegisterPage.jsx` dùng chung `AuthSplitLayout` với `LoginPage.jsx`, bổ sung 2 nút Show/Hide độc lập (`aria-label`/`aria-pressed`, chuột & bàn phím, không mất giá trị nhập), ánh xạ 100% lỗi xác thực sang tiếng Anh, bảo toàn trọn `STAB-02`.
+  - `PB-02.03` (`G11-nhẹ`): thêm `stripFileExtension` & `resolveDocumentTitleOnFileSelect` vào `documentFileSelection.js`, nối vào `DocumentsTab.jsx` (chỉ autofill khi trống/chưa sửa tay, không ghi đè tiêu đề đã sửa tay); thay `DocumentPreviewModal.jsx` thành metadata trung thực (`GMT+7`) + nút Download, gỡ hoàn toàn `getPreview`/`Sample Content` khỏi `documentService.js`/`strings.js`; viết `frontend/test/documentAutofill.test.js`.
+  - `PB-02.04` (`G12-nhẹ`, `G13`): thêm `assignmentSavePublish.js` (`createSaveAndPublishCoordinator`, `resolveAssignmentDeadline` giữ UTC microsecond) & nút **Save & Publish** chống tạo trùng Draft / chặn double-submit vào `AssignmentsTab.jsx` (giữ khóa `AS-09`); thêm `quizPresets.js` (`15/30/45/60/90` phút, nhập tay `1..180`, khóa `QZ-11`, nhãn `GMT+7`) vào `QuizzesTab.jsx`; viết `frontend/test/assignmentSavePublish.test.js`, `frontend/test/quizPresets.test.js` và thêm script `"test:polish"` vào `frontend/package.json` (`0` dependency mới).
+- **Phép kiểm và kết quả:**
+  - `npm run test:polish`: **12/12 PASS** ([frontend-test-polish.log](test-logs/part-b-pb-02/frontend-test-polish.log)).
+  - `npm run test:auth`: **9/9 PASS** ([frontend-test-auth.log](test-logs/part-b-pb-02/frontend-test-auth.log)).
+  - `npm run test:all`: **135/135 PASS** ([frontend-test-all.log](test-logs/part-b-pb-02/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BzWrwnh6.js`, `index-BFbk0Cpz.css`, [frontend-build.log](test-logs/part-b-pb-02/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15202`, `TC-PB-06..10` + `STAB-02`/`AS-09`/`QZ-11`, `0` console error / `0` pageerror, `1280×900` & `768×900` 0 tràn ngang) & DB readback ([db-readback.txt](test-logs/part-b-pb-02/db-readback.txt)) Đạt toàn bộ. Bằng chứng: [evidence/test-logs/part-b-pb-02/](test-logs/part-b-pb-02/).
+- **Chưa làm hoặc chưa chạy:** Wave 3 (`PB-03..06`: migration `V002`, `G08` Hide lớp, Notifications mở rộng, `G07/G06/G11-thật/G02-390px`) — ngoài phạm vi `PB-02`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-02` & khép Wave 2 (`8/8 GATE`) trước khi mở Wave 3 (`PB-03`).
+- **Bảng tra:** Đã cập nhật `RegisterPage.jsx` và bổ sung mục `PB-02` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+
+---
+
+### 2026-12-27 21:58 (UTC+07:00) — PB-04 (G08: Hide lớp cá nhân, danh sách lớp ẩn & bố cục Description)
+- **Nhánh:** `feat/remaining` (nền HEAD `e472277` + 4 đính chính `CL-05` của Supervisor; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-04.02`: cập nhật `frontend/src/services/classService.js` (`getClasses({ includeHidden, signal })`, `hideClass`, `unhideClass`), tách pure-logic `frontend/src/services/classVisibility.js`, bổ sung chuỗi tiếng Anh `STRINGS.classes` trong `constants/strings.js`, cập nhật `ClassListPage.jsx` & `classNames.css` (bộ lọc **Active classes** / **Hidden classes**, nút **Hide** / **Unhide** thao tác chuột & bàn phím không lồng `<button>` trong `<a>`, hiển thị gọn `Description` 2 dòng kết hợp bảo toàn tên lớp 150 ký tự không khoảng trắng `STAB-05`, reset state + `AbortController` khi đổi tài khoản, phân biệt `Loading`/`Error+Retry`/`Empty`).
+  - Viết `frontend/test/classVisibility.test.js` và thêm script `"test:classes": "node --test test/classVisibility.test.js"` vào `frontend/package.json` (`0` dependency mới).
+- **Phép kiểm và kết quả:**
+  - `npm run test:classes`: **4/4 PASS** ([frontend-test-classes.log](test-logs/part-b-pb-04/frontend-test-classes.log)).
+  - `npm run test:all`: **139/139 PASS** ([frontend-test-all.log](test-logs/part-b-pb-04/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BmrtVUcz.js`, `index-B416l9bg.css`, [frontend-build.log](test-logs/part-b-pb-04/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15204`, `TC-PB-12`, 100% tiếng Anh, `0` console error trong HUD): S1 Hide Lớp A bằng bàn phím (`Enter`), bền sau `F5` & đăng xuất/đăng nhập lại, truy cập trực tiếp `/classes/1/stream` vẫn `200`, S2 & Teacher A không bị ảnh hưởng (cách ly tài khoản sạch), Teacher A kiểm 150 ký tự + `Description` dài ở `1280×900` & `768×900` (0 tràn ngang, 0 chồng nút Code/Hide/Enter), Teacher A Hide lớp rỗng R rồi xóa lớp R (`CL-05` `DELETE /api/v1/classes/2 -> 200`), S1 Unhide Lớp A bền sau `F5`. Ảnh host-verified: [pb04-s1-1280-unhidden-host-verified.png](test-logs/part-b-pb-04/pb04-s1-1280-unhidden-host-verified.png), proxy log: [preview-proxy.log](test-logs/part-b-pb-04/preview-proxy.log).
+- **Chưa làm hoặc chưa chạy:** `PB-05` (Notifications mở rộng) & `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-04`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-04` (`3/3 GATE`, `AC-PB-G08`) trước khi mở `PB-05`.
+- **Bảng tra:** Đã cập nhật `ClassListPage.jsx`, `classService.js` và bổ sung mục `PB-04` vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-27 22:34 (UTC+07:00) — PB-05 (Notifications mở rộng: Sự kiện Teacher in-app & `Mark all as read`)
+- **Nhánh:** `feat/remaining` (nền HEAD `d56b368` đã chốt `PB-04`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-05.04`: cập nhật `frontend/src/services/notificationService.js` (thêm `markAllAsRead({ signal })` gọi `PATCH /notifications/read-all` không truyền body), `frontend/src/services/notificationData.js` (bổ sung `ASSIGNMENT_SUBMITTED`, `CLASS_MEMBER_JOINED`, `CLASS` target → `/classes/{id}/members`, `normalizeNotificationReadAllResponse`, `applyMarkAllReadResult` bảo toàn `readAt` cũ, `executeMarkAllReadFlow`, ánh xạ lỗi `markAll` 100% tiếng Anh), `frontend/src/pages/NotificationsPage.jsx` & `frontend/src/styles/notifications.css` (hiển thị unread pill + nút **Mark all as read** cho cả Student & Teacher, disable khi `unreadCount === 0` hoặc đang gọi API, chặn double-click, giữ nguyên trạng thái unread + alert lỗi tiếng Anh khi HTTP `500`, `AbortController` + guard phiên chống rò state khi đổi tài khoản, 0 mã hex, 0 icon library).
+  - Xác nhận `frontend/src/components/class/AssignmentsTab.jsx` đã mở đúng `AssignmentSubmissionsView` khi Teacher truy cập `/classes/{id}/assignments?assignmentId={id}` cho Assignment `PUBLISHED` (không cần sửa thêm).
+  - Mở rộng `frontend/test/notificationData.test.js` (+3 nhóm test kiểm 2 event Teacher mới, `CLASS → members`, masking `UNAVAILABLE`, `applyMarkAllReadResult`, `executeMarkAllReadFlow` khi `unreadCount=0` / `500` / stale / thành công, `0` chuỗi tiếng Việt).
+- **Phép kiểm và kết quả:**
+  - `npm run test:notifications`: **18/18 PASS** ([frontend-test-notifications.log](test-logs/part-b-pb-05/frontend-test-notifications.log)).
+  - `npm run test:all`: **142/142 PASS** ([frontend-test-all.log](test-logs/part-b-pb-05/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-BJe1mZlF.js`, `index-lvqsOeM5.css`, [frontend-build.log](test-logs/part-b-pb-05/frontend-build.log)).
+  - Trình duyệt thật (`http://127.0.0.1:15205`, `TC-PB-13` & `TC-PB-14`, 19/19 bước Đạt, `1280×900` & `768×900` 0 tràn ngang, 100% tiếng Anh, `0` console error / `0` pageerror JS): S1 bấm **Mark all as read** gặp `500` giả lập giữ nguyên `3 unread` + hiện alert tiếng Anh, bấm `Retry` thành công (`All caught up`, button `disabled`, bền sau `F5` & đăng xuất/đăng nhập lại); S2 vẫn giữ `2 unread` cách ly hoàn toàn; Teacher A thấy đủ 4 mục (`ASSIGNMENT_SUBMITTED`, `CLASS_MEMBER_JOINED` S2 & S1, và mục lớp đã xóa `Content unavailable`), bấm `Student Two` mở `/classes/1/members`, bấm `Lab 1 PB05` mở `/classes/1/assignments?assignmentId=1` (`Submissions: Lab 1 PB05` hiện `s2_v2.pdf`), bấm `Content unavailable` trả `404` hiện cảnh báo tiếng Anh & giữ `Read`, kích hoạt **Mark all as read** bằng bàn phím (`Enter`) chuyển `All caught up` + `disabled`, bền sau `F5`. Ảnh host-verified: [browser-pb05-teacher-final.png](test-logs/part-b-pb-05/browser-pb05-teacher-final.png), proxy log: [live-proxy.log](test-logs/part-b-pb-05/live-proxy.log).
+- **Chưa làm hoặc chưa chạy:** `PB-06` (`G07/G06/G11/G02-390px`) — ngoài phạm vi `PB-05`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-05` (`4/4 GATE`, `AC-PB-NOTI-01`, `AC-PB-NOTI-02`) trước khi mở `PB-06`.
+- **Bảng tra:** Đã bổ sung mục `PB-05` (3 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-28 01:56 (UTC+07:00) — PB-06 (G07 Trạng thái nâng cao, G06 Switch account & Profile, G11 Preview TXT/PDF & Multi-Upload, G02 Mobile 390×844)
+- **Nhánh:** `feat/remaining` (nền HEAD `c33c75b` đã chốt `PB-05`; thuần Frontend, `0` sửa `backend/**`, `0` dependency/icon library mới, `ZERO_HEX_PASS`; chưa commit/push/merge).
+- **Đã làm:**
+  - `PB-06.01` (`G07`): tạo `frontend/src/services/globalStatusFilter.js` & `frontend/test/globalStatusFilter.test.js`, cập nhật `GlobalResourcesPage.jsx`, `overviewService.js`, `globalResources.css` và script `"test:overview"` — bộ lọc nhóm trạng thái theo `serverTime` UTC microsecond (0 `Date.now()`), Student (`All`/`Upcoming`/`Past due`/`Submitted / Returned`), Teacher (`All`/`Upcoming`/`Ready to grade` từ `LP-02..04` chỉ cho Assignment quá hạn concurrency `<= 4` + `AbortController`/`Draft`/`Past due`), kết hợp lọc lớp và đồng bộ URL `?classId=&status=` bền sau `F5`.
+  - `PB-06.02` (`G06`): cập nhật `AccountMenu.jsx` (thêm **Switch account** chuột & bàn phím giữa 3 mục menu), `authService.js` (`switchAccount` gọi `AU-03` logout + `clearSessionStorage()`, 0 JWT song song), `ProfilePage.jsx` & `strings.js` (ánh xạ 100% lỗi xác thực/đổi mật khẩu sang tiếng Anh, giữ nguyên `AU-05`/`AU-06`), mở rộng `frontend/test/authErrorHandling.test.js`.
+  - `PB-06.03` (`G11`): tạo `frontend/src/components/documentPreviewAndBatch.js` & `frontend/test/documentPreviewAndBatch.test.js`, cập nhật `documentService.js` (`fetchDocumentBlob`), `DocumentPreviewModal.jsx` (`.txt` render React `<pre>` escape chống XSS, `.pdf` render `<iframe>` Blob URL + `URL.revokeObjectURL` khi đóng/unmount, `.docx` metadata + Download không sample giả, `403` không logout), `AttachButton.jsx` (`multiple`) & `DocumentsTab.jsx` (batch upload tuần tự báo kết quả độc lập từng file, giữ nguyên autofill 1 file `PB-02`), cập nhật script `"test:documents"`.
+  - `PB-06.04` (`G02`): cập nhật `Layout.jsx` (mobile off-canvas drawer `<= 767px` có nút `Menu` `aria-expanded`/`aria-controls`, đóng bằng Close/backdrop/`Escape` trả focus & tự đóng khi đổi route), `ClassDetailPage.jsx`, `app.css`, `globalResources.css`, `index.css` (`ZERO_HEX_PASS`, chỉ dùng `var(--*)`, `.table-card` cuộn ngang gọn trên mobile, bảo toàn 100% `768`/`1105`/`1920`).
+- **Phép kiểm và kết quả:**
+  - `npm run test:overview`: **26/26 PASS** ([frontend-test-overview.log](test-logs/part-b-pb-06/frontend-test-overview.log)).
+  - `npm run test:auth`: **10/10 PASS** ([frontend-test-auth.log](test-logs/part-b-pb-06/frontend-test-auth.log)).
+  - `npm run test:documents`: **15/15 PASS** ([frontend-test-documents.log](test-logs/part-b-pb-06/frontend-test-documents.log)).
+  - `npm run test:all`: **153/153 PASS** ([frontend-test-all.log](test-logs/part-b-pb-06/frontend-test-all.log)).
+  - `npm run build`: **PASS** (`index-YOgVs-3t.js`, `index-JuXRMxsL.css`, [frontend-build.log](test-logs/part-b-pb-06/frontend-build.log)).
+  - Đo tự động DOM 12 nhóm màn hình (`17` route) × `4` viewport (`390×844`, `768×900`, `1105×900`, `1920×1080`): **68/68 PASS** (`overflowPx = 0`, `0` console error, `0` pageerror — [viewport-12x4-measurements.json](test-logs/part-b-pb-06/viewport-12x4-measurements.json)).
+  - Trình duyệt thật tương tác (`http://127.0.0.1:15206`, `TC-PB-15..18`, **17/17 bước Đạt**, `0` JS console/pageerror): Đạt trọn lọc trạng thái Student/Teacher + `F5`, **Switch account** (`JWT1` nhận `401`), `/profile` tiếng Anh + `AU-05/06`, Preview `.txt` chống XSS / `.pdf` `blob:` / `.docx` metadata / `403` không logout / `404`, batch upload 3 file (`2` thành công + `1` `.png` báo lỗi riêng), và Sidebar drawer `390×844` (chuột/`Escape`/tự đóng khi đổi trang). Ảnh host-verified `390×844`: [browser-pb06-mobile-390.png](test-logs/part-b-pb-06/browser-pb06-mobile-390.png).
+- **Chưa làm hoặc chưa chạy:** `QA-01`, `QA-02`, `REL-01` (giai đoạn sau Wave 3 — không tuyên bố đạt từ `PB-06`).
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-06` (`4/4 GATE`) & khép Wave 3 (`27/27 GATE`, `23/23 AC`).
+- **Bảng tra:** Đã bổ sung mục `PB-06` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).

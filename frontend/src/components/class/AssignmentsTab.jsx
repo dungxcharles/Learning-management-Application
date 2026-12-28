@@ -15,18 +15,14 @@ import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 import { createRequestGuard } from './quizResultAdapter.js'
-
-function gmt7Parts(iso) {
-  if (!iso) return { date: '', time: '' }
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
-  }).formatToParts(new Date(iso)).map(({ type, value }) => [type, value]))
-  return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` }
-}
+import {
+  createSaveAndPublishCoordinator,
+  gmt7DateTimeParts,
+  resolveAssignmentDeadline,
+} from './assignmentSavePublish.js'
 
 function displayGmt7(iso) {
-  const { date, time } = gmt7Parts(iso)
+  const { date, time } = gmt7DateTimeParts(iso)
   return date ? `${date.split('-').reverse().join('/')} ${time} GMT+7` : STRINGS.assignments.noDeadline
 }
 
@@ -49,6 +45,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
   const editorRequests = useRef(createRequestGuard())
+  const savePublishCoordinator = useRef(createSaveAndPublishCoordinator())
 
   // Sub-views: 'list' | 'editor' | 'student-detail' | 'grading'
   const [view, setView] = useState('list')
@@ -161,6 +158,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   // Open Teacher Editor (Mockup 03)
   const handleOpenCreate = () => {
     editorRequests.current.invalidate()
+    savePublishCoordinator.current.reset(null)
     setFormLoading(false)
     setEditingAs(null)
     setFormTitle('')
@@ -180,6 +178,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
 
   const closeEditor = () => {
     editorRequests.current.invalidate()
+    savePublishCoordinator.current.reset(null)
     backToList()
   }
 
@@ -187,11 +186,12 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     const assignment = await assignmentService.readAssignment(id)
     const rows = assignment.status === 'PUBLISHED' ? await assignmentService.listTeacherSubmissions(id) : []
     if (!editorRequests.current.isCurrent(requestId)) return false
+    savePublishCoordinator.current.reset(assignment)
     setEditingAs(assignment)
     setFormLoading(false)
     setFormTitle(assignment.title)
     setFormInstructions(assignment.instructions || '')
-    const local = gmt7Parts(assignment.deadline)
+    const local = gmt7DateTimeParts(assignment.deadline)
     setDeadlineDate(local.date)
     setDeadlineTime(local.time)
     setDeadlineTouched(false)
@@ -231,20 +231,26 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       return
     }
 
-    if (Boolean(deadlineDate) !== Boolean(deadlineTime)) {
+    const resolvedDeadline = resolveAssignmentDeadline({
+      deadlineDate,
+      deadlineTime,
+      originalDeadline: editingAs?.deadline ?? null,
+      deadlineTouched,
+    })
+    if (resolvedDeadline.error === 'deadlineIncomplete') {
       setFormError(STRINGS.assignments.deadlineIncomplete)
       return
     }
-    if (editingAs?.status === 'PUBLISHED' && (!deadlineDate || !deadlineTime)) {
+    if (resolvedDeadline.error === 'deadlineInvalid') {
+      setFormError(STRINGS.assignments.errors.deadlineFuture)
+      return
+    }
+    if (editingAs?.status === 'PUBLISHED' && !resolvedDeadline.deadline) {
       setFormError(STRINGS.assignments.errors.deadlineFuture)
       return
     }
 
-    const originalParts = gmt7Parts(editingAs?.deadline)
-    const deadlineUnchanged = deadlineDate === originalParts.date && deadlineTime === originalParts.time
-    const isoDeadline = editingAs?.status === 'PUBLISHED' && (!deadlineTouched || deadlineUnchanged)
-      ? editingAs.deadline
-      : deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
+    const isoDeadline = resolvedDeadline.deadline
     if (editingAs?.status === 'PUBLISHED' && editHasSubmission && deadlineTouched &&
       Date.parse(isoDeadline) < Date.parse(editingAs.deadline)) {
       setFormError(STRINGS.assignments.deadlineExtendOnly)
@@ -296,29 +302,80 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     }
   }
 
-  const handlePublish = async () => {
+  const handleSaveAndPublish = async () => {
+    if (formLoading || savePublishCoordinator.current.isInFlight()) return
     setFormError('')
     if (!formTitle.trim()) { setFormError(STRINGS.assignments.errors.titleRequired); return }
     if (attachmentError) { setFormError(attachmentError); return }
-    if (Boolean(deadlineDate) !== Boolean(deadlineTime)) { setFormError(STRINGS.assignments.deadlineIncomplete); return }
+    const resolvedDeadline = resolveAssignmentDeadline({
+      deadlineDate,
+      deadlineTime,
+      originalDeadline: editingAs?.deadline ?? null,
+      deadlineTouched,
+    })
+    if (resolvedDeadline.error === 'deadlineIncomplete') {
+      setFormError(STRINGS.assignments.deadlineIncomplete)
+      return
+    }
+    if (resolvedDeadline.error === 'deadlineInvalid') {
+      setFormError(STRINGS.assignments.errors.deadlineFuture)
+      return
+    }
+
     setFormLoading(true)
+    const requestId = editorRequests.current.next()
     try {
-      const deadline = deadlineDate ? new Date(`${deadlineDate}T${deadlineTime}:00+07:00`).toISOString() : null
-      const saved = await assignmentService.saveDraft(editingAs.id, { title: formTitle.trim(), instructions: formInstructions.trim(), deadline }, attachmentFile, removeAttachment)
-      setExistingAttachment(saved.attachmentOriginalName || '')
-      setAttachmentFile(null)
-      await assignmentService.publishDraft(editingAs.id)
-      showToast({ type: 'success', message: STRINGS.assignments.publishSuccess })
-      setView('list')
-      loadAssignments()
-    } catch (err) {
-      const field = Object.keys(err.fieldErrors || {})[0]
-      setFormError(field === 'instructions' ? STRINGS.assignments.errors.instructionsRequired
+      const payload = {
+        title: formTitle.trim(),
+        instructions: formInstructions.trim(),
+        deadline: resolvedDeadline.deadline,
+      }
+      const outcome = await savePublishCoordinator.current.run({
+        currentDraft: editingAs,
+        classId,
+        payload,
+        file: attachmentFile,
+        removeAttachment,
+        createDraft: assignmentService.createDraft,
+        saveDraft: assignmentService.saveDraft,
+        publishDraft: assignmentService.publishDraft,
+        onDraftPersisted: (saved) => {
+          if (!editorRequests.current.isCurrent(requestId)) return
+          const normalized = {
+            ...saved,
+            attachmentFilename: saved.attachmentOriginalName ?? saved.attachmentFilename ?? '',
+          }
+          setEditingAs(normalized)
+          setExistingAttachment(normalized.attachmentFilename)
+          setAttachmentFile(null)
+          setRemoveAttachment(false)
+          const local = gmt7DateTimeParts(normalized.deadline)
+          setDeadlineDate(local.date)
+          setDeadlineTime(local.time)
+          setDeadlineTouched(false)
+        },
+      })
+      if (!editorRequests.current.isCurrent(requestId)) return
+      if (outcome.status === 'ignored_in_flight') return
+      if (outcome.status === 'published') {
+        showToast({ type: 'success', message: STRINGS.assignments.publishSuccess })
+        setView('list')
+        loadAssignments()
+        return
+      }
+      const err = outcome.error
+      const field = Object.keys(err?.fieldErrors || {})[0]
+      setFormError(field === 'instructions'
+        ? (formInstructions.trim() ? STRINGS.assignments.errors.instructionsTooLong : STRINGS.assignments.errors.instructionsRequired)
         : field === 'deadline' ? STRINGS.assignments.errors.deadlineFuture
           : field === 'title' ? STRINGS.assignments.errors.titleInvalid
-            : field === 'file' ? STRINGS.assignments.errors.fileTypeInvalid : STRINGS.assignments.publishFailed)
+            : field === 'file' ? (err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded : STRINGS.assignments.errors.fileTypeInvalid)
+              : outcome.status === 'publish_failed' ? STRINGS.assignments.publishFailed : STRINGS.assignments.saveFailed)
+      if (outcome.status === 'publish_failed') {
+        loadAssignments()
+      }
     } finally {
-      setFormLoading(false)
+      if (editorRequests.current.isCurrent(requestId)) setFormLoading(false)
     }
   }
 
@@ -466,7 +523,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             </div>
 
             <div className="form-horizontal-row">
-              <div id="as-deadline-label" className="form-horizontal-label">{published ? STRINGS.assignments.deadlineDisplay : STRINGS.assignments.deadlineOptional}</div>
+              <div id="as-deadline-label" className="form-horizontal-label">{published ? STRINGS.assignments.deadlineRequired : STRINGS.assignments.deadlineOptional}</div>
               <div className="form-horizontal-control" role="group" aria-labelledby="as-deadline-label" aria-describedby="as-deadline-zone">
                 <div style={{ display: 'flex', gap: 'var(--space-4)', flexWrap: 'wrap', alignItems: 'center' }}>
                   <div style={{ display: 'inline-flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
@@ -561,17 +618,25 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               </button>
               <button
                 type="submit"
-                className="btn btn-primary"
+                className={`btn ${published ? 'btn-primary' : 'btn-secondary'}`}
                 disabled={formLoading}
               >
                 {formLoading ? (
                   <Loading size={16} label={STRINGS.common.saving} />
                 ) : (
-                  editingAs ? STRINGS.assignments.saveChanges : STRINGS.assignments.saveDraftBtn
+                  editingAs ? (published ? STRINGS.assignments.saveChanges : STRINGS.assignments.saveDraftBtn) : STRINGS.assignments.saveDraftBtn
                 )}
               </button>
-              {editingAs && !published && <button type="button" className="btn btn-primary"
-                disabled={formLoading} onClick={handlePublish}>{STRINGS.assignments.publishBtn}</button>}
+              {!published && (
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  disabled={formLoading}
+                  onClick={handleSaveAndPublish}
+                >
+                  {formLoading ? <Loading size={16} label={STRINGS.common.saving} /> : STRINGS.assignments.saveAndPublishBtn}
+                </button>
+              )}
             </div>
           </form>
         </div>

@@ -1,11 +1,13 @@
 package com.learnclass.user;
 
+import com.learnclass.TestDbCleaner;
 import com.learnclass.config.JwtService;
 import com.learnclass.user.dto.ChangePasswordRequest;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.LoginResponse;
 import com.learnclass.user.dto.RegisterRequest;
 import io.jsonwebtoken.Claims;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,6 +20,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.Map;
 
@@ -46,14 +49,22 @@ class ChangePasswordIntegrationTest {
     @Autowired
     JwtService jwtService;
 
+    @Autowired
+    JdbcTemplate jdbc;
+
     String base() {
         return "http://localhost:" + port + "/api/v1";
     }
 
     @BeforeEach
     void setUp() {
-        userRepository.deleteAll();
+        TestDbCleaner.cleanAll(jdbc);
         rest.getRestTemplate().setRequestFactory(new JdkClientHttpRequestFactory());
+    }
+
+    @AfterEach
+    void tearDown() {
+        TestDbCleaner.cleanAll(jdbc);
     }
 
     private String seedAndLogin() {

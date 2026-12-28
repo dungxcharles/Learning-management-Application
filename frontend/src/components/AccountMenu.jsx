@@ -9,17 +9,21 @@ function initials(name) {
   return (parts.length > 1 ? parts[0][0] + parts[parts.length - 1][0] : parts[0].slice(0, 2)).toUpperCase()
 }
 
-/** Header account actions; retains the existing Profile and logout services. */
+/** Header account actions; supports View profile, Switch account (G06), and Sign out (AU-03). */
+const MENU_ITEM_COUNT = 3
+
 export default function AccountMenu() {
   const [user, setUser] = useState(authService.getCurrentUser)
   const [open, setOpen] = useState(false)
-  const [signingOut, setSigningOut] = useState(false)
+  const [pendingAction, setPendingAction] = useState(null)
   const rootRef = useRef(null)
   const triggerRef = useRef(null)
   const itemsRef = useRef([])
   const openingIndex = useRef(0)
   const location = useLocation()
   const navigate = useNavigate()
+
+  const signingOut = pendingAction !== null
 
   useEffect(() => authService.subscribe(setUser), [])
   useEffect(() => { setOpen(false) }, [location.pathname])
@@ -46,17 +50,28 @@ export default function AccountMenu() {
     } else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
       event.preventDefault()
       const index = itemsRef.current.indexOf(document.activeElement)
-      const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 :
-        (index + (event.key === 'ArrowDown' ? 1 : -1) + 2) % 2
+      const next = event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? MENU_ITEM_COUNT - 1
+          : (index + (event.key === 'ArrowDown' ? 1 : -1) + MENU_ITEM_COUNT) % MENU_ITEM_COUNT
       itemsRef.current[next]?.focus()
     }
   }
-  const signOut = async () => {
+  const endSessionAndLogin = async (actionKind) => {
     if (signingOut) return
-    setSigningOut(true)
+    setPendingAction(actionKind)
     try {
-      await authService.logout()
+      if (actionKind === 'switch') {
+        await authService.switchAccount()
+      } else {
+        await authService.logout()
+      }
+    } catch {
+      // authService always clears local session storage in finally
     } finally {
+      setOpen(false)
+      setPendingAction(null)
       navigate('/login', { replace: true })
     }
   }
@@ -70,7 +85,7 @@ export default function AccountMenu() {
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault()
-            openingIndex.current = event.key === 'ArrowDown' ? 0 : 1
+            openingIndex.current = event.key === 'ArrowDown' ? 0 : MENU_ITEM_COUNT - 1
             if (open) itemsRef.current[openingIndex.current]?.focus()
             else setOpen(true)
           } else if (event.key === 'Escape') close()
@@ -91,9 +106,16 @@ export default function AccountMenu() {
             View profile
           </button>
           <button type="button" className="account-menu-item" role="menuitem" tabIndex={-1}
-            ref={(element) => { itemsRef.current[1] = element }} disabled={signingOut} onClick={signOut}>
+            ref={(element) => { itemsRef.current[1] = element }} disabled={signingOut}
+            onClick={() => endSessionAndLogin('switch')}>
+            <AssetImage slot="auth-field-user" width={18} height={18} alt="" />
+            {pendingAction === 'switch' ? STRINGS.auth.switchingAccount : STRINGS.auth.switchAccountBtn}
+          </button>
+          <button type="button" className="account-menu-item" role="menuitem" tabIndex={-1}
+            ref={(element) => { itemsRef.current[2] = element }} disabled={signingOut}
+            onClick={() => endSessionAndLogin('logout')}>
             <AssetImage slot="nav-logout" width={18} height={18} alt="" />
-            {signingOut ? 'Signing out…' : STRINGS.auth.signOutBtn}
+            {pendingAction === 'logout' ? 'Signing out…' : STRINGS.auth.signOutBtn}
           </button>
         </div>
       )}

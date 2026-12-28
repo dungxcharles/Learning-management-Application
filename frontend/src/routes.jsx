@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import { authService } from './services/authService.js'
@@ -9,15 +10,21 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
 import ClassListPage from './pages/ClassListPage.jsx'
 import ClassDetailPage from './pages/ClassDetailPage.jsx'
+import HomePage from './pages/HomePage.jsx'
 import NotificationsPage from './pages/NotificationsPage.jsx'
+import OverviewDocumentsPage from './pages/OverviewDocumentsPage.jsx'
 import OverviewQuizzesPage from './pages/OverviewQuizzesPage.jsx'
 import OverviewAssignmentsPage from './pages/OverviewAssignmentsPage.jsx'
+import ResultsPage from './pages/ResultsPage.jsx'
 import UnauthorizedPage from './pages/UnauthorizedPage.jsx'
 import ForbiddenPage from './pages/ForbiddenPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ConflictPage from './pages/ConflictPage.jsx'
 import NetworkErrorPage from './pages/NetworkErrorPage.jsx'
-import DemoStatesPage from './pages/DemoStatesPage.jsx'
+
+const DemoStatesPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/DemoStatesPage.jsx'))
+  : null
 
 /**
  * Route guards — ui-spec §5
@@ -59,7 +66,16 @@ export default function AppRoutes() {
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/409" element={<ConflictPage />} />
       <Route path="/network-error" element={<NetworkErrorPage />} />
-      <Route path="/demo-states" element={<DemoStatesPage />} />
+      {import.meta.env.DEV && DemoStatesPage && (
+        <Route
+          path="/demo-states"
+          element={(
+            <Suspense fallback={null}>
+              <DemoStatesPage />
+            </Suspense>
+          )}
+        />
+      )}
 
       {/* Authenticated Pages wrapped in Layout */}
       <Route
@@ -69,14 +85,14 @@ export default function AppRoutes() {
           </RequireAuth>
         }
       >
-        <Route path="/home" element={<Navigate to="/classes" replace />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/classes" element={<ClassListPage />} />
         <Route path="/classes/:id/*" element={<ClassDetailPage />} />
-        <Route path="/documents" element={<Navigate to="/classes" replace />} />
+        <Route path="/documents" element={<OverviewDocumentsPage />} />
         <Route path="/notifications" element={<NotificationsPage />} />
         <Route path="/quizzes" element={<OverviewQuizzesPage />} />
         <Route path="/assignments" element={<OverviewAssignmentsPage />} />
-        <Route path="/results" element={<Navigate to="/classes" replace />} />
+        <Route path="/results" element={<ResultsPage />} />
         <Route path="/profile" element={<ProfilePage />} />
       </Route>
 

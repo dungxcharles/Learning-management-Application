@@ -1,0 +1,32 @@
+{
+  "classAId": 1,
+  "classBId": 2,
+  "users": {
+    "teacherAId": 1,
+    "s1Id": 2,
+    "s2Id": 3
+  },
+  "quizzes": {
+    "q1Upcoming": 1,
+    "q2Submitted": 2,
+    "q3PastDue": 3,
+    "q4Draft": 4,
+    "qbUpcoming": 5
+  },
+  "assignments": {
+    "a1Upcoming": 1,
+    "a2SubmittedUpcoming": 2,
+    "a3ReadyToGrade": 3,
+    "a4PastDueGraded": 4,
+    "a5Draft": 5,
+    "abUpcoming": 6
+  },
+  "documents": {
+    "txtId": 1,
+    "pdfId": 2,
+    "docxId": 3,
+    "errorProbeId": 4
+  },
+  "s2SubA3Id": 2,
+  "s1SubA4Id": 3
+}

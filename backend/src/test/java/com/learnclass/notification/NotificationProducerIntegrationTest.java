@@ -425,12 +425,15 @@ class NotificationProducerIntegrationTest {
 
         assertEquals("ASSIGNMENT_PUBLISHED", s1Items.get(3).get("type"));
 
-        // S2 only has ASSIGNMENT_PUBLISHED (0 grade events of S1); S3 & Teacher have 0
+        // S2 only has ASSIGNMENT_PUBLISHED (0 grade events of S1); S3 has 0;
+        // PB-05.01: Teacher receives exact 1 ASSIGNMENT_SUBMITTED from S1's first submit (0 from own publish/grading)
         List<Map<String, Object>> s2Items = listItems(s2Token);
         assertEquals(1, s2Items.size());
         assertEquals("ASSIGNMENT_PUBLISHED", s2Items.get(0).get("type"));
         assertEquals(0, listItems(s3Token).size());
-        assertEquals(0, listItems(teacherToken).size());
+        List<Map<String, Object>> teacherItems = listItems(teacherToken);
+        assertEquals(1, teacherItems.size());
+        assertEquals("ASSIGNMENT_SUBMITTED", teacherItems.get(0).get("type"));
     }
 
     @Test
@@ -466,7 +469,11 @@ class NotificationProducerIntegrationTest {
         assertEquals("Class A Open Assignment", s2Items.get(0).get("title"));
         assertEquals(1, s3Items.size());
         assertEquals("Class B Secret Doc", s3Items.get(0).get("title"));
-        assertEquals(0, listItems(teacherToken).size());
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, teacherId));
+        // PB-05.01: Student first submit notifies Teacher once (ASSIGNMENT_SUBMITTED); file replace creates 0 additional events;
+        // Teacher receives 0 self-notifications from Doc upload or Assignment publish.
+        List<Map<String, Object>> teacherItems = listItems(teacherToken);
+        assertEquals(1, teacherItems.size());
+        assertEquals("ASSIGNMENT_SUBMITTED", teacherItems.get(0).get("type"));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, teacherId));
     }
 }

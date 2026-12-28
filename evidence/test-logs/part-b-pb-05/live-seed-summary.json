@@ -1,0 +1,52 @@
+{
+  "classAId": 1,
+  "classEId": 2,
+  "asgA1Id": 1,
+  "docIds": [
+    1,
+    2,
+    3
+  ],
+  "users": {
+    "teacherAId": 1,
+    "teacherBId": 2,
+    "s1Id": 3,
+    "s2Id": 4
+  },
+  "teacherAInitialCount": 4,
+  "teacherAInitialTypes": [
+    {
+      "id": 10,
+      "type": "ASSIGNMENT_SUBMITTED",
+      "targetState": "AVAILABLE",
+      "title": "Lab 1 PB05"
+    },
+    {
+      "id": 5,
+      "type": "CLASS_MEMBER_JOINED",
+      "targetState": "AVAILABLE",
+      "title": "Student Two"
+    },
+    {
+      "id": 2,
+      "type": "CLASS_MEMBER_JOINED",
+      "targetState": "UNAVAILABLE",
+      "title": "Content unavailable"
+    },
+    {
+      "id": 1,
+      "type": "CLASS_MEMBER_JOINED",
+      "targetState": "AVAILABLE",
+      "title": "Student One"
+    }
+  ],
+  "teacherBIsolation": {
+    "listCount": 0,
+    "markReadStatus": 403,
+    "targetStatus": 403
+  },
+  "s1Doc1NotiId": 3,
+  "s1Doc1ReadAtT0": "2026-12-27T15:29:53.655155Z",
+  "s1UnreadBeforeBrowser": 3,
+  "s2UnreadBeforeBrowser": 2
+}

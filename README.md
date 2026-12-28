@@ -9,11 +9,11 @@ The platform is designed to connect Teachers and Students through a streamlined,
 The system is built around six primary functional modules:
 
 *   **Authentication & Access Control:** Role-based accounts for Teachers and Students. Includes secure sign-in, profile management, and strict access gating based on user roles.
-*   **Class Management:** Teachers can create classes and generate unique join codes. Students can join classes and view member rosters.
-*   **Document Hub:** Teachers can upload, edit, replace, and delete course materials (PDF, DOCX, TXT). Access is restricted strictly to enrolled class members.
-*   **Quiz Engine:** Automated quiz authoring with draft saving, time limits, deadlines, and question/option shuffling. Includes automatic grading and controlled result visibility.
-*   **Assignments:** Teachers can distribute assignments with instructions and attachments. Students can submit and replace files before strict deadline cut-offs.
-*   **Learning Progress & Grading:** Real-time dashboards tracking student submissions, quiz scores, and missing work. Teachers can manually grade assignments and provide feedback.
+*   **Class Management:** Teachers can create classes, generate unique join codes, and view/manage member rosters. Students can join classes using a join code (per `U-14`, students do not see other students' rosters).
+*   **Document Hub:** Teachers can upload (single or batch), edit, replace, and delete course materials (PDF, DOCX, TXT ≤ 10 MB). Access is restricted strictly to enrolled class members; `.txt` and `.pdf` support authenticated in-app preview.
+*   **Quiz Engine:** Automated quiz authoring with draft saving, time limit presets (1–180 min), deadlines (`GMT+7`), and question/option shuffling. Includes autosave, server-side auto-submit, and controlled result visibility (`QZ-10`).
+*   **Assignments:** Teachers can distribute assignments (`Save & Publish`) with instructions and optional PDF/DOCX attachments. Students can submit and atomically replace files before strict server-side deadline cut-offs.
+*   **Learning Progress, Grading & Notifications:** Real-time progress dashboards (`LP-01..04`, server-computed `BigDecimal` stats), direct assignment grading (`AS-07/08`), personal class hiding (`G08`), global overview hubs (`/home`, `/documents`, `/quizzes`, `/assignments`, `/results`), and transactional in-app notifications for both Students and Teachers (`Mark all as read`).
 
 ## 🛤️ Agile Roadmap & Sprints
 
@@ -59,18 +59,25 @@ docker compose up -d postgres
 docker compose ps        # chờ trạng thái "healthy" (container: learnclass-postgres)
 ```
 
-Áp dụng schema / nâng cấp DB theo đúng hiện trạng máy của bạn:
+Áp dụng schema / nâng cấp DB theo đúng hiện trạng máy của bạn (schema sản phẩm hiện tại gồm **15 bảng**):
 
-* **Trường hợp 1 — DB mới (chưa có bảng):** áp dụng `schema.sql` (đủ 14 bảng hiện hành, chạy lại được nhờ `IF NOT EXISTS`):
+* **Trường hợp 1 — DB mới (chưa có bảng):** áp dụng `schema.sql` (đủ **15 bảng** hiện hành, chạy lại được nhờ `IF NOT EXISTS`):
 
 ```bash
 docker exec -i learnclass-postgres psql -U learnclass -d learnclass < backend/src/main/resources/schema.sql
 ```
 
-* **Trường hợp 2 — DB dev cũ (chỉ có 11 bảng trước đợt STAB):** nâng cấp giữ nguyên dữ liệu hiện có trong 1 giao dịch duy nhất:
+* **Trường hợp 2 — DB dev cũ 11 bảng (trước đợt STAB):** nâng cấp tuần tự `V001` (11 → 14 bảng) rồi `V002` (14 → 15 bảng), mỗi tệp chạy trong 1 giao dịch nguyên tử, giữ nguyên dữ liệu hiện có:
 
 ```bash
 docker exec -i learnclass-postgres psql -U learnclass -d learnclass -v ON_ERROR_STOP=1 --single-transaction < backend/src/main/resources/db/migration/V001__stabilization_publish_notifications.sql
+docker exec -i learnclass-postgres psql -U learnclass -d learnclass -v ON_ERROR_STOP=1 --single-transaction < backend/src/main/resources/db/migration/V002__part_b_hide_and_notifications.sql
+```
+
+* **Trường hợp 3 — DB 14 bảng (đã áp `V001` sau đợt STAB):** nâng cấp lên **15 bảng** (`user_hidden_class` + mở rộng `CHECK` cho sự kiện Teacher trên `notification_event`) trong 1 giao dịch duy nhất:
+
+```bash
+docker exec -i learnclass-postgres psql -U learnclass -d learnclass -v ON_ERROR_STOP=1 --single-transaction < backend/src/main/resources/db/migration/V002__part_b_hide_and_notifications.sql
 ```
 
 * **Kích hoạt Notifications 1 lần (write-once cutoff):** mặc định `notification_state.activated_at` là `NULL` để không tạo thông báo bù cho dữ liệu cũ; chạy đúng 1 lần lệnh sau để bắt đầu sinh thông báo cho các sự kiện mới (sau khi bật, trigger DB không cho sửa hoặc xóa lại):
@@ -79,15 +86,17 @@ docker exec -i learnclass-postgres psql -U learnclass -d learnclass -v ON_ERROR_
 docker exec -i learnclass-postgres psql -U learnclass -d learnclass -c "UPDATE notification_state SET activated_at = clock_timestamp() WHERE id = 1 AND activated_at IS NULL;"
 ```
 
-Tạo database test tách biệt cho `mvn test` (chỉ cần 1 lần, không làm mất dữ liệu dev trong DB `learnclass`; `schema.sql` sẽ tự áp dụng khi chạy test):
+Tạo database test tách biệt cho `mvn verify` / `mvn test` (chỉ cần 1 lần, không làm mất dữ liệu dev trong DB `learnclass`; `schema.sql` 15 bảng sẽ tự áp dụng khi chạy test):
 
 ```bash
-docker exec -i learnclass-postgres psql -U learnclass -d postgres -c "CREATE DATABASE learnclass_test;"
+docker exec -i learnclass-postgres psql -U learnclass -d postgres -c "CREATE DATABASE learnclass_test TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C';"
 ```
 
 ### Bước 2 — Chạy Backend (terminal 1)
 
-*(Sau khi pull code mới hoặc nâng cấp DB, hãy khởi động lại Backend để đảm bảo chạy đúng bản mới nhất.)*
+*(Sau khi pull code mới hoặc nâng cấp DB, hãy khởi động lại Backend để đảm bảo chạy đúng bản mới nhất. Hibernate mặc định chạy `ddl-auto=validate` kiểm khớp 15 bảng.)*
+
+* **Lưu ý bảo mật `JWT_SECRET`:** Khi không đặt biến môi trường `JWT_SECRET`, Backend tự sinh một khóa ký 256-bit ngẫu nhiên trong bộ nhớ (`SecureRandom`) cho phiên JVM hiện tại (không dùng khóa cứng mặc định; mọi phiên đăng nhập cũ sẽ hết hiệu lực sau khi khởi động lại Backend). Khi cần giữ phiên đăng nhập qua lần khởi động lại hoặc triển khai thực tế, hãy đặt biến môi trường `JWT_SECRET` tối thiểu **32 byte** (ví dụ `export JWT_SECRET="$(openssl rand -hex 32)"`) trước khi chạy Backend.
 
 ```bash
 cd backend
@@ -106,18 +115,31 @@ npm run dev
 
 Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — Vite tự động proxy `/api` sang backend ở port 8080.
 
-### Đăng nhập thử
+### Đăng nhập & Dữ liệu mẫu Demo
 
-Tài khoản demo có sẵn trong DB dev hiện tại:
+* **Tự tạo tài khoản mới trên DB sạch:** mở trang **Register** (`/register`) để đăng ký tối thiểu 1 tài khoản **Teacher** và 2 tài khoản **Student** (chi tiết kịch bản 8 bước Demo & hướng dẫn tạo dữ liệu mẫu xem tại [docs/handover/demo-seed.md](docs/handover/demo-seed.md) và [docs/tests/e2e-demo.md](docs/tests/e2e-demo.md)).
+* Chi tiết riêng về frontend xem tại [frontend/README.md](frontend/README.md).
 
-* **Giáo viên (Teacher):** `demo_teacher` / `demo123`
-* **Sinh viên (Student):** `demo_student` / `demo123`
+### Kiểm thử & Build tiêu chuẩn
 
-Nếu dùng DB mới (chưa có tài khoản demo), tự đăng ký tại trang **Đăng ký** (`/register`) — tạo 1 tài khoản Teacher và 1 tài khoản Student để thử đủ 2 vai trò.
+```bash
+# Backend: toàn bộ 378 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
+cd backend && mvn -B clean verify
 
-* **Bảng điều khiển kiểm thử trạng thái & lỗi:** [http://localhost:5173/demo-states](http://localhost:5173/demo-states)
+# Frontend: toàn bộ 158 unit tests (Node built-in runner) và đóng gói production build
+cd frontend && npm run test:all && npm run build
+```
 
-Chi tiết riêng về frontend xem tại [frontend/README.md](frontend/README.md).
+## 📋 Danh mục bàn giao tuần 16 (`Spec.md §13.3`)
+
+| # | Hạng mục bàn giao (`Spec.md §13.3`) | Đường dẫn trong repo |
+|---|---|---|
+| 1 | Ứng dụng Web LearnClass hoàn chỉnh phục vụ Demo §12.7 | [backend/](backend/) · [frontend/](frontend/) |
+| 2 | Mã nguồn Backend, Frontend và `docker-compose.yml` | [docker-compose.yml](docker-compose.yml) · [backend/pom.xml](backend/pom.xml) · [frontend/package.json](frontend/package.json) |
+| 3 | Đặc tả yêu cầu sản phẩm (MVP + STAB + Phần B) | [Spec.md](Spec.md) · [docs/stabilization/spec.md](docs/stabilization/spec.md) · [docs/part-b/spec.md](docs/part-b/spec.md) |
+| 4 | Tài liệu Thiết kế hệ thống (ERD, REST API, UI Spec, Mockups) | [docs/erd.md](docs/erd.md) · [docs/api.md](docs/api.md) · [docs/ui-spec.md](docs/ui-spec.md) · [docs/mockups/README.md](docs/mockups/README.md) |
+| 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & bằng chứng nghiệm thu | [docs/tests/README.md](docs/tests/README.md) · [docs/tests/e2e-demo.md](docs/tests/e2e-demo.md) · [docs/handover/demo-seed.md](docs/handover/demo-seed.md) · [evidence/sprint-3.md](evidence/sprint-3.md) |
+| 6 | Hướng dẫn cài đặt/chạy & Báo cáo tổng kết dự án | [README.md](README.md) · [frontend/README.md](frontend/README.md) · [docs/handover/final-report.md](docs/handover/final-report.md) |
 
 ---
 

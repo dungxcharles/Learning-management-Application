@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { classService } from '../../services/classService.js'
+import { CLASS_ERROR_ACTIONS, mapClassActionError } from '../../services/classVisibility.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -34,7 +35,10 @@ export default function MembersTab({ classId }) {
       const data = await classService.getMembers(classId)
       setMembers(data)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load members.' })
+      showToast({
+        type: 'error',
+        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_MEMBERS),
+      })
     } finally {
       setLoading(false)
     }
@@ -54,7 +58,10 @@ export default function MembersTab({ classId }) {
       setRemoveTarget(null)
       loadMembers()
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot remove student.' })
+      showToast({
+        type: 'error',
+        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.REMOVE_MEMBER),
+      })
       setRemoveTarget(null)
       loadMembers()
     } finally {

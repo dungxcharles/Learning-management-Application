@@ -3,8 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { authService } from '../services/authService.js'
 import { notificationService } from '../services/notificationService.js'
 import {
+  applyMarkAllReadResult,
   applyMarkReadResult,
   buildNotificationAriaLabel,
+  executeMarkAllReadFlow,
   executeNotificationOpenFlow,
   isAbortError,
   mapNotificationActionError,
@@ -47,11 +49,13 @@ export default function NotificationsPage() {
   const [loadingMore, setLoadingMore] = useState(false)
   const [loadMoreError, setLoadMoreError] = useState(null)
   const [openingId, setOpeningId] = useState(null)
+  const [markingAll, setMarkingAll] = useState(false)
   const [actionFeedback, setActionFeedback] = useState(null)
 
   const generationRef = useRef(0)
   const loadMoreControllerRef = useRef(null)
   const actionControllerRef = useRef(null)
+  const markAllControllerRef = useRef(null)
 
   useEffect(() => authService.subscribe(setUser), [])
 
@@ -67,10 +71,15 @@ export default function NotificationsPage() {
       actionControllerRef.current.abort()
       actionControllerRef.current = null
     }
+    if (markAllControllerRef.current) {
+      markAllControllerRef.current.abort()
+      markAllControllerRef.current = null
+    }
 
     setLoadingMore(false)
     setLoadMoreError(null)
     setOpeningId(null)
+    setMarkingAll(false)
     setActionFeedback(null)
     setState({ scope, loading: true, error: null, data: null })
 
@@ -110,6 +119,10 @@ export default function NotificationsPage() {
         actionControllerRef.current.abort()
         actionControllerRef.current = null
       }
+      if (markAllControllerRef.current) {
+        markAllControllerRef.current.abort()
+        markAllControllerRef.current = null
+      }
     }
   }, [scope, retryTick])
 
@@ -122,7 +135,7 @@ export default function NotificationsPage() {
   const visibleFeedback = actionFeedback?.scope === scope ? actionFeedback : null
 
   const handleOpenNotification = async (item) => {
-    if (openingId !== null) return
+    if (openingId !== null || markingAll) return
 
     if (actionControllerRef.current) {
       actionControllerRef.current.abort()
@@ -210,6 +223,64 @@ export default function NotificationsPage() {
     }
   }
 
+  const handleMarkAllRead = async () => {
+    if (markingAll || openingId !== null || unreadCount <= 0) return
+
+    if (markAllControllerRef.current) {
+      markAllControllerRef.current.abort()
+    }
+    const controller = new AbortController()
+    markAllControllerRef.current = controller
+    const version = generationRef.current
+    const isStale = () =>
+      controller.signal.aborted ||
+      version !== generationRef.current ||
+      getCurrentScope() !== scope
+
+    setMarkingAll(true)
+    setActionFeedback(null)
+
+    try {
+      const outcome = await executeMarkAllReadFlow({
+        unreadCount,
+        markAllAsRead: () => notificationService.markAllAsRead({ signal: controller.signal }),
+        isStale,
+      })
+
+      if (isStale() || outcome.status === 'STALE' || outcome.status === 'NOOP') {
+        return
+      }
+
+      if (outcome.status === 'SUCCESS') {
+        setState((prev) => {
+          if (!prev || prev.scope !== scope || !prev.data) return prev
+          return {
+            ...prev,
+            data: applyMarkAllReadResult(prev.data, outcome.result),
+          }
+        })
+        return
+      }
+
+      if (outcome.status === 'ERROR') {
+        setActionFeedback({
+          scope,
+          tone: 'error',
+          message: outcome.error.message,
+          retryItem: null,
+          retryMarkAll: outcome.error.retryable,
+        })
+      }
+    } finally {
+      if (markAllControllerRef.current === controller) {
+        markAllControllerRef.current = null
+      }
+      if (!isStale()) {
+        setMarkingAll(false)
+      }
+    }
+  }
+
   const handleLoadMore = async () => {
     if (!nextCursor || loadingMore) return
     const controller = new AbortController()
@@ -261,13 +332,24 @@ export default function NotificationsPage() {
   }
 
   const headerActions =
-    !isLoading && !current?.error && data && user?.role === 'STUDENT' ? (
-      <span
-        className={`notifications-unread-pill ${unreadCount > 0 ? 'notifications-unread-pill--active' : ''}`}
-        aria-live="polite"
-      >
-        {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
-      </span>
+    !isLoading && !current?.error && data ? (
+      <div className="notifications-header-actions">
+        <span
+          className={`notifications-unread-pill ${unreadCount > 0 ? 'notifications-unread-pill--active' : ''}`}
+          aria-live="polite"
+        >
+          {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
+        </span>
+        <button
+          type="button"
+          className="btn btn-secondary notifications-mark-all-btn"
+          disabled={markingAll || openingId !== null || unreadCount === 0}
+          aria-busy={markingAll || undefined}
+          onClick={handleMarkAllRead}
+        >
+          {markingAll ? 'Marking all...' : 'Mark all as read'}
+        </button>
+      </div>
     ) : null
 
   return (
@@ -276,7 +358,7 @@ export default function NotificationsPage() {
         title="Notifications"
         subtitle={
           user?.role === 'TEACHER'
-            ? 'Your notification inbox.'
+            ? 'New class members and first assignment submissions across your classes.'
             : 'Updates from your enrolled classes and graded assignments.'
         }
         actions={headerActions}
@@ -293,8 +375,18 @@ export default function NotificationsPage() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                disabled={openingId !== null}
+                disabled={openingId !== null || markingAll}
                 onClick={() => handleOpenNotification(visibleFeedback.retryItem)}
+              >
+                Retry
+              </button>
+            )}
+            {visibleFeedback.retryMarkAll && (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={markingAll || openingId !== null || unreadCount === 0}
+                onClick={handleMarkAllRead}
               >
                 Retry
               </button>
@@ -355,7 +447,7 @@ export default function NotificationsPage() {
                     className={`notification-card notification-card-button ${item.read ? '' : 'notification-card--unread'} ${item.unavailable ? 'notification-card--unavailable' : ''}`}
                     aria-label={buildNotificationAriaLabel(item)}
                     aria-busy={isOpening || undefined}
-                    disabled={openingId !== null}
+                    disabled={openingId !== null || markingAll}
                     onClick={() => handleOpenNotification(item)}
                   >
                     <span className="notification-leading">

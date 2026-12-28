@@ -19,15 +19,24 @@ public record ClassListItemResponse(
         String description,
         String joinCode,
         Instant createdAt,
-        Instant joinedAt
+        Instant joinedAt,
+        boolean hidden
 ) {
     public static ClassListItemResponse forOwner(Clazz c) {
+        return forOwner(c, false);
+    }
+
+    public static ClassListItemResponse forOwner(Clazz c, boolean hidden) {
         return new ClassListItemResponse(
-                c.getId(), c.getName(), c.getDescription(), c.getJoinCode(), c.getCreatedAt(), null);
+                c.getId(), c.getName(), c.getDescription(), c.getJoinCode(), c.getCreatedAt(), null, hidden);
     }
 
     public static ClassListItemResponse forMember(Clazz c, ClassMember m) {
+        return forMember(c, m, false);
+    }
+
+    public static ClassListItemResponse forMember(Clazz c, ClassMember m, boolean hidden) {
         return new ClassListItemResponse(
-                c.getId(), c.getName(), c.getDescription(), null, c.getCreatedAt(), m.getJoinedAt());
+                c.getId(), c.getName(), c.getDescription(), null, c.getCreatedAt(), m.getJoinedAt(), hidden);
     }
 }

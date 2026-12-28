@@ -1,0 +1,140 @@
+{
+  "phase": "Phase 2 \u2014 10 MB File Transfer (Download & Upload)",
+  "fileSizeBytes": 10400000,
+  "uploadFixtureSha256": "f73e4ff6b6abcd07bdb519f610d39b24ae0e95bc79fb115f7f3250ea972bce2d",
+  "thresholdP95Ms": 5000,
+  "download": {
+    "singleBaseline3": {
+      "count": 3,
+      "successCount": 3,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 3
+      },
+      "minMs": 14.88,
+      "meanMs": 15.77,
+      "p50Ms": 15.48,
+      "p95Ms": 16.94,
+      "p99Ms": 16.94,
+      "maxMs": 16.94
+    },
+    "concurrent10": {
+      "count": 10,
+      "successCount": 10,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 10
+      },
+      "minMs": 31.58,
+      "meanMs": 62.89,
+      "p50Ms": 72.02,
+      "p95Ms": 80.35,
+      "p99Ms": 80.35,
+      "maxMs": 80.35,
+      "wallSeconds": 0.089,
+      "rps": 112.08
+    },
+    "combined13": {
+      "count": 13,
+      "successCount": 13,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "200": 13
+      },
+      "minMs": 14.88,
+      "meanMs": 52.02,
+      "p50Ms": 54.75,
+      "p95Ms": 80.35,
+      "p99Ms": 80.35,
+      "maxMs": 80.35
+    },
+    "allSha256Matched": true,
+    "nfr10Pass": true
+  },
+  "upload": {
+    "singleBaseline3": {
+      "count": 3,
+      "successCount": 3,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "201": 3
+      },
+      "minMs": 40.7,
+      "meanMs": 42.41,
+      "p50Ms": 42.89,
+      "p95Ms": 43.65,
+      "p99Ms": 43.65,
+      "maxMs": 43.65
+    },
+    "concurrent10": {
+      "count": 10,
+      "successCount": 10,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "201": 10
+      },
+      "minMs": 51.1,
+      "meanMs": 71.86,
+      "p50Ms": 71.24,
+      "p95Ms": 89.58,
+      "p99Ms": 89.58,
+      "maxMs": 89.58,
+      "wallSeconds": 0.096,
+      "rps": 103.93
+    },
+    "combined13": {
+      "count": 13,
+      "successCount": 13,
+      "errors": {
+        "total": 0,
+        "http4xxUnexpected": 0,
+        "http5xx": 0,
+        "connectionOrTimeout": 0
+      },
+      "statusCounts": {
+        "201": 13
+      },
+      "minMs": 40.7,
+      "meanMs": 65.06,
+      "p50Ms": 63.64,
+      "p95Ms": 89.58,
+      "p99Ms": 89.58,
+      "maxMs": 89.58
+    },
+    "allResponsesVerified": true,
+    "nfr10Pass": true
+  },
+  "diskVerification": {
+    "storageDir": "/tmp/learnclass_qa02_storage",
+    "totalFilesOnDisk": 17,
+    "exact10MbFilesOnDisk": 15,
+    "expected10MbFilesOnDisk": 15,
+    "diskVerificationPass": true
+  },
+  "nfr10Pass": true
+}

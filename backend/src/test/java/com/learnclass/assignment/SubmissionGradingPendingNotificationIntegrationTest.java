@@ -197,7 +197,7 @@ class SubmissionGradingPendingNotificationIntegrationTest {
                 Map.class);
         assertEquals(HttpStatus.OK, grade2.getStatusCode());
 
-        var types = jdbc.queryForList("SELECT type FROM notification_event ORDER BY id ASC", String.class);
+        var types = jdbc.queryForList("SELECT type FROM notification_event ORDER BY source_version ASC", String.class);
         assertEquals(java.util.List.of("ASSIGNMENT_GRADED", "ASSIGNMENT_GRADE_UPDATED"), types);
         assertEquals(2, jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, studentId));
     }

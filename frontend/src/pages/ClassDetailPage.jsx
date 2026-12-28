@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
+import { CLASS_ERROR_ACTIONS, mapClassActionError } from '../services/classVisibility.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
@@ -60,7 +61,10 @@ export default function ClassDetailPage() {
       } else if (err.status === 404) {
         navigate('/404', { replace: true })
       } else {
-        showToast({ type: 'error', message: err.message || 'Failed to load class.' })
+        showToast({
+          type: 'error',
+          message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS),
+        })
       }
     } finally {
       setLoading(false)
@@ -91,7 +95,10 @@ export default function ClassDetailPage() {
       setShowEditModal(false)
       showToast({ type: 'success', message: 'Class updated successfully.' })
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to update class.' })
+      showToast({
+        type: 'error',
+        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.UPDATE_CLASS),
+      })
     } finally {
       setEditLoading(false)
     }
@@ -105,7 +112,10 @@ export default function ClassDetailPage() {
       setShowDeleteModal(false)
       navigate('/classes')
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Cannot delete class with existing data.' })
+      showToast({
+        type: 'error',
+        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.DELETE_CLASS),
+      })
       setShowDeleteModal(false)
     } finally {
       setDeleteLoading(false)
@@ -120,7 +130,10 @@ export default function ClassDetailPage() {
       setShowLeaveModal(false)
       navigate('/classes')
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to leave class.' })
+      showToast({
+        type: 'error',
+        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LEAVE_CLASS),
+      })
       setShowLeaveModal(false)
     } finally {
       setLeaveLoading(false)
@@ -166,7 +179,7 @@ export default function ClassDetailPage() {
         backTo="/classes"
         actions={
           isTeacher ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>
               {cls.code && (
                 <div
                   style={{
@@ -267,7 +280,7 @@ export default function ClassDetailPage() {
             <form onSubmit={handleEditSubmit}>
               <div className="form-group">
                 <label htmlFor="edit-name" className="form-label">
-                  {STRINGS.classes.nameLabel} *
+                  {STRINGS.classes.classNameLabel} *
                 </label>
                 <input
                   id="edit-name"
@@ -282,7 +295,7 @@ export default function ClassDetailPage() {
 
               <div className="form-group">
                 <label htmlFor="edit-desc" className="form-label">
-                  {STRINGS.classes.descLabel}
+                  {STRINGS.classes.descriptionLabel}
                 </label>
                 <textarea
                   id="edit-desc"
@@ -319,8 +332,8 @@ export default function ClassDetailPage() {
       {/* Delete Class Confirmation (Teacher) */}
       <ConfirmModal
         open={showDeleteModal}
-        title={STRINGS.classes.deleteModalTitle}
-        message={STRINGS.classes.deleteModalMsg}
+        title={STRINGS.classes.deleteClassConfirmTitle}
+        message={STRINGS.classes.deleteClassConfirmMsg}
         confirmLabel={STRINGS.common.delete}
         cancelLabel={STRINGS.common.cancel}
         danger
@@ -332,8 +345,8 @@ export default function ClassDetailPage() {
       {/* Leave Class Confirmation (Student) */}
       <ConfirmModal
         open={showLeaveModal}
-        title={STRINGS.classes.leaveModalTitle}
-        message={STRINGS.classes.leaveModalMsg}
+        title={STRINGS.classes.leaveClassConfirmTitle}
+        message={STRINGS.classes.leaveClassConfirmMsg}
         confirmLabel="Leave"
         cancelLabel={STRINGS.common.cancel}
         danger

@@ -1,90 +1,122 @@
-import { useState, useEffect } from 'react'
-import { useNavigate, Link } from 'react-router-dom'
+import { useState, useEffect, useRef } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import Loading from '../components/Loading.jsx'
 import EmptyState from '../components/EmptyState.jsx'
-import { legacyOverviewService as overviewService } from '../services/legacyOverviewService.js'
 import { authService } from '../services/authService.js'
+import { overviewService } from '../services/overviewService.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
 import { getScoreTone, scoreToneVars } from '../utils/scoreTone.js'
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { STRINGS } from '../constants/strings.js'
-
-function formatDate(isoStr) {
-  if (!isoStr) return '—'
-  return new Date(isoStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  })
-}
+import '../styles/globalResources.css'
 
 /**
- * ResultsPage — FE-PL-09, FE-D-12
- * Global results overview across user classes with class filter dropdown:
- * Student: all submitted quizzes + submitted/graded assignments with score tones.
- * Teacher: published quizzes + assignments with completed ratio and class average.
+ * ResultsPage — PB-01.04 (B10)
+ * Global results overview across authorized user classes with class filter:
+ * - Student: submitted quizzes + submitted/graded assignments (GMT+7, 0.00 distinct from Awaiting grade).
+ * - Teacher: published quizzes & assignments reading completed/eligible/average directly from LP-01..04 server stats.
  */
 export default function ResultsPage() {
-  const navigate = useNavigate()
-  const currentUser = authService.getCurrentUser()
-  const isTeacher = currentUser?.role === 'TEACHER'
+  useDocumentTitle(STRINGS.overview?.results?.title || 'Results')
+  const [params, setParams] = useSearchParams()
+  const selected = params.get('classId') || ''
 
-  const [classes, setClasses] = useState([])
-  const [selectedClassId, setSelectedClassId] = useState('')
-  const [results, setResults] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(null)
-  const [retryCounter, setRetryCounter] = useState(0)
+  const [user, setUser] = useState(authService.getCurrentUser)
+  const isTeacher = user?.role === 'TEACHER'
+  const scope = `${user?.id}:${user?.role}:${localStorage.getItem('jwt') || ''}`
+  const scopeNow = () => {
+    const current = authService.getCurrentUser()
+    return `${current?.id}:${current?.role}:${localStorage.getItem('jwt') || ''}`
+  }
 
-  // Load user classes once
+  const [classesState, setClassesState] = useState(null)
+  const [result, setResult] = useState(null)
+  const [retry, setRetry] = useState(0)
+  const [classRetry, setClassRetry] = useState(0)
+  const [accessNotice, setAccessNotice] = useState(null)
+
+  const deniedClasses = useRef(null)
+  const generation = useRef(0)
+  const previous = useRef(null)
+  const key = `${scope}:results:${selected}`
+
+  useEffect(() => authService.subscribe(setUser), [])
+
   useEffect(() => {
-    let cancelled = false
-    const loadClasses = async () => {
-      try {
-        const clsList = await overviewService.getUserClasses()
-        if (!cancelled) {
-          setClasses(clsList)
-        }
-      } catch (err) {
-        // Handled silently
-      }
-    }
-    loadClasses()
-    return () => {
-      cancelled = true
-    }
-  }, [])
+    const controller = new AbortController()
+    setClassesState(null)
+    setResult(null)
+    previous.current = null
+    const denied = deniedClasses.current?.scope === scope ? deniedClasses.current.ids : []
+    setAccessNotice((notice) => (notice?.scope === scope ? notice : null))
 
-  // Load results
-  useEffect(() => {
-    let cancelled = false
-    const loadData = async () => {
-      try {
-        setLoading(true)
-        setLoadError(null)
-        const data = await overviewService.getResults({
-          classId: selectedClassId || undefined,
-        })
-        if (!cancelled) {
-          setResults(data)
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setLoadError(err.message || 'Failed to load results.')
-        }
-      } finally {
-        if (!cancelled) {
-          setLoading(false)
-        }
+    overviewService.getUserClasses({ signal: controller.signal }).then((classes) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        const list = Array.isArray(classes) ? classes.filter((cls) => !denied.includes(cls.id)) : []
+        setClassesState({ scope, classes: list })
+        deniedClasses.current = null
       }
+    }).catch((error) => {
+      if (!controller.signal.aborted && scopeNow() === scope) {
+        setClassesState({ scope, error })
+      }
+    })
+
+    return () => controller.abort()
+  }, [scope, classRetry])
+
+  useEffect(() => {
+    if (classesState?.scope !== scope || !classesState.classes) return
+    const controller = new AbortController()
+    const version = ++generation.current
+    const targetClasses = selected
+      ? classesState.classes.filter((cls) => String(cls.id) === selected)
+      : classesState.classes
+
+    if (selected && targetClasses.length === 0) {
+      setResult({ key, error: 'This class is no longer available.', items: [], failures: [] })
+      return () => controller.abort()
     }
-    loadData()
-    return () => {
-      cancelled = true
-    }
-  }, [selectedClassId, retryCounter])
+
+    const oldState = previous.current?.key === key ? previous.current.data : null
+    setResult(null)
+
+    const loader = isTeacher
+      ? overviewService.getTeacherResults(targetClasses, { signal: controller.signal, previous: oldState })
+      : overviewService.getStudentResults(targetClasses, { signal: controller.signal, previous: oldState })
+
+    loader.then((data) => {
+      if (controller.signal.aborted || version !== generation.current || scopeNow() !== scope) return
+      if (data.forbiddenClassIds?.length) {
+        deniedClasses.current = { scope, ids: data.forbiddenClassIds }
+        previous.current = null
+        setResult(null)
+        setClassesState(null)
+        setAccessNotice({ scope, message: 'Your class access has changed.' })
+        if (data.forbiddenClassIds.some((id) => String(id) === selected)) setParams({}, { replace: true })
+        setClassRetry((n) => n + 1)
+        return
+      }
+      previous.current = { key, data }
+      setResult({ key, items: data.items, failures: data.failures })
+    }).catch(() => {
+      if (!controller.signal.aborted && version === generation.current && scopeNow() === scope) {
+        setResult({ key, error: 'Unable to load results.', items: [], failures: [] })
+      }
+    })
+
+    return () => controller.abort()
+  }, [classesState, scope, isTeacher, selected, retry, key, setParams])
+
+  const current = result?.key === key ? result : null
+  const classes = classesState?.scope === scope ? classesState.classes || [] : []
+  const classError = classesState?.scope === scope ? classesState.error : null
+  const items = current?.items || []
+  const failures = current?.failures || []
+  const loading = !classError && !current
+  const hasError = Boolean(classError || current?.error || failures.length > 0)
 
   const classFilterSelect = (
     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
@@ -94,14 +126,15 @@ export default function ResultsPage() {
       <select
         id="overview-results-class-filter"
         className="form-input"
-        value={selectedClassId}
-        onChange={(e) => setSelectedClassId(e.target.value)}
+        value={selected}
+        disabled={!classesState?.classes}
+        onChange={(event) => setParams(event.target.value ? { classId: event.target.value } : {})}
         style={{ minWidth: '180px', height: 'var(--control-height)' }}
       >
         <option value="">{STRINGS.overview?.results?.allClasses || 'All classes'}</option>
-        {classes.map((c) => (
-          <option key={c.id} value={c.id}>
-            {c.name}
+        {classes.map((cls) => (
+          <option key={cls.id} value={cls.id}>
+            {cls.name}
           </option>
         ))}
       </select>
@@ -120,27 +153,48 @@ export default function ResultsPage() {
         actions={classFilterSelect}
       />
 
-      {loading ? (
-        <div style={{ textAlign: 'center', padding: '60px 0' }}>
+      {accessNotice?.scope === scope && <p role="status">{accessNotice.message}</p>}
+
+      {loading && (
+        <div role="status" style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common?.loading || 'Loading...'} />
         </div>
-      ) : loadError ? (
-        <div className="content-card" style={{ textAlign: 'center', padding: '40px var(--space-6)' }}>
-          <p style={{ color: 'var(--color-danger)', marginBottom: 'var(--space-4)', fontSize: '14px', fontWeight: 600 }}>
-            {loadError}
+      )}
+
+      {hasError && (
+        <div role="alert" className="global-message">
+          <p>
+            {items.length > 0
+              ? 'Partial results. Some items could not be loaded.'
+              : current?.error || 'Unable to load results.'}
           </p>
+          {failures.length > 0 && (
+            <ul aria-label="Items that could not be loaded">
+              {failures.map((failure) => (
+                <li key={failure.key}>{failure.label}</li>
+              ))}
+            </ul>
+          )}
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={() => setRetryCounter((c) => c + 1)}
+            onClick={() => (classError ? setClassRetry((n) => n + 1) : setRetry((n) => n + 1))}
           >
             Retry
           </button>
         </div>
-      ) : results.length === 0 ? (
+      )}
+
+      {!loading && !hasError && items.length === 0 && (
         <EmptyState
           variant="hero"
-          message={STRINGS.overview?.results?.noResults || 'No results recorded yet.'}
+          message={
+            classes.length === 0
+              ? 'You have no classes yet.'
+              : selected
+                ? 'No results recorded for this class yet.'
+                : STRINGS.overview?.results?.noResults || 'No results recorded yet.'
+          }
           slot="empty-progress"
           action={
             <Link to="/classes" className="btn btn-secondary">
@@ -148,131 +202,95 @@ export default function ResultsPage() {
             </Link>
           }
         />
-      ) : isTeacher ? (
-        /* Teacher Results View */
-        <div className="table-card">
-          <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
+      )}
+
+      {items.length > 0 && isTeacher && (
+        <div className="table-card global-table-scroll">
+          <table className="data-table global-table">
             <thead>
               <tr>
-                <th style={{ textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.teacherColumns?.title || 'Title'}
-                </th>
-                <th style={{ width: '120px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.teacherColumns?.type || 'Type'}
-                </th>
-                <th style={{ width: '160px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.teacherColumns?.class || 'Class'}
-                </th>
-                <th style={{ width: '140px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.teacherColumns?.completed || 'Completed'}
-                </th>
-                <th style={{ width: '120px', textAlign: 'right' }}>
+                <th>{STRINGS.overview?.results?.teacherColumns?.title || 'Title'}</th>
+                <th>{STRINGS.overview?.results?.teacherColumns?.type || 'Type'}</th>
+                <th>{STRINGS.overview?.results?.teacherColumns?.class || 'Class'}</th>
+                <th>{STRINGS.overview?.results?.teacherColumns?.completed || 'Completed'}</th>
+                <th className="global-align-right">
                   {STRINGS.overview?.results?.teacherColumns?.average || 'Average'}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {results.map((item) => (
-                <tr
-                  key={`${item.type}-${item.id}`}
-                  onClick={() => navigate(item.targetPath)}
-                  style={{ cursor: 'pointer', transition: 'background-color var(--dur-fast)' }}
-                >
-                  <td>
-                    <div
-                      style={{
-                        fontWeight: 600,
-                        fontSize: '14px',
-                        color: 'var(--color-text)',
-                        overflow: 'hidden',
-                        textOverflow: 'ellipsis',
-                        whiteSpace: 'nowrap',
-                      }}
-                    >
-                      {item.title}
-                    </div>
-                  </td>
-                  <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                    {item.type}
-                  </td>
-                  <td style={{ color: 'var(--color-text-muted)', fontSize: '13px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {item.className}
-                  </td>
-                  <td style={{ color: 'var(--color-text)', fontSize: '13px', fontWeight: 500 }}>
-                    {item.completed} / {item.toComplete}
-                  </td>
-                  <td style={{ textAlign: 'right', fontWeight: 600, fontSize: '14px', color: 'var(--color-text)' }}>
-                    {item.average}
-                  </td>
-                </tr>
-              ))}
+              {items.map((item) => {
+                const toneStyle = item.numericAverage !== null
+                  ? scoreToneVars(getScoreTone(item.numericAverage))
+                  : { color: 'var(--color-text-muted)' }
+                return (
+                  <tr key={item.key}>
+                    <td>
+                      <Link
+                        to={item.targetPath}
+                        className="global-doc-title-link"
+                        aria-label={`Open progress for ${item.title} in ${item.className}`}
+                      >
+                        {item.title}
+                      </Link>
+                    </td>
+                    <td className="global-nowrap">{item.type}</td>
+                    <td>{item.className}</td>
+                    <td className="global-nowrap">
+                      {item.completed} / {item.eligible}
+                    </td>
+                    <td className="global-align-right global-nowrap">
+                      <span className="global-results-score" style={toneStyle}>
+                        {item.average}
+                      </span>
+                    </td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </div>
-      ) : (
-        /* Student Results View */
-        <div className="table-card">
-          <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
+      )}
+
+      {items.length > 0 && !isTeacher && (
+        <div className="table-card global-table-scroll">
+          <table className="data-table global-table">
             <thead>
               <tr>
-                <th style={{ textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.studentColumns?.title || 'Title'}
-                </th>
-                <th style={{ width: '120px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.studentColumns?.type || 'Type'}
-                </th>
-                <th style={{ width: '160px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.studentColumns?.class || 'Class'}
-                </th>
-                <th style={{ width: '180px', textAlign: 'left' }}>
-                  {STRINGS.overview?.results?.studentColumns?.submittedAt || 'Submitted at'}
-                </th>
-                <th style={{ width: '140px', textAlign: 'right' }}>
+                <th>{STRINGS.overview?.results?.studentColumns?.title || 'Title'}</th>
+                <th>{STRINGS.overview?.results?.studentColumns?.type || 'Type'}</th>
+                <th>{STRINGS.overview?.results?.studentColumns?.class || 'Class'}</th>
+                <th>Submitted at (GMT+7)</th>
+                <th className="global-align-right">
                   {STRINGS.overview?.results?.studentColumns?.score || 'Score'}
                 </th>
               </tr>
             </thead>
             <tbody>
-              {results.map((item) => {
+              {items.map((item) => {
                 const tone = item.isAwaitingGrade ? 'neutral' : getScoreTone(item.numericScore)
                 const toneStyle = scoreToneVars(tone)
-
                 return (
-                  <tr
-                    key={item.id}
-                    onClick={() => navigate(item.targetPath)}
-                    style={{ cursor: 'pointer', transition: 'background-color var(--dur-fast)' }}
-                  >
+                  <tr key={item.key}>
                     <td>
-                      <div
-                        style={{
-                          fontWeight: 600,
-                          fontSize: '14px',
-                          color: 'var(--color-text)',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          whiteSpace: 'nowrap',
-                        }}
+                      <Link
+                        to={item.targetPath}
+                        className="global-doc-title-link"
+                        aria-label={`Open ${item.title} in ${item.className}`}
                       >
                         {item.title}
-                      </div>
+                      </Link>
                     </td>
-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                      {item.type}
-                    </td>
-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {item.className}
-                    </td>
-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                      {formatDate(item.submittedAt)}
-                    </td>
-                    <td style={{ textAlign: 'right', fontWeight: 600, fontSize: '14px' }}>
+                    <td className="global-nowrap">{item.type}</td>
+                    <td>{item.className}</td>
+                    <td className="global-nowrap">{formatDateTimeGmt7(item.submittedAt)}</td>
+                    <td className="global-align-right global-nowrap">
                       {item.isAwaitingGrade ? (
-                        <span style={{ color: 'var(--color-text-muted)', fontWeight: 500, fontStyle: 'italic', fontSize: '13px' }}>
+                        <span className="global-results-awaiting">
                           {STRINGS.overview?.results?.awaitingGrade || 'Awaiting grade'}
                         </span>
                       ) : (
-                        <span style={toneStyle}>
+                        <span className="global-results-score" style={toneStyle}>
                           {item.score}
                         </span>
                       )}

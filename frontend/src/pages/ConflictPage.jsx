@@ -43,9 +43,11 @@ export default function ConflictPage() {
         <Link to="/classes" className="btn btn-primary">
           {STRINGS.system.page409.action}
         </Link>
-        <Link to="/demo-states" className="btn btn-secondary">
-          Back to Demo States
-        </Link>
+        {import.meta.env.DEV && (
+          <Link to="/demo-states" className="btn btn-secondary">
+            Back to Demo States
+          </Link>
+        )}
       </div>
     </div>
   )

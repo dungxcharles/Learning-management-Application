@@ -1,0 +1,17 @@
+npm notice run learnclass-frontend@0.1.0 test:progress
+npm notice run node --test test/assignmentProgress.test.js test/quizProgress.test.js
+✔ LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats directly without JS recomputation (0.983001ms)
+✔ TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash (0.400615ms)
+✔ TC-LP-03-02 reflects server completion counts before and after in-flight PROCESSING commits (0.1294ms)
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries (0.515157ms)
+✔ LP-01/03/04 displays server states, reads server stats directly, and keeps 0.00 distinct from null (1.467469ms)
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector (0.400825ms)
+✔ LP-02/03/04 routes Assignment progress through the unified endpoint, reads server stats, and propagates auth errors (0.406406ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.376992

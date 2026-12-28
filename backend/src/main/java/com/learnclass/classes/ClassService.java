@@ -10,6 +10,7 @@ import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.DbClock;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
@@ -27,6 +28,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /**
@@ -49,23 +51,29 @@ public class ClassService {
 
     private final ClassRepository classRepository;
     private final ClassMemberRepository memberRepository;
+    private final UserHiddenClassRepository userHiddenClassRepository;
     private final UserRepository userRepository;
     private final JdbcTemplate jdbcTemplate;
     private final TransactionTemplate txTemplate;
     private final DbClock dbClock;
+    private final NotificationProducer notificationProducer;
 
     public ClassService(ClassRepository classRepository,
                         ClassMemberRepository memberRepository,
+                        UserHiddenClassRepository userHiddenClassRepository,
                         UserRepository userRepository,
                         JdbcTemplate jdbcTemplate,
                         PlatformTransactionManager txManager,
-                        DbClock dbClock) {
+                        DbClock dbClock,
+                        NotificationProducer notificationProducer) {
         this.classRepository = classRepository;
         this.memberRepository = memberRepository;
+        this.userHiddenClassRepository = userHiddenClassRepository;
         this.userRepository = userRepository;
         this.jdbcTemplate = jdbcTemplate;
         this.txTemplate = new TransactionTemplate(txManager);
         this.dbClock = dbClock;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional
@@ -152,6 +160,7 @@ public class ClassService {
                 Instant serverJoinedAt = dbClock.now();
                 ClassMember m = memberRepository.saveAndFlush(
                         new ClassMember(lockedClass.getId(), student.getId(), serverJoinedAt));
+                notificationProducer.onClassMemberJoined(m, lockedClass, student);
                 return JoinClassResponse.of(lockedClass, m);
             });
         } catch (DataIntegrityViolationException e) {
@@ -184,16 +193,27 @@ public class ClassService {
     }
 
     /**
-     * CL-02.01 — GET /classes theo vai trò:
+     * CL-02.01 & PB-04 (G08) — GET /classes?includeHidden=false|true theo vai trò:
      * - Teacher: các lớp SỞ HỮU (kèm joinCode).
      * - Student: các lớp ĐÃ THAM GIA (kèm joinedAt của mình, KHÔNG joinCode — U-14).
+     * - includeHidden=false (mặc định): loại bỏ lớp bị chính currentUser ẩn trong user_hidden_class.
+     * - includeHidden=true: trả đầy đủ kèm trường hidden=true|false.
      */
     @Transactional(readOnly = true)
     public List<ClassListItemResponse> listClasses() {
+        return listClasses(false);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ClassListItemResponse> listClasses(boolean includeHidden) {
         User user = CurrentUser.get();
+        Set<Long> hiddenClassIds = userHiddenClassRepository.findHiddenClassIdsByUserId(user.getId());
         if (user.getRole() == Role.TEACHER) {
             return classRepository.findByTeacherIdOrderByCreatedAtDesc(user.getId())
-                    .stream().map(ClassListItemResponse::forOwner).toList();
+                    .stream()
+                    .filter(c -> includeHidden || !hiddenClassIds.contains(c.getId()))
+                    .map(c -> ClassListItemResponse.forOwner(c, hiddenClassIds.contains(c.getId())))
+                    .toList();
         }
         List<ClassMember> memberships = memberRepository.findByStudentIdOrderByJoinedAtDesc(user.getId());
         Map<Long, Clazz> classesById = new HashMap<>();
@@ -203,7 +223,10 @@ public class ClassService {
         for (ClassMember m : memberships) {
             Clazz c = classesById.get(m.getClassId());
             if (c != null) {
-                result.add(ClassListItemResponse.forMember(c, m));
+                boolean hidden = hiddenClassIds.contains(c.getId());
+                if (includeHidden || !hidden) {
+                    result.add(ClassListItemResponse.forMember(c, m, hidden));
+                }
             }
         }
         return result;
@@ -267,7 +290,49 @@ public class ClassService {
         }
         clazz.setName(req.name().trim());
         clazz.setDescription(req.description() == null ? null : req.description().trim());
-        return ClassResponse.from(classRepository.save(clazz));
+        Clazz saved = classRepository.save(clazz);
+        boolean hidden = userHiddenClassRepository.existsByIdUserIdAndIdClassId(
+                CurrentUser.get().getId(), saved.getId());
+        return ClassResponse.from(saved, hidden);
+    }
+
+    /**
+     * PB-04 (G08) — POST /classes/{id}/hide: ẩn lớp cá nhân (idempotent, ON CONFLICT DO NOTHING).
+     * Chỉ Teacher chủ lớp hoặc Student thành viên của lớp được ẩn; ngoài quyền → 403, lớp mất → 404.
+     */
+    @Transactional
+    public void hideClass(Long classId) {
+        User user = CurrentUser.get();
+        requireClassMemberOrOwner(classId, user);
+        try {
+            userHiddenClassRepository.insertIgnore(user.getId(), classId);
+        } catch (DataIntegrityViolationException e) {
+            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học");
+        }
+    }
+
+    /**
+     * PB-04 (G08) — DELETE /classes/{id}/hide: hiện lại lớp đã ẩn (idempotent).
+     * Cùng kiểm quyền chủ lớp / thành viên (403 ngoài quyền, 404 lớp không tồn tại).
+     */
+    @Transactional
+    public void unhideClass(Long classId) {
+        User user = CurrentUser.get();
+        requireClassMemberOrOwner(classId, user);
+        userHiddenClassRepository.deleteByUserIdAndClassId(user.getId(), classId);
+    }
+
+    private Clazz requireClassMemberOrOwner(Long classId, User user) {
+        Clazz clazz = classRepository.findById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (isClassOwner(clazz, user)) {
+            return clazz;
+        }
+        if (user.getRole() == Role.STUDENT
+                && memberRepository.existsByClassIdAndStudentId(classId, user.getId())) {
+            return clazz;
+        }
+        throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền thao tác với lớp học này");
     }
 
     /**

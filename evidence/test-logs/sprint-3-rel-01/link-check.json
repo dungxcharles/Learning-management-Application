@@ -1,0 +1,64 @@
+{
+  "task": "REL-01.04",
+  "generatedAt": "2026-12-28T14:51:30+07:00",
+  "filesChecked": [
+    "README.md",
+    "frontend/README.md",
+    "docs/handover/final-report.md",
+    "docs/handover/demo-seed.md",
+    "docs/api.md",
+    "docs/erd.md",
+    "PLAN.md",
+    "CURRENT.md",
+    "evidence/sprint-3.md"
+  ],
+  "totalRepoLinksChecked": 686,
+  "brokenRepoLinksCount": 0,
+  "externalHostPathsNoted": [
+    {
+      "file": "CURRENT.md",
+      "text": "script đã xác minh",
+      "target": "C:/LMS-SE/.tools/start-learnclass-docker-ipv6.ps1"
+    }
+  ],
+  "perFile": {
+    "README.md": {
+      "repoLinksChecked": 22,
+      "brokenCount": 0
+    },
+    "frontend/README.md": {
+      "repoLinksChecked": 7,
+      "brokenCount": 0
+    },
+    "docs/handover/final-report.md": {
+      "repoLinksChecked": 58,
+      "brokenCount": 0
+    },
+    "docs/handover/demo-seed.md": {
+      "repoLinksChecked": 5,
+      "brokenCount": 0
+    },
+    "docs/api.md": {
+      "repoLinksChecked": 8,
+      "brokenCount": 0
+    },
+    "docs/erd.md": {
+      "repoLinksChecked": 9,
+      "brokenCount": 0
+    },
+    "PLAN.md": {
+      "repoLinksChecked": 17,
+      "brokenCount": 0
+    },
+    "CURRENT.md": {
+      "repoLinksChecked": 327,
+      "brokenCount": 0
+    },
+    "evidence/sprint-3.md": {
+      "repoLinksChecked": 233,
+      "brokenCount": 0
+    }
+  },
+  "brokenLinks": [],
+  "status": "Đạt"
+}

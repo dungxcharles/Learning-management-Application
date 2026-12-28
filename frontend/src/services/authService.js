@@ -17,6 +17,21 @@ function cacheUser(user) {
   userListeners.forEach((listener) => listener(user))
 }
 
+/**
+ * Resolve post-login destination from router location.state.from, preserving query string
+ * while ensuring only internal relative paths starting with a single '/' are accepted.
+ */
+export function resolvePostLoginRedirect(fromLocation) {
+  const pathname = typeof fromLocation?.pathname === 'string' ? fromLocation.pathname : ''
+  if (!pathname || !pathname.startsWith('/') || pathname.startsWith('//')) {
+    return '/classes'
+  }
+  const search = typeof fromLocation?.search === 'string' && fromLocation.search.startsWith('?')
+    ? fromLocation.search
+    : ''
+  return `${pathname}${search}`
+}
+
 export const authService = {
   subscribe(listener) {
     userListeners.add(listener)
@@ -109,6 +124,12 @@ export const authService = {
       clearSessionStorage()
       userListeners.forEach((listener) => listener(null))
     }
+  },
+
+  // PB-06.02 (G06) — Switch account strictly executes AU-03 server logout + full session wipe.
+  // Never stores parallel JWTs or retains previous account cache.
+  async switchAccount() {
+    return this.logout()
   },
 
   // Chỉ còn cho trang /demo-states: đăng nhập tài khoản demo thật (demo_teacher/demo_student).

@@ -1,0 +1,192 @@
+{
+  "task": "QA-01.02",
+  "generatedAt": "2026-12-28T11:48:30+07:00",
+  "branch": "feat/remaining",
+  "headCommit": "b83ae9a",
+  "concurrencyScenariosSection11": [
+    {
+      "id": "§11.1",
+      "scenario": "Hai yêu cầu tham gia cùng một lớp gửi lên đồng thời",
+      "refCase": "CL-03",
+      "tests": ["ClassJoinIntegrationTest", "TeacherNotificationIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.2",
+      "scenario": "Học sinh mở 2 tab bấm Bắt đầu Quiz cùng lúc",
+      "refCase": "QZ-04",
+      "tests": ["QuizAttemptStartIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.3",
+      "scenario": "Teacher bấm lưu sửa câu hỏi Quiz đúng lúc Student đầu tiên bấm bắt đầu",
+      "refCase": "QZ-11",
+      "tests": ["QuizEditIntegrationTest", "QuizEditPolicyTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.4",
+      "scenario": "Teacher bấm xóa Assignment đúng lúc Student bấm nộp bài đầu tiên",
+      "refCase": "AS-10",
+      "tests": ["AssignmentDeleteIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.5",
+      "scenario": "Teacher xóa thành viên đúng lúc Student đó bắt đầu làm Quiz / nộp bài",
+      "refCase": "CL-04",
+      "tests": ["ClassLeaveRemoveIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.6",
+      "scenario": "Học sinh chọn đáp án hoặc bấm nộp Quiz sát nút hết giờ (Effective End Time + 5s) và nhiều tab",
+      "refCase": "QZ-06, QZ-07, QZ-08",
+      "tests": ["QuizAutosaveIntegrationTest", "QuizAutoSubmitIntegrationTest", "QuizManualSubmitIntegrationTest", "QuizInFlightTrackingTest", "frontend/test/quizAutosaveQueue.test.js", "frontend/test/quizSubmitSnapshot.test.js"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.7",
+      "scenario": "Rớt mạng ngay sau khi bấm nộp Quiz",
+      "refCase": "QZ-08",
+      "tests": ["QuizManualSubmitIntegrationTest", "frontend/test/quizSubmitSnapshot.test.js", "frontend/test/quizDraftStorage.test.js"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.8",
+      "scenario": "Học sinh tắt trình duyệt khi đang làm Quiz rồi hết giờ (auto-submit chỉ chốt 1 lần sau ân hạn)",
+      "refCase": "QZ-07",
+      "tests": ["QuizAutoSubmitIntegrationTest", "QuizAutoSubmitEligibilityTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.9",
+      "scenario": "Nộp Assignment sát hạn còn đang xử lý hoặc upload gián đoạn",
+      "refCase": "AS-03, AS-04, AS-07",
+      "tests": ["SubmissionIntegrationTest", "SubmissionProcessingRegistryTest", "SubmissionReceiptTest", "TeacherSubmissionIntegrationTest", "AssignmentProgressIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/sprint-3-lp-02/, evidence/test-logs/sprint-3-lp-03-04/",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.10",
+      "scenario": "Phiên đăng nhập (JWT) hết hạn đúng lúc bấm tải file lên",
+      "refCase": "AU-04",
+      "tests": ["JwtAuthFilterIntegrationTest", "AuthLogoutIntegrationTest", "DocumentUploadIntegrationTest", "SubmissionIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.11",
+      "scenario": "Học sinh sửa ID trên URL/API để tải bài nộp của bạn cùng lớp",
+      "refCase": "AS-06",
+      "tests": ["TeacherSubmissionIntegrationTest", "SubmissionAccessPolicyTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.12",
+      "scenario": "Bài Quiz/Assignment chưa có bất kỳ học sinh nào có điểm (Average/Max/Min = null -> —)",
+      "refCase": "LP-04",
+      "tests": ["ProgressStatsCalculatorTest", "QuizProgressIntegrationTest", "AssignmentProgressIntegrationTest", "frontend/test/quizProgress.test.js", "frontend/test/assignmentProgress.test.js"],
+      "evidence": "evidence/test-logs/sprint-3-lp-03-04/, evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.13",
+      "scenario": "Học sinh làm Quiz được 0 điểm hoặc bị giáo viên chấm 0 điểm (khác NULL, tính vào thống kê)",
+      "refCase": "LP-04, AS-07",
+      "tests": ["ProgressStatsCalculatorTest", "QuizProgressIntegrationTest", "AssignmentProgressIntegrationTest", "TeacherSubmissionIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-lp-02/, evidence/test-logs/sprint-3-lp-03-04/, evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "§11.14",
+      "scenario": "Teacher gia hạn Deadline cho một Quiz đang diễn ra",
+      "refCase": "QZ-11",
+      "tests": ["QuizEditIntegrationTest", "QuizEditPolicyTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    }
+  ],
+  "nfrSection10_1": [
+    {
+      "id": "NFR-01",
+      "requirement": "Mật khẩu băm bằng BCrypt, không lưu plain text và không trả về qua API",
+      "tests": ["AuthServiceTest", "AuthServiceLoginTest", "ChangePasswordIntegrationTest", "UserProfileIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/sprint-3-qa-01/live-db-and-storage-readback.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-02",
+      "requirement": "Kiểm tra xác thực (JWT + tokenVersion) và phân quyền ở tầng Backend cho mọi API chức năng & tải file",
+      "tests": ["JwtAuthFilterIntegrationTest", "AuthLogoutIntegrationTest", "DocumentUploadIntegrationTest", "TeacherSubmissionIntegrationTest", "ClassVisibilityIntegrationTest", "NotificationTargetGuardAndTeacherEmptyIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/part-b-pb-06/live-switch-account-probe.json, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-03",
+      "requirement": "Kiểm tra định dạng file (.pdf, .docx, .txt) và giới hạn dung lượng <= 10 MB tại Backend",
+      "tests": ["FileValidatorTest", "DocumentUploadIntegrationTest", "AssignmentDraftIntegrationTest", "SubmissionIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-04",
+      "requirement": "Chống trùng lặp dữ liệu đồng thời; chấm điểm Quiz chính xác theo optionId khi bật trộn đề",
+      "tests": ["ClassJoinIntegrationTest", "QuizAttemptStartIntegrationTest", "QuizShufflePresentationTest", "QuizScoringServiceTest", "SubmissionIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-05",
+      "requirement": "Bảo toàn nguyên vẹn file hiện hành và dữ liệu cũ nếu quá trình thay file gặp lỗi",
+      "tests": ["FileStorageServiceTest", "DocumentUploadIntegrationTest", "SubmissionIntegrationTest", "NotificationReliabilityAndConcurrencyIntegrationTest"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-06",
+      "requirement": "Dữ liệu đã lưu được bảo toàn bền vững trong PostgreSQL sau khi F5 hoặc khởi động lại ứng dụng",
+      "tests": ["QuizAutosaveIntegrationTest", "NotificationCutoffAndMembershipIntegrationTest", "STAB-12 restart persistence", "QA-01 E2E F5 reload"],
+      "evidence": "evidence/stabilization/STAB-12/STAB-12.01/run-01/restart-persistence.json, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-07",
+      "requirement": "Mọi kiểm tra thời gian và hạn nộp đều dùng thời gian hệ thống trên Server (UTC)",
+      "tests": ["QuizAutoSubmitIntegrationTest", "SubmissionIntegrationTest", "TeacherSubmissionIntegrationTest", "frontend/test/globalStatusFilter.test.js", "frontend/test/quizTimer.test.js"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log, evidence/test-logs/part-b-pb-06/",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-08",
+      "requirement": "Điểm số, trạng thái và các chỉ số thống kê nhất quán tuyệt đối; phân biệt rõ chưa có điểm (—) và điểm 0",
+      "tests": ["ProgressStatsCalculatorTest", "QuizProgressIntegrationTest", "AssignmentProgressIntegrationTest", "TeacherSubmissionIntegrationTest", "frontend/test/overviewResultsData.test.js"],
+      "evidence": "evidence/test-logs/sprint-3-lp-03-04/, evidence/test-logs/part-b-pb-01/, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-09",
+      "requirement": "Giao diện tách biệt rõ luồng Teacher/Student; thông báo lỗi cụ thể; có hộp thoại xác nhận trước khi xóa/nộp bài",
+      "tests": ["frontend/test/authErrorHandling.test.js", "frontend/test/classVisibility.test.js", "frontend/test/quizEditPolicy.test.js", "QA-01.03 UI Audit", "QA-01.04 Live E2E"],
+      "evidence": "evidence/test-logs/sprint-3-qa-01/ui-accessibility-audit.json, evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json",
+      "status": "Đạt"
+    },
+    {
+      "id": "NFR-10",
+      "requirement": "Hiệu năng cơ bản: 50 người dùng thao tác đồng thời, API < 1.5s, file 10MB < 5s",
+      "tests": ["TC-QA-02-01", "TC-QA-02-02"],
+      "evidence": "Chưa chạy trong QA-01 — thuộc phạm vi QA-02 (plans/sprint-3/qa-02-load-verification.md)",
+      "status": "Chưa chạy"
+    }
+  ]
+}

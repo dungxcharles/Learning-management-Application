@@ -1,0 +1,12 @@
+{
+  "canonicalSchemaSha256": "baa7c1cf08cd416ebc97b39ce0ac0e47ca35500b7701b0c57145741befc55774",
+  "v001MigrationSha256": "e92ec0e92679109ab929b401bea36ff23c2a03e95c3a0919192531b5d53be8a7",
+  "v002MigrationSha256": "c4bc4e4d9bdbfc0726667a2d64fc646bd5a25114c1b1fa62914c18d2ddf2e8eb",
+  "databases": {
+    "clean": "learnclass_pb03_clean_run1",
+    "legacy": "learnclass_pb03_legacy_run1",
+    "guard": "learnclass_pb03_guard_run1"
+  },
+  "boundary": "PB-03 schema/migration verification only; PB-04 (G08) and PB-05 (Notifications) remain Chưa chạy",
+  "newProductAcPassed": 0
+}

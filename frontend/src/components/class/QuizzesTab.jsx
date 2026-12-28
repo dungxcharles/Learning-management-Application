@@ -4,6 +4,11 @@ import QuizLinkedView from './QuizLinkedView.jsx'
 import { quizService } from '../../services/quizService.js'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
 import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
+import {
+  QUIZ_TIME_LIMIT_PRESETS,
+  applyQuizTimeLimitPreset,
+  formatQuizDeadlineLabel,
+} from './quizPresets.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
@@ -542,6 +547,35 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       onChange={(e) => setTimeLimit(e.target.value)}
                       disabled={isLocked || editorBusy}
                     />
+                    <div
+                      role="group"
+                      aria-label="Time limit presets"
+                      style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)', marginTop: 'var(--space-2)' }}
+                    >
+                      {QUIZ_TIME_LIMIT_PRESETS.map((preset) => {
+                        const isActive = String(timeLimit).trim() === String(preset)
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            className="btn btn-secondary"
+                            aria-label={`Set time limit to ${preset} minutes`}
+                            aria-pressed={isActive}
+                            disabled={isLocked || editorBusy}
+                            onClick={() => setTimeLimit((current) => applyQuizTimeLimitPreset(current, preset, { isLocked }))}
+                            style={{
+                              fontSize: '12px',
+                              padding: '4px 10px',
+                              borderColor: isActive ? 'var(--color-accent)' : 'var(--color-border)',
+                              backgroundColor: isActive ? 'var(--color-accent-tint)' : 'var(--color-bg)',
+                              color: isActive ? 'var(--color-accent)' : 'var(--color-text)',
+                            }}
+                          >
+                            {preset} min
+                          </button>
+                        )
+                      })}
+                    </div>
                   </div>
                 </div>
 
@@ -756,9 +790,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       <span>{quiz.timeLimit != null ? `${quiz.timeLimit} mins` : STRINGS.quizzes.noTimeLimit}</span>
                       <span>•</span>
                       <span>
-                        {quiz.deadline
-                          ? `Deadline: ${formatDateTimeGmt7(quiz.deadline)}`
-                          : STRINGS.quizzes.noDeadline}
+                        {formatQuizDeadlineLabel(quiz.deadline, STRINGS.quizzes.noDeadline)}
                       </span>
                       {isTeacher && (
                         <>

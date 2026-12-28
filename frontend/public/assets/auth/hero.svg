@@ -63,8 +63,8 @@
 
   <g text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
     <text x="580" y="290" font-size="84" font-weight="800" fill="#1F2937" letter-spacing="-2">LearnClass</text>
-    <text x="580" y="360" font-size="32" font-weight="500" fill="#374151">Nền tảng quản lý lớp học</text>
-    <text x="580" y="406" font-size="32" font-weight="500" fill="#374151">và học tập trực tuyến</text>
+    <text x="580" y="360" font-size="32" font-weight="500" fill="#374151">Simple classroom management</text>
+    <text x="580" y="406" font-size="32" font-weight="500" fill="#374151">for teachers and students</text>
   </g>
 
   <g transform="translate(245, 505) scale(1.35)" filter="url(#softShadow)">

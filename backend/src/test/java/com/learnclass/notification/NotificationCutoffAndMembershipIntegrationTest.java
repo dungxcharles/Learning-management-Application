@@ -355,8 +355,11 @@ class NotificationCutoffAndMembershipIntegrationTest {
         assertEquals(0, listItems(s1.token()).size());
         assertEquals(0, listItems(s2.token()).size());
         assertEquals(0, listItems(snew.token()).size());
-        assertEquals(0, listItems(teacher.token()).size());
-        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event", Integer.class));
+        // PB-05.01: post-cutoff join of snew emits exact 1 CLASS_MEMBER_JOINED to Teacher (0 pre-cutoff backfill)
+        List<Map<String, Object>> teacherPostJoin = listItems(teacher.token());
+        assertEquals(1, teacherPostJoin.size());
+        assertEquals("CLASS_MEMBER_JOINED", teacherPostJoin.get(0).get("type"));
+        assertEquals(1, jdbc.queryForObject("SELECT COUNT(*) FROM notification_event", Integer.class));
 
         // 3. Write-once database trigger blocks reset/change/delete with ERRCODE 23514
         assertSqlState23514(() -> jdbc.update("UPDATE notification_state SET activated_at = NULL WHERE id = 1"));
@@ -377,7 +380,8 @@ class NotificationCutoffAndMembershipIntegrationTest {
         assertEquals(0, new BigDecimal(s1Items.get(0).get("scoreAfter").toString()).compareTo(new BigDecimal("9")));
         assertEquals(0, listItems(s2.token()).size());
         assertEquals(0, listItems(snew.token()).size());
-        assertEquals(0, listItems(teacher.token()).size());
+        // Teacher still has only the 1 CLASS_MEMBER_JOINED event from snew (0 from own regrade)
+        assertEquals(1, listItems(teacher.token()).size());
 
         long notiId = ((Number) s1Items.get(0).get("id")).longValue();
         ResponseEntity<Map> targetResp = jsonReq(HttpMethod.GET, "/notifications/" + notiId + "/target", s1.token(), null);

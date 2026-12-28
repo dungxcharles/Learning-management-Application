@@ -1,5 +1,6 @@
 package com.learnclass.quiz;
 
+import com.learnclass.TestDbCleaner;
 import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
@@ -10,6 +11,7 @@ import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.RegisterRequest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -106,9 +108,14 @@ class QuizInFlightTrackingTest {
         return h;
     }
 
+    @AfterEach
+    void tearDown() {
+        TestDbCleaner.cleanAll(jdbc);
+    }
+
     @BeforeEach
     void setUp() {
-        jdbc.execute("TRUNCATE TABLE quiz_answer, quiz_attempt, question_option, question, quiz, document, class_member, classes, users RESTART IDENTITY CASCADE");
+        TestDbCleaner.cleanAll(jdbc);
         rest.getRestTemplate().setRequestFactory(new JdkClientHttpRequestFactory());
 
         authService.register(new RegisterRequest("qz0702_teacher", "Pass123!", "Pass123!", "Teacher", Role.TEACHER.name()));

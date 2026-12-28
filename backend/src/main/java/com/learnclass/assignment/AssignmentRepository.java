@@ -11,6 +11,7 @@ import java.util.Optional;
 public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
     List<Assignment> findByClassIdOrderByCreatedAtDescIdDesc(Long classId);
     List<Assignment> findByClassIdAndStatusOrderByCreatedAtDescIdDesc(Long classId, AssignmentStatus status);
+    Optional<Assignment> findByIdAndClassId(Long id, Long classId);
     @Query("SELECT a.classId FROM Assignment a WHERE a.id = :id")
     Optional<Long> findClassIdById(@Param("id") Long id);
 

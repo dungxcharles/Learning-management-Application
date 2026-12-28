@@ -1,0 +1,18 @@
+ id |               title               |  status   |        deadline_utc        | has_pub 
+----+-----------------------------------+-----------+----------------------------+---------
+  1 | Locked Assignment With Submission | PUBLISHED | 2027-01-01 14:19:31.292000 | t
+  2 | PB02 Save Publish Essay           | PUBLISHED | 2027-01-15 16:30:00.000000 | t
+(2 rows)
+
+ id |      title      | original_file_name  | file_size 
+----+-----------------+---------------------+-----------
+  1 | Course Overview | course-overview.pdf |        89
+  2 | Custom Title    | Chapter_02.pdf      |        75
+(2 rows)
+
+ id |          title           |  status   | time_limit 
+----+--------------------------+-----------+------------
+  1 | Locked Quiz With Attempt | PUBLISHED |         45
+  2 | Unlocked Draft Quiz      | DRAFT     |         75
+(2 rows)
+

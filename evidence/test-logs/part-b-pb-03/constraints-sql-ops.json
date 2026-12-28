@@ -1,0 +1,358 @@
+[
+  {
+    "sql": "SELECT id FROM users WHERE role = 'TEACHER' ORDER BY id LIMIT 1;",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT id FROM users WHERE role = 'STUDENT' ORDER BY id LIMIT 1;",
+    "exit": 0,
+    "stdout": "2\n",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT id FROM classes ORDER BY id LIMIT 1;",
+    "exit": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO classes(name, description, join_code, teacher_id) VALUES('PB03 Empty Class Cascade Test', 'Empty class for ON DELETE CASCADE check', 'PB03CS', 1) RETURNING id;",
+    "exit": 0,
+    "stdout": "3\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(1, 1) RETURNING hidden_at::text;",
+    "exit": 0,
+    "stdout": "2026-12-27 21:33:46.937265+07\n",
+    "stderr": ""
+  },
+  {
+    "case": "UHC-DUPLICATE-PK-REJECT",
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(1, 1);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"user_hidden_class_pkey\"\nDETAIL:  Key (user_id, class_id)=(1, 1) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  user_hidden_class\nCONSTRAINT NAME:  user_hidden_class_pkey\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(1, 1) ON CONFLICT (user_id, class_id) DO NOTHING;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*), min(hidden_at::text) FROM user_hidden_class WHERE user_id = 1 AND class_id = 1;",
+    "exit": 0,
+    "stdout": "1|2026-12-27 21:33:46.937265+07\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(1, 3), (2, 3);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT count(*) FROM user_hidden_class WHERE class_id = 3;",
+    "exit": 0,
+    "stdout": "2\n",
+    "stderr": ""
+  },
+  {
+    "sql": "DELETE FROM classes WHERE id = 3;",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT (SELECT count(*) FROM user_hidden_class WHERE class_id = 3), (SELECT count(*) FROM user_hidden_class WHERE class_id = 1);",
+    "exit": 0,
+    "stdout": "0|1\n",
+    "stderr": ""
+  },
+  {
+    "case": "UHC-UNKNOWN-CLASS-FK",
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(1, 999999);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23503: insert or update on table \"user_hidden_class\" violates foreign key constraint \"user_hidden_class_class_id_fkey\"\nDETAIL:  Key (class_id)=(999999) is not present in table \"classes\".\nSCHEMA NAME:  public\nTABLE NAME:  user_hidden_class\nCONSTRAINT NAME:  user_hidden_class_class_id_fkey\nLOCATION:  ri_ReportViolation, ri_triggers.c:2826\n",
+    "expectedSqlState": "23503"
+  },
+  {
+    "case": "UHC-UNKNOWN-USER-FK",
+    "sql": "INSERT INTO user_hidden_class(user_id, class_id) VALUES(999999, 1);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23503: insert or update on table \"user_hidden_class\" violates foreign key constraint \"user_hidden_class_user_id_fkey\"\nDETAIL:  Key (user_id)=(999999) is not present in table \"users\".\nSCHEMA NAME:  public\nTABLE NAME:  user_hidden_class\nCONSTRAINT NAME:  user_hidden_class_user_id_fkey\nLOCATION:  ri_ReportViolation, ri_triggers.c:2826\n",
+    "expectedSqlState": "23503"
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('bff1ee1f-e635-46e2-a0dc-c04dcf989df9', 'SUBMISSION', 9101, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7101, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type, source_type, event_family, source_version, target_type, score_before IS NULL, score_after IS NULL FROM notification_event WHERE id = 'bff1ee1f-e635-46e2-a0dc-c04dcf989df9';",
+    "exit": 0,
+    "stdout": "ASSIGNMENT_SUBMITTED|SUBMISSION|SUBMITTED|1|ASSIGNMENT|t|t\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('f183b065-fa3e-4bfd-978e-3d1276c1573b', 'CLASS_MEMBER', 9102, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type, source_type, event_family, source_version, target_type, score_before IS NULL, score_after IS NULL FROM notification_event WHERE id = 'f183b065-fa3e-4bfd-978e-3d1276c1573b';",
+    "exit": 0,
+    "stdout": "CLASS_MEMBER_JOINED|CLASS_MEMBER|JOINED|1|CLASS|t|t\n",
+    "stderr": ""
+  },
+  {
+    "case": "NE-ASSIGNMENT-SUBMITTED-DUP-IDENTITY",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('1a821bdf-a8ab-495b-9114-5680f243cccb', 'SUBMISSION', 9101, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7101, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"uq_notification_event_source\"\nDETAIL:  Key (source_type, source_id, event_family, source_version)=(SUBMISSION, 9101, SUBMITTED, 1) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  uq_notification_event_source\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "case": "NE-CLASS-MEMBER-JOINED-DUP-IDENTITY",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('4cb5d955-0109-4c5f-9fb9-af8cf5406647', 'CLASS_MEMBER', 9102, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23505: duplicate key value violates unique constraint \"uq_notification_event_source\"\nDETAIL:  Key (source_type, source_id, event_family, source_version)=(CLASS_MEMBER, 9102, JOINED, 1) already exists.\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  uq_notification_event_source\nLOCATION:  _bt_check_unique, nbtinsert.c:666\n",
+    "expectedSqlState": "23505"
+  },
+  {
+    "case": "NE-SUB-WRONG-SOURCE-TYPE",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('f9a26b25-5d4e-435e-88f9-1e55c8a44152', 'ASSIGNMENT', 9201, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7201, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (f9a26b25-5d4e-435e-88f9-1e55c8a44152, ASSIGNMENT, 9201, SUBMITTED, 1, ASSIGNMENT_SUBMITTED, 1, 2, ASSIGNMENT, 7201, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-SUB-WRONG-FAMILY",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('3389259d-589b-41fb-b77f-87d0a389727f', 'SUBMISSION', 9202, 'CREATED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7202, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (3389259d-589b-41fb-b77f-87d0a389727f, SUBMISSION, 9202, CREATED, 1, ASSIGNMENT_SUBMITTED, 1, 2, ASSIGNMENT, 7202, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-SUB-WRONG-TARGET-TYPE",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('9742b574-c0f4-43b4-b392-f82a75a6e85b', 'SUBMISSION', 9203, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'CLASS', 7203, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (9742b574-c0f4-43b4-b392-f82a75a6e85b, SUBMISSION, 9203, SUBMITTED, 1, ASSIGNMENT_SUBMITTED, 1, 2, CLASS, 7203, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-SUB-WRONG-VERSION-2",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('6949f510-69f6-412e-94d1-a2b1c2aa7795', 'SUBMISSION', 9204, 'SUBMITTED', 2, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7204, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (6949f510-69f6-412e-94d1-a2b1c2aa7795, SUBMISSION, 9204, SUBMITTED, 2, ASSIGNMENT_SUBMITTED, 1, 2, ASSIGNMENT, 7204, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-SUB-SCORE-AFTER-NONNULL",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('472e3377-31c5-4847-86a2-f23a2609b9fd', 'SUBMISSION', 9205, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7205, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, 8.00);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (472e3377-31c5-4847-86a2-f23a2609b9fd, SUBMISSION, 9205, SUBMITTED, 1, ASSIGNMENT_SUBMITTED, 1, 2, ASSIGNMENT, 7205, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, 8.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-SUB-SCORE-BEFORE-NONNULL",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('5df2e3e7-aaaf-49d2-8287-5964edeea8ba', 'SUBMISSION', 9206, 'SUBMITTED', 1, 'ASSIGNMENT_SUBMITTED', 1, 2, 'ASSIGNMENT', 7206, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), 0.00, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (5df2e3e7-aaaf-49d2-8287-5964edeea8ba, SUBMISSION, 9206, SUBMITTED, 1, ASSIGNMENT_SUBMITTED, 1, 2, ASSIGNMENT, 7206, PB03 constraint check, 2026-12-14 15:00:10.987654+07, 0.00, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-WRONG-SOURCE-TYPE",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('841eb128-1028-419b-b41b-56219e355583', 'CLASS', 9301, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (841eb128-1028-419b-b41b-56219e355583, CLASS, 9301, JOINED, 1, CLASS_MEMBER_JOINED, 1, 2, CLASS, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-WRONG-FAMILY",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('0ef0f8d7-e169-430f-8239-95e3fc77f7bb', 'CLASS_MEMBER', 9302, 'CREATED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (0ef0f8d7-e169-430f-8239-95e3fc77f7bb, CLASS_MEMBER, 9302, CREATED, 1, CLASS_MEMBER_JOINED, 1, 2, CLASS, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-WRONG-TARGET-TYPE",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('12b28d62-f42a-418b-b19c-0251fe162d69', 'CLASS_MEMBER', 9303, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'USER', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (12b28d62-f42a-418b-b19c-0251fe162d69, CLASS_MEMBER, 9303, JOINED, 1, CLASS_MEMBER_JOINED, 1, 2, USER, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-WRONG-VERSION-2",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('d8463c96-b35f-4c70-b5f4-e7639ce8e3fc', 'CLASS_MEMBER', 9304, 'JOINED', 2, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (d8463c96-b35f-4c70-b5f4-e7639ce8e3fc, CLASS_MEMBER, 9304, JOINED, 2, CLASS_MEMBER_JOINED, 1, 2, CLASS, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-SCORE-AFTER-NONNULL",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('8cf5ba44-0b97-4e8f-ab75-fe0aaa0a9398', 'CLASS_MEMBER', 9305, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, 8.00);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (8cf5ba44-0b97-4e8f-ab75-fe0aaa0a9398, CLASS_MEMBER, 9305, JOINED, 1, CLASS_MEMBER_JOINED, 1, 2, CLASS, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, 8.00).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-JOIN-SCORE-BEFORE-NONNULL",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('68be3103-719c-4b2b-be14-93904cf330dc', 'CLASS_MEMBER', 9306, 'JOINED', 1, 'CLASS_MEMBER_JOINED', 1, 2, 'CLASS', 1, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), 0.00, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (68be3103-719c-4b2b-be14-93904cf330dc, CLASS_MEMBER, 9306, JOINED, 1, CLASS_MEMBER_JOINED, 1, 2, CLASS, 1, PB03 constraint check, 2026-12-14 15:00:10.987654+07, 0.00, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('f587ab8a-82d4-4704-8304-76c314814920', 'DOCUMENT', 9401, 'CREATED', 1, 'DOCUMENT_UPLOADED', 1, 1, 'DOCUMENT', 9401, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type FROM notification_event WHERE id = 'f587ab8a-82d4-4704-8304-76c314814920';",
+    "exit": 0,
+    "stdout": "DOCUMENT_UPLOADED\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('8946ce85-7701-4aba-a2e1-4a197bbd7fac', 'QUIZ', 9402, 'PUBLISHED', 1, 'QUIZ_PUBLISHED', 1, 1, 'QUIZ', 9402, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type FROM notification_event WHERE id = '8946ce85-7701-4aba-a2e1-4a197bbd7fac';",
+    "exit": 0,
+    "stdout": "QUIZ_PUBLISHED\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('d4788b2f-6c85-4ed3-bafa-1aa0beddf021', 'ASSIGNMENT', 9403, 'PUBLISHED', 1, 'ASSIGNMENT_PUBLISHED', 1, 1, 'ASSIGNMENT', 9403, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type FROM notification_event WHERE id = 'd4788b2f-6c85-4ed3-bafa-1aa0beddf021';",
+    "exit": 0,
+    "stdout": "ASSIGNMENT_PUBLISHED\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('d348a759-0f47-47a6-a499-4a6ffe342b8b', 'SUBMISSION', 9404, 'GRADE_CHANGED', 1, 'ASSIGNMENT_GRADED', 1, 1, 'ASSIGNMENT', 7404, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, 0.00);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type FROM notification_event WHERE id = 'd348a759-0f47-47a6-a499-4a6ffe342b8b';",
+    "exit": 0,
+    "stdout": "ASSIGNMENT_GRADED\n",
+    "stderr": ""
+  },
+  {
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('e0fb2302-c290-4834-91e0-c00d16e0e5aa', 'SUBMISSION', 9404, 'GRADE_CHANGED', 2, 'ASSIGNMENT_GRADE_UPDATED', 1, 1, 'ASSIGNMENT', 7404, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), 0.00, 8.50);",
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "sql": "SELECT type FROM notification_event WHERE id = 'e0fb2302-c290-4834-91e0-c00d16e0e5aa';",
+    "exit": 0,
+    "stdout": "ASSIGNMENT_GRADE_UPDATED\n",
+    "stderr": ""
+  },
+  {
+    "case": "NE-LEGACY-SAME-SCORE-REJECT",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('4854a812-5985-4ea7-a63e-1f17d10e39c3', 'SUBMISSION', 9404, 'GRADE_CHANGED', 3, 'ASSIGNMENT_GRADE_UPDATED', 1, 1, 'ASSIGNMENT', 7404, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), 8.50, 8.50);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_scores\"\nDETAIL:  Failing row contains (4854a812-5985-4ea7-a63e-1f17d10e39c3, SUBMISSION, 9404, GRADE_CHANGED, 3, ASSIGNMENT_GRADE_UPDATED, 1, 1, ASSIGNMENT, 7404, PB03 constraint check, 2026-12-14 15:00:10.987654+07, 8.50, 8.50).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_scores\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-LEGACY-DOC-TARGET-MISMATCH",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('0284c5da-2c85-43e4-bbae-cbffb4a6a131', 'DOCUMENT', 9405, 'CREATED', 1, 'DOCUMENT_UPLOADED', 1, 1, 'DOCUMENT', 9999, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (0284c5da-2c85-43e4-bbae-cbffb4a6a131, DOCUMENT, 9405, CREATED, 1, DOCUMENT_UPLOADED, 1, 1, DOCUMENT, 9999, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NE-LEGACY-UNKNOWN-TYPE",
+    "sql": "INSERT INTO notification_event(id, source_type, source_id, event_family, source_version, type, class_id, actor_id, target_type, target_id, title, occurred_at, score_before, score_after) VALUES('2b984b2b-6bf7-41fe-851b-c97de91b0759', 'DOCUMENT', 9406, 'CREATED', 1, 'UNKNOWN_TYPE', 1, 1, 'DOCUMENT', 9406, 'PB03 constraint check', (SELECT activated_at + interval '10 seconds' FROM notification_state WHERE id = 1), NULL, NULL);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_event\" violates check constraint \"ck_notification_event_identity\"\nDETAIL:  Failing row contains (2b984b2b-6bf7-41fe-851b-c97de91b0759, DOCUMENT, 9406, CREATED, 1, UNKNOWN_TYPE, 1, 1, DOCUMENT, 9406, PB03 constraint check, 2026-12-14 15:00:10.987654+07, null, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_event\nCONSTRAINT NAME:  ck_notification_event_identity\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "sql": "SELECT activated_at IS NOT NULL FROM notification_state WHERE id = 1;",
+    "exit": 0,
+    "stdout": "t\n",
+    "stderr": ""
+  },
+  {
+    "case": "NS-RESET-NULL-REJECT",
+    "sql": "UPDATE notification_state SET activated_at = NULL WHERE id = 1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification activation cutoff is write-once\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 8 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NS-CHANGE-VALUE-REJECT",
+    "sql": "UPDATE notification_state SET activated_at = activated_at + interval '1 second' WHERE id = 1;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification activation cutoff is write-once\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 8 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NS-DELETE-REJECT",
+    "sql": "DELETE FROM notification_state;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification_state singleton cannot be removed\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 4 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NS-TRUNCATE-REJECT",
+    "sql": "TRUNCATE notification_state;",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: notification_state singleton cannot be removed\nCONTEXT:  PL/pgSQL function public.protect_notification_state() line 4 at RAISE\nLOCATION:  exec_stmt_raise, pl_exec.c:3925\n",
+    "expectedSqlState": "23514"
+  },
+  {
+    "case": "NS-SECOND-ROW-REJECT",
+    "sql": "INSERT INTO notification_state(id) VALUES(2);",
+    "exit": 3,
+    "stdout": "",
+    "stderr": "ERROR:  23514: new row for relation \"notification_state\" violates check constraint \"notification_state_id_check\"\nDETAIL:  Failing row contains (2, null).\nSCHEMA NAME:  public\nTABLE NAME:  notification_state\nCONSTRAINT NAME:  notification_state_id_check\nLOCATION:  ExecConstraints, execMain.c:2092\n",
+    "expectedSqlState": "23514"
+  }
+]

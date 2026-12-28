@@ -1,10 +1,12 @@
 package com.learnclass.assignment;
 
 import com.learnclass.classes.ClassMemberRepository;
+import com.learnclass.classes.ClassRepository;
 import com.learnclass.classes.ClassService;
 import com.learnclass.classes.dto.MemberResponse;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.EligibilityPolicy;
+import com.learnclass.notification.NotificationProducer;
 import com.learnclass.storage.AllowedType;
 import com.learnclass.storage.FileStorageService;
 import com.learnclass.storage.StoredFile;
@@ -27,23 +29,29 @@ import java.time.Instant;
 class SubmissionService {
     record SubmitResult(AssignmentResponse.OwnSubmission submission, boolean created) {}
     private final AssignmentRepository assignments;
+    private final ClassRepository classRepository;
     private final ClassMemberRepository members;
     private final SubmissionRepository submissions;
     private final SubmissionAccessPolicy policy;
     private final FileStorageService storage;
     private final ClassService classes;
     private final SubmissionProcessingRegistry processing;
+    private final NotificationProducer notificationProducer;
 
-    SubmissionService(AssignmentRepository assignments, ClassMemberRepository members,
-                      SubmissionRepository submissions, SubmissionAccessPolicy policy, FileStorageService storage,
-                      ClassService classes, SubmissionProcessingRegistry processing) {
+    SubmissionService(AssignmentRepository assignments, ClassRepository classRepository,
+                      ClassMemberRepository members, SubmissionRepository submissions,
+                      SubmissionAccessPolicy policy, FileStorageService storage,
+                      ClassService classes, SubmissionProcessingRegistry processing,
+                      NotificationProducer notificationProducer) {
         this.assignments = assignments;
+        this.classRepository = classRepository;
         this.members = members;
         this.submissions = submissions;
         this.policy = policy;
         this.storage = storage;
         this.classes = classes;
         this.processing = processing;
+        this.notificationProducer = notificationProducer;
     }
 
     @Transactional(readOnly = true)
@@ -96,10 +104,17 @@ class SubmissionService {
                 else storage.delete(stored.storedPath());
             }
         });
-        if (existing == null) existing = new Submission(id, user.getId(), stored, receipt.receivedAt());
+        boolean created = existing == null;
+        if (created) existing = new Submission(id, user.getId(), stored, receipt.receivedAt());
         else existing.replaceFile(stored, receipt.receivedAt());
         Submission saved = submissions.saveAndFlush(existing);
-        return new SubmitResult(new AssignmentResponse.OwnSubmission(saved.getId(), saved.getOriginalFileName(), saved.getSubmittedAt(), saved.getScore(), saved.getFeedback(), saved.getGradedAt()), previousPath == null);
+        if (created) {
+            // Read Clazz without acquiring a classes row lock to preserve classes -> assignment lock order.
+            classRepository.findById(assignment.getClassId())
+                    .ifPresent(clazz -> notificationProducer.onAssignmentSubmitted(
+                            saved, assignment, clazz.getTeacherId(), user.getId()));
+        }
+        return new SubmitResult(new AssignmentResponse.OwnSubmission(saved.getId(), saved.getOriginalFileName(), saved.getSubmittedAt(), saved.getScore(), saved.getFeedback(), saved.getGradedAt()), created);
     }
 
     @Transactional(readOnly = true)

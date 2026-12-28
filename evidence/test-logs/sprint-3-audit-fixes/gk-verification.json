@@ -1,0 +1,47 @@
+{
+  "verifiedAt": "2026-12-28T18:21:00+07:00",
+  "baseCommit": "714da4f",
+  "staticChecks": {
+    "svgTotal": 69,
+    "svgXmlErrors": 0,
+    "svgVietnameseHits": 0,
+    "undefinedStringsKeys": 0,
+    "frontendTestsPassed": 158,
+    "frontendTestsTotal": 158,
+    "frontendMainBundle": "frontend/dist/assets/index-BrLSEY4W.js",
+    "demoStatesChunks": 0,
+    "demoStatesRouteRefsInBundle": 0,
+    "mediaFeaturesRefsInBundle": 0,
+    "mockDemoRefsInBundle": 0
+  },
+  "liveBrowserVerification": {
+    "originHostVerified": "http://127.0.0.1:15212",
+    "proxyTotalRequests": 189,
+    "proxyHttp404Count": 0,
+    "proxyHttp5xxCount": 0,
+    "welcomeUsecaseSvgs200": [
+      "/assets/usecases/art-checkins.svg",
+      "/assets/usecases/art-exam.svg",
+      "/assets/usecases/art-homework.svg",
+      "/assets/usecases/art-quick.svg",
+      "/assets/usecases/art-weekly.svg"
+    ],
+    "errorPagesDemoStatesButtonCount": 0,
+    "gk06DeepLinkPreserved": "http://127.0.0.1:15212/assignments?classId=1&status=past_due",
+    "gk01ModalsVerified": [
+      "Edit Class (Class Name *, Description)",
+      "Delete Class",
+      "Delete Document",
+      "Leave Class"
+    ],
+    "unexpectedConsoleOrPageErrors": 0,
+    "screenshots": [
+      "evidence/test-logs/sprint-3-audit-fixes/gk-welcome-usecases-svg-1280.png",
+      "evidence/test-logs/sprint-3-audit-fixes/gk-leave-class-modal-1280.png"
+    ]
+  },
+  "cleanup": {
+    "openPorts": [],
+    "tempLeftovers": 0
+  }
+}

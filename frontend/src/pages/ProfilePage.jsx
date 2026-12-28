@@ -8,33 +8,63 @@ import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
+function mapProfileFieldError(fieldErrors) {
+  if (fieldErrors?.displayName) return STRINGS.auth.errors.displayNameInvalid
+  return STRINGS.auth.errors.profileUpdateFailed
+}
+
+function mapPasswordFieldErrors(err) {
+  const fields = err?.fieldErrors || {}
+  const mapped = {}
+  if (fields.currentPassword) {
+    mapped.current = STRINGS.auth.errors.wrongCurrentPassword
+  }
+  if (fields.newPassword) {
+    const raw = String(fields.newPassword).toLowerCase()
+    mapped.new = raw.includes('khác') || raw.includes('different') || raw.includes('same')
+      ? STRINGS.auth.errors.newPasswordSameAsCurrent
+      : STRINGS.auth.errors.passwordInvalid
+  }
+  if (fields.confirmPassword) {
+    mapped.confirm = STRINGS.auth.errors.passwordMismatch
+  }
+  return mapped
+}
+
 /**
- * ProfilePage — ui-spec §5, §6.2, FE-AUTH-01, FE-VIS-01.06
+ * ProfilePage — ui-spec §5, §6.2, FE-AUTH-01, FE-VIS-01.06, PB-06.02 (G06)
  */
 export default function ProfilePage() {
   useDocumentTitle('Profile')
   const { showToast } = useToast()
-  const currentUser = authService.getCurrentUser()
+  const [currentUser, setCurrentUser] = useState(authService.getCurrentUser)
 
   const [displayName, setDisplayName] = useState(currentUser?.displayName || '')
   const [nameLoading, setNameLoading] = useState(false)
   const [nameError, setNameError] = useState('')
+  const [nameSuccess, setNameSuccess] = useState('')
 
   const [currentPassword, setCurrentPassword] = useState('')
   const [newPassword, setNewPassword] = useState('')
   const [confirmNewPassword, setConfirmNewPassword] = useState('')
   const [passLoading, setPassLoading] = useState(false)
   const [passErrors, setPassErrors] = useState({})
+  const [passSuccess, setPassSuccess] = useState('')
+
+  useEffect(() => authService.subscribe(setCurrentUser), [])
 
   useEffect(() => {
-    if (currentUser?.displayName) {
-      setDisplayName(currentUser.displayName)
-    }
+    setDisplayName(currentUser?.displayName || '')
+    setNameError('')
+    setNameSuccess('')
+    setPassErrors({})
+    setPassSuccess('')
   }, [currentUser?.id, currentUser?.displayName])
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault()
     setNameError('')
+    setNameSuccess('')
 
     if (!displayName.trim() || displayName.trim().length < 2 || displayName.trim().length > 100) {
       setNameError(STRINGS.auth.errors.displayNameInvalid)
@@ -44,10 +74,10 @@ export default function ProfilePage() {
     setNameLoading(true)
     try {
       await authService.updateProfile({ displayName: displayName.trim() })
-      showToast({ type: 'success', message: 'Profile updated successfully.' })
+      setNameSuccess(STRINGS.auth.profileUpdateSuccess)
+      showToast({ type: 'success', message: STRINGS.auth.profileUpdateSuccess })
     } catch (err) {
-      // 400 từ backend có fieldErrors.displayName
-      setNameError(err.fieldErrors?.displayName || err.message || 'Failed to update profile.')
+      setNameError(mapProfileFieldError(err.fieldErrors))
     } finally {
       setNameLoading(false)
     }
@@ -55,10 +85,11 @@ export default function ProfilePage() {
 
   const handleChangePassword = async (e) => {
     e.preventDefault()
+    setPassSuccess('')
     const errs = {}
 
     if (!currentPassword) {
-      errs.current = 'Current password is required.'
+      errs.current = STRINGS.auth.errors.currentPasswordRequired
     }
     if (!newPassword || newPassword.length < 6 || newPassword.length > 72 || newPassword !== newPassword.trim()) {
       errs.new = STRINGS.auth.errors.passwordInvalid
@@ -73,22 +104,25 @@ export default function ProfilePage() {
     setPassLoading(true)
     try {
       // AU-06.04 — PUT /users/me/password {currentPassword, newPassword, confirmPassword};
-      // chỉ khi nhận 200 thì service mới thay token trong localStorage
+      // only replaces localStorage jwt on 200 OK.
       await authService.changePassword({ currentPassword, newPassword, confirmPassword: confirmNewPassword })
-      showToast({ type: 'success', message: 'Password changed successfully.' })
+      setPassSuccess(STRINGS.auth.passwordChangeSuccess)
+      showToast({ type: 'success', message: STRINGS.auth.passwordChangeSuccess })
       setCurrentPassword('')
       setNewPassword('')
       setConfirmNewPassword('')
+      setPassErrors({})
     } catch (err) {
-      // 400 từ backend kèm fieldErrors: currentPassword / newPassword / confirmPassword
       if (err.status === 400 && err.fieldErrors) {
-        setPassErrors({
-          current: err.fieldErrors.currentPassword,
-          new: err.fieldErrors.newPassword,
-          confirm: err.fieldErrors.confirmPassword,
-        })
+        const mapped = mapPasswordFieldErrors(err)
+        if (Object.keys(mapped).length > 0) {
+          setPassErrors(mapped)
+        } else {
+          setPassErrors({ general: STRINGS.auth.errors.passwordChangeFailed })
+        }
       } else {
-        showToast({ type: 'error', message: err.message || 'Failed to change password.' })
+        setPassErrors({ general: STRINGS.auth.errors.passwordChangeFailed })
+        showToast({ type: 'error', message: STRINGS.auth.errors.passwordChangeFailed })
       }
     } finally {
       setPassLoading(false)
@@ -106,17 +140,17 @@ export default function ProfilePage() {
           Account Details
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', marginBottom: 'var(--space-6)' }}>
-          <div>
+        <div className="profile-info-grid">
+          <div style={{ minWidth: 0 }}>
             <span style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '2px' }}>
               {STRINGS.auth.usernameLabel}
             </span>
-            <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--color-text)' }}>
+            <span style={{ fontSize: '15px', fontWeight: 600, color: 'var(--color-text)', overflowWrap: 'anywhere' }}>
               {currentUser?.username || '—'}
             </span>
           </div>
 
-          <div>
+          <div style={{ minWidth: 0 }}>
             <span style={{ fontSize: '13px', color: 'var(--color-text-muted)', display: 'block', marginBottom: '2px' }}>
               {STRINGS.auth.roleLabel}
             </span>
@@ -150,6 +184,11 @@ export default function ProfilePage() {
               disabled={nameLoading}
             />
             <FieldError message={nameError} />
+            {nameSuccess && (
+              <p role="status" style={{ margin: 'var(--space-2) 0 0', fontSize: '13px', color: 'var(--color-success)', fontWeight: 500 }}>
+                {nameSuccess}
+              </p>
+            )}
           </div>
 
           <button type="submit" className="btn btn-primary" disabled={nameLoading}>
@@ -213,6 +252,13 @@ export default function ProfilePage() {
             />
             <FieldError message={passErrors.confirm} />
           </div>
+
+          {passErrors.general && <FieldError message={passErrors.general} />}
+          {passSuccess && (
+            <p role="status" style={{ margin: '0 0 var(--space-3)', fontSize: '13px', color: 'var(--color-success)', fontWeight: 500 }}>
+              {passSuccess}
+            </p>
+          )}
 
           <button type="submit" className="btn btn-primary" disabled={passLoading}>
             {passLoading ? <Loading label={STRINGS.common.processing} /> : STRINGS.auth.changePasswordBtn}

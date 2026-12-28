@@ -40,8 +40,9 @@ spring:
 
 app:
   jwt:
-    # HS256 needs >= 256-bit secret. Dev default only — override via env in real use.
-    secret: ${JWT_SECRET:dev-only-change-me-0123456789abcdef0123456789abcdef}
+    # HS256 needs >= 256-bit (32-byte) secret. Leave unset for ephemeral in-memory random key
+    # per JVM session, or set JWT_SECRET (>= 32 bytes) to preserve sessions across restarts.
+    secret: ${JWT_SECRET:}
     expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24h
   storage:
     # Physical file store (Spec §5.3): files renamed to UUID on disk; gitignored (see .gitignore)

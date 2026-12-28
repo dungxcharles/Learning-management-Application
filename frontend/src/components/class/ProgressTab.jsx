@@ -1,5 +1,10 @@
 import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { progressService } from '../../services/progressService.js'
+import {
+  buildProgressSearchParams,
+  resolveInitialProgressSelection,
+} from '../../services/assignmentProgress.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import PageHeader from '../PageHeader.jsx'
@@ -22,6 +27,10 @@ function getStudentInitials(name) {
  * Teacher learning progress overview with TabStrip, item selector, 6 statistic cards, and roster table.
  */
 export default function ProgressTab({ classId }) {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const queryType = searchParams.get('type')
+  const queryId = searchParams.get('id')
+
   const [loadingItems, setLoadingItems] = useState(true)
   const [items, setItems] = useState({ quizzes: [], assignments: [], all: [] })
 
@@ -53,15 +62,6 @@ export default function ProgressTab({ classId }) {
         const res = await progressService.getProgressItems(classId)
         if (cancelled) return
         setItems(res)
-
-        // Select first item of the default type
-        if (res.quizzes.length > 0) {
-          setActiveType('quizzes')
-          setSelectedId(res.quizzes[0].id)
-        } else if (res.assignments.length > 0) {
-          setActiveType('assignments')
-          setSelectedId(res.assignments[0].id)
-        }
       } catch (err) {
         if (!cancelled) {
           setItemsError(errorMessage(err))
@@ -79,18 +79,35 @@ export default function ProgressTab({ classId }) {
     }
   }, [classId, itemsRetry])
 
-  // When switching type (Quizzes / Assignments), select first item of that type
+  // Sync activeType & selectedId from URL query params (?type=&id=) once items are loaded
+  useEffect(() => {
+    if (loadingItems || items.all.length === 0) return
+    const next = resolveInitialProgressSelection(items, queryType, queryId)
+    if (next.activeType !== activeType || String(next.selectedId) !== String(selectedId)) {
+      setProgressData(null)
+      setLoadError(null)
+      setActiveType(next.activeType)
+      setSelectedId(next.selectedId)
+    }
+  }, [items, loadingItems, queryType, queryId])
+
+  // When switching type (Quizzes / Assignments), select first item of that type and sync URL
   const handleTypeChange = (newType) => {
+    const list = newType === 'quizzes' ? items.quizzes : items.assignments
+    const nextId = list.length > 0 ? String(list[0].id) : ''
     setProgressData(null)
     setLoadError(null)
     setActiveType(newType)
-    const list = newType === 'quizzes' ? items.quizzes : items.assignments
-    if (list.length > 0) {
-      setSelectedId(list[0].id)
-    } else {
-      setSelectedId('')
-      setProgressData(null)
-    }
+    setSelectedId(nextId)
+    setSearchParams(buildProgressSearchParams(newType, nextId), { replace: true })
+  }
+
+  const handleSelectItemChange = (nextId) => {
+    const cleanId = String(nextId)
+    setProgressData(null)
+    setLoadError(null)
+    setSelectedId(cleanId)
+    setSearchParams(buildProgressSearchParams(activeType, cleanId), { replace: true })
   }
 
   // Load progress details when selectedId changes or retry triggered
@@ -180,6 +197,8 @@ export default function ProgressTab({ classId }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 'var(--space-3)',
             marginBottom: 'var(--space-6)',
             padding: 'var(--space-4) var(--space-6)',
           }}
@@ -195,21 +214,17 @@ export default function ProgressTab({ classId }) {
             className="form-select"
             style={{ maxWidth: '400px' }}
             value={selectedId}
-            onChange={(e) => { setProgressData(null); setLoadError(null); setSelectedId(e.target.value) }}
+            onChange={(e) => handleSelectItemChange(e.target.value)}
           >
             {activeList.map((item) => (
-              <option key={item.id} value={item.id}>
+              <option key={item.id} value={String(item.id)}>
                 {item.title}
               </option>
             ))}
           </select>
         </div>
       ) : (
-        <div className="content-card" style={{ textAlign: 'center', padding: '32px' }}>
-          <p style={{ color: 'var(--color-text-muted)', margin: 0 }}>
-            No {activeType} available in this class.
-          </p>
-        </div>
+        <EmptyState message={`No ${activeType} available in this class.`} slot="empty-progress" />
       )}
 
       {!selectedId ? null : loadError ? (
@@ -317,7 +332,7 @@ export default function ProgressTab({ classId }) {
               </thead>
               <tbody>
                 {studentList.map((row) => (
-                  <tr key={row.username}>
+                  <tr key={row.studentId ?? row.username}>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
                         <div
@@ -332,6 +347,7 @@ export default function ProgressTab({ classId }) {
                             justifyContent: 'center',
                             fontSize: '12px',
                             fontWeight: 700,
+                            flexShrink: 0,
                           }}
                         >
                           {getStudentInitials(row.displayName)}
@@ -344,12 +360,21 @@ export default function ProgressTab({ classId }) {
                     </td>
                     <td>
                       <StatusBadge status={row.status.replace('_', ' ')} />
+                      {isAssignment && (row.onTimeProcessing || row.rawStatus === 'PROCESSING') && (
+                        <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
+                          {STRINGS.assignments.gradingProcessing}
+                        </div>
+                      )}
                     </td>
                     <td style={{ fontWeight: 700, color: row.numericScore !== null && row.numericScore !== undefined ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
                       {row.numericScore !== null && row.numericScore !== undefined ? row.numericScore.toFixed(2) : '—'}
                     </td>
-                    {isAssignment && <td>{row.feedback || '—'}</td>}
-                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
+                    {isAssignment && (
+                      <td style={{ maxWidth: '280px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
+                        {row.feedback || '—'}
+                      </td>
+                    )}
+                    <td style={{ color: 'var(--color-text-muted)', fontSize: '13px', whiteSpace: 'nowrap' }}>
                       {formatDateTimeGmt7(row.submittedAt)}
                     </td>
                   </tr>

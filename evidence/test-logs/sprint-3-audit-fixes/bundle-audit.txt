@@ -1,0 +1,23 @@
+=== frontend/dist/assets/ ===
+total 628
+drwxr-xr-x 11 mitsuhou mitsuhou   4096 Dec 28 18:17 .
+drwxrwxrwx  3 mitsuhou mitsuhou   4096 Dec 28 18:17 ..
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 auth
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 brand
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 cards
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 empty
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 hero
+-rw-r--r--  1 mitsuhou mitsuhou 542851 Dec 28 18:17 index-BrLSEY4W.js
+-rw-r--r--  1 mitsuhou mitsuhou  49714 Dec 28 18:17 index-JuXRMxsL.css
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 nav
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 system
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 ui
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 18:17 usecases
+=== DemoStatesPage chunk count ===
+0
+=== grep -c '/demo-states' frontend/dist/assets/index-*.js ===
+0
+=== grep -c 'media/features/' frontend/dist/assets/index-*.js ===
+0
+=== grep -cE 'mockDb|cls-a|demo_teacher' frontend/dist/assets/*.js ===
+0

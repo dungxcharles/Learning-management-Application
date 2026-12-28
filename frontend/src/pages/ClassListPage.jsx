@@ -1,8 +1,20 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
 import { authService } from '../services/authService.js'
+import {
+  CLASS_ERROR_ACTIONS,
+  CLASS_VIEWS,
+  applyClassVisibilityChange,
+  createInitialVisibilityState,
+  formatDescriptionPreview,
+  getSessionScopeKey,
+  getVisibleClasses,
+  mapClassActionError,
+  partitionClasses,
+  shouldAcceptVisibilityResponse,
+} from '../services/classVisibility.js'
 import EmptyState from '../components/EmptyState.jsx'
 import Loading from '../components/Loading.jsx'
 import FieldError from '../components/FieldError.jsx'
@@ -21,17 +33,37 @@ function getClassInitials(name) {
   return name.slice(0, 2).toUpperCase()
 }
 
+function formatClassDate(iso) {
+  if (!iso) return ''
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'Asia/Ho_Chi_Minh',
+  }).format(date)
+}
+
 /**
- * ClassListPage — ui-spec §6.7, FE-VIS-02.01 (mockup 01-class-list.png)
+ * ClassListPage — ui-spec §6.7, FE-VIS-02.01, PB-04 (G08 per-user hidden classes & description layout)
  */
 export default function ClassListPage() {
   useDocumentTitle('Classes')
   const { showToast } = useToast()
   const currentUser = authService.getCurrentUser()
   const isTeacher = currentUser?.role === 'TEACHER'
+  const scopeKey = getSessionScopeKey(currentUser)
 
   const [classes, setClasses] = useState([])
+  const [view, setView] = useState(CLASS_VIEWS.ACTIVE)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [pendingIds, setPendingIds] = useState({})
+
+  const scopeKeyRef = useRef(scopeKey)
+  const requestSeqRef = useRef(0)
+  const abortRef = useRef(null)
 
   // Modals
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -42,7 +74,7 @@ export default function ClassListPage() {
   const [classDesc, setClassDesc] = useState('')
   const [createLoading, setCreateLoading] = useState(false)
   const [createError, setCreateError] = useState('')
-  // CL-01.04: joinCode trả về sau khi tạo lớp thành công (201) — hiện ngay trong modal
+  // CL-01.04: joinCode returned after creating a class (201) — displayed inside modal
   const [createdCode, setCreatedCode] = useState('')
 
   // Join form
@@ -50,21 +82,99 @@ export default function ClassListPage() {
   const [joinLoading, setJoinLoading] = useState(false)
   const [joinError, setJoinError] = useState('')
 
-  const loadClasses = async () => {
+  const loadClasses = async (expectedScope = scopeKeyRef.current) => {
+    if (!expectedScope) {
+      setClasses([])
+      setLoading(false)
+      return
+    }
+    abortRef.current?.abort()
+    const controller = new AbortController()
+    abortRef.current = controller
+    const seq = ++requestSeqRef.current
+
     try {
       setLoading(true)
-      const data = await classService.getClasses()
+      setLoadError('')
+      const data = await classService.getClasses({
+        includeHidden: true,
+        signal: controller.signal,
+      })
+      if (!shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
+        return
+      }
       setClasses(data)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load classes.' })
+      if (controller.signal.aborted || err?.code === 'ERR_CANCELED' || err?.name === 'CanceledError' || err?.name === 'AbortError') {
+        return
+      }
+      if (!shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
+        return
+      }
+      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASSES)
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
-      setLoading(false)
+      if (shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
+        setLoading(false)
+      }
     }
   }
 
+  // Reset all visibility state on mount and whenever the signed-in account changes (no cross-account leak).
   useEffect(() => {
-    loadClasses()
-  }, [])
+    scopeKeyRef.current = scopeKey
+    const clean = createInitialVisibilityState(currentUser)
+    setClasses(clean.classes)
+    setView(clean.view)
+    setPendingIds({})
+    setLoadError('')
+    loadClasses(scopeKey)
+
+    return () => {
+      abortRef.current?.abort()
+    }
+  }, [scopeKey])
+
+  const handleToggleVisibility = async (cls) => {
+    const idKey = String(cls.id)
+    if (pendingIds[idKey]) return
+
+    const reqScope = scopeKeyRef.current
+    const targetHidden = !cls.hidden
+    setPendingIds((prev) => ({ ...prev, [idKey]: true }))
+
+    try {
+      if (targetHidden) {
+        await classService.hideClass(cls.id)
+      } else {
+        await classService.unhideClass(cls.id)
+      }
+      if (scopeKeyRef.current !== reqScope) return
+      setClasses((prev) => applyClassVisibilityChange(prev, cls.id, targetHidden))
+      showToast({
+        type: 'success',
+        message: targetHidden ? STRINGS.classes.hideSuccess : STRINGS.classes.unhideSuccess,
+      })
+    } catch (err) {
+      if (scopeKeyRef.current !== reqScope) return
+      showToast({
+        type: 'error',
+        message: mapClassActionError(
+          err,
+          targetHidden ? CLASS_ERROR_ACTIONS.HIDE_CLASS : CLASS_ERROR_ACTIONS.UNHIDE_CLASS,
+        ),
+      })
+    } finally {
+      if (scopeKeyRef.current === reqScope) {
+        setPendingIds((prev) => {
+          const next = { ...prev }
+          delete next[idKey]
+          return next
+        })
+      }
+    }
+  }
 
   const handleCreateSubmit = async (e) => {
     e.preventDefault()
@@ -79,10 +189,10 @@ export default function ClassListPage() {
     try {
       const created = await classService.createClass({ name: className, description: classDesc })
       setCreatedCode(created.code || '')
-      loadClasses()
+      setView(CLASS_VIEWS.ACTIVE)
+      loadClasses(scopeKeyRef.current)
     } catch (err) {
-      // 400 từ backend có fieldErrors.name
-      setCreateError(err.fieldErrors?.name || err.message || 'Failed to create class.')
+      setCreateError(mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS))
     } finally {
       setCreateLoading(false)
     }
@@ -117,14 +227,17 @@ export default function ClassListPage() {
       showToast({ type: 'success', message: STRINGS.classes.joinSuccess })
       setShowJoinModal(false)
       setJoinCode('')
-      loadClasses()
+      setView(CLASS_VIEWS.ACTIVE)
+      loadClasses(scopeKeyRef.current)
     } catch (err) {
-      // 400 fieldErrors.joinCode / 404 NOT_FOUND / 403 FORBIDDEN — hiện message từ backend
-      setJoinError(err.fieldErrors?.joinCode || err.message || 'Failed to join class.')
+      setJoinError(mapClassActionError(err, CLASS_ERROR_ACTIONS.JOIN_CLASS))
     } finally {
       setJoinLoading(false)
     }
   }
+
+  const { activeCount, hiddenCount, totalCount } = partitionClasses(classes)
+  const visibleClasses = getVisibleClasses(classes, view)
 
   return (
     <PagePanel>
@@ -151,80 +264,162 @@ export default function ClassListPage() {
         }
       />
 
+      <div className="class-visibility-bar">
+        <div className="class-visibility-tabs" role="group" aria-label="Class visibility filter">
+          <button
+            type="button"
+            className={`class-visibility-tab ${view === CLASS_VIEWS.ACTIVE ? 'is-active' : ''}`}
+            aria-pressed={view === CLASS_VIEWS.ACTIVE}
+            onClick={() => setView(CLASS_VIEWS.ACTIVE)}
+          >
+            <span>{STRINGS.classes.activeClassesTab}</span>
+            <span className="class-visibility-count">{activeCount}</span>
+          </button>
+          <button
+            type="button"
+            className={`class-visibility-tab ${view === CLASS_VIEWS.HIDDEN ? 'is-active' : ''}`}
+            aria-pressed={view === CLASS_VIEWS.HIDDEN}
+            onClick={() => setView(CLASS_VIEWS.HIDDEN)}
+          >
+            <span>{STRINGS.classes.hiddenClassesTab}</span>
+            <span className="class-visibility-count">{hiddenCount}</span>
+          </button>
+        </div>
+      </div>
+
+      {loadError && !loading && (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text">{loadError}</p>
+          <button
+            type="button"
+            className="btn btn-secondary"
+            onClick={() => loadClasses(scopeKeyRef.current)}
+          >
+            {STRINGS.classes.retryBtn}
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} size={24} />
         </div>
-      ) : classes.length === 0 ? (
-        <EmptyState
-          variant="hero"
-          message={isTeacher ? STRINGS.classes.emptyTeacher : STRINGS.classes.emptyStudent}
-          slot="empty-classes"
-          action={
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => (isTeacher ? setShowCreateModal(true) : setShowJoinModal(true))}
-            >
-              {isTeacher ? STRINGS.classes.createClassBtn : STRINGS.classes.joinClassBtn}
-            </button>
-          }
-        />
+      ) : loadError && totalCount === 0 ? null : visibleClasses.length === 0 ? (
+        view === CLASS_VIEWS.HIDDEN ? (
+          <EmptyState
+            variant="hero"
+            message={STRINGS.classes.emptyHidden}
+            slot="empty-classes"
+            action={
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setView(CLASS_VIEWS.ACTIVE)}
+              >
+                {STRINGS.classes.backToActiveBtn}
+              </button>
+            }
+          />
+        ) : hiddenCount > 0 ? (
+          <EmptyState
+            variant="hero"
+            message={STRINGS.classes.emptyActiveAllHidden}
+            slot="empty-classes"
+            action={
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setView(CLASS_VIEWS.HIDDEN)}
+              >
+                {STRINGS.classes.viewHiddenClassesBtn}
+              </button>
+            }
+          />
+        ) : (
+          <EmptyState
+            variant="hero"
+            message={isTeacher ? STRINGS.classes.emptyTeacher : STRINGS.classes.emptyStudent}
+            slot="empty-classes"
+            action={
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => (isTeacher ? setShowCreateModal(true) : setShowJoinModal(true))}
+              >
+                {isTeacher ? STRINGS.classes.createClassBtn : STRINGS.classes.joinClassBtn}
+              </button>
+            }
+          />
+        )
       ) : (
         <div className="list-rows-container">
-          {classes.map((c) => {
-            // API list không trả memberCount; teacher xem ngày tạo, student xem tên teacher
+          {visibleClasses.map((c) => {
             const subText = isTeacher
-              ? (c.createdAt ? `Created ${new Date(c.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}` : '')
-              : (c.teacherName ? `Teacher: ${c.teacherName}` : '')
+              ? (c.createdAt ? `Created ${formatClassDate(c.createdAt)}` : '')
+              : (c.joinedAt ? `Joined ${formatClassDate(c.joinedAt)}` : (c.teacherName ? `Teacher: ${c.teacherName}` : ''))
+            const descriptionPreview = formatDescriptionPreview(c.description)
+            const isPending = Boolean(pendingIds[String(c.id)])
+            const toggleLabel = c.hidden
+              ? (isPending ? STRINGS.classes.unhidingClass : STRINGS.classes.unhideClassBtn)
+              : (isPending ? STRINGS.classes.hidingClass : STRINGS.classes.hideClassBtn)
 
             return (
-              <Link
+              <div
                 key={c.id}
-                to={`/classes/${c.id}/stream`}
-                className="list-row-card class-list-card"
+                className={`list-row-card class-list-card ${c.hidden ? 'is-hidden-card' : ''}`}
+                data-class-id={c.id}
+                data-hidden={c.hidden ? 'true' : 'false'}
               >
-                <div className="list-row-left">
+                <Link
+                  to={`/classes/${c.id}/stream`}
+                  className="class-card-main-link"
+                >
                   <div className="list-row-avatar">
                     {getClassInitials(c.name)}
                   </div>
                   <div className="list-row-info">
-                    <div className="list-row-title">{c.name}</div>
+                    <div className="class-card-title-row">
+                      <div className="list-row-title">{c.name}</div>
+                      {c.hidden && (
+                        <span className="class-hidden-pill">{STRINGS.classes.hiddenBadge}</span>
+                      )}
+                    </div>
+                    {descriptionPreview && (
+                      <p className="class-card-description" title={descriptionPreview}>
+                        {descriptionPreview}
+                      </p>
+                    )}
                     {subText && (
                       <div className="list-row-subtitle">
                         {subText}
                       </div>
                     )}
                   </div>
-                </div>
+                </Link>
 
-                <div className="list-row-right">
+                <div className="list-row-right class-card-actions">
                   {isTeacher && c.code && (
-                    <span
-                      style={{
-                        fontSize: '12px',
-                        fontFamily: 'var(--font-mono)',
-                        backgroundColor: 'var(--color-surface)',
-                        border: '1px solid var(--color-border)',
-                        padding: '4px 8px',
-                        borderRadius: 'var(--radius-sm)',
-                        color: 'var(--color-text-muted)',
-                      }}
-                    >
+                    <span className="class-code-badge">
                       Code: {c.code}
                     </span>
                   )}
-                  <span
-                    style={{
-                      fontSize: '13px',
-                      fontWeight: 600,
-                      color: 'var(--color-accent)',
-                    }}
+                  <button
+                    type="button"
+                    className="btn btn-secondary class-visibility-btn"
+                    disabled={isPending}
+                    aria-label={`${c.hidden ? STRINGS.classes.unhideClassBtn : STRINGS.classes.hideClassBtn} class ${c.name}`}
+                    onClick={() => handleToggleVisibility(c)}
+                  >
+                    {toggleLabel}
+                  </button>
+                  <Link
+                    to={`/classes/${c.id}/stream`}
+                    className="class-enter-link"
                   >
                     Enter
-                  </span>
+                  </Link>
                 </div>
-              </Link>
+              </div>
             )
           })}
         </div>

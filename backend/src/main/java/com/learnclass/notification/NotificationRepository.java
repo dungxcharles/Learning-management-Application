@@ -56,6 +56,14 @@ public interface NotificationRepository extends JpaRepository<Notification, Long
             """, nativeQuery = true)
     int markReadIfUnread(@Param("id") Long id, @Param("recipientId") Long recipientId);
 
+    @Modifying(clearAutomatically = true, flushAutomatically = true)
+    @Query(value = """
+            UPDATE notification
+            SET read_at = clock_timestamp()
+            WHERE recipient_id = :recipientId AND read_at IS NULL
+            """, nativeQuery = true)
+    int markAllReadForRecipient(@Param("recipientId") Long recipientId);
+
     @Query("""
             SELECT m FROM ClassMember m
             JOIN User u ON u.id = m.studentId

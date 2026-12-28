@@ -1,0 +1,229 @@
+{
+  "time": "2026-12-27T14:33:47.417844+00:00",
+  "database": "learnclass_pb03_legacy_run1",
+  "scope": "PB-03.03 SQL constraints only; PB-04/PB-05 APIs & producers out of scope",
+  "checks": [
+    {
+      "id": "UHC-INSERT-VALID",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-DUPLICATE-PK-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-ON-CONFLICT-IDEMPOTENT",
+      "expected": "1|2026-12-27 21:33:46.937265+07",
+      "actual": "1|2026-12-27 21:33:46.937265+07",
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-BEFORE-CLASS-DELETE",
+      "expected": "2",
+      "actual": "2",
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-ON-DELETE-CASCADE-CL05",
+      "expected": "0|1",
+      "actual": "0|1",
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-UNKNOWN-CLASS-FK",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "UHC-UNKNOWN-USER-FK",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-ASSIGNMENT-SUBMITTED-VALID",
+      "expected": "ASSIGNMENT_SUBMITTED|SUBMISSION|SUBMITTED|1|ASSIGNMENT|t|t",
+      "actual": "ASSIGNMENT_SUBMITTED|SUBMISSION|SUBMITTED|1|ASSIGNMENT|t|t",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-CLASS-MEMBER-JOINED-VALID",
+      "expected": "CLASS_MEMBER_JOINED|CLASS_MEMBER|JOINED|1|CLASS|t|t",
+      "actual": "CLASS_MEMBER_JOINED|CLASS_MEMBER|JOINED|1|CLASS|t|t",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-ASSIGNMENT-SUBMITTED-DUP-IDENTITY",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-CLASS-MEMBER-JOINED-DUP-IDENTITY",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-WRONG-SOURCE-TYPE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-WRONG-FAMILY",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-WRONG-TARGET-TYPE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-WRONG-VERSION-2",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-SCORE-AFTER-NONNULL",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-SUB-SCORE-BEFORE-NONNULL",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-WRONG-SOURCE-TYPE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-WRONG-FAMILY",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-WRONG-TARGET-TYPE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-WRONG-VERSION-2",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-SCORE-AFTER-NONNULL",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-JOIN-SCORE-BEFORE-NONNULL",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-DOCUMENT-UPLOADED",
+      "expected": "DOCUMENT_UPLOADED",
+      "actual": "DOCUMENT_UPLOADED",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-QUIZ-PUBLISHED",
+      "expected": "QUIZ_PUBLISHED",
+      "actual": "QUIZ_PUBLISHED",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-ASSIGNMENT-PUBLISHED",
+      "expected": "ASSIGNMENT_PUBLISHED",
+      "actual": "ASSIGNMENT_PUBLISHED",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-ASSIGNMENT-GRADED-ZERO",
+      "expected": "ASSIGNMENT_GRADED",
+      "actual": "ASSIGNMENT_GRADED",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-ASSIGNMENT-GRADE-UPDATED",
+      "expected": "ASSIGNMENT_GRADE_UPDATED",
+      "actual": "ASSIGNMENT_GRADE_UPDATED",
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-SAME-SCORE-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-DOC-TARGET-MISMATCH",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NE-LEGACY-UNKNOWN-TYPE",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-ACTIVATED-STILL-SET",
+      "expected": "t",
+      "actual": "t",
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-RESET-NULL-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-CHANGE-VALUE-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-DELETE-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-TRUNCATE-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    },
+    {
+      "id": "NS-SECOND-ROW-REJECT",
+      "expected": true,
+      "actual": true,
+      "result": "Đạt"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "POST_VERIFY_PB06_PASS",
+  "batchUploadDbCheck": {
+    "hasValid1": true,
+    "hasValid2": true,
+    "hasInvalidPng": false,
+    "totalDocsInClassA": 6
+  },
+  "documentsInClassA": [
+    "1|XSS Safety TXT|xss_safety.txt|95",
+    "2|Slides PDF Preview|slides_pb06.pdf|193",
+    "3|Syllabus DOCX Metadata|syllabus_pb06.docx|63",
+    "4|Preview Error Probe TXT|error_probe.txt|10",
+    "5|batch_valid_1|batch_valid_1.txt|59",
+    "6|batch_valid_2|batch_valid_2.pdf|193"
+  ],
+  "usersAfterProfileAndSwitch": [
+    "1|teachera_pb06|Teacher Alpha PB06|2",
+    "2|s1_pb06|Student One|2",
+    "3|s2_pb06|Student Two|1"
+  ],
+  "switchAccountRevokedJwtProbe": {
+    "probes": [
+      {
+        "timestamp": "2026-12-27T18:51:41.627Z",
+        "endpoint": "GET /api/v1/users/me",
+        "revokedJwtProbeStatus": 401,
+        "probedAfterLogout": true
+      }
+    ]
+  }
+}

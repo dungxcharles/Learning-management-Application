@@ -1,0 +1,113 @@
+{
+  "classes": {
+    "classA": 1,
+    "classB": 2,
+    "classR": 3,
+    "classC": 4
+  },
+  "documents": {
+    "docA": {
+      "id": 1,
+      "sha256": "7719b784dcc3502a143410ee19fc25976e073ba766dabce980115623014f9eca",
+      "bytes": 101
+    },
+    "docB": {
+      "id": 2,
+      "sha256": "e0d945738ca8145a538e63f560575c33124c4fd31caa6f816c6298c7aad08bca",
+      "bytes": 69
+    },
+    "docC": {
+      "id": 3
+    }
+  },
+  "quizzes": {
+    "quiz1": 1,
+    "quiz2": 2,
+    "quiz3": 3,
+    "quiz4Draft": 4,
+    "quizB": 5
+  },
+  "assignments": {
+    "asg1": 1,
+    "asg2": 2,
+    "asg3": 3,
+    "asg4Draft": 4
+  },
+  "scores": {
+    "q1s1": 0,
+    "q1s2": 6.67,
+    "q3s1": 10
+  },
+  "lpCheck": {
+    "quiz1": {
+      "eligible": 4,
+      "completed": 2,
+      "incomplete": 2,
+      "submitted": null,
+      "graded": null,
+      "average": 3.34,
+      "max": 6.67,
+      "min": 0
+    },
+    "quiz2": {
+      "eligible": 5,
+      "completed": 0,
+      "incomplete": 5,
+      "submitted": null,
+      "graded": null,
+      "average": null,
+      "max": null,
+      "min": null
+    },
+    "quiz3": {
+      "eligible": 5,
+      "completed": 1,
+      "incomplete": 4,
+      "submitted": null,
+      "graded": null,
+      "average": 10,
+      "max": 10,
+      "min": 10
+    },
+    "asg1": {
+      "eligible": 4,
+      "completed": 3,
+      "incomplete": 1,
+      "submitted": 3,
+      "graded": 2,
+      "average": 4,
+      "max": 8,
+      "min": 0
+    },
+    "asg2": {
+      "eligible": 4,
+      "completed": 1,
+      "incomplete": 3,
+      "submitted": 1,
+      "graded": 1,
+      "average": 8.5,
+      "max": 8.5,
+      "min": 8.5
+    },
+    "asg3": {
+      "eligible": 5,
+      "completed": 0,
+      "incomplete": 5,
+      "submitted": 0,
+      "graded": 0,
+      "average": null,
+      "max": null,
+      "min": null
+    },
+    "quizB": {
+      "eligible": 1,
+      "completed": 0,
+      "incomplete": 1,
+      "submitted": null,
+      "graded": null,
+      "average": null,
+      "max": null,
+      "min": null
+    }
+  }
+}

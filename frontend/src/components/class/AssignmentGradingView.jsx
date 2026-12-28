@@ -61,7 +61,12 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
       setSavedForms(JSON.parse(JSON.stringify(initial)))
       setGradeForms(initial)
     } catch (err) {
-      showToast({ type: 'error', message: err.message || 'Failed to load submissions.' })
+      const message = err?.status === 403
+        ? 'You do not have permission to view submissions for this assignment.'
+        : err?.status === 404
+          ? 'Assignment not found.'
+          : 'Failed to load submissions. Please try again.'
+      showToast({ type: 'error', message })
     } finally {
       setLoading(false)
     }
@@ -194,8 +199,13 @@ export default function AssignmentGradingView({ assignmentId, onBack }) {
         })
       )
     } catch (err) {
-      setSummaryError(err.message || 'Failed to save grades.')
-      showToast({ type: 'error', message: err.message || 'Failed to save grades.' })
+      const message = err?.status === 403
+        ? 'You do not have permission to grade submissions for this assignment.'
+        : err?.status === 404
+          ? 'Assignment or submission not found.'
+          : 'Failed to save grades. Please try again.'
+      setSummaryError(message)
+      showToast({ type: 'error', message })
     } finally {
       setIsSaving(false)
     }

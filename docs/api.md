@@ -2,7 +2,7 @@
 
 Base path: `/api/v1` (backend context-path). Content type `application/json`, except uploads (`multipart/form-data`) and downloads (`application/octet-stream`).
 
-Thiết kế bổ sung STAB-06 nằm ở cuối tài liệu. Các phần được ghi **hợp đồng mục tiêu** chưa phải mô tả endpoint/trường đã triển khai; API baseline bên dưới vẫn là nguồn đối chiếu runtime hiện tại.
+Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài liệu để giữ nguyên lịch sử hợp đồng. **Mốc bàn giao tuần 16 (`REL-01.03`, 28/12/2026):** toàn bộ API MVP + STAB (`STAB-09`/`STAB-10`) + Wave 1 (`LP-02..04`) + Wave 3 (`G08` Hide lớp & Notifications mở rộng) đều đã được triển khai, kiểm chứng và đối chiếu khớp 100% với mã nguồn thực tế (xem mục đối chiếu cuối tài liệu).
 
 ## Conventions (binding, Spec §10.2)
 
@@ -39,8 +39,9 @@ Thiết kế bổ sung STAB-06 nằm ở cuối tài liệu. Các phần đượ
 ### CL — classes
 | Method | Path | Summary |
 | :--- | :--- | :--- |
-| GET/POST | `/classes` | CL-02 list (teacher: owned / student: joined); CL-01 create (teacher only) → join_code |
-| GET/PUT/DELETE | `/classes/{id}` | CL-02 detail+edit; CL-05 delete (empty-only, else 409) |
+| GET/POST | `/classes` | CL-02 list (`?includeHidden=false\|true`, mặc định `false`, có `boolean hidden`); CL-01 create (teacher only) → `joinCode` (`hidden: false`) |
+| POST/DELETE | `/classes/{id}/hide` | G08 ẩn / bỏ ẩn lớp cá nhân (idempotent, trả `204 No Content`; không thu hồi quyền `/classes/{id}`) |
+| GET/PUT/DELETE | `/classes/{id}` | CL-02 detail+edit (`ClassResponse` có `hidden`, `ClassDetailResponse` giữ nguyên baseline); CL-05 delete (empty-only → `200 OK`, còn dữ liệu → `409 CLASS_NOT_EMPTY`) |
 | POST | `/classes/join` | CL-03 join by code (student; uppercase-normalized; idempotent via UNIQUE) |
 | POST | `/classes/{id}/leave` | CL-04 student leaves (409 if has attempt/submission) |
 | GET | `/classes/{id}/members` | CL-02 teacher only — students get 403 (U-14) |
@@ -138,18 +139,61 @@ Tham số có kiểu nhưng sai định dạng (ví dụ `deadline=not-a-date`, 
 
 ### LP — progress (teacher of class only)
 
-`LP-01` implementation (browser acceptance PASS): `GET /classes/{classId}/progress?type=quiz&id={quizId}` returns `{ item: { id, classId, title, type: "quiz", deadline }, serverTime, students: [...] }`. Each row contains `studentId`, `username`, `displayName`, `joinedAt`, `status`, `attemptId`, `score`, `effectiveEndTime`, `submittedAt`; nullable fields remain null. Only the Teacher class owner can read it (`401` unauthenticated, `403` other Teachers/Students). Missing classes and missing/draft/quizzes outside the selected class return `404`; missing/invalid selection returns `400`. Authorization precedes roster/attempt access. No credentials or question/answer details are returned.
-
-The roster includes current members with `joinedAt <= currentDeadline` (inclusive), ordered by joined time and Student ID. It uses the existing Quiz status policy: `NOT_STARTED`, `IN_PROGRESS`, `SUBMITTED`, `EXPIRED`; only Submitted has a score, including zero. Teacher reads invoke the existing locked auto-submit path after EET + 5 seconds and completion of timely in-flight requests. Until the attempt is actually finalized it remains In Progress. Reopening/extension uses the current deadline for eligibility. Empty eligible rosters return `students: []`.
-
-The statistics and Assignment progress endpoint below remain planned for LP-02/03/04; their case acceptance is separate from LP-01. The current frontend retains the existing Assignment API path and populates existing cards from the returned Quiz roster.
+**Trạng thái hiện hành (28/12/2026):** Toàn bộ `LP-01` (`type=quiz`), `LP-02` (`type=assignment`), `LP-03` & `LP-04` (`stats` tính tại server) đã triển khai hoàn chỉnh trong `com.learnclass.progress` (`ProgressController`, `ProgressStatsCalculator`) và đã chốt Đạt Wave 1 (`4e8e83d`) cùng `QA-01`/`QA-02`.
 
 | Method | Path | Summary |
 | :--- | :--- | :--- |
-| GET | `/classes/{id}/progress?type=quiz&id={quizId}` | LP-01 + LP-03/04 stats |
-| GET | `/classes/{id}/progress?type=assignment&id={assignmentId}` | LP-02 + LP-03/04 stats |
+| GET | `/classes/{classId}/progress?type=quiz&id={quizId}` | `LP-01` roster + `LP-03/04` server stats |
+| GET | `/classes/{classId}/progress?type=assignment&id={assignmentId}` | `LP-02` roster + `LP-03/04` server stats |
 
-Stats response: `{ eligible: N, completed: X, incomplete: Y, graded?: X, submitted?: Y, average, max, min }` — average/max/min are `null` when nothing scored (LP-04, §11 case 12 → UI shows "—").
+**Quyền & kiểm lỗi dùng chung (`type=quiz` và `type=assignment`):**
+- Chỉ Teacher chủ lớp (`401` chưa đăng nhập, `403` Teacher khác hoặc Student). Kiểm quyền lớp trước khi truy vấn item/roster/attempt/submission.
+- Thiếu hoặc sai `type` (khác `quiz`/`assignment`) hoặc thiếu `id` trả `400 VALIDATION_ERROR` kèm `fieldErrors`.
+- Lớp không tồn tại, hoặc Quiz/Assignment không tồn tại, đang `DRAFT`, hoặc không thuộc `classId` trả `404 NOT_FOUND`. Không trả dữ liệu câu hỏi/đáp án, thông tin xác thực hay `storedFilePath`.
+- Roster luôn chỉ gồm thành viên hiện tại của lớp có `joinedAt <= currentDeadline` (`EligibilityPolicy`), sắp xếp tăng dần theo `joinedAt`, tie-break `studentId` tăng dần. Danh sách đủ điều kiện rỗng trả `students: []` và `stats.eligible = 0`.
+
+**Schema JSON hợp nhất (`LP-01..04`):**
+
+```json
+{
+  "item": {
+    "id": 10,
+    "classId": 2,
+    "title": "Midterm Essay",
+    "type": "quiz | assignment",
+    "deadline": "2026-12-30T12:00:00Z"
+  },
+  "serverTime": "2026-12-27T12:00:00Z",
+  "stats": {
+    "eligible": 10,
+    "completed": 6,
+    "incomplete": 4,
+    "submitted": 6,
+    "graded": 2,
+    "average": 4.00,
+    "max": 8.00,
+    "min": 0.00
+  },
+  "students": []
+}
+```
+
+- **`stats` (`LP-03` & `LP-04` — tính tại Backend làm nguồn sự thật duy nhất):**
+  - `eligible`: số học sinh trong `students` (`joinedAt <= currentDeadline`).
+  - `completed`:
+    - `type=quiz`: số học sinh có `status == "SUBMITTED"` (không tính `IN_PROGRESS` hay đang chờ tự thu).
+    - `type=assignment`: số học sinh đã có `Submission` đã lưu (`status == "SUBMITTED" || status == "GRADED"`); lượt nộp đầu đang xử lý (`onTimeProcessing == true` và chưa có `Submission`) **chưa** tính vào `completed`/`submitted`.
+  - `incomplete`: `eligible - completed`.
+  - `submitted` & `graded`: với `type=assignment`, `submitted == completed` (tổng số đã nộp đã lưu) và `graded` là số bài `status == "GRADED"` (`score != null`); với `type=quiz`, cả hai trường để `null`.
+  - `average`, `max`, `min`: chỉ tính trên tập điểm đã chốt (`SUBMITTED` của Quiz; `GRADED` của Assignment — **bao gồm điểm `0`**). `average` dùng `BigDecimal` chia với `RoundingMode.HALF_UP` làm tròn 2 chữ số thập phân. Khi tập điểm rỗng, cả ba trả `null` (UI hiển thị `"—"`).
+- **Phần tử `students[]` cho `type=quiz` (`LP-01` — giữ tương thích ngược 100%):**
+  `{ studentId, username, displayName, joinedAt, status, attemptId, score, effectiveEndTime, submittedAt }`.
+  - `status`: `NOT_STARTED` | `IN_PROGRESS` | `SUBMITTED` | `EXPIRED` (gọi đường khóa auto-submit hiện có sau `EET + 5s`).
+- **Phần tử `students[]` cho `type=assignment` (`LP-02`):**
+  `{ studentId, username, displayName, joinedAt, status, submissionId, submittedAt, onTimeProcessing, score, feedback, gradedAt }`.
+  - `status`: `NOT_SUBMITTED` | `PROCESSING` | `SUBMITTED` | `GRADED` | `MISSING` theo `AssignmentStudentStatus` & `SubmissionProcessingRegistry` (dùng cùng nguồn dữ liệu với `AS-06`/`AS-07`/`AS-08`, không trả `storedFilePath` hay `fileVersion` nếu không cần).
+  - Các trường bài nộp/điểm là `null` khi chưa nộp hoặc chưa chấm; điểm `0` giữ nguyên `0.00` (khác `null`).
+
 
 
 ## STAB-06.01 — Hợp đồng mục tiêu cho nguồn dữ liệu và Publish
@@ -271,3 +315,58 @@ Backend Notifications (`com.learnclass.notification`, `DbClock`, `Submission.gra
 - **Ba endpoint `/api/v1` đúng hợp đồng:** `GET /api/v1/notifications?limit=20&cursor=...` (JWT bắt buộc, `limit` `1..100`, keyset `occurred_at DESC, notification.id DESC`, cursor opaque Base64URL luôn khóa theo phiên, `{items, unreadCount, nextCursor, serverTime}`, Teacher nhận `200` rỗng), `PATCH /api/v1/notifications/{id}/read` (chỉ chính Student recipient, bỏ qua `recipientId`/`readAt` từ body, idempotent bằng `COALESCE(read_at, clock_timestamp())` kèm short-circuit khi đã đọc, `401`/`403`/`404`), và `GET /api/v1/notifications/{id}/target` (dùng chung `evaluateTargetAccess` với `list`, kiểm `STUDENT` trước DB và kiểm membership lớp trước tồn tại tài nguyên để tránh oracle, `200 {kind, classId, resourceId}` / `403` / `404` generic, masking `UNAVAILABLE` / `"Content unavailable"` / `null`, không rollback `read_at`).
 - **Đồng bộ khóa, đồng hồ và tin cậy:** Thứ tự khóa `class → resource → submission/membership`, một nguồn đồng hồ PostgreSQL `clock_timestamp()` UTC microsecond (`DbClock` + `NotificationEventStore` `FOR SHARE`), transaction nguyên tử, idempotent `INSERT ... ON CONFLICT DO NOTHING` không backfill người mới join, giữ trọn guard `AS-07/08` (`fileVersion`, pending/stale, pre-deadline, `0` khác `null`) và `QZ/AS Publish` (`409`).
 - **Bằng chứng & ranh giới:** [Mục lục STAB-10](../evidence/stabilization/STAB-10/README.md), [hồi quy cuối STAB-10.05](../evidence/stabilization/STAB-10/STAB-10.05/run-01/report.md), [đối chiếu hợp đồng 1-1](../evidence/stabilization/STAB-10/STAB-10.05/run-01/contract-crosscheck.json): `mvn -B -o clean verify` **348/348 Đạt** (58 suite, 0 fail/error/skip, ORM validate 14 bảng/14 repo, `HHH90003004=false`), migration 2 đường (`schema.sql` sạch vs legacy 11 bảng `de88a1c` → `V001` + regrade `7.50→8.50`) **8/8 Đạt**, live API bàn giao **8/8 Đạt**, `secretScan=PASS`. **Lưu ý vận hành & ranh giới:** DB người dùng (`learnclass-postgres`:5432 / Postgres:5433) **chưa tự migrate và chưa bật `notification_state.activated_at`**; toàn bộ `AC-NOTI-01..06` và các biến thể giao diện/trình duyệt `NOTI-09/10/11/13` thuộc phạm vi `STAB-11`/`STAB-12`, chưa được nhận Đạt từ `STAB-10`. Các mục thiết kế STAB-06 phía trên được giữ nguyên lịch sử hợp đồng.
+
+---
+
+## PART-B — Hợp đồng API đợt Phần B (Wave 0 — 27/12/2026)
+
+Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-01..04`). Đây là hợp đồng mục tiêu cho **Wave 2 & Wave 3** (chưa triển khai code tại Wave 0; `LP-02..04` đã mô tả ở mục `### LP` phía trên).
+
+### 1. Nguồn dữ liệu thật cho `B07`, `B09`, `B10` và `G07` (Wave 2 & Wave 3D)
+
+Tái sử dụng các endpoint REST đã kiểm quyền ở server, theo cùng mô hình fan-out có giới hạn đồng thời (`<= 4`) + `AbortController` + phân tách lỗi từng lớp của `STAB-08`/`STAB-09`:
+- **`B07` (`/documents`):** `GET /classes` → `GET /classes/{classId}/documents`; tải file qua `GET /documents/{id}/download` (JWT). Không dùng `legacyOverviewService` / `mock/db.js`.
+- **`B09` (`/home`):** `GET /classes` → fan-out `documents` + `quizzes` + `assignments`.
+  - *Recent Activity* (tối đa 15 mục): dùng đúng quy tắc `publishedAt ?? createdAt` (với nhãn `Published`/`Created`/`Posted`) và tie-break của `STAB-09`; Student chỉ thấy `PUBLISHED`.
+  - *Upcoming Deadlines* (tối đa 6 mục): các Quiz/Assignment `PUBLISHED` có `deadline > serverTime` (sắp xếp `deadline ASC`); với Student loại mục đã `SUBMITTED`/`GRADED`.
+- **`B10` (`/results`):**
+  - *Student:* tái dùng `GET /classes` → `quizzes` (lọc `studentStatus == SUBMITTED`) + `assignments` (lọc `ownSubmission != null`: `SUBMITTED` → `Awaiting grade`, `GRADED` → điểm gồm `0.00`).
+  - *Teacher:* tái dùng `GET /classes` → danh sách Quiz/Assignment `PUBLISHED` → gọi `GET /classes/{classId}/progress?type=quiz|assignment&id={itemId}` (từ **Wave 1 `LP-01..04`**) để lấy chính xác `stats.completed`, `stats.eligible`, `stats.average`. Không tự tính lại công thức ở client.
+- **`G11` Preview TXT/PDF:** tái dùng `GET /documents/{id}/download` qua Axios `responseType: 'blob'` (mang JWT); không mở endpoint tải file công khai không token.
+
+### 2. `G08` — Hide lớp cá nhân (Wave 3B, phụ thuộc `V002`)
+
+| Method | Path | Quyền & Hành vi |
+| :--- | :--- | :--- |
+| GET | `/classes?includeHidden=false\|true` | Mặc định `includeHidden=false`: trả danh sách lớp người dùng có quyền nhưng **loại bỏ** các lớp đã bị chính người dùng đó ẩn trong `user_hidden_class`. Khi `includeHidden=true`: trả đầy đủ kèm trường boolean `hidden` (`true`/`false`) cho từng lớp. |
+| POST | `/classes/{classId}/hide` | JWT bắt buộc. Người dùng phải là Teacher chủ lớp hoặc Student thành viên của `classId` (`403` nếu ngoài quyền, `404` nếu lớp không tồn tại). Idempotent (`ON CONFLICT DO NOTHING`), trả `204 No Content`. Chỉ ảnh hưởng bản thân người gọi. |
+| DELETE | `/classes/{classId}/hide` | JWT bắt buộc. Cùng kiểm quyền thành viên/chủ lớp (`403`/`404`). Xóa dòng trong `user_hidden_class` nếu có (idempotent), trả `204 No Content`. |
+
+*Lưu ý:* Việc ẩn lớp là tùy chọn hiển thị cá nhân, **không** thu hồi quyền truy cập trực tiếp `/classes/{classId}/*`, không ẩn dữ liệu với người khác và không ngăn `CL-05` xóa lớp rỗng (`user_hidden_class.class_id` dùng `ON DELETE CASCADE`).
+
+### 3. Notifications mở rộng — Sự kiện Teacher & `Mark all as read` (Wave 3C, phụ thuộc `V002`)
+
+Giữ nguyên 100% quy tắc `STAB-10` (write-once `notification_state.activated_at`, `DbClock` UTC microsecond, `FOR SHARE`, thứ tự khóa `class → resource → submission/membership`, không backfill, không gửi cho actor).
+
+- **Bổ sung 2 sự kiện cho Teacher chủ lớp:**
+
+| Thao tác thành công | `type` | Identity nghiệp vụ `(source_type, source_id, event_family, source_version)` | `target_type` / `target_id` | Người nhận |
+|---|---|---|---|---|
+| Student nộp Assignment lần đầu | `ASSIGNMENT_SUBMITTED` | `SUBMISSION / submission.id / SUBMITTED / 1` | `ASSIGNMENT / assignment.id` | Teacher chủ lớp (`clazz.teacherId`) |
+| Student tham gia lớp bằng Join Code | `CLASS_MEMBER_JOINED` | `CLASS_MEMBER / member.id / JOINED / 1` | `CLASS / class.id` | Teacher chủ lớp (`clazz.teacherId`) |
+
+- **Cập nhật quyền trên 3 endpoint hiện có + thêm 1 endpoint `read-all`:**
+  - `GET /api/v1/notifications?limit=20&cursor=...`: hoạt động thống nhất cho cả **Student** và **Teacher** (trả các thông báo có `recipient_id = currentUser.id`; khi chưa có trả `items: [], unreadCount: 0, nextCursor: null`).
+  - `PATCH /api/v1/notifications/{id}/read`: cho phép chính recipient (cả Student hoặc Teacher). ID người khác `403`, không tồn tại `404`, chưa login `401`.
+  - `GET /api/v1/notifications/{id}/target`: cho phép chính recipient (Student hoặc Teacher). Với Teacher kiểm lại quyền chủ lớp & tài nguyên đích (`ASSIGNMENT` → `/classes/{classId}/assignments?assignmentId={resourceId}` mở Submissions; `CLASS` → `/classes/{classId}/members`); nếu lớp/bài không còn trả `404` generic và masking `"Content unavailable"`.
+  - **`PATCH /api/v1/notifications/read-all`** *(mới)*: JWT bắt buộc (cả Student và Teacher). Body trống (bỏ qua mọi tham số `recipientId`/`readAt` từ client). Cập nhật `UPDATE notification SET read_at = clock_timestamp() WHERE recipient_id = :currentUserId AND read_at IS NULL` trong 1 transaction. Trả `200 OK` với `{ updatedCount, unreadCount: 0, serverTime }`. Không ghi đè `read_at` của thông báo đã đọc trước đó; không ảnh hưởng tài khoản khác.
+
+### 4. Đối chiếu hợp đồng thực tế mốc bàn giao tuần 16 (`REL-01.03` — 28/12/2026)
+
+- **Phạm vi đối chiếu:** toàn bộ 9 controller tại `backend/src/main/java/com/learnclass/**` (`AuthController`, `UserController`, `ClassController`, `DocumentController`, `QuizController`, `QuizAttemptController`, `AssignmentController`, `ProgressController`, `NotificationController` — tổng **51 endpoint** dưới `/api/v1`).
+- **Điểm làm rõ đã đồng bộ từ Wave 1–3 (`PB-01..06`):**
+  - `GET /api/v1/classes?includeHidden=false|true` trả `List<ClassListItemResponse>` có trường `boolean hidden` (giữ `@JsonInclude(NON_NULL)` không lộ `joinCode` cho Student); `POST /classes` và `PUT /classes/{id}` trả `ClassResponse` có `boolean hidden`; `GET /classes/{id}` giữ nguyên `ClassDetailResponse` (không đổi hợp đồng baseline).
+  - `POST /api/v1/classes/{id}/hide` và `DELETE /api/v1/classes/{id}/hide` trả `204 No Content` (idempotent); `DELETE /api/v1/classes/{id}` (`CL-05`) giữ nguyên `200 OK` kèm `{"message":"Đã xóa lớp học"}` và tự dọn `user_hidden_class` qua `ON DELETE CASCADE`.
+  - `GET /api/v1/classes/{classId}/progress?type=quiz|assignment&id={itemId}` là endpoint hợp nhất duy nhất cho cả Quiz và Assignment, trả object `stats { eligible, completed, incomplete, submitted, graded, average, max, min }` tính tại server (`BigDecimal HALF_UP` scale 2).
+  - `GET /notifications`, `PATCH /notifications/{id}/read`, `GET /notifications/{id}/target` và `PATCH /notifications/read-all` hoạt động thống nhất cho cả Student và Teacher; không nhận `recipientId`/`readAt` từ client.
+- **Kết quả kiểm đối chiếu:** `0` sai lệch giữa hợp đồng tài liệu và runtime đã nghiệm thu (`378/378` Backend tests, `158/158` Frontend tests, `QA-01` & `QA-02` Đạt). Chi tiết lưu tại `evidence/test-logs/sprint-3-rel-01/contract-sync-audit.json`.

@@ -1,0 +1,92 @@
+{
+  "task": "QA-01.04",
+  "tcCode": "TC-QA-01-01",
+  "specReference": "Spec.md §12.7 & docs/tests/e2e-demo.md",
+  "generatedAt": "2026-12-28T13:33:00+07:00",
+  "branch": "feat/remaining",
+  "headCommit": "b83ae9a",
+  "runtimeStack": {
+    "database": "PostgreSQL 18.7 UTF-8 15 tables (learnclass_qa01_demo @ 127.0.0.1:15454, notification_state.activated_at enabled once)",
+    "backend": "learnclass-backend-0.1.0-SNAPSHOT.jar (SHA-256 7fb863b57f3a23ed3716b3e2eea718fbf1ea0963e59a1573d0292cc0f373c174, ddl-auto=validate, 127.0.0.1:18129, storage /tmp/learnclass_qa01_storage)",
+    "frontend": "Production build index-YOgVs-3t.js / index-JuXRMxsL.css served via proxy @ http://127.0.0.1:15207"
+  },
+  "hostVerifiedBrowserOrigin": "http://127.0.0.1:15207",
+  "hostVerifiedScreenshots": [
+    "evidence/test-logs/sprint-3-qa-01/qa01-step5-assignment-replaced-1280.png",
+    "evidence/test-logs/sprint-3-qa-01/qa01-step7-teacher-progress-1280.png",
+    "evidence/test-logs/sprint-3-qa-01/qa01-step8-leave-class-409-1280.png"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "title": "Register Teacher, Student A, Student B & verify roles",
+      "status": "Đạt",
+      "actual": "Registered qa01_teacher (Teacher, sees Create class), qa01_student_a (Student, sees Join class), qa01_student_b (Student, sees Join class) via /register UI; DB confirmed BCrypt ($2a$, len 60) for all 3 users."
+    },
+    {
+      "step": 2,
+      "title": "Teacher creates class & Students A/B join with Join Code",
+      "status": "Đạt",
+      "actual": "Created QA01 Demo Class (Join Code 2GJP4C). Student A joined using lowercase 2gjp4c; Student B joined using 2GJP4C. Both memberships stored in class_member and emitted 2 CLASS_MEMBER_JOINED notifications to Teacher."
+    },
+    {
+      "step": 3,
+      "title": "Teacher uploads PDF Document & Student A downloads it",
+      "status": "Đạt",
+      "actual": "Uploaded qa01_lecture.pdf (627 B, title QA01 Lecture Notes). Student A downloaded via UI and HTTP readback verified 200 OK, Content-Disposition qa01_lecture.pdf, exact SHA-256 cf62d05d2f43491c612ddd6e0e4dbcfab473e3eb59d890558be0d52e55e98708."
+    },
+    {
+      "step": 4,
+      "title": "Shuffled Quiz + Autosave + F5 reload + On-screen change & Manual Submit + QZ-10 Lock",
+      "status": "Đạt",
+      "actual": "Published QA01 Shuffled Quiz (shuffleQuestions=true, shuffleOptions=true, 2 questions). Student A started attempt, selected wrong option 3 on Q1, waited for autosave, pressed F5: exact rendered question/option order ([A.3,B.4,C.5,D.6] / [A.Osaka,B.Sapporo,C.Tokyo,D.Kyoto]) and wrong option 3 restored identically. Changed to correct answers (4 & Tokyo) on screen and manually submitted -> scored 10/10 (2/2), review locked before Deadline+5s ('Detailed answers will be revealed after the deadline (+5 seconds).')."
+    },
+    {
+      "step": 5,
+      "title": "Assignment with DOCX attachment, Student A downloads DOCX, submits PDF A then replaces with PDF B before deadline",
+      "status": "Đạt",
+      "actual": "Published QA01 Lab Assignment attaching qa01_prompt.docx. Student A downloaded DOCX, submitted qa01_sub_a.pdf (28/12/2026 13:03 GMT+7), saw replacement warning ('The new file will fully replace your previous submission. Previous files are not kept.'), replaced with qa01_sub_b.pdf (28/12/2026 13:24 GMT+7). Physical storage /tmp/learnclass_qa01_storage confirmed qa01_sub_a.pdf deleted on disk (U-17), only 3 UUID files remain, and submission SHA-256 matches qa01_sub_b.pdf (cf384b23...)."
+    },
+    {
+      "step": 6,
+      "title": "After deadline: Student B Missing, Teacher downloads PDF B and grades Student A",
+      "status": "Đạt",
+      "actual": "Deadlines shifted to -2 min on isolated test DB (logged in live-db-and-storage-readback.json). Student B showed Missing / '—'. Teacher downloaded Student A's qa01_sub_b.pdf (HTTP 200, SHA-256 matches PDF B), graded 8.5 + 'Strong analysis on PDF B.' -> Student A immediately updated to Graded / 8.50."
+    },
+    {
+      "step": 7,
+      "title": "Teacher Progress & /results + Student personal results, Notifications, and QZ-10 unlocked Quiz review",
+      "status": "Đạt",
+      "actual": "Teacher Progress Quiz (2/1/1, Avg/Max/Min 10.00/10.00/10.00) & Assignment (2/1, Graded: 1 / Submitted: 1, Avg/Max/Min 8.50/8.50/8.50) matched global /results 1-to-1. Student A saw 4 unread notifications (incl. Graded 8.5/10, 768x900 0 overflow), matching /results (Quiz 10.00, Assignment 8.50), Assignment feedback 'Strong analysis on PDF B.', and unlocked QZ-10 detailed question breakdown."
+    },
+    {
+      "step": 8,
+      "title": "4 Defensive Negative Cases (409 Leave Class, 409 Delete Class, >10 MB Upload Rejection, 403 Unauthorized Submission Download)",
+      "status": "Đạt (chức năng phòng vệ đạt 4/4; phát hiện 1 defect nhỏ về ngôn ngữ toast DEF-QA01-01)",
+      "checks": {
+        "leaveClassWithActivity409": "Đạt — POST /api/v1/classes/1/leave returned 409 MEMBER_HAS_ACTIVITY; Student A remained member.",
+        "deleteNonEmptyClass409": "Đạt — DELETE /api/v1/classes/1 returned 409 CLASS_NOT_EMPTY; class intact.",
+        "oversize10_5MbUploadRejected": "Đạt — UI rejected > 10 MB client-side ('File size must not exceed 10 MB.'); raw server HTTP POST /api/v1/classes/1/documents returned 413 PAYLOAD_TOO_LARGE; 0 files added on disk.",
+        "studentBUnauthorizedDownload403": "Đạt — Direct GET /api/v1/submissions/1/download with Student B Bearer JWT returned 403 FORBIDDEN (JSON only, 0 PDF bytes)."
+      }
+    }
+  ],
+  "defectsDiscovered": [
+    {
+      "id": "DEF-QA01-01",
+      "severity": "Minor (UI localization — Spec.md §9.6 / FE-D-02)",
+      "location": "frontend/src/pages/ClassDetailPage.jsx:108, 123 (handleDeleteClass & handleLeaveClass)",
+      "reproduction": "Trigger 409 Conflict via Delete Class (non-empty class) or Leave Class (student with activity) in browser UI.",
+      "expected": "English UI error toast per Spec.md §9.6 (FE-D-02) without leaking raw Vietnamese backend message.",
+      "actual": "Toast displayed raw Vietnamese backend err.message: 'Không thể xóa lớp vì còn 2 thành viên; ...' and 'Thành viên đã có Quiz Attempt hoặc Assignment Submission trong lớp này' (captured in qa01-step8-leave-class-409-1280.png).",
+      "actionTaken": "Closed per Supervisor Option (A): added pure mapClassActionError in frontend/src/services/classVisibility.js, applied across ClassDetailPage.jsx and MembersTab.jsx (0 backend changes), verified with npm run test:classes (6/6), npm run test:all (155/155), npm run build (index-eUadEYqz.js), and live browser verification of all 3 409 English toasts (Delete Class, Remove Student, Leave Class; 0 console/pageerror; after screenshots qa01-def01-after-delete-class-409-1280.png & qa01-def01-after-leave-class-409-1280.png).",
+      "status": "Closed (Verified)"
+    }
+  ],
+  "unexpectedJsConsoleErrors": 0,
+  "pageErrors": 0,
+  "evidenceLogs": [
+    "evidence/test-logs/sprint-3-qa-01/live-proxy.log",
+    "evidence/test-logs/sprint-3-qa-01/live-db-and-storage-readback.json"
+  ]
+}

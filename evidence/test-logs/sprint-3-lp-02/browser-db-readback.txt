@@ -1,0 +1,8 @@
+ id | assignment_id |    username    | score |             feedback             | graded 
+----+---------------+----------------+-------+----------------------------------+--------
+  1 |             1 | student_b_lp02 |       |                                  | f
+  4 |             1 | student_c_lp02 |       |                                  | f
+  2 |             2 | student_b_lp02 |  0.00 | Re-evaluated: missing citations. | t
+  3 |             2 | student_c_lp02 |       |                                  | f
+(4 rows)
+

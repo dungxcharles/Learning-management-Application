@@ -21,10 +21,12 @@ export default function AttachButton({
   file,
   existingFileName,
   onSelect,
+  onSelectMany,
   onValidationChange,
   onRemove,
   accept = '.pdf,.docx,.txt',
   maxSizeMB = 10,
+  multiple = false,
   disabled = false,
   helper,
   error: externalError,
@@ -40,11 +42,19 @@ export default function AttachButton({
   }
 
   const handleChange = (e) => {
-    const selected = e.target.files?.[0]
+    const picked = Array.from(e.target.files || [])
     // Clear input value so selecting the same file again triggers change
     e.target.value = ''
-    if (!selected) return
+    if (picked.length === 0) return
 
+    if (multiple && onSelectMany) {
+      setInternalError('')
+      onValidationChange?.('')
+      onSelectMany(picked)
+      return
+    }
+
+    const selected = picked[0]
     setInternalError('')
     const result = resolveFileSelection(file, selected, { accept, maxSizeMB })
     const message = result.error ? STRINGS.documents.errors[result.error] : ''
@@ -66,6 +76,7 @@ export default function AttachButton({
         type="file"
         id={id}
         accept={accept}
+        multiple={multiple}
         onChange={handleChange}
         disabled={disabled}
         hidden

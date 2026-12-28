@@ -1,12 +1,15 @@
 package com.learnclass.user;
 
+import com.learnclass.TestDbCleaner;
 import com.learnclass.common.BusinessException;
 import com.learnclass.user.dto.RegisterRequest;
 import com.learnclass.user.dto.UserResponse;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,9 +28,17 @@ class AuthServiceTest {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private JdbcTemplate jdbc;
+
     @BeforeEach
     void cleanUp() {
-        userRepository.deleteAll();
+        TestDbCleaner.cleanAll(jdbc);
+    }
+
+    @AfterEach
+    void tearDown() {
+        TestDbCleaner.cleanAll(jdbc);
     }
 
     private RegisterRequest validReq() {

@@ -4,10 +4,12 @@ import com.learnclass.assignment.Assignment;
 import com.learnclass.assignment.AssignmentStatus;
 import com.learnclass.assignment.Submission;
 import com.learnclass.classes.ClassMember;
+import com.learnclass.classes.Clazz;
 import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.document.Document;
 import com.learnclass.quiz.Quiz;
 import com.learnclass.quiz.QuizStatus;
+import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -228,6 +230,100 @@ public class NotificationProducer {
                     assignment.getClassId(), submission.getStudentId(), occurredAt);
             return ownerEligible ? List.of(submission.getStudentId()) : List.of();
         });
+    }
+
+    /**
+     * PB-05.01 (AC-PB-NOTI-01): emits {@code ASSIGNMENT_SUBMITTED} to the class-owner Teacher
+     * ONLY on a student's first saved submission ({@code created == true}), inside the caller's
+     * active transaction. Never notifies the actor themselves and never backfills pre-cutoff rows.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public Optional<UUID> onAssignmentSubmitted(
+            Submission submission,
+            Assignment assignment,
+            Long teacherId,
+            Long actorId
+    ) {
+        if (submission == null || assignment == null || teacherId == null || actorId == null) {
+            return Optional.empty();
+        }
+        if (teacherId.equals(actorId)) {
+            return Optional.empty();
+        }
+        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
+        if (state.activatedAt() == null) {
+            return Optional.empty();
+        }
+        Instant occurredAt = requireAtOrAfterCutoff(state);
+
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                UUID.randomUUID(),
+                NotificationSourceType.SUBMISSION,
+                submission.getId(),
+                NotificationEventFamily.SUBMITTED,
+                1L,
+                NotificationType.ASSIGNMENT_SUBMITTED,
+                assignment.getClassId(),
+                actorId,
+                NotificationTargetType.ASSIGNMENT,
+                assignment.getId(),
+                normalizeTitle(assignment.getTitle(), "Assignment"),
+                occurredAt,
+                null,
+                null
+        );
+        return persistIdempotent(cmd, () -> List.of(teacherId));
+    }
+
+    /**
+     * PB-05.01 (AC-PB-NOTI-01): emits {@code CLASS_MEMBER_JOINED} to the class-owner Teacher
+     * ONLY when a new {@link ClassMember} row is persisted via join code, inside the caller's
+     * active transaction. Never notifies the actor themselves and never backfills pre-cutoff rows.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    public Optional<UUID> onClassMemberJoined(
+            ClassMember member,
+            Clazz clazz,
+            User student
+    ) {
+        if (member == null || clazz == null || student == null) {
+            return Optional.empty();
+        }
+        Long teacherId = clazz.getTeacherId();
+        Long actorId = student.getId();
+        if (teacherId == null || actorId == null || teacherId.equals(actorId)) {
+            return Optional.empty();
+        }
+        NotificationEventStore.LinearizationState state = eventStore.lockStateAndFetchClock();
+        if (state.activatedAt() == null) {
+            return Optional.empty();
+        }
+        Instant occurredAt = requireAtOrAfterCutoff(state);
+
+        String displayTitle = normalizeTitle(student.getDisplayName(), student.getUsername());
+        NotificationEventStore.EventInsertCommand cmd = new NotificationEventStore.EventInsertCommand(
+                UUID.randomUUID(),
+                NotificationSourceType.CLASS_MEMBER,
+                member.getId(),
+                NotificationEventFamily.JOINED,
+                1L,
+                NotificationType.CLASS_MEMBER_JOINED,
+                clazz.getId(),
+                actorId,
+                NotificationTargetType.CLASS,
+                clazz.getId(),
+                displayTitle,
+                occurredAt,
+                null,
+                null
+        );
+        return persistIdempotent(cmd, () -> List.of(teacherId));
+    }
+
+    private static String normalizeTitle(String primary, String fallback) {
+        String candidate = primary != null && !primary.isBlank() ? primary.trim() : fallback;
+        String safe = candidate != null && !candidate.isBlank() ? candidate.trim() : "Notification";
+        return safe.length() <= 255 ? safe : safe.substring(0, 255);
     }
 
     private Optional<UUID> persistIdempotent(
