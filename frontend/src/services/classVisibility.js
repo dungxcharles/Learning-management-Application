@@ -168,7 +168,7 @@ export function mapClassActionError(err, action) {
       || action === CLASS_ERROR_ACTIONS.CREATE_CLASS
     ) {
       if (fieldErrors?.name) {
-        return 'Please enter a valid class name (1–150 characters).'
+        return 'Please enter a valid class name (3–150 characters).'
       }
       if (fieldErrors?.description) {
         return 'Class description is invalid or exceeds the allowed length.'

@@ -22,7 +22,9 @@ import NotFoundPage from './pages/NotFoundPage.jsx'
 import ConflictPage from './pages/ConflictPage.jsx'
 import NetworkErrorPage from './pages/NetworkErrorPage.jsx'
 
-const DemoStatesPage = lazy(() => import('./pages/DemoStatesPage.jsx'))
+const DemoStatesPage = import.meta.env.DEV
+  ? lazy(() => import('./pages/DemoStatesPage.jsx'))
+  : null
 
 /**
  * Route guards — ui-spec §5
@@ -64,14 +66,16 @@ export default function AppRoutes() {
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/409" element={<ConflictPage />} />
       <Route path="/network-error" element={<NetworkErrorPage />} />
-      <Route
-        path="/demo-states"
-        element={(
-          <Suspense fallback={null}>
-            <DemoStatesPage />
-          </Suspense>
-        )}
-      />
+      {import.meta.env.DEV && DemoStatesPage && (
+        <Route
+          path="/demo-states"
+          element={(
+            <Suspense fallback={null}>
+              <DemoStatesPage />
+            </Suspense>
+          )}
+        />
+      )}
 
       {/* Authenticated Pages wrapped in Layout */}
       <Route

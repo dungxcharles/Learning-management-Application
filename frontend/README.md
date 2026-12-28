@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 155 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ 157 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)

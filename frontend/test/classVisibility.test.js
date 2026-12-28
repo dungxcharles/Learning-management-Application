@@ -143,7 +143,7 @@ test('mapClassActionError maps 400, 403, 404, network, and unknown errors withou
     },
     CLASS_ERROR_ACTIONS.UPDATE_CLASS,
   )
-  assert.equal(badNameMsg, 'Please enter a valid class name (1–150 characters).')
+  assert.equal(badNameMsg, 'Please enter a valid class name (3–150 characters).')
   assert.equal(VIETNAMESE_CHAR_RE.test(badNameMsg), false)
 
   const badDescMsg = mapClassActionError(
@@ -222,7 +222,7 @@ test('AUD-03: mapClassActionError maps JOIN_CLASS, CREATE_CLASS, LOAD_CLASSES, H
         fieldErrors: { name: 'Tên lớp không được để trống' },
       },
       CLASS_ERROR_ACTIONS.CREATE_CLASS,
-      'Please enter a valid class name (1–150 characters).',
+      'Please enter a valid class name (3–150 characters).',
     ],
     [
       {

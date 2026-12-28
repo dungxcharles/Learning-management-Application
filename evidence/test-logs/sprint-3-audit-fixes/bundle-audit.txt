@@ -1,18 +1,19 @@
 === frontend/dist/assets/ ===
-total 656
-drwxr-xr-x 11 mitsuhou mitsuhou   4096 Dec 28 16:37 .
-drwxrwxrwx  3 mitsuhou mitsuhou   4096 Dec 28 16:37 ..
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 auth
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 brand
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 cards
--rw-r--r--  1 mitsuhou mitsuhou  25315 Dec 28 16:37 DemoStatesPage-D09zoyxX.js
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 empty
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 hero
--rw-r--r--  1 mitsuhou mitsuhou 544003 Dec 28 16:37 index-CJFGJVJi.js
--rw-r--r--  1 mitsuhou mitsuhou  49714 Dec 28 16:37 index-JuXRMxsL.css
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 nav
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 system
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 ui
-drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 16:37 usecases
-=== grep -cE 'mockDb|cls-a|demo_teacher' frontend/dist/assets/index-*.js ===
+total 628
+drwxr-xr-x 11 mitsuhou mitsuhou   4096 Dec 28 17:46 .
+drwxrwxrwx  3 mitsuhou mitsuhou   4096 Dec 28 17:46 ..
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 auth
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 brand
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 cards
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 empty
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 hero
+-rw-r--r--  1 mitsuhou mitsuhou 542759 Dec 28 17:46 index-B-k8c7RP.js
+-rw-r--r--  1 mitsuhou mitsuhou  49714 Dec 28 17:46 index-JuXRMxsL.css
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 nav
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 system
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 ui
+drwxr-xr-x  2 mitsuhou mitsuhou   4096 Dec 28 17:46 usecases
+=== DemoStatesPage chunk count ===
+0
+=== grep -rnE 'mockDb|cls-a|demo_teacher' frontend/dist/assets/*.js ===
 0

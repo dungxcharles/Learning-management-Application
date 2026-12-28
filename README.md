@@ -123,10 +123,10 @@ Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — V
 ### Kiểm thử & Build tiêu chuẩn
 
 ```bash
-# Backend: toàn bộ 374 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
+# Backend: toàn bộ 377 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
 cd backend && mvn -B clean verify
 
-# Frontend: toàn bộ 155 unit tests (Node built-in runner) và đóng gói production build
+# Frontend: toàn bộ 157 unit tests (Node built-in runner) và đóng gói production build
 cd frontend && npm run test:all && npm run build
 ```
 
