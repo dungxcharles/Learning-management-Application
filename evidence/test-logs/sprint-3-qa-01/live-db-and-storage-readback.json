@@ -1,0 +1,135 @@
+{
+  "generatedAt": "2026-12-28T13:32:30+07:00",
+  "midDemoChecks": {
+    "diskFilesCount": 3,
+    "diskFiles": [
+      {
+        "relPath": "06f86c8a-3ce9-4fe0-aae5-5ae986de5ff3",
+        "sizeBytes": 627,
+        "sha256": "cf62d05d2f43491c612ddd6e0e4dbcfab473e3eb59d890558be0d52e55e98708"
+      },
+      {
+        "relPath": "943c4f9d-e98b-4f31-8e8e-429b59c28103",
+        "sizeBytes": 639,
+        "sha256": "cf384b234ff4ccc54acdbb86ba23f4f1f5e605efee5e4709ebce9bbcae3c3ae3"
+      },
+      {
+        "relPath": "a3ca6dcf-1364-4818-bd21-8866d420086b",
+        "sizeBytes": 920,
+        "sha256": "455cd375be4637d16bd78c7d5cf75329aa65cc7ee24d341fb1877f944e9905f9"
+      }
+    ],
+    "u17PdfADeletedOnDisk": true,
+    "pdfBPresentOnDisk": true,
+    "docPdfPresentOnDisk": true,
+    "promptDocxPresentOnDisk": true,
+    "docDownloadByStudentA": {
+      "status": 200,
+      "contentDisposition": "attachment; filename=\"=?UTF-8?Q?qa01=5Flecture.pdf?=\"; filename*=UTF-8''qa01_lecture.pdf",
+      "sizeBytes": 627,
+      "sha256": "cf62d05d2f43491c612ddd6e0e4dbcfab473e3eb59d890558be0d52e55e98708"
+    },
+    "docDownloadSha256MatchesFixture": true,
+    "subDownloadByTeacher": {
+      "status": 200,
+      "contentDisposition": "attachment; filename=\"=?UTF-8?Q?qa01=5Fsub=5Fb.pdf?=\"; filename*=UTF-8''qa01_sub_b.pdf",
+      "sizeBytes": 639,
+      "sha256": "cf384b234ff4ccc54acdbb86ba23f4f1f5e605efee5e4709ebce9bbcae3c3ae3"
+    },
+    "subDownloadSha256MatchesPdfB": true,
+    "bcryptPasswordCheck": [
+      "qa01_teacher:$2a$:60",
+      "qa01_student_a:$2a$:60",
+      "qa01_student_b:$2a$:60"
+    ],
+    "submissionBeforeShift": [
+      "1|qa01_sub_b.pdf|943c4f9d-e98b-4f31-8e8e-429b59c28103|2026-12-28 13:24:08.134685+07"
+    ],
+    "deadlineShiftSqlApplied": "Shifted class_member/document/quiz/quiz_attempt/assignment/submission timestamps back 2 hours and set quiz.deadline & assignment.deadline = clock_timestamp() - interval '2 minutes' on isolated test DB learnclass_qa01_demo.",
+    "postShiftTimestamps": [
+      "ASG_DEADLINE=2026-12-28 13:23:17.043611+07 NOW=2026-12-28 13:25:17.057899+07",
+      "MEMBER_JOINED=2:2026-12-28 10:42:23.922578+07",
+      "MEMBER_JOINED=3:2026-12-28 10:42:26.543131+07",
+      "QUIZ_DEADLINE=2026-12-28 13:23:17.043033+07 NOW=2026-12-28 13:25:17.057881+07"
+    ]
+  },
+  "step8LiveProbes": {
+    "studentBUnauthorizedSubmissionDownload": {
+      "status": 403,
+      "contentType": "application/json",
+      "body": "{\"timestamp\":\"2026-12-28T06:32:12.498741898Z\",\"status\":403,\"errorCode\":\"FORBIDDEN\",\"message\":\"Bạn không có quyền tải bài nộp này\",\"fieldErrors\":null}",
+      "containsPdfMagic": false
+    },
+    "teacherServerSideOversize10_5MbUpload": {
+      "status": 413,
+      "contentType": "application/json",
+      "body": "{\"timestamp\":\"2026-12-28T06:32:12.580978165Z\",\"status\":413,\"errorCode\":\"PAYLOAD_TOO_LARGE\",\"message\":\"File vượt quá dung lượng tối đa 10 MB (10,485,760 bytes)\",\"fieldErrors\":{\"file\":\"File vượt quá dung lượng tối đa 10 MB (10,485,760 bytes)\"}}"
+    }
+  },
+  "finalDiskStorage": {
+    "dir": "/tmp/learnclass_qa01_storage",
+    "fileCount": 3,
+    "files": [
+      {
+        "relPath": "06f86c8a-3ce9-4fe0-aae5-5ae986de5ff3",
+        "sizeBytes": 627,
+        "sha256": "cf62d05d2f43491c612ddd6e0e4dbcfab473e3eb59d890558be0d52e55e98708"
+      },
+      {
+        "relPath": "943c4f9d-e98b-4f31-8e8e-429b59c28103",
+        "sizeBytes": 639,
+        "sha256": "cf384b234ff4ccc54acdbb86ba23f4f1f5e605efee5e4709ebce9bbcae3c3ae3"
+      },
+      {
+        "relPath": "a3ca6dcf-1364-4818-bd21-8866d420086b",
+        "sizeBytes": 920,
+        "sha256": "455cd375be4637d16bd78c7d5cf75329aa65cc7ee24d341fb1877f944e9905f9"
+      }
+    ],
+    "u17PdfAStillAbsent": true,
+    "oversizeFileNotStored": true
+  },
+  "finalDatabaseReadback": {
+    "users": [
+      "1|qa01_teacher|TEACHER|$2a$:60",
+      "2|qa01_student_a|STUDENT|$2a$:60",
+      "3|qa01_student_b|STUDENT|$2a$:60"
+    ],
+    "classes": [
+      "1|QA01 Demo Class|2GJP4C|1"
+    ],
+    "class_member": [
+      "1|1|2|2026-12-28 10:42:23.922578+07",
+      "2|1|3|2026-12-28 10:42:26.543131+07"
+    ],
+    "document": [
+      "1|QA01 Lecture Notes|qa01_lecture.pdf|06f86c8a-3ce9-4fe0-aae5-5ae986de5ff3|627"
+    ],
+    "quiz": [
+      "1|QA01 Shuffled Quiz|PUBLISHED|true|true|2026-12-28 13:23:17.043033+07"
+    ],
+    "quiz_attempt": [
+      "1|1|2|SUBMITTED|10.00"
+    ],
+    "assignment": [
+      "1|QA01 Lab Assignment|PUBLISHED|qa01_prompt.docx|2026-12-28 13:23:17.043611+07"
+    ],
+    "submission": [
+      "1|1|2|qa01_sub_b.pdf|943c4f9d-e98b-4f31-8e8e-429b59c28103|8.50|Strong analysis on PDF B."
+    ],
+    "notification_event": [
+      "CLASS_MEMBER_JOINED|CLASS_MEMBER|JOINED|CLASS|null",
+      "CLASS_MEMBER_JOINED|CLASS_MEMBER|JOINED|CLASS|null",
+      "DOCUMENT_UPLOADED|DOCUMENT|CREATED|DOCUMENT|null",
+      "QUIZ_PUBLISHED|QUIZ|PUBLISHED|QUIZ|null",
+      "ASSIGNMENT_PUBLISHED|ASSIGNMENT|PUBLISHED|ASSIGNMENT|null",
+      "ASSIGNMENT_SUBMITTED|SUBMISSION|SUBMITTED|ASSIGNMENT|null",
+      "ASSIGNMENT_GRADED|SUBMISSION|GRADE_CHANGED|ASSIGNMENT|8.50"
+    ],
+    "notification_counts_by_user": [
+      "qa01_teacher|total=3|unread=3",
+      "qa01_student_a|total=4|unread=4",
+      "qa01_student_b|total=3|unread=3"
+    ]
+  }
+}

@@ -106,3 +106,92 @@ export function formatDescriptionPreview(description) {
   if (typeof description !== 'string') return ''
   return description.replace(/\s+/g, ' ').trim()
 }
+
+export const CLASS_ERROR_ACTIONS = Object.freeze({
+  LOAD_CLASS: 'loadClass',
+  UPDATE_CLASS: 'updateClass',
+  DELETE_CLASS: 'deleteClass',
+  LEAVE_CLASS: 'leaveClass',
+  LOAD_MEMBERS: 'loadMembers',
+  REMOVE_MEMBER: 'removeMember',
+})
+
+const FALLBACK_MESSAGES = Object.freeze({
+  [CLASS_ERROR_ACTIONS.LOAD_CLASS]: 'Failed to load class details. Please try again.',
+  [CLASS_ERROR_ACTIONS.UPDATE_CLASS]: 'Failed to update class. Please try again.',
+  [CLASS_ERROR_ACTIONS.DELETE_CLASS]: 'Failed to delete class. Please try again.',
+  [CLASS_ERROR_ACTIONS.LEAVE_CLASS]: 'Failed to leave class. Please try again.',
+  [CLASS_ERROR_ACTIONS.LOAD_MEMBERS]: 'Failed to load class members. Please try again.',
+  [CLASS_ERROR_ACTIONS.REMOVE_MEMBER]: 'Failed to remove student. Please try again.',
+})
+
+/**
+ * Map backend/network errors on class detail & roster actions to 100% English UI copy.
+ * Never echoes raw backend `err.message` or `fieldErrors` text (Spec §9.6 / FE-D-02).
+ */
+export function mapClassActionError(err, action) {
+  const status = err?.status ?? err?.response?.status ?? null
+  const code = String(
+    err?.code || err?.errorCode || err?.response?.data?.errorCode || '',
+  ).toUpperCase()
+  const fieldErrors = err?.fieldErrors || err?.response?.data?.fieldErrors || null
+
+  if (code === 'CLASS_NOT_EMPTY' || (action === CLASS_ERROR_ACTIONS.DELETE_CLASS && status === 409)) {
+    return 'Cannot delete this class because it still has members, documents, quizzes, or assignments.'
+  }
+
+  if (code === 'MEMBER_HAS_ACTIVITY' || status === 409) {
+    if (action === CLASS_ERROR_ACTIONS.LEAVE_CLASS) {
+      return 'You cannot leave this class because you already have quiz attempts or assignment submissions.'
+    }
+    if (action === CLASS_ERROR_ACTIONS.REMOVE_MEMBER) {
+      return 'Cannot remove this student because they already have quiz attempts or assignment submissions in this class.'
+    }
+  }
+
+  if (status === 400 || code === 'VALIDATION_ERROR') {
+    if (action === CLASS_ERROR_ACTIONS.UPDATE_CLASS) {
+      if (fieldErrors?.name) {
+        return 'Please enter a valid class name (1–150 characters).'
+      }
+      if (fieldErrors?.description) {
+        return 'Class description is invalid or exceeds the allowed length.'
+      }
+      return 'Please check the class name and description and try again.'
+    }
+    return 'Invalid request. Please check your input and try again.'
+  }
+
+  if (status === 403 || code === 'FORBIDDEN') {
+    switch (action) {
+      case CLASS_ERROR_ACTIONS.DELETE_CLASS:
+        return 'You do not have permission to delete this class.'
+      case CLASS_ERROR_ACTIONS.UPDATE_CLASS:
+        return 'You do not have permission to edit this class.'
+      case CLASS_ERROR_ACTIONS.LEAVE_CLASS:
+        return 'You do not have permission to leave this class.'
+      case CLASS_ERROR_ACTIONS.LOAD_MEMBERS:
+        return 'You do not have permission to view the class roster.'
+      case CLASS_ERROR_ACTIONS.REMOVE_MEMBER:
+        return 'You do not have permission to remove students from this class.'
+      default:
+        return 'You do not have permission to perform this action.'
+    }
+  }
+
+  if (status === 404 || code === 'NOT_FOUND') {
+    if (action === CLASS_ERROR_ACTIONS.REMOVE_MEMBER) {
+      return 'This student is no longer enrolled in the class.'
+    }
+    if (action === CLASS_ERROR_ACTIONS.LEAVE_CLASS) {
+      return 'Class not found or you are no longer a member.'
+    }
+    return 'Class not found.'
+  }
+
+  if (code === 'ERR_NETWORK' || code === 'ECONNABORTED' || (!status && err?.request)) {
+    return 'Unable to reach the server. Please check your connection and try again.'
+  }
+
+  return FALLBACK_MESSAGES[action] || 'Something went wrong. Please try again.'
+}

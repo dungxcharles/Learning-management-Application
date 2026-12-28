@@ -1,0 +1,74 @@
+{
+  "task": "QA-01.03",
+  "tcCode": "TC-QA-01-02",
+  "generatedAt": "2026-12-28T11:48:30+07:00",
+  "branch": "feat/remaining",
+  "headCommit": "b83ae9a",
+  "specReference": "Spec.md §9 (9.1-9.6)",
+  "screenGroupsAudited": [
+    {"group": 1, "name": "Welcome (Public)", "routes": ["/"], "status": "Đạt"},
+    {"group": 2, "name": "Login (Auth)", "routes": ["/login"], "status": "Đạt"},
+    {"group": 3, "name": "Register (Auth)", "routes": ["/register"], "status": "Đạt"},
+    {"group": 4, "name": "Home Overview", "routes": ["/home"], "status": "Đạt"},
+    {"group": 5, "name": "Notifications", "routes": ["/notifications"], "status": "Đạt"},
+    {"group": 6, "name": "Classes List (Teacher/Student + Hide/Unhide)", "routes": ["/classes"], "status": "Đạt"},
+    {"group": 7, "name": "Class Workspace (Stream, Documents, Quizzes, Assignments, Members, Progress)", "routes": ["/classes/:id/*"], "status": "Đạt"},
+    {"group": 8, "name": "Global Documents", "routes": ["/documents"], "status": "Đạt"},
+    {"group": 9, "name": "Global Quizzes", "routes": ["/quizzes"], "status": "Đạt"},
+    {"group": 10, "name": "Global Assignments", "routes": ["/assignments"], "status": "Đạt"},
+    {"group": 11, "name": "Global Results", "routes": ["/results"], "status": "Đạt"},
+    {"group": 12, "name": "User Profile", "routes": ["/profile"], "status": "Đạt"}
+  ],
+  "uiRequirements": {
+    "mandatoryUiStates": {
+      "loadingState": "Đạt — buttons disabled & spinner during async form submit/upload/fetch",
+      "emptyState": "Đạt — EmptyState shown across Classes, Documents, Quizzes, Assignments, Progress, Stream, Notifications, Home, Results",
+      "validationErrorState": "Đạt — inline English field error messages & error banners",
+      "permissionSessionErrorState": "Đạt — 401 clears session & redirects /login; 403 shows Forbidden / permission notice without logging out",
+      "conflict409State": "Đạt — displays clear English conflict reason & refreshes state (leave class with activity, delete non-empty class, locked quiz/assignment edit, concurrent grading)"
+    },
+    "confirmDialogs": {
+      "status": "Đạt",
+      "evidence": "6 components/pages using ConfirmDialog or role=dialog for destructive delete, leave class, quiz submit with unanswered warning, and assignment file replace confirmation"
+    },
+    "accessibilityLabelsAndBadges": {
+      "formLabelsStatus": "Đạt",
+      "labelFilesCount": 13,
+      "statusBadgesTextPlusColor": "Đạt — Submitted, Missing, Graded, Expired, Not Started, In Progress, Not Submitted, Processing all rendered with explicit English text labels combined with color tokens",
+      "keyboardSupport": "Đạt — Sidebar 7 items, AccountMenu Switch account, Mobile Drawer Escape key, Notifications mark-read, Hide/Unhide buttons"
+    },
+    "englishOnlyAndNoIconLibrary": {
+      "frontendDependencies": ["axios", "react", "react-dom", "react-router-dom"],
+      "frontendDevDependencies": ["@vitejs/plugin-react", "vite"],
+      "iconLibraryCount": 0,
+      "assetImageUsed": true,
+      "productionScreensEnglishOnly": "Đạt (đã đóng DEF-QA01-01 theo Phương án A của Supervisor: thêm hàm thuần mapClassActionError trong frontend/src/services/classVisibility.js áp dụng cho ClassDetailPage.jsx và MembersTab.jsx, unit test 6/6 test:classes & 155/155 test:all PASS, build index-eUadEYqz.js sạch, xác minh trực tiếp trên trình duyệt thật 3 toast 409 Remove Student / Delete Class / Leave Class đều 100% tiếng Anh — ảnh đối chiếu trước-sau qa01-step8-leave-class-409-1280.png vs qa01-def01-after-delete-class-409-1280.png & qa01-def01-after-leave-class-409-1280.png).",
+      "nonProductionNote": "Dev-only prototype showcase page /demo-states (frontend/src/pages/DemoStatesPage.jsx) contains bilingual parenthetical annotations from Sprint 1 prototype and is not linked from any production navigation."
+    },
+    "responsiveViewports": {
+      "viewportsTested": ["390x844", "768x900", "1105x900", "1920x1080"],
+      "automatedDomMatrix": "68/68 PASS (12 screen groups / 17 routes x 4 viewports, 0 horizontal overflow, 0 console/pageerror) verified at identical bundle index-YOgVs-3t.js in evidence/test-logs/part-b-pb-06/viewport-12x4-measurements.json",
+      "liveQa01Check": "Verified interactively during QA-01.04 E2E demo at 1280x900 and 768x900"
+    }
+  },
+  "browserCoverageSection9_5": [
+    {
+      "browser": "Chromium / Built-in Webview (Chrome-compatible engine)",
+      "availableInEnv": true,
+      "status": "Đạt",
+      "notes": "Verified on production build index-YOgVs-3t.js in QA-01.04 (TC-QA-01-01) and PB-06 68-cell viewport matrix."
+    },
+    {
+      "browser": "Microsoft Edge",
+      "availableInEnv": false,
+      "status": "Chưa chạy",
+      "notes": "Microsoft Edge is not installed in this Linux verification environment (msedge/microsoft-edge binary unavailable)."
+    },
+    {
+      "browser": "Mozilla Firefox",
+      "availableInEnv": true,
+      "status": "Chưa chạy",
+      "notes": "Firefox binary exists on host (/usr/bin/firefox) but interactive browser subagent automation runs Chromium webview only; no automated Firefox verification run was executed in QA-01."
+    }
+  ]
+}

@@ -2,12 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
+  CLASS_ERROR_ACTIONS,
   CLASS_VIEWS,
   applyClassVisibilityChange,
   createInitialVisibilityState,
   formatDescriptionPreview,
   getSessionScopeKey,
   getVisibleClasses,
+  mapClassActionError,
   partitionClasses,
   shouldAcceptVisibilityResponse,
 } from '../src/services/classVisibility.js'
@@ -94,4 +96,93 @@ test('formatDescriptionPreview collapses blank descriptions and normalizes white
   )
   const unbroken = 'D'.repeat(200)
   assert.equal(formatDescriptionPreview(unbroken), unbroken)
+})
+
+const VIETNAMESE_CHAR_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i
+
+test('mapClassActionError maps 409 CLASS_NOT_EMPTY and MEMBER_HAS_ACTIVITY to 100% English', () => {
+  const deleteErr = {
+    status: 409,
+    code: 'CLASS_NOT_EMPTY',
+    message: 'Không thể xóa lớp vì còn 2 thành viên; còn 1 tài liệu',
+  }
+  const deleteMsg = mapClassActionError(deleteErr, CLASS_ERROR_ACTIONS.DELETE_CLASS)
+  assert.equal(
+    deleteMsg,
+    'Cannot delete this class because it still has members, documents, quizzes, or assignments.',
+  )
+  assert.equal(VIETNAMESE_CHAR_RE.test(deleteMsg), false)
+
+  const leaveErr = {
+    status: 409,
+    code: 'MEMBER_HAS_ACTIVITY',
+    message: 'Thành viên đã có Quiz Attempt hoặc Assignment Submission trong lớp này',
+  }
+  const leaveMsg = mapClassActionError(leaveErr, CLASS_ERROR_ACTIONS.LEAVE_CLASS)
+  assert.equal(
+    leaveMsg,
+    'You cannot leave this class because you already have quiz attempts or assignment submissions.',
+  )
+  assert.equal(VIETNAMESE_CHAR_RE.test(leaveMsg), false)
+
+  const removeMsg = mapClassActionError(leaveErr, CLASS_ERROR_ACTIONS.REMOVE_MEMBER)
+  assert.equal(
+    removeMsg,
+    'Cannot remove this student because they already have quiz attempts or assignment submissions in this class.',
+  )
+  assert.equal(VIETNAMESE_CHAR_RE.test(removeMsg), false)
+})
+
+test('mapClassActionError maps 400, 403, 404, network, and unknown errors without leaking Vietnamese text', () => {
+  const badNameMsg = mapClassActionError(
+    {
+      status: 400,
+      code: 'VALIDATION_ERROR',
+      message: 'Dữ liệu không hợp lệ',
+      fieldErrors: { name: 'Tên lớp không được để trống' },
+    },
+    CLASS_ERROR_ACTIONS.UPDATE_CLASS,
+  )
+  assert.equal(badNameMsg, 'Please enter a valid class name (1–150 characters).')
+  assert.equal(VIETNAMESE_CHAR_RE.test(badNameMsg), false)
+
+  const badDescMsg = mapClassActionError(
+    {
+      status: 400,
+      code: 'VALIDATION_ERROR',
+      message: 'Dữ liệu không hợp lệ',
+      fieldErrors: { description: 'Mô tả quá dài' },
+    },
+    CLASS_ERROR_ACTIONS.UPDATE_CLASS,
+  )
+  assert.equal(badDescMsg, 'Class description is invalid or exceeds the allowed length.')
+  assert.equal(VIETNAMESE_CHAR_RE.test(badDescMsg), false)
+
+  const forbiddenMsg = mapClassActionError(
+    { status: 403, code: 'FORBIDDEN', message: 'Bạn không có quyền truy cập' },
+    CLASS_ERROR_ACTIONS.LOAD_MEMBERS,
+  )
+  assert.equal(forbiddenMsg, 'You do not have permission to view the class roster.')
+  assert.equal(VIETNAMESE_CHAR_RE.test(forbiddenMsg), false)
+
+  const notFoundMsg = mapClassActionError(
+    { status: 404, code: 'NOT_FOUND', message: 'Không tìm thấy thành viên' },
+    CLASS_ERROR_ACTIONS.REMOVE_MEMBER,
+  )
+  assert.equal(notFoundMsg, 'This student is no longer enrolled in the class.')
+  assert.equal(VIETNAMESE_CHAR_RE.test(notFoundMsg), false)
+
+  const networkMsg = mapClassActionError(
+    { code: 'ERR_NETWORK', message: 'Lỗi mạng không xác định' },
+    CLASS_ERROR_ACTIONS.LOAD_CLASS,
+  )
+  assert.equal(networkMsg, 'Unable to reach the server. Please check your connection and try again.')
+  assert.equal(VIETNAMESE_CHAR_RE.test(networkMsg), false)
+
+  const fallbackMsg = mapClassActionError(
+    { status: 500, message: 'Lỗi hệ thống nghiêm trọng từ backend' },
+    CLASS_ERROR_ACTIONS.DELETE_CLASS,
+  )
+  assert.equal(fallbackMsg, 'Failed to delete class. Please try again.')
+  assert.equal(VIETNAMESE_CHAR_RE.test(fallbackMsg), false)
 })
