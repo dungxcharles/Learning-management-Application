@@ -76,13 +76,14 @@ export function resourceProgressKey(item) {
 
 /**
  * Compares deadline against serverTime strictly using server timestamps.
- * Returns true if deadline <= serverTime, false if deadline > serverTime, null if indeterminate.
+ * Matches Spec.md §5.2 & backend `now.isAfter(deadline)`:
+ * returns true if deadline < serverTime (serverTime > deadline), false if serverTime <= deadline, null if indeterminate.
  */
 export function isPastDueByServerTime(deadline, serverTime) {
   const deadlineUs = parseServerTimestamp(deadline)
   const serverUs = parseServerTimestamp(serverTime)
   if (deadlineUs === null || serverUs === null) return null
-  return deadlineUs <= serverUs
+  return deadlineUs < serverUs
 }
 
 export function isAssignmentReadyToGrade(item, progressStats, fallbackServerTime = null) {

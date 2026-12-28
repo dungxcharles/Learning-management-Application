@@ -1,11 +1,5 @@
 import api from '../api/axios.js'
-import { mockDb } from '../mock/db.js'
-import { authService } from './authService.js'
 import { adaptAttemptResult, adaptTeacherAttemptRow } from '../components/class/quizResultAdapter.js'
-
-function delay(ms = 350) {
-  return new Promise((resolve) => setTimeout(resolve, ms))
-}
 
 function adaptQuiz(quiz) {
   const referenceNow = quiz.serverTime ? new Date(quiz.serverTime) : new Date()
@@ -131,16 +125,6 @@ export const quizService = {
       })),
       savedAnswers: data.savedAnswers && typeof data.savedAnswers === 'object' ? data.savedAnswers : {},
     }
-  },
-
-  async getAttempt(quizId) {
-    await delay(150)
-    const currentUser = authService.getCurrentUser()
-    const db = mockDb.get()
-    const attempt = db.quizAttempts.find(
-      (a) => a.quizId === quizId && a.username === currentUser?.username
-    )
-    return attempt || null
   },
 
   async saveAnswer(attemptId, questionId, optionId) {

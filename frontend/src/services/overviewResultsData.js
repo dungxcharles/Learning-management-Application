@@ -278,7 +278,7 @@ export async function collectTeacherResults(
         id: item.id,
         title: item.title,
         deadline: item.deadline ?? null,
-        targetPath: `/classes/${classId}/progress`,
+        targetPath: `/classes/${classId}/progress?type=${progressType}&id=${itemId}`,
       })
     }
   }

@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import { authService } from './services/authService.js'
@@ -20,7 +21,8 @@ import ForbiddenPage from './pages/ForbiddenPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import ConflictPage from './pages/ConflictPage.jsx'
 import NetworkErrorPage from './pages/NetworkErrorPage.jsx'
-import DemoStatesPage from './pages/DemoStatesPage.jsx'
+
+const DemoStatesPage = lazy(() => import('./pages/DemoStatesPage.jsx'))
 
 /**
  * Route guards — ui-spec §5
@@ -62,7 +64,14 @@ export default function AppRoutes() {
       <Route path="/404" element={<NotFoundPage />} />
       <Route path="/409" element={<ConflictPage />} />
       <Route path="/network-error" element={<NetworkErrorPage />} />
-      <Route path="/demo-states" element={<DemoStatesPage />} />
+      <Route
+        path="/demo-states"
+        element={(
+          <Suspense fallback={null}>
+            <DemoStatesPage />
+          </Suspense>
+        )}
+      />
 
       {/* Authenticated Pages wrapped in Layout */}
       <Route

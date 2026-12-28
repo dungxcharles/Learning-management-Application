@@ -1,11 +1,13 @@
 package com.learnclass.config;
 
+import com.learnclass.TestDbCleaner;
 import com.learnclass.user.AuthService;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.LoginResponse;
 import com.learnclass.user.dto.RegisterRequest;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +19,7 @@ import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -44,6 +47,9 @@ class JwtAuthFilterIntegrationTest {
     @Autowired
     JwtService jwtService;
 
+    @Autowired
+    JdbcTemplate jdbc;
+
     @Value("${app.jwt.secret}")
     String jwtSecret;
 
@@ -53,7 +59,12 @@ class JwtAuthFilterIntegrationTest {
 
     @BeforeEach
     void cleanUp() {
-        userRepository.deleteAll();
+        TestDbCleaner.cleanAll(jdbc);
+    }
+
+    @AfterEach
+    void tearDown() {
+        TestDbCleaner.cleanAll(jdbc);
     }
 
     private User seed() {

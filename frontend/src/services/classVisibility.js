@@ -108,6 +108,11 @@ export function formatDescriptionPreview(description) {
 }
 
 export const CLASS_ERROR_ACTIONS = Object.freeze({
+  LOAD_CLASSES: 'loadClasses',
+  CREATE_CLASS: 'createClass',
+  JOIN_CLASS: 'joinClass',
+  HIDE_CLASS: 'hideClass',
+  UNHIDE_CLASS: 'unhideClass',
   LOAD_CLASS: 'loadClass',
   UPDATE_CLASS: 'updateClass',
   DELETE_CLASS: 'deleteClass',
@@ -117,6 +122,11 @@ export const CLASS_ERROR_ACTIONS = Object.freeze({
 })
 
 const FALLBACK_MESSAGES = Object.freeze({
+  [CLASS_ERROR_ACTIONS.LOAD_CLASSES]: 'Failed to load classes. Please try again.',
+  [CLASS_ERROR_ACTIONS.CREATE_CLASS]: 'Failed to create class. Please try again.',
+  [CLASS_ERROR_ACTIONS.JOIN_CLASS]: 'Failed to join class. Please try again.',
+  [CLASS_ERROR_ACTIONS.HIDE_CLASS]: 'Failed to hide class. Please try again.',
+  [CLASS_ERROR_ACTIONS.UNHIDE_CLASS]: 'Failed to restore class. Please try again.',
   [CLASS_ERROR_ACTIONS.LOAD_CLASS]: 'Failed to load class details. Please try again.',
   [CLASS_ERROR_ACTIONS.UPDATE_CLASS]: 'Failed to update class. Please try again.',
   [CLASS_ERROR_ACTIONS.DELETE_CLASS]: 'Failed to delete class. Please try again.',
@@ -126,7 +136,7 @@ const FALLBACK_MESSAGES = Object.freeze({
 })
 
 /**
- * Map backend/network errors on class detail & roster actions to 100% English UI copy.
+ * Map backend/network errors on class list, detail, and roster actions to 100% English UI copy.
  * Never echoes raw backend `err.message` or `fieldErrors` text (Spec §9.6 / FE-D-02).
  */
 export function mapClassActionError(err, action) {
@@ -150,7 +160,13 @@ export function mapClassActionError(err, action) {
   }
 
   if (status === 400 || code === 'VALIDATION_ERROR') {
-    if (action === CLASS_ERROR_ACTIONS.UPDATE_CLASS) {
+    if (action === CLASS_ERROR_ACTIONS.JOIN_CLASS) {
+      return 'Join code must be exactly 6 uppercase letters or digits.'
+    }
+    if (
+      action === CLASS_ERROR_ACTIONS.UPDATE_CLASS
+      || action === CLASS_ERROR_ACTIONS.CREATE_CLASS
+    ) {
       if (fieldErrors?.name) {
         return 'Please enter a valid class name (1–150 characters).'
       }
@@ -164,6 +180,16 @@ export function mapClassActionError(err, action) {
 
   if (status === 403 || code === 'FORBIDDEN') {
     switch (action) {
+      case CLASS_ERROR_ACTIONS.LOAD_CLASSES:
+        return 'You do not have permission to view classes.'
+      case CLASS_ERROR_ACTIONS.CREATE_CLASS:
+        return 'Only teachers can create a class.'
+      case CLASS_ERROR_ACTIONS.JOIN_CLASS:
+        return 'Only students can join a class using a join code.'
+      case CLASS_ERROR_ACTIONS.HIDE_CLASS:
+        return 'You do not have permission to hide this class.'
+      case CLASS_ERROR_ACTIONS.UNHIDE_CLASS:
+        return 'You do not have permission to restore this class.'
       case CLASS_ERROR_ACTIONS.DELETE_CLASS:
         return 'You do not have permission to delete this class.'
       case CLASS_ERROR_ACTIONS.UPDATE_CLASS:
@@ -180,6 +206,9 @@ export function mapClassActionError(err, action) {
   }
 
   if (status === 404 || code === 'NOT_FOUND') {
+    if (action === CLASS_ERROR_ACTIONS.JOIN_CLASS) {
+      return 'No class found with that join code.'
+    }
     if (action === CLASS_ERROR_ACTIONS.REMOVE_MEMBER) {
       return 'This student is no longer enrolled in the class.'
     }

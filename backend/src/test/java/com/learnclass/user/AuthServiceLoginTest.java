@@ -1,15 +1,18 @@
 package com.learnclass.user;
 
+import com.learnclass.TestDbCleaner;
 import com.learnclass.common.BusinessException;
 import com.learnclass.config.JwtService;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.LoginResponse;
 import com.learnclass.user.dto.RegisterRequest;
 import io.jsonwebtoken.Claims;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 import java.util.Date;
 
@@ -32,9 +35,17 @@ class AuthServiceLoginTest {
     @Autowired
     private JwtService jwtService;
 
+    @Autowired
+    private JdbcTemplate jdbc;
+
     @BeforeEach
     void cleanUp() {
-        userRepository.deleteAll();
+        TestDbCleaner.cleanAll(jdbc);
+    }
+
+    @AfterEach
+    void tearDown() {
+        TestDbCleaner.cleanAll(jdbc);
     }
 
     private void seedUser() {

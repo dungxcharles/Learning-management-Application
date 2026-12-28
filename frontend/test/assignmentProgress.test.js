@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { buildAssignmentProgress, formatStatScore } from '../src/services/assignmentProgress.js'
+import {
+  buildAssignmentProgress,
+  buildProgressSearchParams,
+  formatStatScore,
+  resolveInitialProgressSelection,
+} from '../src/services/assignmentProgress.js'
 import { formatDateTimeGmt7 } from '../src/utils/dateTime.js'
 
 const item = { id: 3, classId: 10, title: 'Essay', type: 'assignment', deadline: '2026-12-05T00:00:00Z' }
@@ -171,4 +176,58 @@ test('progress timestamps stay in GMT+7 across device timezones and year boundar
     if (originalTimezone === undefined) delete process.env.TZ
     else process.env.TZ = originalTimezone
   }
+})
+
+test('AUD-04: resolveInitialProgressSelection & buildProgressSearchParams deep-link Quiz/Assignment and fall back cleanly', () => {
+  const items = {
+    quizzes: [
+      { id: 101, title: 'Quiz 1' },
+      { id: 102, title: 'Quiz 2' },
+    ],
+    assignments: [
+      { id: 201, title: 'Essay 1' },
+      { id: 202, title: 'Essay 2' },
+    ],
+  }
+
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, 'assignment', '202'),
+    { activeType: 'assignments', selectedId: '202' },
+  )
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, 'assignments', 201),
+    { activeType: 'assignments', selectedId: '201' },
+  )
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, 'quiz', '102'),
+    { activeType: 'quizzes', selectedId: '102' },
+  )
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, 'quizzes', '101'),
+    { activeType: 'quizzes', selectedId: '101' },
+  )
+  // Missing params -> default first quiz
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, null, null),
+    { activeType: 'quizzes', selectedId: '101' },
+  )
+  // Invalid id -> fallback to default first item
+  assert.deepEqual(
+    resolveInitialProgressSelection(items, 'assignment', '9999'),
+    { activeType: 'quizzes', selectedId: '101' },
+  )
+  // Switching to empty tab (?type=assignment with no id) stays on that tab cleanly
+  assert.deepEqual(
+    resolveInitialProgressSelection({ quizzes: [{ id: 101, title: 'Q1' }], assignments: [] }, 'assignment', null),
+    { activeType: 'assignments', selectedId: '' },
+  )
+  // Class with only assignments defaults to first assignment
+  assert.deepEqual(
+    resolveInitialProgressSelection({ quizzes: [], assignments: [{ id: 201, title: 'A1' }] }, null, null),
+    { activeType: 'assignments', selectedId: '201' },
+  )
+
+  assert.deepEqual(buildProgressSearchParams('assignments', 202), { type: 'assignment', id: '202' })
+  assert.deepEqual(buildProgressSearchParams('quizzes', '101'), { type: 'quiz', id: '101' })
+  assert.deepEqual(buildProgressSearchParams('assignments', ''), { type: 'assignment' })
 })

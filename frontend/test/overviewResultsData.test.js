@@ -142,7 +142,8 @@ test('teacher results read stats directly from LP-01..04 without client recalcul
     { completed: byId[202].completed, eligible: byId[202].eligible, average: byId[202].average, numericAverage: byId[202].numericAverage },
     { completed: 1, eligible: 2, average: '0.00', numericAverage: 0 },
   )
-  assert.equal(byId[201].targetPath, '/classes/1/progress')
+  assert.equal(byId[201].targetPath, '/classes/1/progress?type=assignment&id=201')
+  assert.equal(byId[102].targetPath, '/classes/1/progress?type=quiz&id=102')
 })
 
 test('teacher results surface missing stats or progress failure and Retry calls only failed items', async () => {

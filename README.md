@@ -96,6 +96,8 @@ docker exec -i learnclass-postgres psql -U learnclass -d postgres -c "CREATE DAT
 
 *(Sau khi pull code mới hoặc nâng cấp DB, hãy khởi động lại Backend để đảm bảo chạy đúng bản mới nhất. Hibernate mặc định chạy `ddl-auto=validate` kiểm khớp 15 bảng.)*
 
+* **Lưu ý bảo mật `JWT_SECRET`:** Khi không đặt biến môi trường `JWT_SECRET`, Backend tự sinh một khóa ký 256-bit ngẫu nhiên trong bộ nhớ (`SecureRandom`) cho phiên JVM hiện tại (không dùng khóa cứng mặc định; mọi phiên đăng nhập cũ sẽ hết hiệu lực sau khi khởi động lại Backend). Khi cần giữ phiên đăng nhập qua lần khởi động lại hoặc triển khai thực tế, hãy đặt biến môi trường `JWT_SECRET` tối thiểu **32 byte** (ví dụ `export JWT_SECRET="$(openssl rand -hex 32)"`) trước khi chạy Backend.
+
 ```bash
 cd backend
 mvn spring-boot:run

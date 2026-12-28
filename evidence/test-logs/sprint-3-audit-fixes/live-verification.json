@@ -1,0 +1,74 @@
+{
+  "verifiedAt": "2026-12-28T17:00:00+07:00",
+  "baseCommit": "7421ef1",
+  "backendJarSha256": "a2d3f8453ba38eb3eb5c3f1ff03fb9524dccbf025109044ccc787dc8d9f88c7d",
+  "frontendMainBundle": "frontend/dist/assets/index-CJFGJVJi.js",
+  "frontendDemoStatesChunk": "frontend/dist/assets/DemoStatesPage-D09zoyxX.js",
+  "aud02LiveProbe": {
+    "jwtSecretEnvSet": false,
+    "ephemeralKeyWarnLogged": true,
+    "ephemeralKeyWarnLine": "2026-12-28T16:56:47.194+07:00  WARN 150528 --- [learnclass] [           main] com.learnclass.config.JwtService         : JWT_SECRET is not set; generated an ephemeral 256-bit in-memory signing key for this JVM session. Set environment variable JWT_SECRET (>= 32 bytes) to preserve sessions across restarts.",
+    "legacySecretAbsentFromLog": true,
+    "forgedLegacyJwtPostClassesStatus": 401,
+    "forgedLegacyJwtErrorCode": "UNAUTHORIZED",
+    "validRuntimeJwtCreateClassStatus": 201
+  },
+  "fixture": {
+    "classId": 1,
+    "className": "Audit Verification Class",
+    "joinCode": "U7NEB1",
+    "quizId": 1,
+    "quizTitle": "Audit Quiz Alpha",
+    "quizStats": {
+      "eligible": 1,
+      "completed": 1,
+      "incomplete": 0,
+      "submitted": null,
+      "graded": null,
+      "average": 10.0,
+      "max": 10.0,
+      "min": 10.0
+    },
+    "assignmentId": 1,
+    "assignmentTitle": "Audit Assignment Zero",
+    "assignmentStats": {
+      "eligible": 1,
+      "completed": 1,
+      "incomplete": 0,
+      "submitted": 1,
+      "graded": 1,
+      "average": 0.0,
+      "max": 0.0,
+      "min": 0.0
+    }
+  },
+  "aud03BrowserVerification": {
+    "originHostVerified": "http://127.0.0.1:15211",
+    "joinNotFoundCode": "ZZZZ99",
+    "joinNotFoundHttpCount": 1,
+    "joinNotFoundObservedError": "No class found with that join code.",
+    "joinInvalidFormatCode": "ABC",
+    "joinInvalidFormatHttpCount": 1,
+    "joinInvalidFormatObservedError": "Join code must be exactly 6 uppercase letters or digits.",
+    "vietnameseCharsLeaked": 0,
+    "unexpectedConsoleOrPageErrors": 0,
+    "screenshot": "evidence/test-logs/sprint-3-audit-fixes/aud03-join-class-english-error-1280.png"
+  },
+  "aud04BrowserVerification": {
+    "originHostVerified": "http://127.0.0.1:15211",
+    "resultsRowsObserved": [
+      "Audit Quiz Alpha (10.00)",
+      "Audit Assignment Zero (0.00)"
+    ],
+    "deepLinkUrlBeforeReload": "http://127.0.0.1:15211/classes/1/progress?type=assignment&id=1",
+    "deepLinkUrlAfterF5Reload": "http://127.0.0.1:15211/classes/1/progress?type=assignment&id=1",
+    "activeTabObserved": "Assignments (1)",
+    "selectedDropdownItem": "Audit Assignment Zero (id=1)",
+    "averageDisplayed": "0.00",
+    "studentRowObserved": "Audit Student | aud_student | Graded | 0.00 | Zero score audit check.",
+    "proxyProgressAssignment200Count": 8,
+    "unexpectedConsoleOrPageErrors": 0,
+    "screenshot": "evidence/test-logs/sprint-3-audit-fixes/aud04-results-to-assignment-progress-1280.png"
+  },
+  "proxyTotalRequests": 25
+}

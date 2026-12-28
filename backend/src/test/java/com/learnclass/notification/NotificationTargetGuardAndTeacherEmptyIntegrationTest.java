@@ -253,7 +253,12 @@ class NotificationTargetGuardAndTeacherEmptyIntegrationTest {
     }
 
     private void assertNoForbiddenMetadata(Map<?, ?> body, String... forbiddenTokens) {
-        String raw = String.valueOf(body);
+        Map<Object, Object> inspectable = new java.util.LinkedHashMap<>(body);
+        Object ts = inspectable.remove("timestamp");
+        if (ts != null) {
+            assertDoesNotThrow(() -> Instant.parse(String.valueOf(ts)), "timestamp must be ISO-8601 instant");
+        }
+        String raw = String.valueOf(inspectable);
         for (String token : forbiddenTokens) {
             assertFalse(raw.contains(token), "Response leaked forbidden metadata [" + token + "]: " + raw);
         }

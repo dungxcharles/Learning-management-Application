@@ -4,12 +4,14 @@ import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
 import { authService } from '../services/authService.js'
 import {
+  CLASS_ERROR_ACTIONS,
   CLASS_VIEWS,
   applyClassVisibilityChange,
   createInitialVisibilityState,
   formatDescriptionPreview,
   getSessionScopeKey,
   getVisibleClasses,
+  mapClassActionError,
   partitionClasses,
   shouldAcceptVisibilityResponse,
 } from '../services/classVisibility.js'
@@ -109,7 +111,7 @@ export default function ClassListPage() {
       if (!shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
         return
       }
-      const message = err.message || STRINGS.classes.loadError
+      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASSES)
       setLoadError(message)
       showToast({ type: 'error', message })
     } finally {
@@ -158,7 +160,10 @@ export default function ClassListPage() {
       if (scopeKeyRef.current !== reqScope) return
       showToast({
         type: 'error',
-        message: err.message || (targetHidden ? STRINGS.classes.hideFailed : STRINGS.classes.unhideFailed),
+        message: mapClassActionError(
+          err,
+          targetHidden ? CLASS_ERROR_ACTIONS.HIDE_CLASS : CLASS_ERROR_ACTIONS.UNHIDE_CLASS,
+        ),
       })
     } finally {
       if (scopeKeyRef.current === reqScope) {
@@ -187,8 +192,7 @@ export default function ClassListPage() {
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {
-      // 400 from backend carries fieldErrors.name
-      setCreateError(err.fieldErrors?.name || err.message || 'Failed to create class.')
+      setCreateError(mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS))
     } finally {
       setCreateLoading(false)
     }
@@ -226,8 +230,7 @@ export default function ClassListPage() {
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {
-      // 400 fieldErrors.joinCode / 404 NOT_FOUND / 403 FORBIDDEN
-      setJoinError(err.fieldErrors?.joinCode || err.message || 'Failed to join class.')
+      setJoinError(mapClassActionError(err, CLASS_ERROR_ACTIONS.JOIN_CLASS))
     } finally {
       setJoinLoading(false)
     }

@@ -9,8 +9,8 @@
 - **Sản phẩm:** LearnClass — Hệ thống Quản lý Học tập Web (Learning Management System)
 - **Môn học:** Nhập môn Công nghệ Phần mềm — Trường Công nghệ Thông tin và Truyền thông (SoICT), Đại học Bách khoa Hà Nội (HUST)
 - **Đội dự án (Global ICT Program IT-E7, lớp ICT-K69):** Lưu Thành Trung, Nguyễn Tiến Dũng, Nguyễn Khắc Khiêm, Vũ Sinh Hùng, Đinh Huy Nam Khánh, Trần Quang Thắng (phân công vai trò M1–M6 theo [Spec.md §13.1](../../Spec.md))
-- **Nhánh / Mốc bàn giao:** nhánh `feat/remaining`, nền commit mã nguồn & kiểm thử đã chốt **`d0302fe`** (`feat: finalize QA-02`, sau `73783eb` `QA-01` & `b83ae9a` `PB-06`)
-- **Ngày hoàn tất kiểm chứng bàn giao (`REL-01`):** `28/12/2026`
+- **Nhánh / Mốc bàn giao:** nhánh `feat/remaining`, nền commit **`7421ef1`** (`feat: finalize REL-01`, sau `d0302fe` `QA-02`, `73783eb` `QA-01` & `b83ae9a` `PB-06`) kèm gói khắc phục kiểm toán độc lập Zero-Trust Audit (`AUD-01..05`, `AUD-07..09`)
+- **Ngày hoàn tất kiểm chứng bàn giao (`REL-01` & Zero-Trust Audit):** `28/12/2026`
 - **Công nghệ cốt lõi:** Java 17/21 · Spring Boot 3.x · Spring Security (JWT + `tokenVersion`) · Spring Data JPA / Hibernate (`ddl-auto=validate`) · PostgreSQL 16/18 (15 bảng) · React 18 · Vite 5 · React Router 6 · Axios (0 thư viện icon ngoài, 0 dependency test ngoài)
 
 ---
@@ -34,9 +34,9 @@
 
 | Tầng kiểm thử | Lệnh chuẩn | Kết quả thực tế | Bằng chứng |
 |---|---|---|---|
-| **Backend Unit & Integration** | `mvn -B -o clean verify` (DB PostgreSQL UTF-8 15 bảng, `ddl-auto=validate`) | **374/374 PASS** (`0` fail, `0` error, `0` skip, 15/15 JPA repo, `HHH90003004=0`, JAR SHA-256 `7fb863b5...`) | [backend-qa01-full-verify.log](../../evidence/test-logs/sprint-3-qa-01/backend-qa01-full-verify.log) |
-| **Frontend Unit Tests** | `npm run test:all` (Node built-in runner) | **155/155 PASS** (`0` fail, `0` skip; gồm 2 test mới đóng `DEF-QA01-01`) | [frontend-qa01-def01-after-test-build.log](../../evidence/test-logs/sprint-3-qa-01/frontend-qa01-def01-after-test-build.log) |
-| **Frontend Production Build** | `npm run build` | **PASS** (`dist/assets/index-eUadEYqz.js` `574.54 kB`, `index-JuXRMxsL.css` `49.71 kB`) | [frontend-qa01-def01-after-test-build.log](../../evidence/test-logs/sprint-3-qa-01/frontend-qa01-def01-after-test-build.log) |
+| **Backend Unit & Integration** | `mvn -B -o clean verify` trên 3 thứ tự Surefire (`alphabetical`, `reversealphabetical`, `random`; DB PostgreSQL UTF-8 15 bảng, `ddl-auto=validate`) | **377/377 PASS cả 3 lượt** (`0` fail, `0` error, `0` skip, 15/15 JPA repo, `HHH90003004=0`, gồm 3 test mới `JwtServiceTest`; JAR SHA-256 `a2d3f845...`) | [backend-verify-alphabetical.log](../../evidence/test-logs/sprint-3-audit-fixes/backend-verify-alphabetical.log) · [reverse](../../evidence/test-logs/sprint-3-audit-fixes/backend-verify-reversealphabetical.log) · [random](../../evidence/test-logs/sprint-3-audit-fixes/backend-verify-random.log) |
+| **Frontend Unit Tests** | `npm run test:all` (Node built-in runner) | **157/157 PASS** (`0` fail, `0` skip; bổ sung kiểm tra `AUD-03`/`AUD-04`/`AUD-05`) | [frontend-audit-fixes.log](../../evidence/test-logs/sprint-3-audit-fixes/frontend-audit-fixes.log) |
+| **Frontend Production Build & Bundle Audit** | `npm run build` + kiểm `mockDb`/`cls-a`/`demo_teacher` trong bundle chính | **PASS** (`dist/assets/index-CJFGJVJi.js` `543.89 kB` có **`0`** tham chiếu mock/demo; `DemoStatesPage-D09zoyxX.js` `25.27 kB` lazy-load tách riêng) | [frontend-audit-fixes.log](../../evidence/test-logs/sprint-3-audit-fixes/frontend-audit-fixes.log) · [bundle-audit.txt](../../evidence/test-logs/sprint-3-audit-fixes/bundle-audit.txt) |
 | **SQL Migration Harness (`V002`)** | `verify_v002_migration.py` & `verify_v002_constraints.py` | **27/27** + **37/37 PASS** (`clean` vs `V001 → V002` khớp 100%, `0` backfill) | [evidence/test-logs/part-b-pb-03/](../../evidence/test-logs/part-b-pb-03/) |
 | **Reproducibility Dry-Run (`REL-01.02`)** | Áp `schema.sql` 15 bảng → bật `activated_at` → khởi chạy JAR (`ddl-auto=validate`) & FE build | **Đạt** (kiểm sống `register`/`login`/`classes`/`notifications` + serve `index.html` `200 OK`) | [reproducibility-dry-run.json](../../evidence/test-logs/sprint-3-rel-01/reproducibility-dry-run.json) |
 
@@ -48,6 +48,19 @@
 | **Hiệu năng 50 người dùng (`QA-02` / `NFR-10`)** | 50 tài khoản đồng thời (`>= 500` API req, `p95 < 1.5 s`), truyền file `10,400,000` bytes đơn & 10 đồng thời (`p95 < 5.0 s`), đo trình duyệt đa lớp | **Đạt:** Pha 1 `626/626` (`0` lỗi, **`p95 = 50.90 ms`**, `max = 106.64 ms`, `1,607.61 RPS`); Pha 2 Download 10× **`p95 = 80.35 ms`**, Upload 10× **`p95 = 89.58 ms`** (`15/15` tệp 10.4 MB trên đĩa); Pha 3 UI `52/52` `200 OK` (API `max = 60.33 ms`, tải 10 MB `22.66 ms`); `0` lỗi backend | [phase1-50users-api.json](../../evidence/test-logs/sprint-3-qa-02/phase1-50users-api.json) · [phase2-10mb-transfer.json](../../evidence/test-logs/sprint-3-qa-02/phase2-10mb-transfer.json) · [phase3-browser-timing.json](../../evidence/test-logs/sprint-3-qa-02/phase3-browser-timing.json) |
 | **Đợt ổn định `STAB v1.1`** | 59 GATE bắt buộc, 20 AC Phần A (`STAB-00` → `STAB-12`) | **59/59 GATE**, **20/20 AC Phần A Đạt** | [docs/tests/stabilization/results.md](../tests/stabilization/results.md) · [evidence/stabilization.md](../../evidence/stabilization.md) |
 | **Đợt Phần B `PART-B v1.0`** | 27 GATE bắt buộc (Wave 1–3: `LP-02..04` + `PB-01..06`), 23 AC, Responsive 4 khung hình | **27/27 GATE**, **23/23 AC Đạt**; đo tự động **68/68** ô (12 nhóm màn hình × `390×844`/`768`/`1105`/`1920`, `0` tràn ngang) | [docs/tests/part-b/results.md](../tests/part-b/results.md) · [evidence/part-b.md](../../evidence/part-b.md) · [viewport-12x4-measurements.json](../../evidence/test-logs/part-b-pb-06/viewport-12x4-measurements.json) |
+
+### 3.3. Khắc phục kiểm toán độc lập (Zero-Trust Audit trên nền `7421ef1`)
+
+- **Đã khắc phục & kiểm chứng trọn gói 8 mục (`AUD-01`, `AUD-02`, `AUD-03`, `AUD-04`, `AUD-05`, `AUD-07`, `AUD-08`, `AUD-09`)** mà không thay đổi `schema.sql`, `V001`, `V002`, `backend/pom.xml` hay `frontend/package.json` (`0` dependency mới):
+  - `AUD-01`: Chuẩn hóa `TestDbCleaner` xóa đủ 14 bảng dữ liệu theo đúng thứ tự FK con→cha và bổ sung `@AfterEach` cho toàn bộ lớp integration chưa dọn sau test, đồng thời loại bỏ 1% flake trùng chuỗi con trong `timestamp` của `NotificationTargetGuardAndTeacherEmptyIntegrationTest` — đạt **377/377 PASS** trên cả 3 thứ tự Surefire (`alphabetical`, `reversealphabetical`, `random`).
+  - `AUD-02`: Xóa bỏ hoàn toàn `JWT_SECRET` mặc định cứng khỏi `application.yml`; `JwtService` kiểm tra tối thiểu `>= 32` byte UTF-8 hoặc tự sinh khóa ngẫu nhiên 256-bit bằng `SecureRandom` trong bộ nhớ kèm log `WARN` (không bao giờ in khóa); kiểm chứng `JwtServiceTest` (3/3) và probe sống không đặt `JWT_SECRET` từ chối token giả ký bằng khóa cũ với **`401 Unauthorized`** ([live-verification.json](../../evidence/test-logs/sprint-3-audit-fixes/live-verification.json)); bổ sung hướng dẫn biến môi trường `JWT_SECRET` vào [README.md](../../README.md).
+  - `AUD-03`: Mở rộng `mapClassActionError` (100% tiếng Anh cho `JOIN_CLASS`, `CREATE_CLASS`, `LOAD_CLASSES`, `HIDE_CLASS`, `UNHIDE_CLASS`) áp dụng vào `ClassListPage.jsx`, `QuizResultView.jsx`, `AssignmentGradingView.jsx`; kiểm chứng unit test (`0` ký tự tiếng Việt) và trình duyệt thật trên `ZZZZ99` (`404`) & `ABC` (`400`) ([ảnh kiểm chứng](../../evidence/test-logs/sprint-3-audit-fixes/aud03-join-class-english-error-1280.png)).
+  - `AUD-04`: Cập nhật đường dẫn đích từ `/results` của Teacher thành `/classes/{classId}/progress?type=quiz|assignment&id={itemId}` và đồng bộ `useSearchParams()` trong `ProgressTab.jsx` (chọn đúng tab/bài khi mở từ link và bền qua `F5`); kiểm chứng unit test và trình duyệt thật bấm trực tiếp Assignment điểm `0.00` ([ảnh kiểm chứng](../../evidence/test-logs/sprint-3-audit-fixes/aud04-results-to-assignment-progress-1280.png)).
+  - `AUD-05`: Chỉnh điều kiện biên `isPastDueByServerTime` từ `deadlineUs <= serverUs` sang **`deadlineUs < serverUs`** khớp `Spec.md §5.2` & backend `now.isAfter(deadline)` (`serverTime === deadline` là `Upcoming`, `deadline + 1µs` là `Past due`).
+  - `AUD-07`: Gỡ sạch `mockDb` và phương thức dead mock khỏi `assignmentService.js` & `quizService.js`, chuyển `DemoStatesPage` sang `React.lazy` + `<Suspense>` — xác minh bundle sản phẩm chính `index-CJFGJVJi.js` chứa **`0`** tham chiếu `mockDb`/`cls-a`/`demo_teacher` ([bundle-audit.txt](../../evidence/test-logs/sprint-3-audit-fixes/bundle-audit.txt)).
+  - `AUD-09`: Che toàn bộ 28 dòng `Using generated security password: <uuid>` còn sót trong `evidence/` (xác minh `0` dòng chưa che trên toàn bộ cây `evidence/`).
+  - `AUD-08`: Đồng bộ số liệu tổng kết & bằng chứng mới nhất trong tài liệu này và [evidence/sprint-3.md](../../evidence/sprint-3.md).
+- **Quyết định giữ nguyên hợp đồng (`AUD-06` & `AUD-10`):** Giữ nguyên có chủ đích các điểm hợp đồng đã chốt theo `Spec.md` & `docs/api.md` (không đổi cấu trúc/hành vi `AUD-06` & `AUD-10` nhằm bảo toàn 100% tương thích ngược với đặc tả nghiệm thu và bộ test tích hợp hiện hữu).
 
 ---
 
@@ -81,4 +94,4 @@
    - Đợt STAB & CR chấm bài trực tiếp: [evidence/stabilization.md](../../evidence/stabilization.md), [evidence/cr-grading-direct/report.md](../../evidence/cr-grading-direct/report.md)
    - Đợt Phần B (`PB-01..06`): [evidence/part-b.md](../../evidence/part-b.md)
    - Nhật ký kiểm chứng giao diện: [evidence/ui.md](../../evidence/ui.md)
-   - Log & JSON kiểm chứng chi tiết từng đợt: `evidence/test-logs/sprint-3-lp-02/`, `sprint-3-lp-03-04/`, `part-b-pb-01..06/`, `sprint-3-qa-01/`, `sprint-3-qa-02/`, `sprint-3-rel-01/`
+   - Log & JSON kiểm chứng chi tiết từng đợt: `evidence/test-logs/sprint-3-lp-02/`, `sprint-3-lp-03-04/`, `part-b-pb-01..06/`, `sprint-3-qa-01/`, `sprint-3-qa-02/`, `sprint-3-rel-01/`, `sprint-3-audit-fixes/`

@@ -19,13 +19,14 @@ test('PB-06.01 (G07): Student status filter classifies Quizzes and Assignments s
   // Skew client clock to far future (year 2099) — must NOT affect classification!
   Date.now = () => Date.parse('2099-01-01T00:00:00Z')
   try {
+    // AUD-05 / Spec §5.2: serverTime === deadline is still on-time (Upcoming); deadline + 1µs is Past due
     assert.equal(isPastDueByServerTime('2026-12-28T10:00:00.000001Z', SERVER_NOW), false)
-    assert.equal(isPastDueByServerTime('2026-12-28T10:00:00.000000Z', SERVER_NOW), true)
+    assert.equal(isPastDueByServerTime('2026-12-28T10:00:00.000000Z', SERVER_NOW), false)
     assert.equal(isPastDueByServerTime('2026-12-28T09:59:59.999999Z', SERVER_NOW), true)
 
     const studentAssignments = [
-      { id: 1, classId: 10, status: 'PUBLISHED', deadline: '2026-12-28T10:00:00.000001Z', serverTime: SERVER_NOW, studentStatus: 'NOT_SUBMITTED', ownSubmission: null },
-      { id: 2, classId: 10, status: 'PUBLISHED', deadline: '2026-12-28T10:00:00.000000Z', serverTime: SERVER_NOW, studentStatus: 'MISSING', ownSubmission: null },
+      { id: 1, classId: 10, status: 'PUBLISHED', deadline: '2026-12-28T10:00:00.000000Z', serverTime: SERVER_NOW, studentStatus: 'NOT_SUBMITTED', ownSubmission: null },
+      { id: 2, classId: 10, status: 'PUBLISHED', deadline: '2026-12-28T09:59:59.999999Z', serverTime: SERVER_NOW, studentStatus: 'MISSING', ownSubmission: null },
       { id: 3, classId: 10, status: 'PUBLISHED', deadline: '2026-12-29T10:00:00.000000Z', serverTime: SERVER_NOW, studentStatus: 'SUBMITTED', ownSubmission: { id: 91, score: null } },
       { id: 4, classId: 10, status: 'PUBLISHED', deadline: '2026-12-27T10:00:00.000000Z', serverTime: SERVER_NOW, studentStatus: 'GRADED', ownSubmission: { id: 92, score: 0 } },
       { id: 5, classId: 10, status: 'PUBLISHED', deadline: '2026-12-20T10:00:00.000000Z', serverTime: SERVER_NOW, studentStatus: null, ownSubmission: null },
@@ -91,6 +92,14 @@ test('PB-06.01 (G07): Teacher status filter separates Upcoming, Ready to grade (
   const class1Only = assignments.filter((x) => x.classId === 1)
   assert.deepEqual(filterResourcesByStatus(class1Only, 'past_due', opts).map((x) => x.id), [3])
   assert.deepEqual(filterResourcesByStatus(class1Only, 'ready_to_grade', opts).map((x) => x.id), [3])
+
+  // AUD-05 Teacher boundary: deadline === serverTime is Upcoming, deadline === serverTime - 1µs is Past due
+  const teacherBoundary = [
+    { id: 10, classId: 1, status: 'PUBLISHED', deadline: SERVER_NOW, serverTime: SERVER_NOW },
+    { id: 11, classId: 1, status: 'PUBLISHED', deadline: '2026-12-28T09:59:59.999999Z', serverTime: SERVER_NOW },
+  ]
+  assert.deepEqual(filterResourcesByStatus(teacherBoundary, 'upcoming', opts).map((x) => x.id), [10])
+  assert.deepEqual(filterResourcesByStatus(teacherBoundary, 'past_due', opts).map((x) => x.id), [11])
 })
 
 test('PB-06.01 (G07): buildGlobalFilterParams preserves both classId and status for F5 reload', () => {

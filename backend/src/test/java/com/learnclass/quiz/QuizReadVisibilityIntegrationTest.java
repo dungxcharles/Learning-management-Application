@@ -1,5 +1,7 @@
 package com.learnclass.quiz;
 
+import com.learnclass.TestDbCleaner;
+
 import com.learnclass.classes.ClassMember;
 import com.learnclass.classes.ClassMemberRepository;
 import com.learnclass.classes.ClassRepository;
@@ -108,11 +110,7 @@ class QuizReadVisibilityIntegrationTest {
     }
 
     private void cleanDb() {
-        jdbc.update("DELETE FROM quiz");
-        jdbc.update("DELETE FROM document");
-        jdbc.update("DELETE FROM class_member");
-        classRepository.deleteAll();
-        userRepository.deleteAll();
+        TestDbCleaner.cleanAll(jdbc);
     }
 
     private String registerAndLogin(String username, Role role) {

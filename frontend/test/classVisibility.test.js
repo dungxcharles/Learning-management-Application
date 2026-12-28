@@ -186,3 +186,94 @@ test('mapClassActionError maps 400, 403, 404, network, and unknown errors withou
   assert.equal(fallbackMsg, 'Failed to delete class. Please try again.')
   assert.equal(VIETNAMESE_CHAR_RE.test(fallbackMsg), false)
 })
+
+test('AUD-03: mapClassActionError maps JOIN_CLASS, CREATE_CLASS, LOAD_CLASSES, HIDE_CLASS, and UNHIDE_CLASS to 100% English', () => {
+  const cases = [
+    [
+      { status: 404, code: 'NOT_FOUND', message: 'Mã lớp không tồn tại' },
+      CLASS_ERROR_ACTIONS.JOIN_CLASS,
+      'No class found with that join code.',
+    ],
+    [
+      {
+        status: 400,
+        code: 'VALIDATION_ERROR',
+        message: 'Dữ liệu không hợp lệ',
+        fieldErrors: { joinCode: 'Mã tham gia phải gồm đúng 6 ký tự chữ in hoa hoặc chữ số' },
+      },
+      CLASS_ERROR_ACTIONS.JOIN_CLASS,
+      'Join code must be exactly 6 uppercase letters or digits.',
+    ],
+    [
+      { status: 403, code: 'FORBIDDEN', message: 'Chỉ học sinh mới có thể tham gia lớp bằng mã' },
+      CLASS_ERROR_ACTIONS.JOIN_CLASS,
+      'Only students can join a class using a join code.',
+    ],
+    [
+      { status: 500, message: 'Lỗi không xác định khi tham gia lớp' },
+      CLASS_ERROR_ACTIONS.JOIN_CLASS,
+      'Failed to join class. Please try again.',
+    ],
+    [
+      {
+        status: 400,
+        code: 'VALIDATION_ERROR',
+        message: 'Dữ liệu không hợp lệ',
+        fieldErrors: { name: 'Tên lớp không được để trống' },
+      },
+      CLASS_ERROR_ACTIONS.CREATE_CLASS,
+      'Please enter a valid class name (1–150 characters).',
+    ],
+    [
+      {
+        status: 400,
+        code: 'VALIDATION_ERROR',
+        message: 'Dữ liệu không hợp lệ',
+        fieldErrors: { description: 'Mô tả lớp vượt quá giới hạn' },
+      },
+      CLASS_ERROR_ACTIONS.CREATE_CLASS,
+      'Class description is invalid or exceeds the allowed length.',
+    ],
+    [
+      { status: 403, code: 'FORBIDDEN', message: 'Chỉ giáo viên mới có quyền tạo lớp' },
+      CLASS_ERROR_ACTIONS.CREATE_CLASS,
+      'Only teachers can create a class.',
+    ],
+    [
+      { status: 500, message: 'Lỗi tạo lớp mới' },
+      CLASS_ERROR_ACTIONS.CREATE_CLASS,
+      'Failed to create class. Please try again.',
+    ],
+    [
+      { status: 403, code: 'FORBIDDEN', message: 'Không có quyền ẩn lớp học' },
+      CLASS_ERROR_ACTIONS.HIDE_CLASS,
+      'You do not have permission to hide this class.',
+    ],
+    [
+      { status: 500, message: 'Lỗi khi ẩn lớp' },
+      CLASS_ERROR_ACTIONS.HIDE_CLASS,
+      'Failed to hide class. Please try again.',
+    ],
+    [
+      { status: 403, code: 'FORBIDDEN', message: 'Không có quyền hiện lại lớp học' },
+      CLASS_ERROR_ACTIONS.UNHIDE_CLASS,
+      'You do not have permission to restore this class.',
+    ],
+    [
+      { status: 500, message: 'Lỗi khi bỏ ẩn lớp' },
+      CLASS_ERROR_ACTIONS.UNHIDE_CLASS,
+      'Failed to restore class. Please try again.',
+    ],
+    [
+      { status: 500, message: 'Không thể tải danh sách lớp học' },
+      CLASS_ERROR_ACTIONS.LOAD_CLASSES,
+      'Failed to load classes. Please try again.',
+    ],
+  ]
+
+  for (const [err, action, expected] of cases) {
+    const actual = mapClassActionError(err, action)
+    assert.equal(actual, expected, `${action} should return expected English message`)
+    assert.equal(VIETNAMESE_CHAR_RE.test(actual), false, `${action} leaked Vietnamese text: ${actual}`)
+  }
+})
