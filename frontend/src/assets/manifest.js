@@ -56,18 +56,6 @@ export const ASSET_MANIFEST = {
   'card-assignments': { src: '/assets/cards/assignments.svg', width: 24, height: 24, type: 'image' },
   'card-progress': { src: '/assets/cards/progress.svg', width: 24, height: 24, type: 'image' },
 
-  // Welcome: Use Cases Tabs & Artwork
-  'usecase-tab-weekly': { src: '/assets/usecases/tab-weekly.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-quick': { src: '/assets/usecases/tab-quick.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-homework': { src: '/assets/usecases/tab-homework.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-exam': { src: '/assets/usecases/tab-exam.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-checkins': { src: '/assets/usecases/tab-checkins.svg', width: 20, height: 20, type: 'image' },
-  'usecase-art-weekly': { src: '/assets/usecases/art-weekly.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-quick': { src: '/assets/usecases/art-quick.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-homework': { src: '/assets/usecases/art-homework.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-exam': { src: '/assets/usecases/art-exam.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-checkins': { src: '/assets/usecases/art-checkins.svg', aspect: '16/10', type: 'image' },
-
   // UI Icons
   'ui-chevron-down': { src: '/assets/ui/chevron-down.svg', width: 16, height: 16, type: 'image' },
   'ui-copy': { src: '/assets/ui/copy.svg', width: 16, height: 16, type: 'image' },
@@ -120,18 +108,4 @@ export const ASSET_MANIFEST = {
   'nav-home': { src: '/assets/nav/home.svg', width: 20, height: 20, type: 'image' },
   'nav-results': { src: '/assets/nav/results.svg', width: 20, height: 20, type: 'image' },
   'ui-bell': { src: '/assets/ui/bell.svg', width: 20, height: 20, type: 'image' },
-
-  // Welcome: Testimonial Avatars (FE-WEL-08 §4.2)
-  ...Array.from({ length: 24 }, (_, i) => {
-    const num = String(i + 1).padStart(2, '0')
-    return {
-      [`avatar-testimonial-${num}`]: {
-        src: `/assets/avatars/testimonials/${num}.jpg`,
-        width: 44,
-        height: 44,
-        type: 'image',
-      },
-    }
-  }).reduce((acc, curr) => ({ ...acc, ...curr }), {}),
 }
-

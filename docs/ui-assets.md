@@ -14,17 +14,14 @@ Gợi ý định dạng: icon `.svg` (đơn sắc để nền tint đổi màu �
 
 ## Welcome
 
-Khối lời chứng thực (`FE-WEL-07`) sử dụng bộ **24 ảnh chân dung thật** (`avatars/testimonials/01.jpg`..`24.jpg`) với fallback chữ cái đầu bằng CSS nếu ảnh lỗi.
+Khối lời chứng thực (`FE-WEL-07`) chỉ dùng vòng tròn chữ cái đầu tên bằng CSS, không có slot ảnh. 24 ảnh chân dung đã được xóa ngày 29/12/2026 (`KT-006`).
 
 | Slot | Đường dẫn | Kích thước | Ghi chú |
 |---|---|---|---|
 | `hero-chip-classes` `-documents` `-quizzes` `-assignments` `-grading` `-progress` | `hero/chip-<tên>.svg` | 24 × 24 | 6 chip đa sắc ở Hero |
-| `avatar-testimonial-01`..`24` | `avatars/testimonials/01.jpg`..`24.jpg` | 48 × 48 | 24 ảnh avatar cho `TestimonialsMarquee` (port từ `UI-prototype_01`) |
 | `media-intro` | `usecases/art-weekly.svg` | 16:9 (`type: 'image'`) | Minh họa khung `IntroVideo` trên Welcome v2 (không phụ thuộc `.mp4` thiếu, `0` 404) |
 | `media-classes` `-documents` `-quizzes` `-assignments` `-progress` | `usecases/art-*.svg` | 16:10 (`type: 'image'`) | Minh họa tiếng Anh cho `TutorialRows` (trỏ tới SVG hiện hữu, `0` 404) |
 | `card-create-join` `-documents` `-quiz-build` `-quiz-take` `-assignments` `-progress` | `cards/<tên>.svg` | 24 × 24 (nền tint 40 × 40) | 6 icon SVG đa sắc nâng cấp cho `FeaturesPanel` (0 chữ tiếng Việt) |
-| `usecase-tab-weekly` `-quick` `-homework` `-exam` `-checkins` | `usecases/tab-<tên>.svg` | 20 × 20 | Icon từng tab |
-| `usecase-art-weekly` `-quick` `-homework` `-exam` `-checkins` | `usecases/art-<tên>.svg` | 16:10 | Minh họa tiếng Anh (giữ bản chuẩn tiếng Anh, không lấy bản tiếng Việt của prototype) |
 
 ## Xác thực (Auth)
 
@@ -67,3 +64,12 @@ Icon 20 × 20, đơn sắc, thêm vào `src/assets/manifest.js` ở step `FE-VIS
 | `ui-calendar` | `ui/calendar.svg` | Deadline, ô chọn ngày |
 | `ui-attach` | `ui/attach.svg` | Ô chọn file nộp bài |
 | `ui-check-circle` | `ui/check-circle.svg` | Thẻ kết quả Quiz |
+
+## Font (`public/assets/fonts/`, khai báo ở `src/styles/fonts.css`)
+
+| Font | File | Nguồn và phiên bản | Giấy phép |
+|---|---|---|---|
+| Plus Jakarta Sans, trục `wght` 200–800 | `PlusJakartaSans-Variable.woff2` | Kho chính thức [tokotype/PlusJakartaSans](https://github.com/tokotype/PlusJakartaSans), `fonts/webfonts/PlusJakartaSans[wght].woff2` tại commit `18d1cd2f7ea10481919d2f05c1f7064b7307fc26`, font v2.071; glyph và bảng ký tự trùng bản phát hành 2.7.1. SHA-256 `49c62cf1fb70f225ea113361f0134a48858c3a7d0175173aa3e38a0c6c8539d2` | SIL OFL 1.1, `PlusJakartaSans-OFL.txt` |
+| JetBrains Mono 500, 600, 700 | `JetBrainsMono-Medium.woff2`, `-SemiBold.woff2`, `-Bold.woff2` | Gói phát hành chính thức [JetBrains/JetBrainsMono v2.304](https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304), thư mục `fonts/webfonts/` | SIL OFL 1.1, `JetBrainsMono-OFL.txt` |
+
+Cả hai font có đủ chữ tiếng Việt. File được chép nguyên, không cắt bớt ký tự.

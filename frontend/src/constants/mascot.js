@@ -20,17 +20,6 @@ export const IDLE_BEHAVIORS = ['lick-fur', 'lick-paw', 'stretch']
 
 export const SLEEP_VARIANTS = ['loaf', 'sleep-curl']
 
-export const PREVIEW_POSES = [
-  'sit',
-  'lick-fur',
-  'lick-paw',
-  'stretch',
-  'loaf',
-  'sleep-curl',
-  'watch',
-  'swat-hiss',
-]
-
 export const HIDDEN_SECTIONS = ['auth', 'quiz-taking']
 
 // Pointer reaction thresholds (measured from center of mascot box)

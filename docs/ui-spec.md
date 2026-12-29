@@ -43,7 +43,8 @@ Backend và API thật, đa ngôn ngữ, dark mode, giao diện mobile dưới 7
 ### 4.2. Ngôn ngữ và chuỗi
 
 - Toàn bộ chữ hiển thị nằm trong `src/constants/strings.js`, nhóm theo màn hình. Không viết chữ cứng trong JSX, trừ nội dung mock seed.
-- Thời gian hiển thị theo `en-US` (ví dụ `Nov 20, 2026, 11:59 PM`), điểm luôn 2 chữ số thập phân (`8.50`), không có điểm hiển thị `—`.
+- Thời gian hiển thị theo Spec §5.2: `DD/MM/YYYY HH:mm` giờ GMT+7 (ví dụ `20/11/2026 23:59`), không phụ thuộc múi giờ của máy, có nhãn `GMT+7` cạnh giá trị hoặc ở tiêu đề cột. Dùng `formatDateTimeGmt7` hoặc `formatDateTimeGmt7Label`, không tự định dạng.
+- Điểm hiển thị gọn theo Spec §5.1: `8.00` → `8`, `7.50` → `7.5`, `6.67` → `6.67`, `0` → `0`; chưa có điểm → `—` (hoặc `Awaiting grade` ở trang Results). Dùng `formatScore`, áp dụng cho cả ô nhập điểm khi chấm. Giá trị gửi API không đổi.
 - Tên sản phẩm cố định **LearnClass**.
 
 ### 4.3. Không icon và ô ảnh (asset slot)
@@ -64,8 +65,9 @@ Khai báo trong `src/styles/tokens.css`, import vào `index.css`. Không viết 
 | `--color-text` / `--color-text-muted` / `--color-text-faint` | `#111111` / `#6B6B6B` / `#9A9A9A` |
 | `--color-bg` / `--color-surface` / `--color-border` | `#FFFFFF` / `#F5F5F4` / `#E7E5E4` |
 | Trạng thái | `--color-success`, `--color-warning`, `--color-danger`, `--color-info`, mỗi màu có bản nền nhạt |
+| Lớp phủ trong suốt | `--color-overlay` (nền modal), `--color-on-dark-hover`, `--color-on-dark-badge`, `--color-glass*`, `--shadow-glass` (trang đăng nhập) |
 | Spacing, radius, shadow | thang 4/8/12/16/24/32/48/64, radius 8/12/16/999, 2 mức shadow |
-| Font | `system-ui` stack; nếu người dùng thả file font vào `public/assets/fonts/` thì khai báo `@font-face` |
+| Font | `Plus Jakarta Sans` (chữ) và `JetBrains Mono` (mã, số), đủ dấu tiếng Việt, fallback `system-ui` / `ui-monospace`. File đặt trong `public/assets/fonts/`, khai báo ở `styles/fonts.css` với `font-display: swap`; không tải font từ máy chủ ngoài (`KT-025`) |
 | Motion | `--ease-out`, `--dur-fast: 200ms`, `--dur-base: 500ms` |
 
 Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng băng** (`FE-D-09`): không sửa giá trị biến màu trong `tokens.css`, không thêm mã màu ngoài file này, không có màu tím. Khi cần thêm sắc độ, dùng biến sẵn có.
@@ -95,6 +97,9 @@ Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng 
   - `Tab`/`Shift+Tab` đi vòng trong modal. Escape, bấm nền và Cancel đóng modal rồi trả focus về nút đã mở.
   - Đang gửi thì cả ba cách đóng đều bị khóa và focus ở lại trong modal. Lỗi hiện trong modal, giữ nguyên dữ liệu đã nhập. Hộp thoại xác nhận không có dữ liệu nhập nên vẫn báo lỗi bằng toast hoặc trên trang như trước.
   - Rời màn hình bằng nút Back khi đang gửi: kết quả báo bằng toast, không tự điều hướng người dùng.
+- **Toast** (`components/Toast.jsx`, `PM-05`): góc dưới bên trái vùng nội dung, không che thanh trên, linh vật, nút đóng modal hay nút hành động. Nếu chỗ đó đang có nút (thông báo dài, màn hình hẹp), toast tự nằm ngay phía trên nút.
+- **Nộp Quiz rồi rời trang** (`PM-02`): kết quả báo bằng toast. Server trả lỗi: báo chưa nộp, mở lại Quiz để nộp. Mất phản hồi: kiểm trạng thái một lần, nếu không xác định được thì báo có thể đã nộp. Không tự nộp lại; đăng xuất thì không hiện toast của phiên cũ.
+- **Tạo lớp mất phản hồi mạng** (`PM-04`): báo lớp có thể đã được tạo, tải lại danh sách, giữ form, không tự gửi lại.
   - Giới hạn: phím bấm trong `<iframe>` PDF không tới trang, nên Escape chỉ đóng modal khi focus ở ngoài iframe. Nút đóng luôn tới được bằng `Tab`.
 - **Upload mới không nhận được phản hồi HTTP:** giữ modal, tải lại danh sách và báo `The connection was lost, so this document may already have been saved. Check the document list before trying again.` Không tự gửi lại.
 - **Trình soạn Quiz:** mỗi ô có tên truy cập riêng: `Question 2 text`, `Question 2, option 3`, `Mark option 3 as the correct answer for question 2`. Lỗi của câu hỏi liên kết với ô bằng `aria-describedby`.
@@ -138,7 +143,7 @@ Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel,
 - Nội dung mẫu, nhân vật **hư cấu** (`FE-D-08`): 24 lời chứng thực ở [ui-sample-content.md](ui-sample-content.md), lưu trong `src/constants/sampleTestimonials.js`, đầu file có comment `SAMPLE CONTENT: fictional people, replace before public release`. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật.
 - Tiêu đề `Trusted by teachers and students`; mô tả `Teachers and students use LearnClass for lessons, quizzes and assignments.`
 - Hai hàng thẻ: hàng trên (12 thẻ giáo viên) trôi sang **trái**, hàng dưới (12 thẻ học sinh) trôi sang **phải**. **Rất chậm**: một vòng 120 giây (hàng trên) và 140 giây (hàng dưới), `linear`, lặp vô hạn, liền mạch (nhân đôi danh sách rồi dịch `translateX` từ 0 đến -50%). Chạy bằng CSS animation, không dùng JavaScript để dịch chuyển. Hai mép trái/phải mờ dần (`mask-image`). Rê chuột vào hàng thì hàng đó tạm dừng.
-- Thẻ rộng cố định 320px, cao bằng nhau, viền nhạt, bo góc: vòng tròn CSS chứa chữ cái đầu (không icon, không ảnh) + tên in đậm + `role, place` chữ nhạt + lời trích tối đa 4 dòng. Màu nền vòng tròn xoay vòng giữa 4 màu tint của token.
+- Thẻ rộng cố định 272px, cao bằng nhau, viền nhạt, bo góc: vòng tròn CSS chứa chữ cái đầu (không icon, **không ảnh chân dung**, `KT-006`) + tên in đậm + `role, place` chữ nhạt + lời trích tối đa 5 dòng. Màu nền vòng tròn xoay vòng giữa 6 màu tint của token, chữ đậm cùng tông, tương phản ít nhất 4.5:1.
 - Bản nhân đôi để lặp phải có `aria-hidden="true"`; khối có `aria-labelledby` trỏ tới tiêu đề. Reduced-motion: không chuyển động, mỗi hàng cuộn ngang được (`overflow-x: auto`).
 - Không thêm slot ảnh nào vào [ui-assets.md](ui-assets.md).
 

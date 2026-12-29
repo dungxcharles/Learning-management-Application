@@ -1,3 +1,5 @@
+import { formatScore } from '../utils/formatScore.js'
+
 /**
  * Pure notification data normalization, score formatting, masking, and safe target routing
  * aligned 1:1 with STAB-06.02 / STAB-10 backend contract.
@@ -106,8 +108,7 @@ function parseOptionalScore(value) {
 export function formatScoreValue(value) {
   const num = parseOptionalScore(value)
   if (num === null) return null
-  const compact = num.toFixed(2).replace(/\.?0+$/, '')
-  return `${compact}/10`
+  return `${formatScore(num)}/10`
 }
 
 /**

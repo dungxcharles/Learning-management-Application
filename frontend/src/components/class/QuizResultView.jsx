@@ -360,7 +360,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
 
               <div>
                 <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>
-                  Submitted at
+                  Submitted at (GMT+7)
                 </div>
                 <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}>
                   {formatDateTimeGmt7(studentResult.submittedAt)}
@@ -446,7 +446,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                   </div>
                   <div>
                     <div style={{ fontSize: '12px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>
-                      Submitted at
+                      Submitted at (GMT+7)
                     </div>
                     <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)' }}>
                       {formatDateTimeGmt7(selectedTeacherDetail.submittedAt)}
@@ -474,7 +474,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                 <th>Status</th>
                 <th>Score</th>
                 <th>Time taken</th>
-                <th>Submitted at</th>
+                <th style={{ whiteSpace: 'normal' }}>Submitted at (GMT+7)</th>
                 <th>
                   <span className="visually-hidden">{STRINGS.common.actions}</span>
                 </th>

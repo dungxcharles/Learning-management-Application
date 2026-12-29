@@ -37,10 +37,10 @@ const assignmentResponse = {
 test('LP-01/03/04 displays server states, reads server stats directly, and keeps 0.00 distinct from null', () => {
   const result = buildQuizProgress(response)
   assert.deepEqual(result.students.map((row) => row.status), ['Not Started', 'In Progress', 'Submitted', 'Expired'])
-  assert.deepEqual(result.students.map((row) => row.score), ['—', '—', '0.00', '—'])
+  assert.deepEqual(result.students.map((row) => row.score), ['—', '—', '0', '—'])
   assert.deepEqual([result.toComplete, result.completed, result.notCompleted], [4, 1, 3])
   assert.equal(result.serverTime, response.serverTime)
-  assert.deepEqual([result.average, result.highest, result.lowest], ['0.00', '0.00', '0.00'])
+  assert.deepEqual([result.average, result.highest, result.lowest], ['0', '0', '0'])
 
   // TC-LP-04-02: [0, 6.67] -> server HALF_UP 3.34 / 6.67 / 0.00
   const halfUp = buildQuizProgress({
@@ -48,7 +48,7 @@ test('LP-01/03/04 displays server states, reads server stats directly, and keeps
     stats: { eligible: 4, completed: 2, incomplete: 2, submitted: null, graded: null, average: 3.34, max: 6.67, min: 0 },
   })
   assert.deepEqual([halfUp.toComplete, halfUp.completed, halfUp.notCompleted], [4, 2, 2])
-  assert.deepEqual([halfUp.average, halfUp.highest, halfUp.lowest], ['3.34', '6.67', '0.00'])
+  assert.deepEqual([halfUp.average, halfUp.highest, halfUp.lowest], ['3.34', '6.67', '0'])
 
   // Unscored quiz -> null stats render as "—"
   const unscored = buildQuizProgress({
@@ -112,9 +112,9 @@ test('LP-02/03/04 routes Assignment progress through the unified endpoint, reads
   assert.deepEqual(assignmentCalls, [['3', '8']])
   assert.equal(assignment.serverTime, assignmentResponse.serverTime)
   assert.deepEqual([assignment.toComplete, assignment.completed, assignment.notCompleted, assignment.submittedCount, assignment.gradedCount], [2, 1, 1, 1, 1])
-  assert.deepEqual([assignment.average, assignment.highest, assignment.lowest], ['0.00', '0.00', '0.00'])
+  assert.deepEqual([assignment.average, assignment.highest, assignment.lowest], ['0', '0', '0'])
   assert.equal(assignment.students[0].status, 'Graded')
-  assert.equal(assignment.students[0].score, '0.00')
+  assert.equal(assignment.students[0].score, '0')
   assert.equal(assignment.students[0].numericScore, 0)
   assert.equal(assignment.students[0].feedback, 'Current feedback')
   assert.equal(assignment.students[1].status, 'Processing')

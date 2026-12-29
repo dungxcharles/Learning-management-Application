@@ -1,4 +1,4 @@
-import { formatStatScore } from './assignmentProgress.js'
+import { formatScore } from '../utils/formatScore.js'
 import { streamTimestamp } from './streamData.js'
 
 export const RESULTS_MAX_CONCURRENCY = 4
@@ -180,7 +180,7 @@ export function buildStudentResults(resourceBatches, attemptMap = {}) {
           classId: batch.classId,
           className: batch.className,
           submittedAt: attemptInfo?.submitTime ?? quiz.submitTime ?? null,
-          score: formatStatScore(numericScore),
+          score: formatScore(numericScore),
           numericScore: Number.isFinite(numericScore) ? numericScore : null,
           isAwaitingGrade: false,
           targetPath: `/classes/${classId}/quizzes?quizId=${id}`,
@@ -203,7 +203,7 @@ export function buildStudentResults(resourceBatches, attemptMap = {}) {
           classId: batch.classId,
           className: batch.className,
           submittedAt: own.submittedAt ?? null,
-          score: isAwaitingGrade ? null : formatStatScore(numericScore),
+          score: isAwaitingGrade ? null : formatScore(numericScore),
           numericScore: Number.isFinite(numericScore) ? numericScore : null,
           isAwaitingGrade,
           targetPath: `/classes/${classId}/assignments?assignmentId=${id}`,
@@ -349,7 +349,7 @@ export function buildTeacherResults(progressBatches) {
       eligible: stats.eligible,
       submitted: stats.submitted ?? null,
       graded: stats.graded ?? null,
-      average: formatStatScore(rawAvg),
+      average: formatScore(rawAvg),
       numericAverage: Number.isFinite(numericAverage) ? numericAverage : null,
       deadline: batch.deadline ?? null,
       targetPath: batch.targetPath,

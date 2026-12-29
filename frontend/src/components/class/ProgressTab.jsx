@@ -14,6 +14,7 @@ import TabStrip from '../TabStrip.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { formatDateTimeGmt7 } from '../../utils/dateTime.js'
+import { formatScore } from '../../utils/formatScore.js'
 
 function getStudentInitials(name) {
   if (!name) return 'ST'
@@ -272,7 +273,7 @@ export default function ProgressTab({ classId }) {
               </div>
             )}
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+          <div className="progress-content" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
             {/* 6 Statistic Cards Grid — RMK-03.03 (UI-12) */}
             <div className="progress-kpi-grid">
               <div className="content-card" style={{ padding: 'var(--space-4)', textAlign: 'center' }}>
@@ -388,7 +389,7 @@ export default function ProgressTab({ classId }) {
                         )}
                       </td>
                       <td style={{ fontWeight: 700, color: row.numericScore !== null && row.numericScore !== undefined ? 'var(--color-accent)' : 'var(--color-text-faint)' }}>
-                        {row.numericScore !== null && row.numericScore !== undefined ? row.numericScore.toFixed(2) : '—'}
+                        {formatScore(row.numericScore)}
                       </td>
                       {isAssignment && (
                         <td style={{ maxWidth: '280px', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>

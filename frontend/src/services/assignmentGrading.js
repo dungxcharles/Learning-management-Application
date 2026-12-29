@@ -1,3 +1,5 @@
+import { formatScore } from '../utils/formatScore.js'
+
 /**
  * Pure grading lock and fileVersion pinning helpers for AssignmentSubmissionsView.
  * Pins fileVersion when the teacher starts editing or explicitly downloads a file so
@@ -17,6 +19,11 @@ export function getGradingLockReason(row, assignment, strings) {
   return ''
 }
 
+/** Text shown in the score box for a saved score; the box is empty when there is no score. */
+export function scoreInputValue(score) {
+  return score == null ? '' : formatScore(score)
+}
+
 export function resolveSubmissionFileVersion(form, downloadedVersion, row) {
   return form?.fileVersion ?? downloadedVersion ?? row?.fileVersion ?? null
 }
@@ -26,7 +33,7 @@ export function updateGradingFormField(previousForms, downloadedVersions, row, f
   const pinnedVersion =
     existing?.fileVersion ?? downloadedVersions[row.id] ?? row.fileVersion ?? null
   const currentScore =
-    existing?.score ?? (row.score == null ? '' : Number(row.score).toFixed(2))
+    existing?.score ?? scoreInputValue(row.score)
   const currentFeedback = existing?.feedback ?? row.feedback ?? ''
 
   return {

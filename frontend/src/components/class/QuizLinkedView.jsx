@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { quizService } from '../../services/quizService.js'
 import { statusLabel } from '../../services/overviewData.js'
 import { formatDateTimeGmt7 } from '../../utils/dateTime.js'
+import { formatScore } from '../../utils/formatScore.js'
 import PageHeader from '../PageHeader.jsx'
 import StatusBadge from '../StatusBadge.jsx'
 
@@ -32,7 +33,7 @@ export default function QuizLinkedView({ quizId, classId, isTeacher, onBack, onE
     <p><StatusBadge status={statusLabel(quiz, isTeacher ? 'TEACHER' : 'STUDENT')} /></p>
     <p>Deadline (GMT+7): {quiz.deadline ? formatDateTimeGmt7(quiz.deadline) : 'No deadline'}</p>
     <p>{quiz.questionCount} questions</p>
-    {!isTeacher && quiz.score != null && <p>Score: {quiz.score}/10</p>}
+    {!isTeacher && quiz.score != null && <p>Score: {formatScore(quiz.score)}/10</p>}
     <div className="global-quiz-actions">
       {isTeacher ? <>
         <button type="button" className="btn btn-secondary" onClick={() => onEdit(quiz)}>Edit Quiz</button>

@@ -78,7 +78,7 @@ Nhánh `fix/kt-remediation`, nền `c180cd0`, đã commit tại `5bce99e`. Log v
 
 ## Đợt 2 — Frontend hành vi (2026-12-29T21:11+07:00)
 
-Nhánh `fix/kt-remediation`, nền `5bce99e`, chưa commit. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-2](test-logs/kt-remediation/dot-2/).
+Nhánh `fix/kt-remediation`, nền `5bce99e`; người giao việc đã review và commit tại `f3465d4`. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-2](test-logs/kt-remediation/dot-2/).
 
 | KT | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
 |---|---|---|---|---|
@@ -107,3 +107,51 @@ Nhánh `fix/kt-remediation`, nền `5bce99e`, chưa commit. Chỉ đổi fronten
 - **PM-04:** tạo lớp mất phản hồi mạng chỉ báo thất bại, dù server có thể đã tạo lớp.
 - **PM-05:** toast góc dưới phải che nút `Save & Publish` trong vài giây sau khi lưu nháp rồi mở sửa ngay.
 - Khi kết nối keep-alive bị cắt trước header phản hồi, Chromium tự gửi lại POST và có thể tạo hai tài liệu. Ứng dụng không điều khiển được việc này nếu không đổi API.
+
+## Đợt 3 — Định dạng, tài nguyên và PM-02..PM-05 (2026-12-29T21:50+07:00)
+
+Nhánh `fix/kt-remediation`, nền `f3465d4`, chưa commit. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-3](test-logs/kt-remediation/dot-3/).
+
+| Mã | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| KT-002 | Nhiều hàm định dạng điểm riêng, một số dùng `toFixed(2)` | Một hàm `utils/formatScore.js`; các hàm cũ gọi lại | `10.00`, `7.50`, `0.00` ở Progress, Results, chi tiết Assignment, ô chấm → `10`, `7.5`, `0`; 9 lỗi → 48/48 | Đạt |
+| KT-005 | Màn hình tự gọi `toLocale*`/`Intl` kiểu en-US, có chỗ theo múi giờ máy | Dùng `utils/dateTime.js`, thêm nhãn `GMT+7` | `Dec 31, 2026` ở máy múi giờ khác → `01/01/2027 00:30` ở cả 3 múi giờ; 18 lỗi → 25/25 | Đạt |
+| KT-006 | Ảnh chân dung thật gắn với nhân vật hư cấu | Xóa 24 ảnh và slot, dùng chữ cái đầu tên | 24 request ảnh → 0; đủ 24 lời chứng thực, tương phản ≥ 4.5:1 | Đạt |
+| KT-017 | Số cột KPI theo bề rộng cửa sổ, không theo vùng nội dung còn lại cạnh sidebar | Container query 2/3/6 cột | Ở 1024 px chữ tràn thẻ → không tràn ở 7 bề rộng, cả Quiz và Assignment; 2 lỗi → 14/14 | Đạt |
+| KT-025 | Font tải từ Google, màu viết ngoài `tokens.css`, mã không còn nơi gọi | Font tự phục vụ; token mới cho lớp phủ và kính; xóa mã chết | Request ra ngoài → 0; không còn mã màu ngoài `tokens.css`; ảnh so sánh trước/sau chênh ≤ 0,049% | Đạt |
+| PM-02 | `QuizTakeView` dừng xử lý khi đã rời trang | `describeLeftSubmit`, kiểm trạng thái một lần, so phiên trước khi báo | Im lặng → toast đúng từng trường hợp, không nộp lại; 5 lỗi → 13/13 | Đạt |
+| PM-03 | Tên chỉ có khoảng trắng qua được `required` rồi bị `return` không báo | `validateClassName`, lỗi trong modal | Không phản hồi → có lỗi, 0 request; 4 lỗi → 7/7 | Đạt |
+| PM-04 | Mất phản hồi bị coi là thất bại chắc chắn | `isResponseLost`, tải lại danh sách, giữ form | Chỉ báo thất bại → báo lớp có thể đã tạo, không tự gửi lại; 5 lỗi → 10/10 | Đạt |
+| PM-05 | Toast cố định ở góc dưới phải, trùng nút của form | Chuyển góc dưới trái vùng nội dung, `toastPlacement.js` nhấc lên khi trùng nút | Che `Save & Publish` → không che nút nào trong các màn đã kiểm; 9 lỗi → 18/18 | Đạt |
+
+`KT-017`: báo cáo gốc nêu 1211 px. Trên `f3465d4` 1211 px không còn tràn, lỗi tái hiện được ở 1024 px, cùng nguyên nhân.
+
+**Kiểm chứng**
+
+- Kịch bản tái hiện, Chromium 1366×768, backend thật, PostgreSQL 16 riêng, proxy chèn lỗi: [trước](test-logs/kt-remediation/dot-3/tai-hien-truoc.log) 57 lỗi, [sau](test-logs/kt-remediation/dot-3/tai-hien-sau.log) **143/143**.
+- Chạy lại kịch bản Đợt 2 và hồi quy giao diện: [239/239](test-logs/kt-remediation/dot-3/hoi-quy-dot-2.log). Trong lúc chạy đã bắt được một lỗi do đợt này gây ra (nhãn `(GMT+7)` làm bảng kết quả Quiz tràn 13–27 px) và đã sửa. Kịch bản "xác nhận thay bài nộp" được thêm 300 ms chờ, vì máy bấm trước lần đo lại vị trí của toast.
+- `npm run test:all`: **220/220** ở `UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles` (202 cũ + 18 mới); `vite build` đạt ([log](test-logs/kt-remediation/dot-3/frontend-test-build.log)).
+- Test mới chạy trên mã cũ: 23/217 đỏ, gồm 9 test cũ đổi kỳ vọng và 14 test mới ([log](test-logs/kt-remediation/dot-3/test-moi-tren-ma-cu.log)). Test mới còn lại giữ hành vi vốn đúng (polling không đổi chữ đang gõ). 3 test vị trí toast thêm sau lượt này; lỗi cũ của `PM-05` chứng minh bằng trình duyệt.
+- Kỳ vọng test cũ đã đổi, chỉ vì D2 và D5: [danh sách từng dòng](test-logs/kt-remediation/dot-3/ky-vong-test-da-doi.txt).
+- Không có file backend trong diff nên không chạy lại `mvn verify`.
+- Chỉ kiểm bằng trình duyệt: vị trí thật của toast, số cột KPI, luồng rời trang của `PM-02` và `PM-04`, lỗi trong modal của `PM-03`, request ra ngoài, font được dùng, tương phản.
+
+**File đã xóa (35)**
+
+- 24 ảnh `frontend/public/assets/avatars/testimonials/01.jpg`..`24.jpg`; 5 file `frontend/public/assets/usecases/tab-*.svg`.
+- `components/motion/Reveal.jsx`, `components/motion/RiseText.jsx`, `components/welcome/DrawnBox.jsx`, `components/welcome/FeatureSwitcher.jsx`, `components/welcome/UseCases.jsx`, `hooks/useScrollProgress.js`; hai export `RequireRole`, `PREVIEW_POSES`.
+- Tìm toàn bộ `frontend/src`, `frontend/test`, `index.html`: không còn import hay slot nào trỏ tới. `art-*.svg` được giữ vì slot `media-*` đang dùng.
+
+**Giữ lại có chủ đích**
+
+- `mock/db.js`, `DemoStatesPage` theo yêu cầu.
+- `FileStorageService.findOrphans`: Spec §8.4 không yêu cầu quét file mồ côi. Hàm này là đầu ra đã nghiệm thu của [STO-01.06](../plans/sprint-1/sto-01-shared-file-storage.md) và có test, chỉ liệt kê, không xóa. Vì vậy giữ nguyên.
+- `FE-D-08` vẫn mở: phải thay nội dung thật hoặc gỡ khối lời chứng thực trước khi công khai. 24 ảnh vẫn còn trong lịch sử Git.
+
+**Font:** nguồn, phiên bản, giấy phép ở [docs/ui-assets.md](../docs/ui-assets.md). Bản Plus Jakarta Sans lấy ở kho chính thức tại một commit cố định, vì gói phát hành 2.7.1 không có file woff2 biến thiên; glyph trùng bản 2.7.1, chỉ khác số đo dòng `hhea ascent` (1038 so với 972).
+
+**Giới hạn và phát hiện mới (chưa sửa)**
+
+- **PM-06:** ở 768 px, nút `Hide` của linh vật đè mép nút `Save & Publish`. Có từ trước, thuộc phạm vi `KT-018` ở Đợt 4.
+- Ở 768 và 1024 px, thanh tab trong trang lớp phải cuộn ngang. Có từ trước.
+- Toast đo lại vị trí mỗi 200 ms, nên có thể che nút tối đa khoảng 0,2 giây khi màn hình vừa đổi. Nếu không còn chỗ trống thì giữ vị trí mặc định. Chưa kiểm riêng dưới 768 px.

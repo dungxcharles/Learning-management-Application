@@ -3,6 +3,8 @@
  * Testable directly with `node --test` without DOM/React dependencies.
  */
 
+import { STRINGS } from '../constants/strings.js'
+
 export const CLASS_VIEWS = Object.freeze({
   ACTIVE: 'active',
   HIDDEN: 'hidden',
@@ -139,6 +141,13 @@ export function formatDescriptionPreview(description) {
   return description.replace(/\s+/g, ' ').trim()
 }
 
+/** Class name rule of Spec §5.1 (3–150 characters after trimming). Returns the message to show, or ''. */
+export function validateClassName(name) {
+  const length = String(name ?? '').trim().length
+  if (length === 0) return STRINGS.classes.nameRequired
+  return length < 3 || length > 150 ? STRINGS.classes.nameLength : ''
+}
+
 export const CLASS_ERROR_ACTIONS = Object.freeze({
   LOAD_CLASSES: 'loadClasses',
   CREATE_CLASS: 'createClass',
@@ -200,7 +209,7 @@ export function mapClassActionError(err, action) {
       || action === CLASS_ERROR_ACTIONS.CREATE_CLASS
     ) {
       if (fieldErrors?.name) {
-        return 'Please enter a valid class name (3–150 characters).'
+        return STRINGS.classes.nameLength
       }
       if (fieldErrors?.description) {
         return 'Class description is invalid or exceeds the allowed length.'

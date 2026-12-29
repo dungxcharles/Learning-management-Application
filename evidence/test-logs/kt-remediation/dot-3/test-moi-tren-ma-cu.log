@@ -1,0 +1,852 @@
+# 220 test hiện tại, trong đó 217 test (chưa có 3 test vị trí toast) chạy trên mã cũ f3465d4.
+# Hàm chưa có ở bản cũ được thay bằng đúng biểu thức cũ, nên test đỏ vì hành vi, không vì thiếu hàm.
+✔ getGradingLockReason unlocks immediately after deadline with submissionId and fileVersion (no download required) (1.023116ms)
+✔ getGradingLockReason still locks for onTimeProcessing, missing submission/fileVersion, and before deadline (0.21721ms)
+✔ updateGradingFormField pins fileVersion on first edit so 5-second polling cannot silently overwrite it (0.249972ms)
+✔ resolveSubmissionFileVersion prefers downloaded version when teacher downloaded before editing (0.106165ms)
+✔ SUP-19: hasUnsavedGrading reports only real differences from the saved grade (0.21197ms)
+✖ LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats directly without JS recomputation (3.155153ms)
+✖ TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash (0.713508ms)
+✖ TC-LP-03-02 reflects server completion counts before and after in-flight PROCESSING commits (0.470218ms)
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries (0.570582ms)
+✔ AUD-04: resolveInitialProgressSelection & buildProgressSearchParams deep-link Quiz/Assignment and fall back cleanly (0.481149ms)
+✔ Save & Publish creates draft once, transitions to edit on Publish failure, and retries via saveDraft without duplicating (2.9821ms)
+✔ Save & Publish coordinator blocks concurrent double-submit clicks (0.346208ms)
+✔ resolveAssignmentDeadline preserves UTC microseconds when unchanged and rejects incomplete date/time (1.296354ms)
+✔ Assignment GMT+7 deadline conversion is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (136.729674ms)
+✔ invalid login rejects to the form without clearing session or navigating (4.676713ms)
+✔ a successful retry replaces cached credentials with the returned user (1.894379ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (2.216612ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (0.61616ms)
+✔ a forbidden response preserves the session and exposes its status (0.43494ms)
+✔ a login server failure is propagated without silently logging out (0.529092ms)
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage (0.427225ms)
+✔ logout clears private drafts after invalidating the server session (0.461752ms)
+✔ a failed logout still clears private cache before another account can sign in (0.708538ms)
+✔ PB-06.02 (G06): switchAccount invokes AU-03 logout, wipes previous session/drafts, and leaves zero parallel JWTs (0.85955ms)
+✔ GK-06: resolvePostLoginRedirect preserves query string on deep links and rejects unsafe targets (0.239813ms)
+✔ QA-05: an expired session on welcome page "/" clears cache and notifies subscribers without navigating (0.623946ms)
+✔ SUP-23: a 503 keeps the JWT, cached user and quiz drafts, and does not navigate (0.710943ms)
+✔ SUP-10: a late 401 for an old token does not end the newer session (0.349074ms)
+✔ SUP-10: an expired session goes to login and returns to the same page and query (0.522038ms)
+✔ SUP-10: login return rejects targets outside the app (0.198453ms)
+✔ SUP-10: an expired session is cleared on a public page without leaving that page (0.467423ms)
+✔ SUP-10: initSession returns the cached user at once and rechecks it in the background (0.470138ms)
+✔ SUP-10: a background recheck that fails with 503 keeps the session, and a stale reply is ignored (6.482861ms)
+✔ getTabLabel maps known class tabs and falls back to Stream (0.792441ms)
+✔ buildClassBreadcrumbTrail builds two-level trail for class tabs (0.745971ms)
+✔ buildClassBreadcrumbTrail builds four-level trail for sub-views (0.194666ms)
+✔ buildClassBreadcrumbTrail handles null, empty, and very long class names safely (0.153436ms)
+✖ PM-03: a class name of only spaces is refused with a message (1.743868ms)
+✖ PM-03: the trimmed class name must have 3 to 150 characters (0.382318ms)
+✖ PM-04: only a request without any HTTP response counts as lost (0.242819ms)
+✖ PM-04: the message says the class may exist and asks to check the list (0.24851ms)
+✔ partitionClasses separates Active and Hidden classes while preserving order (1.878057ms)
+✔ applyClassVisibilityChange toggles Hide and Unhide immutably and getVisibleClasses follows selected view (0.281304ms)
+✔ switching accounts resets visibility state and rejects stale responses from previous session (0.216057ms)
+✔ formatDescriptionPreview collapses blank descriptions and normalizes whitespace safely (0.19635ms)
+✔ mapClassActionError maps 409 CLASS_NOT_EMPTY and MEMBER_HAS_ACTIVITY to 100% English (0.309788ms)
+✔ mapClassActionError maps 400, 403, 404, network, and unknown errors without leaking Vietnamese text (0.571404ms)
+✔ AUD-03: mapClassActionError maps JOIN_CLASS, CREATE_CLASS, LOAD_CLASSES, HIDE_CLASS, and UNHIDE_CLASS to 100% English (3.756986ms)
+✔ resolveJoinClassOutcome handles new class, already-joined active, already-joined hidden, and missing id safely (0.321862ms)
+✔ SUP-09: resolveJoinClassOutcome trusts the server flag over a stale class list (0.19196ms)
+✔ QA-10: resolveJoinClassOutcome prefers server hidden flag over empty or stale client class list (0.226908ms)
+✔ KT-010: reports success only after writeText has finished (13.204363ms)
+✔ KT-010: a denied, throwing or missing clipboard is a failure, never an exception (0.396776ms)
+✔ stripFileExtension strips only the final extension and preserves multi-dot names (1.427217ms)
+✔ autofill populates empty title and updates on file swap before manual edit (0.232489ms)
+✔ autofill never overwrites a manually edited or existing non-empty title (0.222951ms)
+✔ DocumentPreviewModal, documentService, and strings contain zero fabricated Sample Content (0.581684ms)
+✔ invalid extension clears a previously selected file (0.825725ms)
+✔ oversized selection clears a previously selected file (0.194916ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (0.106125ms)
+✔ valid selection replaces the previous file and cancel keeps it (0.655546ms)
+✔ one-row menu can extend below the table while remaining inside the viewport (0.975875ms)
+✔ bottom-edge trigger opens the menu above itself (0.20706ms)
+✔ top-edge trigger opens below itself (0.111024ms)
+✔ menus stay within all viewport edges at narrow and desktop sizes (0.78717ms)
+✔ oversized overlays receive viewport limits and can scroll within those limits (0.138177ms)
+✔ PB-06.03 (G11): getDocumentPreviewKind classifies TXT, PDF, DOCX from fileType or filename (1.018287ms)
+✔ PB-06.03 (G11): mapDocumentPreviewError returns pure English messages for 403/404/network without Vietnamese leakage (0.237409ms)
+✔ PB-06.03 (G11): createBlobUrlManager revokes previous URL on replace and on close/unmount (zero leak) (0.760159ms)
+✔ PB-06.03 (G11): batch upload validates files independently and uploads valid files strictly sequentially without aborting on invalid file (7.915979ms)
+✔ PB-06.03 (G11): server error on one valid file does not prevent uploading remaining valid files (0.810535ms)
+✔ PB-06.03 (G11): DocumentPreviewModal has zero dangerouslySetInnerHTML, zero Sample Content, and revokes ObjectURLs (0.31094ms)
+✔ KT-003: only a request without any HTTP response is unconfirmed (2.133ms)
+✔ KT-003: HTTP failures map to the field or status that caused them (0.279069ms)
+✔ KT-003: a batch marks the file whose response was lost, sends it once, and keeps going (1.096458ms)
+✔ formatCount handles 0, 1, and plural counts for questions and attempts (0.918774ms)
+✔ formatCount handles custom plural and invalid inputs safely (0.205477ms)
+✔ PB-06.01 (G07): Student status filter classifies Quizzes and Assignments strictly using serverTime (independent of client Date.now) (2.89403ms)
+✔ PB-06.01 (G07): Teacher status filter separates Upcoming, Ready to grade (assignments only), Draft, and Past due (1.061931ms)
+✔ PB-06.01 (G07): buildGlobalFilterParams preserves both classId and status for F5 reload (0.262848ms)
+✔ PB-06.01 (G07): collectReadyToGradeProgress queries only past-due published assignments with concurrency <= 4, partial retry, and abort support (8.314399ms)
+✔ FE-MO-03: getSectionFromPathname hides mascot on auth and quiz-taking routes (1.528712ms)
+✔ FE-MO-03: pickEffect avoids immediate repeats when pool has multiple items and getEffectMeta resolves (0.442504ms)
+✖ Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, intro media, figures, mascot copy) (2.484529ms)
+✔ KT-003: a modal cannot be dismissed while its request is running (0.934705ms)
+✔ KT-013: Tab wraps only at the edges and lets the browser move focus in between (0.755108ms)
+✔ KT-013: Tab brings focus back when it is outside, on the dialog itself, or nothing is focusable (0.189406ms)
+✔ KT-013: focus is parked on the dialog while busy and then returns to the button that was used (0.131805ms)
+✔ NOTI-01/02/03: maps all five backend notification types with English labels and safe target routes (3.747648ms)
+✔ NOTI-03: distinguishes numeric 0 from null/undefined and preserves 0 -> 8 -> 0 as three separate items (0.369864ms)
+✔ NOTI-10 masking: UNAVAILABLE item forces generic title and strips className, target, and scores (0.151172ms)
+✔ Target route builder accepts valid enum/ids and rejects arbitrary URLs or invalid IDs (0.209845ms)
+✔ mergeNotificationPages preserves distinct IDs with identical title/timestamp and avoids duplicate IDs (0.249622ms)
+✔ applyMarkReadResult updates only target item and decrements unreadCount idempotently (0.223411ms)
+✔ malformed API payloads throw explicitly instead of turning into false Empty (0.310821ms)
+✔ NOTI-09: PATCH /read failure keeps read state unchanged and returns English retryable error without leaking Vietnamese (0.424039ms)
+✔ NOTI-10 (404): PATCH /read succeeds then GET /target 404 preserves read state, masks UNAVAILABLE, and maps English message (0.52287ms)
+✔ NOTI-10 (403): lost class access preserves saved read state, masks UNAVAILABLE, and returns pure English 403 message (0.544933ms)
+✔ NOTI-10 (200 & 500): valid target navigates safely; 5xx target failure keeps read state without falsely masking unavailable (0.364444ms)
+✔ NAV-04: stale session guard drops delayed markRead/resolveTarget responses when account changes mid-flight (0.161001ms)
+✔ NOTI-13: list network/500/503/malformed errors map to retryable English error and never turn into Empty (0.168115ms)
+✔ NOTI-11: valid Teacher 200 empty response normalizes cleanly as empty with zero unread (0.080516ms)
+✔ NOTI-13 & NAV-04: aborted or stale failures during account switch are ignored cleanly (0.192081ms)
+✔ PB-05 (AC-PB-NOTI-01): supports Teacher ASSIGNMENT_SUBMITTED and CLASS_MEMBER_JOINED with English copy, CLASS -> members route, and UNAVAILABLE masking (0.188975ms)
+✔ PB-05 (AC-PB-NOTI-02): normalizeNotificationReadAllResponse and applyMarkAllReadResult preserve prior readAt and zero unreadCount (0.34719ms)
+✔ PB-05 (AC-PB-NOTI-02): executeMarkAllReadFlow handles unreadCount=0 no-op, 500 error (pure English, state unchanged), stale guard, and success (0.297424ms)
+✔ global order: deadline first, null last, class ascending and resource descending (1.39236ms)
+✔ status and exact link preserve server state without client eligibility calculations (0.503672ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (9.380227ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (0.301131ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (0.17577ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (0.234333ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (0.170229ms)
+✔ documentTarget builds safe deep-link and rejects malformed ids (1.146434ms)
+✔ compareOverviewDocuments sorts by microsecond createdAt desc, classId asc, id desc (0.782151ms)
+✔ collectOverviewDocuments enforces concurrency <= 4 and keeps errors distinct from empty classes (16.595042ms)
+✔ zero classes and aborted signal start zero requests; mid-flight abort rejects stale load (11.206595ms)
+✔ filterDocumentBatches filters by selected class and mergeDocumentBatches retries failed classes only (0.602754ms)
+✔ mismatched classId payload becomes an explicit class failure instead of empty or rewritten list (0.341249ms)
+✔ recent activity uses publishedAt ?? createdAt, STAB-09 tie-break, excludes DRAFT, never uses deadline, caps at 15 (3.12769ms)
+✔ upcoming deadlines uses serverTime, sorts deadline ASC, caps at 6, and excludes submitted/graded for Student (5.575999ms)
+✔ collectHomeSources bounds concurrency to <= 4, retries only failed tasks, and respects AbortController (13.641518ms)
+✔ Home GMT+7 timestamps remain identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (98.19697ms)
+✖ student results keep score 0.00 distinct from Awaiting grade, include submitTime, and build exact targets (4.428203ms)
+✖ teacher results read stats directly from LP-01..04 without client recalculation, preserve 0.00 vs em-dash, and cap concurrency <= 4 (10.305574ms)
+✖ teacher results surface missing stats or progress failure and Retry calls only failed items (1.225337ms)
+✔ Results GMT+7 formatting is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (96.613952ms)
+✔ production overview pages have zero imports of legacyOverviewService, legacyStreamService, or mock/db.js (0.323875ms)
+✔ SUP-21: new passwords are limited to 72 characters and 72 UTF-8 bytes (1.0925ms)
+✔ KT-012: temporary failures keep figures that are already on screen (1.005863ms)
+✔ KT-012: the first load has nothing to keep, so it shows the error (0.195598ms)
+✔ KT-012: 403 and 404 always clear the figures; 401 is left to the API interceptor (0.10858ms)
+✔ serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02) (1.708319ms)
+✔ failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02) (0.343584ms)
+✔ coalesces rapid A -> B -> C on the same question so only A then C are sent (0.22776ms)
+✔ different questions save independently without blocking each other (0.200418ms)
+✔ cancel stops pending queued saves from firing after unmount or lock (0.187742ms)
+✔ QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed (0.620669ms)
+✔ QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved (4.129295ms)
+✔ QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange (0.429189ms)
+✔ QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks (0.365576ms)
+✔ QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId (1.647162ms)
+✔ QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice (2.266747ms)
+✔ QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas (0.566644ms)
+✔ QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully (0.187321ms)
+✔ QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions (1.499666ms)
+✔ QZ-11: deadline lock trusts server time and includes the exact old deadline (0.215907ms)
+✔ PM-01: a deadline the API cannot store is reported as invalid instead of throwing (0.834712ms)
+✔ PM-01: a half-typed deadline is invalid, an empty one means no deadline (0.197171ms)
+✔ presets include 15, 30, 45, 60, 90 minutes and fill cleanly when unlocked (1.355979ms)
+✔ manual integer input 1..180 stays valid while out-of-range or decimal values are rejected (0.345216ms)
+✔ QZ-11 lock prevents preset mutations when quiz already has attempts (0.132085ms)
+✔ Quiz card deadline label includes explicit GMT+7 across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (97.080573ms)
+✖ LP-01/03/04 displays server states, reads server stats directly, and keeps 0.00 distinct from null (2.947974ms)
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector (1.083463ms)
+✖ LP-02/03/04 routes Assignment progress through the unified endpoint, reads server stats, and propagates auth errors (1.032053ms)
+✔ QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline (1.032795ms)
+✔ QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score (0.817829ms)
+✔ Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid (0.187683ms)
+✔ QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08) (0.28483ms)
+✔ Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm (0.340117ms)
+✔ Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor (0.201299ms)
+✔ QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view (0.161111ms)
+✔ SUP-16: a new question has no correct answer selected (1.497162ms)
+✔ SUP-16: a questions failure still returns the saved quiz, so a retry updates it (0.54876ms)
+✔ SUP-16: a details failure is thrown, and locked or empty questions are not sent (0.527969ms)
+✔ QA-08: skips saveQuestions without error when quiz becomes locked mid-edit and only metadata changed (0.287976ms)
+✔ QA-08: reports lockedDuringSave without superfluous saveQuestions when quiz locks mid-edit and questions changed (0.197251ms)
+✔ QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions (1.065428ms)
+✔ Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness (0.666127ms)
+✔ Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers (0.734499ms)
+✔ QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks (0.184617ms)
+✔ QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success (0.415773ms)
+✔ QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry (20.758724ms)
+✔ QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft (0.340778ms)
+✔ QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic (0.119812ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02) (0.227269ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03) (0.412978ms)
+✔ QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03) (0.152024ms)
+✔ QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue (0.193103ms)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline (0.180168ms)
+✔ QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE (0.213482ms)
+✔ QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles (10.471264ms)
+✖ PM-02: a submit that finished after the student left is reported without a false claim (1.455913ms)
+✔ QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire (1.177935ms)
+✔ QZ-07.01: formatCountdown handles null and multi-minute values cleanly (0.183985ms)
+✔ QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time (0.402037ms)
+✔ QZ-07.05: formatCountdown guards NaN and non-finite inputs safely (0.10891ms)
+✔ QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops (0.495587ms)
+✔ QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop() (55.041137ms)
+✔ QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED (62.191448ms)
+✔ QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll (51.399825ms)
+✖ KT-002: every score formatter gives the compact form of Spec §5.1 (1.643695ms)
+✖ KT-002: a missing score is a dash, never null, NaN or an empty cell (0.430552ms)
+✖ KT-002: the grading box shows the compact score without creating an unsaved change (0.305009ms)
+✔ KT-002: polling keeps the exact text the teacher is typing (0.199294ms)
+✖ KT-002: sample scores of the Welcome figures use the compact form (1.012164ms)
+✖ KT-005: a timestamp with its timezone label does not depend on the device timezone (20.425721ms)
+✖ KT-025: colours are written only in tokens.css (ui-spec §4.4) (13.670233ms)
+✖ KT-025: fonts are served by the app itself, with their licences (0.632231ms)
+✖ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left (1.039658ms)
+✖ KT-005: dates are formatted only by utils/dateTime.js (6.461249ms)
+✔ STREAM-01: real resources keep distinct kind identities and exact read-only targets (1.956298ms)
+✔ STREAM-01: owner Draft rows are not Stream posts; Student eligibility is not broadened (0.344406ms)
+✔ STREAM-02/04: Publish wins over Draft creation; legacy Created never uses Deadline (0.185338ms)
+✔ STREAM-04: equal timestamps use Document, Quiz, Assignment then descending resource ID (0.213312ms)
+✔ STREAM-02: a one-microsecond newer Assignment precedes an older Document (0.136374ms)
+✔ STREAM-01: fresh load requests exactly three sources; real empty is successful empty (4.014354ms)
+✔ STREAM-03: partial failure is explicit and Retry fetches only its failed source (0.363301ms)
+✔ STREAM-03: permission or missing-class errors discard the entire class result (0.656037ms)
+✔ STREAM-03: changing class cannot reuse successful sources from the previous class (0.319086ms)
+✔ STREAM-03: aborted delayed responses are rejected rather than becoming visible (0.297735ms)
+✔ STREAM-03: wrong-class payload is a failed source, never leaked or presented as a complete list (0.183514ms)
+✔ STREAM-04: malformed metadata or publication status is an error rather than false Empty (0.126103ms)
+✔ QA-11: confirmUnsavedLeave proceeds immediately when no unsaved guard is registered (0.841956ms)
+✔ QA-11: confirmUnsavedLeave holds sign-out/switch until active guard confirms or stays (0.226849ms)
+✔ QA-03: formatDateTimeGmt7 formats joinedAt in fixed GMT+7 regardless of host timezone (0.285541ms)
+ℹ tests 217
+ℹ suites 0
+ℹ pass 194
+ℹ fail 23
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 411.141398
+
+✖ failing tests:
+
+test at test/assignmentProgress.test.js:36:1
+✖ LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats directly without JS recomputation (3.155153ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '—',
+      '—',
+      '—',
+  +   '0.00',
+  -   '0',
+      '—'
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/assignmentProgress.test.js:82:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '—', '—', '—', '0.00', '—' ],
+    expected: [ '—', '—', '—', '0', '—' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/assignmentProgress.test.js:98:1
+✖ TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash (0.713508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '4.00',
+  +   '8.00',
+  +   '0.00'
+  -   '4',
+  -   '8',
+  -   '0'
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/assignmentProgress.test.js:106:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '4.00', '8.00', '0.00' ],
+    expected: [ '4', '8', '0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/assignmentProgress.test.js:135:1
+✖ TC-LP-03-02 reflects server completion counts before and after in-flight PROCESSING commits (0.470218ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '8.50',
+  +   '9.50',
+  +   '7.50'
+  -   '8.5',
+  -   '9.5',
+  -   '7.5'
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/assignmentProgress.test.js:147:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '8.50', '9.50', '7.50' ],
+    expected: [ '8.5', '9.5', '7.5' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/classFormErrors.test.js:7:1
+✖ PM-03: a class name of only spaces is refused with a message (1.743868ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== undefined
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/classFormErrors.test.js:8:67)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/classFormErrors.test.js:11:1
+✖ PM-03: the trimmed class name must have 3 to 150 characters (0.382318ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '' !== undefined
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/classFormErrors.test.js:12:63)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/classFormErrors.test.js:16:1
+✖ PM-04: only a request without any HTTP response counts as lost (0.242819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  false !== true
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/classFormErrors.test.js:17:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/classFormErrors.test.js:28:1
+✖ PM-04: the message says the class may exist and asks to check the list (0.24851ms)
+  AssertionError [ERR_ASSERTION]: The "string" argument must be of type string. Received type undefined (undefined)
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/classFormErrors.test.js:29:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /may already have been created/,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/mascotAndWelcome.test.js:40:1
+✖ Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, intro media, figures, mascot copy) (2.484529ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'avatar-testimonial-01',
+  +   'avatar-testimonial-02',
+  +   'avatar-testimonial-03',
+  +   'avatar-testimonial-04',
+  +   'avatar-testimonial-05',
+  +   'avatar-testimonial-06',
+  +   'avatar-testimonial-07',
+  +   'avatar-testimonial-08',
+  +   'avatar-testimonial-09',
+  +   'avatar-testimonial-10',
+  +   'avatar-testimonial-11',
+  +   'avatar-testimonial-12',
+  +   'avatar-testimonial-13',
+  +   'avatar-testimonial-14',
+  +   'avatar-testimonial-15',
+  +   'avatar-testimonial-16',
+  +   'avatar-testimonial-17',
+  +   'avatar-testimonial-18',
+  +   'avatar-testimonial-19',
+  +   'avatar-testimonial-20',
+  +   'avatar-testimonial-21',
+  +   'avatar-testimonial-22',
+  +   'avatar-testimonial-23',
+  +   'avatar-testimonial-24'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/mascotAndWelcome.test.js:43:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [
+      'avatar-testimonial-01', 'avatar-testimonial-02',
+      'avatar-testimonial-03', 'avatar-testimonial-04',
+      'avatar-testimonial-05', 'avatar-testimonial-06',
+      'avatar-testimonial-07', 'avatar-testimonial-08',
+      'avatar-testimonial-09', 'avatar-testimonial-10',
+      'avatar-testimonial-11', 'avatar-testimonial-12',
+      'avatar-testimonial-13', 'avatar-testimonial-14',
+      'avatar-testimonial-15', 'avatar-testimonial-16',
+      'avatar-testimonial-17', 'avatar-testimonial-18',
+      'avatar-testimonial-19', 'avatar-testimonial-20',
+      'avatar-testimonial-21', 'avatar-testimonial-22',
+      'avatar-testimonial-23', 'avatar-testimonial-24'
+    ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/overviewResultsData.test.js:16:1
+✖ student results keep score 0.00 distinct from Awaiting grade, include submitTime, and build exact targets (4.428203ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    [
+      {
+        isAwaitingGrade: false,
+        numericScore: 8.5,
+  +     score: '8.50',
+  -     score: '8.5',
+        targetPath: '/classes/1/assignments?assignmentId=22',
+        title: 'Asg Graded High',
+        type: 'Assignment'
+      },
+      {
+        isAwaitingGrade: false,
+        numericScore: 0,
+  +     score: '0.00',
+  -     score: '0',
+        targetPath: '/classes/1/quizzes?quizId=10',
+        title: 'Quiz Zero',
+        type: 'Quiz'
+      },
+      {
+  ...
+        numericScore: 0,
+  +     score: '0.00',
+  -     score: '0',
+        targetPath: '/classes/1/assignments?assignmentId=21',
+        title: 'Asg Graded Zero',
+        type: 'Assignment'
+      }
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/overviewResultsData.test.js:57:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { title: 'Asg Graded High', type: 'Assignment', score: '8.50', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' }, { title: 'Quiz Zero', type: 'Quiz', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' }, { title: 'Asg Ungraded', type: 'Assignment', score: null, numericScore: null, isAwaitingGrade: true, targetPath: '/classes/1/assignments?assignmentId=20' }, { title: 'Asg Graded Zero', type: 'Assignment', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' } ],
+    expected: [ { title: 'Asg Graded High', type: 'Assignment', score: '8.5', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' }, { title: 'Quiz Zero', type: 'Quiz', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' }, { title: 'Asg Ungraded', type: 'Assignment', score: null, numericScore: null, isAwaitingGrade: true, targetPath: '/classes/1/assignments?assignmentId=20' }, { title: 'Asg Graded Zero', type: 'Assignment', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' } ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/overviewResultsData.test.js:76:1
+✖ teacher results read stats directly from LP-01..04 without client recalculation, preserve 0.00 vs em-dash, and cap concurrency <= 4 (10.305574ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+  +   average: '4.00',
+  -   average: '4',
+      completed: 3,
+      eligible: 4
+    }
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/overviewResultsData.test.js:137:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { completed: 3, eligible: 4, average: '4.00' },
+    expected: { completed: 3, eligible: 4, average: '4' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/overviewResultsData.test.js:149:1
+✖ teacher results surface missing stats or progress failure and Retry calls only failed items (1.225337ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '5.00' !== '5'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/overviewResultsData.test.js:197:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '5.00',
+    expected: '5',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/quizProgress.test.js:37:1
+✖ LP-01/03/04 displays server states, reads server stats directly, and keeps 0.00 distinct from null (2.947974ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      '—',
+      '—',
+  +   '0.00',
+  -   '0',
+      '—'
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/quizProgress.test.js:40:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '—', '—', '0.00', '—' ],
+    expected: [ '—', '—', '0', '—' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/quizProgress.test.js:96:1
+✖ LP-02/03/04 routes Assignment progress through the unified endpoint, reads server stats, and propagates auth errors (1.032053ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  +   '0.00',
+  +   '0.00',
+  +   '0.00'
+  -   '0',
+  -   '0',
+  -   '0'
+    ]
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/quizProgress.test.js:115:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '0.00', '0.00', '0.00' ],
+    expected: [ '0', '0', '0' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/quizSubmitSnapshot.test.js:439:1
+✖ PM-02: a submit that finished after the student left is reported without a false claim (1.455913ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + null
+  - {
+  -   message: 'submitSuccess',
+  -   type: 'success'
+  - }
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/quizSubmitSnapshot.test.js:444:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: { type: 'success', message: 'submitSuccess' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/scoreAndDateFormat.test.js:13:1
+✖ KT-002: every score formatter gives the compact form of Spec §5.1 (1.643695ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '8.00' !== '8'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/scoreAndDateFormat.test.js:15:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '8.00',
+    expected: '8',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/scoreAndDateFormat.test.js:24:1
+✖ KT-002: a missing score is a dash, never null, NaN or an empty cell (0.430552ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '0.00' !== '—'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/scoreAndDateFormat.test.js:25:75)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '0.00',
+    expected: '—',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/scoreAndDateFormat.test.js:29:1
+✖ KT-002: the grading box shows the compact score without creating an unsaved change (0.305009ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '8.00' !== '8'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/scoreAndDateFormat.test.js:33:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '8.00',
+    expected: '8',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/scoreAndDateFormat.test.js:45:1
+✖ KT-002: sample scores of the Welcome figures use the compact form (1.012164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '9.00',
+  +   '8.50',
+  +   '4.50',
+  +   '8.50'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/scoreAndDateFormat.test.js:47:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ '9.00', '8.50', '4.50', '8.50' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/scoreAndDateFormat.test.js:50:1
+✖ KT-005: a timestamp with its timezone label does not depend on the device timezone (20.425721ms)
+  AssertionError [ERR_ASSERTION]: UTC
+  + actual - expected
+  
+  + '01/01/2027, 00:30 GMT+7'
+  - '01/01/2027 00:30 GMT+7'
+               ^
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/scoreAndDateFormat.test.js:55:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '01/01/2027, 00:30 GMT+7',
+    expected: '01/01/2027 00:30 GMT+7',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/sourceRules.test.js:15:1
+✖ KT-025: colours are written only in tokens.css (ui-spec §4.4) (13.670233ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'src/index.css:143',
+  +   'src/index.css:330',
+  +   'src/index.css:399',
+  +   'src/pages/DemoStatesPage.jsx:623',
+  +   'src/styles/app.css:1298',
+  +   'src/styles/auth.css:57',
+  +   'src/styles/auth.css:107',
+  +   'src/styles/auth.css:110',
+  +   'src/styles/auth.css:113',
+  +   'src/styles/auth.css:143'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/sourceRules.test.js:18:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'src/index.css:143', 'src/index.css:330', 'src/index.css:399', 'src/pages/DemoStatesPage.jsx:623', 'src/styles/app.css:1298', 'src/styles/auth.css:57', 'src/styles/auth.css:107', 'src/styles/auth.css:110', 'src/styles/auth.css:113', 'src/styles/auth.css:143' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/sourceRules.test.js:22:1
+✖ KT-025: fonts are served by the app itself, with their licences (0.632231ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /googleapis|gstatic|preconnect/. Input:
+  
+  '<!doctype html>\n' +
+    '<html lang="en">\n' +
+    '  <head>\n' +
+    '    <meta charset="UTF-8" />\n' +
+    '    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+    '    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n' +
+    '    <link rel="preconnect" href="https://fonts.googleapis.com" />\n' +
+    '    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n' +
+    '    <link\n' +
+    '      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"\n' +
+    '      rel="stylesheet"\n' +
+    '    />\n' +
+    '    <!-- Product display name is fixed: LearnClass (Spec §1.4 / U-18) -->\n' +
+    '    <title>LearnClass</title>\n' +
+    '  </head>\n' +
+    '  <body>\n' +
+    '    <div id="root"></div>\n' +
+    '    <script type="module" src="/src/main.jsx"></script>\n' +
+    '  </body>\n' +
+    '</html>\n'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/sourceRules.test.js:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n    <link rel="preconnect" href="https://fonts.googleapis.com" />\n    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />\n    <link\n      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"\n      rel="stylesheet"\n    />\n    <!-- Product display name is fixed: LearnClass (Spec §1.4 / U-18) -->\n    <title>LearnClass</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="/src/main.jsx"></script>\n  </body>\n</html>\n',
+    expected: /googleapis|gstatic|preconnect/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/sourceRules.test.js:38:1
+✖ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left (1.039658ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/sourceRules.test.js:42:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/sourceRules.test.js:45:1
+✖ KT-005: dates are formatted only by utils/dateTime.js (6.461249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   'src/components/DocumentList.jsx:20',
+  +   'src/pages/ClassListPage.jsx:44',
+  +   'src/utils/dateTime.js:17',
+  +   'src/components/class/AssignmentSubmissionsView.jsx:23'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldchk/test/sourceRules.test.js:46:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'src/components/DocumentList.jsx:20', 'src/pages/ClassListPage.jsx:44', 'src/utils/dateTime.js:17', 'src/components/class/AssignmentSubmissionsView.jsx:23' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

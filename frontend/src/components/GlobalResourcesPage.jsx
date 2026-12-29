@@ -12,6 +12,7 @@ import {
   resourceProgressKey,
 } from '../services/globalStatusFilter.js'
 import { formatDateTimeGmt7 } from '../utils/dateTime.js'
+import { formatScore } from '../utils/formatScore.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import PagePanel from './PagePanel.jsx'
 import PageHeader from './PageHeader.jsx'
@@ -263,7 +264,7 @@ export default function GlobalResourcesPage({ kind, title }) {
             <td><Link to={resourceTarget(kind, item)} aria-label={`Open ${item.title} in ${item.className}`}>{item.title}</Link></td>
             <td>{item.className}</td><td>{item.deadline ? formatDateTimeGmt7(item.deadline) : 'No deadline'}</td>
             <td><StatusBadge status={statusLabel(item, user?.role)} /></td>
-            {user?.role === 'STUDENT' && <td>{resourceScore(kind, item) == null ? '—' : `${resourceScore(kind, item)}/10`}</td>}
+            {user?.role === 'STUDENT' && <td>{resourceScore(kind, item) == null ? '—' : `${formatScore(resourceScore(kind, item))}/10`}</td>}
             {kind === 'assignments' && user?.role === 'TEACHER' && (
               <td>
                 {ungradedCount != null && ungradedCount > 0

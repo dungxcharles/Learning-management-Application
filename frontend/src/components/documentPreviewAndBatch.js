@@ -1,3 +1,4 @@
+import { isResponseLost } from '../utils/networkError.js'
 import { resolveFileSelection, stripFileExtension } from './documentFileSelection.js'
 
 export const DOCUMENT_PREVIEW_KINDS = Object.freeze({
@@ -159,10 +160,8 @@ export function validateBatchDocumentFiles(
  * 'uploadUnconfirmed': the request left but no HTTP response came back, so the server may have saved the file.
  */
 export function classifyDocumentSaveError(err) {
+  if (isResponseLost(err)) return 'uploadUnconfirmed'
   const status = err?.status ?? err?.response?.status ?? null
-  if (!status && !err?.response && (err?.request || err?.code === 'ERR_NETWORK' || err?.code === 'ECONNABORTED')) {
-    return 'uploadUnconfirmed'
-  }
   if (status === 413) return 'fileSizeExceeded'
   if (status === 403) return 'forbidden'
   if (status === 404) return 'notFound'

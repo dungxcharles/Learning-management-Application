@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
+import { authService } from '../../services/authService.js'
 import { quizService } from '../../services/quizService.js'
 import { createPerQuestionAutosaveQueue, deriveAutosaveStatus } from './quizAutosaveQueue.js'
 import {
@@ -11,6 +12,7 @@ import {
 import {
   buildQuestionNavItems,
   countUnansweredQuestions,
+  describeLeftSubmit,
   executeManualSubmit,
   isLostResponseError,
   reconcileAttemptStatusAfterSubmit,
@@ -436,11 +438,28 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     onCancel?.()
   }
 
+  /** PM-02: the student left before the submit finished. Only report the result; never submit again. */
+  const reportLeftSubmit = async (outcome, sessionToken) => {
+    const reconciled = isLostResponseError(outcome.error)
+      ? await reconcileAttemptStatusAfterSubmit({
+          quizId,
+          fetchQuizStatusFn: (id) => quizService.getQuizById(id),
+          autosaveQueue: autosaveQueueRef.current,
+          draftScope: draftScopeRef.current,
+        })
+      : null
+    const notice = describeLeftSubmit(outcome, reconciled)
+    // Signed out or switched account meanwhile: this result belongs to the previous session.
+    if (!notice || authService.getSessionToken() !== sessionToken) return
+    showToast({ type: notice.type, message: STRINGS.quizzes[notice.message] })
+  }
+
   const handleConfirmSubmit = async () => {
     if (isTimesUp || submitting || submittingRef.current || !attempt?.id) return
     setShowSubmitModal(false)
     submittingRef.current = true
     setSubmitting(true)
+    const sessionToken = authService.getSessionToken()
     const outcome = await executeManualSubmit({
       attemptId: attempt.id,
       questions: attempt.questions || [],
@@ -449,7 +468,10 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
       autosaveQueue: autosaveQueueRef.current,
       draftScope: draftScopeRef.current,
     })
-    if (!mountedRef.current) return
+    if (!mountedRef.current) {
+      await reportLeftSubmit(outcome, sessionToken)
+      return
+    }
     if (outcome.ok) {
       pendingSubmitReconcileRef.current = false
       submittedRef.current = true
@@ -470,7 +492,10 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
     if (isLostResponseError(outcome.error)) {
       // Keep UI locked (submitting = true) until immediate server status reconciliation completes
       const reconciled = await reconcileAfterLostSubmit()
-      if (!mountedRef.current) return
+      if (!mountedRef.current) {
+        await reportLeftSubmit(outcome, sessionToken)
+        return
+      }
       if (reconciled?.state === 'SUBMITTED') {
         return
       }

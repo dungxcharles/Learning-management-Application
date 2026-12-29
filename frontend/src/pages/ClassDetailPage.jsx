@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
-import { CLASS_ERROR_ACTIONS, mapClassActionError } from '../services/classVisibility.js'
+import { CLASS_ERROR_ACTIONS, mapClassActionError, validateClassName } from '../services/classVisibility.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
@@ -112,7 +112,11 @@ export default function ClassDetailPage() {
 
   const handleEditSubmit = async (e) => {
     e.preventDefault()
-    if (!editName.trim()) return
+    const nameError = validateClassName(editName)
+    if (nameError) {
+      setEditError(nameError)
+      return
+    }
 
     const isHere = watchScreen()
     setEditError('')

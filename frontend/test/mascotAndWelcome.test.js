@@ -8,7 +8,9 @@ import {
   pickEffect,
 } from '../src/constants/mascot.js'
 import { ASSET_MANIFEST } from '../src/assets/manifest.js'
+import { SAMPLE_TESTIMONIALS } from '../src/constants/sampleTestimonials.js'
 import { STRINGS } from '../src/constants/strings.js'
+import { getInitials } from '../src/utils/initials.js'
 
 test('FE-MO-03: getSectionFromPathname hides mascot on auth and quiz-taking routes', () => {
   assert.equal(getSectionFromPathname('/'), 'welcome')
@@ -35,13 +37,12 @@ test('FE-MO-03: pickEffect avoids immediate repeats when pool has multiple items
   assert.equal(getEffectMeta('unknown', 'paw-stamp'), null)
 })
 
-test('Welcome v2 manifest and STRINGS completeness (24 avatars, intro media, figures, mascot copy)', () => {
+test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, intro media, figures, mascot copy)', () => {
   assert.equal(ASSET_MANIFEST['auth-hero']?.src, '/assets/auth/hero-a.jpg')
   assert.equal(ASSET_MANIFEST['media-intro']?.type, 'image')
-  for (let i = 1; i <= 24; i++) {
-    const key = `avatar-testimonial-${String(i).padStart(2, '0')}`
-    assert.equal(ASSET_MANIFEST[key]?.src, `/assets/avatars/testimonials/${String(i).padStart(2, '0')}.jpg`)
-  }
+  assert.deepEqual(Object.keys(ASSET_MANIFEST).filter((key) => key.startsWith('avatar-')), [])
+  assert.equal(new Set(SAMPLE_TESTIMONIALS.map((item) => item.name)).size, 24)
+  for (const item of SAMPLE_TESTIMONIALS) assert.match(getInitials(item.name), /^[A-Z]{2}$/)
   assert.equal(STRINGS.mascot.submit, 'Turned in!')
   assert.equal(STRINGS.mascot.assign, 'Assigned!')
   assert.equal(STRINGS.welcome.nav.openApp, 'Open app')

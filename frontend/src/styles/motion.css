@@ -25,16 +25,6 @@
   }
 }
 
-@keyframes moRiseIn {
-  0% {
-    transform: translateY(110%);
-  }
-
-  100% {
-    transform: translateY(0);
-  }
-}
-
 @keyframes moPop {
   0% {
     transform: scale(var(--pop-from));
@@ -112,23 +102,6 @@
   animation-duration: var(--dur-reveal-soft);
   animation-timing-function: var(--ease-out);
   animation-delay: calc(min(var(--i, 0), 6) * var(--stagger-soft));
-  animation-fill-mode: backwards;
-}
-
-.mo-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.14em;
-  margin-bottom: -0.14em;
-}
-
-.mo-word-inner {
-  display: inline-block;
-  animation-name: moRiseIn;
-  animation-duration: var(--dur-slow);
-  animation-timing-function: var(--ease-out);
-  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
   animation-fill-mode: backwards;
 }
 
@@ -312,7 +285,6 @@
   .mo-reveal.mo-reveal-soft.is-in,
   .mo-pop,
   .mo-slide-x,
-  .mo-word-inner,
   .is-in .mo-intro,
   .mo-intro.is-in,
   .is-in .mo-intro-cta,

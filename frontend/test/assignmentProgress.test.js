@@ -81,7 +81,7 @@ test('LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats direct
   )
   assert.deepEqual(
     progress.students.map((s) => s.score),
-    ['—', '—', '—', '0.00', '—'],
+    ['—', '—', '—', '0', '—'],
   )
   assert.deepEqual(
     progress.students.map((s) => s.numericScore),
@@ -92,7 +92,7 @@ test('LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats direct
   assert.equal(progress.students[3].feedback, 'Needs work')
   assert.equal(progress.students[3].gradedAt, '2026-12-05T01:30:00Z')
   assert.deepEqual([progress.toComplete, progress.completed, progress.notCompleted, progress.submittedCount, progress.gradedCount], [5, 2, 3, 2, 1])
-  assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0.00', '0.00', '0.00'])
+  assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0', '0', '0'])
 })
 
 test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash', () => {
@@ -103,8 +103,8 @@ test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, an
     students: rows,
   })
   assert.deepEqual([scored.toComplete, scored.completed, scored.notCompleted, scored.submittedCount, scored.gradedCount], [4, 3, 1, 3, 2])
-  assert.deepEqual([scored.average, scored.highest, scored.lowest], ['4.00', '8.00', '0.00'])
-  assert.equal(scored.students[1].score, '0.00')
+  assert.deepEqual([scored.average, scored.highest, scored.lowest], ['4', '8', '0'])
+  assert.equal(scored.students[1].score, '0')
   assert.equal(scored.students[2].score, '—')
   assert.equal(scored.students[3].score, '—')
 
@@ -116,7 +116,7 @@ test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, an
     students: [],
   })
   assert.deepEqual([serverAuthoritative.toComplete, serverAuthoritative.completed, serverAuthoritative.notCompleted, serverAuthoritative.submittedCount, serverAuthoritative.gradedCount], [10, 7, 3, 7, 2])
-  assert.deepEqual([serverAuthoritative.average, serverAuthoritative.highest, serverAuthoritative.lowest], ['3.34', '6.67', '0.00'])
+  assert.deepEqual([serverAuthoritative.average, serverAuthoritative.highest, serverAuthoritative.lowest], ['3.34', '6.67', '0'])
 
   const unscored = buildAssignmentProgress({
     item,
@@ -125,7 +125,7 @@ test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, an
     students: [rows[2], rows[3]],
   })
   assert.deepEqual([unscored.average, unscored.highest, unscored.lowest], ['—', '—', '—'])
-  assert.equal(formatStatScore(0), '0.00')
+  assert.equal(formatStatScore(0), '0')
   assert.equal(formatStatScore(null), '—')
   assert.equal(formatStatScore(undefined), '—')
 
@@ -144,7 +144,7 @@ test('TC-LP-03-02 reflects server completion counts before and after in-flight P
     }],
   })
   assert.deepEqual([whileProcessing.toComplete, whileProcessing.completed, whileProcessing.notCompleted, whileProcessing.submittedCount, whileProcessing.gradedCount], [10, 6, 4, 6, 2])
-  assert.deepEqual([whileProcessing.average, whileProcessing.highest, whileProcessing.lowest], ['8.50', '9.50', '7.50'])
+  assert.deepEqual([whileProcessing.average, whileProcessing.highest, whileProcessing.lowest], ['8.5', '9.5', '7.5'])
   assert.equal(whileProcessing.students[0].status, 'Processing')
   assert.equal(whileProcessing.students[0].onTimeProcessing, true)
 
@@ -159,7 +159,7 @@ test('TC-LP-03-02 reflects server completion counts before and after in-flight P
     }],
   })
   assert.deepEqual([afterCommit.toComplete, afterCommit.completed, afterCommit.notCompleted, afterCommit.submittedCount, afterCommit.gradedCount], [10, 7, 3, 7, 2])
-  assert.deepEqual([afterCommit.average, afterCommit.highest, afterCommit.lowest], ['8.50', '9.50', '7.50'])
+  assert.deepEqual([afterCommit.average, afterCommit.highest, afterCommit.lowest], ['8.5', '9.5', '7.5'])
   assert.equal(afterCommit.students[0].status, 'Submitted')
 })
 

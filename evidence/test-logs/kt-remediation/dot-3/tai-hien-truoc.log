@@ -1,0 +1,265 @@
+# Đợt 3: kịch bản tái hiện trên bản CŨ (f3465d4), Chromium 1366x768
+
+=== scores: 39 đạt, 9 lỗi
+# Teacher, Progress Quiz
+LỖI  Teacher, Progress Quiz: thấy "10.00"; cần HIGHEST, 6.67, 7.5, 10, 6.04
+# Teacher, Progress Assignment
+LỖI  Teacher, Progress Assignment: thấy "10.00"; cần HIGHEST, 6.67, 7.5, 10, 6.04, —
+# Teacher, Results
+ĐẠT  Teacher, Results: không có dạng thừa số 0; cần 6.04
+# Teacher, kết quả Quiz
+# danh sách kết quả
+ĐẠT  danh sách kết quả: không có dạng thừa số 0; cần Student 6.67, 7.5, 10
+# chi tiết bài 10 điểm
+ĐẠT  chi tiết bài 10 điểm: không có dạng thừa số 0; cần 10 / 10
+# Teacher, chấm điểm
+LỖI  ô nhập: [["Student 0","0.00"],["Student 6.67","6.67"],["Student 7.5","7.50"],["Student 10","10.00"],["Student none",""]]
+ĐẠT  chỉ mở ra rồi rời: không hỏi chưa lưu
+ĐẠT  đang gõ "8.50", qua một lần polling vẫn là "8.50"
+ĐẠT  gõ lại đúng điểm cũ (7.50): không coi là thay đổi
+ĐẠT  lưu 8.5; body {"fileVersion":"6c5c5471da6fcfce970a6434130acc70b2f1ea0e04915a1fbc27a5afd805a774","score":8.5,"feedback":null}
+# Student 0
+# Student 0, Results
+LỖI  Student 0, Results: thấy "0.00"; cần 0
+# Student 0, Quizzes
+ĐẠT  Student 0, Quizzes: không có dạng thừa số 0; cần 0/10
+# Student 0, Assignments
+ĐẠT  Student 0, Assignments: không có dạng thừa số 0; cần 0/10
+# Student 0, trang Quiz mở từ link
+ĐẠT  Student 0, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 0/10
+# Student 0, chi tiết Assignment
+LỖI  Student 0, chi tiết Assignment: thấy "0.00"; cần : 0 / 10, Grade received: 0
+# Student 0, kết quả Quiz
+ĐẠT  Student 0, kết quả Quiz: không có dạng thừa số 0; cần 0
+# Student 0, thông báo
+ĐẠT  Student 0, thông báo: không có dạng thừa số 0; cần 0/10
+# Student 0, trang chủ
+ĐẠT  Student 0, trang chủ: không có dạng thừa số 0; cần Score
+# Student 6.67
+# Student 6.67, Results
+ĐẠT  Student 6.67, Results: không có dạng thừa số 0; cần 6.67
+# Student 6.67, Quizzes
+ĐẠT  Student 6.67, Quizzes: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, Assignments
+ĐẠT  Student 6.67, Assignments: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, trang Quiz mở từ link
+ĐẠT  Student 6.67, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 6.67/10
+# Student 6.67, chi tiết Assignment
+ĐẠT  Student 6.67, chi tiết Assignment: không có dạng thừa số 0; cần : 6.67 / 10, Grade received: 6.67
+# Student 6.67, kết quả Quiz
+ĐẠT  Student 6.67, kết quả Quiz: không có dạng thừa số 0; cần 6.67
+# Student 6.67, thông báo
+ĐẠT  Student 6.67, thông báo: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, trang chủ
+ĐẠT  Student 6.67, trang chủ: không có dạng thừa số 0; cần Score
+# Student 7.5
+# Student 7.5, Results
+LỖI  Student 7.5, Results: thấy "7.50"; cần 7.5
+# Student 7.5, Quizzes
+ĐẠT  Student 7.5, Quizzes: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, Assignments
+ĐẠT  Student 7.5, Assignments: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, trang Quiz mở từ link
+ĐẠT  Student 7.5, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 7.5/10
+# Student 7.5, chi tiết Assignment
+LỖI  Student 7.5, chi tiết Assignment: thấy "7.50"; cần : 7.5 / 10, Grade received: 7.5
+# Student 7.5, kết quả Quiz
+ĐẠT  Student 7.5, kết quả Quiz: không có dạng thừa số 0; cần 7.5
+# Student 7.5, thông báo
+ĐẠT  Student 7.5, thông báo: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, trang chủ
+ĐẠT  Student 7.5, trang chủ: không có dạng thừa số 0; cần Score
+# Student 10
+# Student 10, Results
+LỖI  Student 10, Results: thấy "10.00"; cần 10
+# Student 10, Quizzes
+ĐẠT  Student 10, Quizzes: không có dạng thừa số 0; cần 10/10
+# Student 10, Assignments
+ĐẠT  Student 10, Assignments: không có dạng thừa số 0; cần 10/10
+# Student 10, trang Quiz mở từ link
+ĐẠT  Student 10, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 10/10
+# Student 10, chi tiết Assignment
+LỖI  Student 10, chi tiết Assignment: thấy "10.00"; cần : 10 / 10, Grade received: 10
+# Student 10, kết quả Quiz
+ĐẠT  Student 10, kết quả Quiz: không có dạng thừa số 0; cần 10
+# Student 10, thông báo
+ĐẠT  Student 10, thông báo: không có dạng thừa số 0; cần 10/10
+# Student 10, trang chủ
+ĐẠT  Student 10, trang chủ: không có dạng thừa số 0; cần Score
+# Student —
+# Student —, Results
+ĐẠT  Student —, Results: không có dạng thừa số 0; cần Awaiting grade
+# Student —, Quizzes
+ĐẠT  Student —, Quizzes: không có dạng thừa số 0; cần —
+# Student —, Assignments
+ĐẠT  Student —, Assignments: không có dạng thừa số 0; cần —
+# Student —, trang Quiz mở từ link
+ĐẠT  Student —, trang Quiz mở từ link: không có dạng thừa số 0; cần Score quiz
+# Student —, chi tiết Assignment
+ĐẠT  Student —, chi tiết Assignment: không có dạng thừa số 0; cần Grade received: —
+# Student —, trang chủ
+ĐẠT  Student —, trang chủ: không có dạng thừa số 0; cần Score
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== 9 mục LỖI
+
+=== dates: 7 đạt, 18 lỗi
+# UTC
+LỖI  Danh sách lớp (Teacher): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Danh sách lớp (Student): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Tài liệu: "Dec 31, 2026", không có nhãn GMT+7
+LỖI  Bài nộp để chấm: "01/01/2027, 00:30 GMT+7"
+LỖI  chấm bài: ["01/01/2027, 00:30 GMT+7","Deadline: 01/01/2027, 00:30 GMT+7"]
+LỖI  Kết quả Quiz (Teacher): "01/01/2027 00:30", không có nhãn GMT+7
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# Asia/Ho_Chi_Minh
+LỖI  Danh sách lớp (Teacher): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Danh sách lớp (Student): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Tài liệu: "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Bài nộp để chấm: "01/01/2027, 00:30 GMT+7"
+LỖI  chấm bài: ["01/01/2027, 00:30 GMT+7","Deadline: 01/01/2027, 00:30 GMT+7"]
+LỖI  Kết quả Quiz (Teacher): "01/01/2027 00:30", không có nhãn GMT+7
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# America/Los_Angeles
+LỖI  Danh sách lớp (Teacher): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Danh sách lớp (Student): "Jan 1, 2027", không có nhãn GMT+7
+LỖI  Tài liệu: "Dec 31, 2026", không có nhãn GMT+7
+LỖI  Bài nộp để chấm: "01/01/2027, 00:30 GMT+7"
+LỖI  chấm bài: ["01/01/2027, 00:30 GMT+7","Deadline: 01/01/2027, 00:30 GMT+7"]
+LỖI  Kết quả Quiz (Teacher): "01/01/2027 00:30", không có nhãn GMT+7
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# Bố cục 1366×768
+ĐẠT  [{"page":1366,"over":0},{"page":1366,"over":0}]
+  console: []
+  console: []
+== 18 mục LỖI
+
+=== kpi: 12 đạt, 2 lỗi
+ĐẠT  quiz 768px: 3 cột, thẻ 219px, thanh tab 766/687
+ĐẠT  quiz 1023px: 3 cột, thẻ 299px, thanh tab 926/926
+LỖI  quiz 1024px: 6 cột, thẻ 100px, thanh tab 766/671; tràn: thẻ 5 "10.00" 93>68; thẻ 6 "LOWEST 10.00" 109>100; thẻ 6 "10.00" 93>68
+ĐẠT  quiz 1211px: 6 cột, thẻ 131px, thanh tab 858/858
+ĐẠT  quiz 1280px: 6 cột, thẻ 143px, thanh tab 927/927
+ĐẠT  quiz 1366px: 6 cột, thẻ 157px, thanh tab 1013/1013
+ĐẠT  quiz 1920px: 6 cột, thẻ 172px, thanh tab 1102/1102
+ĐẠT  assignment 768px: 3 cột, thẻ 219px, thanh tab 766/687
+ĐẠT  assignment 1023px: 3 cột, thẻ 299px, thanh tab 926/926
+LỖI  assignment 1024px: 6 cột, thẻ 100px, thanh tab 766/671; tràn: thẻ 5 "10.00" 93>68; thẻ 6 "LOWEST 10.00" 109>100; thẻ 6 "10.00" 93>68
+ĐẠT  assignment 1211px: 6 cột, thẻ 131px, thanh tab 858/858
+ĐẠT  assignment 1280px: 6 cột, thẻ 143px, thanh tab 927/927
+ĐẠT  assignment 1366px: 6 cột, thẻ 157px, thanh tab 1013/1013
+ĐẠT  assignment 1920px: 6 cột, thẻ 172px, thanh tab 1102/1102
+  console: []
+== 2 mục LỖI
+
+=== assets: 3 đạt, 5 lỗi
+# Welcome
+LỖI  request ảnh chân dung: 24
+ĐẠT  lỗi tải: 0
+LỖI  máy chủ ngoài: fonts.googleapis.com, fonts.gstatic.com
+LỖI  24 lời chứng thực, 48 ảnh, 1 cặp chữ cái
+LỖI  tương phản chữ cái: []
+# Font
+ĐẠT  font thật dùng: Plus Jakarta Sans:45 | JetBrains Mono:45
+  file font: fonts.gstatic.com LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff; fonts.gstatic.com tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8; fonts.gstatic.com LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.w; fonts.gstatic.com LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.w
+# Các trang trong app
+LỖI  đăng nhập và 10 trang: máy chủ ngoài fonts.googleapis.com, fonts.gstatic.com, lỗi tải 0
+# Welcome khi giảm chuyển động
+ĐẠT  đủ khối
+  console: []
+  console: []
+== 5 mục LỖI
+
+=== pm02: 8 đạt, 5 lỗi
+# Lỗi 500
+LỖI  toast: []; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+ĐẠT  mở lại Quiz: còn đáp án, nộp tiếp được
+# Mất mạng hoàn toàn
+LỖI  toast: []; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Server đã nhận bài nhưng mất phản hồi
+LỖI  toast: []; DB: SUBMITTED
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Hết giờ
+LỖI  toast: []; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Nộp thành công
+LỖI  toast: []; DB: SUBMITTED
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Đăng xuất giữa chừng
+ĐẠT  toast: []; DB: IN_PROGRESS
+ĐẠT  ở nguyên /login, 1 request nộp
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== 5 mục LỖI
+
+=== pm03: 3 đạt, 4 lỗi
+# chỉ khoảng trắng
+LỖI  lỗi: không có; request: 0
+# rỗng
+ĐẠT  lỗi: (trình duyệt chặn); request: 0
+# 1 ký tự
+LỖI  lỗi: "Please enter a valid class name (3–150 characters)."; request: 1
+# 2 ký tự
+LỖI  lỗi: "Please enter a valid class name (3–150 characters)."; request: 1
+# 151 ký tự
+LỖI  lỗi: "Please enter a valid class name (3–150 characters)."; request: 1
+# Sửa đúng
+ĐẠT  3 ký tự lưu được
+ĐẠT  150 ký tự lưu được
+  console: []
+== 4 mục LỖI
+
+=== pm04: 5 đạt, 5 lỗi
+# Server đã tạo nhưng mất phản hồi
+LỖI  thông báo: Unable to reach the server. Please check your connection and try again.
+ĐẠT  giữ form: Lost dfbe7b|My notes
+LỖI  POST 1, tải lại danh sách 0, DB 1
+LỖI  danh sách phía sau có lớp
+# Đứt trước khi server nhận, danh sách cũng lỗi
+LỖI  thông báo: Unable to reach the server. Please check your connection and try again.
+ĐẠT  gửi lại: tạo được 1 lớp
+ĐẠT  DB 1
+# Lỗi có phản hồi giữ thông báo cũ
+ĐẠT  500: Failed to create class. Please try again.
+ĐẠT  503: Failed to create class. Please try again.
+# Rời màn hình rồi mất phản hồi
+LỖI  toast: undefined
+  console: []
+== 5 mục LỖI
+
+=== pm05: 9 đạt, 9 lỗi
+# 1366px
+LỖI  trình soạn Quiz: toast 1076,699,1327,744; che nút: Save as Draft, Save & Publish
+LỖI  trình soạn Quiz, thông báo dài: toast 927,573,1327,744; che nút: Cancel, Save as Draft, Save & Publish
+ĐẠT  form Assignment: toast 1023,699,1327,744; che nút: không
+LỖI  form Assignment, thông báo dài: toast 927,573,1327,744; che nút: Cancel, Save Draft, Save & Publish
+ĐẠT  modal nhiều file: toast 976,699,1342,744; che nút: không
+ĐẠT  modal nhiều file, thông báo dài: toast 942,573,1342,744; che nút: không
+LỖI  modal xem trước, thông báo dài: toast 942,573,1342,744; che nút: Close, Download
+ĐẠT  modal Edit Class khi có toast lỗi: toast 927,678,1327,744; che nút: không
+ĐẠT  nút đóng toast bấm được
+# 768px
+LỖI  trình soạn Quiz: toast 478,699,729,744; che nút: Save as Draft, Save & Publish
+LỖI  trình soạn Quiz, thông báo dài: toast 329,573,729,744; che nút: Cancel, Save as Draft, Save & Publish; che mascot-cat,mascot-toggle-btn
+ĐẠT  form Assignment: toast 425,699,729,744; che nút: không
+LỖI  form Assignment, thông báo dài: toast 329,573,729,744; che nút: Cancel, Save Draft, Save & Publish; che mascot-cat,mascot-toggle-btn
+ĐẠT  modal nhiều file: toast 363,699,729,744; che nút: không
+LỖI  modal nhiều file, thông báo dài: toast 329,573,729,744; che nút: Close; che mascot-cat,mascot-toggle-btn
+LỖI  modal xem trước, thông báo dài: toast 329,573,729,744; che nút: Close, Download; che mascot-cat,mascot-toggle-btn
+ĐẠT  modal Edit Class khi có toast lỗi: toast 329,678,729,744; che nút: không
+ĐẠT  nút đóng toast bấm được
+  console: []
+== 9 mục LỖI

@@ -1,0 +1,66 @@
+# Kỳ vọng test cũ đã đổi theo D2 và D5 (- cũ, + mới)
+test/assignmentProgress.test.js:84
+  - ['—', '—', '—', '0.00', '—'],
+  + ['—', '—', '—', '0', '—'],
+test/assignmentProgress.test.js:95
+  - assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0.00', '0.00', '0.00'])
+  + assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0', '0', '0'])
+test/assignmentProgress.test.js:106
+  - assert.deepEqual([scored.average, scored.highest, scored.lowest], ['4.00', '8.00', '0.00'])
+  + assert.deepEqual([scored.average, scored.highest, scored.lowest], ['4', '8', '0'])
+test/assignmentProgress.test.js:107
+  - assert.equal(scored.students[1].score, '0.00')
+  + assert.equal(scored.students[1].score, '0')
+test/assignmentProgress.test.js:119
+  - assert.deepEqual([serverAuthoritative.average, serverAuthoritative.highest, serverAuthoritative.lowest], ['3.34', '6.67', '0.00'])
+  + assert.deepEqual([serverAuthoritative.average, serverAuthoritative.highest, serverAuthoritative.lowest], ['3.34', '6.67', '0'])
+test/assignmentProgress.test.js:128
+  - assert.equal(formatStatScore(0), '0.00')
+  + assert.equal(formatStatScore(0), '0')
+test/assignmentProgress.test.js:147
+  - assert.deepEqual([whileProcessing.average, whileProcessing.highest, whileProcessing.lowest], ['8.50', '9.50', '7.50'])
+  + assert.deepEqual([whileProcessing.average, whileProcessing.highest, whileProcessing.lowest], ['8.5', '9.5', '7.5'])
+test/assignmentProgress.test.js:162
+  - assert.deepEqual([afterCommit.average, afterCommit.highest, afterCommit.lowest], ['8.50', '9.50', '7.50'])
+  + assert.deepEqual([afterCommit.average, afterCommit.highest, afterCommit.lowest], ['8.5', '9.5', '7.5'])
+test/quizProgress.test.js:40
+  - assert.deepEqual(result.students.map((row) => row.score), ['—', '—', '0.00', '—'])
+  + assert.deepEqual(result.students.map((row) => row.score), ['—', '—', '0', '—'])
+test/quizProgress.test.js:43
+  - assert.deepEqual([result.average, result.highest, result.lowest], ['0.00', '0.00', '0.00'])
+  + assert.deepEqual([result.average, result.highest, result.lowest], ['0', '0', '0'])
+test/quizProgress.test.js:51
+  - assert.deepEqual([halfUp.average, halfUp.highest, halfUp.lowest], ['3.34', '6.67', '0.00'])
+  + assert.deepEqual([halfUp.average, halfUp.highest, halfUp.lowest], ['3.34', '6.67', '0'])
+test/quizProgress.test.js:115
+  - assert.deepEqual([assignment.average, assignment.highest, assignment.lowest], ['0.00', '0.00', '0.00'])
+  + assert.deepEqual([assignment.average, assignment.highest, assignment.lowest], ['0', '0', '0'])
+test/quizProgress.test.js:117
+  - assert.equal(assignment.students[0].score, '0.00')
+  + assert.equal(assignment.students[0].score, '0')
+test/overviewResultsData.test.js:67
+  - { title: 'Asg Graded High', type: 'Assignment', score: '8.50', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' },
+  + { title: 'Asg Graded High', type: 'Assignment', score: '8.5', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' },
+test/overviewResultsData.test.js:68
+  - { title: 'Quiz Zero', type: 'Quiz', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' },
+  + { title: 'Quiz Zero', type: 'Quiz', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' },
+test/overviewResultsData.test.js:70
+  - { title: 'Asg Graded Zero', type: 'Assignment', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' },
+  + { title: 'Asg Graded Zero', type: 'Assignment', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' },
+test/overviewResultsData.test.js:139
+  - { completed: 3, eligible: 4, average: '4.00' },
+  + { completed: 3, eligible: 4, average: '4' },
+test/overviewResultsData.test.js:143
+  - { completed: 1, eligible: 2, average: '0.00', numericAverage: 0 },
+  + { completed: 1, eligible: 2, average: '0', numericAverage: 0 },
+test/overviewResultsData.test.js:197
+  - assert.equal(second.items.find((i) => i.id === 2).average, '5.00')
+  + assert.equal(second.items.find((i) => i.id === 2).average, '5')
+test/mascotAndWelcome.test.js (vòng 24 đường dẫn ảnh)
+  -   for (let i = 1; i <= 24; i++) {
+  -     const key = `avatar-testimonial-${String(i).padStart(2, '0')}`
+  -     assert.equal(ASSET_MANIFEST[key]?.src, `/assets/avatars/testimonials/${String(i).padStart(2, '0')}.jpg`)
+  -   }
+  +   assert.deepEqual(Object.keys(ASSET_MANIFEST).filter((key) => key.startsWith('avatar-')), [])
+  +   assert.equal(new Set(SAMPLE_TESTIMONIALS.map((item) => item.name)).size, 24)
+  +   for (const item of SAMPLE_TESTIMONIALS) assert.match(getInitials(item.name), /^[A-Z]{2}$/)

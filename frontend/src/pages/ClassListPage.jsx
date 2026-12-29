@@ -27,6 +27,8 @@ import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useScreenGuard } from '../hooks/useScreenGuard.js'
 import { copyText } from '../utils/clipboard.js'
+import { formatDateTimeGmt7Label } from '../utils/dateTime.js'
+import { isResponseLost } from '../utils/networkError.js'
 
 function getClassInitials(name) {
   if (!name) return 'CL'
@@ -35,18 +37,6 @@ function getClassInitials(name) {
     return (parts[0][0] + parts[1][0]).toUpperCase()
   }
   return name.slice(0, 2).toUpperCase()
-}
-
-function formatClassDate(iso) {
-  if (!iso) return ''
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'Asia/Ho_Chi_Minh',
-  }).format(date)
 }
 
 /**
@@ -88,7 +78,7 @@ export default function ClassListPage() {
   const [joinLoading, setJoinLoading] = useState(false)
   const [joinError, setJoinError] = useState('')
 
-  const loadClasses = async (expectedScope = scopeKeyRef.current) => {
+  const loadClasses = async (expectedScope = scopeKeyRef.current, { silent = false } = {}) => {
     if (!expectedScope) {
       setClasses([])
       setLoading(false)
@@ -119,7 +109,7 @@ export default function ClassListPage() {
       }
       const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASSES)
       setLoadError(message)
-      showToast({ type: 'error', message })
+      if (!silent) showToast({ type: 'error', message })
     } finally {
       if (shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
         setLoading(false)
@@ -187,7 +177,7 @@ export default function ClassListPage() {
     setCreateError('')
 
     if (!className.trim()) {
-      setCreateError('Class name is required.')
+      setCreateError(STRINGS.classes.nameRequired)
       return
     }
 
@@ -203,9 +193,20 @@ export default function ClassListPage() {
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {
-      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS)
-      if (isHere()) setCreateError(message)
-      else showToast({ type: 'error', message })
+      const unconfirmed = isResponseLost(err)
+      const message = unconfirmed
+        ? STRINGS.classes.createUnconfirmed
+        : mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS)
+      if (!isHere()) {
+        showToast({ type: 'error', message })
+        return
+      }
+      setCreateError(message)
+      if (unconfirmed) {
+        // PM-04: the class may exist, so show the current list behind the form. Never send the form again here.
+        setView(CLASS_VIEWS.ACTIVE)
+        loadClasses(scopeKeyRef.current, { silent: true })
+      }
     } finally {
       if (isHere()) setCreateLoading(false)
     }
@@ -387,8 +388,8 @@ export default function ClassListPage() {
         <div className="list-rows-container">
           {visibleClasses.map((c) => {
             const subText = isTeacher
-              ? (c.createdAt ? `Created ${formatClassDate(c.createdAt)}` : '')
-              : (c.joinedAt ? `Joined ${formatClassDate(c.joinedAt)}` : (c.teacherName ? `Teacher: ${c.teacherName}` : ''))
+              ? (c.createdAt ? `Created ${formatDateTimeGmt7Label(c.createdAt)}` : '')
+              : (c.joinedAt ? `Joined ${formatDateTimeGmt7Label(c.joinedAt)}` : (c.teacherName ? `Teacher: ${c.teacherName}` : ''))
             const descriptionPreview = formatDescriptionPreview(c.description)
             const isPending = Boolean(pendingIds[String(c.id)])
             const toggleLabel = c.hidden

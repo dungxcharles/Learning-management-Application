@@ -34,6 +34,10 @@ export const authService = {
     userListeners.add(listener)
     return () => userListeners.delete(listener)
   },
+  /** Identifies the signed-in session, so late results of an earlier session can be dropped. */
+  getSessionToken() {
+    return localStorage.getItem(JWT_KEY)
+  },
   getCurrentUser() {
     try {
       const saved = localStorage.getItem(AUTH_STORAGE_KEY)

@@ -48,42 +48,33 @@ export const STRINGS = {
       ],
     },
     switcher: {
-      titlePrefix: 'Run a class from',
-      titleAccent: 'start to finish',
-      description: 'From the first class code to the final grade, everything happens in one place.',
-      label: 'What can you do?',
       items: [
         {
           id: 'classes',
-          label: 'Classes',
           title: 'Create classes and invite students with a code.',
           description: 'Teachers create a class and share a 6-character join code. Students join instantly and see everything shared in the class.',
           videoSlot: 'media-classes',
         },
         {
           id: 'documents',
-          label: 'Documents',
           title: 'Share study materials in one place.',
           description: 'Upload PDF, DOCX or TXT files up to 10 MB. Everyone in the class can download the latest version.',
           videoSlot: 'media-documents',
         },
         {
           id: 'quizzes',
-          label: 'Quizzes',
           title: 'Build timed multiple-choice quizzes.',
           description: 'Draft questions with four options, set a deadline and time limit, shuffle the order, then publish when ready. Students get autosave and instant scores.',
           videoSlot: 'media-quizzes',
         },
         {
           id: 'assignments',
-          label: 'Assignments and grading',
           title: 'Collect work and give feedback.',
           description: 'Students upload a PDF or DOCX before the deadline. After it passes, teachers grade from 0 to 10 and leave feedback.',
           videoSlot: 'media-assignments',
         },
         {
           id: 'progress',
-          label: 'Progress',
           title: 'See where every student stands.',
           description: 'Pick any quiz or assignment to see who has finished, who is behind, and the average, highest and lowest scores.',
           videoSlot: 'media-progress',
@@ -133,7 +124,7 @@ export const STRINGS = {
           timerStart: '00:45',
           saving: 'Saving...',
           saved: 'All changes saved',
-          scoreValue: '9.00 / 10',
+          scoreValue: '9 / 10',
           scoreLabel: 'Instant score',
         },
         homework: {
@@ -144,7 +135,7 @@ export const STRINGS = {
           submitted: 'Submitted',
           replaced: 'Replaced',
           deadlinePassed: 'Deadline passed',
-          gradeValue: '8.50',
+          gradeValue: '8.5',
           feedback: 'Clear argument, cite sources.',
         },
         exam: {
@@ -171,11 +162,11 @@ export const STRINGS = {
           stats: [
             { label: 'Average', value: '7.85', pct: 78 },
             { label: 'Highest', value: '9.75', pct: 97 },
-            { label: 'Lowest', value: '4.50', pct: 45 },
+            { label: 'Lowest', value: '4.5', pct: 45 },
           ],
           students: [
             { name: 'Hannah Brooks', done: true, score: '9.75' },
-            { name: 'Noah Patel', done: true, score: '8.50' },
+            { name: 'Noah Patel', done: true, score: '8.5' },
             { name: 'Chloe Kim', done: false, score: '—' },
             { name: 'Ethan Morales', done: true, score: '7.25' },
             { name: 'Maya Lin', done: false, score: '—' },
@@ -242,16 +233,10 @@ export const STRINGS = {
       ],
     },
     useCases: {
-      title: 'Built for classrooms of every kind',
-      description: 'Use LearnClass for weekly lessons, quick checks, homework and exam review.',
-      prompt: 'Not sure LearnClass fits your class?',
-      cta: 'Get started',
       tabs: [
         {
           id: 'weekly',
           name: 'Weekly classes',
-          slot: 'usecase-tab-weekly',
-          artSlot: 'usecase-art-weekly',
           lead: 'Keep every lesson\'s materials and tasks together.',
           bullets: [
             'Share slides and readings',
@@ -262,8 +247,6 @@ export const STRINGS = {
         {
           id: 'quick',
           name: 'Quick quizzes',
-          slot: 'usecase-tab-quick',
-          artSlot: 'usecase-art-quick',
           lead: 'Check understanding in minutes.',
           bullets: [
             'Four-option questions',
@@ -274,8 +257,6 @@ export const STRINGS = {
         {
           id: 'homework',
           name: 'Homework and projects',
-          slot: 'usecase-tab-homework',
-          artSlot: 'usecase-art-homework',
           lead: 'Collect files and return grades without chasing anyone.',
           bullets: [
             'One file per submission',
@@ -286,8 +267,6 @@ export const STRINGS = {
         {
           id: 'exam',
           name: 'Exam review',
-          slot: 'usecase-tab-exam',
-          artSlot: 'usecase-art-exam',
           lead: 'Prepare with materials and a timed quiz.',
           bullets: [
             'Upload review notes',
@@ -298,8 +277,6 @@ export const STRINGS = {
         {
           id: 'checkins',
           name: 'Progress check-ins',
-          slot: 'usecase-tab-checkins',
-          artSlot: 'usecase-art-checkins',
           lead: 'Spot who needs help early.',
           bullets: [
             'Status for every student',
@@ -458,6 +435,9 @@ export const STRINGS = {
     alreadyJoinedHidden: 'You are already enrolled in this class (hidden).',
     leaveSuccess: 'You have left the class.',
     createSuccess: 'Class created successfully.',
+    createUnconfirmed: 'The connection was lost, so this class may already have been created. Check the class list before trying again.',
+    nameRequired: 'Class name is required.',
+    nameLength: 'Please enter a valid class name (3–150 characters).',
     createdWithCode: 'Class created! Share this join code with your students:',
     codeCopied: 'Join code copied to clipboard!',
     codeCopyFailed: 'The join code could not be copied. Select the code on screen and copy it manually.',
@@ -511,7 +491,7 @@ export const STRINGS = {
     title: 'Class Documents',
     columns: {
       name: 'Name',
-      date: 'Date posted',
+      date: 'Date posted (GMT+7)',
       size: 'Size',
     },
     menu: {
@@ -584,6 +564,9 @@ export const STRINGS = {
     submitModalTitle: 'Submit Quiz',
     submitConfirmMessage: 'Are you sure you want to finish and submit your quiz now?',
     submitSuccess: 'Quiz submitted successfully.',
+    leftNotSubmitted: 'Your quiz was not submitted. Open the quiz again to submit it.',
+    leftTimeExpired: 'Time has expired for the quiz you left. Your saved answers are being collected.',
+    leftUnconfirmed: 'The connection was lost, so your quiz may already have been submitted. Open the quiz again to check.',
     timesUpMessage: 'Time\'s up. Your quiz is being collected...',
     resultsTitle: 'Quiz Results',
     reviewLockedNotice: 'Detailed answers will be revealed after the deadline (+5 seconds).',

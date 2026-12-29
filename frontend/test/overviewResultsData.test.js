@@ -64,10 +64,10 @@ test('student results keep score 0.00 distinct from Awaiting grade, include subm
       targetPath: item.targetPath,
     })),
     [
-      { title: 'Asg Graded High', type: 'Assignment', score: '8.50', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' },
-      { title: 'Quiz Zero', type: 'Quiz', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' },
+      { title: 'Asg Graded High', type: 'Assignment', score: '8.5', numericScore: 8.5, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=22' },
+      { title: 'Quiz Zero', type: 'Quiz', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/quizzes?quizId=10' },
       { title: 'Asg Ungraded', type: 'Assignment', score: null, numericScore: null, isAwaitingGrade: true, targetPath: '/classes/1/assignments?assignmentId=20' },
-      { title: 'Asg Graded Zero', type: 'Assignment', score: '0.00', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' },
+      { title: 'Asg Graded Zero', type: 'Assignment', score: '0', numericScore: 0, isAwaitingGrade: false, targetPath: '/classes/1/assignments?assignmentId=21' },
     ],
   )
   assert.equal(res.items[1].submittedAt, '2026-12-27T11:30:00.000000Z')
@@ -136,11 +136,11 @@ test('teacher results read stats directly from LP-01..04 without client recalcul
   )
   assert.deepEqual(
     { completed: byId[201].completed, eligible: byId[201].eligible, average: byId[201].average },
-    { completed: 3, eligible: 4, average: '4.00' },
+    { completed: 3, eligible: 4, average: '4' },
   )
   assert.deepEqual(
     { completed: byId[202].completed, eligible: byId[202].eligible, average: byId[202].average, numericAverage: byId[202].numericAverage },
-    { completed: 1, eligible: 2, average: '0.00', numericAverage: 0 },
+    { completed: 1, eligible: 2, average: '0', numericAverage: 0 },
   )
   assert.equal(byId[201].targetPath, '/classes/1/progress?type=assignment&id=201')
   assert.equal(byId[102].targetPath, '/classes/1/progress?type=quiz&id=102')
@@ -194,7 +194,7 @@ test('teacher results surface missing stats or progress failure and Retry calls 
   assert.deepEqual(retryProgress, [2])
   assert.equal(second.failures.length, 0)
   assert.equal(second.items.length, 2)
-  assert.equal(second.items.find((i) => i.id === 2).average, '5.00')
+  assert.equal(second.items.find((i) => i.id === 2).average, '5')
 
   // Abort stops requests before starting
   const aborted = new AbortController()

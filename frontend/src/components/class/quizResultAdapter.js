@@ -1,3 +1,5 @@
+import { formatScore } from '../../utils/formatScore.js'
+
 /**
  * QZ-10.05: Pure adapters for real backend Quiz Result payloads (`GET /api/v1/attempts/{id}`
  * and `GET /api/v1/quizzes/{id}/attempts`, Spec QZ-10, AC-QZ-10, §9.3, NFR-08).
@@ -56,17 +58,8 @@ export function adaptTeacherAttemptRow(att) {
   }
 }
 
-/**
- * Spec §5.1: Compact score display (8.00 → "8", 7.50 → "7.5", 6.67 → "6.67", 0.00 → "0", null → "—").
- */
-export function formatCompactScore(score) {
-  if (score === null || score === undefined || score === '') return '—'
-  const num = Number(score)
-  if (!Number.isFinite(num)) return '—'
-  const rounded = Number(num.toFixed(2))
-  return Object.is(rounded, -0) ? '0' : String(rounded)
-}
-
+// Spec §5.1 score format; formatAttemptScoreCell below needs it locally as well.
+export const formatCompactScore = formatScore
 export { formatDateTimeGmt7 } from '../../utils/dateTime.js'
 
 /**

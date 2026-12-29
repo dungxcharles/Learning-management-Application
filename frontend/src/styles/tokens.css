@@ -54,6 +54,15 @@
   --color-info-bg: #EFF6FF;
   --color-info-border: #BFDBFE;
 
+  /* Translucent layers */
+  --color-overlay: rgba(0, 0, 0, 0.45);
+  --color-on-dark-hover: rgba(255, 255, 255, 0.1);
+  --color-on-dark-badge: rgba(255, 255, 255, 0.2);
+  --color-glass-veil: rgba(255, 255, 255, 0.35);
+  --color-glass: rgba(255, 255, 255, 0.55);
+  --color-glass-border: rgba(255, 255, 255, 0.72);
+  --color-glass-field: rgba(255, 255, 255, 0.92);
+
   /* Spacing scale */
   --space-1: 4px;
   --space-2: 8px;
@@ -79,8 +88,9 @@
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.04);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-glass: 0 20px 45px -8px rgba(0, 0, 0, 0.12), 0 4px 16px -2px rgba(0, 0, 0, 0.05);
 
-  /* Typography (FE-D-35) */
+  /* Typography (FE-D-35); font files are declared in fonts.css */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 

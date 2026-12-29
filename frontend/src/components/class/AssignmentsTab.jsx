@@ -15,6 +15,8 @@ import { STRINGS } from '../../constants/strings.js'
 import { useMascot } from '../../context/MascotContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { useScreenGuard } from '../../hooks/useScreenGuard.js'
+import { formatDateTimeGmt7Label } from '../../utils/dateTime.js'
+import { formatScore } from '../../utils/formatScore.js'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 import { createRequestGuard } from './quizResultAdapter.js'
 import {
@@ -24,8 +26,7 @@ import {
 } from './assignmentSavePublish.js'
 
 function displayGmt7(iso) {
-  const { date, time } = gmt7DateTimeParts(iso)
-  return date ? `${date.split('-').reverse().join('/')} ${time} GMT+7` : STRINGS.assignments.noDeadline
+  return iso ? formatDateTimeGmt7Label(iso) : STRINGS.assignments.noDeadline
 }
 
 function studentStatusLabel(status) {
@@ -745,7 +746,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   marginBottom: '4px',
                 }}
               >
-                {STRINGS.assignments.gradingScore}: {Number(sub.grade).toFixed(2)} / 10
+                {STRINGS.assignments.gradingScore}: {formatScore(sub.grade)} / 10
               </div>
               {sub.feedback && (
                 <div className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text)' }}>
@@ -766,7 +767,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             </> : studentStatus === 'PROCESSING' ? <span role="status">{STRINGS.assignments.submissionProcessing}</span>
               : studentStatus === 'MISSING' ? <span>{STRINGS.assignments.badges.missing}</span>
                 : studentStatus === 'NOT_SUBMITTED' ? <span>{STRINGS.assignments.badges.notSubmitted}</span> : null}
-            <div>{STRINGS.assignments.gradeReceived}: {sub?.grade ?? '—'}</div>
+            <div>{STRINGS.assignments.gradeReceived}: {formatScore(sub?.grade)}</div>
             {canSubmit && <><AttachButton
               id="as-student-file"
               file={submissionFile}
