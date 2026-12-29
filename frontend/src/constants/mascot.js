@@ -20,7 +20,19 @@ export const IDLE_BEHAVIORS = ['lick-fur', 'lick-paw', 'stretch']
 
 export const SLEEP_VARIANTS = ['loaf', 'sleep-curl']
 
-export const HIDDEN_SECTIONS = ['auth', 'quiz-taking']
+export const HIDDEN_SECTIONS = ['auth', 'quiz-taking', 'standalone']
+
+// Sections where the mascot floats at the bottom right. In every other section it lives in the app sidebar.
+export const FLOATING_SECTIONS = ['welcome', 'demo']
+
+// The sidebar has free space for the mascot. Keep equal to the dock rule in styles/mascot.css.
+export const MASCOT_DOCK_QUERY = '(min-width: 1024px) and (min-height: 580px)'
+
+/** FE-D-36: outside Welcome the mascot appears only when it is docked in the sidebar, so it never covers a control. */
+export function isMascotHidden(section, canDock) {
+  if (HIDDEN_SECTIONS.includes(section)) return true
+  return !FLOATING_SECTIONS.includes(section) && !canDock
+}
 
 // Pointer reaction thresholds (measured from center of mascot box)
 export const RADIUS_NEAR = 150
@@ -76,6 +88,14 @@ export function getSectionFromPathname(pathname = '') {
 
   if (path.startsWith('/login') || path.startsWith('/register')) {
     return 'auth'
+  }
+
+  // Pages without the app sidebar
+  if (['/401', '/403', '/404', '/409', '/network-error'].includes(path)) {
+    return 'standalone'
+  }
+  if (path === '/demo-states') {
+    return 'demo'
   }
 
   const classMatch = path.match(/^\/classes\/([^/]+)(?:\/(.*))?$/)

@@ -1,5 +1,7 @@
 # FE-WEL-02 — Welcome: Feature switcher và gạch chân vẽ ra
 
+> **Bị thay thế (29/12/2026).** Khối Feature switcher đã được thay bằng Figure showcase (`FE-WEL-11`, `FE-D-28`). Xem [ui-spec §6.1](../../docs/ui-spec.md) và [FE-WEL v2](../../docs/tests/ui/fe-wel-v2.md). Plan giữ để truy vết.
+
 [Danh mục plan UI](README.md)
 
 - **Nguồn:** [ui-spec](../../docs/ui-spec.md) §6.1 FE-WEL-02, §4.5; ảnh tham chiếu mục "tạo nội dung học tập".

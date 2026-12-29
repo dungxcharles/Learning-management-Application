@@ -22,6 +22,10 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * Pool cố định 10 connection (mặc định của HikariCP) chứ không dùng cỡ pool của sản phẩm: nếu một request
  * lại cần 2 connection cùng lúc thì test phải đỏ, không được che bằng cách tăng pool.
+ *
+ * Tính đúng (status, số bài đã thu, không ghi lại Attempt) luôn được kiểm và p50/p95/max luôn được in.
+ * Ngưỡng 1,5 giây phụ thuộc máy nên chỉ làm test đỏ khi chạy riêng với {@code -Dlearnclass.perf=true}
+ * (KT-026, docs/tests/sprint-3/qa-02.md).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.datasource.hikari.maximum-pool-size=10",
@@ -32,6 +36,7 @@ class QuizDeadlineStressIntegrationTest extends ExpiredAttemptsFixture {
 
     private static final int STUDENTS = 50;
     private static final long NFR_10_MILLIS = 1500;
+    private static final boolean ENFORCE_NFR_10 = Boolean.getBoolean("learnclass.perf");
 
     @Test
     void fiftyStudentsPollDetailAtTheSameDeadline() throws Exception {
@@ -101,10 +106,11 @@ class QuizDeadlineStressIntegrationTest extends ExpiredAttemptsFixture {
             long[] sorted = responses.stream().mapToLong(Response::millis).sorted().toArray();
             Map<Integer, Long> byStatus = responses.stream()
                     .collect(Collectors.groupingBy(Response::status, TreeMap::new, Collectors.counting()));
-            System.out.printf("[SUP-01] %s: requests=%d status=%s p50=%dms p95=%dms max=%dms submitted=%d/%d%n",
+            System.out.printf("[SUP-01] %s: requests=%d status=%s p50=%dms p95=%dms max=%dms submitted=%d/%d threshold=%s%n",
                     name, responses.size(), byStatus, sorted[sorted.length / 2],
                     sorted[(int) Math.ceil(sorted.length * 0.95) - 1], sorted[sorted.length - 1],
-                    attemptRows().stream().filter(r -> "SUBMITTED".equals(r.get("status"))).count(), STUDENTS);
+                    attemptRows().stream().filter(r -> "SUBMITTED".equals(r.get("status"))).count(), STUDENTS,
+                    ENFORCE_NFR_10 ? NFR_10_MILLIS + "ms" : "off");
             return responses;
         } finally {
             pool.shutdownNow();
@@ -114,6 +120,9 @@ class QuizDeadlineStressIntegrationTest extends ExpiredAttemptsFixture {
     private static void assertHealthy(List<Response> responses, int expectedStatus) {
         for (Response r : responses) {
             assertEquals(expectedStatus, r.status(), r.body());
+        }
+        if (!ENFORCE_NFR_10) {
+            return;
         }
         long max = responses.stream().mapToLong(Response::millis).max().orElseThrow();
         assertTrue(max < NFR_10_MILLIS, "NFR-10: request chậm nhất " + max + "ms");

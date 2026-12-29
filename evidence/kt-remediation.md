@@ -110,7 +110,7 @@ Nhánh `fix/kt-remediation`, nền `5bce99e`; người giao việc đã review v
 
 ## Đợt 3 — Định dạng, tài nguyên và PM-02..PM-05 (2026-12-29T21:50+07:00)
 
-Nhánh `fix/kt-remediation`, nền `f3465d4`, chưa commit. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-3](test-logs/kt-remediation/dot-3/).
+Nhánh `fix/kt-remediation`, nền `f3465d4`, đã commit tại `957cd10`. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-3](test-logs/kt-remediation/dot-3/).
 
 | Mã | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
 |---|---|---|---|---|
@@ -155,3 +155,106 @@ Nhánh `fix/kt-remediation`, nền `f3465d4`, chưa commit. Chỉ đổi fronten
 - **PM-06:** ở 768 px, nút `Hide` của linh vật đè mép nút `Save & Publish`. Có từ trước, thuộc phạm vi `KT-018` ở Đợt 4.
 - Ở 768 và 1024 px, thanh tab trong trang lớp phải cuộn ngang. Có từ trước.
 - Toast đo lại vị trí mỗi 200 ms, nên có thể che nút tối đa khoảng 0,2 giây khi màn hình vừa đổi. Nếu không còn chỗ trống thì giữ vị trí mặc định. Chưa kiểm riêng dưới 768 px.
+
+## Đợt 4 — Tài liệu, khoảng trống test và hồi quy toàn bộ (2026-12-29T22:47+07:00)
+
+Nhánh `fix/kt-remediation`. **HEAD đầu đợt:** `957cd1096191ef3a4ec328acdea06e774d0c0143`, cây sạch, bắt đầu 2026-12-29T22:03+07:00. Log và ảnh: [dot-4](test-logs/kt-remediation/dot-4/).
+
+**Quyết định thêm:** D9 (`PM-06`): trong ứng dụng, linh vật chỉ hiện khi nằm trong sidebar (rộng từ 1024 px, cao từ 580 px). D10 (`KT-026`): ngưỡng 1,5 giây của `NFR-10` giữ nguyên, chỉ bắt lỗi khi bật chế độ đo. Bí danh đợt kiểm định 29/12 là **`KD-01..13`**, do người giao việc chọn lại vì `AUD-01..10` đã là mã của Zero-Trust Audit 28/12.
+
+| Mã | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| KT-014 | Trạng thái request đang xử lý nằm trong bộ nhớ một JVM, không tài liệu nào nói | Ghi giới hạn một Backend cho mỗi database, lý do, hậu quả, điều kiện mở rộng | Có ở Spec §10.1, [api.md](../docs/api.md), [README](../README.md) | Đạt |
+| KT-018 | Port giao diện không kèm đặc tả; `PointerFx` dẫn nhầm `FE-D-11` | [ui-spec](../docs/ui-spec.md) §2 (36 mã), §4.7, §4.8, §6.1; 3 bộ TC mới; đánh dấu `FE-WEL-02`, `FE-WEL-04` bị thay thế | 0 mã dùng mà chưa định nghĩa, 0 mã trùng nghĩa. 24/25 TC đạt | Đạt phần tài liệu; `TC-FE-WEL-V2-05` **Không đạt** do `PM-08` |
+| KT-019 | ui-spec viết cho prototype và tự đặt trên Spec | Ghi đúng thứ tự nguồn, chuyển phần mock thành lịch sử, sửa route, sidebar, tab, DoD; ghi chú ở `fe-pl-00` và `ROOT-SYNC` | Sidebar, tab, route kiểm trên trình duyệt 18/18 | Đạt |
+| KT-020 | Số liệu chép từ mốc cũ | Lấy số từ hồi quy đợt này, ghi ngày, nhánh, commit nền; danh sách test khớp `package.json` | 422/185 → 437/226; 5 → 14 file chỉ chạy ở `test:all` | Đạt |
+| KT-021 | Mỗi phiên thêm mục mà không chuyển mục cũ | Chuyển nguyên văn sang [current-archive.md](current-archive.md), viết lại [CURRENT](../CURRENT.md) | 405 dòng → một mục hiện hành, một Next action. Khôi phục khớp từng byte ([log](test-logs/kt-remediation/dot-4/luu-tru-current.log)) | Đạt |
+| KT-022 | Thiếu mốc, trùng mã, dẫn mục sai | Thêm 5 mốc và bảng `KD-01..13` vào [PLAN](../PLAN.md); Spec §3.2 dẫn 12.7; `FE-D-01`, `FE-D-07` hết hiệu lực | 0 dẫn chiếu mục không tồn tại | Đạt |
+| KT-023 | Trạng thái ghi trong file kịch bản | `cases.md` chỉ giữ kịch bản, dẫn `results.md` | Sửa Phần B; cùng lỗi ở `stabilization/cases.md` ("6/20 AC") cũng đã sửa; RMK không có | Đạt |
+| KT-024 | ERD ghi ràng buộc dự định | Ghi rõ CHECK thật và phần kiểm ở service | 15 bảng, 107 cột, 0 sai lệch so với DB thật ([log](test-logs/kt-remediation/dot-4/doi-chieu-erd.log)) | Đạt |
+| KT-026 | Ba mã chưa có test; ngưỡng 1,5 giây phụ thuộc tải máy | Thêm test `KT-004`, `KT-011`, `KT-017`, `PM-06`, `PM-07`; công tắc `-Dlearnclass.perf=true` | Bảng bên dưới | Đạt |
+| PM-06 | Linh vật nổi đè lên nội dung khi không có chỗ trong sidebar | `isMascotHidden`, `MASCOT_DOCK_QUERY`, `useMediaQuery`: ngoài điều kiện thì gỡ khỏi trang cùng hẹn giờ và hiệu ứng | 290/1.152 khung hình có nút bị đè → 0/1.152 | Đạt |
+| PM-07 | Create Class không kiểm độ dài trước khi gửi | Dùng chung `validateClassName` | Tên 1, 2, 151 ký tự: 1 request → 0 request, lỗi trong modal | Đạt |
+
+### Test bảo vệ từng mã (KT-026)
+
+| Mã | Test tự động | Chỉ kiểm bằng trình duyệt, và lý do |
+|---|---|---|
+| KT-001 | `ClassConcurrencyIntegrationTest`, `DatabaseUnavailableIntegrationTest` | — |
+| KT-002, KT-005 | `scoreAndDateFormat`, `sourceRules` | — |
+| KT-003 | `documentSaveError`, `modalBehavior` | Luồng rời trang khi đang upload: cần DOM thật |
+| KT-004 | `sourceRules` (**mới**: hàng bấm được phải có nút thật) | Thao tác bàn phím: `TC-FE-QZ-03-04`, vì Node không có DOM |
+| KT-006, KT-025 | `sourceRules`, `mascotAndWelcome` | 0 request ra ngoài: `TC-FE-WEL-V2-09` |
+| KT-007 | `QuizEditIntegrationTest` | — |
+| KT-008, KT-015, KT-016 | `InputBoundaryIntegrationTest` | Khởi động JVM `tr-TR`: chạy tay ([log](test-logs/kt-remediation/dot-4/hoi-quy-dot-1.log)) |
+| KT-009 | `TeacherSubmissionIntegrationTest`, `ClassCreateIntegrationTest` | — |
+| KT-010 | `clipboard` | — |
+| KT-011 | `sourceRules` (**mới**: form nạp lại từ lớp hiện tại mỗi lần mở) | Cancel rồi mở lại: `TC-FE-CLS-01-05` |
+| KT-012 | `progressPolling` | Đứt mạng giữa hai lần tải: proxy |
+| KT-013 | `modalBehavior` | Vòng Tab, trả focus: cần DOM thật |
+| KT-017 | `sourceRules` (**mới**: số cột theo container) | Chữ không tràn: `TC-FE-PRG-01-05`, vì cần đo bố cục |
+| KT-014, KT-018..KT-024 | Không áp dụng: chỉ là tài liệu | Kiểm bằng script liên kết, mục, mã `FE-D`, ERD |
+| KT-026 | `QuizDeadlineStressIntegrationTest` | — |
+| PM-01 | `quizEditPolicy` | — |
+| PM-02 | `quizSubmitSnapshot` | Rời trang lúc đang nộp |
+| PM-03, PM-04, PM-07 | `classFormErrors` (**mới** cho `PM-07`) | 0 request: `TC-FE-CLS-01-08` |
+| PM-05 | `toastPlacement` | Toast không che nút: cần đo bố cục |
+| PM-06 | `mascotAndWelcome` (**mới**) | Không đè nút: `TC-FE-MO-03-51`, `-52`, `-55` |
+
+Các test `KT-004`, `KT-011`, `KT-017` đọc mã nguồn, không chạy giao diện, nên chỉ bắt được việc gỡ bỏ cách sửa; hành vi vẫn phải kiểm bằng TC trình duyệt.
+
+**Test mới trên mã cũ** ([log](test-logs/kt-remediation/dot-4/test-moi-tren-ma-cu.log)): `PM-07` đỏ trên `957cd10`; `KT-004`, `KT-011` đỏ trên `5bce99e`; `KT-017` đỏ trên `f3465d4`. File test của `PM-06` đỏ cả file trên `957cd10` vì hàm chưa tồn tại; hành vi cũ được chứng minh bằng [trình duyệt](test-logs/kt-remediation/dot-4/tai-hien-truoc.log).
+
+### Hồi quy cuối
+
+| Phần | Kết quả |
+|---|---|
+| Backend, JDK 17, PostgreSQL 16 UTF-8 | **437/437**, 71 lớp test ([log](test-logs/kt-remediation/dot-4/backend-verify.log)). `mvn -B clean verify` chạy ba phần song song, mỗi phần một bản sao và một database riêng |
+| Hiệu năng, chạy một mình, bật ngưỡng | **Đạt** ([log](test-logs/kt-remediation/dot-4/hieu-nang.log)); số đo ở bảng dưới |
+| Frontend | `npm ci`, rồi **226/226** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles; build đạt: JS 616.09 kB, CSS 123.08 kB ([log](test-logs/kt-remediation/dot-4/frontend-test-build.log)) |
+| JAR và bản build thật | DB mới từ `schema.sql` (15 bảng), `ddl-auto=validate`, `notification_state` đã bật |
+| Trình duyệt, hai vai trò | **578/579** ([log](test-logs/kt-remediation/dot-4/hoi-quy-trinh-duyet.log)); Demo §12.7 32/32. Console trống, 0 request ra ngoài, backend không có `ERROR`. Mục đỏ duy nhất là `PM-08` |
+| Kịch bản API của Đợt 1 | Kết quả như Đợt 1, gồm 60 vòng PUT đua DELETE không có `503` ([log](test-logs/kt-remediation/dot-4/hoi-quy-dot-1.log)) |
+
+| 50 học sinh cùng lúc hết giờ | p50 | p95 | max |
+|---|---|---|---|
+| Mở chi tiết, lần đầu | 148 ms | 179 ms | 184 ms |
+| Mở chi tiết, lần hai | 76 ms | 86 ms | 88 ms |
+| Mở chi tiết và Teacher xem tiến độ | 94 ms | 142 ms | 152 ms |
+| Mở danh sách | 79 ms | 101 ms | 107 ms |
+| Mở lại bài đã hết giờ | 81 ms | 132 ms | 137 ms |
+
+Công tắc hiệu năng đã chứng minh trên bản sao tạm hạ ngưỡng còn 1 ms: tắt thì 4/4 xanh, bật thì 4/4 đỏ.
+
+**Kết quả TC mới của KT-018**
+
+| Bộ TC | Kết quả |
+|---|---|
+| [FE-MO-03](../docs/tests/ui/fe-mo-03.md) | 11/11 Đạt |
+| [FE-MO-04](../docs/tests/ui/fe-mo-04.md) | 5/5 Đạt. Chromium headless không có chuột nên phải bật giả lập `hover`/`pointer: fine` |
+| [FE-WEL v2](../docs/tests/ui/fe-wel-v2.md) | 8/9 Đạt; `TC-FE-WEL-V2-05` **Không đạt** (`PM-08`). Phần chặn WebGL của TC này đạt |
+
+**Phát hiện mới, ghi lại và chưa sửa**
+
+- **`PM-08`, nền chuyển động của Welcome không hiện.** Canvas WebGL co từ 75 px còn 1 px ngay sau khi tải ([ảnh](test-logs/kt-remediation/dot-4/pm08-webgl-khong-hien.png)). Nguyên nhân: khi port ở `c180cd0`, các quy tắc CSS `.welcome-bg-fixed` và `.welcome-bg-fixed canvas` ở nhánh `UI-prototype_01` không được chép sang; canvas không có kích thước nên mỗi lần đo lại tự giảm một nửa. Trang vẫn đủ nội dung và không báo lỗi. Tái hiện được trên cả `957cd10`.
+- Lưu nháp một Assignment mới vẫn hiện nhãn `Assigned!` của linh vật.
+- Comment ở `WelcomePage.jsx` nói mã nguồn `BubbleRail` được giữ, nhưng component không có trong nhánh.
+
+**Ghi chú về cách kiểm**
+
+- Để qua hạn trong demo, kịch bản lùi `deadline` và giờ làm bài trực tiếp trong DB thử, không chờ thật.
+- Kịch bản "thay bài nộp" quá thời gian chờ một lần khi 16 trình duyệt chạy cùng lúc, chưa ghi được trạng thái trang lúc đó. Chạy lại 9 lần đều đạt, 6 lần dưới tải tương tự. Chưa xác định được nguyên nhân.
+- Lần đo hiệu năng đầu bị bỏ vì dùng nhầm file biên dịch có ngưỡng 1 ms; số ở trên lấy từ lần đo sau khi biên dịch sạch.
+
+**Giới hạn còn lại:** `FE-D-08` vẫn mở. Edge và Firefox **Chưa chạy**. `UI-03`, `UI-06`, `UI-10` và phần Mobile tạm hoãn, gồm trang Documents của Teacher tràn ngang ở 390 px. Lựa chọn Hide/Show mất khi tải lại trang. Toast có thể che nút khoảng 0,2 giây khi màn hình vừa đổi.
+
+## Trạng thái cuối cùng
+
+| Mã | Đợt | Trạng thái |
+|---|---|---|
+| KT-001, KT-007, KT-008, KT-009, KT-015, KT-016 | 1 (`5bce99e`) | Đạt |
+| KT-003, KT-004, KT-010, KT-011, KT-012, KT-013, PM-01 | 2 (`f3465d4`) | Đạt |
+| KT-002, KT-005, KT-006, KT-017, KT-025, PM-02, PM-03, PM-04, PM-05 | 3 (`957cd10`) | Đạt |
+| KT-014, KT-019, KT-020, KT-021, KT-022, KT-023, KT-024, KT-026, PM-06, PM-07 | 4 | Đạt |
+| KT-018 | 4 | Đạt phần đặc tả và mã `FE-D`; một TC mới Không đạt do `PM-08` |
+| PM-08 (mới) | — | Chưa sửa, chờ quyết định |

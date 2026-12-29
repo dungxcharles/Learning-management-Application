@@ -1207,12 +1207,20 @@
    ========================================================= */
 /* Dock mascot into the unused lower space of the fixed 240px app sidebar on Desktop
    so it never overlaps right-aligned table actions (Save Grade, Delete, Notifications) or Toast. */
+/* Same condition as MASCOT_DOCK_QUERY: app pages hide the mascot when it does not hold. */
 @media (min-width: 1024px) and (min-height: 580px) {
   body:has(.app-sidebar) .mascot {
     left: var(--space-5);
     right: auto;
     bottom: var(--space-5);
     width: calc(var(--sidebar-width, 240px) - 2 * var(--space-5));
+  }
+
+  /* Beside the Hide button: above the cat it would cover the last sidebar links in a low window. */
+  body:has(.app-sidebar) .mascot-chip {
+    right: auto;
+    left: 0;
+    bottom: 0;
   }
 }
 

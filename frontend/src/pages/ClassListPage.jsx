@@ -15,6 +15,7 @@ import {
   partitionClasses,
   resolveJoinClassOutcome,
   shouldAcceptVisibilityResponse,
+  validateClassName,
 } from '../services/classVisibility.js'
 import EmptyState from '../components/EmptyState.jsx'
 import Loading from '../components/Loading.jsx'
@@ -174,12 +175,9 @@ export default function ClassListPage() {
 
   const handleCreateSubmit = async (e) => {
     e.preventDefault()
-    setCreateError('')
-
-    if (!className.trim()) {
-      setCreateError(STRINGS.classes.nameRequired)
-      return
-    }
+    const nameError = validateClassName(className)
+    setCreateError(nameError)
+    if (nameError) return
 
     const isHere = watchScreen()
     setCreateLoading(true)

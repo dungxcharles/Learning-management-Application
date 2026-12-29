@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 
 /**
- * PointerFx — ui-spec §4.5, FE-D-11, FE-MO-04 §10, FE-D-22, FE-D-34
+ * PointerFx — ui-spec §4.8, FE-MO-04, FE-D-22, FE-D-34
  * Global pointer effects orchestrator using event delegation.
  * Adds glow, lean, tilt, magnet-far, and smooth rAF-lerped magnet-strong pull via CSS variables.
  * Only runs on fine pointer devices (mouse) when reduced-motion is not preferred.

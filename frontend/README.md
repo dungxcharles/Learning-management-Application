@@ -2,7 +2,7 @@
 
 Giao diện người dùng (Frontend) của nền tảng quản lý học tập **LearnClass**, xây dựng bằng **React 18**, **Vite 5**, **React Router 6**, và **Axios** (0 thư viện icon ngoài, sử dụng `AssetImage` + Design Tokens `var(--*)`, 100% ngôn ngữ giao diện tiếng Anh). Giao diện hoàn thiện cho Desktop từ `1280px`; ở `390px` và `768px` dùng được nhưng còn lỗi hiển thị đã biết (`UI-03`, `UI-06`, `UI-10`), tạm hoãn theo `RMK-D-04` ([Remark.md mục C](../docs/remark-desktop/Remark.md)).
 
-Frontend nối trực tiếp tới Backend REST API thật tại `http://localhost:8080/api/v1` (qua Vite dev proxy `/api`) — toàn bộ các trang sản phẩm không còn dùng mock data hay `mock/db.js`.
+Frontend nối trực tiếp tới Backend REST API thật tại `http://localhost:8080/api/v1` (qua Vite dev proxy `/api`) — toàn bộ các trang sản phẩm không còn dùng mock data; `mock/db.js` chỉ phục vụ trang `/demo-states` khi chạy DEV và không có trong bản production.
 
 ---
 
@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 185 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ 226 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)
@@ -27,18 +27,18 @@ npm run build
 Các lệnh test tách theo nhóm chức năng hiện có trong `frontend/package.json`:
 - `npm run test:auth` — kiểm xử lý lỗi xác thực, `401`/`403`, Switch account (`STAB-02`, `G06`)
 - `npm run test:classes` — kiểm Hide/Unhide lớp cá nhân và ánh xạ lỗi lớp tiếng Anh (`G08`, `DEF-QA01-01`)
-- `npm run test:documents` — kiểm chọn file, vị trí menu, autofill tiêu đề, preview `.txt`/`.pdf` và batch upload (`DOC`, `G11`)
-- `npm run test:quiz` — kiểm bộ đếm giờ, autosave queue, snapshot nộp bài, preset thời gian & khóa sửa (`QZ`, `G13`)
+- `npm run test:documents` — kiểm chọn file, vị trí menu, preview `.txt`/`.pdf` và batch upload (`DOC`, `G11`)
+- `npm run test:quiz` — kiểm bộ đếm giờ, autosave queue, bản nháp, snapshot nộp bài, kết quả & khóa sửa (`QZ`, `PM-01`, `PM-02`)
 - `npm run test:grading` — kiểm chấm bài trực tiếp theo `fileVersion` (`AS-07/08`)
 - `npm run test:progress` — kiểm hiển thị bảng tiến độ và thống kê từ server (`LP-01..04`)
 - `npm run test:stream` — kiểm luồng hoạt động lớp học theo `publishedAt ?? createdAt` (`STAB-09`)
 - `npm run test:overview` — kiểm các trang tổng hợp `/home`, `/documents`, `/quizzes`, `/assignments`, `/results` và bộ lọc trạng thái theo `serverTime` (`STAB-08`, `PB-01`, `G07`)
 - `npm run test:notifications` — kiểm 7 loại thông báo Student/Teacher, deep-link và `Mark all as read` (`STAB-11`, `PB-05`)
-- `npm run test:polish` — kiểm nhóm polish (`PB-02`)
+- `npm run test:polish` — kiểm autofill tiêu đề tài liệu, `Save & Publish` và preset thời gian Quiz (`PB-02`, `G13`)
 
-`breadcrumbTrail.test.js`, `formatCount.test.js`, `passwordRules.test.js`, `quizSave.test.js` và `unsavedChangesRegistry.test.js` không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`.
+14 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
 
-Bản build gần nhất (29/12/2026, nhánh `fix/supervisor-audit-remediation` sau `QA-01..13`): `index-CZ8_WXaz.js` (551.33 kB) và `index-IZELLnWR.css` (55.69 kB). `npm run test:all` đạt **185/185** trên cả 3 múi giờ. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
+Bản được kiểm (29/12/2026, nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi Đợt 4): `index-fiJDN29P.js` 616.09 kB và `index-zuCCZi_z.css` 123.08 kB. `npm run test:all` đạt **226/226** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
 
 ---
 
@@ -55,7 +55,7 @@ Không sử dụng tài khoản mock cố định; toàn bộ tài khoản đư�
 ## Sơ đồ tuyến đường sản phẩm (Routes)
 
 ### 1. Công khai (Public)
-- `/` — Trang giới thiệu **Welcome** (nút **Sign in** → `/login`, **Get started** → `/register`, bấm logo cuộn về đầu trang tôn trọng `prefers-reduced-motion`).
+- `/` — Trang giới thiệu **Welcome** (nút **Sign in** → `/login`, **Sign up** và **Get started** → `/register`; đã đăng nhập thì là **Open app** → `/classes`; bấm logo cuộn về đầu trang tôn trọng `prefers-reduced-motion`).
 - `/login` — Đăng nhập (JWT, hỗ trợ Show/Hide mật khẩu).
 - `/register` — Đăng ký tài khoản mới (`Teacher` hoặc `Student`, 2 nút Show/Hide độc lập). Mật khẩu 6–72 ký tự và không quá 72 byte UTF-8.
 

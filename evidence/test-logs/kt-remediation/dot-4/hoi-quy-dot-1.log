@@ -1,0 +1,102 @@
+# port 18481 db ktfix_new 2026-12-29T22:33:52
+
+## KT-001 PUT đua DELETE lớp, 60 vòng
+PUT {(404, 'NOT_FOUND'): 36, (200, None): 24}
+DELETE {200: 60}
+## KT-001 PUT đua join, hide, leave, PUT khác, 40 vòng
+{'put1': {200: 40}, 'put2': {200: 40}, 'join': {200: 40}, 'hideT': {204: 40}, 'leave': {200: 40}, 'hideL': {204: 20, 403: 20}}
+deadlocks 0 -> 0
+PUT tuần tự, chủ lớp                                           -> 200  fields=[]
+PUT lớp không tồn tại                                          -> 404 NOT_FOUND fields=[]
+PUT của Teacher khác                                           -> 403 FORBIDDEN fields=[]
+PUT của Student                                                -> 403 FORBIDDEN fields=[]
+
+## KT-007 Quiz PUBLISHED, 0 Attempt
+hạn mới = hôm qua                                              -> 400 VALIDATION_ERROR fields=['deadline']
+  DB giữ nguyên: True
+hạn mới = 1 giây trước                                         -> 400 VALIDATION_ERROR fields=['deadline']
+giữ hạn cũ đã qua, sửa tiêu đề                                 -> 200  fields=[]
+hạn cũ đã qua, thêm chữ số nano (dưới micro giây)              -> 200  fields=[]
+hạn đã qua khác (2 ngày trước)                                 -> 400 VALIDATION_ERROR fields=['deadline']
+hạn mới tương lai                                              -> 200  fields=[]
+  Student thấy: 200 NOT_STARTED
+  Student bắt đầu làm                                          -> 200  fields=[]
+có Attempt: rút hạn                                            -> 409 QUIZ_DEADLINE_NOT_EXTENDED fields=[]
+có Attempt: hạn quá khứ                                        -> 409 QUIZ_DEADLINE_NOT_EXTENDED fields=[]
+có Attempt: gia hạn                                            -> 200  fields=[]
+có Attempt: đổi timeLimit                                      -> 409 QUIZ_LOCKED fields=[]
+Draft nhận hạn quá khứ (chưa giao)                             -> 200  fields=[]
+
+## KT-008 ký tự NUL và năm lớn
+tên lớp (tạo)                                                  -> 400 VALIDATION_ERROR fields=['name']
+tên lớp (sửa)                                                  -> 400 VALIDATION_ERROR fields=['name']
+mô tả lớp                                                      -> 400 VALIDATION_ERROR fields=['description']
+đăng ký: displayName                                           -> 400 VALIDATION_ERROR fields=['displayName']
+đăng ký: username                                              -> 400 VALIDATION_ERROR fields=['username']
+đăng ký: password                                              -> 400 VALIDATION_ERROR fields=['password']
+đăng ký: role                                                  -> 400 VALIDATION_ERROR fields=['role']
+đăng nhập: username                                            -> 400 VALIDATION_ERROR fields=['username']
+đăng nhập: password                                            -> 400 VALIDATION_ERROR fields=['password']
+đổi displayName                                                -> 400 VALIDATION_ERROR fields=['displayName']
+mã lớp                                                         -> 400 VALIDATION_ERROR fields=['joinCode']
+mã lớp, NUL ở cuối                                             -> 400 VALIDATION_ERROR fields=['joinCode']
+tiêu đề quiz                                                   -> 400 VALIDATION_ERROR fields=['title']
+mô tả quiz                                                     -> 400 VALIDATION_ERROR fields=['description']
+nội dung câu hỏi                                               -> 400 VALIDATION_ERROR fields=['questions[0].content']
+nội dung lựa chọn                                              -> 400 VALIDATION_ERROR fields=['questions[0].options[1].content']
+tiêu đề tài liệu                                               -> 400 VALIDATION_ERROR fields=['title']
+mô tả tài liệu                                                 -> 400 VALIDATION_ERROR fields=['description']
+sửa tiêu đề tài liệu                                           -> 400 VALIDATION_ERROR fields=['title']
+tiêu đề assignment                                             -> 400 VALIDATION_ERROR fields=['title']
+đề bài assignment                                              -> 400 VALIDATION_ERROR fields=['instructions']
+sửa tiêu đề assignment                                         -> 400 VALIDATION_ERROR fields=['title']
+quiz mới, hạn +999999-01-01T00:00:00Z                          -> 400 VALIDATION_ERROR fields=['deadline']
+assignment mới, hạn +999999-01-01T00:00:00Z                    -> 400 VALIDATION_ERROR fields=['deadline']
+quiz mới, hạn +10000-01-01T00:00:00Z                           -> 400 VALIDATION_ERROR fields=['deadline']
+assignment mới, hạn +10000-01-01T00:00:00Z                     -> 400 VALIDATION_ERROR fields=['deadline']
+quiz mới, hạn 9999-12-31T16:59:59Z                             -> 201  fields=[]
+assignment mới, hạn 9999-12-31T16:59:59Z                       -> 201  fields=[]
+quiz mới, hạn -0001-01-01T00:00:00Z                            -> 400 VALIDATION_ERROR fields=['deadline']
+assignment mới, hạn -0001-01-01T00:00:00Z                      -> 400 VALIDATION_ERROR fields=['deadline']
+quiz mới, hạn -999999-01-01T00:00:00Z                          -> 400 VALIDATION_ERROR fields=['deadline']
+assignment mới, hạn -999999-01-01T00:00:00Z                    -> 400 VALIDATION_ERROR fields=['deadline']
+sửa quiz, hạn +999999                                          -> 400 VALIDATION_ERROR fields=['deadline']
+sửa assignment, hạn +999999                                    -> 400 VALIDATION_ERROR fields=['deadline']
+mô tả có xuống dòng và tab giữ nguyên: 201 True
+mô tả tài liệu/đề bài giữ nguyên: True True
+
+## KT-009 feedback và mô tả lớp
+điểm 8, feedback có NUL                                        -> 400 VALIDATION_ERROR fields=['feedback']
+feedback "   hi\n\tthere   " -> 200 'hi\n\tthere'
+feedback toàn khoảng trắng -> 200 None DB NULL: t
+chỉ đổi feedback: thông báo 6 -> 6
+5000 ký tự + khoảng trắng đầu -> 200 5000
+5001 ký tự                                                     -> 400 VALIDATION_ERROR fields=['feedback']
+tạo lớp, mô tả trắng -> 201 None
+sửa lớp, mô tả trắng -> 200 None
+
+## KT-016 JSON sai kiểu
+lớp name:true                                                  -> 400 BAD_REQUEST fields=[]
+lớp name:123456                                                -> 400 BAD_REQUEST fields=[]
+lớp name:1.5555                                                -> 400 BAD_REQUEST fields=[]
+lớp name:[]                                                    -> 400 BAD_REQUEST fields=[]
+quiz timeLimit:"30"                                            -> 400 BAD_REQUEST fields=[]
+quiz timeLimit:""                                              -> 400 BAD_REQUEST fields=[]
+quiz timeLimit:30.0                                            -> 400 BAD_REQUEST fields=[]
+quiz timeLimit:true                                            -> 400 BAD_REQUEST fields=[]
+quiz deadline: 1893456000                                      -> 400 BAD_REQUEST fields=[]
+quiz deadline: 1893456000.5                                    -> 400 BAD_REQUEST fields=[]
+quiz deadline: "1893456000"                                    -> 400 BAD_REQUEST fields=[]
+quiz deadline: ""                                              -> 400 BAD_REQUEST fields=[]
+quiz shuffleQuestions:"true"                                   -> 400 BAD_REQUEST fields=[]
+quiz shuffleQuestions:1                                        -> 400 BAD_REQUEST fields=[]
+grade score:"7.5"                                              -> 400 BAD_REQUEST fields=[]
+grade feedback:5                                               -> 400 BAD_REQUEST fields=[]
+login username:1                                               -> 400 BAD_REQUEST fields=[]
+hợp lệ: quiz đủ trường                                         -> 201  fields=[]
+hợp lệ: deadline có offset +07:00                              -> 201  fields=[]
+hợp lệ: grade 7.5 / 8 / 0                                      -> 200  fields=[]
+hợp lệ: grade 0                                                -> 200  fields=[]
+[new] JVM tr-TR: đăng ký KT_ISTANBUL_E05F9F -> (201, 'kt_istanbul_e05f9f')
+[new] đăng nhập bằng chữ thường -> 200
+[new] nhập mã có chữ I bằng chữ thường -> 200

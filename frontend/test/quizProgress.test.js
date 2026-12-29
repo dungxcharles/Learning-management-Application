@@ -34,7 +34,7 @@ const assignmentResponse = {
   ],
 }
 
-test('LP-01/03/04 displays server states, reads server stats directly, and keeps 0.00 distinct from null', () => {
+test('LP-01/03/04 displays server states, reads server stats directly, and keeps 0 distinct from null', () => {
   const result = buildQuizProgress(response)
   assert.deepEqual(result.students.map((row) => row.status), ['Not Started', 'In Progress', 'Submitted', 'Expired'])
   assert.deepEqual(result.students.map((row) => row.score), ['—', '—', '0', '—'])

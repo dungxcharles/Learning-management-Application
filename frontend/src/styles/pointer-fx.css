@@ -1,4 +1,4 @@
-/* Pointer Effects — ui-spec §4.5, FE-D-11, FE-MO-04 §11
+/* Pointer Effects — ui-spec §4.8, FE-MO-04, FE-D-22
  * Scoped to Welcome page buttons and explicit [data-fx] opt-ins so post-login
  * grading tables, modals, and menus never shift or dodge the pointer.
  */

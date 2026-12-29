@@ -105,7 +105,8 @@ mvn spring-boot:run
 
 Backend chạy tại `http://localhost:8080/api/v1` — thấy log `Started LearnClassApplication` là OK.
 
-* **Cấu hình khi nhiều người dùng cùng lúc:** `DB_POOL_MAX_SIZE` đặt số kết nối DB tối đa của mỗi Backend (mặc định **30**). Giữ tổng (số kết nối × số Backend đang chạy) dưới `max_connections` của PostgreSQL (mặc định 100).
+* **Chỉ chạy MỘT Backend cho mỗi database.** Backend ghi nhớ các yêu cầu lưu/nộp Quiz và nộp file đang xử lý trong bộ nhớ của chính tiến trình đó (`QuizAttemptInFlightTracker`, `SubmissionProcessingRegistry`). Chạy từ hai Backend trên cùng database thì bài đến đúng hạn có thể bị tự thu, hoặc giáo viên chấm được trước khi file nộp đúng hạn lưu xong (`QZ-07`, `QZ-10`, `AS-07`). Khi cập nhật phiên bản, dừng tiến trình cũ rồi mới bật tiến trình mới. Muốn chạy nhiều Backend phải chuyển trạng thái này sang nơi dùng chung (ví dụ database) trước.
+* **Cấu hình khi nhiều người dùng cùng lúc:** `DB_POOL_MAX_SIZE` đặt số kết nối DB tối đa của Backend (mặc định **30**), phải nhỏ hơn `max_connections` của PostgreSQL (mặc định 100).
 * **Giới hạn upload:** mỗi file tối đa 10 MB, mỗi request 12 MB. Request vượt mức nhận `413`; `max-swallow-size: 100MB` cho phép server đọc bỏ phần thừa để client nhận được lỗi này. Request trên 100 MB bị ngắt kết nối.
 
 ### Bước 3 — Chạy Frontend (terminal 2)
@@ -126,14 +127,16 @@ Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — V
 ### Kiểm thử & Build tiêu chuẩn
 
 ```bash
-# Backend: toàn bộ 422 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
+# Backend: toàn bộ 437 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
 cd backend && mvn -B clean verify
 
-# Frontend: toàn bộ 185 unit tests (Node built-in runner) và đóng gói production build
+# Frontend: toàn bộ 226 unit tests (Node built-in runner) và đóng gói production build
 cd frontend && npm run test:all && npm run build
 ```
 
-**Mốc hiện tại (29/12/2026):** nhánh `fix/supervisor-audit-remediation` (nền `69b4afa` + khắc phục kiểm định độc lập `QA-01..13`, tách từ `main` `25f555f`), gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, cải tiến tham gia lại lớp, khắc phục audit `SUP-01..23` và `QA-01..13`. Backend **422/422**, Frontend **185/185**. Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
+**Bản được kiểm (29/12/2026):** nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi của Đợt 4 khắc phục `KT-001..026`. Gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, tham gia lại lớp, `SUP-01..23`, `KD-01..13` (evidence cũ ghi `QA-01..13`), Welcome v2 và linh vật. Backend **437/437** (JDK 17, PostgreSQL 16), Frontend **226/226** ở UTC, Asia/Ho_Chi_Minh và America/Los_Angeles; 50 học sinh cùng lúc hết giờ Quiz: phản hồi chậm nhất 184 ms ([evidence](evidence/kt-remediation.md)). Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
+
+**Đo hiệu năng** (ngưỡng 1,5 giây của `NFR-10`): test thường chỉ in số đo; muốn bắt lỗi theo ngưỡng thì chạy riêng, xem [QA-02](docs/tests/sprint-3/qa-02.md).
 
 ## 📋 Danh mục bàn giao tuần 16 (`Spec.md §13.3`)
 

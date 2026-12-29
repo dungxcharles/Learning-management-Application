@@ -1,11 +1,14 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import {
   EFFECTS,
   HIDDEN_SECTIONS,
   getEffectMeta,
   getSectionFromPathname,
   pickEffect,
+  isMascotHidden,
+  MASCOT_DOCK_QUERY,
 } from '../src/constants/mascot.js'
 import { ASSET_MANIFEST } from '../src/assets/manifest.js'
 import { SAMPLE_TESTIMONIALS } from '../src/constants/sampleTestimonials.js'
@@ -53,4 +56,25 @@ test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initial
   assert.ok(STRINGS.welcome.showcase.figures.homework.gradeValue)
   assert.ok(STRINGS.welcome.showcase.figures.exam.reviewTitle)
   assert.equal(STRINGS.welcome.showcase.figures.checkins.stats.length, 3)
+})
+
+test('PM-06: app pages show the mascot only when it fits in the sidebar; Welcome is unchanged', () => {
+  const hidden = (path, canDock) => isMascotHidden(getSectionFromPathname(path), canDock)
+  const appPages = ['/home', '/classes', '/documents', '/quizzes', '/assignments', '/results', '/notifications', '/profile',
+    '/classes/7', '/classes/7/stream', '/classes/7/documents', '/classes/7/quizzes', '/classes/7/assignments', '/classes/7/members', '/classes/7/progress']
+  for (const path of appPages) {
+    assert.equal(hidden(path, true), false, `${path} with room in the sidebar`)
+    assert.equal(hidden(path, false), true, `${path} without room in the sidebar`)
+  }
+  for (const canDock of [true, false]) {
+    assert.equal(hidden('/', canDock), false)
+    for (const path of ['/login', '/register', '/classes/7/quizzes/take', '/401', '/403', '/404', '/409', '/network-error']) {
+      assert.equal(hidden(path, canDock), true, path)
+    }
+  }
+})
+
+test('PM-06: the script and the stylesheet use the same sidebar condition', async () => {
+  const css = await readFile(new URL('../src/styles/mascot.css', import.meta.url), 'utf8')
+  assert.match(css.slice(css.indexOf(`@media ${MASCOT_DOCK_QUERY} {`)), /^@media [^{]+\{\s*body:has\(\.app-sidebar\) \.mascot \{/)
 })

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
 import { STRINGS } from '../src/constants/strings.js'
 import { validateClassName } from '../src/services/classVisibility.js'
 import { isResponseLost } from '../src/utils/networkError.js'
@@ -28,4 +29,17 @@ test('PM-04: only a request without any HTTP response counts as lost', () => {
 test('PM-04: the message says the class may exist and asks to check the list', () => {
   assert.match(STRINGS.classes.createUnconfirmed, /may already have been created/)
   assert.match(STRINGS.classes.createUnconfirmed, /Check the class list/)
+})
+
+test('PM-07: Create Class and Edit Class check the name with the same rule before any request', async () => {
+  const forms = [
+    ['ClassListPage.jsx', 'handleCreateSubmit', 'validateClassName(className)', 'classService.createClass('],
+    ['ClassDetailPage.jsx', 'handleEditSubmit', 'validateClassName(editName)', 'classService.updateClass('],
+  ]
+  for (const [file, handler, check, request] of forms) {
+    const source = await readFile(new URL(`../src/pages/${file}`, import.meta.url), 'utf8')
+    const body = source.slice(source.indexOf(`const ${handler} = `))
+    const checked = body.indexOf(check)
+    assert.ok(checked > 0 && checked < body.indexOf(request), `${file}: ${check} must run before ${request}`)
+  }
 })

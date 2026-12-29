@@ -1,0 +1,37 @@
+# mvn -B clean test -Dtest=QuizDeadlineStressIntegrationTest -Dlearnclass.perf=true, chạy một mình; dòng đầu là tải máy trước khi chạy
+ 22:33:21 up 10:05,  1 user,  load average: 5.00, 8.43, 5.96
+[SUP-01] GET detail: requests=50 status={200=50} p50=148ms p95=179ms max=184ms submitted=50/50 threshold=1500ms
+[SUP-01] GET detail (again): requests=50 status={200=50} p50=76ms p95=86ms max=88ms submitted=50/50 threshold=1500ms
+[SUP-01] GET detail + teacher progress: requests=55 status={200=55} p50=94ms p95=142ms max=152ms submitted=50/50 threshold=1500ms
+[SUP-01] GET list: requests=50 status={200=50} p50=79ms p95=101ms max=107ms submitted=50/50 threshold=1500ms
+[SUP-01] POST start: requests=50 status={409=50} p50=81ms p95=132ms max=137ms submitted=50/50 threshold=1500ms
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.987 s -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+# Chứng minh công tắc: bản sao tạm hạ ngưỡng xuống 1 ms
+== tắt
+[INFO] BUILD SUCCESS
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 7.920 s -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+[SUP-01] GET detail (again): requests=50 status={200=50} p50=65ms p95=72ms max=74ms submitted=50/50 threshold=off
+[SUP-01] GET detail: requests=50 status={200=50} p50=139ms p95=164ms max=168ms submitted=50/50 threshold=off
+[SUP-01] GET detail + teacher progress: requests=55 status={200=55} p50=91ms p95=155ms max=170ms submitted=50/50 threshold=off
+[SUP-01] GET list: requests=50 status={200=50} p50=79ms p95=103ms max=103ms submitted=50/50 threshold=off
+[SUP-01] POST start: requests=50 status={409=50} p50=82ms p95=130ms max=133ms submitted=50/50 threshold=off
+== bật
+[ERROR] BUILD FAILURE
+[ERROR]   QuizDeadlineStressIntegrationTest.fiftyStudentsListQuizzesAtTheSameDeadline:57->assertHealthy:128 NFR-10: request chậm nhất 100ms ==> expected: <true> but was: <false>
+[ERROR]   QuizDeadlineStressIntegrationTest.fiftyStudentsPollDetailAtTheSameDeadline:45->assertHealthy:128 NFR-10: request chậm nhất 161ms ==> expected: <true> but was: <false>
+[ERROR]   QuizDeadlineStressIntegrationTest.fiftyStudentsReopenExpiredAttempt_get409AndKeepTheAutoSubmittedResult:65->assertHealthy:128 NFR-10: request chậm nhất 149ms ==> expected: <true> but was: <false>
+[ERROR]   QuizDeadlineStressIntegrationTest.teacherProgressRunsWhileFiftyStudentsPoll:77->assertHealthy:128 NFR-10: request chậm nhất 187ms ==> expected: <true> but was: <false>
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 7.592 s <<< FAILURE! -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+org.opentest4j.AssertionFailedError: NFR-10: request chậm nhất 100ms ==> expected: <true> but was: <false>
+org.opentest4j.AssertionFailedError: NFR-10: request chậm nhất 149ms ==> expected: <true> but was: <false>
+org.opentest4j.AssertionFailedError: NFR-10: request chậm nhất 161ms ==> expected: <true> but was: <false>
+org.opentest4j.AssertionFailedError: NFR-10: request chậm nhất 187ms ==> expected: <true> but was: <false>
+[SUP-01] GET detail: requests=50 status={200=50} p50=130ms p95=157ms max=161ms submitted=50/50 threshold=1ms
+[SUP-01] GET detail + teacher progress: requests=55 status={200=55} p50=108ms p95=185ms max=187ms submitted=50/50 threshold=1ms
+[SUP-01] GET list: requests=50 status={200=50} p50=77ms p95=99ms max=100ms submitted=50/50 threshold=1ms
+[SUP-01] POST start: requests=50 status={409=50} p50=96ms p95=147ms max=149ms submitted=50/50 threshold=1ms

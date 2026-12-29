@@ -1,37 +1,72 @@
-# LearnClass — Đặc tả UI/UX (prototype frontend)
+# LearnClass — Đặc tả UI/UX
 
-Đọc cùng [AGENTS.md](../AGENTS.md). File này là nguồn cho toàn bộ phần giao diện của prototype. Bộ plan nằm ở [plans/ui/](../plans/ui/README.md), kịch bản kiểm thử ở [docs/tests/ui/](tests/ui/README.md), danh sách ảnh/video cần chuẩn bị ở [ui-assets.md](ui-assets.md), bảng tra code ở [ui-index.md](ui-index.md).
+Đọc cùng [AGENTS.md](../AGENTS.md). File này đặc tả giao diện của ứng dụng. Kịch bản kiểm thử ở [docs/tests/ui/](tests/ui/README.md), danh sách ảnh/video ở [ui-assets.md](ui-assets.md), bảng tra code ở [ui-index.md](ui-index.md). Bộ plan của giai đoạn prototype ở [plans/ui/](../plans/ui/README.md).
 
 ## 1. Mục tiêu và thứ tự ưu tiên nguồn
 
-- Dựng **prototype UI/UX bấm đi được toàn bộ**: từ trang Welcome đến đăng nhập, lớp học, tài liệu, quiz, assignment, chấm điểm, tiến độ.
-- **Không có backend.** Mọi dữ liệu đi qua lớp mock (§4.1). Không gọi HTTP thật.
-- Hành vi nghiệp vụ (quy tắc, trạng thái, khóa sửa, 409...) vẫn theo [Spec.md](../Spec.md). File này chỉ thêm hoặc ghi đè phần giao diện nêu ở §2.
-- Khi nguồn mâu thuẫn: `docs/ui-spec.md` §2 > `Spec.md` > ảnh mockup. Mâu thuẫn chưa được chốt thì **dừng và hỏi** theo AGENTS.md.
+- Tài liệu bắt đầu từ prototype tháng 11/2026 (dữ liệu mock, không backend). Prototype đã được nối với Backend thật và phát triển thành sản phẩm; các phần chỉ đúng với prototype được ghi rõ là **lịch sử**.
+- Khi nguồn mâu thuẫn, theo thứ tự: **[Spec.md](../Spec.md) và các đặc tả bổ sung đã duyệt** ([STAB](stabilization/spec.md), [Phần B](part-b/spec.md), [RMK](remark-desktop/spec.md)) > tài liệu này > ảnh mockup. Mâu thuẫn chưa được chốt thì **dừng và hỏi** theo AGENTS.md.
 
 ## 2. Quyết định chốt
 
-Các quyết định dưới đây do người phụ trách UI/UX chốt và **đã được đưa vào Spec.md** ngày 14/11/2026 (§3.3, §9.1 nhóm 0, §9.6, §14), nên có hiệu lực ngang Spec.
+Bảng dưới là **danh sách duy nhất và đầy đủ** của các mã `FE-D`; mỗi mã chỉ có một nghĩa. Tài liệu khác chỉ dẫn tới đây.
 
-| Mã | Quyết định | Ảnh hưởng |
-|---|---|---|
-| `FE-D-01` | Prototype dùng **mock data**, không backend. | Mọi trang gọi `src/services/*`, các service này đọc `src/mock/db.js`. |
-| `FE-D-02` | **Giao diện chỉ có tiếng Anh.** Không có công tắc ngôn ngữ. Tài liệu `.md` vẫn viết tiếng Việt. | Ghi đè các câu cố định tiếng Việt ở Spec §9.3, §9.4 (bản dịch ở §6.4). |
-| `FE-D-03` | Thêm trang **Welcome tại `/`** (public) làm nhóm màn hình 0. | Đã thêm nhóm 0 vào Spec §9.1 (trước đó nhóm Public chỉ có Đăng nhập/Đăng ký). |
-| `FE-D-04` | Welcome chỉ nói về tính năng LearnClass **có thật**. Không nhắc AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR, mã hóa. **Không có** logo khách hàng, quyền riêng tư, bảng giá, liên hệ. Lời chứng thực chỉ là nội dung mẫu theo `FE-D-08`. | Theo Spec §3.3 (Out of Scope). |
-| `FE-D-05` | **Không dùng icon.** Không thư viện icon, không emoji, không glyph (như dấu tick, cảnh báo, mũi tên, dấu nhân). Mọi chỗ cần icon dùng ô ảnh (`AssetImage`) để người dùng thả file vào sau. | Phải thay các glyph đang có trong component UI-01 (xem plan `FE-SET-01`). |
-| `FE-D-06` | **Không thêm dependency mới** vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`. | Stack hiện có: React 18, react-router-dom 6, axios, Vite. |
-| `FE-D-07` | Trang Login có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò. | Phục vụ review prototype. |
-| `FE-D-08` | Welcome có khối **lời chứng thực** (`Trusted by teachers and students`) gồm 24 nhân vật **hư cấu**, nội dung mẫu ở [ui-sample-content.md](ui-sample-content.md). Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Thay bằng nội dung thật hoặc gỡ khối trước khi công khai. | Thêm case `FE-WEL-07`; lời trích chỉ nói về tính năng có thật. |
-| `FE-D-09` | **Bám bố cục mockup** (`docs/mockups/*.png`) cho các màn hình có ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css` (cam). Không dùng màu tím của ảnh, không đổi giá trị token màu. Ảnh chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec hoặc các quyết định khác thì theo Spec (bảng ở §6.7). | Thêm 4 case `FE-VIS-01..04`; Layout đổi từ header sang sidebar + topbar. |
+- *Hiệu lực*: đang áp dụng. *Bị thay thế*: đã có quyết định sau. *Không áp dụng*: chưa làm hoặc đã hết hạn.
+- *Mô tả lại từ code 29/12/2026*: code dẫn mã này nhưng không tìm thấy bản chốt gốc trong các nhánh của repo. Nội dung được viết lại từ phần đang chạy và được duyệt làm yêu cầu chính thức ngày 29/12/2026 (quyết định D4), không suy đoán người chốt hay ngày chốt ban đầu.
+
+| Mã | Nội dung | Trạng thái | Nguồn |
+|---|---|---|---|
+| `FE-D-01` | Prototype dùng **mock data**, không backend. Nay các service gọi API thật; `src/mock/db.js` chỉ còn phục vụ trang `/demo-states` ở bản DEV (§4.1). | **Bị thay thế** khi nối Backend thật (Sprint 1–3) | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-02` | **Giao diện chỉ có tiếng Anh.** Không có công tắc ngôn ngữ. Tài liệu `.md` vẫn viết tiếng Việt. Bản dịch các câu cố định ở §6.4. | Hiệu lực | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-03` | Thêm trang **Welcome tại `/`** (public) làm nhóm màn hình 0. | Hiệu lực | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-04` | Welcome chỉ nói về tính năng LearnClass **có thật**. Không nhắc AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR, mã hóa. **Không có** logo khách hàng, quyền riêng tư, bảng giá, liên hệ. Lời chứng thực chỉ là nội dung mẫu theo `FE-D-08`. | Hiệu lực | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-05` | **Không dùng icon.** Không thư viện icon, không emoji, không glyph (như dấu tick, cảnh báo, mũi tên, dấu nhân). Mọi chỗ cần icon dùng ô ảnh (`AssetImage`) để người dùng thả file vào sau. | Hiệu lực, trừ linh vật (`FE-D-25`) | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-06` | **Không thêm dependency mới** vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`. Nền WebGL và cuộn theo nhịp của Welcome v2 cũng tự viết, không thêm thư viện. | Hiệu lực | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-07` | Trang Login có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò. | **Bị thay thế**: đã gỡ nút demo (`SUP-17`) | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-08` | Welcome có khối **lời chứng thực** (`Trusted by teachers and students`) gồm 24 nhân vật **hư cấu**, nội dung mẫu ở [ui-sample-content.md](ui-sample-content.md). Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Thay bằng nội dung thật hoặc gỡ khối trước khi công khai. | Hiệu lực; **còn mở**: phải thay hoặc gỡ trước khi công khai | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-09` | **Bám bố cục mockup** (`docs/mockups/*.png`) cho các màn hình có ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css` (cam). Không dùng màu tím của ảnh, không đổi giá trị token màu. Ảnh chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec hoặc các quyết định khác thì theo Spec (bảng ở §6.7). Riêng Welcome có thêm màu phụ (tím, hồng…) cho chip và ô ảnh của thẻ, khai báo bằng token. | Hiệu lực với khu vực sau đăng nhập | Spec §9.6, §14 (14/11/2026) |
+| `FE-D-10` | Chuông thông báo trong app, chỉ đọc. | **Bị thay thế** bằng trang Notifications thật: STAB §6, Phần B §6 | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-11` | **Tab Stream chỉ đọc** trong lớp, không bình luận hay đăng bài tự do. | Hiệu lực, chi tiết theo [STAB §5](stabilization/spec.md) | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-12` | Sidebar toàn cục, bỏ nhóm Current Class. | **Bị thay thế** bằng sidebar 7 mục và menu tài khoản: STAB §3, [`PB-D-02`](part-b/spec.md) | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-13` | Khối nội dung trắng (`PagePanel`) trên nền trang xám cho các trang trong ứng dụng. | Hiệu lực | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-14` | Màu điểm theo mức: ≥ 8 xanh, 5–7.99 vàng, < 5 đỏ, chưa có điểm trung tính (`utils/scoreTone.js`). | Hiệu lực | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-15` | Chấm bài lưu cả bảng một lần (`Save all`). | **Bị thay thế** bằng chấm và lưu từng dòng (CR `1c5194f`) | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-16` | Đăng nhập có hai biến thể `/login` và `/login/demo`. | **Bị thay thế**: chỉ còn `/login`; bố cục theo `FE-D-18` | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-17` | Vòng UI Polish chỉ ghi trong `frontend/`. | **Không áp dụng**: đã hết hiệu lực cùng vòng đó | [fe-pl-00](../frontend/docs/plans/ui-polish/fe-pl-00-decisions.md) |
+| `FE-D-18` | Đăng nhập, đăng ký: ảnh `auth-hero` làm nền cả trang, thẻ form nằm trên nửa phải. | Hiệu lực | [ui-polish-r2](../frontend/docs/plans/ui-polish-r2/README.md) |
+| `FE-D-19` | Sidebar cố định ở mép trái từ 1024px; khi cửa sổ thấp chỉ danh sách mục trong sidebar cuộn. | Hiệu lực | [ui-polish-r2](../frontend/docs/plans/ui-polish-r2/README.md) |
+| `FE-D-20` | Trạng thái chưa có lớp dạng lớn: ảnh 240×240, chữ 20px đậm, giữa vùng nội dung. Trong tab của lớp dùng kiểu thường. | Hiệu lực | [ui-polish-r2](../frontend/docs/plans/ui-polish-r2/README.md) |
+| `FE-D-21` | Ngôn ngữ chuyển động chung: các kiểu vào dùng chung token thời lượng và easing (`styles/motion.css`). | Hiệu lực với Welcome và thẻ đăng nhập; phần chuyển trang không áp dụng | nhánh `UI-prototype_01`, chốt lại 29/12/2026 |
+| `FE-D-22` | **Hiệu ứng theo con trỏ** (`PointerFx`), xem §4.8. | Hiệu lực, thu hẹp: chỉ Welcome và phần tử có `data-fx`, không áp dụng cho mọi nút như bản nhánh | nhánh `UI-prototype_01`, chốt lại 29/12/2026 |
+| `FE-D-23` | Chuyển trang bằng View Transitions. | **Không áp dụng**: chưa port | nhánh `UI-prototype_01` |
+| `FE-D-24` | Méo ảnh khi rê chuột bằng WebGL. | **Không áp dụng**: chưa port | nhánh `UI-prototype_01` |
+| `FE-D-25` | **Linh vật mèo cam** vẽ bằng SVG trong code, xem §4.7. Là ngoại lệ của `FE-D-05`. | Hiệu lực | nhánh `UI-prototype_01`, chốt lại 29/12/2026 |
+| `FE-D-26` | Bộ chuyển động của Welcome v2: `SplitText`, `StagedReveal`, `Typewriter`, dùng chung một bộ theo dõi cuộn (`scrollScheduler`). | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-27` | Khối Intro nằm chồng với Hero và lớn dần khi cuộn. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-28` | Khối 5 bước ghim khi cuộn (`FigureShowcase`), hình minh họa dựng bằng HTML/CSS. Thay Feature switcher và Use cases. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-29` | Khối câu tuyên bố cỡ chữ lớn (`StatementSection`), đặt ở hai chỗ. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-30` | Không có nơi nào trong code hoặc tài liệu dùng riêng mã này. | **Không áp dụng**; không dùng lại số này | mô tả lại từ code 29/12/2026 |
+| `FE-D-31` | Khối 5 hàng hướng dẫn (`TutorialRows`) và chữ LearnClass cỡ lớn ở chân trang (`FooterWordmark`). | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-32` | Navbar của Welcome chia ba vùng: logo, liên kết, nút tài khoản. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-33` | Nền chuyển động của Welcome vẽ bằng WebGL, có phương án thay thế. | Hiệu lực; hiện chưa đạt do lỗi `PM-08` (§6.1) | mô tả lại từ code 29/12/2026 |
+| `FE-D-34` | Trình tự mở trang: nền, tiêu đề, nút và chip, cuối cùng là Navbar. Giữ hai khối Benefits và Features; không gắn khối `BubbleRail`. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-35` | Phong cách Welcome v2: chữ ba mức tương phản, nhãn và phần nhấn cam ở tiêu đề khối, ô ảnh nhiều màu, nền kính không viền. | Hiệu lực | mô tả lại từ code 29/12/2026 |
+| `FE-D-36` | **Linh vật chỉ hiện trong ứng dụng khi nằm trong sidebar** (rộng từ 1024px và cao từ 580px). Ngoài điều kiện đó ẩn cả linh vật lẫn nút Hide/Show. | Hiệu lực | Quyết định D9, 29/12/2026 (`PM-06`) |
+
+**Mã case giao diện dùng trong code:** `FE-MO-01` bộ chuyển động (`FE-D-21`); `FE-MO-02` và `FE-VIS-05` nền WebGL của Welcome (`FE-D-33`); `FE-MO-03` linh vật (§4.7); `FE-MO-04` hiệu ứng con trỏ và ghim theo cuộn (§4.8, §6.1); `FE-WEL-08` đến `FE-WEL-16` các khối của Welcome v2 (§6.1). `FE-VIS-05` không có định nghĩa ở nhánh nào nên cũng được mô tả lại từ code.
 
 ## 3. Ngoài phạm vi
 
-Backend và API thật, đa ngôn ngữ, dark mode, giao diện mobile dưới 768px, SEO/OG, analytics, blog, bảng giá, trang liên hệ, mọi tính năng thuộc Spec §3.3.
+Đa ngôn ngữ, dark mode, SEO/OG, analytics, blog, bảng giá, trang liên hệ, mọi tính năng thuộc Spec §3.3. Giao diện `390×844` đã có từ Phần B nhưng còn lỗi đã biết, đang tạm hoãn (`RMK-D-04`).
 
 ## 4. Quy ước chung
 
-### 4.1. Lớp mock
+### 4.1. Dữ liệu và service
+
+- Trang và component gọi `src/services/*`; service gọi Backend thật qua `src/api/axios.js` (`/api/v1`). Component không gọi API trực tiếp.
+- `src/mock/db.js` chỉ được `pages/DemoStatesPage.jsx` dùng. Trang này chỉ có ở bản DEV, không nằm trong bản build production.
+
+**Lịch sử (prototype, hết hiệu lực):** lớp mock trước khi nối Backend.
 
 - `src/mock/db.js`: dữ liệu seed (§6.5), giữ trong bộ nhớ, **reset khi tải lại trang**. Phiên đăng nhập giữ trong `localStorage` để F5 không bị văng.
 - `src/services/<miền>Service.js` (`auth`, `class`, `document`, `quiz`, `assignment`, `progress`): hàm async, trả `Promise` sau **300–700 ms** để thấy trạng thái Loading.
@@ -74,6 +109,8 @@ Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng 
 
 ### 4.5. Animation chung
 
+Bảng này là bộ hiệu ứng gốc. Chuyển động của Welcome v2 ở §6.1.
+
 | Hiệu ứng | Kích hoạt | Thời lượng | Ghi chú |
 |---|---|---|---|
 | Gạch chân vẽ ra | Lần đầu phần tử vào khung nhìn (≥ 40%) | 700 ms, `ease-out` | **Ẩn hoàn toàn trước khi kích hoạt**, chỉ chạy một lần |
@@ -90,6 +127,7 @@ Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng 
 ### 4.6. Truy cập và responsive
 
 - Theo Spec §9.5: tối ưu ≥ 1280px, không vỡ khung từ 768px, Chrome/Edge/Firefox bản mới.
+- **Cuộn ngang:** từ 768px bản thân trang không được tràn ngang. Riêng thanh tab trong trang lớp được phép cuộn ngang **trong chính nó** khi không đủ chỗ.
 - Mọi input có `<label>`. Badge trạng thái có **chữ + màu**.
 - Accordion dùng `<button aria-expanded>`, nhóm radio dùng `role="radiogroup"` có phím mũi tên, tab dùng `role="tablist"`. Có `:focus-visible` rõ ràng.
 - **Modal** (`components/Modal.jsx`, `KT-013`, `KT-003`), áp dụng cho hộp thoại xác nhận, xem trước tài liệu, đăng/sửa tài liệu, tạo/vào/sửa lớp:
@@ -99,47 +137,86 @@ Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng 
   - Rời màn hình bằng nút Back khi đang gửi: kết quả báo bằng toast, không tự điều hướng người dùng.
 - **Toast** (`components/Toast.jsx`, `PM-05`): góc dưới bên trái vùng nội dung, không che thanh trên, linh vật, nút đóng modal hay nút hành động. Nếu chỗ đó đang có nút (thông báo dài, màn hình hẹp), toast tự nằm ngay phía trên nút.
 - **Nộp Quiz rồi rời trang** (`PM-02`): kết quả báo bằng toast. Server trả lỗi: báo chưa nộp, mở lại Quiz để nộp. Mất phản hồi: kiểm trạng thái một lần, nếu không xác định được thì báo có thể đã nộp. Không tự nộp lại; đăng xuất thì không hiện toast của phiên cũ.
+- **Tạo và sửa lớp:** tên lớp phải dài 3–150 ký tự sau khi bỏ khoảng trắng hai đầu; sai thì báo lỗi trong modal và không gửi request (`KT-011`, `PM-07`).
 - **Tạo lớp mất phản hồi mạng** (`PM-04`): báo lớp có thể đã được tạo, tải lại danh sách, giữ form, không tự gửi lại.
-  - Giới hạn: phím bấm trong `<iframe>` PDF không tới trang, nên Escape chỉ đóng modal khi focus ở ngoài iframe. Nút đóng luôn tới được bằng `Tab`.
+- **Xem trước PDF:** phím bấm trong `<iframe>` PDF không tới trang, nên Escape chỉ đóng modal khi focus ở ngoài iframe. Nút đóng luôn tới được bằng `Tab`.
 - **Upload mới không nhận được phản hồi HTTP:** giữ modal, tải lại danh sách và báo `The connection was lost, so this document may already have been saved. Check the document list before trying again.` Không tự gửi lại.
 - **Trình soạn Quiz:** mỗi ô có tên truy cập riêng: `Question 2 text`, `Question 2, option 3`, `Mark option 3 as the correct answer for question 2`. Lỗi của câu hỏi liên kết với ô bằng `aria-describedby`.
 - **Kết quả Quiz (Teacher):** hàng `SUBMITTED` có nút `View`, tên truy cập `View results of {tên học sinh}`; quay lại danh sách thì focus về nút đó.
 - **Tiến độ:** polling lỗi tạm thời giữ số liệu và hiện `Progress could not be refreshed. These figures may be out of date.` trong vùng `role="status"`, chỉ đọc một lần. `403`/`404` xóa số liệu.
 
+### 4.7. Linh vật (`FE-D-25`, `FE-D-36`, `FE-MO-03`)
+
+| Khía cạnh | Quy định |
+|---|---|
+| Nơi hiện | Trang Welcome: nổi ở góc dưới bên phải. Trong ứng dụng: chỉ hiện khi nằm trong sidebar, tức là cửa sổ rộng từ 1024px **và** cao từ 580px |
+| Nơi ẩn | `/login`, `/register`; lúc đang làm Quiz; các trang lỗi không có sidebar; mọi trang ứng dụng khi không đủ điều kiện trên. Khi ẩn thì nút Hide/Show cũng ẩn, không còn phần tử nhận focus, hiệu ứng hay bộ đếm giờ |
+| Hide/Show | Nút **Hide** thu linh vật lại, còn nút **Show mascot**. Lựa chọn giữ nguyên khi đổi trang và khi đổi kích thước cửa sổ; tải lại trang thì về mặc định là hiện |
+| Hành vi | Xuất hiện sau 1,5 giây. Khi rảnh thì liếm lông, vươn người, ngủ sau 30 giây. Nhìn theo con trỏ trong 400px, giơ vuốt trong 150px |
+| Nộp bài | Student nộp hoặc thay file Assignment thành công: chạy một trong 5 hiệu ứng, kèm nhãn `Turned in!`. Nộp Quiz không có hiệu ứng |
+| Giao bài | Teacher tạo Assignment mới (kể cả lưu nháp lần đầu) hoặc giao Assignment thành công: mèo bắt cá, kèm nhãn `Assigned!`. Nhãn tắt sau 3,5 giây hoặc khi bấm Escape. Linh vật đang ẩn thì không phát hiệu ứng và không phát bù |
+| Reduced-motion | Không chuyển động; nhãn vẫn hiện |
+| Không che nút | Trong ứng dụng, linh vật và nhãn không được đè lên bất kỳ phần tử bấm được nào, ở đầu trang và cuối trang |
+
+### 4.8. Hiệu ứng con trỏ (`FE-D-22`, `FE-MO-04`)
+
+- **Phạm vi:** nút trong trang Welcome và phần tử có thuộc tính `data-fx`. Không tác động tới các trang sau đăng nhập. `data-fx="off"` tắt hiệu ứng cho phần tử đó.
+- **Hiệu ứng:** vệt sáng theo con trỏ trên nút; nút **Get started** của Hero bị hút nhẹ về phía con trỏ (tối đa 18×14px); thẻ ở Benefits và Features nghiêng nhẹ.
+- **Điều kiện:** chỉ chạy với chuột (`hover: hover` và `pointer: fine`) và khi không bật reduced-motion. Không có con trỏ tùy chỉnh.
+
 ## 5. Route map
 
 | Đường dẫn | Màn hình | Quyền |
 |---|---|---|
-| `/` | Welcome | Công khai (đã đăng nhập thì navbar hiện **Open app** thay cho Sign in) |
+| `/` | Welcome | Công khai (đã đăng nhập thì navbar hiện **Open app** thay cho Sign in và Sign up) |
 | `/login`, `/register` | Đăng nhập, Đăng ký | Công khai |
+| `/classes` | Danh sách lớp (trang chủ sau đăng nhập) và lớp đã ẩn | Đã đăng nhập |
+| `/home`, `/notifications`, `/documents`, `/quizzes`, `/assignments`, `/results` | Các trang tổng hợp từ mọi lớp | Đã đăng nhập |
 | `/profile` | Hồ sơ, đổi mật khẩu | Đã đăng nhập |
-| `/classes` | Danh sách lớp (trang chủ sau đăng nhập) | Đã đăng nhập |
+| `/classes/:id/stream` | Tab Stream (mặc định của lớp) | Thành viên/chủ lớp |
 | `/classes/:id/documents` | Tab Documents | Thành viên/chủ lớp |
-| `/classes/:id/quizzes` | Danh sách Quiz | Thành viên/chủ lớp |
-| `/classes/:id/quizzes/:quizId` | Soạn/sửa Quiz | Teacher |
-| `/classes/:id/quizzes/:quizId/take` | Làm bài | Student |
-| `/classes/:id/quizzes/:quizId/result` | Kết quả | Student (của mình), Teacher |
-| `/classes/:id/assignments` | Danh sách Assignment | Thành viên/chủ lớp |
-| `/classes/:id/assignments/:asId` | Chi tiết (Student: nộp bài; Teacher: sửa/giao) | Theo vai trò |
-| `/classes/:id/assignments/:asId/submissions` | Danh sách bài nộp + chấm | Teacher |
-| `/classes/:id/members`, `/classes/:id/progress` | Tab Members / Progress | Teacher |
-| `/403`, `/404` | Trang lỗi | Công khai |
-| `/demo-states` | Bảng mô phỏng lỗi và nút Reset demo data | Công khai (chỉ khi `import.meta.env.DEV`) |
+| `/classes/:id/quizzes` | Danh sách, soạn, làm bài và kết quả Quiz | Theo vai trò |
+| `/classes/:id/assignments` | Danh sách, soạn, nộp bài và chấm bài | Theo vai trò |
+| `/classes/:id/members`, `/classes/:id/progress` | Tab Members, Progress | Teacher chủ lớp |
+| `/401`, `/403`, `/404`, `/409`, `/network-error` | Trang trạng thái lỗi | Công khai |
+| `/demo-states` | Bảng mô phỏng lỗi | Chỉ có ở bản DEV (`import.meta.env.DEV`) |
 
-Tab trong lớp: Teacher thấy **Documents | Quizzes | Assignments | Members / Progress**; Student thấy **Documents | Quizzes | Assignments** (Spec CL-02 không cho Student xem danh sách học sinh khác). Chưa đăng nhập vào trang cần quyền thì chuyển về `/login`; sai vai trò thì tới `/403`; đường dẫn lạ tới `/404`.
+Tab trong lớp: Teacher thấy **Stream | Documents | Quizzes | Assignments | Members | Progress**; Student thấy **Stream | Documents | Quizzes | Assignments** (Spec CL-02 không cho Student xem danh sách học sinh khác). Chưa đăng nhập vào trang cần quyền thì chuyển về `/login`; sai vai trò thì tới `/403`; đường dẫn lạ tới `/404`.
 
 ## 6. Yêu cầu theo màn hình
 
 ### 6.1. Welcome (`/`) — nhóm `FE-WEL`
 
-Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel, Features panel, Use cases, FAQ, Footer. Phần chữ dưới đây là **bản chốt**, model không tự viết lại hay thêm ý.
+**Bản đang chạy là Welcome v2.** Thứ tự khối thật trong `pages/WelcomePage.jsx`:
 
-**FE-WEL-01 — Navbar và Hero**
+| # | Khối | Mã | Neo | Nội dung và hành vi |
+|---:|---|---|---|---|
+| 0 | Nền chuyển động | `FE-MO-02`, `FE-VIS-05` | — | Canvas WebGL màu cam phủ sau cả trang, `aria-hidden`, chuyển nhẹ theo chuột, dừng khi tab bị ẩn. Máy chậm thì tự giảm độ phân giải. **Phương án thay thế:** không có WebGL, mất context hoặc vẫn chậm ở mức thấp nhất thì bỏ canvas và dùng nền tĩnh; nội dung không đổi. **Lỗi đã biết `PM-08` (chưa sửa):** thiếu CSS cho `.welcome-bg-fixed` và canvas nên canvas co còn 1 px, người dùng hiện chỉ thấy nền trơn |
+| 1 | Navbar | `FE-WEL-01`, `FE-WEL-10` | — | Cố định ở đầu trang, hiện sau cùng. Liên kết Features, Tutorials, FAQ; nút **Sign in**, **Sign up**, hoặc **Open app** khi đã đăng nhập |
+| 2 | Hero | `FE-WEL-01`, `FE-WEL-08`, `FE-WEL-10` | — | Tiêu đề, mô tả, nút **Get started** và 6 chip nổi (ẩn dưới 1024px) |
+| 3 | Intro | `FE-WEL-10` | `#intro` | Khung `LearnClass classroom overview`. Từ 1024×720 khung lớn dần theo cuộn đến kín màn hình; nhỏ hơn thì là khung 16:9 bình thường. **Chưa có video**, đang dùng hình minh họa SVG |
+| 4 | Testimonials | `FE-WEL-07`, `FE-WEL-08`, `FE-WEL-16` | `#testimonials` | Hai hàng ngược chiều, nội dung mẫu (`FE-D-08`) |
+| 5 | Figure showcase | `FE-WEL-11` | `#features` | 5 bước Weekly classes, Quick quizzes, Homework and projects, Exam review, Progress check-ins; tiêu đề gõ chữ `One place for …`. Từ 1024×720 khối được ghim và đổi bước theo cuộn, bằng nút bước hoặc phím mũi tên. Nhỏ hơn thì các bước xếp dọc |
+| 6 | Statement 1 | `FE-WEL-12` | — | `Less setup, more teaching.` |
+| 7 | Benefits | `FE-WEL-03`, `FE-WEL-16` | `#benefits` | Ba lợi ích đánh số |
+| 8 | Statement 2 | `FE-WEL-12`, `FE-WEL-16` | — | `Teachers stay organized. Students stay focused.` |
+| 9 | Features | `FE-WEL-03`, `FE-WEL-08`, `FE-WEL-16` | `#capabilities` | 6 thẻ tính năng, hiện lần lượt |
+| 10 | Tutorials | `FE-WEL-14` | `#tutorials` | 5 hàng hướng dẫn xen kẽ chữ và hình. **Chưa có video**, đang dùng hình minh họa SVG |
+| 11 | FAQ | `FE-WEL-05`, `FE-WEL-16` | `#faq` | 8 câu hỏi |
+| 12 | Footer | `FE-WEL-06`, `FE-WEL-14` | — | Cột Product (Features, Tutorials, FAQ), Account (Sign in, Register), chữ LearnClass cỡ lớn |
+
+- `FE-WEL-09` là bộ chuyển động và ghim theo cuộn dùng chung cho các khối trên. `FE-WEL-13` (`BubbleRail`) **không áp dụng**: không gắn vào trang và mã nguồn component không có trong nhánh này, chỉ còn CSS. `FE-WEL-15` không có nơi nào dùng.
+- **Reduced-motion:** nền chỉ vẽ một khung tĩnh; chữ, thẻ, tiêu đề gõ chữ hiện ngay trạng thái cuối; Intro và Figure showcase không ghim theo cuộn; hai hàng lời chứng thực đứng yên và cuộn ngang được; liên kết neo nhảy ngay.
+- Chữ của trang nằm trong `STRINGS.welcome` (`src/constants/strings.js`) và là bản chốt. Không thêm tính năng không có thật (`FE-D-04`).
+
+Các mục dưới đây là đặc tả từng khối. Mục nào bị thay thế có ghi rõ ở đầu.
+
+**FE-WEL-01 — Navbar và Hero** (*liên kết Use cases đã được thay bằng Tutorials; đã thêm nút **Sign up***)
 - Navbar dính đầu trang: logo (slot `brand-logo`) + chữ **LearnClass**; liên kết **Features**, **Use cases**, **FAQ** cuộn mượt tới `#features`, `#use-cases`, `#faq`; nút **Sign in** (nền cam) tới `/login`. Không có ô chọn ngôn ngữ, Pricing, Contact.
 - Hero: tiêu đề `Run your whole class in` + từ **one place** tô cam. Mô tả: `LearnClass helps teachers share materials, run quizzes and collect assignments, while students learn and submit work in the same place.` Nút chính **Get started** tới `/register`.
 - 6 chip nổi quanh tiêu đề, mỗi chip có slot icon + chữ: `Classes`, `Documents`, `Quizzes`, `Assignments`, `Grading`, `Progress`. Hai chip làm mờ (như ảnh tham chiếu). Chip nghiêng, nổi lên xuống chậm. Ẩn chip dưới 1024px.
 
-**FE-WEL-07 — Testimonials** (`id="testimonials"`, đặt giữa Hero và Feature switcher)
+**FE-WEL-07 — Testimonials** (`id="testimonials"`, đặt ngay sau Intro)
 - Nội dung mẫu, nhân vật **hư cấu** (`FE-D-08`): 24 lời chứng thực ở [ui-sample-content.md](ui-sample-content.md), lưu trong `src/constants/sampleTestimonials.js`, đầu file có comment `SAMPLE CONTENT: fictional people, replace before public release`. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật.
 - Tiêu đề `Trusted by teachers and students`; mô tả `Teachers and students use LearnClass for lessons, quizzes and assignments.`
 - Hai hàng thẻ: hàng trên (12 thẻ giáo viên) trôi sang **trái**, hàng dưới (12 thẻ học sinh) trôi sang **phải**. **Rất chậm**: một vòng 120 giây (hàng trên) và 140 giây (hàng dưới), `linear`, lặp vô hạn, liền mạch (nhân đôi danh sách rồi dịch `translateX` từ 0 đến -50%). Chạy bằng CSS animation, không dùng JavaScript để dịch chuyển. Hai mép trái/phải mờ dần (`mask-image`). Rê chuột vào hàng thì hàng đó tạm dừng.
@@ -147,7 +224,10 @@ Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel,
 - Bản nhân đôi để lặp phải có `aria-hidden="true"`; khối có `aria-labelledby` trỏ tới tiêu đề. Reduced-motion: không chuyển động, mỗi hàng cuộn ngang được (`overflow-x: auto`).
 - Không thêm slot ảnh nào vào [ui-assets.md](ui-assets.md).
 
-**FE-WEL-02 — Feature switcher** (`id="features"`)
+**FE-WEL-02 — Feature switcher** (*Bị thay thế*)
+
+> Khối này đã bỏ. `#features` nay là Figure showcase (`FE-WEL-11`); 5 tiêu đề và mô tả trong bảng dưới được dùng lại ở Tutorials (`FE-WEL-14`). Nội dung dưới giữ để truy vết.
+
 - Tiêu đề `Run a class from start to finish`, gạch chân cam dưới cụm `start to finish` **vẽ ra khi cuộn tới** (không có từ đầu). Mô tả: `From the first class code to the final grade, everything happens in one place.`
 - Khung gồm cột trái (nhãn `What can you do?` rồi nhóm 5 radio) và cột phải (tiêu đề, mô tả, **ô video**). Mặc định chọn mục đầu.
 
@@ -161,7 +241,7 @@ Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel,
 
 - Ô video: `MediaSlot` (`<video muted loop playsInline>`), tự phát khi vào khung nhìn và dừng khi ra ngoài; có `poster`. Thiếu file thì hiện khung 16:10 nét đứt ghi `Video: <tên>`. Đổi mục thì cross-fade.
 
-**FE-WEL-03 — Hai panel** (`id="benefits"`)
+**FE-WEL-03 — Hai panel** (`id="benefits"` và `id="capabilities"`, giữa hai panel có Statement 2)
 - *Panel trên:* tiêu đề `Key benefits for teachers and students`; **khung cam vẽ quanh cụm `Key benefits`** khi cuộn tới. Ba mục đánh số:
   1. `Set up a class in seconds` — `Create a class and share a 6-character code. Students join instantly, with no approval step.`
   2. `Learn and submit in one flow` — `Read materials, take timed quizzes and hand in assignments without leaving the class.`
@@ -177,7 +257,10 @@ Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel,
 | Collect and grade assignments | Students upload a PDF or DOCX. Teachers grade from 0 to 10 with feedback after the deadline. |
 | Track learning progress | Per-quiz and per-assignment status, completion counts, plus average, highest and lowest scores. |
 
-**FE-WEL-04 — Use cases** (`id="use-cases"`)
+**FE-WEL-04 — Use cases** (*Bị thay thế*)
+
+> Khối này và neo `#use-cases` đã bỏ. 5 tình huống trong bảng dưới được dùng lại làm 5 bước của Figure showcase (`FE-WEL-11`). Nội dung dưới giữ để truy vết.
+
 - Tiêu đề `Built for classrooms of every kind`; mô tả `Use LearnClass for weekly lessons, quick checks, homework and exam review.` Cột trái 5 tab (mỗi tab có slot icon + tên), cột phải khung nội dung: một câu, 3 gạch đầu dòng chấm cam, và **ô minh họa** 16:10. Chọn tab thì cross-fade. Cuối khối: `Not sure LearnClass fits your class?` + liên kết cam **Get started** tới `/register`.
 
 | Tab | Câu mở đầu | 3 ý |
@@ -203,16 +286,16 @@ Thứ tự khối: Navbar, Hero, Testimonials, Feature switcher, Benefits panel,
 | Do I need an email to sign up? | No. You only need a username, password, display name and a role. |
 
 **FE-WEL-06 — Footer và ráp trang**
-- Footer: logo + `LearnClass` + một câu mô tả; cột **Product** (Features, Use cases, FAQ), cột **Account** (Sign in, Register); dòng `© 2026 LearnClass`.
+- Footer: logo + `LearnClass` + một câu mô tả; cột **Product** (Features, Tutorials, FAQ), cột **Account** (Sign in, Register); dòng `© 2026 LearnClass`.
 - Ráp `WelcomePage`: có `useDocumentTitle('LearnClass')`, các `id` neo, cuộn mượt có `scroll-margin-top` bù chiều cao navbar.
 
-### 6.2. Màn hình prototype còn lại
+### 6.2. Các màn hình còn lại
 
 Hành vi theo Spec; ảnh mockup chỉ tham chiếu bố cục ([docs/mockups/README.md](mockups/README.md)). Chữ hiển thị là tiếng Anh theo `FE-D-02`.
 
 | Nhóm | Plan | Spec | Mockup |
 |---|---|---|---|
-| Đăng nhập, đăng ký, demo, hồ sơ, đổi mật khẩu | `FE-AUTH-01` | AU-01..06, §5.1, §9.1 nhóm 1-2 | không có |
+| Đăng nhập, đăng ký, hồ sơ, đổi mật khẩu | `FE-AUTH-01` | AU-01..06, §5.1, §9.1 nhóm 1-2 | không có |
 | Danh sách lớp, khung lớp, thành viên, rời/xóa lớp | `FE-CLS-01` | CL-01..06, §9.1 nhóm 3-4 | `01-class-list.png` |
 | Tài liệu | `FE-DOC-01` | DOC-01..05, §9.1 nhóm 5 | `02-documents.png` |
 | Quiz của Teacher | `FE-QZ-01` | QZ-01..03, QZ-11, §9.1 nhóm 6 | không có |
@@ -244,7 +327,9 @@ Hành vi theo Spec; ảnh mockup chỉ tham chiếu bố cục ([docs/mockups/RE
 | Thẻ thống kê | `To complete`, `Completed`, `Not completed`, `Average`, `Highest`, `Lowest`; với Assignment thêm `Graded: X / Submitted: Y` |
 | Chưa có điểm | `—` |
 
-### 6.5. Dữ liệu seed tối thiểu
+### 6.5. Dữ liệu seed tối thiểu (lịch sử, hết hiệu lực)
+
+Mô tả dữ liệu mock của prototype. Dữ liệu demo hiện nay tạo theo [demo-seed.md](handover/demo-seed.md).
 
 Seed phải làm **mọi trạng thái bấm ra được**, không sao chép tên, điểm, ngày từ ảnh mockup (Spec §1.4):
 - 1 Teacher, 3 Student (đặt tên `*_demo`; mật khẩu thỏa §5.1, ghi trong `ui-index.md`).
@@ -258,10 +343,10 @@ Mục tiêu: các màn hình có ảnh trong [docs/mockups/](mockups/README.md) 
 | Thành phần trong ảnh | Xử lý trong LearnClass |
 |---|---|
 | Màu tím (nút, mục đang chọn, tab, viền) | Thay bằng token hiện có: nền chọn `--color-accent-tint`, thanh nhấn `--color-accent`, chữ `--color-text`. Không dùng màu tím, không đổi giá trị token. |
-| Sidebar trái: Trang chủ, Lớp học, Tài liệu, Quiz, Bài tập, Kết quả, Hồ sơ, Đăng xuất | Sidebar 240px: **Classes** (trang chủ, theo `U-18`); khi đang ở trong một lớp thì thêm nhóm theo lớp (Documents, Quizzes, Assignments; Teacher thêm Members, Progress); cuối sidebar **Profile** và **Log out**. Không có trang "Kết quả" hay "Trang chủ" riêng. |
-| Biểu tượng chuông | Bỏ (Spec không có thông báo). |
-| Ảnh đại diện + tên + mũi tên | Vòng tròn CSS chứa chữ cái đầu + tên hiển thị + chữ vai trò (`Teacher`/`Student`), bấm tới `/profile`. Không có ảnh, không có dropdown. |
-| Tab "Bảng tin" | Bỏ. Tab theo Spec: Documents, Quizzes, Assignments, Members / Progress (chỉ Teacher). |
+| Sidebar trái: Trang chủ, Lớp học, Tài liệu, Quiz, Bài tập, Kết quả, Hồ sơ, Đăng xuất | Sidebar 240px gồm 7 mục: **Home, Notifications, Classes, Documents, Quizzes, Assignments, Results**. Hồ sơ và đăng xuất nằm trong menu tài khoản ở topbar. Điều hướng trong lớp chỉ bằng thanh tab (STAB §3, `PB-D-02`). |
+| Biểu tượng chuông | Mục **Notifications** ở sidebar, mở trang thông báo thật (STAB §6, Phần B §6). |
+| Ảnh đại diện + tên + mũi tên | Vòng tròn CSS chứa chữ cái đầu + tên hiển thị + chữ vai trò (`Teacher`/`Student`), bấm mở menu tài khoản: View profile, Switch account, Sign out. Không có ảnh. |
+| Tab "Bảng tin" | Tab **Stream** chỉ đọc (`FE-D-11`, STAB §5), sau đó là Documents, Quizzes, Assignments; Teacher thêm Members, Progress. |
 | Mọi icon (sidebar, tệp, lịch, đồng hồ, dấu tick, quay lại, ba chấm) | Ô ảnh theo [ui-assets.md](ui-assets.md) (`FE-D-05`). |
 | Chữ tiếng Việt | Tiếng Anh (`FE-D-02`). |
 | Tên, điểm, ngày, số học sinh trong ảnh | Chỉ minh họa, không chép cứng (Spec §1.4). |
@@ -272,7 +357,7 @@ Mục tiêu: các màn hình có ảnh trong [docs/mockups/](mockups/README.md) 
 
 Thành phần dùng chung bắt buộc tạo ở `FE-VIS-01` và tái dùng ở các case sau: `Layout` (sidebar + topbar), `PageHeader` (nút quay lại + tiêu đề + vùng hành động), `TabStrip` (gạch chân accent), `FileChip` (ô loại file + tên), `StatusBadge` (chữ + màu theo token trạng thái), bộ lớp CSS thẻ, hàng danh sách, bảng, form nhãn ngang trong `src/styles/app.css`.
 
-Responsive: từ 1024px trở lên có sidebar; dưới 1024px sidebar thành thanh điều hướng ngang cuộn được ngay dưới topbar; ở 768px không có thanh cuộn ngang của trang.
+Responsive: từ 1024px có sidebar cố định; từ 768px đến 1023px sidebar thành thanh điều hướng ngang cuộn được trong chính nó; dưới 768px sidebar thành ngăn kéo mở bằng nút `Menu`. Từ 768px trang không có thanh cuộn ngang (§4.6).
 
 | Case | Màn hình (ảnh tham chiếu) |
 |---|---|
@@ -284,9 +369,9 @@ Responsive: từ 1024px trở lên có sidebar; dưới 1024px sidebar thành th
 ## 7. Định nghĩa hoàn thành (DoD)
 
 Một step chỉ được đánh dấu đạt khi có kết quả thực tế:
-1. `npm run build` trong `frontend/` thành công, không lỗi mới.
+1. `npm run test:all` và `npm run build` trong `frontend/` thành công, không lỗi mới.
 2. Chạy các `TC-FE-*` áp dụng trong [docs/tests/ui/](tests/ui/README.md) và ghi kết quả thật.
-3. `grep` không thấy: icon/emoji/glyph, chuỗi tiếng Việt trong `src/` (ngoài comment), `localStorage` ngoài phiên đăng nhập, `import` từ `src/mock` ngoài `src/services`.
+3. `grep` không thấy: icon/emoji/glyph, chuỗi tiếng Việt trong `src/` (ngoài comment), `localStorage` ngoài phiên đăng nhập, `import` từ `src/mock` ngoài trang DEV `DemoStatesPage`. Phần lớn quy tắc này được `test/sourceRules.test.js` kiểm tự động.
 4. Kiểm ở **1280px và 768px**; animation tắt đúng khi bật `prefers-reduced-motion`.
 5. Cập nhật [ui-index.md](ui-index.md) và ghi evidence (§8).
 Case chỉ hoàn tất khi mọi step đạt và các TC của case đạt.

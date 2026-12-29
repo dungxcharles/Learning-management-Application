@@ -18,12 +18,14 @@
 | 4 | `RMK v1.0` (29/12/2026) | [docs/remark-desktop/spec.md](docs/remark-desktop/spec.md) | Hoàn thiện Desktop, breadcrumb, sửa `FUNC-01`; tạm hoãn nhóm Mobile/Tablet (`RMK-D-04`) |
 | 5 | Tham gia lại lớp `25f555f` (29/12/2026) | [docs/api.md](docs/api.md#response-post-classesjoin) | Nhập lại mã của lớp đã tham gia: báo rõ và mở lớp |
 | 6 | Khắc phục audit `SUP-01..23` (29/12/2026) | [evidence](evidence/supervisor-audit-remediation.md) | `alreadyJoined`; mã lỗi `406`, `415`, `500 STORAGE_ERROR`, `503` (`405` có từ `MIN-02`); mật khẩu không quá 72 byte UTF-8 |
+| 7 | Khắc phục `KT-001..026` (29/12/2026) | [evidence](evidence/kt-remediation.md) | Kiểm chặt kiểu JSON, ký tự NUL và năm của Deadline; một Backend cho mỗi database (§10.1); Welcome v2, linh vật và hiệu ứng con trỏ là yêu cầu chính thức (§9.6) |
 
 Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, được giữ nguyên để truy vết:
 
 - **§1.4** (không có thông báo hoặc quả chuông): đã có trang Notifications theo `STAB v1.1` và `PART-B v1.0`. AI, bảng tin thảo luận và dashboard học sinh độc lập vẫn ngoài phạm vi.
 - **§3.3** (không xem trước file, không giao diện dưới `768px`): đã có xem trước `.txt`, `.pdf` và giao diện `390×844`; phần Mobile/Tablet còn lỗi đã biết (`AC-PB-G02` Đạt có ngoại lệ). Các mục khác của §3.3 vẫn ngoài phạm vi.
-- **§9.1** (9 nhóm màn hình, 4 tab lớp): đã thêm Home, Notifications, Documents, Quizzes, Assignments, Results toàn cục và tab Stream.
+- **§9.1** (9 nhóm màn hình, 4 tab lớp): đã thêm Home, Notifications, Documents, Quizzes, Assignments, Results toàn cục và tab Stream. Trang Welcome hiện theo bản v2, thứ tự khối ở `docs/ui-spec.md` §6.1.
+- **§9.6, §14** (`FE-D-01` dữ liệu mock, `FE-D-07` nút Demo): hết hiệu lực; giao diện gọi API thật.
 
 ---
 
@@ -114,7 +116,7 @@ Giáo viên cần một không gian tập trung để quản lý thành viên l�
 
 MVP được nghiệm thu khi:
 
-1. Teacher và Student hoàn thành trôi chảy kịch bản nghiệm thu tổng thể tại mục 12.8.  
+1. Teacher và Student hoàn thành trôi chảy kịch bản nghiệm thu tổng thể tại mục 12.7.
 2. Phân quyền đúng theo vai trò, quyền sở hữu lớp và tư cách thành viên ở cả tầng giao diện lẫn API/File.  
 3. Quiz chấm điểm tự động chính xác, bảo toàn thứ tự câu hỏi và lựa chọn khi bật trộn đề, xử lý đúng khi hết giờ.  
 4. Assignment lưu đúng file hiện hành, bảo toàn file cũ nếu tải lên lỗi, lưu đúng điểm và nhận xét.  
@@ -443,16 +445,19 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 * Hỗ trợ các trình duyệt hiện đại: Google Chrome, Microsoft Edge, Mozilla Firefox (2 phiên bản mới nhất).  
 * Mọi trường nhập liệu trong form phải có nhãn `<label>` rõ ràng; các trạng thái bài làm (`Submitted`, `Missing`, `Graded`, `Expired`) phải hiển thị bằng cả **chữ (Text Badge)** kết hợp màu sắc, không chỉ dùng mỗi màu sắc đơn thuần.
 
-### **9.6. Prototype giao diện (Chốt FE-D-01 đến FE-D-09)**
+### **9.6. Quyết định giao diện (`FE-D`)**
 
-* **Mock data (`FE-D-01`):** Giai đoạn prototype giao diện chạy hoàn toàn bằng dữ liệu mock thông qua `src/services`, không gọi HTTP thật. Mock phải thực thi các quy tắc nghiệp vụ trong tài liệu này (ví dụ `409` khi xóa lớp còn dữ liệu).  
+Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm ở [docs/ui-spec.md §2](docs/ui-spec.md#2-quyết-định-chốt). Mục này chỉ nêu các điểm chính.
+
+* **Mock data (`FE-D-01`) — hết hiệu lực từ Sprint 1–3:** mọi trang đã gọi Backend thật nên không còn lớp mock. Nội dung gốc giữ để truy vết: Giai đoạn prototype giao diện chạy hoàn toàn bằng dữ liệu mock thông qua `src/services`, không gọi HTTP thật. Mock phải thực thi các quy tắc nghiệp vụ trong tài liệu này (ví dụ `409` khi xóa lớp còn dữ liệu).
 * **Ngôn ngữ (`FE-D-02`):** Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ. Các câu cố định tiếng Việt ở mục 9.3 và 9.4 hiển thị bằng bản tiếng Anh tại `docs/ui-spec.md` §6.4. Tài liệu `.md` của dự án giữ tiếng Việt.  
 * **Nội dung Welcome (`FE-D-04`):** Chỉ nêu tính năng có thật. Không nhắc AI, email, thanh toán, ứng dụng di động, tích hợp LMS ngoài, tuân thủ GDPR hay mã hóa; không có logo khách hàng, quyền riêng tư, bảng giá, liên hệ (theo mục 3.3).  
 * **Không icon (`FE-D-05`):** Không dùng thư viện icon, emoji hay ký tự biểu tượng. Mọi vị trí cần icon dùng ô ảnh (`AssetImage`) trỏ tới đường dẫn cố định để nhóm bổ sung ảnh sau; danh sách tại `docs/ui-assets.md`. Hình trang trí của animation (nét gạch chân, khung vẽ bằng SVG) và spinner CSS thuần không tính là icon.  
 * **Công nghệ và chuyển động (`FE-D-06`):** Không thêm dependency vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`; tôn trọng `prefers-reduced-motion`.  
-* **Truy cập demo (`FE-D-07`):** Màn hình Đăng nhập có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò khi review prototype.
+* **Truy cập demo (`FE-D-07`) — hết hiệu lực:** đăng nhập dùng tài khoản thật nên đã gỡ nút demo khỏi `/login` (`SUP-17`). Nội dung gốc: Màn hình Đăng nhập có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò khi review prototype.
 * **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.  
 * **Bám mockup, giữ bảng màu (`FE-D-09`):** Các màn hình có ảnh trong `docs/mockups/` bám theo bố cục của ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css`; không dùng màu tím của ảnh. Mockup chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec thì theo Spec (bảng đối chiếu ở `docs/ui-spec.md` §6.7).  
+* **Welcome v2 (`FE-D-26` đến `FE-D-35`), hiệu ứng con trỏ (`FE-D-22`) và linh vật (`FE-D-25`, `FE-D-36`):** là yêu cầu chính thức từ 29/12/2026. Linh vật không được che nút: trong ứng dụng nó chỉ hiện khi nằm trong sidebar. Cả ba tôn trọng `prefers-reduced-motion`. Đặc tả: `docs/ui-spec.md` §4.7, §4.8, §6.1.
 
 ---
 
@@ -472,6 +477,8 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 | **NFR-08** | E, Must | Điểm số, trạng thái và các chỉ số thống kê phải nhất quán tuyệt đối; phân biệt rõ chưa có điểm (`"—"`) và điểm `0`. | Đối chiếu số liệu giữa màn hình chi tiết bài nộp và màn hình Tiến độ sau khi chấm điểm `0` và điểm `8`. |
 | **NFR-09** | E, Must | Giao diện tách biệt rõ luồng Teacher/Student; thông báo lỗi cụ thể; có hộp thoại xác nhận trước khi xóa/nộp bài. | Kiểm thử giao diện (UI QA) theo danh sách kiểm tra từng màn hình. |
 | **NFR-10** | A, Must | **Hiệu năng cơ bản (Chốt U-16):** Hệ thống đáp ứng tối thiểu 50 người dùng thao tác đồng thời (quy mô 1–2 lớp học làm bài cùng lúc); thời gian phản hồi API thông thường $< 1.5\text{ giây}$ và tải file 10MB $< 5\text{ giây}$ trong mạng nội bộ/tiêu chuẩn. | Kiểm thử tải cơ bản và đo thời gian phản hồi trên công cụ Developer Tools (Network). |
+
+**Giới hạn triển khai (chốt 29/12/2026, `KT-014`): chỉ chạy một tiến trình Backend cho mỗi database.** Hệ thống theo dõi các yêu cầu lưu/nộp Quiz và nộp file đang xử lý trong bộ nhớ của một JVM (`QuizAttemptInFlightTracker`, `SubmissionProcessingRegistry`). Nếu chạy từ hai Backend trên cùng database, tiến trình này không thấy yêu cầu của tiến trình kia, nên một bài đến đúng hạn có thể bị tự thu, bị mở kết quả hoặc cho chấm sớm (trái `QZ-07`, `QZ-10`, `AS-07`). Muốn chạy nhiều Backend phải chuyển trạng thái này sang nơi dùng chung trước.
 
 ### **10.2. Chuẩn giao tiếp API (Standard API Contract)**
 
@@ -645,7 +652,7 @@ Toàn bộ các tiêu chí dưới đây là điều kiện bắt buộc (**Must
 
 ## **14. Bảng truy vết các quyết định nghiệp vụ & kỹ thuật đã chốt**
 
-Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-21`) và 8 đề xuất (`P-01` đến `P-08`) ở phiên bản trước đã được giải quyết dứt điểm trong tài liệu này. Bổ sung ngày 14/11/2026: các quyết định giao diện `FE-D-01` đến `FE-D-09` do người phụ trách UI/UX chốt.
+Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-21`) và 8 đề xuất (`P-01` đến `P-08`) ở phiên bản trước đã được giải quyết dứt điểm trong tài liệu này. Bổ sung ngày 14/11/2026: các quyết định giao diện `FE-D-01` đến `FE-D-09` do người phụ trách UI/UX chốt. Từ 29/12/2026, bảng đầy đủ của mọi mã `FE-D` nằm ở [docs/ui-spec.md §2](docs/ui-spec.md#2-quyết-định-chốt).
 
 | Mã cũ | Vấn đề trước đây | Quyết định đã chốt trong bản Baseline v2.0 | Mục tham chiếu |
 | :--- | :--- | :--- | :--- |
@@ -667,15 +674,16 @@ Bảng dưới đây tổng hợp toàn bộ 21 điểm mở (`U-01` đến `U-2
 | **U-16 / U-17** | Hiệu năng và dọn dẹp file vật lý | Đáp ứng 50 người dùng đồng thời; phản hồi API $< 1.5\text{s}$; xóa ngay file vật lý cũ trên ổ đĩa khi xóa bản ghi hoặc thay file mới thành công. | `5.3`, `8.4`, `NFR-10` |
 | **U-18 / P-08** | Tên sản phẩm, điều hướng & Hình tiến độ | Chốt tên **LearnClass**; điều hướng theo ngữ cảnh từng lớp; màn hình Tiến độ chọn từng bài Quiz/Assignment cụ thể (bỏ biểu đồ tổng hợp học sinh trên mockup). | `1.4`, `9.1`, `LP-01` |
 | **U-19** | Mục đích sử dụng Docker | Dùng `docker-compose.yml` để dựng nhanh Database PostgreSQL đồng bộ trên máy local của các thành viên trong nhóm. | `13.2` |
-| **FE-D-01** | Prototype giao diện không có backend | Giai đoạn prototype chạy bằng dữ liệu mock qua `src/services`, không gọi HTTP thật; mock thực thi các quy tắc nghiệp vụ của tài liệu này. | `9.6`, `docs/ui-spec.md` §4.1 |
+| **FE-D-01** | Prototype giao diện không có backend | **Hết hiệu lực** sau khi nối Backend thật (Sprint 1–3). Bản gốc: Giai đoạn prototype chạy bằng dữ liệu mock qua `src/services`, không gọi HTTP thật; mock thực thi các quy tắc nghiệp vụ của tài liệu này. | `9.6`, `docs/ui-spec.md` §4.1 |
 | **FE-D-02** | Ngôn ngữ giao diện | Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ; các câu cố định ở `9.3`, `9.4` dùng bản tiếng Anh. Tài liệu `.md` giữ tiếng Việt. | `9.3`, `9.4`, `9.6`, `docs/ui-spec.md` §6.4 |
 | **FE-D-03** | Trang giới thiệu cho người dùng chưa đăng nhập | Thêm trang Welcome tại `/` (nhóm màn hình 0, public). Sau đăng nhập trang chủ vẫn là Danh sách lớp học. | `9.1`, `U-18` |
 | **FE-D-04** | Nội dung trang Welcome | Chỉ nêu tính năng có thật; không AI, email, thanh toán, app mobile, tích hợp LMS ngoài, GDPR/mã hóa; không logo khách hàng, quyền riêng tư, bảng giá, liên hệ. | `3.3`, `9.6` |
 | **FE-D-05** | Icon và hình ảnh | Không dùng icon; dùng ô ảnh `AssetImage` trỏ tới đường dẫn cố định để bổ sung ảnh sau. | `9.6`, `docs/ui-assets.md` |
 | **FE-D-06** | Dependency và animation | Không thêm dependency frontend; animation bằng CSS và `IntersectionObserver`, tôn trọng `prefers-reduced-motion`. | `9.6`, `docs/ui-spec.md` §4.5 |
-| **FE-D-07** | Cách review prototype | Màn hình Đăng nhập có nút Demo as Teacher / Demo as Student. | `9.6` |
+| **FE-D-07** | Cách review prototype | **Hết hiệu lực**, đã gỡ khỏi `/login` (`SUP-17`). Bản gốc: Màn hình Đăng nhập có nút Demo as Teacher / Demo as Student. | `9.6` |
 | **FE-D-08** | Lời chứng thực trên Welcome | Có khối Trusted by teachers and students gồm 24 nhân vật hư cấu (nội dung mẫu, tên không dấu, không nêu trường/doanh nghiệp có thật), hai hàng trôi ngược chiều rất chậm. Thay bằng nội dung thật hoặc gỡ khối trước khi công khai. | `9.1`, `9.6`, `docs/ui-spec.md` §6.1 |
 | **FE-D-09** | Bám mockup nhưng giữ bảng màu | Màn hình có ảnh trong `docs/mockups/` bám bố cục ảnh; giữ nguyên bảng màu hiện tại (không dùng màu tím); chỗ ảnh mâu thuẫn Spec thì theo Spec. | `9.6`, `docs/ui-spec.md` §6.7 |
+| **FE-D-10 .. FE-D-36** | Các quyết định giao diện sau 14/11/2026 | Xem bảng đầy đủ: mã nào hiệu lực, bị thay thế hoặc không áp dụng. | `docs/ui-spec.md` §2 |
 
 ---
 

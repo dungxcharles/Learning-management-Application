@@ -1,0 +1,29 @@
+== mã cũ 957cd10, test mới: mascotAndWelcome classFormErrors
+✖ failing tests:
+ℹ fail 2
+ℹ pass 4
+ℹ tests 6
+✖ PM-07: Create Class and Edit Class check the name with the same rule before any request (2.304093ms)
+✖ test/mascotAndWelcome.test.js (41.333306ms)
+== mã cũ 5bce99e, test mới: sourceRules
+✖ failing tests:
+ℹ fail 7
+ℹ pass 0
+ℹ tests 7
+✖ KT-004: a table row that opens something on click also contains a real button (2.764581ms)
+✖ KT-005: dates are formatted only by utils/dateTime.js (5.505648ms)
+✖ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left (0.939733ms)
+✖ KT-011: the Edit Class dialog is filled from the current class every time it opens (0.228982ms)
+✖ KT-017: the progress cards follow the width of their container, not of the window (1.212288ms)
+✖ KT-025: colours are written only in tokens.css (ui-spec §4.4) (13.710992ms)
+✖ KT-025: fonts are served by the app itself, with their licences (0.716462ms)
+== mã cũ f3465d4, test mới: sourceRules
+✖ failing tests:
+ℹ fail 5
+ℹ pass 2
+ℹ tests 7
+✖ KT-005: dates are formatted only by utils/dateTime.js (5.666519ms)
+✖ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left (0.898703ms)
+✖ KT-017: the progress cards follow the width of their container, not of the window (1.401914ms)
+✖ KT-025: colours are written only in tokens.css (ui-spec §4.4) (13.187634ms)
+✖ KT-025: fonts are served by the app itself, with their licences (0.556102ms)

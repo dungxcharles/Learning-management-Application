@@ -95,7 +95,7 @@ test('LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats direct
   assert.deepEqual([progress.average, progress.highest, progress.lowest], ['0', '0', '0'])
 })
 
-test('TC-LP-04-01 formats server stats [0, 8] -> 4.00 / 8.00 / 0.00, regrade, and unscored null -> dash', () => {
+test('TC-LP-04-01 formats server stats [0, 8] -> 4 / 8 / 0, regrade, and unscored null -> dash', () => {
   const scored = buildAssignmentProgress({
     item,
     serverTime,

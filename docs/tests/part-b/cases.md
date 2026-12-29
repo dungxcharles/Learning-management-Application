@@ -2,7 +2,7 @@
 
 [Mục lục & Ma trận AC](README.md) · [Spec nguồn](../../part-b/spec.md) · [Plan](../../../plans/part-b/README.md) · [Kiến trúc Code Test](test-architecture.md) · [Kết quả hiện hành](results.md)
 
-**18 TC bên dưới là kịch bản kiểm thử sản phẩm của Phần B** (Wave 1 sử dụng 5 TC gốc `TC-LP-02-01`, `TC-LP-03-01/02`, `TC-LP-04-01/02` và `TC-FE-PRG-01-01..03`). Toàn bộ đang ở trạng thái **Chưa chạy** tại [results.md](results.md).
+**18 TC bên dưới là kịch bản kiểm thử sản phẩm của Phần B** (Wave 1 sử dụng 5 TC gốc `TC-LP-02-01`, `TC-LP-03-01/02`, `TC-LP-04-01/02` và `TC-FE-PRG-01-01..03`). File này chỉ giữ kịch bản và kết quả mong đợi. Kết quả thực tế của từng TC, GATE và AC ghi ở [results.md](results.md), gồm ngoại lệ của `GATE-PB-06-04` và `AC-PB-G02`.
 
 ## 1. Điều hướng 7 mục và Ba trang toàn cục (`PB-01`)
 

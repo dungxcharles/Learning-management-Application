@@ -1,0 +1,265 @@
+npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+== TZ UTC
+ℹ tests 226
+ℹ pass 226
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+== TZ Asia-Ho_Chi_Minh
+ℹ tests 226
+ℹ pass 226
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+== TZ America-Los_Angeles
+ℹ tests 226
+ℹ pass 226
+ℹ fail 0
+ℹ skipped 0
+ℹ todo 0
+== danh sách test (UTC)
+✔ getGradingLockReason unlocks immediately after deadline with submissionId and fileVersion (no download required)
+✔ getGradingLockReason still locks for onTimeProcessing, missing submission/fileVersion, and before deadline
+✔ updateGradingFormField pins fileVersion on first edit so 5-second polling cannot silently overwrite it
+✔ resolveSubmissionFileVersion prefers downloaded version when teacher downloaded before editing
+✔ SUP-19: hasUnsavedGrading reports only real differences from the saved grade
+✔ LP-02/03/04 reads Assignment statuses, PROCESSING, and server stats directly without JS recomputation
+✔ TC-LP-04-01 formats server stats [0, 8] -> 4 / 8 / 0, regrade, and unscored null -> dash
+✔ TC-LP-03-02 reflects server completion counts before and after in-flight PROCESSING commits
+✔ progress timestamps stay in GMT+7 across device timezones and year boundaries
+✔ AUD-04: resolveInitialProgressSelection & buildProgressSearchParams deep-link Quiz/Assignment and fall back cleanly
+✔ Save & Publish creates draft once, transitions to edit on Publish failure, and retries via saveDraft without duplicating
+✔ Save & Publish coordinator blocks concurrent double-submit clicks
+✔ resolveAssignmentDeadline preserves UTC microseconds when unchanged and rejects incomplete date/time
+✔ Assignment GMT+7 deadline conversion is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles
+✔ invalid login rejects to the form without clearing session or navigating
+✔ a successful retry replaces cached credentials with the returned user
+✔ a private API 401 clears session and redirects even for AUTH_INVALID
+✔ an unexpected login 401 is not mistaken for a credential validation error
+✔ a forbidden response preserves the session and exposes its status
+✔ a login server failure is propagated without silently logging out
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage
+✔ logout clears private drafts after invalidating the server session
+✔ a failed logout still clears private cache before another account can sign in
+✔ PB-06.02 (G06): switchAccount invokes AU-03 logout, wipes previous session/drafts, and leaves zero parallel JWTs
+✔ GK-06: resolvePostLoginRedirect preserves query string on deep links and rejects unsafe targets
+✔ QA-05: an expired session on welcome page "/" clears cache and notifies subscribers without navigating
+✔ SUP-23: a 503 keeps the JWT, cached user and quiz drafts, and does not navigate
+✔ SUP-10: a late 401 for an old token does not end the newer session
+✔ SUP-10: an expired session goes to login and returns to the same page and query
+✔ SUP-10: login return rejects targets outside the app
+✔ SUP-10: an expired session is cleared on a public page without leaving that page
+✔ SUP-10: initSession returns the cached user at once and rechecks it in the background
+✔ SUP-10: a background recheck that fails with 503 keeps the session, and a stale reply is ignored
+✔ getTabLabel maps known class tabs and falls back to Stream
+✔ buildClassBreadcrumbTrail builds two-level trail for class tabs
+✔ buildClassBreadcrumbTrail builds four-level trail for sub-views
+✔ buildClassBreadcrumbTrail handles null, empty, and very long class names safely
+✔ PM-03: a class name of only spaces is refused with a message
+✔ PM-03: the trimmed class name must have 3 to 150 characters
+✔ PM-04: only a request without any HTTP response counts as lost
+✔ PM-04: the message says the class may exist and asks to check the list
+✔ PM-07: Create Class and Edit Class check the name with the same rule before any request
+✔ partitionClasses separates Active and Hidden classes while preserving order
+✔ applyClassVisibilityChange toggles Hide and Unhide immutably and getVisibleClasses follows selected view
+✔ switching accounts resets visibility state and rejects stale responses from previous session
+✔ formatDescriptionPreview collapses blank descriptions and normalizes whitespace safely
+✔ mapClassActionError maps 409 CLASS_NOT_EMPTY and MEMBER_HAS_ACTIVITY to 100% English
+✔ mapClassActionError maps 400, 403, 404, network, and unknown errors without leaking Vietnamese text
+✔ AUD-03: mapClassActionError maps JOIN_CLASS, CREATE_CLASS, LOAD_CLASSES, HIDE_CLASS, and UNHIDE_CLASS to 100% English
+✔ resolveJoinClassOutcome handles new class, already-joined active, already-joined hidden, and missing id safely
+✔ SUP-09: resolveJoinClassOutcome trusts the server flag over a stale class list
+✔ QA-10: resolveJoinClassOutcome prefers server hidden flag over empty or stale client class list
+✔ KT-010: reports success only after writeText has finished
+✔ KT-010: a denied, throwing or missing clipboard is a failure, never an exception
+✔ stripFileExtension strips only the final extension and preserves multi-dot names
+✔ autofill populates empty title and updates on file swap before manual edit
+✔ autofill never overwrites a manually edited or existing non-empty title
+✔ DocumentPreviewModal, documentService, and strings contain zero fabricated Sample Content
+✔ invalid extension clears a previously selected file
+✔ oversized selection clears a previously selected file
+✔ empty selection is rejected (Spec 5.3: no 0-byte file)
+✔ valid selection replaces the previous file and cancel keeps it
+✔ one-row menu can extend below the table while remaining inside the viewport
+✔ bottom-edge trigger opens the menu above itself
+✔ top-edge trigger opens below itself
+✔ menus stay within all viewport edges at narrow and desktop sizes
+✔ oversized overlays receive viewport limits and can scroll within those limits
+✔ PB-06.03 (G11): getDocumentPreviewKind classifies TXT, PDF, DOCX from fileType or filename
+✔ PB-06.03 (G11): mapDocumentPreviewError returns pure English messages for 403/404/network without Vietnamese leakage
+✔ PB-06.03 (G11): createBlobUrlManager revokes previous URL on replace and on close/unmount (zero leak)
+✔ PB-06.03 (G11): batch upload validates files independently and uploads valid files strictly sequentially without aborting on invalid file
+✔ PB-06.03 (G11): server error on one valid file does not prevent uploading remaining valid files
+✔ PB-06.03 (G11): DocumentPreviewModal has zero dangerouslySetInnerHTML, zero Sample Content, and revokes ObjectURLs
+✔ KT-003: only a request without any HTTP response is unconfirmed
+✔ KT-003: HTTP failures map to the field or status that caused them
+✔ KT-003: a batch marks the file whose response was lost, sends it once, and keeps going
+✔ formatCount handles 0, 1, and plural counts for questions and attempts
+✔ formatCount handles custom plural and invalid inputs safely
+✔ PB-06.01 (G07): Student status filter classifies Quizzes and Assignments strictly using serverTime (independent of client Date.now)
+✔ PB-06.01 (G07): Teacher status filter separates Upcoming, Ready to grade (assignments only), Draft, and Past due
+✔ PB-06.01 (G07): buildGlobalFilterParams preserves both classId and status for F5 reload
+✔ PB-06.01 (G07): collectReadyToGradeProgress queries only past-due published assignments with concurrency <= 4, partial retry, and abort support
+✔ FE-MO-03: getSectionFromPathname hides mascot on auth and quiz-taking routes
+✔ FE-MO-03: pickEffect avoids immediate repeats when pool has multiple items and getEffectMeta resolves
+✔ Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, intro media, figures, mascot copy)
+✔ PM-06: app pages show the mascot only when it fits in the sidebar; Welcome is unchanged
+✔ PM-06: the script and the stylesheet use the same sidebar condition
+✔ KT-003: a modal cannot be dismissed while its request is running
+✔ KT-013: Tab wraps only at the edges and lets the browser move focus in between
+✔ KT-013: Tab brings focus back when it is outside, on the dialog itself, or nothing is focusable
+✔ KT-013: focus is parked on the dialog while busy and then returns to the button that was used
+✔ NOTI-01/02/03: maps all five backend notification types with English labels and safe target routes
+✔ NOTI-03: distinguishes numeric 0 from null/undefined and preserves 0 -> 8 -> 0 as three separate items
+✔ NOTI-10 masking: UNAVAILABLE item forces generic title and strips className, target, and scores
+✔ Target route builder accepts valid enum/ids and rejects arbitrary URLs or invalid IDs
+✔ mergeNotificationPages preserves distinct IDs with identical title/timestamp and avoids duplicate IDs
+✔ applyMarkReadResult updates only target item and decrements unreadCount idempotently
+✔ malformed API payloads throw explicitly instead of turning into false Empty
+✔ NOTI-09: PATCH /read failure keeps read state unchanged and returns English retryable error without leaking Vietnamese
+✔ NOTI-10 (404): PATCH /read succeeds then GET /target 404 preserves read state, masks UNAVAILABLE, and maps English message
+✔ NOTI-10 (403): lost class access preserves saved read state, masks UNAVAILABLE, and returns pure English 403 message
+✔ NOTI-10 (200 & 500): valid target navigates safely; 5xx target failure keeps read state without falsely masking unavailable
+✔ NAV-04: stale session guard drops delayed markRead/resolveTarget responses when account changes mid-flight
+✔ NOTI-13: list network/500/503/malformed errors map to retryable English error and never turn into Empty
+✔ NOTI-11: valid Teacher 200 empty response normalizes cleanly as empty with zero unread
+✔ NOTI-13 & NAV-04: aborted or stale failures during account switch are ignored cleanly
+✔ PB-05 (AC-PB-NOTI-01): supports Teacher ASSIGNMENT_SUBMITTED and CLASS_MEMBER_JOINED with English copy, CLASS -> members route, and UNAVAILABLE masking
+✔ PB-05 (AC-PB-NOTI-02): normalizeNotificationReadAllResponse and applyMarkAllReadResult preserve prior readAt and zero unreadCount
+✔ PB-05 (AC-PB-NOTI-02): executeMarkAllReadFlow handles unreadCount=0 no-op, 500 error (pure English, state unchanged), stale guard, and success
+✔ global order: deadline first, null last, class ascending and resource descending
+✔ status and exact link preserve server state without client eligibility calculations
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results
+✔ zero classes performs zero resource calls; aborted work starts no more requests
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list
+✔ documentTarget builds safe deep-link and rejects malformed ids
+✔ compareOverviewDocuments sorts by microsecond createdAt desc, classId asc, id desc
+✔ collectOverviewDocuments enforces concurrency <= 4 and keeps errors distinct from empty classes
+✔ zero classes and aborted signal start zero requests; mid-flight abort rejects stale load
+✔ filterDocumentBatches filters by selected class and mergeDocumentBatches retries failed classes only
+✔ mismatched classId payload becomes an explicit class failure instead of empty or rewritten list
+✔ recent activity uses publishedAt ?? createdAt, STAB-09 tie-break, excludes DRAFT, never uses deadline, caps at 15
+✔ upcoming deadlines uses serverTime, sorts deadline ASC, caps at 6, and excludes submitted/graded for Student
+✔ collectHomeSources bounds concurrency to <= 4, retries only failed tasks, and respects AbortController
+✔ Home GMT+7 timestamps remain identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles
+✔ student results keep score 0 distinct from Awaiting grade, include submitTime, and build exact targets
+✔ teacher results read stats directly from LP-01..04 without client recalculation, preserve 0 vs em-dash, and cap concurrency <= 4
+✔ teacher results surface missing stats or progress failure and Retry calls only failed items
+✔ Results GMT+7 formatting is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles
+✔ production overview pages have zero imports of legacyOverviewService, legacyStreamService, or mock/db.js
+✔ SUP-21: new passwords are limited to 72 characters and 72 UTF-8 bytes
+✔ KT-012: temporary failures keep figures that are already on screen
+✔ KT-012: the first load has nothing to keep, so it shows the error
+✔ KT-012: 403 and 404 always clear the figures; 401 is left to the API interceptor
+✔ serializes updates on the same question so B waits for A and ends as final choice (TC-QZ-06-02)
+✔ failed older choice A never retries or overwrites newer choice B (TC-QZ-06-02)
+✔ coalesces rapid A -> B -> C on the same question so only A then C are sent
+✔ different questions save independently without blocking each other
+✔ cancel stops pending queued saves from firing after unmount or lock
+✔ QZ-06.04: never shows saved while another question has an unacknowledged error, then recovers on retryFailed
+✔ QZ-06.04: deriveAutosaveStatus enforces offline precedence over saved
+✔ QZ-06.04 regression: cancel() inside onError (ATTEMPT_TIME_EXPIRED) suppresses post-cancel onStateChange
+✔ QZ-06.04 regression: settling an in-flight request after cancel() (unmount) fires no callbacks
+✔ QZ-06.05: draft storage keys isolate data strictly by studentId, quizId, and attemptId
+✔ QZ-06.05: clearPendingAnswer only removes entry when confirmed optionId matches latest pending choice
+✔ QZ-06.05: reconcileRecoveredAnswers restores server answers and queues only valid unsaved local deltas
+✔ QZ-06.05: readAttemptDraft tolerates corrupt JSON gracefully
+✔ QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions
+✔ QZ-11: deadline lock trusts server time and includes the exact old deadline
+✔ PM-01: a deadline the API cannot store is reported as invalid instead of throwing
+✔ PM-01: a half-typed deadline is invalid, an empty one means no deadline
+✔ presets include 15, 30, 45, 60, 90 minutes and fill cleanly when unlocked
+✔ manual integer input 1..180 stays valid while out-of-range or decimal values are rejected
+✔ QZ-11 lock prevents preset mutations when quiz already has attempts
+✔ Quiz card deadline label includes explicit GMT+7 across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles
+✔ LP-01/03/04 displays server states, reads server stats directly, and keeps 0 distinct from null
+✔ LP-01 switches real Quiz selections, scopes class/id and excludes drafts from the selector
+✔ LP-02/03/04 routes Assignment progress through the unified endpoint, reads server stats, and propagates auth errors
+✔ QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and never unlocks from past client deadline
+✔ QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves a score of 0
+✔ Quiz cleanup (Spec §5.1): formatCompactScore trims trailing zeros and renders em-dash for nullish/invalid
+✔ QZ-10.05 & Spec §5.1: formatAttemptScoreCell displays em-dash for IN_PROGRESS and compact score for SUBMITTED (NFR-08)
+✔ Quiz cleanup (Spec §5.2): formatDateTimeGmt7 formats UTC ISO timestamps as GMT+7 DD/MM/YYYY HH:mm
+✔ Quiz cleanup: createRequestGuard drops stale async responses when switching quizzes or closing editor
+✔ QZ-10.05 regression: getOptionReviewNote uses Student answer for Teacher view and Your answer for Student view
+✔ SUP-16: a new question has no correct answer selected
+✔ SUP-16: a questions failure still returns the saved quiz, so a retry updates it
+✔ SUP-16: a details failure is thrown, and locked or empty questions are not sent
+✔ QA-08: skips saveQuestions without error when quiz becomes locked mid-edit and only metadata changed
+✔ QA-08: reports lockedDuringSave without superfluous saveQuestions when quiz locks mid-edit and questions changed
+✔ QZ-08.05: countUnansweredQuestions counts missing/null answers accurately against attempt questions
+✔ Quiz UX enhancement: buildQuestionNavItems follows shuffled presentation order, marks current/answered/unanswered, and never leaks correctness
+✔ Quiz UX enhancement: buildQuestionNavItems reflects recovered local draft merged with server savedAnswers
+✔ QZ-08.05: buildSubmitSnapshot captures current on-screen choices including unconfirmed autosave and explicit null blanks
+✔ QZ-08.05: executeManualSubmit cancels autosave queue and clears local draft on success
+✔ QZ-08.05: failed submit preserves unsaved local draft, keeps autosave queue alive, and allows recovery + retry
+✔ QZ-08.05: ATTEMPT_TIME_EXPIRED cancels autosave queue without clearing local draft
+✔ QZ-08.06: isLostResponseError classifies network/timeout/5xx as lost response and 4xx as deterministic
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit opens results and cleans draft/queue when server already SUBMITTED (TC-QZ-08-02)
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit resumes IN_PROGRESS with remaining time and preserves draft/queue (TC-QZ-08-03)
+✔ QZ-08.06 / QZ-07.05: reconcileAttemptStatusAfterSubmit enters EXPIRED collecting state without cancelling queue while attempt is still IN_PROGRESS at 00:00 (TC-QZ-08-03)
+✔ QZ-07.05 regression: terminal studentStatus EXPIRED cancels autosave queue
+✔ QZ-08.06: reconcileAttemptStatusAfterSubmit returns UNREACHABLE without losing draft/queue when still offline
+✔ QZ-08.06 regression: reconcileAttemptStatusAfterSubmit distinguishes deterministic 403/404 from UNREACHABLE
+✔ QZ-08.06 regression: lost-response flow stays locked until immediate reconciliation settles
+✔ PM-02: a submit that finished after the student left is reported without a false claim
+✔ QZ-07.01: computeRemainingSeconds uses Math.ceil so sub-second remaining time does NOT prematurely expire
+✔ QZ-07.01: formatCountdown handles null and multi-minute values cleanly
+✔ QZ-07.01 regression: reconcileAttemptStatusAfterSubmit does not mark EXPIRED when < 1s remains before Effective End Time
+✔ QZ-07.05: formatCountdown guards NaN and non-finite inputs safely
+✔ QZ-07.05: createAutoSubmitPoller polls through EXPIRED and UNREACHABLE until SUBMITTED, then stops
+✔ QZ-07.05: createAutoSubmitPoller stops immediately on deterministic 403/404 ERROR and on unmount stop()
+✔ QZ-07.05 regression: waiting-state polling preserves queued autosave draining during grace window and cancels only on terminal SUBMITTED
+✔ QZ-07.05 regression: autosave queue remains usable if attempt resumes IN_PROGRESS after expiry poll
+✔ KT-002: every score formatter gives the compact form of Spec §5.1
+✔ KT-002: a missing score is a dash, never null, NaN or an empty cell
+✔ KT-002: the grading box shows the compact score without creating an unsaved change
+✔ KT-002: polling keeps the exact text the teacher is typing
+✔ KT-002: sample scores of the Welcome figures use the compact form
+✔ KT-005: a timestamp with its timezone label does not depend on the device timezone
+✔ KT-025: colours are written only in tokens.css (ui-spec §4.4)
+✔ KT-025: fonts are served by the app itself, with their licences
+✔ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left
+✔ KT-005: dates are formatted only by utils/dateTime.js
+✔ KT-004: a table row that opens something on click also contains a real button
+✔ KT-011: the Edit Class dialog is filled from the current class every time it opens
+✔ KT-017: the progress cards follow the width of their container, not of the window
+✔ STREAM-01: real resources keep distinct kind identities and exact read-only targets
+✔ STREAM-01: owner Draft rows are not Stream posts; Student eligibility is not broadened
+✔ STREAM-02/04: Publish wins over Draft creation; legacy Created never uses Deadline
+✔ STREAM-04: equal timestamps use Document, Quiz, Assignment then descending resource ID
+✔ STREAM-02: a one-microsecond newer Assignment precedes an older Document
+✔ STREAM-01: fresh load requests exactly three sources; real empty is successful empty
+✔ STREAM-03: partial failure is explicit and Retry fetches only its failed source
+✔ STREAM-03: permission or missing-class errors discard the entire class result
+✔ STREAM-03: changing class cannot reuse successful sources from the previous class
+✔ STREAM-03: aborted delayed responses are rejected rather than becoming visible
+✔ STREAM-03: wrong-class payload is a failed source, never leaked or presented as a complete list
+✔ STREAM-04: malformed metadata or publication status is an error rather than false Empty
+✔ PM-05: a toast that covers nothing stays at the bottom
+✔ PM-05: a long toast is raised above every button in its column
+✔ PM-05: with no free place the toast keeps its default position
+✔ QA-11: confirmUnsavedLeave proceeds immediately when no unsaved guard is registered
+✔ QA-11: confirmUnsavedLeave holds sign-out/switch until active guard confirms or stays
+✔ QA-03: formatDateTimeGmt7 formats joinedAt in fixed GMT+7 regardless of host timezone
+== build
+npm notice run learnclass-frontend@0.1.0 build
+npm notice run vite build
+vite v5.4.21 building for production...
+transforming...
+✓ 241 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.35 kB
+dist/assets/index-zuCCZi_z.css  123.08 kB │ gzip:  20.70 kB
+dist/assets/index-fiJDN29P.js   616.09 kB │ gzip: 178.26 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.07s

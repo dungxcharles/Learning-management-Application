@@ -45,3 +45,27 @@ test('KT-006, KT-025: every manifest slot points to a file, and no portrait phot
 test('KT-005: dates are formatted only by utils/dateTime.js', () => {
   assert.deepEqual(scan(/toLocale(Date|Time)?String\(|Intl\.DateTimeFormat/), [])
 })
+
+test('KT-004: a table row that opens something on click also contains a real button', () => {
+  const rows = sources.filter((name) => name.endsWith('.jsx'))
+    .flatMap((name) => [...read(name).matchAll(/<tr\b[\s\S]*?<\/tr>/g)].map((match) => ({ name, row: match[0] })))
+    .filter(({ row }) => /^<tr\b[^]*?\n?\s*onClick=/.test(row.slice(0, row.indexOf('<td'))))
+  assert.ok(rows.length > 0, 'the teacher attempt rows of QuizResultView must be found')
+  for (const { name, row } of rows) assert.match(row, /<button\b/, `${name}: the row works with a mouse only`)
+})
+
+test('KT-011: the Edit Class dialog is filled from the current class every time it opens', () => {
+  const page = read('src/pages/ClassDetailPage.jsx')
+  const openings = [...page.matchAll(/setShowEditModal\(true\)/g)]
+  assert.equal(openings.length, 1, 'one single place opens the dialog')
+  const before = page.slice(page.lastIndexOf('=> {', openings[0].index), openings[0].index)
+  for (const reset of ['setEditName(cls.name)', "setEditDesc(cls.description ?? '')", "setEditError('')"]) assert.ok(before.includes(reset), reset)
+})
+
+test('KT-017: the progress cards follow the width of their container, not of the window', () => {
+  const css = sources.filter((name) => name.endsWith('.css')).map(read).join('\n')
+  assert.match(css, /\.progress-content \{\s*container-type: inline-size;/)
+  const rules = [...css.matchAll(/(@(?:media|container)[^{]*)\{\s*\.progress-kpi-grid \{\s*grid-template-columns: repeat\((\d)/g)].map((match) => [match[1].trim(), match[2]])
+  assert.deepEqual(rules, [['@container (min-width: 540px)', '3'], ['@container (min-width: 780px)', '6']])
+  assert.match(read('src/components/class/ProgressTab.jsx'), /className="progress-content"[\s\S]*progress-kpi-grid/)
+})

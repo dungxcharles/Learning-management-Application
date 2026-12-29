@@ -1,14 +1,16 @@
 import { createContext, useContext, useState, useRef, useEffect, useCallback } from 'react'
 import {
   EFFECTS,
-  HIDDEN_SECTIONS,
+  MASCOT_DOCK_QUERY,
   CHIP_DISMISS_MS,
   EFFECT_FALLBACK_MS,
   ENTRANCE_DELAY_MS,
   pickEffect,
   getEffectMeta,
+  isMascotHidden,
 } from '../constants/mascot.js'
 import { useMascotSection } from '../hooks/useMascotSection.js'
+import { useMediaQuery } from '../hooks/useMediaQuery.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
 
 const MascotContext = createContext(null)
@@ -47,7 +49,7 @@ export function MascotProvider({ children }) {
   const removeDomTimer = useRef(null)
   const entranceTimer = useRef(null)
 
-  const isHidden = HIDDEN_SECTIONS.includes(section)
+  const isHidden = isMascotHidden(section, useMediaQuery(MASCOT_DOCK_QUERY))
 
   // Complete first-mount entrance once visible outside hidden sections
   useEffect(() => {
@@ -175,7 +177,7 @@ export function MascotProvider({ children }) {
     [isCollapsed, isHidden, prefersReduced, clearEffectTimers, dismissEffect]
   )
 
-  // Cancel effect immediately if entering a hidden section
+  // Cancel effect immediately when the mascot becomes hidden (section or window size)
   useEffect(() => {
     if (isHidden) {
       clearEffectTimers()

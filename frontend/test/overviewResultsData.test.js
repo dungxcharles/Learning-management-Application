@@ -13,7 +13,7 @@ import {
 const dateTimeModuleUrl = new URL('../src/utils/dateTime.js', import.meta.url).href
 const testDir = fileURLToPath(new URL('.', import.meta.url))
 
-test('student results keep score 0.00 distinct from Awaiting grade, include submitTime, and build exact targets', async () => {
+test('student results keep score 0 distinct from Awaiting grade, include submitTime, and build exact targets', async () => {
   const classes = [{ id: 1, name: 'Physics' }]
   const res = await collectStudentResults(
     classes,
@@ -73,7 +73,7 @@ test('student results keep score 0.00 distinct from Awaiting grade, include subm
   assert.equal(res.items[1].submittedAt, '2026-12-27T11:30:00.000000Z')
 })
 
-test('teacher results read stats directly from LP-01..04 without client recalculation, preserve 0.00 vs em-dash, and cap concurrency <= 4', async () => {
+test('teacher results read stats directly from LP-01..04 without client recalculation, preserve 0 vs em-dash, and cap concurrency <= 4', async () => {
   let active = 0
   let peak = 0
   const progressCalls = []

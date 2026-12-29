@@ -11,7 +11,7 @@
 | Step | Việc thực hiện | Kết quả để review |
 |---|---|---|
 | `FE-WEL-06.01` | Dựng `WelcomeFooter` (logo, mô tả, cột Product, cột Account, dòng bản quyền) | Liên kết đúng đích. |
-| `FE-WEL-06.02` | Ráp `WelcomePage` đúng thứ tự: Navbar, Hero, Testimonials, Switcher, Panels, Use cases, FAQ, Footer; `useDocumentTitle('LearnClass')` | Tiêu đề tab là `LearnClass`. |
+| `FE-WEL-06.02` | Ráp `WelcomePage` đúng thứ tự: Navbar, Hero, Testimonials, Switcher, Panels, Use cases, FAQ, Footer (thứ tự này đã thay bằng Welcome v2, xem ui-spec §6.1); `useDocumentTitle('LearnClass')` | Tiêu đề tab là `LearnClass`. |
 | `FE-WEL-06.03` | Thêm `scroll-margin-top` bù chiều cao navbar cho các `id` neo | Tiêu đề khối không bị navbar che. |
 | `FE-WEL-06.04` | Quét toàn trang: không icon/emoji, không chữ ngoài `strings.js`, đủ reduced-motion | grep sạch. |
 

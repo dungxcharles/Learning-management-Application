@@ -9,7 +9,10 @@
 | `PART-B v1.0` (`LP-02..04`, `PB-01..06`) | 26/27 GATE và 22/23 AC Đạt; `GATE-PB-06-04` và `AC-PB-G02` **Đạt có ngoại lệ** | [results](part-b/results.md) |
 | `RMK v1.0` (`RMK-01..05`) | 14/14 GATE, 11/11 AC, đã chốt | [results](remark-desktop/results.md) |
 | Tham gia lại lớp (`25f555f`, `SUP-09`) | [`TC-CL-03-03..05`](sprint-1/cl-03.md) Đạt | [evidence](../../evidence/supervisor-audit-remediation.md) |
-| Khắc phục audit `SUP-01..23` | Backend 415/415, Frontend 178/178 | [evidence](../../evidence/supervisor-audit-remediation.md) |
+| Khắc phục audit `SUP-01..23` (`69b4afa`) | Backend 415/415, Frontend 178/178 | [evidence](../../evidence/supervisor-audit-remediation.md) |
+| Kiểm định độc lập `KD-01..13`, evidence cũ ghi `QA-01..13` (`d1b3eb5`) | Backend 422/422, Frontend 185/185 | [evidence](../../evidence/supervisor-audit-remediation.md) · [đối chiếu mã](../../PLAN.md#bí-danh-kd-0113) |
+| Port giao diện: Welcome v2, linh vật, hiệu ứng con trỏ (`c180cd0`) | Frontend 188/188 | [evidence](../../evidence/ui.md) · kịch bản [FE-WEL v2](ui/fe-wel-v2.md), [FE-MO-03](ui/fe-mo-03.md), [FE-MO-04](ui/fe-mo-04.md) |
+| Khắc phục `KT-001..026`, `PM-01..07` (nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi Đợt 4) | Backend 437/437, Frontend 226/226 ở 3 múi giờ, trình duyệt 578/579 | [evidence và bảng test theo mã](../../evidence/kt-remediation.md) |
 | Microsoft Edge, Mozilla Firefox (Spec §9.5) | **Chưa chạy** | [lý do](../handover/final-report.md) |
 
 [Spec và tiêu chí nghiệm thu](../../Spec.md) · [Roadmap](../../PLAN.md) · [Demo §12.7](e2e-demo.md) · [Ma trận §11 và NFR](coverage.md)

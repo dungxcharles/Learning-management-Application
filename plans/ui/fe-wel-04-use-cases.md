@@ -1,5 +1,7 @@
 # FE-WEL-04 — Welcome: Ứng dụng của app (use cases)
 
+> **Bị thay thế (29/12/2026).** Khối Use cases đã được gộp vào Figure showcase (`FE-WEL-11`, `FE-D-28`). Xem [ui-spec §6.1](../../docs/ui-spec.md) và [FE-WEL v2](../../docs/tests/ui/fe-wel-v2.md). Plan giữ để truy vết.
+
 [Danh mục plan UI](README.md)
 
 - **Nguồn:** [ui-spec](../../docs/ui-spec.md) §6.1 FE-WEL-04; ảnh tham chiếu "Nền tảng giảng dạy thế hệ mới".

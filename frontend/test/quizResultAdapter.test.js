@@ -43,7 +43,7 @@ test('QZ-10.05: adaptAttemptResult trusts server detailsUnlocked strictly and ne
   assert.equal(missingQuestions.questions, null)
 })
 
-test('QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves 0.00 score', () => {
+test('QZ-10.05: adaptAttemptResult maps unlocked question breakdown in server presentation order and preserves a score of 0', () => {
   const unlocked = adaptAttemptResult({
     attemptId: 15,
     quizId: 5,

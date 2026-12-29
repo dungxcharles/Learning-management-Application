@@ -12,6 +12,7 @@ Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài li
 - **Chuỗi** (`KT-008`, `KT-009`): trim hai đầu trước khi kiểm và lưu; `description`, `instructions`, `feedback` chỉ có khoảng trắng được lưu `null`. Ký tự NUL (`\u0000`) trong JSON hoặc multipart trả `400 VALIDATION_ERROR` kèm tên trường (ví dụ `questions[0].options[1].content`); xuống dòng và tab được giữ.
 - `deadline` ngoài năm 1–9999 (UTC) trả `400 VALIDATION_ERROR` ở trường `deadline` (`KT-008`).
 - Quiz and Assignment `deadline` inputs are normalized to PostgreSQL microsecond precision (sub-microsecond digits truncated) before comparison or persistence. Create/update responses return that normalized deadline, so reusing an unchanged API value after the first attempt/submission does not produce a false deadline conflict.
+- **Một Backend cho mỗi database** (`KT-014`, Spec §10.1): trạng thái request lưu/nộp Quiz và nộp file đang xử lý nằm trong bộ nhớ của một JVM (`QuizAttemptInFlightTracker`, `SubmissionProcessingRegistry`). Chạy từ hai Backend thì các cam kết về ân hạn, `PROCESSING`, `onTimeProcessing`, mở chi tiết kết quả và `409` khi chấm (`QZ-07`, `QZ-10`, `AS-07`) không còn đúng.
 - Unified error body:
 
 ```json
@@ -44,7 +45,7 @@ Mọi lỗi dùng body thống nhất ở trên và luôn là JSON, kể cả kh
 | `415` | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type` không được hỗ trợ |
 | `500` | `STORAGE_ERROR` | Ghi file lên đĩa thất bại (`SUP-12`) |
 | `500` | `INTERNAL_ERROR` | Lỗi chưa lường trước |
-| `503` | `SERVICE_UNAVAILABLE` | Database không phục vụ được, kể cả khi đang kiểm JWT (`SUP-23`, `QA-06`): chỉ áp dụng cho lỗi hạ tầng/tạm thời (`DataAccessResourceFailureException`, `TransientDataAccessException`, `CannotCreateTransactionException` hoặc `TransactionSystemException`/`JpaSystemException`/`PersistenceException` do lỗi kết nối/ngắt DB); lỗi lập trình SQL không tạm thời (`BadSqlGrammarException`, `InvalidDataAccessApiUsageException`, `IncorrectResultSizeDataAccessException`...) trả `500 INTERNAL_ERROR`; xung đột ghi (`OptimisticLockingFailureException`) trả `409 CONFLICT` (`KT-001`). Client **không** được coi là hết phiên: giữ JWT và cho thử lại |
+| `503` | `SERVICE_UNAVAILABLE` | Database không phục vụ được, kể cả khi đang kiểm JWT (`SUP-23`, `KD-06`): chỉ áp dụng cho lỗi hạ tầng/tạm thời (`DataAccessResourceFailureException`, `TransientDataAccessException`, `CannotCreateTransactionException` hoặc `TransactionSystemException`/`JpaSystemException`/`PersistenceException` do lỗi kết nối/ngắt DB); lỗi lập trình SQL không tạm thời (`BadSqlGrammarException`, `InvalidDataAccessApiUsageException`, `IncorrectResultSizeDataAccessException`...) trả `500 INTERNAL_ERROR`; xung đột ghi (`OptimisticLockingFailureException`) trả `409 CONFLICT` (`KT-001`). Client **không** được coi là hết phiên: giữ JWT và cho thử lại |
 
 #### Mã thành công của `DELETE`
 
@@ -108,7 +109,7 @@ Request `{ "joinCode": "ABC123" }`. Trả `200 OK` cho cả lần tham gia đầ
 | `createdAt` | timestamp UTC | Thời điểm tạo lớp |
 | `joinedAt` | timestamp UTC | Giờ DB lúc tạo membership; gửi lặp trả đúng giá trị gốc |
 | `alreadyJoined` | boolean | `false`: request này vừa tạo membership. `true`: đã là thành viên từ trước (`SUP-09`) |
-| `hidden` | boolean | Trạng thái ẩn hiện tại của lớp đối với chính Student gọi API (`QA-10`); luôn `false` khi `alreadyJoined: false` |
+| `hidden` | boolean | Trạng thái ẩn hiện tại của lớp đối với chính Student gọi API (`KD-10`); luôn `false` khi `alreadyJoined: false` |
 
 - `alreadyJoined: false`: dòng ẩn cũ trong `user_hidden_class` (nếu còn) bị xóa cùng transaction, nên lớp hiện ở Active; Teacher nhận thông báo `CLASS_MEMBER_JOINED`.
 - `alreadyJoined: true`: không ghi dữ liệu, không tạo thông báo, trạng thái Hidden giữ nguyên.
@@ -439,7 +440,11 @@ Giữ nguyên 100% quy tắc `STAB-10` (write-once `notification_state.activated
   - `GET /notifications`, `PATCH /notifications/{id}/read`, `GET /notifications/{id}/target` và `PATCH /notifications/read-all` hoạt động thống nhất cho cả Student và Teacher; không nhận `recipientId`/`readAt` từ client.
 - **Kết quả kiểm đối chiếu:** `0` sai lệch giữa hợp đồng tài liệu và runtime đã nghiệm thu (`378/378` Backend tests, `158/158` Frontend tests, `QA-01` & `QA-02` Đạt). Chi tiết lưu tại `evidence/test-logs/sprint-3-rel-01/contract-sync-audit.json`.
 
-### 5. Đối chiếu sau đợt khắc phục audit (`SUP-01..23` & `QA-01..13` — 29/12/2026)
+### 5. Đối chiếu sau đợt khắc phục audit (`SUP-01..23` & `KD-01..13` — 29/12/2026)
 
-- **Thay đổi hợp đồng so với mốc 28/12:** thêm `alreadyJoined` (`SUP-09`) và `hidden` (`QA-10`) cho `POST /classes/join`; `406`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE` (thu hẹp chỉ bắt lỗi hạ tầng/tạm thời của DB tại `QA-06`); thiếu tham số hoặc part trả `400` thay vì `500`; request quá cỡ tới 100 MB nhận `413`; chuẩn hóa tham số MIME như `text/plain; charset=utf-8` (`QA-02`) và làm sạch `originalFileName` (`QA-09`); mật khẩu mới giới hạn 72 byte UTF-8. Không thêm hoặc bớt endpoint (giữ nguyên **51 endpoint**).
-- **Kiểm chứng:** **422/422** Backend (cả 2 thứ tự Surefire mặc định & `reversealphabetical`), **185/185** Frontend (cả 3 múi giờ). Số `378/378` và `158/158` ở trên là của mốc 28/12. Bằng chứng: [evidence/supervisor-audit-remediation.md](../evidence/supervisor-audit-remediation.md).
+- **Thay đổi hợp đồng so với mốc 28/12:** thêm `alreadyJoined` (`SUP-09`) và `hidden` (`KD-10`) cho `POST /classes/join`; `406`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE` (thu hẹp chỉ bắt lỗi hạ tầng/tạm thời của DB tại `KD-06`); thiếu tham số hoặc part trả `400` thay vì `500`; request quá cỡ tới 100 MB nhận `413`; chuẩn hóa tham số MIME như `text/plain; charset=utf-8` (`KD-02`) và làm sạch `originalFileName` (`KD-09`); mật khẩu mới giới hạn 72 byte UTF-8. Không thêm hoặc bớt endpoint (giữ nguyên **51 endpoint**).
+- **Kiểm chứng tại mốc này** (`d1b3eb5`): 422/422 Backend, 185/185 Frontend. Số `378/378` và `158/158` ở trên là của mốc 28/12. Bằng chứng: [evidence/supervisor-audit-remediation.md](../evidence/supervisor-audit-remediation.md).
+
+### 6. Đối chiếu sau đợt `KT-001..026` (29/12/2026)
+
+- **Kiểm chứng:** nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi Đợt 4: **437/437** Backend, **226/226** Frontend ở 3 múi giờ. Vẫn **51 endpoint**. Đợt 4 không đổi API. Bằng chứng: [evidence/kt-remediation.md](../evidence/kt-remediation.md).
