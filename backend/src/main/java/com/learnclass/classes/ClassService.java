@@ -382,6 +382,8 @@ public class ClassService {
         checkNoActivity(clazz.getId(), membership.getStudentId());
         memberRepository.delete(membership);
         memberRepository.flush();
+        // RMK-05.01 (FUNC-01): dọn trạng thái ẩn cũ để nếu tham gia lại sẽ hiển thị ở Active classes.
+        userHiddenClassRepository.deleteByUserIdAndClassId(membership.getStudentId(), clazz.getId());
     }
 
     /**
@@ -402,6 +404,8 @@ public class ClassService {
         checkNoActivity(clazz.getId(), membership.getStudentId());
         memberRepository.delete(membership);
         memberRepository.flush();
+        // RMK-05.01 (FUNC-01): dọn trạng thái ẩn cũ để nếu tham gia lại sẽ hiển thị ở Active classes.
+        userHiddenClassRepository.deleteByUserIdAndClassId(membership.getStudentId(), clazz.getId());
     }
 
     /**

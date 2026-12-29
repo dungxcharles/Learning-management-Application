@@ -849,40 +849,106 @@
   display: none;
 }
 
-.doc-preview-modal {
+.modal.doc-preview-modal {
   max-width: 560px;
   width: 100%;
+  max-height: 88vh;
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
-.doc-preview-modal--wide {
-  max-width: 780px;
+.modal.doc-preview-modal.doc-preview-modal--wide {
+  max-width: min(960px, 92vw);
+  width: min(960px, 92vw);
+  height: min(88vh, 760px);
+  height: min(88dvh, 760px);
 }
 
-.doc-preview-meta {
-  display: grid;
-  grid-template-columns: minmax(110px, auto) 1fr;
-  gap: var(--space-2) var(--space-4);
+.doc-preview-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  flex-shrink: 0;
+}
+
+.doc-preview-header .modal-title {
+  margin: 0;
+  min-width: 0;
+  word-break: break-word;
+}
+
+.doc-preview-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.doc-preview-close:hover {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text);
+}
+
+.doc-preview-close:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.doc-preview-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   background-color: var(--color-surface-subtle);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: var(--space-4);
   font-size: 13px;
-  margin: 0 0 var(--space-4);
-}
-
-.doc-preview-meta dt {
-  font-weight: 600;
   color: var(--color-text-muted);
+  margin-bottom: var(--space-3);
+  flex-shrink: 0;
 }
 
-.doc-preview-meta dd {
-  margin: 0;
+.doc-preview-meta-file {
   color: var(--color-text);
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
+.doc-preview-meta-sep {
+  color: var(--color-border);
+  user-select: none;
+}
+
+.doc-preview-desc {
+  margin: 0 0 var(--space-3);
+  font-size: 13px;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  flex-shrink: 0;
+}
+
 .doc-preview-surface {
-  margin-bottom: var(--space-5);
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
@@ -893,6 +959,8 @@
   padding: var(--space-6);
   display: flex;
   justify-content: center;
+  align-items: center;
+  flex: 1 1 auto;
 }
 
 .doc-preview-error {
@@ -914,7 +982,8 @@
 .doc-preview-text {
   margin: 0;
   padding: var(--space-4);
-  max-height: 360px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
   font-family: var(--font-mono);
   font-size: 13px;
@@ -927,7 +996,9 @@
 
 .doc-preview-pdf {
   width: 100%;
-  height: 440px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
   border: 0;
   display: block;
   background-color: var(--color-bg);
@@ -936,8 +1007,181 @@
 .doc-preview-note {
   font-size: 13px;
   color: var(--color-text-muted);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-4);
   line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.doc-preview-footer {
+  flex-shrink: 0;
+}
+
+.global-doc-title-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.global-doc-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.grading-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.grading-file-btn {
+  max-width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.grading-file-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.grading-submitted-meta {
+  margin-top: var(--space-1);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* DocumentList title/filename buttons — Lượt 1 review polish */
+.doc-list-title-btn,
+.doc-list-filename-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  max-width: 100%;
+  display: block;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-decoration: none;
+  font-family: inherit;
+}
+
+.doc-list-title-btn {
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.doc-list-title-btn:hover,
+.doc-list-title-btn:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.doc-list-filename-btn {
+  color: var(--color-text-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+
+.doc-list-filename-btn:hover,
+.doc-list-filename-btn:focus-visible {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+/* Breadcrumb navigation — RMK-03.01 (UI-09 / AC-RMK-05) */
+.breadcrumb-nav {
+  margin-bottom: var(--space-2);
+}
+
+.breadcrumb-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.breadcrumb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.breadcrumb-sep {
+  color: var(--color-text-faint);
+  user-select: none;
+  margin-right: var(--space-1);
+}
+
+.breadcrumb-link {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+}
+
+.breadcrumb-link:hover,
+.breadcrumb-link:focus-visible {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.breadcrumb-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.breadcrumb-current {
+  color: var(--color-text);
+  font-weight: 600;
+  max-width: 360px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Progress KPI Grid — RMK-03.03 (UI-12 / AC-RMK-06) */
+.progress-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (max-width: 1023px) {
+  .progress-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599px) {
+  .progress-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.grading-save-btn {
+  white-space: nowrap;
 }
 
 .doc-batch-panel,

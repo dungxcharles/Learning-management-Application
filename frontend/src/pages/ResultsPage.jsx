@@ -228,7 +228,7 @@ export default function ResultsPage() {
                     <td>
                       <Link
                         to={item.targetPath}
-                        className="global-doc-title-link"
+                        className="global-results-title-link"
                         aria-label={`Open progress for ${item.title} in ${item.className}`}
                       >
                         {item.title}
@@ -275,7 +275,7 @@ export default function ResultsPage() {
                     <td>
                       <Link
                         to={item.targetPath}
-                        className="global-doc-title-link"
+                        className="global-results-title-link"
                         aria-label={`Open ${item.title} in ${item.className}`}
                       >
                         {item.title}

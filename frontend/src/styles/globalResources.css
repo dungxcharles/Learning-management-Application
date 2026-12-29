@@ -142,6 +142,20 @@
 .home-item-sub { font-size: 12px; color: var(--color-text-muted); overflow-wrap: anywhere; }
 .home-empty-inline { text-align: center; padding: var(--space-8) var(--space-4); color: var(--color-text-muted); font-size: 14px; margin: 0; }
 
+.global-results-title-link {
+  color: var(--color-accent-hover);
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast);
+}
+.global-results-title-link:hover,
+.global-results-title-link:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+  outline-offset: 2px;
+}
 .global-results-awaiting { color: var(--color-text-muted); font-weight: 500; font-style: italic; font-size: 13px; }
 .global-results-score { font-weight: 700; font-size: 14px; }
 

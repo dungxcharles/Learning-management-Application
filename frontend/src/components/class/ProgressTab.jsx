@@ -246,14 +246,8 @@ export default function ProgressTab({ classId }) {
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-          {/* 6 Statistic Cards Grid */}
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-              gap: 'var(--space-4)',
-            }}
-          >
+          {/* 6 Statistic Cards Grid — RMK-03.03 (UI-12) */}
+          <div className="progress-kpi-grid">
             <div className="content-card" style={{ padding: 'var(--space-4)', textAlign: 'center' }}>
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
                 {STRINGS.progress.cards.toComplete}

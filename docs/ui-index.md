@@ -26,6 +26,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Toast thông báo góc màn hình | `components/Toast.jsx` | `default` (Toast) | `{ toast, onClose }` | FE-SET-01.04 |
 | Khung ứng dụng sau đăng nhập, 7 mục sidebar (`Home → Notifications → Classes → Documents → Quizzes → Assignments → Results`) | `components/Layout.jsx` | `default` (Layout) | — | PB-01.01 Đạt (cập nhật từ STAB-07.01 theo PB-D-02) |
 | Tiêu đề trang kèm nút quay lại và hành động | `components/PageHeader.jsx` | `default` (PageHeader) | `{ title, subtitle, onBack, backTo, actions, className }` | FE-VIS-01.04 |
+| Điều hướng Breadcrumb phân cấp ngữ nghĩa (`UI-09`) | `components/Breadcrumb.jsx` | `default` (Breadcrumb) | `{ items, className }` | RMK-03.01 |
+| Hàm thuần dựng breadcrumb trail cho lớp & màn con | `components/breadcrumbTrail.js` | `buildClassBreadcrumbTrail`, `getTabLabel` | — | RMK-03.01 |
 | Dải tab ngang kèm gạch chân accent | `components/TabStrip.jsx` | `default` (TabStrip) | `{ tabs, activeTab, onChange, className }` | FE-VIS-01.04 |
 | Chip hiển thị tệp đính kèm | `components/FileChip.jsx` | `default` (FileChip) | `{ filename, size, onRemove, onDownload, className }` | FE-VIS-01.04 |
 | Huy hiệu trạng thái chữ kết hợp màu token | `components/StatusBadge.jsx` | `default` (StatusBadge) | `{ status, className }` | FE-VIS-01.04, QZ-04.05 |
@@ -77,6 +79,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Tab Báo cáo tiến độ (Teacher): Quiz (`LP-01`) và Assignment (`LP-02`) qua endpoint hợp nhất `/classes/{classId}/progress`, 6 thẻ thống kê đọc trực tiếp `stats` từ server (`LP-03`/`LP-04`, `Graded: X / Submitted: Y`, `0.00` khác `—`), 4 trạng thái + thông báo `Processing`, EmptyState rõ ràng, Feedback wrap an toàn, refresh 5s, giờ GMT+7 | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `quizProgress`, `assignmentProgress`, `utils/dateTime` | AS-08.04, FE-VIS-04.04, LP-01..04 browser PASS |
 | Chuyển đổi roster Quiz (`LP-01`), đọc trực tiếp `stats` server (`LP-03`/`LP-04`), bộ chọn bài Published và đường đọc progress hợp nhất theo `classId`/`id`/`type` (`quiz` & `assignment`) | `services/quizProgress.js` | `buildQuizProgress`, `createProgressReader` | `assignmentProgress` | LP-01..04 browser PASS |
 | Định dạng giờ GMT+7 dùng chung cho Quiz và Tiến độ | `utils/dateTime.js` | `formatDateTimeGmt7` (Quiz adapter re-export để giữ các import hiện có) | — | Spec §5.2, rà AS-08/09 |
+| Định dạng số ít/số nhiều tiếng Anh (`1 question`, `1 attempt`) | `utils/formatCount.js` | `formatCount` | — | RMK-04.03 |
 | Trang 403 Forbidden (`/403`) | `pages/ForbiddenPage.jsx` | `default` (ForbiddenPage) | — | FE-SYS-01.01 |
 | Trang 404 Not Found (`/404`) | `pages/NotFoundPage.jsx` | `default` (NotFoundPage) | — | FE-SYS-01.01 |
 | Bảng mô phỏng lỗi demo (`/demo-states`) | `pages/DemoStatesPage.jsx` | `default` (DemoStatesPage) | `authService`, `mockDb` | FE-SYS-01.03 |

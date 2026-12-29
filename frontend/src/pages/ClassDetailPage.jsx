@@ -9,6 +9,8 @@ import ConfirmModal from '../components/ConfirmModal.jsx'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
+import Breadcrumb from '../components/Breadcrumb.jsx'
+import { buildClassBreadcrumbTrail } from '../components/breadcrumbTrail.js'
 import TabStrip from '../components/TabStrip.jsx'
 import StreamTab from '../components/class/StreamTab.jsx'
 import DocumentsTab from '../components/class/DocumentsTab.jsx'
@@ -173,10 +175,16 @@ export default function ClassDetailPage() {
 
   return (
     <PagePanel>
+      <Breadcrumb
+        items={buildClassBreadcrumbTrail({
+          classId: id,
+          className: cls.name,
+          activeTab,
+        })}
+      />
       <PageHeader
         className="class-detail-header"
         title={cls.name}
-        backTo="/classes"
         actions={
           isTeacher ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)', flexWrap: 'wrap' }}>

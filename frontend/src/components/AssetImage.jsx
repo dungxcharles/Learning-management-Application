@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { ASSET_MANIFEST } from '../assets/manifest.js'
 
 /**
@@ -18,6 +18,10 @@ export default function AssetImage({
   const [failed, setFailed] = useState(false)
   const meta = ASSET_MANIFEST[slot]
 
+  useEffect(() => {
+    setFailed(false)
+  }, [slot])
+
   const finalWidth = width ?? meta?.width
   const finalHeight = height ?? meta?.height
   const isDev = Boolean(import.meta.env?.DEV)
@@ -29,7 +33,7 @@ export default function AssetImage({
     ...(meta?.aspect ? { aspectRatio: meta.aspect } : {}),
   }
 
-  if (!meta || failed) {
+  if (!meta || !meta.src || failed) {
     return (
       <div
         className={`asset-placeholder ${className}`}

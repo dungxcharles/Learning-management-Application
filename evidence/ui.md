@@ -640,3 +640,50 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa làm hoặc chưa chạy:** `QA-01`, `QA-02`, `REL-01` (giai đoạn sau Wave 3 — không tuyên bố đạt từ `PB-06`).
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt `PB-06` (`4/4 GATE`) & khép Wave 3 (`27/27 GATE`, `23/23 AC`).
 - **Bảng tra:** Đã bổ sung mục `PB-06` (5 dòng) vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-29 11:37 (UTC+07:00) — RMK-01 (`RMK-01.01`..`03`) & RMK-02 (`RMK-02.01`..`02`) — Lượt 1 đợt `RMK v1.0`
+- **Nhánh:** `feature/update-ui` (nền HEAD `7598858`, chưa commit/push/merge)
+- **Đã làm:**
+  - `frontend/src/index.css`: khai báo tiện ích `.visually-hidden` (`UI-04`, `UI-11`).
+  - `frontend/src/styles/app.css`: sửa CSS cascade cho `.modal.doc-preview-modal` / `.modal.doc-preview-modal.doc-preview-modal--wide` (`min(960px, 92vw)`, `max-height: 88vh`, flex column không cuộn kép), thêm kiểu thanh metadata 1 dòng, nút `×`, footer ghim, hành động `/documents`, và bảng chấm bài `.grading-table` không tràn ngang (100% token `var(--*)`, `0` mã hex, `0` thư viện icon).
+  - `frontend/src/components/DocumentPreviewModal.jsx`: thêm nút đóng `×`, gom metadata thành 1 dòng gọn, ghim footer `Close`/`Download`, giữ nguyên XSS escape `.txt`, Blob URL `.pdf`, thông báo `.docx`, `Escape` và `403` không logout.
+  - `frontend/src/pages/OverviewDocumentsPage.jsx`: tích hợp `DocumentPreviewModal`, thêm nút `Preview` cạnh `Download` và click tên mở Preview cho cả Student & Teacher.
+  - `frontend/src/components/DocumentList.jsx`: đổi click tên tài liệu/tên file sang mở `DocumentPreviewModal` thay vì tải trực tiếp, giữ `Download`/`Preview`/`Edit`/`Delete` trong menu `⋮`.
+  - `frontend/src/components/class/AssignmentSubmissionsView.jsx`: bố cục lại 6 cột vừa khít `<main>` trên Desktop `1366×768` & `1920×1080` (`0` cuộn ngang, gộp `Submitted at` dưới tên file, tooltip tên file, bảo toàn 100% chấm/sửa điểm trực tiếp CR `1c5194f`).
+- **Phép kiểm và kết quả:**
+  - `npm run test:documents`: **15/15 PASS**; `npm run test:overview`: **26/26 PASS**; `node --test test/assignmentGrading.test.js`: **4/4 PASS**; `npm run test:all`: **158/158 PASS**; `npm run build`: **PASS** (`index-DDwURtgF.css`, `index-x4hyXVY7.js`).
+  - Trình duyệt thật Desktop (`1366×768` & `1920×1080`, Student & Teacher, `0` console/page/5xx error): `GATE-RMK-01-01..03` & `GATE-RMK-02-01..02` Đạt (`5/14 GATE`, `AC-RMK-01..04`). Xem chi tiết và ảnh trước–sau tại [evidence/remark-desktop.md](remark-desktop.md) và [docs/tests/remark-desktop/results.md](../docs/tests/remark-desktop/results.md).
+- **Chưa làm hoặc chưa chạy:** `RMK-03..05` (`GATE-RMK-03-01..05-03`, `AC-RMK-05..11`) chưa thuộc phạm vi Lượt 1.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ chủ dự án review Lượt 1 (`RMK-01` & `RMK-02`) trước khi triển khai `RMK-03` & `RMK-04`.
+
+---
+
+### 2026-12-29 12:27 (UTC+07:00) — Lượt 2 `RMK v1.0`: Review Lượt 1, `RMK-03` (`RMK-03.01`..`03`) & `RMK-04` (`RMK-04.01`..`03`)
+- **Nhánh:** `feature/update-ui` (nền HEAD `7598858` + Lượt 1, chưa commit/push/merge)
+- **Đã làm:**
+  - Chỉnh review Lượt 1: `OverviewDocumentsPage.jsx` bọc tên lớp thành `<Link to={doc.targetPath}>` (`AC-PB-B07`); `DocumentList.jsx` + `app.css` thay inline hover/focus bằng class CSS.
+  - `RMK-03`: tạo `Breadcrumb.jsx`, `breadcrumbTrail.js`, `frontend/test/breadcrumbTrail.test.js`; tích hợp Breadcrumb vào `ClassDetailPage.jsx` bỏ nút `←` cấp lớp (`0` màn hình còn 2 nút `←` chồng dọc); cập nhật `ProgressTab.jsx` + `app.css` thành lưới `.progress-kpi-grid` cân đối 6/3/2 cột.
+  - `RMK-04`: `WelcomeNavbar.jsx` bỏ lặp chữ `LearnClass`; `WelcomeHero.jsx` chỉnh tọa độ 6 floating chips không chồng `<h1>`; `AssetImage.jsx` chặn `<img src="">`; `StreamTab.jsx` & `classStream.css` 3 màu badge `Document`/`Quiz`/`Assignment` + `View` cam + bỏ gạch chân mô tả; `classNames.css` chỉ gạch chân tiêu đề khi hover thẻ lớp; `ResultsPage.jsx` & `globalResources.css` thêm `.global-results-title-link` màu cam; `RegisterPage.jsx` & `auth.css` thêm `.auth-input-password` (`padding-right: 72px`), tách màu footer muted/cam, nén lỗi gọn trong `1366×768`; tạo `utils/formatCount.js`, `test/formatCount.test.js` và áp dụng cho `QuizzesTab.jsx`.
+- **Phép kiểm và kết quả:**
+  - `test:progress` **8/8**, `test:auth` **11/11**, `test:overview` **26/26**, `breadcrumbTrail.test.js` + `formatCount.test.js` **6/6**, `npm run test:all` **164/164 PASS**, `npm run build` **PASS** (`index-DVshmEZF.css`, `index-Bs4htiqU.js`).
+  - Trình duyệt thật Desktop (`1366×768` & `1920×1080`, Public/Student/Teacher, `0` console/page/5xx error): `GATE-RMK-03-01..03` & `GATE-RMK-04-01..03` Đạt (**11/14 GATE**, `AC-RMK-01..09`). Xem chi tiết tại [evidence/remark-desktop.md](remark-desktop.md) và [docs/tests/remark-desktop/results.md](../docs/tests/remark-desktop/results.md).
+- **Chưa làm hoặc chưa chạy:** `RMK-05` (`FUNC-01` Backend & hồi quy toàn cục) giữ `Chưa chạy`.
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chặt Lượt 2 trước khi mở `RMK-05`.
+- **Bảng tra:** Đã bổ sung `Breadcrumb.jsx`, `breadcrumbTrail.js`, `formatCount.js` vào [docs/ui-index.md](../docs/ui-index.md).
+
+---
+
+### 2026-12-29 12:50 (UTC+07:00) — Lượt 3 (Cuối đợt `RMK v1.0`): Chỉnh token Lượt 2 & `RMK-05` (`FUNC-01` + Hồi quy Desktop toàn cục)
+- **Nhánh:** `feature/update-ui` (nền HEAD `7598858` + Lượt 1–2, chưa commit/push/merge)
+- **Đã làm:**
+  - `frontend/src/styles/app.css`: đổi `.doc-preview-close:focus-visible` từ `var(--color-primary)` sang `var(--color-accent)` (`0` còn `--color-primary` trong `frontend/src/`).
+  - `backend/src/main/java/com/learnclass/classes/ClassService.java`: bổ sung `userHiddenClassRepository.deleteByUserIdAndClassId(...)` trong `leaveClass()` & `removeMember()` (`FUNC-01`).
+  - `backend/src/test/java/com/learnclass/classes/ClassVisibilityIntegrationTest.java`: thêm 3 integration test cho `FUNC-01` (leave+rejoin, removeMember+rejoin, 409 rollback & user isolation).
+- **Phép kiểm và kết quả:**
+  - Backend: targeted **16/16 PASS**; full clean `mvn -B -o clean verify` (JDK 17, DB 15 bảng cô lập) **381/381 PASS** (`HHH90003004=0`, `Nothing to compile=0`).
+  - Frontend: `npm run test:all` **164/164 PASS**, `npm run build` **PASS** (`index-C3QFXsmA.css`, `index-hKaieB4Q.js`).
+  - Trình duyệt thật Desktop (`1366×768` & `1920×1080`, `0` console/page/5xx error): tái hiện `FUNC-01` Đạt (`Active classes 2`, `Hidden classes 0`, toast `Joined class successfully.`) + smoke-test toàn cục Đạt. Chốt trọn **14/14 GATE** & **11/11 AC** tại [docs/tests/remark-desktop/results.md](../docs/tests/remark-desktop/results.md) và [evidence/remark-desktop.md](remark-desktop.md).
+- **Chưa làm hoặc chưa chạy:** Không còn hạng mục nào trong phạm vi Desktop `RMK v1.0` (các mục Phần II Mobile/Tablet & `UI-08` giữ đúng quyết định hoãn/bỏ `RMK-D-01..04`).
+- **Điều kiện để tiếp tục / Next action:** Dừng chờ Supervisor review chốt cuối toàn đợt `RMK v1.0` trước khi commit/push/merge.

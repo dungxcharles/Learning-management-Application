@@ -74,6 +74,8 @@ class ClassVisibilityIntegrationTest {
     }
 
     private void cleanDb() {
+        jdbc.update("DELETE FROM quiz_attempt");
+        jdbc.update("DELETE FROM quiz");
         userHiddenClassRepository.deleteAll();
         memberRepository.deleteAll();
         classRepository.deleteAll();
@@ -327,5 +329,123 @@ class ClassVisibilityIntegrationTest {
         List<Map<String, Object>> teacherAfterDelete = getList(teacherA, "/classes?includeHidden=true").getBody();
         assertEquals(1, teacherAfterDelete.size());
         assertEquals(classAId, ((Number) teacherAfterDelete.get(0).get("id")).longValue());
+    }
+
+    @Test
+    void func01_studentHidesClass_leaves_andRejoins_isVisibleImmediatelyAndNoStaleHiddenRow() {
+        String teacher = registerAndLogin("teacher_f1a", Role.TEACHER, "Teacher F1A");
+        String student = registerAndLogin("student_f1a", Role.STUDENT, "Student F1A");
+
+        Map<String, Object> cls = teacherCreatesClass(teacher, "Software Engineering", "FUNC-01 leave rejoin");
+        Long classId = classIdOf(cls);
+        String code = joinCodeOf(cls);
+        Long studentId = userId("student_f1a");
+
+        studentJoins(student, code);
+        assertEquals(204, exchange(HttpMethod.POST, student, "/classes/" + classId + "/hide").getStatusCode().value());
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId));
+        assertEquals(0, getList(student, "/classes").getBody().size());
+
+        // Student leaves class -> stale user_hidden_class row must be deleted in same transaction.
+        ResponseEntity<String> leaveRes = exchange(HttpMethod.POST, student, "/classes/" + classId + "/leave");
+        assertEquals(200, leaveRes.getStatusCode().value());
+        assertFalse(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId),
+                "leaveClass must remove student's stale user_hidden_class row");
+
+        // Student rejoins with join code -> class appears immediately in default Active GET /classes.
+        studentJoins(student, code);
+        List<Map<String, Object>> activeList = getList(student, "/classes").getBody();
+        assertNotNull(activeList);
+        assertEquals(1, activeList.size());
+        assertEquals(classId, ((Number) activeList.get(0).get("id")).longValue());
+        assertEquals(Boolean.FALSE, activeList.get(0).get("hidden"));
+        assertFalse(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId));
+    }
+
+    @Test
+    void func01_studentHidesClass_removedByTeacher_andRejoins_isVisibleImmediatelyAndNoStaleHiddenRow() {
+        String teacher = registerAndLogin("teacher_f1b", Role.TEACHER, "Teacher F1B");
+        String student = registerAndLogin("student_f1b", Role.STUDENT, "Student F1B");
+
+        Map<String, Object> cls = teacherCreatesClass(teacher, "Distributed Systems", "FUNC-01 remove rejoin");
+        Long classId = classIdOf(cls);
+        String code = joinCodeOf(cls);
+        Long studentId = userId("student_f1b");
+
+        studentJoins(student, code);
+        assertEquals(204, exchange(HttpMethod.POST, student, "/classes/" + classId + "/hide").getStatusCode().value());
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId));
+
+        // Teacher removes student -> stale user_hidden_class row must be deleted in same transaction.
+        ResponseEntity<String> removeRes = exchange(
+                HttpMethod.DELETE, teacher, "/classes/" + classId + "/members/" + studentId);
+        assertEquals(200, removeRes.getStatusCode().value());
+        assertFalse(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId),
+                "removeMember must remove student's stale user_hidden_class row");
+
+        // Student rejoins -> class appears immediately in default Active GET /classes.
+        studentJoins(student, code);
+        List<Map<String, Object>> activeList = getList(student, "/classes").getBody();
+        assertNotNull(activeList);
+        assertEquals(1, activeList.size());
+        assertEquals(classId, ((Number) activeList.get(0).get("id")).longValue());
+        assertEquals(Boolean.FALSE, activeList.get(0).get("hidden"));
+        assertFalse(userHiddenClassRepository.existsByIdUserIdAndIdClassId(studentId, classId));
+    }
+
+    @Test
+    void func01_leaveOrRemove409Rollback_preservesHiddenRow_andIsolatesOtherUsersHiddenState() {
+        String teacher = registerAndLogin("teacher_f1c", Role.TEACHER, "Teacher F1C");
+        String s1 = registerAndLogin("student_f1c1", Role.STUDENT, "Student F1C1");
+        String s2 = registerAndLogin("student_f1c2", Role.STUDENT, "Student F1C2");
+
+        Map<String, Object> cls = teacherCreatesClass(teacher, "Operating Systems", "FUNC-01 rollback & isolation");
+        Long classId = classIdOf(cls);
+        String code = joinCodeOf(cls);
+        Long teacherId = userId("teacher_f1c");
+        Long s1Id = userId("student_f1c1");
+        Long s2Id = userId("student_f1c2");
+
+        studentJoins(s1, code);
+        studentJoins(s2, code);
+
+        // Teacher, S1, and S2 all hide the class.
+        assertEquals(204, exchange(HttpMethod.POST, teacher, "/classes/" + classId + "/hide").getStatusCode().value());
+        assertEquals(204, exchange(HttpMethod.POST, s1, "/classes/" + classId + "/hide").getStatusCode().value());
+        assertEquals(204, exchange(HttpMethod.POST, s2, "/classes/" + classId + "/hide").getStatusCode().value());
+        assertEquals(3, userHiddenClassRepository.countByIdClassId(classId));
+
+        // Give S1 an activity (quiz attempt) in this class so leave/remove must return 409 and roll back.
+        Long quizId = jdbc.queryForObject(
+                "INSERT INTO quiz (class_id, title, status, created_at) "
+                        + "VALUES (?, 'Activity Quiz', 'PUBLISHED', clock_timestamp()) RETURNING id",
+                Long.class, classId);
+        jdbc.update(
+                "INSERT INTO quiz_attempt (quiz_id, student_id, status, start_time, effective_end_time, presentation_order) "
+                        + "VALUES (?, ?, 'IN_PROGRESS', clock_timestamp(), clock_timestamp() + interval '30 minutes', '[]'::jsonb)",
+                quizId, s1Id);
+
+        ResponseEntity<String> leave409 = exchange(HttpMethod.POST, s1, "/classes/" + classId + "/leave");
+        assertEquals(409, leave409.getStatusCode().value());
+        assertTrue(leave409.getBody().contains("MEMBER_HAS_ACTIVITY"), leave409.getBody());
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(s1Id, classId),
+                "409 rollback on leaveClass must preserve S1 hidden row");
+
+        ResponseEntity<String> remove409 = exchange(
+                HttpMethod.DELETE, teacher, "/classes/" + classId + "/members/" + s1Id);
+        assertEquals(409, remove409.getStatusCode().value());
+        assertTrue(remove409.getBody().contains("MEMBER_HAS_ACTIVITY"), remove409.getBody());
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(s1Id, classId),
+                "409 rollback on removeMember must preserve S1 hidden row");
+
+        // S2 (no activity) leaves -> only S2's hidden row is removed; Teacher and S1 hidden rows stay untouched.
+        assertEquals(200, exchange(HttpMethod.POST, s2, "/classes/" + classId + "/leave").getStatusCode().value());
+        assertFalse(userHiddenClassRepository.existsByIdUserIdAndIdClassId(s2Id, classId),
+                "S2 hidden row must be cleared on leave");
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(teacherId, classId),
+                "Teacher hidden row must remain untouched when S2 leaves");
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(s1Id, classId),
+                "S1 hidden row must remain untouched when S2 leaves");
+        assertEquals(2, userHiddenClassRepository.countByIdClassId(classId));
     }
 }

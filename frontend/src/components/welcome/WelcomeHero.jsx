@@ -9,14 +9,14 @@ import { STRINGS } from '../../constants/strings.js'
 export default function WelcomeHero() {
   const { titlePrefix, titleAccent, description, cta, chips } = STRINGS.welcome.hero
 
-  // Pre-calculated layout positions for the 6 chips around the hero
+  // Pre-calculated layout positions for the 6 chips around the hero (clear of h1 at 1366px & 1920px)
   const chipPositions = [
-    { top: '12%', left: '4%', duration: 7, delay: 0 },
-    { bottom: '18%', left: '6%', duration: 8, delay: 1.2 },
-    { top: '8%', left: '68%', duration: 6.5, delay: 0.5 },
-    { top: '48%', right: '3%', duration: 7.5, delay: 1.8 },
-    { bottom: '15%', right: '7%', duration: 8.5, delay: 0.8 },
-    { top: '18%', right: '18%', duration: 7.2, delay: 2.1 },
+    { top: '12%', left: '2%', duration: 7, delay: 0 },
+    { bottom: '16%', left: '4%', duration: 8, delay: 1.2 },
+    { top: '5%', left: '66%', duration: 6.5, delay: 0.5 },
+    { top: '50%', right: '1%', duration: 7.5, delay: 1.8 },
+    { bottom: '14%', right: '5%', duration: 8.5, delay: 0.8 },
+    { top: '16%', right: '1%', duration: 7.2, delay: 2.1 },
   ]
 
   return (
@@ -24,7 +24,7 @@ export default function WelcomeHero() {
       className="welcome-hero"
       style={{
         position: 'relative',
-        padding: '100px var(--space-6) 120px',
+        padding: '124px var(--space-6) 120px',
         textAlign: 'center',
         maxWidth: '1100px',
         margin: '0 auto',
@@ -55,7 +55,7 @@ export default function WelcomeHero() {
         })}
       </div>
 
-      <div style={{ position: 'relative', zIndex: 1, maxWidth: '780px', margin: '0 auto' }}>
+      <div style={{ position: 'relative', zIndex: 1, maxWidth: '720px', margin: '0 auto' }}>
         <h1
           style={{
             fontSize: '52px',

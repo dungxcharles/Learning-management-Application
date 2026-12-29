@@ -122,6 +122,20 @@
   background-color: rgba(255, 255, 255, 0.92) !important;
 }
 
+.auth-input-password {
+  padding-right: 72px !important;
+}
+
+.auth-form-card .form-group {
+  margin-bottom: var(--space-3);
+}
+
+.auth-form-card .field-error {
+  margin-top: var(--space-1);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .auth-password-toggle {
   position: absolute;
   right: 10px;

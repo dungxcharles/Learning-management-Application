@@ -20,6 +20,7 @@ import QuizTakeView from './QuizTakeView.jsx'
 import QuizResultView from './QuizResultView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { formatCount } from '../../utils/formatCount.js'
 
 /**
  * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
@@ -785,7 +786,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       <StatusBadge status={statusLabel} />
                     </div>
                     <div className="list-row-subtitle" style={{ display: 'flex', gap: 'var(--space-3)', alignItems: 'center', marginTop: '2px' }}>
-                      <span>{quiz.questionCount ?? quiz.questions?.length ?? 0} questions</span>
+                      <span>{formatCount(quiz.questionCount ?? quiz.questions?.length ?? 0, 'question')}</span>
                       <span>•</span>
                       <span>{quiz.timeLimit != null ? `${quiz.timeLimit} mins` : STRINGS.quizzes.noTimeLimit}</span>
                       <span>•</span>
@@ -795,7 +796,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       {isTeacher && (
                         <>
                           <span>•</span>
-                          <span>{quiz.attemptCount || 0} attempts</span>
+                          <span>{formatCount(quiz.attemptCount || 0, 'attempt')}</span>
                         </>
                       )}
                     </div>

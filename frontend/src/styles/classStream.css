@@ -1,9 +1,16 @@
 .stream-events { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
-.stream-event { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); text-decoration: none; }
-.stream-event:hover, .stream-event:focus-visible { background: var(--color-surface-subtle); border-color: var(--color-border-hover); }
+.stream-event { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); color: var(--color-text); text-decoration: none; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.stream-event:hover, .stream-event:focus-visible { background: var(--color-surface-subtle); border-color: var(--color-border-hover); text-decoration: none; }
+.stream-event:hover h3, .stream-event:focus-visible h3 { color: var(--color-accent-hover); text-decoration: underline; }
 .stream-event-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
-.stream-event h3 { font-size: 15px; margin: 0 0 8px; }
-.stream-event p { font-size: 12px; margin: 4px 0; color: var(--color-text-muted); }
+.stream-event h3 { font-size: 15px; margin: 0 0 8px; color: var(--color-text); transition: color var(--dur-fast); }
+.stream-event p { font-size: 12px; margin: 4px 0; color: var(--color-text-muted); text-decoration: none; }
+.stream-event-action { font-size: 13px; font-weight: 600; color: var(--color-accent); white-space: nowrap; flex-shrink: 0; align-self: center; }
+.stream-event:hover .stream-event-action, .stream-event:focus-visible .stream-event-action { color: var(--color-accent-hover); text-decoration: underline; }
+.stream-badge { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 600; line-height: 1.4; white-space: nowrap; flex-shrink: 0; border: 1px solid transparent; }
+.stream-badge--document { background-color: var(--color-info-bg); color: var(--color-info); border-color: var(--color-info-border); }
+.stream-badge--quiz { background-color: var(--color-accent-tint); color: var(--color-accent-hover); border-color: var(--color-accent); }
+.stream-badge--assignment { background-color: var(--color-success-bg); color: var(--color-success); border-color: var(--color-success-border); }
 .stream-error { padding: 16px; border: 1px solid var(--color-danger); border-radius: 8px; margin-bottom: 16px; overflow-wrap: anywhere; }
 .document-linked { overflow-wrap: anywhere; }
 .document-linked dt { font-weight: 600; margin-top: 12px; }

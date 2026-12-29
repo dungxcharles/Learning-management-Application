@@ -5,6 +5,7 @@ import PageHeader from '../components/PageHeader.jsx'
 import Loading from '../components/Loading.jsx'
 import EmptyState from '../components/EmptyState.jsx'
 import AssetImage from '../components/AssetImage.jsx'
+import DocumentPreviewModal from '../components/DocumentPreviewModal.jsx'
 import { getFileSlot } from '../components/FileChip.jsx'
 import { authService } from '../services/authService.js'
 import { overviewService } from '../services/overviewService.js'
@@ -44,6 +45,7 @@ export default function OverviewDocumentsPage() {
   const [classRetry, setClassRetry] = useState(0)
   const [accessNotice, setAccessNotice] = useState(null)
   const [downloadingId, setDownloadingId] = useState(null)
+  const [previewDoc, setPreviewDoc] = useState(null)
 
   const deniedClasses = useRef(null)
   const generation = useRef(0)
@@ -56,6 +58,7 @@ export default function OverviewDocumentsPage() {
     const controller = new AbortController()
     setClassesState(null)
     setResult(null)
+    setPreviewDoc(null)
     previous.current = null
     const denied = deniedClasses.current?.scope === scope ? deniedClasses.current.ids : []
     setAccessNotice((notice) => (notice?.scope === scope ? notice : null))
@@ -247,13 +250,14 @@ export default function OverviewDocumentsPage() {
                           <AssetImage slot={slot} width={20} height={20} alt="" />
                         </span>
                         <div className="global-doc-body">
-                          <Link
-                            to={doc.targetPath}
-                            className="global-doc-title-link"
-                            aria-label={`Open ${doc.title} in ${doc.className}`}
+                          <button
+                            type="button"
+                            className="global-doc-title-link global-doc-title-btn"
+                            aria-label={`Preview ${doc.title}`}
+                            onClick={() => setPreviewDoc(doc)}
                           >
                             {doc.title}
-                          </Link>
+                          </button>
                           {doc.description && <span className="global-doc-meta">{doc.description}</span>}
                           <span className="global-doc-meta">
                             {filename}
@@ -262,19 +266,37 @@ export default function OverviewDocumentsPage() {
                         </div>
                       </div>
                     </td>
-                    <td>{doc.className}</td>
+                    <td>
+                      <Link
+                        to={doc.targetPath}
+                        className="global-doc-title-link"
+                        aria-label={`Open ${doc.title} in ${doc.className}`}
+                      >
+                        {doc.className}
+                      </Link>
+                    </td>
                     <td className="global-nowrap">{formatDateTimeGmt7(doc.createdAt)}</td>
                     <td className="global-nowrap">{formatDocumentSize(doc.fileSize)}</td>
                     <td className="global-align-right global-nowrap">
-                      <button
-                        type="button"
-                        className="btn btn-secondary"
-                        disabled={isDownloading}
-                        aria-label={`Download ${doc.title}`}
-                        onClick={() => handleDownload(doc)}
-                      >
-                        {isDownloading ? 'Downloading...' : STRINGS.documents?.downloadBtn || 'Download'}
-                      </button>
+                      <div className="global-doc-actions">
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          aria-label={`Preview ${doc.title}`}
+                          onClick={() => setPreviewDoc(doc)}
+                        >
+                          {STRINGS.documents?.previewBtn || 'Preview'}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-secondary"
+                          disabled={isDownloading}
+                          aria-label={`Download ${doc.title}`}
+                          onClick={() => handleDownload(doc)}
+                        >
+                          {isDownloading ? 'Downloading...' : STRINGS.documents?.downloadBtn || 'Download'}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 )
@@ -283,6 +305,13 @@ export default function OverviewDocumentsPage() {
           </table>
         </div>
       )}
+
+      <DocumentPreviewModal
+        open={Boolean(previewDoc)}
+        doc={previewDoc}
+        onClose={() => setPreviewDoc(null)}
+        onOpen={handleDownload}
+      />
     </PagePanel>
   )
 }

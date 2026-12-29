@@ -8,6 +8,11 @@ import Loading from '../Loading.jsx'
 import '../../styles/classStream.css'
 
 const TYPE_LABEL = { DOCUMENT: 'Document', QUIZ: 'Quiz', ASSIGNMENT: 'Assignment' }
+const TYPE_BADGE_CLASS = {
+  DOCUMENT: 'stream-badge stream-badge--document',
+  QUIZ: 'stream-badge stream-badge--quiz',
+  ASSIGNMENT: 'stream-badge stream-badge--assignment',
+}
 const SOURCE_LABEL = { documents: 'Documents', quizzes: 'Quizzes', assignments: 'Assignments' }
 
 export default function StreamTab({ classId }) {
@@ -47,14 +52,14 @@ export default function StreamTab({ classId }) {
     {events.length > 0 && <ul className="stream-events" aria-label="Stream content">
       {events.map((event) => <li key={event.key}>
         <Link className="stream-event" to={event.targetPath} aria-label={`Open ${TYPE_LABEL[event.kind]}: ${event.title}`}>
-          <span className="badge badge-published">{TYPE_LABEL[event.kind]}</span>
+          <span className={TYPE_BADGE_CLASS[event.kind] || 'badge badge-published'}>{TYPE_LABEL[event.kind]}</span>
           <div className="stream-event-body">
             <h3>{event.title}</h3>
             <p>{event.timeLabel}: <time dateTime={event.occurredAt}>{formatDateTimeGmt7(event.occurredAt)} GMT+7</time></p>
             {event.deadline && <p>Deadline: {formatDateTimeGmt7(event.deadline)} GMT+7</p>}
             {event.fileName && <p>File: {event.fileName}</p>}
           </div>
-          <span aria-hidden="true">View</span>
+          <span className="stream-event-action" aria-hidden="true">View</span>
         </Link>
       </li>)}
     </ul>}

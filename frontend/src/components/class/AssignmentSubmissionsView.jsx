@@ -121,39 +121,42 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
     {error && <p role="alert">{error}</p>}
     {!error && rows.length === 0 && <p>{STRINGS.assignments.submissionsEmpty}</p>}
     {rows.length > 0 && <div className="table-card" style={{ overflowX: 'auto' }}>
-      <table className="data-table" style={{ width: '100%', minWidth: '1080px', tableLayout: 'fixed' }}>
+      <table className="data-table grading-table">
         <thead><tr>
-          <th style={{ width: '180px' }}>{STRINGS.assignments.submissionsStudent}</th>
-          <th style={{ width: '110px' }}>{STRINGS.assignments.submissionsStatus}</th>
-          <th style={{ width: '200px' }}>{STRINGS.assignments.submissionsFile}</th>
-          <th style={{ width: '150px' }}>{STRINGS.assignments.submittedAt}</th>
-          <th style={{ width: '110px' }}>{STRINGS.assignments.gradingScore}</th>
-          <th style={{ width: '200px' }}>{STRINGS.assignments.gradingFeedback}</th>
-          <th style={{ width: '130px' }} />
+          <th style={{ width: '18%' }}>{STRINGS.assignments.submissionsStudent}</th>
+          <th style={{ width: '11%' }}>{STRINGS.assignments.submissionsStatus}</th>
+          <th style={{ width: '24%' }}>{STRINGS.assignments.submissionsFile}</th>
+          <th style={{ width: '11%' }}>{STRINGS.assignments.gradingScore}</th>
+          <th style={{ width: '22%' }}>{STRINGS.assignments.gradingFeedback}</th>
+          <th style={{ width: '14%' }} aria-label={STRINGS.common.actions}>
+            <span className="visually-hidden">{STRINGS.common.actions}</span>
+          </th>
         </tr></thead>
         <tbody>{rows.map((row) => <tr key={row.id}>
-          <td><div>{row.displayName}</div><small>{row.username}</small></td>
+          <td><div style={{ overflowWrap: 'anywhere' }}>{row.displayName}</div><small>{row.username}</small></td>
           <td><StatusBadge status={statusLabel(row.status)} /></td>
-          <td>{row.submissionId && row.filename ? <button type="button" className="btn btn-secondary"
-            style={{ maxWidth: '100%', boxSizing: 'border-box', whiteSpace: 'normal', justifyContent: 'flex-start' }}
-            onClick={() => download(row)} aria-label={`${STRINGS.assignments.submissionsDownload} ${row.filename}`}>
-            <AssetImage slot={getFileSlot(row.filename)} width={16} height={16} alt="" style={{ flexShrink: 0 }} />
-            <span style={{ minWidth: 0, overflowWrap: 'anywhere', textAlign: 'left' }}>{row.filename}</span>
-            <AssetImage slot="ui-download" width={14} height={14} alt="" style={{ flexShrink: 0 }} />
-          </button> : STRINGS.assignments.submissionsNoFile}</td>
-          <td>{gmt7(row.submittedAt)}</td>
+          <td>{row.submissionId && row.filename ? <>
+            <button type="button" className="btn btn-secondary grading-file-btn"
+              title={row.filename}
+              onClick={() => download(row)} aria-label={`${STRINGS.assignments.submissionsDownload} ${row.filename}`}>
+              <AssetImage slot={getFileSlot(row.filename)} width={16} height={16} alt="" style={{ flexShrink: 0 }} />
+              <span className="grading-file-name">{row.filename}</span>
+              <AssetImage slot="ui-download" width={14} height={14} alt="" style={{ flexShrink: 0 }} />
+            </button>
+            {row.submittedAt && <div className="grading-submitted-meta">{gmt7(row.submittedAt)}</div>}
+          </> : STRINGS.assignments.submissionsNoFile}</td>
           <td><input type="text" inputMode="decimal"
-            className="form-input" style={{ width: '90px' }} aria-label={`${STRINGS.assignments.gradingScore} ${row.displayName}`}
+            className="form-input" style={{ width: '100%', maxWidth: '84px', boxSizing: 'border-box' }} aria-label={`${STRINGS.assignments.gradingScore} ${row.displayName}`}
             disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.score ?? (row.score == null ? '' : Number(row.score).toFixed(2))}
             onChange={(event) => setForms((previous) => updateGradingFormField(previous, downloadedVersions, row, 'score', event.target.value))} /></td>
           <td><textarea className="form-input" style={{ width: '100%', minHeight: '64px', boxSizing: 'border-box', resize: 'vertical' }}
             aria-label={`${STRINGS.assignments.gradingFeedback} ${row.displayName}`} maxLength={5000}
             disabled={Boolean(lockReason(row)) || savingId !== null} value={forms[row.id]?.feedback ?? row.feedback ?? ''}
             onChange={(event) => setForms((previous) => updateGradingFormField(previous, downloadedVersions, row, 'feedback', event.target.value))} /></td>
-          <td><button type="button" className="btn btn-primary"
+          <td><button type="button" className="btn btn-primary grading-save-btn"
             disabled={Boolean(lockReason(row)) || savingId !== null} onClick={() => saveGrade(row)}>
             {STRINGS.assignments.saveGradeBtn}</button>
-            {lockReason(row) && <p>{lockReason(row)}</p>}
+            {lockReason(row) && <p style={{ fontSize: '12px', marginTop: 'var(--space-1)' }}>{lockReason(row)}</p>}
             {messages[row.id] && <FieldError message={messages[row.id]} />}</td>
         </tr>)}</tbody>
       </table>

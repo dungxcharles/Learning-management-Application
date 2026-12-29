@@ -121,30 +121,33 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
         aria-labelledby="doc-preview-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <h3 id="doc-preview-title" className="modal-title" style={{ wordBreak: 'break-word' }}>
-          {doc.title || filename}
-        </h3>
+        <div className="doc-preview-header">
+          <h3 id="doc-preview-title" className="modal-title">
+            {doc.title || filename}
+          </h3>
+          <button
+            type="button"
+            className="doc-preview-close"
+            onClick={onClose}
+            aria-label="Close preview"
+          >
+            ×
+          </button>
+        </div>
 
-        <dl className="doc-preview-meta">
-          <dt>{STRINGS.common.file}</dt>
-          <dd>{filename}</dd>
+        <div className="doc-preview-meta-bar">
+          <span className="doc-preview-meta-file" title={filename}>{filename}</span>
+          <span className="doc-preview-meta-sep" aria-hidden="true">·</span>
+          <span>{fileType}</span>
+          <span className="doc-preview-meta-sep" aria-hidden="true">·</span>
+          <span>{formatFileSize(doc.fileSizeBytes ?? doc.fileSize)}</span>
+          <span className="doc-preview-meta-sep" aria-hidden="true">·</span>
+          <span>{postedAt === '—' ? 'Posted —' : `Posted ${postedAt} GMT+7`}</span>
+        </div>
 
-          <dt>{STRINGS.common.type}</dt>
-          <dd>{fileType}</dd>
-
-          <dt>{STRINGS.common.size}</dt>
-          <dd>{formatFileSize(doc.fileSizeBytes ?? doc.fileSize)}</dd>
-
-          <dt>Posted (GMT+7)</dt>
-          <dd>{postedAt === '—' ? '—' : `${postedAt} GMT+7`}</dd>
-
-          {doc.description && (
-            <>
-              <dt>{STRINGS.documents.descriptionLabel}</dt>
-              <dd style={{ whiteSpace: 'pre-wrap' }}>{doc.description}</dd>
-            </>
-          )}
-        </dl>
+        {doc.description && (
+          <p className="doc-preview-desc">{doc.description}</p>
+        )}
 
         {supportsInlinePreview ? (
           <div className="doc-preview-surface" data-preview-kind={previewKind}>
@@ -190,7 +193,7 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
           </p>
         )}
 
-        <div className="modal-actions">
+        <div className="modal-actions doc-preview-footer">
           <button
             type="button"
             className="btn btn-secondary"

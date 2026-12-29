@@ -110,6 +110,17 @@
   color: inherit;
 }
 
+.class-card-main-link:hover,
+.class-card-main-link:focus-visible {
+  text-decoration: none;
+}
+
+.class-card-main-link:hover .list-row-title,
+.class-card-main-link:focus-visible .list-row-title {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
 .class-card-main-link:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 4px;

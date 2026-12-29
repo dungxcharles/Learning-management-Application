@@ -55,6 +55,7 @@ export default function WelcomeNavbar() {
         to="/"
         className="welcome-brand"
         onClick={handleBrandClick}
+        aria-label={STRINGS.brand.name}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -63,16 +64,6 @@ export default function WelcomeNavbar() {
         }}
       >
         <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
-        <span
-          style={{
-            fontSize: '18px',
-            fontWeight: 700,
-            color: 'var(--color-text)',
-            letterSpacing: '-0.02em',
-          }}
-        >
-          {STRINGS.brand.name}
-        </span>
       </Link>
 
       <div

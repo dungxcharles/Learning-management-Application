@@ -177,8 +177,7 @@ export default function RegisterPage() {
             <input
               id="reg-password"
               type={showPassword ? 'text' : 'password'}
-              className="form-input auth-input-field"
-              style={{ paddingRight: '56px' }}
+              className="form-input auth-input-field auth-input-password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder={STRINGS.auth.passwordPlaceholder}
@@ -210,8 +209,7 @@ export default function RegisterPage() {
             <input
               id="reg-confirmPassword"
               type={showConfirmPassword ? 'text' : 'password'}
-              className="form-input auth-input-field"
-              style={{ paddingRight: '56px' }}
+              className="form-input auth-input-field auth-input-password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder={STRINGS.auth.confirmPasswordPlaceholder}
@@ -266,9 +264,12 @@ export default function RegisterPage() {
         </button>
       </form>
 
-      <div style={{ marginTop: 'var(--space-5)', textAlign: 'center', fontSize: '14px' }}>
+      <div style={{ marginTop: 'var(--space-4)', textAlign: 'center', fontSize: '14px' }}>
+        <span style={{ color: 'var(--color-text-muted)' }}>
+          Already have an account?{' '}
+        </span>
         <Link to="/login" style={{ color: 'var(--color-accent)', fontWeight: 600 }}>
-          {STRINGS.auth.switchToLogin}
+          Sign In
         </Link>
       </div>
     </AuthSplitLayout>

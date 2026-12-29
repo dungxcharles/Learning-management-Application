@@ -94,9 +94,14 @@ export default function DocumentList({
                         <AssetImage slot={slot} width={20} height={20} alt="" />
                       </span>
                       <div style={{ minWidth: 0 }}>
-                        <div style={{ color: 'var(--color-text)', fontWeight: 600, fontSize: '14px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <button
+                          type="button"
+                          onClick={() => handlePreview(doc)}
+                          title={`Preview ${doc.title || filename}`}
+                          className="doc-list-title-btn"
+                        >
                           {doc.title}
-                        </div>
+                        </button>
                         {doc.description && (
                           <div style={{ color: 'var(--color-text-muted)', fontSize: '12px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {doc.description}
@@ -104,27 +109,9 @@ export default function DocumentList({
                         )}
                         <button
                           type="button"
-                          onClick={() => handleOpen(doc)}
+                          onClick={() => handlePreview(doc)}
                           title={filename}
-                          style={{
-                            background: 'none',
-                            border: 'none',
-                            padding: 0,
-                            color: 'var(--color-text-muted)',
-                            fontWeight: 400,
-                            fontSize: '12px',
-                            textAlign: 'left',
-                            cursor: 'pointer',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                            textDecoration: 'none',
-                            fontFamily: 'inherit',
-                          }}
-                          onMouseEnter={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
-                          onMouseLeave={(e) => { e.currentTarget.style.textDecoration = 'none' }}
-                          onFocus={(e) => { e.currentTarget.style.textDecoration = 'underline' }}
-                          onBlur={(e) => { e.currentTarget.style.textDecoration = 'none' }}
+                          className="doc-list-filename-btn"
                         >
                           {filename} · {doc.fileType}
                         </button>
