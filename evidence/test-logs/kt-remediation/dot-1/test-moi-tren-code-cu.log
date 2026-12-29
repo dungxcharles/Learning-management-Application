@@ -1,0 +1,19 @@
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 9.693 s <<< FAILURE! -- in com.learnclass.assignment.TeacherSubmissionIntegrationTest
+[ERROR] Tests run: 7, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.904 s <<< FAILURE! -- in com.learnclass.classes.ClassCreateIntegrationTest
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 2.971 s <<< FAILURE! -- in com.learnclass.classes.ClassConcurrencyIntegrationTest
+[ERROR] Tests run: 18, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 19.87 s <<< FAILURE! -- in com.learnclass.quiz.QuizEditIntegrationTest
+[ERROR] Tests run: 7, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 1.873 s <<< FAILURE! -- in com.learnclass.common.InputBoundaryIntegrationTest
+[ERROR] Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 2.256 s <<< FAILURE! -- in com.learnclass.common.DatabaseUnavailableIntegrationTest
+[ERROR]   TeacherSubmissionIntegrationTest.feedbackIsTrimmedBeforeLengthCheckAndBlankBecomesNull:307 expected: <Good work
+[ERROR]   ClassConcurrencyIntegrationTest.updateChecksOwnerOnLockedRow:153 Expected java.util.concurrent.ExecutionException to be thrown, but nothing was thrown.
+[ERROR]   ClassConcurrencyIntegrationTest.updateWaitsForConcurrentDelete_thenReturns404:137 Unexpected type, expected: <com.learnclass.common.BusinessException> but was: <org.springframework.orm.ObjectOptimisticLockingFailureException>
+[ERROR]   ClassCreateIntegrationTest.blankDescriptionIsStoredAsNullOnCreateAndUpdate:121 expected: <null> but was: <>
+[ERROR]   DatabaseUnavailableIntegrationTest.optimisticConflict_409WithoutDatabaseUnavailableLog_lockFailureStill503:162->assertApiError:183 {"timestamp":"2026-12-29T13:28:58.161237141Z","status":503,"errorCode":"SERVICE_UNAVAILABLE","message":"Dịch vụ tạm thời không khả dụng, vui lòng thử lại sau","fieldErrors":null} ==> expected: <409> but was: <503>
+[ERROR]   InputBoundaryIntegrationTest.deadlineOutsideYears1To9999_400:132->assertField:229->ok:224 {"id":20,"classId":40,"title":"Quiz","description":null,"status":"DRAFT","deadline":"+10000-01-01T00:00:00Z","timeLimit":null,"shuffleQuestions":false,"shuffleOptions":false,"questionCount":0,"attemptCount":0,"isLocked":false,"studentStatus":null,"attemptId":null,"score":null,"effectiveEndTime":null
+[ERROR]   InputBoundaryIntegrationTest.nulInJsonText_400WithFieldName:76->assertField:229->ok:224 {"timestamp":"2026-12-29T13:28:55.721195983Z","status":409,"errorCode":"CONFLICT","message":"Xung đột dữ liệu","fieldErrors":null} ==> expected: <400> but was: <409>
+[ERROR]   InputBoundaryIntegrationTest.nulInMultipartText_400WithFieldName:106->assertField:229->ok:224 {"timestamp":"2026-12-29T13:28:56.490742307Z","status":409,"errorCode":"CONFLICT","message":"Xung đột dữ liệu","fieldErrors":null} ==> expected: <400> but was: <409>
+[ERROR]   InputBoundaryIntegrationTest.usernameAndJoinCode_doNotDependOnServerLocale:185 expected: <kt_istanbul> but was: <kt_ıstanbul>
+[ERROR]   InputBoundaryIntegrationTest.wrongJsonTypes_400:148 "timeLimit":"30" ==> expected: <400> but was: <201>
+[ERROR]   QuizEditIntegrationTest.publishedQuizWithoutAttemptsRejectsAnotherPastDeadlineAndKeepsData:165 deadline 2026-12-28T13:28:54.179277302Z ==> expected: <400 BAD_REQUEST> but was: <200 OK>
+[ERROR] Tests run: 52, Failures: 11, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE

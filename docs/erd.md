@@ -1,6 +1,6 @@
 # LearnClass — ERD & Data Model (Spec.md §8.1, Baseline v2.0)
 
-Canonical DDL: `backend/src/main/resources/schema.sql` (**15 tables** hiện hành = 11 bảng baseline MVP dưới đây + 3 bảng Notifications `V001` + bảng `user_hidden_class` `V002`; toàn bộ `UNIQUE`, `CHECK`, `TRIGGER` và JSONB `presentation_order`). Các phần thiết kế lịch sử STAB-06 và Wave 0 được giữ nguyên để truy vết.
+Canonical DDL: `backend/src/main/resources/schema.sql` (**15 tables** hiện hành = 11 bảng baseline MVP + 3 bảng Notifications `V001` + bảng `user_hidden_class` `V002`; `UNIQUE`, `CHECK`, `TRIGGER` và JSONB `presentation_order`). Database chỉ ép một phần quy tắc; độ dài tối thiểu, định dạng, khoảng giá trị và số đáp án đúng do service kiểm, xem [bảng ràng buộc](#ràng-buộc-ở-database-và-ở-service). Sơ đồ dưới đây vẽ đủ 15 bảng đang chạy. Các phần STAB-06 và `V002` phía sau ghi lại quá trình thiết kế; câu “chưa triển khai” trong đó là trạng thái tại ngày lập.
 
 ## Entity relationship diagram
 
@@ -21,13 +21,19 @@ erDiagram
     question_option ||--o{ quiz_answer : "selected_option_id"
     assignment ||--o{ submission : "UNIQUE(assignment_id,student_id)"
     users ||--o{ submission : "1 current submission"
+    users ||--o{ notification_event : "acts (actor_id)"
+    classes |o--o{ notification_event : "class_id, SET NULL on delete"
+    notification_event ||--o{ notification : "UNIQUE(event_id,recipient_id)"
+    users ||--o{ notification : "receives (recipient_id)"
+    users ||--o{ user_hidden_class : "hides (user_id)"
+    classes ||--o{ user_hidden_class : "class_id, CASCADE on delete"
 
     users {
         bigint id PK
-        varchar username UK "lowercase"
+        varchar username UK "max 30, lowercase by service"
         varchar password_hash "BCrypt, never via API"
         varchar display_name
-        varchar role "TEACHER|STUDENT"
+        varchar role "CHECK TEACHER|STUDENT"
         int token_version "default 1, U-12/U-20"
         timestamptz created_at
     }
@@ -35,7 +41,7 @@ erDiagram
         bigint id PK
         varchar name
         varchar description
-        char join_code UK "^[A-Z0-9]{6}$"
+        char join_code UK "char(6), format by service"
         bigint teacher_id FK
         timestamptz created_at
     }
@@ -54,7 +60,7 @@ erDiagram
         varchar original_file_name
         varchar stored_file_path "UUID on disk §5.3"
         varchar content_type
-        bigint file_size "<=10485760"
+        bigint file_size "NOT NULL, 10 MB limit by service"
         timestamptz created_at
         timestamptz updated_at
     }
@@ -63,12 +69,13 @@ erDiagram
         bigint class_id FK
         varchar title
         varchar description
-        varchar status "DRAFT|PUBLISHED"
-        timestamptz deadline
-        int time_limit "1..180 min"
+        varchar status "CHECK DRAFT|PUBLISHED"
+        timestamptz deadline "nullable, required at publish by service"
+        int time_limit "nullable, 1..180 min by service"
         boolean shuffle_questions
         boolean shuffle_options
         timestamptz created_at
+        timestamptz published_at "V001, nullable, CHECK only when PUBLISHED"
     }
     question {
         bigint id PK
@@ -80,7 +87,7 @@ erDiagram
         bigint id PK
         bigint question_id FK
         varchar content
-        boolean is_correct "exactly 1 per question at publish"
+        boolean is_correct "exactly 1 per question at publish, by service"
     }
     quiz_attempt {
         bigint id PK
@@ -89,8 +96,8 @@ erDiagram
         timestamptz start_time
         timestamptz effective_end_time "min(deadline, start+limit)"
         timestamptz submit_time
-        varchar status "IN_PROGRESS|SUBMITTED"
-        numeric score "NULL vs 0.00 §5.4"
+        varchar status "CHECK IN_PROGRESS|SUBMITTED"
+        numeric score "numeric(4,2), NULL vs 0.00 §5.4, 0..10 by service"
         jsonb presentation_order "fixed shuffle QZ-05"
         unique quiz_id_student_id
     }
@@ -98,7 +105,7 @@ erDiagram
         bigint id PK
         bigint attempt_id FK
         bigint question_id FK
-        bigint selected_option_id FK
+        bigint selected_option_id FK "nullable"
         timestamptz updated_at
         unique attempt_id_question_id
     }
@@ -106,13 +113,14 @@ erDiagram
         bigint id PK
         bigint class_id FK
         varchar title
-        varchar instructions "required when PUBLISHED"
-        varchar status "DRAFT|PUBLISHED"
-        timestamptz deadline
+        varchar instructions "nullable, required at publish by service"
+        varchar status "CHECK DRAFT|PUBLISHED"
+        timestamptz deadline "nullable, required at publish by service"
         varchar attachment_original_name "nullable"
-        varchar attachment_stored_path
-        bigint attachment_size
+        varchar attachment_stored_path "nullable"
+        bigint attachment_size "nullable, 10 MB limit by service"
         timestamptz created_at
+        timestamptz published_at "V001, nullable, CHECK only when PUBLISHED"
     }
     submission {
         bigint id PK
@@ -121,14 +129,74 @@ erDiagram
         varchar original_file_name
         varchar stored_file_path
         varchar content_type
-        bigint file_size
+        bigint file_size "NOT NULL, 10 MB limit by service"
         timestamptz submitted_at
-        numeric score "NULL=ungraded"
+        numeric score "numeric(4,2), NULL=ungraded, 0..10 by service"
         varchar feedback
         timestamptz graded_at
+        bigint grade_revision "V001, default 0, CHECK >=0"
         unique assignment_id_student_id
     }
+    notification_state {
+        smallint id PK "CHECK id=1"
+        timestamptz activated_at "write-once by trigger, NULL = off"
+    }
+    notification_event {
+        uuid id PK
+        varchar source_type "CHECK DOCUMENT|QUIZ|ASSIGNMENT|SUBMISSION|CLASS_MEMBER"
+        bigint source_id "CHECK >0"
+        varchar event_family "CHECK CREATED|PUBLISHED|GRADE_CHANGED|SUBMITTED|JOINED"
+        bigint source_version "CHECK >=1"
+        varchar type "CHECK 7 types"
+        bigint class_id FK "nullable"
+        bigint actor_id FK
+        varchar target_type "CHECK DOCUMENT|QUIZ|ASSIGNMENT|CLASS"
+        bigint target_id "CHECK >0"
+        varchar title
+        timestamptz occurred_at
+        numeric score_before "CHECK 0..10, grade events only"
+        numeric score_after "CHECK 0..10, grade events only"
+        unique source_type_id_family_version
+    }
+    notification {
+        bigint id PK
+        uuid event_id FK
+        bigint recipient_id FK
+        timestamptz read_at "NULL=unread"
+        timestamptz created_at
+        unique event_id_recipient_id
+    }
+    user_hidden_class {
+        bigint user_id PK,FK
+        bigint class_id PK,FK
+        timestamptz hidden_at
+    }
 ```
+
+`notification_state` là bảng một dòng, không có khóa ngoại nên đứng riêng trong sơ đồ. `source_id` và `target_id` của `notification_event` là tham chiếu theo loại, không phải khóa ngoại.
+
+## Ràng buộc ở database và ở service
+
+Đối chiếu `schema.sql` với `pg_constraint` của database thật ngày 29/12/2026 (`KT-024`). Ngoài kiểu dữ liệu, độ dài tối đa của `VARCHAR`, `NOT NULL`, khóa chính và khóa ngoại, database chỉ có các ràng buộc ở cột giữa. Ghi thẳng vào database bằng SQL sẽ không bị chặn bởi các quy tắc ở cột phải.
+
+| Bảng | Database ép (`CHECK`, `UNIQUE`, trigger) | Chỉ kiểm ở service (Spec §5) |
+|---|---|---|
+| `users` | `UNIQUE(username)`; `role` là `TEACHER` hoặc `STUDENT` | `username` 4–30 ký tự, đúng định dạng và lưu chữ thường; mật khẩu; tên hiển thị tối thiểu 2 ký tự |
+| `classes` | `UNIQUE(join_code)`; `join_code` kiểu `CHAR(6)` | Mã chỉ gồm `A-Z0-9`; tên lớp tối thiểu 3 ký tự; chủ lớp phải là Teacher |
+| `class_member` | `UNIQUE(class_id, student_id)` | Thành viên phải là Student |
+| `document` | Không có | Loại file, dung lượng 1 byte đến 10 MB, tiêu đề tối thiểu 3 ký tự |
+| `quiz` | `status`; `published_at` chỉ có khi `PUBLISHED` | `time_limit` 1–180 và `deadline` bắt buộc khi giao; khóa sửa/xóa khi đã có Attempt |
+| `question`, `question_option` | Không có | Đúng 4 lựa chọn và đúng 1 đáp án đúng khi giao |
+| `quiz_attempt` | `status`; `UNIQUE(quiz_id, student_id)` | `score` 0–10; `effective_end_time`; cấu trúc `presentation_order` |
+| `quiz_answer` | `UNIQUE(attempt_id, question_id)` | Câu hỏi thuộc đề và lựa chọn thuộc câu hỏi |
+| `assignment` | `status`; `published_at` chỉ có khi `PUBLISHED` | `instructions`, `deadline` bắt buộc khi giao; file đề PDF/DOCX tối đa 10 MB |
+| `submission` | `UNIQUE(assignment_id, student_id)`; `grade_revision >= 0` | `score` 0–10 và tối đa 2 chữ số thập phân; file PDF/DOCX tối đa 10 MB |
+| `notification_state` | `id = 1`; trigger cấm xóa, cấm `TRUNCATE` và cấm sửa `activated_at` sau khi bật | Không có |
+| `notification_event` | `source_id > 0`, `target_id > 0`, `source_version >= 1`; bộ loại–nguồn–đích khớp nhau; **điểm 0–10** và chỉ có ở sự kiện điểm; `UNIQUE(source_type, source_id, event_family, source_version)` | Người nhận đúng lớp, thời điểm bật thông báo |
+| `notification` | `UNIQUE(event_id, recipient_id)` | Chỉ người nhận đọc được |
+| `user_hidden_class` | Khóa chính `(user_id, class_id)` | Người dùng thuộc lớp |
+
+Cột `NUMERIC(4,2)` nhận tới `99.99`, nên không thay được cho kiểm tra 0–10. Khóa ngoại có `ON DELETE`: `question`, `question_option`, `quiz_answer.attempt_id` và `user_hidden_class.class_id` xóa theo (`CASCADE`); `notification_event.class_id` về `NULL`. Các khóa ngoại khác chặn xóa.
 
 ## Lifecycle rules (Spec §8.4)
 
@@ -251,11 +319,11 @@ Toàn bộ schema 14 bảng (`schema.sql` và `V001__stabilization_publish_notif
 
 ---
 
-## PART-B — Thiết kế ERD & Migration `V002` gọn (Wave 0 — 27/12/2026)
+## PART-B — ERD & Migration `V002` gọn (đã triển khai)
 
-Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-04`) và [docs/api.md §PART-B](api.md). **Tại Wave 0 đây là thiết kế đã chốt phạm vi, chưa sửa `schema.sql` hay tạo file SQL migration.** Thực thi ở task **`PB-03`** (Wave 3A) trước khi code `G08` và `Notifications mở rộng`.
+Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-04`) và [docs/api.md §PART-B](api.md). Thiết kế chốt ở Wave 0 (27/12/2026), **đã triển khai ở `PB-03` (`e472277`)**: `schema.sql` có đủ 15 bảng và có file `V002__part_b_hide_and_notifications.sql`. `G08` dùng bảng này từ `PB-04`, Notifications mở rộng từ `PB-05`.
 
-Target sau `V002`: **15 bảng** = 14 bảng hiện hành (`V001`) + 1 bảng mới `user_hidden_class` + mở rộng `CHECK` constraint trên `notification_event`. **Không** thay đổi bất kỳ PK/FK/dữ liệu cũ nào và **không** thêm bảng cho `G09` hay nhiều file `G12` (để sau ở `V003`).
+Sau `V002`: **15 bảng** = 14 bảng của `V001` + 1 bảng mới `user_hidden_class` + mở rộng `CHECK` constraint trên `notification_event`. **Không** thay đổi bất kỳ PK/FK/dữ liệu cũ nào và **không** thêm bảng cho `G09` hay nhiều file `G12` (để sau ở `V003`).
 
 ### 1. Bảng mới thứ 15: `user_hidden_class` (`G08`)
 

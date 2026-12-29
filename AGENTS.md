@@ -19,7 +19,7 @@
 | Kịch bản QA và dữ liệu mẫu | [Tài liệu kiểm thử](docs/tests/README.md) và Spec §12 |
 | Đặc tả UI/UX prototype (Welcome và toàn bộ màn hình, mock, animation) | [docs/ui-spec.md](docs/ui-spec.md), [plans/ui/README.md](plans/ui/README.md) |
 | Tìm chức năng/component UI đã làm | [docs/ui-index.md](docs/ui-index.md) |
-| Hướng dẫn lập kế hoạch, kiến trúc hoặc bảo mật | [Lập kế hoạch](Skills/Plan_skill.md), [Kiến trúc backend](Skills/BE_architect.md), [Bảo mật backend](Skills/BE_Security_skill.md). Chỉ mở hướng dẫn phù hợp với việc được giao. |
+| Lập kế hoạch, giao việc cho AI, quy ước làm việc nhóm | [Cách làm việc với AI](plans/ai-workflow.md), [TEAMWORK.md](TEAMWORK.md). Kiến trúc và bảo mật backend: tra [API](docs/api.md), [ERD](docs/erd.md) và Spec §4, §10. |
 
 ## Triển khai và bàn giao
 

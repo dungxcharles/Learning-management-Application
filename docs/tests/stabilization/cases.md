@@ -2,7 +2,7 @@
 
 [Ma trận AC](README.md) · [Nguồn kết quả mong đợi](../../stabilization/spec.md) · [Task](../../../plans/stabilization/README.md).
 
-**43 TC bên dưới là kịch bản kiểm thử; trạng thái hiện hành xem [results](results.md).** BASE-01 Đạt setup; AUTH-01..05/STAB-02, UI-07..09/STAB-03 và UI-01..03/STAB-04 Đạt, mỗi task4/4GATE và đủ hồ sơ. AC-STAB-01/02/03/04/12/13 Đạt (6/20AC); TC/AC còn lại chưa nghiệm thu. Expected được giữ nguyên.
+**43 TC bên dưới là kịch bản kiểm thử.** File này chỉ giữ kịch bản và kết quả mong đợi; kết quả thực tế của từng GATE và AC ghi ở [results.md](results.md).
 
 ## 1. Baseline và dữ liệu
 

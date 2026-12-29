@@ -3,6 +3,8 @@
  * Testable directly with `node --test` without DOM/React dependencies.
  */
 
+import { STRINGS } from '../constants/strings.js'
+
 export const CLASS_VIEWS = Object.freeze({
   ACTIVE: 'active',
   HIDDEN: 'hidden',
@@ -90,6 +92,7 @@ export function applyClassVisibilityChange(classes, classId, hidden) {
  * Determine the UX outcome after POST /classes/join succeeds (idempotent 200 OK).
  * - New enrollment (including rejoin after leave/remove): stay on /classes and refresh Active list.
  * - Already enrolled (active or hidden): preserve hidden state and navigate straight to class stream.
+ * The server's `alreadyJoined` decides; the loaded list may be stale and is only the fallback (SUP-09).
  */
 export function resolveJoinClassOutcome(existingClasses, joinedClass) {
   const joinedId = joinedClass?.id
@@ -101,12 +104,18 @@ export function resolveJoinClassOutcome(existingClasses, joinedClass) {
   const existing = list.find(
     (item) => item && item.id !== undefined && item.id !== null && String(item.id) === targetId,
   )
-  if (!existing) {
+  const alreadyJoined = typeof joinedClass.alreadyJoined === 'boolean'
+    ? joinedClass.alreadyJoined
+    : Boolean(existing)
+  if (!alreadyJoined) {
     return { alreadyJoined: false, wasHidden: false, navigateTo: null }
   }
+  const wasHidden = typeof joinedClass.hidden === 'boolean'
+    ? joinedClass.hidden
+    : Boolean(existing?.hidden)
   return {
     alreadyJoined: true,
-    wasHidden: Boolean(existing.hidden),
+    wasHidden,
     navigateTo: `/classes/${encodeURIComponent(targetId)}/stream`,
   }
 }
@@ -130,6 +139,13 @@ export function shouldAcceptVisibilityResponse(
 export function formatDescriptionPreview(description) {
   if (typeof description !== 'string') return ''
   return description.replace(/\s+/g, ' ').trim()
+}
+
+/** Class name rule of Spec §5.1 (3–150 characters after trimming). Returns the message to show, or ''. */
+export function validateClassName(name) {
+  const length = String(name ?? '').trim().length
+  if (length === 0) return STRINGS.classes.nameRequired
+  return length < 3 || length > 150 ? STRINGS.classes.nameLength : ''
 }
 
 export const CLASS_ERROR_ACTIONS = Object.freeze({
@@ -193,7 +209,7 @@ export function mapClassActionError(err, action) {
       || action === CLASS_ERROR_ACTIONS.CREATE_CLASS
     ) {
       if (fieldErrors?.name) {
-        return 'Please enter a valid class name (3–150 characters).'
+        return STRINGS.classes.nameLength
       }
       if (fieldErrors?.description) {
         return 'Class description is invalid or exceeds the allowed length.'

@@ -1,0 +1,32 @@
+npm notice run learnclass-frontend@0.1.0 test:overview
+npm notice run node --test test/overviewData.test.js test/overviewDocumentsData.test.js test/overviewHomeData.test.js test/overviewResultsData.test.js
+✔ global order: deadline first, null last, class ascending and resource descending (0.876783ms)
+✔ status and exact link preserve server state without client eligibility calculations (0.31615ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (7.843266ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (0.313565ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (0.137055ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (0.133899ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (0.102427ms)
+✔ documentTarget builds safe deep-link and rejects malformed ids (0.70967ms)
+✔ compareOverviewDocuments sorts by microsecond createdAt desc, classId asc, id desc (0.497961ms)
+✔ collectOverviewDocuments enforces concurrency <= 4 and keeps errors distinct from empty classes (14.144945ms)
+✔ zero classes and aborted signal start zero requests; mid-flight abort rejects stale load (11.367682ms)
+✔ filterDocumentBatches filters by selected class and mergeDocumentBatches retries failed classes only (0.634134ms)
+✔ mismatched classId payload becomes an explicit class failure instead of empty or rewritten list (0.305961ms)
+✔ recent activity uses publishedAt ?? createdAt, STAB-09 tie-break, excludes DRAFT, never uses deadline, caps at 15 (1.742966ms)
+✔ upcoming deadlines uses serverTime, sorts deadline ASC, caps at 6, and excludes submitted/graded for Student (4.592268ms)
+✔ collectHomeSources bounds concurrency to <= 4, retries only failed tasks, and respects AbortController (13.161015ms)
+✔ Home GMT+7 timestamps remain identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (76.907524ms)
+✔ student results keep score 0.00 distinct from Awaiting grade, include submitTime, and build exact targets (1.735913ms)
+✔ teacher results read stats directly from LP-01..04 without client recalculation, preserve 0.00 vs em-dash, and cap concurrency <= 4 (9.599507ms)
+✔ teacher results surface missing stats or progress failure and Retry calls only failed items (0.544722ms)
+✔ Results GMT+7 formatting is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (80.491135ms)
+✔ production overview pages have zero imports of legacyOverviewService, legacyStreamService, or mock/db.js (0.74553ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 148.703188

@@ -1,0 +1,13 @@
+ℹ tests 165
+ℹ suites 0
+ℹ pass 165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 345.797377
+
+dist/index.html                   0.53 kB │ gzip:   0.35 kB
+dist/assets/index-DXJKX87q.css   55.72 kB │ gzip:   8.89 kB
+dist/assets/index-Dh4tvhMX.js   546.06 kB │ gzip: 155.17 kB
+✓ built in 1.45s

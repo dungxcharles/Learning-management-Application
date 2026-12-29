@@ -6,7 +6,7 @@
 
 Mỗi task STAB-00..12 có một file test trong thư mục chặng tương ứng, trừ STAB-00 ở gốc. File đó liệt kê các phép kiểm `GATE-STAB-xx-yy` bắt buộc, cách chạy và expected. **Phải đạt tất cả phép kiểm và mọi biến thể đã ghi mới được qua task.** Không đạt/Chưa chạy/skipped đều chặn.
 
-43 TC trong `cases.md` vẫn là nguồn kịch bản sản phẩm duy nhất; checklist GATE phân việc kiểm theo task, không tạo thêm AC hoặc đổi expected. Gate thành phần 06/07/10 không thay test tích hợp. Khi làm code sẽ bổ sung/chạy test tự động thích hợp và kiểm browser; các file này hiện là thiết kế kiểm thử. Kết quả sản phẩm chưa chạy, không kế thừa PASS lịch sử.
+43 TC trong `cases.md` vẫn là nguồn kịch bản sản phẩm duy nhất; checklist GATE phân việc kiểm theo task, không tạo thêm AC hoặc đổi expected. Gate thành phần 06/07/10 không thay test tích hợp. Khi làm code sẽ bổ sung/chạy test tự động thích hợp và kiểm browser; các file này là thiết kế kiểm thử và không ghi kết quả. Cả đợt đã chạy và chốt 59/59 GATE, 20/20 AC: xem [results.md](results.md).
 
 **Bằng chứng bắt buộc của mỗi step:** [quy chuẩn báo cáo/ảnh/CURRENT](../../../plans/stabilization/evidence-rules.md) và [mẫu báo cáo sáu phần](../../../evidence/stabilization/templates/step-report.md). Thu cặp ảnh trước–sau đúng điều kiện/biến thể và log thực; lưu từng task/step/run. Test đã đạt nhưng thiếu ảnh/báo cáo/cập nhật bàn giao thì chưa chốt step/task. Thiếu điều kiện phải dừng hỏi và chờ trả lời, không bỏ bằng chứng để qua.
 

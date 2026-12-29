@@ -95,6 +95,8 @@ Tài khoản test: `teacher_demo / Teacher123@`, `student1_demo`, `student2_demo
 
 ## FE-PL-08 — Chấm bài: box file bằng nhau, Save all
 
+> **Đã được thay thế (29/12/2026):** nút **Save all** không còn trong sản phẩm. CR `1c5194f` chuyển sang chấm trực tiếp từng dòng (**Save Grade**) trong `AssignmentSubmissionsView.jsx`; `SUP-19` bổ sung hộp thoại hỏi trước khi rời màn hình lúc còn phần chưa lưu. `AssignmentGradingView.jsx` đã xóa. Nội dung dưới đây chỉ là lịch sử prototype.
+
 | TC | Kiểm | Mong đợi | Kết quả |
 |---|---|---|---|
 | TC-FE-PL-08-01 | Mở chấm assignment đã qua Deadline (`Programming Assignment 1`) | Mọi box file cùng rộng/cao; hàng không có file hiện box "No file" cùng cỡ | PASS |

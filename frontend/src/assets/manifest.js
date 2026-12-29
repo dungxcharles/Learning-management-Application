@@ -16,7 +16,12 @@ export const ASSET_MANIFEST = {
   'hero-chip-grading': { src: '/assets/hero/chip-grading.svg', width: 24, height: 24, type: 'image' },
   'hero-chip-progress': { src: '/assets/hero/chip-progress.svg', width: 24, height: 24, type: 'image' },
 
-  // Welcome: Features Switcher Media (16:10 vector illustrations on disk — zero 404 requests)
+  // Welcome: Intro & Features Media (16:10/16:9 English vector illustrations on disk — zero 404 requests)
+  'media-intro': {
+    src: '/assets/usecases/art-weekly.svg',
+    aspect: '16/9',
+    type: 'image',
+  },
   'media-classes': {
     src: '/assets/usecases/art-weekly.svg',
     aspect: '16/10',
@@ -50,18 +55,6 @@ export const ASSET_MANIFEST = {
   'card-quiz-take': { src: '/assets/cards/quiz-take.svg', width: 24, height: 24, type: 'image' },
   'card-assignments': { src: '/assets/cards/assignments.svg', width: 24, height: 24, type: 'image' },
   'card-progress': { src: '/assets/cards/progress.svg', width: 24, height: 24, type: 'image' },
-
-  // Welcome: Use Cases Tabs & Artwork
-  'usecase-tab-weekly': { src: '/assets/usecases/tab-weekly.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-quick': { src: '/assets/usecases/tab-quick.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-homework': { src: '/assets/usecases/tab-homework.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-exam': { src: '/assets/usecases/tab-exam.svg', width: 20, height: 20, type: 'image' },
-  'usecase-tab-checkins': { src: '/assets/usecases/tab-checkins.svg', width: 20, height: 20, type: 'image' },
-  'usecase-art-weekly': { src: '/assets/usecases/art-weekly.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-quick': { src: '/assets/usecases/art-quick.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-homework': { src: '/assets/usecases/art-homework.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-exam': { src: '/assets/usecases/art-exam.svg', aspect: '16/10', type: 'image' },
-  'usecase-art-checkins': { src: '/assets/usecases/art-checkins.svg', aspect: '16/10', type: 'image' },
 
   // UI Icons
   'ui-chevron-down': { src: '/assets/ui/chevron-down.svg', width: 16, height: 16, type: 'image' },
@@ -106,8 +99,8 @@ export const ASSET_MANIFEST = {
   'ui-attach': { src: '/assets/ui/attach.svg', width: 20, height: 20, type: 'image' },
   'ui-check-circle': { src: '/assets/ui/check-circle.svg', width: 20, height: 20, type: 'image' },
 
-  // UI Polish Slots (FE-PL-03..10)
-  'auth-hero': { src: '/assets/auth/hero.svg', width: 1920, height: 1080, type: 'image' },
+  // UI Polish Slots (FE-PL-03..10, FE-AUTH-02)
+  'auth-hero': { src: '/assets/auth/hero-a.jpg', width: 2560, height: 1440, type: 'image' },
   'auth-field-user': { src: '/assets/auth/field-user.svg', width: 20, height: 20, type: 'image' },
   'auth-field-lock': { src: '/assets/auth/field-lock.svg', width: 20, height: 20, type: 'image' },
   'nav-stream': { src: '/assets/nav/stream.svg', width: 20, height: 20, type: 'image' },
@@ -116,4 +109,3 @@ export const ASSET_MANIFEST = {
   'nav-results': { src: '/assets/nav/results.svg', width: 20, height: 20, type: 'image' },
   'ui-bell': { src: '/assets/ui/bell.svg', width: 20, height: 20, type: 'image' },
 }
-

@@ -1,11 +1,11 @@
 # Danh mục kiểm thử UI prototype
 
-Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7. Các TC là kịch bản chạy tay trên prototype (frontend chưa có test runner và không được thêm dependency). Ghi kết quả thật (Đạt / Không đạt / Chưa chạy) vào [evidence/ui.md](../../../evidence/ui.md).
+Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7. Các TC là kịch bản chạy trên trình duyệt. Phần logic có test tự động trong `frontend/test/` (`npm run test:all`, Node test runner, không thêm dependency). Ghi kết quả thật (Đạt / Không đạt / Chưa chạy) vào [evidence/ui.md](../../../evidence/ui.md) hoặc evidence của đợt.
 
 ## Kiểm tra chung cho mọi case
 
 - `npm run build` trong `frontend/` thành công.
-- Kích thước 1280px và 768px không vỡ khung, không cuộn ngang.
+- Kích thước 1280px và 768px không vỡ khung, trang không cuộn ngang (thanh tab trong trang lớp được cuộn trong chính nó).
 - Bật `prefers-reduced-motion: reduce`: mọi animation hiện trạng thái cuối ngay.
 - `grep` không thấy icon/emoji/glyph và chữ tiếng Việt trong `frontend/src` (ngoài comment).
 
@@ -15,9 +15,9 @@ Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7. Các TC là kịch bản chạ
 |---|---|
 | Nền tảng frontend dùng chung | [FE-SET-01](fe-set-01.md) |
 | Welcome: Navbar và Hero | [FE-WEL-01](fe-wel-01.md) |
-| Welcome: Feature switcher và gạch chân vẽ ra | [FE-WEL-02](fe-wel-02.md) |
+| Welcome: Feature switcher (*bị thay thế*, xem FE-WEL v2) | [FE-WEL-02](fe-wel-02.md) |
 | Welcome: Panel lợi ích và panel tính năng | [FE-WEL-03](fe-wel-03.md) |
-| Welcome: Ứng dụng của app (use cases) | [FE-WEL-04](fe-wel-04.md) |
+| Welcome: Use cases (*bị thay thế*, xem FE-WEL v2) | [FE-WEL-04](fe-wel-04.md) |
 | Welcome: FAQ dạng accordion | [FE-WEL-05](fe-wel-05.md) |
 | Welcome: Lời chứng thực (marquee hai hàng ngược chiều) | [FE-WEL-07](fe-wel-07.md) |
 | Welcome: Footer và ráp trang | [FE-WEL-06](fe-wel-06.md) |
@@ -37,3 +37,6 @@ Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7. Các TC là kịch bản chạ
 | Assignment: soạn, Student, chấm bài (bám mockup) | [FE-VIS-03](fe-vis-03.md) |
 | Quiz làm bài, kết quả, Progress (bám mockup) | [FE-VIS-04](fe-vis-04.md) |
 | Chạy thử xuyên suốt và hoàn thiện bảng tra | [FE-QA-01](fe-qa-01.md) |
+| Trang Welcome v2 đang chạy: thứ tự khối, nền WebGL, ghim theo cuộn | [FE-WEL v2](fe-wel-v2.md) |
+| Linh vật mèo cam | [FE-MO-03](fe-mo-03.md) |
+| Hiệu ứng con trỏ `PointerFx` | [FE-MO-04](fe-mo-04.md) |

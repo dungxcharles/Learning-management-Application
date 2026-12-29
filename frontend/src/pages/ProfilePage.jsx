@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { authService } from '../services/authService.js'
+import { getNewPasswordProblem } from '../services/passwordRules.js'
 import FieldError from '../components/FieldError.jsx'
 import Loading from '../components/Loading.jsx'
 import PagePanel from '../components/PagePanel.jsx'
@@ -20,10 +21,7 @@ function mapPasswordFieldErrors(err) {
     mapped.current = STRINGS.auth.errors.wrongCurrentPassword
   }
   if (fields.newPassword) {
-    const raw = String(fields.newPassword).toLowerCase()
-    mapped.new = raw.includes('khác') || raw.includes('different') || raw.includes('same')
-      ? STRINGS.auth.errors.newPasswordSameAsCurrent
-      : STRINGS.auth.errors.passwordInvalid
+    mapped.new = STRINGS.auth.errors.passwordInvalid
   }
   if (fields.confirmPassword) {
     mapped.confirm = STRINGS.auth.errors.passwordMismatch
@@ -55,11 +53,14 @@ export default function ProfilePage() {
 
   useEffect(() => {
     setDisplayName(currentUser?.displayName || '')
+  }, [currentUser?.id, currentUser?.displayName])
+
+  useEffect(() => {
     setNameError('')
     setNameSuccess('')
     setPassErrors({})
     setPassSuccess('')
-  }, [currentUser?.id, currentUser?.displayName])
+  }, [currentUser?.id])
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault()
@@ -91,8 +92,9 @@ export default function ProfilePage() {
     if (!currentPassword) {
       errs.current = STRINGS.auth.errors.currentPasswordRequired
     }
-    if (!newPassword || newPassword.length < 6 || newPassword.length > 72 || newPassword !== newPassword.trim()) {
-      errs.new = STRINGS.auth.errors.passwordInvalid
+    const passwordProblem = getNewPasswordProblem(newPassword)
+    if (passwordProblem) {
+      errs.new = STRINGS.auth.errors[passwordProblem]
     }
     if (newPassword !== confirmNewPassword) {
       errs.confirm = STRINGS.auth.errors.passwordMismatch

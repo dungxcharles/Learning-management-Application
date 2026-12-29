@@ -1,0 +1,68 @@
+PM-10: bản trước khi sửa (cbc47ee cùng PM-08, PM-09)
+
+##### sx0
+# 390px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 375 = clientWidth 375
+# 600px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 585 = clientWidth 585
+# 768px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+LỖI  10 lần đo: đầu trang scrollX 12, 765/753; đầu trang +1 giây scrollX 12, 765/753; trước Tutorials scrollX 12, 765/753; trước Tutorials +1 giây scrollX 12, 765/753; đầu khối scrollX 12, 765/753; đầu khối +1 giây scrollX 12, 765/753; giữa khối scrollX 12, 765/753; giữa khối +1 giây scrollX 12, 765/753; cuối trang scrollX 12, 765/753; cuối trang +1 giây scrollX 12, 765/753
+# 900px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+LỖI  10 lần đo: đầu trang scrollX 12, 897/885; đầu trang +1 giây scrollX 12, 897/885; trước Tutorials scrollX 12, 897/885; trước Tutorials +1 giây scrollX 12, 897/885; đầu khối scrollX 12, 897/885; đầu khối +1 giây scrollX 12, 897/885; giữa khối scrollX 12, 897/885; giữa khối +1 giây scrollX 12, 897/885; cuối trang scrollX 12, 897/885; cuối trang +1 giây scrollX 12, 897/885
+  console: []
+== 2 mục LỖI
+
+##### sx1
+# 1024px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+LỖI  10 lần đo: đầu trang scrollX 12, 1021/1009; đầu trang +1 giây scrollX 12, 1021/1009; trước Tutorials scrollX 12, 1021/1009; trước Tutorials +1 giây scrollX 12, 1021/1009; đầu khối scrollX 12, 1021/1009; đầu khối +1 giây scrollX 12, 1021/1009; giữa khối scrollX 12, 1021/1009; giữa khối +1 giây scrollX 12, 1021/1009; cuối trang scrollX 12, 1021/1009; cuối trang +1 giây scrollX 12, 1021/1009
+# 1100px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+LỖI  10 lần đo: đầu trang scrollX 12, 1097/1085; đầu trang +1 giây scrollX 12, 1097/1085; trước Tutorials scrollX 12, 1097/1085; trước Tutorials +1 giây scrollX 12, 1097/1085; đầu khối scrollX 12, 1097/1085; đầu khối +1 giây scrollX 12, 1097/1085; giữa khối scrollX 12, 1097/1085; giữa khối +1 giây scrollX 12, 1097/1085; cuối trang scrollX 12, 1097/1085; cuối trang +1 giây scrollX 12, 1097/1085
+# 1206px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+LỖI  10 lần đo: đầu trang scrollX 12, 1203/1191; đầu trang +1 giây scrollX 12, 1203/1191; trước Tutorials scrollX 12, 1203/1191; trước Tutorials +1 giây scrollX 12, 1203/1191; đầu khối scrollX 12, 1203/1191; đầu khối +1 giây scrollX 12, 1203/1191; giữa khối scrollX 12, 1203/1191; giữa khối +1 giây scrollX 12, 1203/1191; cuối trang scrollX 12, 1203/1191; cuối trang +1 giây scrollX 12, 1203/1191
+  console: []
+== 3 mục LỖI
+
+##### sx2
+# 1280px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1265 = clientWidth 1265
+# 1366px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1351 = clientWidth 1351
+# 1920px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1905 = clientWidth 1905
+  console: []
+== tất cả ĐẠT
+
+##### tut
+# Trượt vào, 768px
+ĐẠT  lúc chờ: lệch -36/36, 36/-36, -36/36, 36/-36, -36/36, mờ hẳn
+ĐẠT  5/5 hàng trượt qua vị trí giữa rồi về 0, hiện rõ (được, được, được, được, được)
+ĐẠT  mép ảnh chỉ bị cắt trong 40 ms đầu, lúc đó độ rõ tối đa 0.32
+# Trượt vào, 1366px
+ĐẠT  lúc chờ: lệch -36/36, 36/-36, -36/36, 36/-36, -36/36, mờ hẳn
+ĐẠT  5/5 hàng trượt qua vị trí giữa rồi về 0, hiện rõ (được, được, được, được, được)
+ĐẠT  mép ảnh chỉ bị cắt trong 40 ms đầu, lúc đó độ rõ tối đa 0.32
+# Reduced-motion
+ĐẠT  cả 5 hàng hiện ngay khi chưa cuộn tới, không lệch
+ĐẠT  không cuộn ngang
+# Figure showcase ghim, 1366px
+ĐẠT  hero-intro-sticky: đứng yên ở 0px suốt 760px cuộn
+ĐẠT  figure-showcase-sticky: đứng yên ở 84px suốt 2250px cuộn
+ĐẠT  2 khối ghim (Intro, Figure showcase)
+  console: []
+== tất cả ĐẠT
+
+##### shd
+   {"media":[617,1251],"section":[76,1276],"sh":"0 10px 15px -3px rgba(0, 0, 0, .08), 0 4px 6px -4px rgba(0, 0, 0, .04)"}
+ĐẠT  30 ảnh
+  console: []
+== tất cả ĐẠT

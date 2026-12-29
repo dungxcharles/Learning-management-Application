@@ -1,0 +1,320 @@
+=== modal
+# Create Class
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#create-className (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #create-className: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #create-classDesc: focus không rời, giá trị "abcdefghij0123456789"
+LỖI  Tab 12 lần: ra ngoài 10 lần; vòng: Cancel > Create Class > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents > Quizzes > Assignments > Results
+LỖI  Shift+Tab 12 lần: ra ngoài 8 lần; vòng: Assignments > Quizzes > Documents > Classes > Notifications > Home > A > Hide > Create Class > Cancel > create-classDesc > create-className
+LỖI  lần 1: Escape đóng modal
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#create-className (trong modal: true)
+LỖI  lần 2: Escape đóng modal
+# Join Class
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#join-code (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #join-code: focus không rời, giá trị "ABCDEF"
+LỖI  Tab 12 lần: ra ngoài 10 lần; vòng: Cancel > Join Class > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents > Quizzes > Assignments > Results
+LỖI  Shift+Tab 12 lần: ra ngoài 9 lần; vòng: Assignments > Quizzes > Documents > Classes > Notifications > Home > A > Hide > Join Class > Cancel > join-code
+LỖI  lần 1: Escape đóng modal
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#join-code (trong modal: true)
+LỖI  lần 2: Escape đóng modal
+# Edit Class
+LỖI  lần 1: mở bằng Enter, focus vào BUTTON#Edit Class (trong modal: false)
+ĐẠT  gõ 20 ký tự ở #edit-name: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #edit-desc: focus không rời, giá trị "abcdefghij0123456789"
+LỖI  Tab 12 lần: ra ngoài 10 lần; vòng: Cancel > Save > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents > Quizzes > Assignments > Results
+LỖI  Shift+Tab 12 lần: ra ngoài 8 lần; vòng: Assignments > Quizzes > Documents > Classes > Notifications > Home > A > Hide > Save > Cancel > edit-desc > edit-name
+LỖI  lần 1: Escape đóng modal
+LỖI  lần 2: mở bằng Enter, focus vào BUTTON#Edit Class (trong modal: false)
+LỖI  lần 2: Escape đóng modal
+# Delete Class (ConfirmModal)
+ĐẠT  lần 1: mở bằng Enter, focus vào BUTTON#Cancel (trong modal: true)
+LỖI  Tab 12 lần: ra ngoài 11 lần; vòng: Delete > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents > Quizzes > Assignments > Results > Account menu
+LỖI  Shift+Tab 12 lần: ra ngoài 10 lần; vòng: Results > Assignments > Quizzes > Documents > Classes > Notifications > Home > A > Hide > Delete > Cancel > Open Document: Doc one
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Delete Class")
+ĐẠT  lần 2: mở bằng Enter, focus vào BUTTON#Cancel (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Delete Class")
+# Upload Document
+LỖI  lần 1: mở bằng Enter, focus vào BUTTON#Upload Document (trong modal: false)
+ĐẠT  gõ 20 ký tự ở #doc-title: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #doc-desc: focus không rời, giá trị "abcdefghij0123456789"
+LỖI  Tab 12 lần: ra ngoài 9 lần; vòng: Attach > Cancel > Upload Document > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents > Quizzes > Assignments
+LỖI  Shift+Tab 12 lần: ra ngoài 7 lần; vòng: Quizzes > Documents > Classes > Notifications > Home > A > Hide > Upload Document > Cancel > Attach > doc-desc > doc-title
+LỖI  lần 1: Escape đóng modal
+LỖI  lần 2: mở bằng Enter, focus vào BUTTON#Upload Document (trong modal: false)
+LỖI  lần 2: Escape đóng modal
+# Edit Document từ menu
+LỖI  lần 1: mở bằng Enter, focus vào BODY#Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res (trong modal: false)
+ĐẠT  gõ 20 ký tự ở #doc-title: focus không rời, giá trị "abcdefghij0123456789"
+LỖI  Tab 12 lần: ra ngoài 7 lần; vòng: doc-desc > Attach > Remove a.txt > Cancel > Save > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home > Notifications > Classes > Documents
+LỖI  Shift+Tab 12 lần: ra ngoài 6 lần; vòng: Classes > Notifications > Home > A > Hide > Save > Cancel > Remove a.txt > Attach > doc-desc > doc-title > Document options
+LỖI  lần 1: Escape đóng modal
+LỖI  lần 2: mở bằng Enter, focus vào BODY#Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res (trong modal: false)
+LỖI  lần 2: Escape đóng modal
+# Preview TXT
+LỖI  lần 1: mở bằng Enter, focus vào BUTTON#Doc two (trong modal: false)
+LỖI  Tab 12 lần: ra ngoài 9 lần; vòng: a.txt · TXT > Document options > Doc one > Close preview > Close > Download > Hide > Home
+Notifications
+Classes
+Documents
+Quizzes
+Assignments
+Res > A > Home
+LỖI  Shift+Tab 12 lần: ra ngoài 9 lần; vòng: A > Hide > Download > Close > Close preview > Document options > a.txt · TXT > Doc one > Doc two > Upload Document
+ĐẠT  lần 1: Escape đóng modal
+LỖI  lần 1: focus trả về nút mở (BUTTON "Upload Document")
+LỖI  lần 2: mở bằng Enter, focus vào BUTTON#Doc two (trong modal: false)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Doc two")
+# Xác nhận thay bài nộp + polling
+LỖI  sau 7,2 giây và 2 lần polling: focus "Replace File" → "Cancel"
+  console: []
+  console: []
+== 34 mục LỖI
+=== editor
+# Nhãn trong trình soạn Quiz
+  radio: Mark as correct answer
+  textbox: Option 1
+  radio: Mark as correct answer
+  textbox: Option 2
+  radio: Mark as correct answer
+  textbox: Option 3
+  radio: Mark as correct answer
+  textbox: Option 4
+  radio: Mark as correct answer
+  textbox: Option 1
+  radio: Mark as correct answer
+  textbox: Option 2
+  radio: Mark as correct answer
+  textbox: Option 3
+  radio: Mark as correct answer
+  textbox: Option 4
+  textbox: Enter question text...
+  textbox: Enter question text...
+LỖI  18 ô có tên riêng (được 6 tên khác nhau)
+LỖI  đúng mẫu tên yêu cầu
+LỖI  lỗi câu 2 liên kết với ô nhập: {"d":null,"inv":null}
+LỖI  lỗi lựa chọn liên kết với ô lựa chọn: {"d":null,"inv":null}
+  console: []
+== 4 mục LỖI
+=== upload
+# Bấm nền, Escape, Cancel khi đang gửi rồi lỗi 500
+LỖI  đang gửi: modal còn sau khi bấm nền: false, sau Escape và Cancel: false
+LỖI  lỗi 500 hiện trong modal, giữ dữ liệu: null
+# 413
+ĐẠT  413 có fieldErrors: đúng thông báo, giữ form
+LỖI  413 không có fieldErrors (từ proxy): đúng thông báo
+# Đứt mạng trước khi server nhận
+LỖI  báo tài liệu có thể đã được lưu, giữ form
+LỖI  tải lại danh sách một lần, không tự gửi lại
+ĐẠT  DB không có bản ghi
+ĐẠT  gửi lại thành công chỉ tạo một bản ghi
+# Server đã lưu nhưng mất phản hồi
+LỖI  báo có thể đã lưu; danh sách phía sau đã có tài liệu: false; DB: 1 bản ghi
+ĐẠT  modal và form còn nguyên
+# Cả danh sách cũng không tải lại được
+LỖI  mất mạng hoàn toàn: thông báo vẫn đúng
+# Sửa tài liệu
+LỖI  đang sửa: bấm nền không đóng
+LỖI  lỗi hiện trong modal, giữ tiêu đề
+LỖI  Sửa tài liệu: timeout: (sel, text, n) => {
+# Bấm gửi hai lần nhanh
+ĐẠT  số request: 1
+# Nhiều file: lỗi giữa chừng
+LỖI  báo 2 thành công, 1 thất bại, file mất phản hồi được ghi rõ
+LỖI  danh sách khớp DB
+# Nhiều file: bấm nền khi đang gửi
+LỖI  modal còn
+ĐẠT  xong thì tự đóng
+  console: []
+== 13 mục LỖI
+=== leave
+# Một file: Back khi đang gửi, rồi 500
+LỖI  đã ở /classes/50/stream, toast: false
+ĐẠT  không bị điều hướng, không có modal
+# Một file: Back rồi mất phản hồi
+LỖI  toast: false
+# Nhiều file: Back giữa chừng
+ĐẠT  toast: "NOTICE\n2 of 3 documents uploaded; 1 failed."
+# Vào lớp: Back khi đang gửi, lớp đã tham gia
+LỖI  đang ở /profile, sau phản hồi vẫn ở /classes/50/stream
+# Vào lớp: Back rồi lỗi
+LỖI  toast: false
+# Tạo lớp: Back rồi lỗi
+LỖI  toast: false
+# Xóa lớp: Back khi đang gửi
+LỖI  ConfirmModal đang gửi: Escape và nền không đóng
+LỖI  đang ở /classes/56/stream, sau phản hồi vẫn ở /classes
+# Sửa lớp: Back sang lớp khác khi đang gửi
+LỖI  modal của lớp cũ không treo trên lớp khác
+ĐẠT  toast: "ERROR\nFailed to update class. Please try again."
+# Nộp bài Assignment: Back rồi lỗi
+LỖI  ở /profile, toast: false
+  console: []
+  console: []
+== 9 mục LỖI
+=== classm
+# Tạo lớp
+LỖI  đang gửi: còn sau nền false, sau Escape false
+LỖI  lỗi trong modal, giữ dữ liệu: undefined
+# Tạo lớp: gửi lại
+LỖI  Tạo lớp: gửi lại: timeout: (sel, text, n) => {
+# Vào lớp
+LỖI  đang gửi: còn sau nền false, sau Escape false
+LỖI  lỗi trong modal, giữ dữ liệu: undefined
+# Sửa lớp
+LỖI  đang gửi: còn sau nền false, sau Escape false
+LỖI  lỗi trong modal, giữ dữ liệu: undefined
+  console: []
+  console: []
+== 7 mục LỖI
+=== edit
+# Đóng bằng Cancel
+LỖI  mở lại hiện: Dirty Cancel|dirty
+# Đóng bằng nền
+LỖI  mở lại hiện: Dirty nền|dirty
+# Đóng bằng Escape
+LỖI  Escape không đóng modal
+# Lưu rồi mở lại
+LỖI  mô tả rỗng (DB null: t): KT edit saved|   
+ĐẠT  không có cảnh báo value null
+# Lưu lỗi giữ nội dung
+ĐẠT  sau lỗi: Will fail|keep me
+LỖI  hủy sau lỗi rồi mở lại: Will fail|keep me
+ĐẠT  không còn lỗi cũ
+  console: []
+== 5 mục LỖI
+=== copy
+# trang lớp: clipboard ok
+LỖI  trước khi ghi xong: SUCCESS Join code copied to clipboard!; sau: SUCCESS Join code copied to clipboard!
+# modal tạo lớp: clipboard ok
+LỖI  trước khi ghi xong: SUCCESS Join code copied to clipboard!; sau: SUCCESS Join code copied to clipboard!
+# trang lớp: clipboard denied
+LỖI  toast: SUCCESS Join code copied to clipboard!
+LỖI  không có unhandled rejection: ["EXCEPTION NotAllowedError: denied"]
+ĐẠT  mã vẫn hiện
+# modal tạo lớp: clipboard denied
+LỖI  toast: SUCCESS Join code copied to clipboard!
+LỖI  không có unhandled rejection: ["EXCEPTION NotAllowedError: denied"]
+ĐẠT  mã vẫn hiện
+# trang lớp: clipboard none
+LỖI  toast: null
+LỖI  không có unhandled rejection: ["EXCEPTION TypeError: Cannot read properties of undefined (reading 'writeText')"]
+ĐẠT  mã vẫn hiện
+# modal tạo lớp: clipboard none
+LỖI  toast: null
+LỖI  không có unhandled rejection: ["EXCEPTION TypeError: Cannot read properties of undefined (reading 'writeText')"]
+ĐẠT  mã vẫn hiện
+  console: []
+== 10 mục LỖI
+=== progress
+# Polling mất mạng
+LỖI  giữ thẻ và bảng, có cảnh báo: false; thẻ: null
+LỖI  sau 2 lần polling lỗi nữa, vùng thông báo đổi 14 lần
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 503
+LỖI  giữ thẻ và bảng, có cảnh báo: false; thẻ: null
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 500
+LỖI  giữ thẻ và bảng, có cảnh báo: false; thẻ: null
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 403
+ĐẠT  xóa số liệu và hiện lỗi
+# Polling 404
+ĐẠT  xóa số liệu và hiện lỗi
+# Lần tải đầu lỗi
+ĐẠT  hiện lỗi, không có cảnh báo số liệu cũ
+ĐẠT  Retry hoạt động
+# Đổi bài khi đang cảnh báo, phản hồi cũ về muộn
+ĐẠT  Quiz Two không hiện số liệu hay cảnh báo của Quiz One
+# Đổi loại
+ĐẠT  không còn số liệu hay cảnh báo
+  console: []
+== 4 mục LỖI
+=== results
+# Bàn phím
+  [[false,null,null],[true,null,null],[true,null,null]]
+LỖI  2 hàng đã nộp có nút, hàng chưa nộp không có, tr không có role
+LỖI  Tab tới được nút: null
+# Chuột
+ĐẠT  bấm vào hàng: 1 request
+LỖI  Chuột: timeout: (sel, text, n) => {
+# Bố cục
+ĐẠT  {"table":800,"card":800,"page":1366,"btnIn":true}
+# Lỗi khi mở chi tiết
+# Bảng trống
+ĐẠT  colSpan bằng số cột
+  console: []
+== 3 mục LỖI
+=== pm01
+# Năm 12026, Save as Draft
+LỖI  hiện lỗi về hạn
+ĐẠT  request: 0; console: []
+ĐẠT  giữ form: Year quiz|12026-01-01T00:00|O4
+# Năm 12026, Save & Publish
+LỖI  hiện lỗi về hạn
+LỖI  request: 0; console: ["EXCEPTION RangeError: Invalid time value"]
+ĐẠT  giữ form: Year quiz|12026-01-01T00:00|O4
+# Năm 12026, Save Changes
+LỖI  hiện lỗi về hạn, không gửi, DB không đổi
+# Ngày gõ dở (Draft có hạn)
+LỖI  ô ngày [value,badInput]=["",true]; hiện lỗi: false; request: 2; DB còn hạn: f
+# Xóa hẳn hạn của Draft vẫn được
+ĐẠT  lưu nháp không có hạn
+# Hạn không đổi giữ micro giây
+ĐẠT  giữ nguyên giây và micro giây
+# Assignment: năm 12026
+ĐẠT  không gửi, thông báo: Deadline must be in the future.
+# Assignment: ngày gõ dở, không có giờ
+  [value,badInput]=["",true]; request: 0; DB: 
+ĐẠT  không âm thầm lưu hạn rỗng
+  console: []
+== 5 mục LỖI

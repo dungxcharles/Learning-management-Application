@@ -1,6 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { classService } from '../../services/classService.js'
 import { CLASS_ERROR_ACTIONS, mapClassActionError } from '../../services/classVisibility.js'
+import { createRequestGuard } from './quizResultAdapter.js'
+import { formatDateTimeGmt7 } from '../../utils/dateTime.js'
 import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
@@ -25,27 +27,37 @@ export default function MembersTab({ classId }) {
   const { showToast } = useToast()
   const [members, setMembers] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   const [removeTarget, setRemoveTarget] = useState(null)
   const [removeLoading, setRemoveLoading] = useState(false)
+  const listGuard = useRef(createRequestGuard())
 
   const loadMembers = async () => {
+    const requestId = listGuard.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await classService.getMembers(classId)
-      setMembers(data)
+      if (!listGuard.current.isCurrent(requestId)) return
+      setMembers(data || [])
     } catch (err) {
-      showToast({
-        type: 'error',
-        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_MEMBERS),
-      })
+      if (!listGuard.current.isCurrent(requestId)) return
+      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_MEMBERS)
+      setMembers([])
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
-      setLoading(false)
+      if (listGuard.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
+    setMembers([])
+    setLoadError('')
+    setRemoveTarget(null)
     loadMembers()
+    return () => listGuard.current.invalidate()
   }, [classId])
 
   const handleRemoveConfirm = async () => {
@@ -88,7 +100,17 @@ export default function MembersTab({ classId }) {
         </p>
       </div>
 
-      {members.length === 0 ? (
+      {loadError ? (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadMembers}>
+            {STRINGS.classes.retryBtn}
+          </button>
+        </div>
+      ) : members.length === 0 ? (
         <EmptyState message={STRINGS.classes.emptyMembers} slot="empty-members" />
       ) : (
         <div className="table-card">
@@ -131,11 +153,7 @@ export default function MembersTab({ classId }) {
                     {m.username}
                   </td>
                   <td style={{ color: 'var(--color-text-muted)' }}>
-                    {new Date(m.joinedAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric',
-                    })}
+                    {formatDateTimeGmt7(m.joinedAt)} GMT+7
                   </td>
                   <td style={{ textAlign: 'right' }}>
                     <button

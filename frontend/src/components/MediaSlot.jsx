@@ -12,10 +12,22 @@ export default function MediaSlot({
   className = '',
   style = {},
   title = '',
+  ariaLabel = '',
+  isActive = true,
+  controls = false,
+  autoPlay = true,
+  preload,
+  objectFit = 'cover',
+  placeholderText = '',
+  onUserInteract,
+  threshold = 0.3,
 }) {
   const [failed, setFailed] = useState(false)
   const videoRef = useRef(null)
   const meta = ASSET_MANIFEST[slot]
+  const programmaticRef = useRef(false)
+  const onUserInteractRef = useRef(onUserInteract)
+  onUserInteractRef.current = onUserInteract
 
   useEffect(() => {
     setFailed(false)
@@ -25,22 +37,51 @@ export default function MediaSlot({
     const video = videoRef.current
     if (!video || failed || meta?.type !== 'video') return
 
+    if (!isActive || !autoPlay) {
+      programmaticRef.current = true
+      video.pause()
+      return
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && isActive && autoPlay) {
+          programmaticRef.current = true
           video.play().catch(() => {
             // Autoplay could be blocked by browser policy
           })
         } else {
+          programmaticRef.current = true
           video.pause()
         }
       },
-      { threshold: 0.3 }
+      { threshold }
     )
 
     observer.observe(video)
     return () => observer.disconnect()
-  }, [failed, slot, meta?.type])
+  }, [failed, slot, meta?.type, isActive, autoPlay, threshold])
+
+  const handlePause = () => {
+    if (programmaticRef.current) {
+      programmaticRef.current = false
+      return
+    }
+    onUserInteractRef.current?.({ type: 'pause' })
+  }
+
+  const handlePlay = () => {
+    if (programmaticRef.current) {
+      programmaticRef.current = false
+      return
+    }
+    onUserInteractRef.current?.({ type: 'play' })
+  }
+
+  const handleVolumeChange = (e) => {
+    const v = e.currentTarget
+    onUserInteractRef.current?.({ type: 'volume', muted: v.muted, volume: v.volume })
+  }
 
   const computedStyle = {
     aspectRatio: meta?.aspect || '16/10',
@@ -50,6 +91,7 @@ export default function MediaSlot({
 
   if (!meta || !meta.src || failed) {
     const slotName = slot?.replace(/^media-/, '') || slot
+    const labelText = placeholderText || `Preview: ${slotName}`
     return (
       <div
         className={`media-placeholder ${className}`}
@@ -69,9 +111,9 @@ export default function MediaSlot({
           ...computedStyle,
         }}
         role="region"
-        aria-label={title || `Preview: ${slotName}`}
+        aria-label={ariaLabel || title || labelText}
       >
-        <span>Preview: {slotName}</span>
+        <span>{labelText}</span>
       </div>
     )
   }
@@ -80,11 +122,11 @@ export default function MediaSlot({
     return (
       <img
         src={meta.src}
-        alt={title || slot}
+        alt={ariaLabel || title || slot}
         className={`media-image ${className}`}
         style={{
           borderRadius: 'var(--radius-md)',
-          objectFit: 'cover',
+          objectFit,
           display: 'block',
           ...computedStyle,
         }}
@@ -99,16 +141,22 @@ export default function MediaSlot({
       muted
       loop
       playsInline
+      controls={controls}
+      preload={preload || (isActive ? 'auto' : 'none')}
       poster={meta.poster}
       className={`media-video ${className}`}
       style={{
         borderRadius: 'var(--radius-md)',
-        objectFit: 'cover',
+        objectFit,
         display: 'block',
         ...computedStyle,
       }}
       onError={() => setFailed(true)}
+      onPause={handlePause}
+      onPlay={handlePlay}
+      onVolumeChange={handleVolumeChange}
       title={title}
+      aria-label={ariaLabel || title || undefined}
     >
       <source src={meta.src} type="video/mp4" onError={() => setFailed(true)} />
     </video>

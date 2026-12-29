@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -21,7 +22,7 @@ import java.util.regex.Pattern;
  *
  * Validation per Spec §5.1:
  *  - username: required, 4–30 chars, regex ^[a-zA-Z0-9_]+$, lowercased before save/check
- *  - password: required, 6–72 chars, no leading/trailing spaces
+ *  - password: required, 6–72 chars and at most 72 UTF-8 bytes, no leading/trailing spaces
  *  - displayName: required, 2–100 chars, trimmed
  *  - role: TEACHER | STUDENT
  *  - confirmPassword must match password
@@ -54,7 +55,7 @@ public class AuthService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
-        String username = req.username().trim().toLowerCase();
+        String username = req.username().trim().toLowerCase(Locale.ROOT);
 
         // Pre-check (fast path); race condition handled by unique constraint → DataIntegrityViolationException
         if (userRepository.existsByUsername(username)) {
@@ -98,7 +99,7 @@ public class AuthService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
-        String username = req.username().trim().toLowerCase();
+        String username = req.username().trim().toLowerCase(Locale.ROOT);
 
         User user = userRepository.findByUsername(username).orElse(null);
         if (user == null || !passwordEncoder.matches(req.password(), user.getPasswordHash())) {
@@ -115,9 +116,14 @@ public class AuthService {
      */
     @Transactional
     public void logout() {
-        User user = CurrentUser.get();
+        User principal = CurrentUser.get();
+        User user = userRepository.lockById(principal.getId())
+                .orElseThrow(CurrentUser::invalidSession);
+        // QA-01 / SUP-02: phiên đã bị thu hồi trước đó (vd. đổi mật khẩu) không được bump thêm lần nữa
+        if (!user.getTokenVersion().equals(principal.getTokenVersion())) {
+            throw CurrentUser.invalidSession();
+        }
         user.bumpTokenVersion();
-        userRepository.save(user);
     }
 
     private Map<String, String> validate(RegisterRequest req) {
@@ -138,10 +144,11 @@ public class AuthService {
         // password
         if (req.password() == null || req.password().isEmpty()) {
             errors.put("password", "Mật khẩu không được để trống");
-        } else if (req.password().length() < 6 || req.password().length() > 72) {
-            errors.put("password", "Mật khẩu phải từ 6 đến 72 ký tự");
-        } else if (!req.password().equals(req.password().trim())) {
-            errors.put("password", "Mật khẩu không được có khoảng trắng ở đầu hoặc cuối");
+        } else {
+            String violation = PasswordPolicy.violation(req.password());
+            if (violation != null) {
+                errors.put("password", violation);
+            }
         }
 
         // confirmPassword

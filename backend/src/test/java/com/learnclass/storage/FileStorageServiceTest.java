@@ -93,4 +93,18 @@ class FileStorageServiceTest {
         assertEquals(42, in.readAllBytes().length);
         in.close();
     }
+
+    @Test
+    void storeSanitizesOriginalFilenameAndNormalizesMime_QA02_QA09() {
+        MockMultipartFile file = new MockMultipartFile(
+                "file",
+                "../../dir/evil\r\nnotes.txt",
+                "text/plain; charset=utf-8",
+                "hello world".getBytes()
+        );
+        StoredFile stored = service.store(file, AllowedType.DOC);
+        assertEquals("evilnotes.txt", stored.originalName());
+        assertEquals("text/plain", stored.contentType());
+        assertTrue(Files.exists(tempDir.resolve(stored.storedPath())));
+    }
 }

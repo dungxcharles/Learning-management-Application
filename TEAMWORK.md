@@ -4,7 +4,7 @@ Dùng hướng dẫn này khi nhận một phần việc hoặc bàn giao cho th
 
 ## 1. Đọc CURRENT để biết đang ở đâu
 
-Mở [CURRENT.md](CURRENT.md), đọc phần **Bàn giao** và **Next action**. Xác định case và step đang làm, kết quả đã có và vấn đề còn chờ. Nếu phiên trước bị ngắt, kiểm tra diff và trạng thái thao tác ghi trong CURRENT trước khi tiếp tục hoặc chạy lại. Nếu step trước chưa đạt và là điều kiện của phần mình, trao đổi với người phụ trách trước khi bắt đầu.
+Mở [CURRENT.md](CURRENT.md), đọc phần **Hiện hành** và **Next action** (lịch sử các mốc trước nằm ở [evidence/current-archive.md](evidence/current-archive.md)). Xác định case và step đang làm, kết quả đã có và vấn đề còn chờ. Nếu phiên trước bị ngắt, kiểm tra diff và trạng thái thao tác ghi trong CURRENT trước khi tiếp tục hoặc chạy lại. Nếu step trước chưa đạt và là điều kiện của phần mình, trao đổi với người phụ trách trước khi bắt đầu.
 
 Trong repo, dùng `git status --short --branch` để xác nhận đang ở đúng nhánh và nhận biết những thay đổi sẵn có. Nếu cùng làm trên một nhánh, xem phạm vi file người khác đang xử lý trước khi sửa file dùng chung.
 

@@ -2,6 +2,7 @@ package com.learnclass.user;
 
 import com.learnclass.TestDbCleaner;
 import com.learnclass.common.BusinessException;
+import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.RegisterRequest;
 import com.learnclass.user.dto.UserResponse;
 import org.junit.jupiter.api.AfterEach;
@@ -64,6 +65,20 @@ class AuthServiceTest {
         assertTrue(u.getPasswordHash().startsWith("$2"), "BCrypt hash expected, got: " + u.getPasswordHash());
         assertNotEquals("secret123", u.getPasswordHash());
         assertEquals(Role.TEACHER, u.getRole());
+    }
+
+    /** SUP-21: BCrypt chỉ dùng 72 byte đầu; phần dư bị bỏ âm thầm nên phải chặn theo byte UTF-8. */
+    @Test
+    void passwordOver72Utf8Bytes_rejected_exactly72BytesAccepted() {
+        String bytes72 = "ậ".repeat(24);
+        String bytes75 = "ậ".repeat(25);
+        BusinessException ex = assertThrows(BusinessException.class, () -> authService.register(
+                new RegisterRequest("unicodepw", bytes75, bytes75, "Unicode", "STUDENT")));
+        assertEquals(400, ex.status());
+        assertTrue(ex.fieldErrors().containsKey("password"));
+
+        authService.register(new RegisterRequest("unicodepw", bytes72, bytes72, "Unicode", "STUDENT"));
+        assertNotNull(authService.login(new LoginRequest("unicodepw", bytes72)).accessToken());
     }
 
     @Test

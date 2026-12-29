@@ -22,9 +22,13 @@ public final class CurrentUser {
     public static User get() {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null || !(auth.getPrincipal() instanceof User user)) {
-            throw new BusinessException(401, "UNAUTHORIZED", "Phiên không hợp lệ hoặc đã hết hạn");
+            throw invalidSession();
         }
         return user;
+    }
+
+    public static BusinessException invalidSession() {
+        return new BusinessException(401, "UNAUTHORIZED", "Phiên không hợp lệ hoặc đã hết hạn");
     }
 
     public static Long id() {

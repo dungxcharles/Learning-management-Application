@@ -285,7 +285,7 @@ export default function OverviewDocumentsPage() {
                           aria-label={`Preview ${doc.title}`}
                           onClick={() => setPreviewDoc(doc)}
                         >
-                          {STRINGS.documents?.previewBtn || 'Preview'}
+                          {STRINGS.documents.menu.preview}
                         </button>
                         <button
                           type="button"

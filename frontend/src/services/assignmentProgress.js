@@ -1,3 +1,5 @@
+import { formatScore } from '../utils/formatScore.js'
+
 const STATUS_LABELS = {
   NOT_SUBMITTED: 'Not Submitted',
   PROCESSING: 'Processing',
@@ -62,11 +64,7 @@ export function buildProgressSearchParams(activeType, selectedId) {
   return cleanId ? { type, id: cleanId } : { type }
 }
 
-export function formatStatScore(value) {
-  if (value === null || value === undefined) return '—'
-  const numeric = Number(value)
-  return Number.isFinite(numeric) ? numeric.toFixed(2) : '—'
-}
+export { formatScore as formatStatScore }
 
 function requireServerStats(response) {
   if (!response?.stats || typeof response.stats !== 'object') {
@@ -94,7 +92,7 @@ export function buildAssignmentProgress(response) {
       submissionId: row.submissionId ?? null,
       submittedAt: row.submittedAt ?? null,
       onTimeProcessing: Boolean(row.onTimeProcessing),
-      score: numericScore === null ? '—' : numericScore.toFixed(2),
+      score: formatScore(numericScore),
       numericScore,
       feedback: row.feedback ?? null,
       gradedAt: row.gradedAt ?? null,
@@ -110,9 +108,9 @@ export function buildAssignmentProgress(response) {
     notCompleted: stats.incomplete,
     submittedCount: stats.submitted ?? stats.completed,
     gradedCount: stats.graded ?? 0,
-    average: formatStatScore(stats.average),
-    highest: formatStatScore(stats.max),
-    lowest: formatStatScore(stats.min),
+    average: formatScore(stats.average),
+    highest: formatScore(stats.max),
+    lowest: formatScore(stats.min),
     students,
   }
 }

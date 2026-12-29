@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { AxiosError } from 'axios'
 import api from '../src/api/axios.js'
 import { authService, resolvePostLoginRedirect } from '../src/services/authService.js'
+import { buildLoginUrl, readLoginReturn } from '../src/services/loginRedirect.js'
 
 function setup(adapter, cachedEntries = []) {
   const values = new Map([['jwt', 'previous-token'], ['learnclass_auth_user', '{"id":7}'], ...cachedEntries])
@@ -190,5 +191,110 @@ test('GK-06: resolvePostLoginRedirect preserves query string on deep links and r
   assert.equal(resolvePostLoginRedirect(undefined), '/classes')
   assert.equal(resolvePostLoginRedirect(null), '/classes')
   assert.equal(resolvePostLoginRedirect({ pathname: '//evil.example/phish', search: '?a=1' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/\\evil.example/phish', search: '?a=1' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/\\', search: '' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/classes\\evil', search: '' }), '/classes')
   assert.equal(resolvePostLoginRedirect({ pathname: 'https://evil.example', search: '' }), '/classes')
+})
+
+test('QA-05: an expired session on welcome page "/" clears cache and notifies subscribers without navigating', async () => {
+  const values = setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'))
+  window.location = { href: '/', pathname: '/', search: '' }
+  const notified = new Promise((resolve) => {
+    const unsubscribe = authService.subscribe((user) => { unsubscribe(); resolve(user) })
+  })
+  await authService.initSession()
+  assert.equal(await notified, null)
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(window.location.href, '/')
+})
+
+test('SUP-23: a 503 keeps the JWT, cached user and quiz drafts, and does not navigate', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => rejectResponse(config, 503, 'SERVICE_UNAVAILABLE'), [[draftKey, 'pending answers']])
+  window.location.href = '/classes'
+  await assert.rejects(api.get('/classes'), (error) => error.status === 503 && error.code === 'SERVICE_UNAVAILABLE')
+  await assert.rejects(authService.login('teacher_a', 'correct'), (error) => error.status === 503)
+  assert.equal(values.get('jwt'), 'previous-token')
+  assert.equal(values.get('learnclass_auth_user'), '{"id":7}')
+  assert.equal(values.get(draftKey), 'pending answers')
+  assert.equal(window.location.href, '/classes')
+})
+
+test('SUP-10: a late 401 for an old token does not end the newer session', async () => {
+  const draftKey = 'learnclass:quiz-draft:s7:q2:a3'
+  const values = setup((config) => {
+    values.set('jwt', 'newer-token')
+    return rejectResponse(config, 401, 'UNAUTHORIZED')
+  }, [[draftKey, 'pending answers']])
+  window.location.href = '/classes'
+  await assert.rejects(api.get('/classes'), (error) => error.status === 401)
+  assert.equal(values.get('jwt'), 'newer-token')
+  assert.equal(values.get('learnclass_auth_user'), '{"id":7}')
+  assert.equal(values.get(draftKey), 'pending answers')
+  assert.equal(window.location.href, '/classes')
+})
+
+test('SUP-10: an expired session goes to login and returns to the same page and query', async () => {
+  setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'))
+  window.location = { href: '/classes/1/progress?type=quiz&id=2', pathname: '/classes/1/progress', search: '?type=quiz&id=2' }
+  await assert.rejects(api.get('/classes/1'))
+  const loginUrl = new URL(window.location.href, 'http://app.test')
+  assert.equal(loginUrl.pathname, '/login')
+  assert.equal(resolvePostLoginRedirect(readLoginReturn(loginUrl.search)), '/classes/1/progress?type=quiz&id=2')
+})
+
+test('SUP-10: login return rejects targets outside the app', () => {
+  for (const from of ['//evil.example', '/\\evil.example', 'https://evil.example', 'classes', '']) {
+    assert.equal(readLoginReturn(`?from=${encodeURIComponent(from)}`), null, from)
+  }
+  assert.equal(readLoginReturn(''), null)
+  assert.equal(buildLoginUrl({}), '/login')
+})
+
+test('SUP-10: an expired session is cleared on a public page without leaving that page', async () => {
+  const values = setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'))
+  window.location = { href: '/register', pathname: '/register', search: '' }
+  const signedOut = new Promise((resolve) => {
+    const unsubscribe = authService.subscribe((user) => { unsubscribe(); resolve(user) })
+  })
+  await authService.initSession()
+  assert.equal(await signedOut, null)
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(window.location.href, '/register')
+})
+
+test('SUP-10: initSession returns the cached user at once and rechecks it in the background', async () => {
+  let release
+  const waiting = new Promise((resolve) => { release = resolve })
+  const fresh = { id: 7, displayName: 'Renamed' }
+  const values = setup(async (config) => {
+    assert.equal(config.url, '/users/me')
+    await waiting
+    return { config, status: 200, statusText: 'OK', headers: {}, data: fresh }
+  })
+  const updated = new Promise((resolve) => {
+    const unsubscribe = authService.subscribe((user) => { unsubscribe(); resolve(user) })
+  })
+  assert.deepEqual(await authService.initSession(), { id: 7 })
+  release()
+  assert.deepEqual(await updated, fresh)
+  assert.deepEqual(JSON.parse(values.get('learnclass_auth_user')), fresh)
+})
+
+test('SUP-10: a background recheck that fails with 503 keeps the session, and a stale reply is ignored', async () => {
+  let values = setup((config) => rejectResponse(config, 503, 'SERVICE_UNAVAILABLE'))
+  assert.deepEqual(await authService.initSession(), { id: 7 })
+  await new Promise((resolve) => setTimeout(resolve, 5))
+  assert.equal(values.get('jwt'), 'previous-token')
+
+  values = setup((config) => {
+    values.set('jwt', 'other-account')
+    values.set('learnclass_auth_user', '{"id":8}')
+    return { config, status: 200, statusText: 'OK', headers: {}, data: { id: 7 } }
+  })
+  await authService.fetchMe()
+  assert.equal(values.get('learnclass_auth_user'), '{"id":8}')
 })

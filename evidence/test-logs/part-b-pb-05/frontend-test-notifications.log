@@ -1,0 +1,28 @@
+npm notice run learnclass-frontend@0.1.0 test:notifications
+npm notice run node --test test/notificationData.test.js
+✔ NOTI-01/02/03: maps all five backend notification types with English labels and safe target routes (5.858126ms)
+✔ NOTI-03: distinguishes numeric 0 from null/undefined and preserves 0 -> 8 -> 0 as three separate items (0.235294ms)
+✔ NOTI-10 masking: UNAVAILABLE item forces generic title and strips className, target, and scores (0.09854ms)
+✔ Target route builder accepts valid enum/ids and rejects arbitrary URLs or invalid IDs (0.138868ms)
+✔ mergeNotificationPages preserves distinct IDs with identical title/timestamp and avoids duplicate IDs (0.163485ms)
+✔ applyMarkReadResult updates only target item and decrements unreadCount idempotently (0.149899ms)
+✔ malformed API payloads throw explicitly instead of turning into false Empty (0.200877ms)
+✔ NOTI-09: PATCH /read failure keeps read state unchanged and returns English retryable error without leaking Vietnamese (0.280341ms)
+✔ NOTI-10 (404): PATCH /read succeeds then GET /target 404 preserves read state, masks UNAVAILABLE, and maps English message (0.291121ms)
+✔ NOTI-10 (403): lost class access preserves saved read state, masks UNAVAILABLE, and returns pure English 403 message (0.22307ms)
+✔ NOTI-10 (200 & 500): valid target navigates safely; 5xx target failure keeps read state without falsely masking unavailable (0.160841ms)
+✔ NAV-04: stale session guard drops delayed markRead/resolveTarget responses when account changes mid-flight (0.10333ms)
+✔ NOTI-13: list network/500/503/malformed errors map to retryable English error and never turn into Empty (0.10887ms)
+✔ NOTI-11: valid Teacher 200 empty response normalizes cleanly as empty with zero unread (0.06214ms)
+✔ NOTI-13 & NAV-04: aborted or stale failures during account switch are ignored cleanly (0.12924ms)
+✔ PB-05 (AC-PB-NOTI-01): supports Teacher ASSIGNMENT_SUBMITTED and CLASS_MEMBER_JOINED with English copy, CLASS -> members route, and UNAVAILABLE masking (0.120182ms)
+✔ PB-05 (AC-PB-NOTI-02): normalizeNotificationReadAllResponse and applyMarkAllReadResult preserve prior readAt and zero unreadCount (0.216187ms)
+✔ PB-05 (AC-PB-NOTI-02): executeMarkAllReadFlow handles unreadCount=0 no-op, 500 error (pure English, state unchanged), stale guard, and success (0.178986ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.317312

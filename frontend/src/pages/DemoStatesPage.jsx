@@ -7,6 +7,9 @@ import { useToast } from '../context/ToastContext.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
+// Seeded demo accounts. Kept here because this page is only bundled in DEV (SUP-17).
+const DEMO_PASSWORD = 'demo123'
+
 /**
  * Demo States page — ui-spec §5, §6.3, FE-SYS-01
  * Simulates errors, tests conflict states, and manages demo test accounts.
@@ -559,7 +562,7 @@ export default function DemoStatesPage() {
                       className="btn btn-secondary"
                       style={{ width: '100%', padding: '6px 12px', fontSize: '12px', whiteSpace: 'normal' }}
                       onClick={async () => {
-                        const session = await authService.loginAs(acc.username)
+                        const session = await authService.login(acc.username, DEMO_PASSWORD)
                         setCurrentUser(session)
                         showToast({ type: 'success', message: `Signed in as ${acc.name} (@${acc.username})` })
                       }}
@@ -617,7 +620,7 @@ export default function DemoStatesPage() {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.45)',
+            backgroundColor: 'var(--color-overlay)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

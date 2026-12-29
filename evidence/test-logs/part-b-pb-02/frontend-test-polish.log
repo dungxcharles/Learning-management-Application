@@ -1,0 +1,22 @@
+npm notice run learnclass-frontend@0.1.0 test:polish
+npm notice run node --test test/documentAutofill.test.js test/assignmentSavePublish.test.js test/quizPresets.test.js
+✔ Save & Publish creates draft once, transitions to edit on Publish failure, and retries via saveDraft without duplicating (0.739147ms)
+✔ Save & Publish coordinator blocks concurrent double-submit clicks (0.166271ms)
+✔ resolveAssignmentDeadline preserves UTC microseconds when unchanged and rejects incomplete date/time (0.788692ms)
+✔ Assignment GMT+7 deadline conversion is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (91.371941ms)
+✔ stripFileExtension strips only the final extension and preserves multi-dot names (0.573777ms)
+✔ autofill populates empty title and updates on file swap before manual edit (0.100965ms)
+✔ autofill never overwrites a manually edited or existing non-empty title (0.075626ms)
+✔ DocumentPreviewModal, documentService, and strings contain zero fabricated Sample Content (0.989049ms)
+✔ presets include 15, 30, 45, 60, 90 minutes and fill cleanly when unlocked (1.486358ms)
+✔ manual integer input 1..180 stays valid while out-of-range or decimal values are rejected (0.193413ms)
+✔ QZ-11 lock prevents preset mutations when quiz already has attempts (0.08822ms)
+✔ Quiz card deadline label includes explicit GMT+7 across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (87.279875ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.597407

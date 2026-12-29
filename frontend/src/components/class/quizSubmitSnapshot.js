@@ -166,3 +166,25 @@ export async function reconcileAttemptStatusAfterSubmit({
     return { state: 'UNREACHABLE', error: err }
   }
 }
+
+/**
+ * PM-02: what to tell a student whose submit finished after they left the quiz.
+ * `reconciled` is the result of reconcileAttemptStatusAfterSubmit, read once when isLostResponseError is true.
+ * Returns { type, message } with `message` a key of STRINGS.quizzes, or null when nothing should be shown.
+ */
+export function describeLeftSubmit(outcome, reconciled = null) {
+  const err = outcome?.error
+  const status = err?.status ?? err?.response?.status ?? null
+  if (outcome?.ok || reconciled?.state === 'SUBMITTED' || err?.code === 'ATTEMPT_ALREADY_SUBMITTED') {
+    return { type: 'success', message: 'submitSuccess' }
+  }
+  // The session ended: the axios interceptor already sends the student to the login page.
+  if (status === 401) return null
+  if (outcome?.expired || reconciled?.state === 'EXPIRED') return { type: 'error', message: 'leftTimeExpired' }
+  if (!isLostResponseError(err)) return { type: 'error', message: 'leftNotSubmitted' }
+  // Without the server's own answer (network drop, 502/504 gateway) the submit may still be running there.
+  const answeredByServer = status !== null && status !== 502 && status !== 504
+  return answeredByServer && reconciled?.state === 'IN_PROGRESS'
+    ? { type: 'error', message: 'leftNotSubmitted' }
+    : { type: 'error', message: 'leftUnconfirmed' }
+}

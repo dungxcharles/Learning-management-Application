@@ -112,6 +112,25 @@ class ClassCreateIntegrationTest {
         assertEquals(2, classRepository.count());
     }
 
+    /** KT-009: mô tả toàn khoảng trắng lưu NULL khi tạo và sửa, như Quiz và Document. */
+    @Test
+    void blankDescriptionIsStoredAsNullOnCreateAndUpdate() {
+        String token = registerAndLogin("teacher1", Role.TEACHER);
+        ResponseEntity<Map> created = createClass(token, "Lop Mot", " \n\t ");
+        assertEquals(201, created.getStatusCode().value());
+        assertNull(created.getBody().get("description"));
+
+        String url = base() + "/classes/" + created.getBody().get("id");
+        ResponseEntity<Map> kept = rest.exchange(url, HttpMethod.PUT, new HttpEntity<>(
+                Map.of("name", "Lop Mot", "description", "  Dong 1\n\tDong 2 "), bearerJson(token)), Map.class);
+        assertEquals("Dong 1\n\tDong 2", kept.getBody().get("description"));
+        ResponseEntity<Map> cleared = rest.exchange(url, HttpMethod.PUT, new HttpEntity<>(
+                Map.of("name", "Lop Mot", "description", "   "), bearerJson(token)), Map.class);
+        assertEquals(200, cleared.getStatusCode().value());
+        assertNull(cleared.getBody().get("description"));
+        assertNull(classRepository.findAll().get(0).getDescription());
+    }
+
     @Test
     void studentCannotCreateClass_403_andNoClassCreated() {
         String studentToken = registerAndLogin("student1", Role.STUDENT);

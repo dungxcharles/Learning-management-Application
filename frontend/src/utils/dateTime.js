@@ -14,3 +14,9 @@ export function formatDateTimeGmt7(iso) {
   const minutes = pad(gmt7.getUTCMinutes())
   return `${day}/${month}/${year} ${hours}:${minutes}`
 }
+
+/** Same as formatDateTimeGmt7, with the timezone written next to the value: "01/01/2027 00:30 GMT+7". */
+export function formatDateTimeGmt7Label(iso) {
+  const text = formatDateTimeGmt7(iso)
+  return text === '—' ? text : `${text} GMT+7`
+}

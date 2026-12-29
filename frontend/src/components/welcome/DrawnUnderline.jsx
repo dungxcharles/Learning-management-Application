@@ -2,16 +2,16 @@ import { useInView } from '../../hooks/useInView.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * DrawnUnderline — ui-spec §4.5, §6.1 (FE-WEL-02)
- * SVG path that animates drawing an underline once when scrolled into view (>= 40%).
- * Completely hidden before triggering.
- * If prefers-reduced-motion is enabled, renders immediately without transition.
+ * DrawnUnderline — ui-spec §4.5, §6.1 (FE-WEL-02, FE-WEL-10, FE-D-34)
+ * SVG path that animates drawing an underline once when scrolled into view (>= 40%)
+ * or on mount with optional delay. Completely hidden before triggering.
  */
-export default function DrawnUnderline({ children, className = '' }) {
+export default function DrawnUnderline({ children, className = '', delay = 0 }) {
   const [ref, inView] = useInView({ threshold: 0.4, once: true })
   const prefersReduced = usePrefersReducedMotion()
 
   const isDrawn = inView || prefersReduced
+  const delayStr = `${delay}ms`
 
   return (
     <span
@@ -39,7 +39,7 @@ export default function DrawnUnderline({ children, className = '' }) {
           pointerEvents: 'none',
           zIndex: 0,
           opacity: isDrawn ? 1 : 0,
-          transition: prefersReduced ? 'none' : 'opacity 0.1s ease',
+          transition: prefersReduced ? 'none' : `opacity 0.15s ease ${delayStr}`,
         }}
       >
         <path
@@ -52,11 +52,10 @@ export default function DrawnUnderline({ children, className = '' }) {
             strokeDashoffset: isDrawn ? 0 : 260,
             transition: prefersReduced
               ? 'none'
-              : 'stroke-dashoffset 700ms cubic-bezier(0.16, 1, 0.3, 1)',
+              : `stroke-dashoffset 700ms cubic-bezier(0.16, 1, 0.3, 1) ${delayStr}`,
           }}
         />
       </svg>
     </span>
   )
 }
-

@@ -7,6 +7,7 @@ import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.DbClock;
+import com.learnclass.common.DeadlineRange;
 import com.learnclass.notification.NotificationEventStore;
 import com.learnclass.notification.NotificationProducer;
 import com.learnclass.user.Role;
@@ -68,6 +69,7 @@ public class AssignmentService {
         if (instructions != null && instructions.length() > 5000) {
             errors.put("instructions", "Yêu cầu tối đa 5000 ký tự");
         }
+        if (DeadlineRange.isOutside(deadline)) errors.put("deadline", DeadlineRange.MESSAGE);
         if (file != null && file.getOriginalFilename() != null && file.getOriginalFilename().length() > 255) {
             errors.put("file", "Tên file tối đa 255 ký tự");
         }
@@ -152,6 +154,7 @@ public class AssignmentService {
         Map<String, String> errors = new LinkedHashMap<>();
         if (title.length() < 3 || title.length() > 200) errors.put("title", "Tiêu đề phải từ 3 đến 200 ký tự");
         if (instructions != null && instructions.length() > 5000) errors.put("instructions", "Yêu cầu tối đa 5000 ký tự");
+        if (DeadlineRange.isOutside(deadline)) errors.put("deadline", DeadlineRange.MESSAGE);
         if (file != null && file.getOriginalFilename() != null && file.getOriginalFilename().length() > 255) errors.put("file", "Tên file tối đa 255 ký tự");
         if (file != null && removeAttachment) errors.put("file", "Không thể vừa thay vừa xóa file đề");
         if (published && (instructions == null || instructions.isEmpty())) errors.put("instructions", "Yêu cầu bài tập là bắt buộc");

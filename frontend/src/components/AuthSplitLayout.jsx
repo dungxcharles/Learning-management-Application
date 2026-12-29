@@ -28,7 +28,7 @@ export default function AuthSplitLayout({ children }) {
 
           {/* Right Column: Centers the authentication form card */}
           <div className="auth-split-right">
-            <div className="auth-form-card">
+            <div className="auth-form-card mo-intro is-in" style={{ '--d': 0 }}>
               {children}
             </div>
           </div>

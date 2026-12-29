@@ -1,3 +1,4 @@
+import { isResponseLost } from '../utils/networkError.js'
 import { resolveFileSelection, stripFileExtension } from './documentFileSelection.js'
 
 export const DOCUMENT_PREVIEW_KINDS = Object.freeze({
@@ -16,6 +17,7 @@ const DEFAULT_ERROR_MESSAGES = Object.freeze({
   fileEmpty: 'File is empty. Please select a file with content.',
   fileSizeExceeded: 'File size must not exceed 10 MB.',
   uploadFailed: 'The document could not be uploaded. Please try again.',
+  uploadUnconfirmed: 'The connection was lost, so this document may already have been saved. Check the document list before trying again.',
 })
 
 function extractExtension(doc) {
@@ -153,16 +155,27 @@ export function validateBatchDocumentFiles(
   })
 }
 
-function mapUploadItemError(err, messages) {
+/**
+ * KT-003: maps a failed save to a key of `STRINGS.documents.errors`, or 'forbidden' / 'notFound'.
+ * 'uploadUnconfirmed': the request left but no HTTP response came back, so the server may have saved the file.
+ */
+export function classifyDocumentSaveError(err) {
+  if (isResponseLost(err)) return 'uploadUnconfirmed'
   const status = err?.status ?? err?.response?.status ?? null
-  if (status === 413) return messages.fileSizeExceeded
-  if (status === 403) return 'You do not have permission to upload documents to this class.'
-  if (status === 404) return 'This class is no longer available.'
+  if (status === 413) return 'fileSizeExceeded'
+  if (status === 403) return 'forbidden'
+  if (status === 404) return 'notFound'
   const field = Object.keys(err?.fieldErrors || {})[0]
-  if (field === 'title') return messages.titleInvalid
-  if (field === 'description') return messages.descriptionTooLong
-  if (field === 'file') return messages.fileTypeInvalid
-  return messages.uploadFailed
+  if (field === 'title') return 'titleInvalid'
+  if (field === 'description') return 'descriptionTooLong'
+  if (field === 'file') return 'fileTypeInvalid'
+  return 'uploadFailed'
+}
+
+function mapUploadItemError(reason, messages) {
+  if (reason === 'forbidden') return 'You do not have permission to upload documents to this class.'
+  if (reason === 'notFound') return 'This class is no longer available.'
+  return messages[reason]
 }
 
 /**
@@ -220,13 +233,14 @@ export async function runSequentialDocumentBatchUpload({
       succeeded.push(outcome)
       onItemComplete?.(outcome)
     } catch (err) {
+      const reason = classifyDocumentSaveError(err)
       const outcome = {
         index: entry.index,
         fileName: entry.fileName,
         title: entry.derivedTitle,
         status: 'failed',
-        errorCode: 'uploadFailed',
-        errorMessage: mapUploadItemError(err, messages),
+        errorCode: reason === 'uploadUnconfirmed' ? reason : 'uploadFailed',
+        errorMessage: mapUploadItemError(reason, messages),
         document: null,
       }
       results.push(outcome)

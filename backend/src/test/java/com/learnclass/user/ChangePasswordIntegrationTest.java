@@ -95,6 +95,17 @@ class ChangePasswordIntegrationTest {
                 new LoginRequest("pwuser", password), String.class);
     }
 
+    /** SUP-21 */
+    @Test
+    void newPasswordOver72Utf8Bytes_400_andNothingChanges() {
+        String token = seedAndLogin();
+        String bytes75 = "ậ".repeat(25);
+        ResponseEntity<Map> res = changePassword(token, "oldpass123", bytes75, bytes75);
+        assertEquals(400, res.getStatusCode().value());
+        assertTrue(((Map<?, ?>) res.getBody().get("fieldErrors")).containsKey("newPassword"));
+        assertEquals(200, loginRaw("oldpass123").getStatusCode().value());
+    }
+
     @Test
     @SuppressWarnings("unchecked")
     void changePasswordSuccessReturnsNewTokenAndDbUpdated() {

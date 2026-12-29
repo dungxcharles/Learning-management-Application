@@ -4,6 +4,7 @@ import { STRINGS } from '../src/constants/strings.js'
 import {
   clearRowState,
   getGradingLockReason,
+  hasUnsavedGrading,
   resolveSubmissionFileVersion,
   updateGradingFormField,
 } from '../src/services/assignmentGrading.js'
@@ -71,4 +72,17 @@ test('updateGradingFormField pins fileVersion on first edit so 5-second polling 
 test('resolveSubmissionFileVersion prefers downloaded version when teacher downloaded before editing', () => {
   const polledRow = { ...SUBMITTED_ROW, fileVersion: 'b'.repeat(64) }
   assert.equal(resolveSubmissionFileVersion(undefined, 'a'.repeat(64), polledRow), 'a'.repeat(64))
+})
+
+test('SUP-19: hasUnsavedGrading reports only real differences from the saved grade', () => {
+  const graded = { id: 1, score: 8.5, feedback: 'Good' }
+  const ungraded = { id: 2, score: null, feedback: null }
+  const rows = [graded, ungraded]
+  assert.equal(hasUnsavedGrading({}, rows), false)
+  assert.equal(hasUnsavedGrading({ 1: { score: '8.50', feedback: 'Good' }, 2: { score: '', feedback: '' } }, rows), false)
+  assert.equal(hasUnsavedGrading({ 1: { score: '9', feedback: 'Good' } }, rows), true)
+  assert.equal(hasUnsavedGrading({ 1: { score: '', feedback: 'Good' } }, rows), true)
+  assert.equal(hasUnsavedGrading({ 1: { score: '8.5', feedback: '' } }, rows), true)
+  assert.equal(hasUnsavedGrading({ 2: { score: '0', feedback: '' } }, rows), true)
+  assert.equal(hasUnsavedGrading({ 2: { score: 'abc', feedback: '' } }, rows), true)
 })

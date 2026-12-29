@@ -1,0 +1,1033 @@
+# JAR và bản build thật, DB mới từ schema.sql, ddl-auto=validate, Chromium headless; hai vai trò
+
+######## assets
+# Welcome
+ĐẠT  request ảnh chân dung: 0
+ĐẠT  lỗi tải: 0
+ĐẠT  máy chủ ngoài: không có
+ĐẠT  24 lời chứng thực, 0 ảnh, 22 cặp chữ cái
+ĐẠT  tương phản chữ cái: [["rgb(154, 52, 18)","6.69"],["rgb(29, 78, 216)","6.16"],["rgb(21, 128, 61)","4.79"],["rgb(180, 83, 9)","4.84"],["rgb(109, 40, 217)","6.48"],["rgb(190, 24, 93)","5.53"]]
+# Font
+ĐẠT  font thật dùng: Plus Jakarta Sans:45 | JetBrains Mono Medium:45 | JetBrains Mono SemiBold:45 | JetBrains Mono:45
+  file font: 127.0.0.1:18564 PlusJakartaSans-Variable.woff2; 127.0.0.1:18564 JetBrainsMono-Bold.woff2; 127.0.0.1:18564 JetBrainsMono-SemiBold.woff2; 127.0.0.1:18564 JetBrainsMono-Medium.woff2
+# Các trang trong app
+ĐẠT  đăng nhập và 10 trang: máy chủ ngoài không có, lỗi tải 0
+# Welcome khi giảm chuyển động
+ĐẠT  đủ khối
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## classm
+# Tạo lớp
+ĐẠT  đang gửi: còn sau nền true, sau Escape true
+ĐẠT  lỗi trong modal, giữ dữ liệu: Create Class Class Name * Failed to create class. Please try again. Description Cancel Create Class
+# Tạo lớp: gửi lại
+ĐẠT  chỉ một lớp
+ĐẠT  màn hình mã lớp: focus trong modal ("Copy code")
+# Vào lớp
+ĐẠT  đang gửi: còn sau nền true, sau Escape true
+ĐẠT  lỗi trong modal, giữ dữ liệu: Join Class Join Code * Failed to join class. Please try again. Cancel Join Class
+# Sửa lớp
+ĐẠT  đang gửi: còn sau nền true, sau Escape true
+ĐẠT  lỗi trong modal, giữ dữ liệu: Edit Class Class Name * Description Failed to update class. Please try again. Cancel Save
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## copy
+# trang lớp: clipboard ok
+ĐẠT  trước khi ghi xong: null; sau: SUCCESS Join code copied to clipboard!
+# modal tạo lớp: clipboard ok
+ĐẠT  trước khi ghi xong: null; sau: SUCCESS Join code copied to clipboard!
+# trang lớp: clipboard denied
+ĐẠT  toast: ERROR The join code could not be copied. Select the code on screen and copy it manually.
+ĐẠT  không có unhandled rejection: []
+ĐẠT  mã vẫn hiện
+# modal tạo lớp: clipboard denied
+ĐẠT  toast: ERROR The join code could not be copied. Select the code on screen and copy it manually.
+ĐẠT  không có unhandled rejection: []
+ĐẠT  mã vẫn hiện
+# trang lớp: clipboard none
+ĐẠT  toast: ERROR The join code could not be copied. Select the code on screen and copy it manually.
+ĐẠT  không có unhandled rejection: []
+ĐẠT  mã vẫn hiện
+# modal tạo lớp: clipboard none
+ĐẠT  toast: ERROR The join code could not be copied. Select the code on screen and copy it manually.
+ĐẠT  không có unhandled rejection: []
+ĐẠT  mã vẫn hiện
+  console: []
+== tất cả ĐẠT
+
+######## dates
+# UTC
+ĐẠT  Danh sách lớp (Teacher): "01/01/2027 00:30 GMT+7"
+ĐẠT  Danh sách lớp (Student): "01/01/2027 00:30 GMT+7"
+ĐẠT  Tài liệu: "01/01/2027 00:30"
+ĐẠT  Bài nộp để chấm: "01/01/2027 00:30 GMT+7"
+ĐẠT  chấm bài: ["01/01/2027 00:30 GMT+7","Deadline: 01/01/2027 00:30 GMT+7"]
+ĐẠT  Kết quả Quiz (Teacher): "01/01/2027 00:30"
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# Asia/Ho_Chi_Minh
+ĐẠT  Danh sách lớp (Teacher): "01/01/2027 00:30 GMT+7"
+ĐẠT  Danh sách lớp (Student): "01/01/2027 00:30 GMT+7"
+ĐẠT  Tài liệu: "01/01/2027 00:30"
+ĐẠT  Bài nộp để chấm: "01/01/2027 00:30 GMT+7"
+ĐẠT  chấm bài: ["01/01/2027 00:30 GMT+7","Deadline: 01/01/2027 00:30 GMT+7"]
+ĐẠT  Kết quả Quiz (Teacher): "01/01/2027 00:30"
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# America/Los_Angeles
+ĐẠT  Danh sách lớp (Teacher): "01/01/2027 00:30 GMT+7"
+ĐẠT  Danh sách lớp (Student): "01/01/2027 00:30 GMT+7"
+ĐẠT  Tài liệu: "01/01/2027 00:30"
+ĐẠT  Bài nộp để chấm: "01/01/2027 00:30 GMT+7"
+ĐẠT  chấm bài: ["01/01/2027 00:30 GMT+7","Deadline: 01/01/2027 00:30 GMT+7"]
+ĐẠT  Kết quả Quiz (Teacher): "01/01/2027 00:30"
+ĐẠT  Results (Student): "01/01/2027 00:30"
+ĐẠT  Danh sách Quiz trong lớp: "01/01/2027 00:30 GMT+7"
+# Bố cục 1366×768
+ĐẠT  [{"page":1366,"over":0},{"page":1366,"over":0}]
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## demo
+# Bước 1. Đăng ký
+ĐẠT  ba tài khoản đăng ký và vào được ứng dụng
+ĐẠT  đúng vai trò trong DB
+# Bước 2. Tạo lớp và tham gia
+ĐẠT  Join Code hiện trên màn hình
+ĐẠT  hai Student là thành viên
+# Bước 3. Tài liệu
+ĐẠT  Teacher đăng PDF
+ĐẠT  A tải về đúng tên gốc, đúng SHA-256
+# Bước 4. Quiz có trộn
+ĐẠT  Teacher giao Quiz 4 câu
+ĐẠT  đã bật trộn câu hỏi và lựa chọn
+ĐẠT  đã chọn đủ 4 câu; thứ tự: Câu 1, Câu 3, Câu 2, Câu 4
+ĐẠT  sau F5: thứ tự câu, thứ tự lựa chọn và đáp án giữ nguyên
+ĐẠT  đổi câu cuối rồi nộp ngay: chấm theo đáp án trên màn hình, 10 điểm
+ĐẠT  chưa hết cửa sổ nộp: chưa mở chi tiết đáp án (QZ-10)
+# Bước 5. Assignment
+ĐẠT  giao kèm DOCX
+ĐẠT  A tải đề, đúng nội dung
+ĐẠT  nộp bài A
+ĐẠT  bài B thay bài A, một bản ghi, Submitted At mới
+# Bước 6. Chấm bài sau hạn
+ĐẠT  Teacher tải đúng file B
+ĐẠT  A: Graded 8.5 kèm nhận xét; B: Missing, không có điểm
+# Bước 7. Tiến độ và kết quả
+ĐẠT  bảng tiến độ có học sinh
+ĐẠT  Quiz: điểm 10 (1 mục để chọn)
+ĐẠT  Assignment: điểm 8.5
+ĐẠT  A thấy điểm và nhận xét
+ĐẠT  hết cửa sổ nộp: A xem được chi tiết Quiz
+ĐẠT  trang Results đủ Quiz và Assignment
+# Bước 8. Các thao tác bị từ chối
+ĐẠT  A rời lớp: 409, vẫn là thành viên
+ĐẠT  Teacher xóa lớp: 409, lớp còn nguyên
+ĐẠT  giao diện từ chối file trên 10 MB
+ĐẠT  API từ chối file trên 10 MB: 413
+ĐẠT  B tải bài của A: 403, chỉ có JSON lỗi
+ĐẠT  0 request ra ngoài
+ĐẠT  0 request ra ngoài
+ĐẠT  0 request ra ngoài
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## edit
+# Đóng bằng Cancel
+ĐẠT  mở lại hiện: KT edit|First description
+# Đóng bằng nền
+ĐẠT  mở lại hiện: KT edit|First description
+# Đóng bằng Escape
+ĐẠT  mở lại hiện: KT edit|First description
+# Lưu rồi mở lại
+ĐẠT  mô tả rỗng (DB null: t): KT edit saved|
+ĐẠT  không có cảnh báo value null
+# Lưu lỗi giữ nội dung
+ĐẠT  sau lỗi: Will fail|keep me
+ĐẠT  hủy sau lỗi rồi mở lại: KT edit saved|
+ĐẠT  không còn lỗi cũ
+  console: []
+== tất cả ĐẠT
+
+######## editor
+# Nhãn trong trình soạn Quiz
+  radio: Mark option 1 as the correct answer for question 1
+  textbox: Question 1, option 1
+  radio: Mark option 2 as the correct answer for question 1
+  textbox: Question 1, option 2
+  radio: Mark option 3 as the correct answer for question 1
+  textbox: Question 1, option 3
+  radio: Mark option 4 as the correct answer for question 1
+  textbox: Question 1, option 4
+  radio: Mark option 1 as the correct answer for question 2
+  textbox: Question 2, option 1
+  radio: Mark option 2 as the correct answer for question 2
+  textbox: Question 2, option 2
+  radio: Mark option 3 as the correct answer for question 2
+  textbox: Question 2, option 3
+  radio: Mark option 4 as the correct answer for question 2
+  textbox: Question 2, option 4
+  textbox: Question 1 text
+  textbox: Question 2 text
+ĐẠT  18 ô có tên riêng (được 18 tên khác nhau)
+ĐẠT  đúng mẫu tên yêu cầu
+ĐẠT  lỗi câu 2 liên kết với ô nhập: {"d":"Question text is required (1-2,000 characters).","inv":"true"}
+ĐẠT  lỗi lựa chọn liên kết với ô lựa chọn: {"d":"Each option must be 1-500 characters and cannot be empty.","inv":"true"}
+  console: []
+== tất cả ĐẠT
+
+######## extra
+# Tên và username dài nhất
+ĐẠT  {"table":800,"card":800,"right":1196,"btn":[1179,1179]}
+# Preview PDF bằng bàn phím
+ĐẠT  PDF mở trong iframe
+ĐẠT  1,5 giây sau khi mở, focus: Close preview
+  Tab: IFRAME > Close > Download > Close preview > IFRAME > Close
+  Shift+Tab: IFRAME > Close preview > Download > Close > IFRAME > Close preview
+ĐẠT  không ra ngoài modal
+ĐẠT  tới được nút đóng bằng bàn phím
+ĐẠT  Enter trên nút đóng: đóng được
+ĐẠT  focus trả về nút mở: Pdf doc
+ĐẠT  mở lại, chờ PDF tải xong, Escape đóng được
+ĐẠT  focus trả về: Pdf doc
+# Focus theo thời gian khi mở và đóng PDF
+  mở [[5,"BODY:Home\nNotificat"],[25,"BUTTON:Close preview"]]
+  đóng từ nút [[5,"BODY:Home\nNotificat"],[25,"BUTTON:Close preview"],[2654,"BUTTON:Pdf doc"]]
+  mở [[19,"BUTTON:Close preview"]]
+  đóng từ iframe [[19,"BUTTON:Close preview"],[2615,"IFRAME:"],[2720,"BUTTON:Pdf doc"]]
+# Gỡ file trong modal: focus không rơi ra ngoài
+ĐẠT  focus ở INPUT#doc-title
+# IME: Escape khi đang gõ dấu
+ĐẠT  modal không đóng
+  console: []
+== tất cả ĐẠT
+
+######## fx
+ĐẠT  trình duyệt thử có chuột
+# TC-FE-MO-04-51
+ĐẠT  dịch tối đa 18 × 14px (giới hạn 18 × 14)
+ĐẠT  rời ra thì về chỗ cũ
+# TC-FE-MO-04-52
+ĐẠT  thẻ nghiêng rx=4.8deg
+ĐẠT  rời ra thì phẳng
+# TC-FE-MO-04-53
+ĐẠT  nút Navbar không có hiệu ứng
+# TC-FE-MO-04-54
+ĐẠT  /classes: 5 nút, 0 nút có hiệu ứng
+ĐẠT  trong modal: 7 nút, 0 có hiệu ứng
+# TC-FE-MO-04-55
+ĐẠT  reduced-motion: tắt
+ĐẠT  chạm: không có hiệu ứng
+# Linh vật: TC-FE-MO-03-17, -21, -24
+ĐẠT  700px far, 300px r2, 415px r2, 460px far
+ĐẠT  dao động quanh 400px: r2 (không nhấp nháy)
+ĐẠT  modal mở: far
+ĐẠT  cảm ứng: cuộn 375px, data-zone far
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## kpi
+ĐẠT  quiz 768px: 3 cột, thẻ 219px, thanh tab 766/687
+ĐẠT  quiz 1023px: 6 cột, thẻ 142px, thanh tab 926/926
+ĐẠT  quiz 1024px: 3 cột, thẻ 214px, thanh tab 766/671
+ĐẠT  quiz 1211px: 6 cột, thẻ 131px, thanh tab 858/858
+ĐẠT  quiz 1280px: 6 cột, thẻ 143px, thanh tab 927/927
+ĐẠT  quiz 1366px: 6 cột, thẻ 157px, thanh tab 1013/1013
+ĐẠT  quiz 1920px: 6 cột, thẻ 172px, thanh tab 1102/1102
+ĐẠT  assignment 768px: 3 cột, thẻ 219px, thanh tab 766/687
+ĐẠT  assignment 1023px: 6 cột, thẻ 142px, thanh tab 926/926
+ĐẠT  assignment 1024px: 3 cột, thẻ 214px, thanh tab 766/671
+ĐẠT  assignment 1211px: 6 cột, thẻ 131px, thanh tab 858/858
+ĐẠT  assignment 1280px: 6 cột, thẻ 143px, thanh tab 927/927
+ĐẠT  assignment 1366px: 6 cột, thẻ 157px, thanh tab 1013/1013
+ĐẠT  assignment 1920px: 6 cột, thẻ 172px, thanh tab 1102/1102
+  console: []
+== tất cả ĐẠT
+
+######## leave
+# Một file: Back khi đang gửi, rồi 500
+ĐẠT  đã ở /classes/214/stream, toast: "ERROR\nThe document could not be uploaded. Please try again."
+ĐẠT  không bị điều hướng, không có modal
+# Một file: Back rồi mất phản hồi
+ĐẠT  toast: "ERROR\nThe connection was lost, so this document may already have been saved. Check the document list before trying again."
+# Nhiều file: Back giữa chừng
+ĐẠT  toast: "NOTICE\n2 of 3 documents uploaded; 1 failed."
+# Vào lớp: Back khi đang gửi, lớp đã tham gia
+ĐẠT  đang ở /profile, sau phản hồi vẫn ở /profile
+# Vào lớp: Back rồi lỗi
+ĐẠT  toast: "ERROR\nNo class found with that join code."
+# Tạo lớp: Back rồi lỗi
+ĐẠT  toast: "ERROR\nFailed to create class. Please try again."
+# Xóa lớp: Back khi đang gửi
+ĐẠT  ConfirmModal đang gửi: Escape và nền không đóng
+ĐẠT  đang ở /profile, sau phản hồi vẫn ở /profile
+# Sửa lớp: Back sang lớp khác khi đang gửi
+ĐẠT  modal của lớp cũ không treo trên lớp khác
+ĐẠT  toast: "ERROR\nFailed to update class. Please try again."
+# Nộp bài Assignment: Back rồi lỗi
+ĐẠT  ở /profile, toast: "ERROR\nThe assignment could not be submitted. Please try again."
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## looks
+  cao Welcome 13831
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## mascotS0
+# student 390x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# student 1023x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# student 1366x579
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mascotS1
+# student 600x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# student 1024x768
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# student 1024x580
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mascotS2
+# student 768x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# student 1366x768
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# student 1920x1080
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mascotT0
+# teacher 390x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# teacher 1023x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1366x579
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mascotT1
+# teacher 600x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# teacher 1024x768
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1024x580
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mascotT2
+# teacher 768x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1366x768
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1920x1080
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+######## mfx
+# hiệu ứng giao bài, sidebar
+ĐẠT  có hiệu ứng, nhãn "Assigned!"
+ĐẠT  nhãn không đè nút (0)
+ĐẠT  thu hẹp giữa chừng: hiệu ứng dừng ngay
+ĐẠT  mở rộng lại: không phát lại hiệu ứng cũ
+# hiệu ứng ở 1024x580
+ĐẠT  đè nút: 0
+# hiệu ứng ở 1024x620
+ĐẠT  đè nút: 0
+# giao bài ở 768 px
+ĐẠT  giao được, không có hiệu ứng hay nhãn
+ĐẠT  không có phần tử focus ẩn
+  console: []
+== tất cả ĐẠT
+
+######## mhide
+# Student nộp bài
+ĐẠT  hiệu ứng nộp bài, nhãn "Turned in!"
+ĐẠT  đè nút: 0
+ĐẠT  Escape đóng nhãn
+# nơi ẩn
+ĐẠT  /login: không có linh vật
+ĐẠT  /register: không có linh vật
+ĐẠT  /404: không có linh vật
+ĐẠT  /403: không có linh vật
+ĐẠT  Welcome 390px: vẫn hiện
+ĐẠT  Welcome 900px: vẫn hiện
+ĐẠT  Welcome 1366px: vẫn hiện
+# làm Quiz
+ĐẠT  đang làm Quiz 1366px: ẩn
+# reduced motion
+ĐẠT  linh vật đứng yên, 0 animation
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## mlife
+# đổi kích thước qua lại
+ĐẠT  1366: linh vật và nút Hide trong sidebar
+ĐẠT  900: không còn trong DOM
+ĐẠT  900: không còn hẹn giờ liếm lông/ngủ (không có)
+ĐẠT  1366 lại: hiện lại
+ĐẠT  bấm Hide: còn nút Show
+ĐẠT  đổi 1000, 390, 1366: vẫn giữ lựa chọn Hide
+ĐẠT  chuyển trang: vẫn giữ
+ĐẠT  bấm Show: hiện lại
+# đổi kích thước 20 lần nhanh
+ĐẠT  đúng một linh vật
+# focus đang ở nút Hide rồi thu hẹp
+ĐẠT  focus không kẹt ở phần tử đã ẩn
+ĐẠT  Tab 40 lần không gặp Hide/Show
+  console: []
+== tất cả ĐẠT
+
+######## modal
+# Create Class
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#create-className (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #create-className: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #create-classDesc: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Cancel > Create Class > create-className > create-classDesc
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: create-className > Create Class > Cancel > create-classDesc
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Create Class")
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#create-className (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Create Class")
+# Join Class
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#join-code (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #join-code: focus không rời, giá trị "ABCDEF"
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Cancel > Join Class > join-code
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: Join Class > Cancel > join-code
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Join Class")
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#join-code (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Join Class")
+# Edit Class
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#edit-name (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #edit-name: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #edit-desc: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Cancel > Save > edit-name > edit-desc
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: edit-name > Save > Cancel > edit-desc
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Edit Class")
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#edit-name (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Edit Class")
+# Delete Class (ConfirmModal)
+ĐẠT  lần 1: mở bằng Enter, focus vào BUTTON#Cancel (trong modal: true)
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Delete > Cancel
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: Delete > Cancel
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Delete Class")
+ĐẠT  lần 2: mở bằng Enter, focus vào BUTTON#Cancel (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Delete Class")
+# Upload Document
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#doc-title (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #doc-title: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  gõ 20 ký tự ở #doc-desc: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Attach > Cancel > Upload Document > doc-title > doc-desc
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: Attach > doc-desc > doc-title > Upload Document > Cancel
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Upload Document")
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#doc-title (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Upload Document")
+# Edit Document từ menu
+ĐẠT  lần 1: mở bằng Enter, focus vào INPUT#doc-title (trong modal: true)
+ĐẠT  gõ 20 ký tự ở #doc-title: focus không rời, giá trị "abcdefghij0123456789"
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: doc-desc > Attach > Remove a.txt > Cancel > Save > doc-title
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: Save > Cancel > Remove a.txt > Attach > doc-desc > doc-title
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Document options")
+ĐẠT  lần 2: mở bằng Enter, focus vào INPUT#doc-title (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Document options")
+# Preview TXT
+ĐẠT  lần 1: mở bằng Enter, focus vào BUTTON#Close preview (trong modal: true)
+ĐẠT  Tab 12 lần: ra ngoài 0 lần; vòng: Close > Download > Close preview
+ĐẠT  Shift+Tab 12 lần: ra ngoài 0 lần; vòng: Download > Close > Close preview
+ĐẠT  lần 1: Escape đóng modal
+ĐẠT  lần 1: focus trả về nút mở (BUTTON "Doc two")
+ĐẠT  lần 2: mở bằng Enter, focus vào BUTTON#Close preview (trong modal: true)
+ĐẠT  lần 2: Escape đóng modal
+ĐẠT  lần 2: focus trả về nút mở (BUTTON "Doc two")
+# Xác nhận thay bài nộp + polling
+ĐẠT  sau 7,2 giây và 2 lần polling: focus "Replace File" → "Replace File"
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## pm01
+# Năm 12026, Save as Draft
+ĐẠT  hiện lỗi về hạn
+ĐẠT  request: 0; console: []
+ĐẠT  giữ form: Year quiz|12026-01-01T00:00|O4
+# Năm 12026, Save & Publish
+ĐẠT  hiện lỗi về hạn
+ĐẠT  request: 0; console: []
+ĐẠT  giữ form: Year quiz|12026-01-01T00:00|O4
+# Năm 12026, Save Changes
+ĐẠT  hiện lỗi về hạn, không gửi, DB không đổi
+# Ngày gõ dở (Draft có hạn)
+ĐẠT  ô ngày [value,badInput]=["",true]; hiện lỗi: true; request: 0; DB còn hạn: t
+# Xóa hẳn hạn của Draft vẫn được
+ĐẠT  lưu nháp không có hạn
+# Hạn không đổi giữ micro giây
+ĐẠT  giữ nguyên giây và micro giây
+# Assignment: năm 12026
+ĐẠT  không gửi, thông báo: Deadline must be in the future.
+# Assignment: ngày gõ dở, không có giờ
+  [value,badInput]=["",true]; request: 0; DB:
+ĐẠT  không âm thầm lưu hạn rỗng
+  console: []
+== tất cả ĐẠT
+
+######## pm02
+# Lỗi 500
+ĐẠT  toast: ["ERROR Your quiz was not submitted. Open the quiz again to submit it."]; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+ĐẠT  mở lại Quiz: còn đáp án, nộp tiếp được
+# Mất mạng hoàn toàn
+ĐẠT  toast: ["ERROR The connection was lost, so your quiz may already have been submitted. Open the quiz again to check."]; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Server đã nhận bài nhưng mất phản hồi
+ĐẠT  toast: ["SUCCESS Quiz submitted successfully."]; DB: SUBMITTED
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Hết giờ
+ĐẠT  toast: ["ERROR Time has expired for the quiz you left. Your saved answers are being collected."]; DB: IN_PROGRESS
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Nộp thành công
+ĐẠT  toast: ["SUCCESS Quiz submitted successfully."]; DB: SUBMITTED
+ĐẠT  ở nguyên /documents, 1 request nộp
+# Đăng xuất giữa chừng
+ĐẠT  toast: []; DB: IN_PROGRESS
+ĐẠT  ở nguyên /login, 1 request nộp
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## pm03
+# chỉ khoảng trắng
+ĐẠT  lỗi: "Class name is required."; request: 0
+# rỗng
+ĐẠT  lỗi: "Class name is required."; request: 0
+# 1 ký tự
+ĐẠT  lỗi: "Please enter a valid class name (3–150 characters)."; request: 0
+# 2 ký tự
+ĐẠT  lỗi: "Please enter a valid class name (3–150 characters)."; request: 0
+# 151 ký tự
+ĐẠT  lỗi: "Please enter a valid class name (3–150 characters)."; request: 0
+# Sửa đúng
+ĐẠT  3 ký tự lưu được
+ĐẠT  150 ký tự lưu được
+  console: []
+== tất cả ĐẠT
+
+######## pm04
+# Server đã tạo nhưng mất phản hồi
+ĐẠT  thông báo: The connection was lost, so this class may already have been created. Check the class list before trying again.
+ĐẠT  giữ form: Lost c9a257|My notes
+ĐẠT  POST 1, tải lại danh sách 1, DB 1
+ĐẠT  danh sách phía sau có lớp
+# Đứt trước khi server nhận, danh sách cũng lỗi
+ĐẠT  thông báo: The connection was lost, so this class may already have been created. Check the class list before trying again.
+ĐẠT  gửi lại: tạo được 1 lớp
+ĐẠT  DB 1
+# Lỗi có phản hồi giữ thông báo cũ
+ĐẠT  500: Failed to create class. Please try again.
+ĐẠT  503: Failed to create class. Please try again.
+# Rời màn hình rồi mất phản hồi
+ĐẠT  toast: "ERROR\nThe connection was lost, so this class may already have been created. Check the class list before trying again."
+  console: []
+== tất cả ĐẠT
+
+######## pm05
+# 1366px
+ĐẠT  trình soạn Quiz: toast 264,699,515,744; che nút: không
+ĐẠT  trình soạn Quiz, thông báo dài: toast 264,492,744,621; che nút: không
+ĐẠT  form Assignment: toast 264,699,568,744; che nút: không
+ĐẠT  form Assignment, thông báo dài: toast 264,615,744,744; che nút: không
+ĐẠT  modal nhiều file: toast 264,699,630,744; che nút: không
+ĐẠT  modal nhiều file, thông báo dài: toast 264,615,744,744; che nút: không
+ĐẠT  modal xem trước, thông báo dài: toast 264,615,744,744; che nút: không
+ĐẠT  modal Edit Class khi có toast lỗi: toast 264,678,744,744; che nút: không
+ĐẠT  nút đóng toast bấm được
+# 768px
+ĐẠT  trình soạn Quiz: toast 24,699,275,744; che nút: không
+ĐẠT  trình soạn Quiz, thông báo dài: toast 24,424,364,637; che nút: không
+ĐẠT  form Assignment: toast 24,699,328,744; che nút: không
+ĐẠT  form Assignment, thông báo dài: toast 24,297,364,510; che nút: không
+ĐẠT  modal nhiều file: toast 24,678,364,744; che nút: không
+ĐẠT  modal nhiều file, thông báo dài: toast 24,531,364,744; che nút: không
+ĐẠT  modal xem trước, thông báo dài: toast 24,531,364,744; che nút: không
+ĐẠT  modal Edit Class khi có toast lỗi: toast 24,657,364,744; che nút: không
+ĐẠT  nút đóng toast bấm được
+  console: []
+== tất cả ĐẠT
+
+######## pm07
+# 2 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 2 ký tự
+# 1 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 1 ký tự
+# chỉ khoảng trắng
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Class name is required.; ô còn 4 ký tự
+# 2 ký tự kèm khoảng trắng
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 6 ký tự
+# 151 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 151 ký tự
+ĐẠT  DB không có lớp mới
+# PM-04 giữ nguyên
+ĐẠT  mất phản hồi: báo có thể đã tạo, 1 request, giữ form
+# 3 ký tự
+ĐẠT  gửi 1 request, lớp có trong DB
+# 150 ký tự
+ĐẠT  gửi 1 request, lớp có trong DB
+# server vẫn là chốt cuối
+ĐẠT  lỗi 400 hiện trong modal
+  console: []
+== tất cả ĐẠT
+
+######## progress
+# Polling mất mạng
+ĐẠT  giữ thẻ và bảng, có cảnh báo: true; thẻ: TO COMPLETE 1 COMPLETED 1 NOT COMPLETED 0 AVERAGE 0 HIGHEST 0 LOWEST 0
+ĐẠT  sau 2 lần polling lỗi nữa, vùng thông báo đổi 0 lần
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 503
+ĐẠT  giữ thẻ và bảng, có cảnh báo: true; thẻ: TO COMPLETE 1 COMPLETED 1 NOT COMPLETED 0 AVERAGE 0 HIGHEST 0 LOWEST 0
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 500
+ĐẠT  giữ thẻ và bảng, có cảnh báo: true; thẻ: TO COMPLETE 1 COMPLETED 1 NOT COMPLETED 0 AVERAGE 0 HIGHEST 0 LOWEST 0
+ĐẠT  mạng có lại: cảnh báo tự mất
+# Polling 403
+ĐẠT  xóa số liệu và hiện lỗi
+# Polling 404
+ĐẠT  xóa số liệu và hiện lỗi
+# Lần tải đầu lỗi
+ĐẠT  hiện lỗi, không có cảnh báo số liệu cũ
+ĐẠT  Retry hoạt động
+# Đổi bài khi đang cảnh báo, phản hồi cũ về muộn
+ĐẠT  Quiz Two không hiện số liệu hay cảnh báo của Quiz One
+# Đổi loại
+ĐẠT  không còn số liệu hay cảnh báo
+  console: []
+== tất cả ĐẠT
+
+######## regas
+# Tạo và giao
+ĐẠT  đã giao
+# Nộp và thay bài
+ĐẠT  nộp
+ĐẠT  Replace: nút modal không bị che (linh vật đang hiện)
+ĐẠT  modal đóng
+ĐẠT  thay bài, vẫn một bản ghi
+# Chấm điểm và hộp thoại chưa lưu
+ĐẠT  rời khi chưa lưu: có hộp thoại
+ĐẠT  Unsaved: nút modal không bị che (linh vật đang hiện)
+ĐẠT  focus ở Keep editing
+ĐẠT  focus còn trong modal sau polling
+ĐẠT  Escape: ở lại, giữ điểm đang nhập
+ĐẠT  lưu 7.5
+ĐẠT  Discard: rời đi, điểm cũ còn
+# Xóa Assignment
+ĐẠT  Delete Assignment: nút modal không bị che (linh vật đang hiện)
+ĐẠT  xóa
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## regclass
+# Tạo lớp
+ĐẠT  Create Class: nút modal không bị che (linh vật đang hiện)
+ĐẠT  lớp 223, mã hiện trong modal
+ĐẠT  mã lớp: nút modal không bị che (linh vật đang hiện)
+ĐẠT  Escape đóng
+ĐẠT  lớp có trong danh sách
+# Vào lớp
+ĐẠT  Join Class: nút modal không bị che (linh vật đang hiện)
+ĐẠT  vào bằng Enter
+ĐẠT  mã đã tham gia: chuyển tới lớp
+# Mã sai
+ĐẠT  lỗi hiện trong modal
+# Sửa lớp
+ĐẠT  Edit Class: nút modal không bị che (linh vật đang hiện)
+ĐẠT  đổi tên
+# Rời lớp
+ĐẠT  Leave Class: nút modal không bị che (linh vật đang hiện)
+ĐẠT  Cancel
+ĐẠT  rời lớp
+# Xóa thành viên
+ĐẠT  Remove member: nút modal không bị che (linh vật đang hiện)
+ĐẠT  xóa thành viên
+# Xóa lớp
+ĐẠT  Delete Class: nút modal không bị che (linh vật đang hiện)
+ĐẠT  xóa lớp
+# Đăng xuất
+ĐẠT  phiên đã xóa
+ĐẠT  vào /classes bị đưa về /login
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## regdoc
+# Upload
+ĐẠT  Upload: nút modal không bị che (linh vật đang hiện)
+ĐẠT  một file
+# Xem trước TXT
+ĐẠT  nội dung TXT hiện
+ĐẠT  Preview: nút modal không bị che (linh vật đang hiện)
+ĐẠT  bấm nền đóng
+# Sửa
+ĐẠT  Edit Document: nút modal không bị che (linh vật đang hiện)
+ĐẠT  sửa tiêu đề
+# Tải xuống
+ĐẠT  tải xuống 200
+# Xóa
+ĐẠT  Delete Document: nút modal không bị che (linh vật đang hiện)
+ĐẠT  Cancel không xóa
+ĐẠT  xóa
+# Nhiều file
+ĐẠT  3 file, modal tự đóng
+  console: []
+== tất cả ĐẠT
+
+######## regquiz
+# Tạo nháp
+ĐẠT  nháp không có hạn
+# Sửa và giao
+  che nút Save & Publish: không
+  sau khi bấm: [ 'SUCCESS\nQuiz published successfully.' ] PUBLISHEDReg quiz 2
+ĐẠT  đã giao
+# Làm bài và nộp
+ĐẠT  Nộp Quiz: nút modal không bị che (linh vật không có ở màn này)
+ĐẠT  hộp thoại còn sau autosave và đồng hồ chạy
+ĐẠT  Escape: tiếp tục làm
+ĐẠT  focus về nút nộp
+ĐẠT  nộp, 10 điểm
+# Xóa Quiz có bài làm bị chặn, Quiz chưa có bài làm xóa được
+ĐẠT  Delete Quiz: nút modal không bị che (linh vật đang hiện)
+ĐẠT  xóa Quiz
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## results
+# Bàn phím
+  [[false,null,null],[true,"View results of Minh Tran Hoang Long",null],[true,"View results of Lan Anh Nguyen",null]]
+ĐẠT  2 hàng đã nộp có nút, hàng chưa nộp không có, tr không có role
+ĐẠT  Tab tới được nút: View results of Minh Tran Hoang Long
+ĐẠT  Enter: mở kết quả
+ĐẠT  số request chi tiết: 1
+ĐẠT  quay lại: focus ở "View results of Minh Tran Hoang Long"
+ĐẠT  Space: mở kết quả
+ĐẠT  số request chi tiết: 1
+ĐẠT  quay lại: focus ở "View results of Minh Tran Hoang Long"
+# Chuột
+ĐẠT  bấm vào hàng: 1 request
+ĐẠT  bấm vào nút: 1 request
+ĐẠT  hàng chưa nộp không mở
+# Bố cục
+ĐẠT  {"table":800,"card":800,"page":1366,"btnIn":true}
+# Lỗi khi mở chi tiết
+ĐẠT  lỗi 500: về danh sách, focus "View results of Minh Tran Hoang Long"
+# Bảng trống
+ĐẠT  colSpan bằng số cột
+  console: []
+== tất cả ĐẠT
+
+######## scores
+# Teacher, Progress Quiz
+ĐẠT  Teacher, Progress Quiz: không có dạng thừa số 0; cần HIGHEST, 6.67, 7.5, 10, 6.04
+# Teacher, Progress Assignment
+ĐẠT  Teacher, Progress Assignment: không có dạng thừa số 0; cần HIGHEST, 6.67, 7.5, 10, 6.04, —
+# Teacher, Results
+ĐẠT  Teacher, Results: không có dạng thừa số 0; cần 6.04
+# Teacher, kết quả Quiz
+# danh sách kết quả
+ĐẠT  danh sách kết quả: không có dạng thừa số 0; cần Student 6.67, 7.5, 10
+# chi tiết bài 10 điểm
+ĐẠT  chi tiết bài 10 điểm: không có dạng thừa số 0; cần 10 / 10
+# Teacher, chấm điểm
+ĐẠT  ô nhập: [["Student 0","0"],["Student 6.67","6.67"],["Student 7.5","7.5"],["Student 10","10"],["Student none",""]]
+ĐẠT  chỉ mở ra rồi rời: không hỏi chưa lưu
+ĐẠT  đang gõ "8.50", qua một lần polling vẫn là "8.50"
+ĐẠT  gõ lại đúng điểm cũ (7.50): không coi là thay đổi
+ĐẠT  lưu 8.5; body {"fileVersion":"898afabcd9839135e2cbf3be6b4871ab627ec6fa30f8536d5905d1d34b0bfc5c","score":8.5,"feedback":null}
+# Student 0
+# Student 0, Results
+ĐẠT  Student 0, Results: không có dạng thừa số 0; cần 0
+# Student 0, Quizzes
+ĐẠT  Student 0, Quizzes: không có dạng thừa số 0; cần 0/10
+# Student 0, Assignments
+ĐẠT  Student 0, Assignments: không có dạng thừa số 0; cần 0/10
+# Student 0, trang Quiz mở từ link
+ĐẠT  Student 0, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 0/10
+# Student 0, chi tiết Assignment
+ĐẠT  Student 0, chi tiết Assignment: không có dạng thừa số 0; cần : 0 / 10, Grade received: 0
+# Student 0, kết quả Quiz
+ĐẠT  Student 0, kết quả Quiz: không có dạng thừa số 0; cần 0
+# Student 0, thông báo
+ĐẠT  Student 0, thông báo: không có dạng thừa số 0; cần 0/10
+# Student 0, trang chủ
+ĐẠT  Student 0, trang chủ: không có dạng thừa số 0; cần Score
+# Student 6.67
+# Student 6.67, Results
+ĐẠT  Student 6.67, Results: không có dạng thừa số 0; cần 6.67
+# Student 6.67, Quizzes
+ĐẠT  Student 6.67, Quizzes: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, Assignments
+ĐẠT  Student 6.67, Assignments: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, trang Quiz mở từ link
+ĐẠT  Student 6.67, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 6.67/10
+# Student 6.67, chi tiết Assignment
+ĐẠT  Student 6.67, chi tiết Assignment: không có dạng thừa số 0; cần : 6.67 / 10, Grade received: 6.67
+# Student 6.67, kết quả Quiz
+ĐẠT  Student 6.67, kết quả Quiz: không có dạng thừa số 0; cần 6.67
+# Student 6.67, thông báo
+ĐẠT  Student 6.67, thông báo: không có dạng thừa số 0; cần 6.67/10
+# Student 6.67, trang chủ
+ĐẠT  Student 6.67, trang chủ: không có dạng thừa số 0; cần Score
+# Student 7.5
+# Student 7.5, Results
+ĐẠT  Student 7.5, Results: không có dạng thừa số 0; cần 7.5
+# Student 7.5, Quizzes
+ĐẠT  Student 7.5, Quizzes: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, Assignments
+ĐẠT  Student 7.5, Assignments: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, trang Quiz mở từ link
+ĐẠT  Student 7.5, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 7.5/10
+# Student 7.5, chi tiết Assignment
+ĐẠT  Student 7.5, chi tiết Assignment: không có dạng thừa số 0; cần : 7.5 / 10, Grade received: 7.5
+# Student 7.5, kết quả Quiz
+ĐẠT  Student 7.5, kết quả Quiz: không có dạng thừa số 0; cần 7.5
+# Student 7.5, thông báo
+ĐẠT  Student 7.5, thông báo: không có dạng thừa số 0; cần 7.5/10
+# Student 7.5, trang chủ
+ĐẠT  Student 7.5, trang chủ: không có dạng thừa số 0; cần Score
+# Student 10
+# Student 10, Results
+ĐẠT  Student 10, Results: không có dạng thừa số 0; cần 10
+# Student 10, Quizzes
+ĐẠT  Student 10, Quizzes: không có dạng thừa số 0; cần 10/10
+# Student 10, Assignments
+ĐẠT  Student 10, Assignments: không có dạng thừa số 0; cần 10/10
+# Student 10, trang Quiz mở từ link
+ĐẠT  Student 10, trang Quiz mở từ link: không có dạng thừa số 0; cần Score: 10/10
+# Student 10, chi tiết Assignment
+ĐẠT  Student 10, chi tiết Assignment: không có dạng thừa số 0; cần : 10 / 10, Grade received: 10
+# Student 10, kết quả Quiz
+ĐẠT  Student 10, kết quả Quiz: không có dạng thừa số 0; cần 10
+# Student 10, thông báo
+ĐẠT  Student 10, thông báo: không có dạng thừa số 0; cần 10/10
+# Student 10, trang chủ
+ĐẠT  Student 10, trang chủ: không có dạng thừa số 0; cần Score
+# Student —
+# Student —, Results
+ĐẠT  Student —, Results: không có dạng thừa số 0; cần Awaiting grade
+# Student —, Quizzes
+ĐẠT  Student —, Quizzes: không có dạng thừa số 0; cần —
+# Student —, Assignments
+ĐẠT  Student —, Assignments: không có dạng thừa số 0; cần —
+# Student —, trang Quiz mở từ link
+ĐẠT  Student —, trang Quiz mở từ link: không có dạng thừa số 0; cần Score quiz
+# Student —, chi tiết Assignment
+ĐẠT  Student —, chi tiết Assignment: không có dạng thừa số 0; cần Grade received: —
+# Student —, trang chủ
+ĐẠT  Student —, trang chủ: không có dạng thừa số 0; cần Score
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## shell
+# Teacher
+ĐẠT  /classes/:id chuyển tới /stream
+  sidebar: Home · Notifications · Classes · Documents · Quizzes · Assignments · Results
+ĐẠT  sidebar 7 mục
+ĐẠT  tab: Stream, Documents, Quizzes, Assignments, Members, Progress
+ĐẠT  768px: 12 trang, tràn ngang 0px
+ĐẠT  1024px: 12 trang, tràn ngang 0px
+ĐẠT  1366px: 12 trang, tràn ngang 0px
+ĐẠT  /login/demo không tồn tại
+ĐẠT  /demo-states không có ở bản production
+# Student
+ĐẠT  /classes/:id chuyển tới /stream
+  sidebar: Home · Notifications · Classes · Documents · Quizzes · Assignments · Results
+ĐẠT  sidebar 7 mục
+ĐẠT  tab: Stream, Documents, Quizzes, Assignments
+ĐẠT  768px: 12 trang, tràn ngang 0px
+ĐẠT  1024px: 12 trang, tràn ngang 0px
+ĐẠT  1366px: 12 trang, tràn ngang 0px
+ĐẠT  /login/demo không tồn tại
+ĐẠT  /demo-states không có ở bản production
+ĐẠT  Student không vào được Members
+# Trang auth
+ĐẠT  không còn nút Demo
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+######## upload
+# Bấm nền, Escape, Cancel khi đang gửi rồi lỗi 500
+ĐẠT  đang gửi: modal còn sau khi bấm nền: true, sau Escape và Cancel: true
+ĐẠT  focus ở lại trong modal khi các nút bị khóa
+ĐẠT  lỗi 500 hiện trong modal, giữ dữ liệu: Busy doc|My notes|true
+ĐẠT  sau lỗi focus ở "Upload Document"
+ĐẠT  gửi lại thành công, modal đóng
+ĐẠT  chỉ có một bản ghi
+# 413
+ĐẠT  413 có fieldErrors: đúng thông báo, giữ form
+ĐẠT  413 không có fieldErrors (từ proxy): đúng thông báo
+# Đứt mạng trước khi server nhận
+ĐẠT  báo tài liệu có thể đã được lưu, giữ form
+ĐẠT  tải lại danh sách một lần, không tự gửi lại
+ĐẠT  DB không có bản ghi
+ĐẠT  gửi lại thành công chỉ tạo một bản ghi
+# Server đã lưu nhưng mất phản hồi
+ĐẠT  báo có thể đã lưu; danh sách phía sau đã có tài liệu: true; DB: 1 bản ghi
+ĐẠT  modal và form còn nguyên
+# Cả danh sách cũng không tải lại được
+ĐẠT  mất mạng hoàn toàn: thông báo vẫn đúng
+# Sửa tài liệu
+ĐẠT  đang sửa: bấm nền không đóng
+ĐẠT  lỗi hiện trong modal, giữ tiêu đề
+ĐẠT  sửa lại thành công
+# Bấm gửi hai lần nhanh
+ĐẠT  số request: 1
+# Nhiều file: lỗi giữa chừng
+ĐẠT  báo 2 thành công, 1 thất bại, file mất phản hồi được ghi rõ
+ĐẠT  danh sách khớp DB
+# Nhiều file: bấm nền khi đang gửi
+ĐẠT  modal còn
+ĐẠT  xong thì tự đóng
+  console: []
+== tất cả ĐẠT
+
+######## wel
+# TC-FE-WEL-V2-01 thứ tự khối
+  toạ độ: {"y":[-10,303,43,1571,2356,6174,7483,8243,11215,12213],"st":[5574,6648]}
+ĐẠT  đủ mọi khối
+ĐẠT  đúng thứ tự: Testimonials, Figure, Statement, Benefits, Statement, Features, Tutorials, FAQ, Footer
+ĐẠT  không còn neo #use-cases
+# TC-FE-WEL-V2-02 điều hướng
+ĐẠT  Features cuộn tới #features
+ĐẠT  Tutorials cuộn tới #tutorials
+ĐẠT  FAQ cuộn tới #faq
+ĐẠT  Sign in tới /login
+ĐẠT  Sign up tới /register
+ĐẠT  Get started tới /register
+ĐẠT  đã đăng nhập: Open app/classes
+# TC-FE-WEL-V2-03 Intro
+ĐẠT  1366: khung lớn dần 608 → 869 → 1341 → 1341 → 1351 px
+ĐẠT  900: không ghim ({"stage":false,"w":885,"h":535})
+# TC-FE-WEL-V2-04 Figure showcase
+ĐẠT  cuộn qua các bước 1, 2, 3, 4, 5
+ĐẠT  phím mũi tên: bước 1 → 2
+ĐẠT  900: 5 bước xếp dọc
+# TC-FE-WEL-V2-05 WebGL
+LỖI  có WebGL: canvas phải phủ nền, bề rộng thật 1px
+ĐẠT  chặn WebGL: không còn canvas, nền none
+ĐẠT  không lỗi console
+# TC-FE-WEL-V2-06 reduced-motion
+ĐẠT  không ghim Intro và Figure showcase
+ĐẠT  animation đang chạy: 0
+ĐẠT  chữ còn ẩn: 0
+# TC-FE-WEL-V2-07 khung hình
+ĐẠT  390px: tràn ngang 0px
+ĐẠT  390px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  390px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  768px: tràn ngang 0px
+ĐẠT  768px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  768px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  1024px: tràn ngang 0px
+ĐẠT  1024px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1024px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px: tràn ngang 0px
+ĐẠT  1366px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px cuối trang: nút có tâm bị linh vật che: 0
+# TC-FE-WEL-V2-08 nội dung
+ĐẠT  {"img":0,"card":6,"tut":5,"faq":8,"tes":24}
+ĐẠT  FAQ: chỉ một câu mở
+  từ ngoài phạm vi: null
+# TC-FE-WEL-V2-09 mạng
+ĐẠT  0 request ra ngoài
+ĐẠT  phản hồi lỗi: 0
+  console: []
+  console: []
+  console: []
+  console: []
+== 1 mục LỖI

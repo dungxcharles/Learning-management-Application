@@ -1,0 +1,15 @@
+== mã trước khi sửa PM-10 (cbc47ee + PM-08, PM-09), test mới
+✖ failing tests:
+ℹ fail 1
+ℹ pass 9
+ℹ tests 10
+✔ KT-004: a table row that opens something on click also contains a real button (1.755992ms)
+✔ KT-005: dates are formatted only by utils/dateTime.js (4.394556ms)
+✔ KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left (0.440681ms)
+✔ KT-011: the Edit Class dialog is filled from the current class every time it opens (0.13465ms)
+✔ KT-017: the progress cards follow the width of their container, not of the window (0.921079ms)
+✔ KT-025: colours are written only in tokens.css (ui-spec §4.4) (13.863984ms)
+✔ KT-025: fonts are served by the app itself, with their licences (8.47163ms)
+✔ PM-08: the Welcome background covers the screen and gives its canvas a size (0.347881ms)
+✔ PM-09: the Assigned! effect is played once, only after a successful publish (0.247728ms)
+✖ PM-10: Tutorial rows waiting to slide in do not make Welcome scroll sideways (0.787842ms)

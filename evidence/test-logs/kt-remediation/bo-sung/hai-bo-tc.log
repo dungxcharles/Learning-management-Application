@@ -1,0 +1,294 @@
+Chạy lại fe-wel-v2.md và fe-mo-03.md (thêm FE-MO-04, sidebar và tab) trên bản build thật
+
+##### wel
+# TC-FE-WEL-V2-01 thứ tự khối
+  toạ độ: {"y":[-10,260,0,1528,2313,6131,7440,8200,11172,12170],"st":[5531,6605]}
+ĐẠT  đủ mọi khối
+ĐẠT  đúng thứ tự: Testimonials, Figure, Statement, Benefits, Statement, Features, Tutorials, FAQ, Footer
+ĐẠT  không còn neo #use-cases
+# TC-FE-WEL-V2-02 điều hướng
+ĐẠT  Features cuộn tới #features
+ĐẠT  Tutorials cuộn tới #tutorials
+ĐẠT  FAQ cuộn tới #faq
+ĐẠT  Sign in tới /login
+ĐẠT  Sign up tới /register
+ĐẠT  Get started tới /register
+ĐẠT  đã đăng nhập: Open app/classes
+# TC-FE-WEL-V2-03 Intro
+ĐẠT  1366: khung lớn dần 608 → 919 → 1351 → 1351 → 1351 px
+ĐẠT  900: không ghim ({"stage":false,"w":885,"h":535})
+# TC-FE-WEL-V2-04 Figure showcase
+ĐẠT  cuộn qua các bước 1, 2, 3, 4, 5
+ĐẠT  phím mũi tên: bước 1 → 2
+ĐẠT  900: 5 bước xếp dọc
+# TC-FE-WEL-V2-05 WebGL
+ĐẠT  có WebGL: canvas phải phủ nền, bề rộng thật 472px
+ĐẠT  chặn WebGL: không còn canvas, nền radial-gradient(circle at 50%
+ĐẠT  không lỗi console
+# TC-FE-WEL-V2-06 reduced-motion
+ĐẠT  không ghim Intro và Figure showcase
+ĐẠT  animation đang chạy: 0
+ĐẠT  chữ còn ẩn: 0
+# TC-FE-WEL-V2-07 khung hình
+ĐẠT  390px: tràn ngang 0px
+ĐẠT  390px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  390px cuối trang: nút có tâm bị linh vật che: 0
+LỖI  768px: tràn ngang 12px
+ĐẠT  768px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  768px cuối trang: nút có tâm bị linh vật che: 0
+LỖI  1024px: tràn ngang 12px
+ĐẠT  1024px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1024px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px: tràn ngang 0px
+ĐẠT  1366px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px cuối trang: nút có tâm bị linh vật che: 0
+# TC-FE-WEL-V2-08 nội dung
+ĐẠT  {"img":0,"card":6,"tut":5,"faq":8,"tes":24}
+ĐẠT  FAQ: chỉ một câu mở
+  từ ngoài phạm vi: null
+# TC-FE-WEL-V2-09 mạng
+ĐẠT  0 request ra ngoài
+ĐẠT  phản hồi lỗi: 0
+  console: []
+  console: []
+  console: []
+  console: []
+== 2 mục LỖI
+
+##### fx
+ĐẠT  trình duyệt thử có chuột
+# TC-FE-MO-04-51
+ĐẠT  dịch tối đa 18 × 14px (giới hạn 18 × 14)
+ĐẠT  rời ra thì về chỗ cũ
+# TC-FE-MO-04-52
+ĐẠT  thẻ nghiêng rx=4.8deg
+ĐẠT  rời ra thì phẳng
+# TC-FE-MO-04-53
+ĐẠT  nút Navbar không có hiệu ứng
+# TC-FE-MO-04-54
+ĐẠT  /classes: 5 nút, 0 nút có hiệu ứng
+ĐẠT  trong modal: 7 nút, 0 có hiệu ứng
+# TC-FE-MO-04-55
+ĐẠT  reduced-motion: tắt
+ĐẠT  chạm: không có hiệu ứng
+# Linh vật: TC-FE-MO-03-17, -21, -24
+ĐẠT  700px far, 300px r2, 415px r2, 460px far
+ĐẠT  dao động quanh 400px: r2 (không nhấp nháy)
+ĐẠT  modal mở: far
+ĐẠT  cảm ứng: cuộn 375px, data-zone far
+  console: []
+  console: []
+== tất cả ĐẠT
+
+##### mascotT0
+# teacher 390x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# teacher 1023x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1366x579
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### mascotT1
+# teacher 600x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# teacher 1024x768
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1024x580
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### mascotT2
+# teacher 768x768
+ĐẠT  72 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1366x768
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# teacher 1920x1080
+ĐẠT  72 khung hình, linh vật hiện 72; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 216 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### mascotS0
+# student 390x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# student 1023x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# student 1366x579
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### mascotS1
+# student 600x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+# student 1024x768
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# student 1024x580
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### mascotS2
+# student 768x768
+ĐẠT  56 khung hình, linh vật hiện 0; đè nút: 0
+ĐẠT  D9: ẩn hẳn, không còn nút focus được
+ĐẠT  trang không tràn ngang (0px)
+# student 1366x768
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+# student 1920x1080
+ĐẠT  56 khung hình, linh vật hiện 56; đè nút: 0
+ĐẠT  D9: hiện trong sidebar
+ĐẠT  trang không tràn ngang (0px)
+  tổng 168 khung hình, 0 khung bị đè
+  console: []
+== tất cả ĐẠT
+
+##### pm07
+# 2 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 2 ký tự
+# 1 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 1 ký tự
+# chỉ khoảng trắng
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Class name is required.; ô còn 4 ký tự
+# 2 ký tự kèm khoảng trắng
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 6 ký tự
+# 151 ký tự
+ĐẠT  0 request (thực tế 0)
+ĐẠT  lỗi trong modal: Please enter a valid class name (3–150 characters).; ô còn 151 ký tự
+ĐẠT  DB không có lớp mới
+# PM-04 giữ nguyên
+ĐẠT  mất phản hồi: báo có thể đã tạo, 1 request, giữ form
+# 3 ký tự
+ĐẠT  gửi 1 request, lớp có trong DB
+# 150 ký tự
+ĐẠT  gửi 1 request, lớp có trong DB
+# server vẫn là chốt cuối
+ĐẠT  lỗi 400 hiện trong modal
+  console: []
+== tất cả ĐẠT
+
+##### mlife
+# đổi kích thước qua lại
+ĐẠT  1366: linh vật và nút Hide trong sidebar
+ĐẠT  900: không còn trong DOM
+ĐẠT  900: không còn hẹn giờ liếm lông/ngủ (không có)
+ĐẠT  1366 lại: hiện lại
+ĐẠT  bấm Hide: còn nút Show
+ĐẠT  đổi 1000, 390, 1366: vẫn giữ lựa chọn Hide
+ĐẠT  chuyển trang: vẫn giữ
+ĐẠT  bấm Show: hiện lại
+# đổi kích thước 20 lần nhanh
+ĐẠT  đúng một linh vật
+# focus đang ở nút Hide rồi thu hẹp
+ĐẠT  focus không kẹt ở phần tử đã ẩn
+ĐẠT  Tab 40 lần không gặp Hide/Show
+  console: []
+== tất cả ĐẠT
+
+##### mfx
+# hiệu ứng giao bài, sidebar
+ĐẠT  có hiệu ứng, nhãn "Assigned!"
+ĐẠT  nhãn không đè nút (0)
+ĐẠT  thu hẹp giữa chừng: hiệu ứng dừng ngay
+ĐẠT  mở rộng lại: không phát lại hiệu ứng cũ
+# hiệu ứng ở 1024x580
+ĐẠT  đè nút: 0
+# hiệu ứng ở 1024x620
+ĐẠT  đè nút: 0
+# giao bài ở 768 px
+ĐẠT  giao được, không có hiệu ứng hay nhãn
+ĐẠT  không có phần tử focus ẩn
+  console: []
+== tất cả ĐẠT
+
+##### mhide
+# Student nộp bài
+ĐẠT  hiệu ứng nộp bài, nhãn "Turned in!"
+ĐẠT  đè nút: 0
+ĐẠT  Escape đóng nhãn
+# nơi ẩn
+ĐẠT  /login: không có linh vật
+ĐẠT  /register: không có linh vật
+ĐẠT  /404: không có linh vật
+ĐẠT  /403: không có linh vật
+ĐẠT  Welcome 390px: vẫn hiện
+ĐẠT  Welcome 900px: vẫn hiện
+ĐẠT  Welcome 1366px: vẫn hiện
+# làm Quiz
+ĐẠT  đang làm Quiz 1366px: ẩn
+# reduced motion
+ĐẠT  linh vật đứng yên, 0 animation
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+##### shell
+# Teacher
+ĐẠT  /classes/:id chuyển tới /stream
+  sidebar: Home · Notifications · Classes · Documents · Quizzes · Assignments · Results
+ĐẠT  sidebar 7 mục
+ĐẠT  tab: Stream, Documents, Quizzes, Assignments, Members, Progress
+ĐẠT  768px: 12 trang, tràn ngang 0px
+ĐẠT  1024px: 12 trang, tràn ngang 0px
+ĐẠT  1366px: 12 trang, tràn ngang 0px
+ĐẠT  /login/demo không tồn tại
+ĐẠT  /demo-states không có ở bản production
+# Student
+ĐẠT  /classes/:id chuyển tới /stream
+  sidebar: Home · Notifications · Classes · Documents · Quizzes · Assignments · Results
+ĐẠT  sidebar 7 mục
+ĐẠT  tab: Stream, Documents, Quizzes, Assignments
+ĐẠT  768px: 12 trang, tràn ngang 0px
+ĐẠT  1024px: 12 trang, tràn ngang 0px
+ĐẠT  1366px: 12 trang, tràn ngang 0px
+ĐẠT  /login/demo không tồn tại
+ĐẠT  /demo-states không có ở bản production
+ĐẠT  Student không vào được Members
+# Trang auth
+ĐẠT  không còn nút Demo
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT

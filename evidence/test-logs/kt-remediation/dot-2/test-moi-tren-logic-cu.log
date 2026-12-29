@@ -1,0 +1,137 @@
+✖ KT-003: only a request without any HTTP response is unconfirmed (5.31741ms)
+✖ KT-003: HTTP failures map to the field or status that caused them (0.250904ms)
+✖ KT-003: a batch marks the file whose response was lost, sends it once, and keeps going (0.950985ms)
+✔ QZ-11: editor always uses GMT+7 and preserves unchanged seconds and fractions (0.837395ms)
+✔ QZ-11: deadline lock trusts server time and includes the exact old deadline (0.102167ms)
+✖ PM-01: a deadline the API cannot store is reported as invalid instead of throwing (0.483293ms)
+✖ PM-01: a half-typed deadline is invalid, an empty one means no deadline (0.836043ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 2
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.842401
+
+✖ failing tests:
+
+test at test/documentSaveError.test.js:12:1
+✖ KT-003: only a request without any HTTP response is unconfirmed (5.31741ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'uploadFailed'
+  - 'uploadUnconfirmed'
+           ^
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldt/test/documentSaveError.test.js:13:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.start (node:internal/test_runner/test:1306:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:363:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uploadFailed',
+    expected: 'uploadUnconfirmed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/documentSaveError.test.js:21:1
+✖ KT-003: HTTP failures map to the field or status that caused them (0.250904ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - 'forbidden'
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldt/test/documentSaveError.test.js:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:363:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 'forbidden',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/documentSaveError.test.js:31:1
+✖ KT-003: a batch marks the file whose response was lost, sends it once, and keeps going (0.950985ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'uploadFailed'
+  - 'uploadUnconfirmed'
+           ^
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldt/test/documentSaveError.test.js:45:10)
+      at async Test.run (node:internal/test_runner/test:1453:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'uploadFailed',
+    expected: 'uploadUnconfirmed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/quizEditPolicy.test.js:22:1
+✖ PM-01: a deadline the API cannot store is reported as invalid instead of throwing (0.483293ms)
+  AssertionError [ERR_ASSERTION]: Got unwanted exception.
+  Actual message: "Invalid time value"
+      at TestContext.<anonymous> (file://<scratchpad>/oldt/test/quizEditPolicy.test.js:23:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: RangeError: Invalid time value
+        at Date.toISOString (<anonymous>)
+        at resolveQuizDeadline (file://<scratchpad>/oldt/src/components/class/quizEditPolicy.js:14:48)
+        at file://<scratchpad>/oldt/test/quizEditPolicy.test.js:23:29
+        at getActual (node:assert:580:5)
+        at strict.doesNotThrow (node:assert:748:32)
+        at TestContext.<anonymous> (file://<scratchpad>/oldt/test/quizEditPolicy.test.js:23:10)
+        at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+        at Test.run (node:internal/test_runner/test:1446:25)
+        at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+        at Test.postRun (node:internal/test_runner/test:1588:19),
+    expected: undefined,
+    operator: 'doesNotThrow',
+    diff: 'simple'
+  }
+
+test at test/quizEditPolicy.test.js:33:1
+✖ PM-01: a half-typed deadline is invalid, an empty one means no deadline (0.836043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      deadline: null,
+  +   invalid: false
+  -   invalid: true
+    }
+  
+      at TestContext.<anonymous> (file://<scratchpad>/oldt/test/quizEditPolicy.test.js:35:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:896:14)
+      at Test.run (node:internal/test_runner/test:1446:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1018:18)
+      at Test.postRun (node:internal/test_runner/test:1588:19)
+      at Test.run (node:internal/test_runner/test:1511:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1018:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { deadline: null, invalid: false },
+    expected: { deadline: null, invalid: true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

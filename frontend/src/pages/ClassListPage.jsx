@@ -15,15 +15,21 @@ import {
   partitionClasses,
   resolveJoinClassOutcome,
   shouldAcceptVisibilityResponse,
+  validateClassName,
 } from '../services/classVisibility.js'
 import EmptyState from '../components/EmptyState.jsx'
 import Loading from '../components/Loading.jsx'
 import FieldError from '../components/FieldError.jsx'
+import Modal from '../components/Modal.jsx'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
+import { useScreenGuard } from '../hooks/useScreenGuard.js'
+import { copyText } from '../utils/clipboard.js'
+import { formatDateTimeGmt7Label } from '../utils/dateTime.js'
+import { isResponseLost } from '../utils/networkError.js'
 
 function getClassInitials(name) {
   if (!name) return 'CL'
@@ -32,18 +38,6 @@ function getClassInitials(name) {
     return (parts[0][0] + parts[1][0]).toUpperCase()
   }
   return name.slice(0, 2).toUpperCase()
-}
-
-function formatClassDate(iso) {
-  if (!iso) return ''
-  const date = new Date(iso)
-  if (Number.isNaN(date.getTime())) return ''
-  return new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    timeZone: 'Asia/Ho_Chi_Minh',
-  }).format(date)
 }
 
 /**
@@ -66,6 +60,7 @@ export default function ClassListPage() {
   const scopeKeyRef = useRef(scopeKey)
   const requestSeqRef = useRef(0)
   const abortRef = useRef(null)
+  const watchScreen = useScreenGuard(scopeKey)
 
   // Modals
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -84,7 +79,7 @@ export default function ClassListPage() {
   const [joinLoading, setJoinLoading] = useState(false)
   const [joinError, setJoinError] = useState('')
 
-  const loadClasses = async (expectedScope = scopeKeyRef.current) => {
+  const loadClasses = async (expectedScope = scopeKeyRef.current, { silent = false } = {}) => {
     if (!expectedScope) {
       setClasses([])
       setLoading(false)
@@ -115,7 +110,7 @@ export default function ClassListPage() {
       }
       const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASSES)
       setLoadError(message)
-      showToast({ type: 'error', message })
+      if (!silent) showToast({ type: 'error', message })
     } finally {
       if (shouldAcceptVisibilityResponse(scopeKeyRef.current, expectedScope, seq, requestSeqRef.current)) {
         setLoading(false)
@@ -180,23 +175,38 @@ export default function ClassListPage() {
 
   const handleCreateSubmit = async (e) => {
     e.preventDefault()
-    setCreateError('')
+    const nameError = validateClassName(className)
+    setCreateError(nameError)
+    if (nameError) return
 
-    if (!className.trim()) {
-      setCreateError('Class name is required.')
-      return
-    }
-
+    const isHere = watchScreen()
     setCreateLoading(true)
     try {
       const created = await classService.createClass({ name: className, description: classDesc })
+      if (!isHere()) {
+        showToast({ type: 'success', message: STRINGS.classes.createSuccess })
+        return
+      }
       setCreatedCode(created.code || '')
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {
-      setCreateError(mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS))
+      const unconfirmed = isResponseLost(err)
+      const message = unconfirmed
+        ? STRINGS.classes.createUnconfirmed
+        : mapClassActionError(err, CLASS_ERROR_ACTIONS.CREATE_CLASS)
+      if (!isHere()) {
+        showToast({ type: 'error', message })
+        return
+      }
+      setCreateError(message)
+      if (unconfirmed) {
+        // PM-04: the class may exist, so show the current list behind the form. Never send the form again here.
+        setView(CLASS_VIEWS.ACTIVE)
+        loadClasses(scopeKeyRef.current, { silent: true })
+      }
     } finally {
-      setCreateLoading(false)
+      if (isHere()) setCreateLoading(false)
     }
   }
 
@@ -208,10 +218,12 @@ export default function ClassListPage() {
     setCreateError('')
   }
 
-  const copyCreatedCode = () => {
+  const copyCreatedCode = async () => {
     if (!createdCode) return
-    navigator.clipboard.writeText(createdCode)
-    showToast({ type: 'success', message: STRINGS.classes.codeCopied })
+    const copied = await copyText(createdCode)
+    showToast(copied
+      ? { type: 'success', message: STRINGS.classes.codeCopied }
+      : { type: 'error', message: STRINGS.classes.codeCopyFailed })
   }
 
   const handleJoinSubmit = async (e) => {
@@ -223,12 +235,15 @@ export default function ClassListPage() {
       return
     }
 
+    const isHere = watchScreen()
     setJoinLoading(true)
     try {
       const joined = await classService.joinClass(joinCode.trim().toUpperCase())
       const outcome = resolveJoinClassOutcome(classes, joined)
-      setShowJoinModal(false)
-      setJoinCode('')
+      if (isHere()) {
+        setShowJoinModal(false)
+        setJoinCode('')
+      }
       if (outcome.alreadyJoined && outcome.navigateTo) {
         showToast({
           type: 'info',
@@ -236,16 +251,19 @@ export default function ClassListPage() {
             ? STRINGS.classes.alreadyJoinedHidden
             : STRINGS.classes.alreadyJoined,
         })
-        navigate(outcome.navigateTo)
+        if (isHere()) navigate(outcome.navigateTo)
         return
       }
       showToast({ type: 'success', message: STRINGS.classes.joinSuccess })
+      if (!isHere()) return
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {
-      setJoinError(mapClassActionError(err, CLASS_ERROR_ACTIONS.JOIN_CLASS))
+      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.JOIN_CLASS)
+      if (isHere()) setJoinError(message)
+      else showToast({ type: 'error', message })
     } finally {
-      setJoinLoading(false)
+      if (isHere()) setJoinLoading(false)
     }
   }
 
@@ -368,8 +386,8 @@ export default function ClassListPage() {
         <div className="list-rows-container">
           {visibleClasses.map((c) => {
             const subText = isTeacher
-              ? (c.createdAt ? `Created ${formatClassDate(c.createdAt)}` : '')
-              : (c.joinedAt ? `Joined ${formatClassDate(c.joinedAt)}` : (c.teacherName ? `Teacher: ${c.teacherName}` : ''))
+              ? (c.createdAt ? `Created ${formatDateTimeGmt7Label(c.createdAt)}` : '')
+              : (c.joinedAt ? `Joined ${formatDateTimeGmt7Label(c.joinedAt)}` : (c.teacherName ? `Teacher: ${c.teacherName}` : ''))
             const descriptionPreview = formatDescriptionPreview(c.description)
             const isPending = Boolean(pendingIds[String(c.id)])
             const toggleLabel = c.hidden
@@ -440,165 +458,147 @@ export default function ClassListPage() {
 
       {/* Modal Create Class */}
       {showCreateModal && (
-        <div className="modal-backdrop" onClick={closeCreateModal}>
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="create-class-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 id="create-class-title" className="modal-title">
-              {STRINGS.classes.createClassBtn}
-            </h3>
-            {createdCode ? (
-              <div>
-                <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', margin: '0 0 var(--space-3)' }}>
-                  {STRINGS.classes.createdWithCode}
-                </p>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '28px',
-                    fontWeight: 700,
-                    letterSpacing: '0.2em',
-                    textAlign: 'center',
-                    padding: 'var(--space-4)',
-                    backgroundColor: 'var(--color-surface)',
-                    border: '1px dashed var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    marginBottom: 'var(--space-4)',
-                  }}
-                >
-                  {createdCode}
-                </div>
-                <div className="modal-actions">
-                  <button type="button" className="btn btn-secondary" onClick={copyCreatedCode}>
-                    {STRINGS.classes.copyCode}
-                  </button>
-                  <button type="button" className="btn btn-primary" onClick={closeCreateModal}>
-                    {STRINGS.common.close}
-                  </button>
-                </div>
+        <Modal labelledBy="create-class-title" busy={createLoading} onClose={closeCreateModal}>
+          <h3 id="create-class-title" className="modal-title">
+            {STRINGS.classes.createClassBtn}
+          </h3>
+          {createdCode ? (
+            <div>
+              <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', margin: '0 0 var(--space-3)' }}>
+                {STRINGS.classes.createdWithCode}
+              </p>
+              <div
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '28px',
+                  fontWeight: 700,
+                  letterSpacing: '0.2em',
+                  textAlign: 'center',
+                  padding: 'var(--space-4)',
+                  backgroundColor: 'var(--color-surface)',
+                  border: '1px dashed var(--color-border)',
+                  borderRadius: 'var(--radius-md)',
+                  marginBottom: 'var(--space-4)',
+                }}
+              >
+                {createdCode}
               </div>
-            ) : (
-            <form onSubmit={handleCreateSubmit}>
-              <div className="form-group">
-                <label htmlFor="create-className" className="form-label">
-                  {STRINGS.classes.classNameLabel} *
-                </label>
-                <input
-                  id="create-className"
-                  type="text"
-                  className={`form-input ${createError ? 'input-error' : ''}`}
-                  value={className}
-                  onChange={(e) => setClassName(e.target.value)}
-                  placeholder="e.g. Advanced Web Development"
-                  disabled={createLoading}
-                  autoFocus
-                />
-                {createError && <FieldError message={createError} />}
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="create-classDesc" className="form-label">
-                  {STRINGS.classes.descriptionLabel}
-                </label>
-                <textarea
-                  id="create-classDesc"
-                  className="form-input"
-                  style={{ minHeight: '80px', resize: 'vertical' }}
-                  value={classDesc}
-                  onChange={(e) => setClassDesc(e.target.value)}
-                  placeholder="Brief overview of course topics..."
-                  disabled={createLoading}
-                />
-              </div>
-
               <div className="modal-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setShowCreateModal(false)}
-                  disabled={createLoading}
-                >
-                  {STRINGS.common.cancel}
+                <button type="button" className="btn btn-secondary" onClick={copyCreatedCode}>
+                  {STRINGS.classes.copyCode}
                 </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={createLoading}
-                >
-                  {createLoading ? (
-                    <Loading size={16} label={STRINGS.common.saving} />
-                  ) : (
-                    STRINGS.classes.createClassBtn
-                  )}
+                <button type="button" className="btn btn-primary" onClick={closeCreateModal}>
+                  {STRINGS.common.close}
                 </button>
               </div>
-            </form>
-            )}
-          </div>
-        </div>
+            </div>
+          ) : (
+          <form onSubmit={handleCreateSubmit}>
+            <div className="form-group">
+              <label htmlFor="create-className" className="form-label">
+                {STRINGS.classes.classNameLabel} *
+              </label>
+              <input
+                id="create-className"
+                type="text"
+                className={`form-input ${createError ? 'input-error' : ''}`}
+                value={className}
+                onChange={(e) => setClassName(e.target.value)}
+                placeholder="e.g. Advanced Web Development"
+                disabled={createLoading}
+              />
+              {createError && <FieldError message={createError} />}
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="create-classDesc" className="form-label">
+                {STRINGS.classes.descriptionLabel}
+              </label>
+              <textarea
+                id="create-classDesc"
+                className="form-input"
+                style={{ minHeight: '80px', resize: 'vertical' }}
+                value={classDesc}
+                onChange={(e) => setClassDesc(e.target.value)}
+                placeholder="Brief overview of course topics..."
+                disabled={createLoading}
+              />
+            </div>
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={closeCreateModal}
+                disabled={createLoading}
+              >
+                {STRINGS.common.cancel}
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={createLoading}
+              >
+                {createLoading ? (
+                  <Loading size={16} label={STRINGS.common.saving} />
+                ) : (
+                  STRINGS.classes.createClassBtn
+                )}
+              </button>
+            </div>
+          </form>
+          )}
+        </Modal>
       )}
 
       {/* Modal Join Class */}
       {showJoinModal && (
-        <div className="modal-backdrop" onClick={() => setShowJoinModal(false)}>
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="join-class-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 id="join-class-title" className="modal-title">
-              {STRINGS.classes.joinClassBtn}
-            </h3>
-            <form onSubmit={handleJoinSubmit}>
-              <div className="form-group">
-                <label htmlFor="join-code" className="form-label">
-                  {STRINGS.classes.joinCodeLabel} *
-                </label>
-                <input
-                  id="join-code"
-                  type="text"
-                  maxLength={6}
-                  className={`form-input ${joinError ? 'input-error' : ''}`}
-                  style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700 }}
-                  value={joinCode}
-                  onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
-                  placeholder="6-character code (e.g. CS101A)"
-                  disabled={joinLoading}
-                  autoFocus
-                />
-                {joinError && <FieldError message={joinError} />}
-              </div>
+        <Modal labelledBy="join-class-title" busy={joinLoading} onClose={() => setShowJoinModal(false)}>
+          <h3 id="join-class-title" className="modal-title">
+            {STRINGS.classes.joinClassBtn}
+          </h3>
+          <form onSubmit={handleJoinSubmit}>
+            <div className="form-group">
+              <label htmlFor="join-code" className="form-label">
+                {STRINGS.classes.joinCodeLabel} *
+              </label>
+              <input
+                id="join-code"
+                type="text"
+                maxLength={6}
+                className={`form-input ${joinError ? 'input-error' : ''}`}
+                style={{ textTransform: 'uppercase', letterSpacing: '0.15em', fontWeight: 700 }}
+                value={joinCode}
+                onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+                placeholder="6-character code (e.g. CS101A)"
+                disabled={joinLoading}
+              />
+              {joinError && <FieldError message={joinError} />}
+            </div>
 
-              <div className="modal-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setShowJoinModal(false)}
-                  disabled={joinLoading}
-                >
-                  {STRINGS.common.cancel}
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={joinLoading}
-                >
-                  {joinLoading ? (
-                    <Loading size={16} label="Joining..." />
-                  ) : (
-                    STRINGS.classes.joinClassBtn
-                  )}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowJoinModal(false)}
+                disabled={joinLoading}
+              >
+                {STRINGS.common.cancel}
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={joinLoading}
+              >
+                {joinLoading ? (
+                  <Loading size={16} label="Joining..." />
+                ) : (
+                  STRINGS.classes.joinClassBtn
+                )}
+              </button>
+            </div>
+          </form>
+        </Modal>
       )}
     </PagePanel>
   )

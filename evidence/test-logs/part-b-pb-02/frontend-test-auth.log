@@ -1,0 +1,19 @@
+npm notice run learnclass-frontend@0.1.0 test:auth
+npm notice run node --test test/authErrorHandling.test.js
+✔ invalid login rejects to the form without clearing session or navigating (3.374431ms)
+✔ a successful retry replaces cached credentials with the returned user (0.764095ms)
+✔ a private API 401 clears session and redirects even for AUTH_INVALID (1.563928ms)
+✔ an unexpected login 401 is not mistaken for a credential validation error (0.407086ms)
+✔ a forbidden response preserves the session and exposes its status (0.381186ms)
+✔ a login server failure is propagated without silently logging out (0.308997ms)
+✔ an invalid private session clears private quiz drafts and preserves unrelated storage (0.29014ms)
+✔ logout clears private drafts after invalidating the server session (0.249722ms)
+✔ a failed logout still clears private cache before another account can sign in (0.379342ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 140.138111

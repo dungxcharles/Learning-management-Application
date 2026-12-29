@@ -56,7 +56,7 @@ public class SecurityConfig {
         return http.build();
     }
 
-    private static void writeError(HttpServletResponse res, ObjectMapper objectMapper,
+    static void writeError(HttpServletResponse res, ObjectMapper objectMapper,
                                    int status, String errorCode, String message) throws IOException {
         res.setStatus(status);
         res.setContentType(MediaType.APPLICATION_JSON_VALUE);

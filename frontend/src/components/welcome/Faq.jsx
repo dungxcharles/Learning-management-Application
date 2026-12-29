@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import AssetImage from '../AssetImage.jsx'
+import DrawnUnderline from './DrawnUnderline.jsx'
 import { STRINGS } from '../../constants/strings.js'
 
 /**
- * Faq — ui-spec §6.1 (FE-WEL-05)
- * Accordion with 8 questions. Single expand (opening one closes others).
- * Chevron rotates 180 degrees when expanded.
+ * Faq — ui-spec §6.1 (FE-WEL-05, FE-WEL-16, FE-D-35)
+ * Accordion with 8 questions and decorated section header.
  */
 export default function Faq() {
-  const { title, description, items } = STRINGS.welcome.faq
+  const { eyebrow, titlePrefix, titleAccent, description, items } = STRINGS.welcome.faq
   const [openIndex, setOpenIndex] = useState(null)
 
   const toggle = (idx) => {
@@ -27,16 +27,20 @@ export default function Faq() {
       }}
     >
       <div style={{ textAlign: 'center', marginBottom: '56px' }}>
+        <span className="welcome-eyebrow-pill">{eyebrow}</span>
         <h2
           style={{
-            fontSize: '38px',
+            fontSize: 'clamp(30px, 4vw, 38px)',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
             margin: '0 0 var(--space-3)',
             color: 'var(--color-text)',
           }}
         >
-          {title}
+          {titlePrefix}{' '}
+          <DrawnUnderline>
+            <span className="welcome-heading-accent">{titleAccent}</span>
+          </DrawnUnderline>
         </h2>
         <p style={{ fontSize: '17px', color: 'var(--color-text-muted)', margin: 0 }}>
           {description}

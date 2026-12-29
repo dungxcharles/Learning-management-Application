@@ -40,17 +40,6 @@ export function RequireAuth({ children }) {
   return children
 }
 
-export function RequireRole({ role, children }) {
-  const user = authService.getCurrentUser()
-  if (!user) {
-    return <Navigate to="/login" replace />
-  }
-  if (user.role !== role) {
-    return <Navigate to="/403" replace />
-  }
-  return children
-}
-
 /**
  * Application Routes
  */

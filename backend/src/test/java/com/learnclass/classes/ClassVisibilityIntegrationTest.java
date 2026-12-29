@@ -448,4 +448,31 @@ class ClassVisibilityIntegrationTest {
                 "S1 hidden row must remain untouched when S2 leaves");
         assertEquals(2, userHiddenClassRepository.countByIdClassId(classId));
     }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void qa10_rejoinHiddenClass_returnsAlreadyJoinedTrueAndHiddenTrue_withoutUnhiding() {
+        String teacher = registerAndLogin("teacher_qa10", Role.TEACHER, "Teacher QA10");
+        String student = registerAndLogin("student_qa10", Role.STUDENT, "Student QA10");
+
+        Map<String, Object> cls = teacherCreatesClass(teacher, "Hidden Rejoin Class", "QA-10 test");
+        Long classId = classIdOf(cls);
+        String code = joinCodeOf(cls);
+
+        ResponseEntity<Map> firstJoin = rest.exchange(base() + "/classes/join", HttpMethod.POST,
+                new HttpEntity<>(Map.of("joinCode", code), bearerJson(student)), Map.class);
+        assertEquals(200, firstJoin.getStatusCode().value());
+        assertEquals(Boolean.FALSE, firstJoin.getBody().get("alreadyJoined"));
+        assertEquals(Boolean.FALSE, firstJoin.getBody().get("hidden"));
+
+        assertEquals(204, exchange(HttpMethod.POST, student, "/classes/" + classId + "/hide").getStatusCode().value());
+
+        ResponseEntity<Map> hiddenRejoin = rest.exchange(base() + "/classes/join", HttpMethod.POST,
+                new HttpEntity<>(Map.of("joinCode", code), bearerJson(student)), Map.class);
+        assertEquals(200, hiddenRejoin.getStatusCode().value());
+        assertEquals(Boolean.TRUE, hiddenRejoin.getBody().get("alreadyJoined"));
+        assertEquals(Boolean.TRUE, hiddenRejoin.getBody().get("hidden"));
+        assertTrue(userHiddenClassRepository.existsByIdUserIdAndIdClassId(userId("student_qa10"), classId),
+                "Rejoining a hidden class must keep it hidden");
+    }
 }

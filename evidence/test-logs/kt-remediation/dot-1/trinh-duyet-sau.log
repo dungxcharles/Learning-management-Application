@@ -1,0 +1,22 @@
+ĐẠT  Teacher đăng ký, đăng nhập
+ĐẠT  tạo lớp với mô tả trắng → NULL
+ĐẠT  Student vào lớp bằng mã chữ thường
+ĐẠT  tạo và giao Quiz
+ĐẠT  hạn hôm qua bị từ chối, hiện "Deadline must be in the future.", DB không đổi
+ĐẠT  form giữ dữ liệu đang sửa
+  console: []
+ĐẠT  giữ hạn cũ đã qua: lưu được, giây và micro giây không lệch
+ĐẠT  đổi hạn tương lai: Quiz mở lại, Student vào làm được
+ĐẠT  autosave đáp án
+ĐẠT  nộp Quiz
+ĐẠT  đăng tài liệu, giữ xuống dòng
+ĐẠT  tạo và giao Assignment
+ĐẠT  Student nộp bài
+ĐẠT  chấm 7.5, feedback được trim và giữ xuống dòng
+ĐẠT  ô feedback hiện bản đã trim
+ĐẠT  đổi tên hiển thị
+ĐẠT  đổi mật khẩu
+  phản hồi >=400: [ '400 /quizzes/10' ]
+ĐẠT  chỉ có đúng 1 lỗi 400 cố ý (KT-007)
+  console Student: [] 
+  console Teacher: []

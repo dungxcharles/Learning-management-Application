@@ -206,7 +206,7 @@ STAB-06.03 chỉ chứng minh schema/migration/legacy. STAB-08/09 phải bổ su
 
 ## STAB-06.02 — Hợp đồng Notifications đã duyệt
 
-Ngày 09/12/2026; đối chứng Spec STAB §6/7.3, AC-NOTI-01..06 và TC-STAB-NOTI-01..13. **Người giao việc đã duyệt cả4mục trong chat ngày09/12/2026; ghi nhận tại evidence/stabilization/STAB-06/STAB-06.02/run-02/approval.json. Đây là hợp đồng mục tiêu, chưa là API đang chạy. Migration chỉ thửDBriêng theo06.03, không tự ápDB người dùng.** Bản trình duyệt và điểm quyết định: [proposal](../evidence/stabilization/STAB-06/STAB-06.02/run-01/decision-proposal.md). Không sửa Spec hoặc thay expected của test bằng tài liệu này.
+Ngày 09/12/2026; đối chứng Spec STAB §6/7.3, AC-NOTI-01..06 và TC-STAB-NOTI-01..13. **Người giao việc đã duyệt cả4mục trong chat ngày09/12/2026; ghi nhận tại evidence/stabilization/STAB-06/STAB-06.02/run-02/approval.json. Đây là hợp đồng mục tiêu, chưa là API đang chạy. Migration chỉ thửDBriêng theo06.03, không tự ápDB người dùng.** Bản trình duyệt và điểm quyết định: [proposal](../run-01/decision-proposal.md). Không sửa Spec hoặc thay expected của test bằng tài liệu này.
 
 ### 1. Sự kiện, identity và ranh giới transaction
 

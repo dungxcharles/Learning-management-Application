@@ -2,6 +2,14 @@
 
 [Danh mục](README.md) · **Cần trước:** không · **Đầu ra:** các quyết định FE-D-10..16 được ghi **một nơi duy nhất, ngay trong file này**, và danh sách việc đồng bộ ra gốc repo trong [ROOT-SYNC.md](ROOT-SYNC.md).
 
+> **Hết hiệu lực (ghi chú 29/12/2026).** Quy định "bảng dưới đây là nguồn đúng, ưu tiên hơn `Spec.md`" chỉ áp dụng trong vòng UI Polish và đã hết cùng vòng đó. Thứ tự nguồn hiện nay: `Spec.md` và các đặc tả bổ sung, sau đó [docs/ui-spec.md](../../../../docs/ui-spec.md), cuối cùng là mockup. Bảng đầy đủ các mã `FE-D` nằm ở ui-spec §2. Trạng thái sau khi đối chiếu code:
+>
+> - **Còn hiệu lực:** `FE-D-11` (Stream chỉ đọc), `FE-D-13` (khối nội dung), `FE-D-14` (màu điểm).
+> - **Bị thay thế:** `FE-D-10` (nay là trang Notifications thật), `FE-D-12` (nay là sidebar 7 mục và menu tài khoản), `FE-D-15` (`Save all` đã thay bằng chấm từng dòng ở CR `1c5194f`), `FE-D-16` (không có route `/login/demo`, bố cục theo `FE-D-18`).
+> - **Không áp dụng:** `FE-D-17` (phạm vi ghi của vòng).
+>
+> Nội dung dưới giữ nguyên để truy vết.
+
 ## Vì sao có case này
 
 Vòng này người phụ trách UI/UX yêu cầu 7 thứ mà `Spec.md` / `docs/ui-spec.md` ở gốc repo hiện **cấm** hoặc đang ghi "Bỏ" (chuông thông báo, tab Bảng tin, sidebar tổng hợp…). AGENTS.md bắt agent dừng khi Spec mâu thuẫn.

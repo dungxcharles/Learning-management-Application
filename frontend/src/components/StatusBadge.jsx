@@ -9,11 +9,11 @@ export default function StatusBadge({ status, className = '' }) {
   let variant = 'neutral'
 
   const lower = s.toLowerCase()
-  if (['published', 'graded', 'completed'].includes(lower)) {
+  if (['published', 'graded', 'completed', 'correct'].includes(lower)) {
     variant = 'success'
   } else if (['not started', 'not submitted', 'to complete', 'waiting for submission'].includes(lower)) {
     variant = 'warning'
-  } else if (['expired', 'missing', 'not completed'].includes(lower)) {
+  } else if (['expired', 'missing', 'not completed', 'incorrect'].includes(lower)) {
     variant = 'danger'
   } else if (['submitted', 'in progress'].includes(lower)) {
     variant = 'info'

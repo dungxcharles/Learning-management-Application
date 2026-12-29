@@ -4,6 +4,19 @@
 
 Agent **không** thực hiện file này. Nó là danh sách để người phụ trách đưa kết quả của vòng UI Polish về các tài liệu ở gốc repo **sau khi review xong**, bằng một commit riêng. Agent chỉ được **sửa file này** (để danh sách đúng) khi phát hiện thêm chỗ cần đồng bộ.
 
+## 0. Trạng thái đồng bộ (29/12/2026)
+
+| Mục | Trạng thái |
+|---|---|
+| §14, §9.6, §9.1, §1.4, §3.3 của `Spec.md` | **Đã đồng bộ** theo cách khác: bảng "Các bổ sung có hiệu lực" đầu Spec thay các dòng baseline; §9.6 và §14 dẫn tới ui-spec §2 |
+| `docs/ui-spec.md`: `FE-D-10..17`, §4.4, §6.7 | **Đã đồng bộ**: đủ mã ở §2, đã sửa chuông, Stream, sidebar |
+| `docs/ui-spec.md`: Save all (`FE-D-15`), Sign in hai biến thể (`FE-D-16`) | **Không còn áp dụng**: hai quyết định đã bị thay thế |
+| `FE-D-18..20` của [vòng 2](../ui-polish-r2/README.md) | **Đã đồng bộ** vào ui-spec §2 |
+| `docs/ui-index.md`, `docs/ui-assets.md` | **Đã đồng bộ** qua các đợt STAB, Phần B, port UI |
+| `docs/tests/ui/fe-pl.md` | **Không còn áp dụng**: các màn hình của vòng này đã có kịch bản ở STAB, Phần B, RMK và `docs/tests/ui/` |
+| `docs/mockups/README.md` | **Đã đồng bộ**: ghi rõ Notifications và Stream chỉ đọc đã được duyệt |
+| `CURRENT.md`, `evidence/ui.md`, chuyển thư mục | **Không còn áp dụng**: vòng đã kết thúc, thư mục giữ tại `frontend/docs/plans/` |
+
 ## 1. `Spec.md` (CRLF — giữ nguyên kiểu xuống dòng, chỉ sửa đúng dòng)
 
 | Chỗ | Việc |

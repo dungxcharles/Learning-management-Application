@@ -1,4 +1,5 @@
-import { buildAssignmentProgress, formatStatScore } from './assignmentProgress.js'
+import { formatScore } from '../utils/formatScore.js'
+import { buildAssignmentProgress } from './assignmentProgress.js'
 
 const STATUS_LABELS = {
   NOT_STARTED: 'Not Started', IN_PROGRESS: 'In Progress', SUBMITTED: 'Submitted', EXPIRED: 'Expired',
@@ -18,7 +19,7 @@ export function buildQuizProgress(response) {
       ...row,
       status: STATUS_LABELS[row.status] || row.status,
       numericScore,
-      score: numericScore == null ? '—' : numericScore.toFixed(2),
+      score: formatScore(numericScore),
     }
   })
   return {
@@ -29,9 +30,9 @@ export function buildQuizProgress(response) {
     toComplete: stats.eligible,
     completed: stats.completed,
     notCompleted: stats.incomplete,
-    average: formatStatScore(stats.average),
-    highest: formatStatScore(stats.max),
-    lowest: formatStatScore(stats.min),
+    average: formatScore(stats.average),
+    highest: formatScore(stats.max),
+    lowest: formatScore(stats.min),
   }
 }
 

@@ -1,35 +1,25 @@
-import DrawnBox from './DrawnBox.jsx'
 import { STRINGS } from '../../constants/strings.js'
 
 /**
- * BenefitsPanel — ui-spec §6.1 (FE-WEL-03)
- * Three numbered benefits with DrawnBox around "Key benefits".
+ * BenefitsPanel — ui-spec §6.1 (FE-WEL-03, FE-WEL-16, FE-D-34, FE-D-35)
+ * Three numbered benefits with orange "Key benefits" heading on a soft borderless frosted surface.
  */
 export default function BenefitsPanel() {
   const { titleAccent, titleRest, items } = STRINGS.welcome.benefits
 
   return (
-    <div
-      className="welcome-benefits-panel"
-      style={{
-        backgroundColor: 'var(--color-surface)',
-        borderRadius: 'var(--radius-xl)',
-        padding: '60px var(--space-8)',
-        marginBottom: '60px',
-        border: '1px solid var(--color-border)',
-      }}
-    >
+    <div className="welcome-benefits-panel">
       <div style={{ textAlign: 'center', marginBottom: '48px' }}>
         <h3
           style={{
-            fontSize: '32px',
+            fontSize: 'clamp(28px, 3.4vw, 34px)',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
             color: 'var(--color-text)',
             margin: 0,
           }}
         >
-          <DrawnBox>{titleAccent}</DrawnBox> {titleRest}
+          <span className="welcome-heading-accent">{titleAccent}</span> {titleRest}
         </h3>
       </div>
 
@@ -44,21 +34,27 @@ export default function BenefitsPanel() {
         {items.map((item) => (
           <div
             key={item.num}
+            data-fx="card"
+            className="welcome-benefit-item"
             style={{
               display: 'flex',
               flexDirection: 'column',
               gap: 'var(--space-3)',
+              padding: 'var(--space-5)',
+              borderRadius: 'var(--radius-lg)',
             }}
           >
             <span
               style={{
-                width: '36px',
-                height: '36px',
+                width: '38px',
+                height: '38px',
                 borderRadius: 'var(--radius-sm)',
                 backgroundColor: 'var(--color-accent-tint)',
-                color: 'var(--color-accent)',
+                border: '1px solid color-mix(in srgb, var(--color-accent) 26%, transparent)',
+                color: 'var(--color-accent-hover)',
                 fontWeight: 700,
                 fontSize: '16px',
+                fontFamily: 'var(--font-mono)',
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -80,7 +76,7 @@ export default function BenefitsPanel() {
               style={{
                 fontSize: '14px',
                 color: 'var(--color-text-muted)',
-                lineHeight: 1.6,
+                lineHeight: 1.65,
                 margin: 0,
               }}
             >
@@ -92,4 +88,3 @@ export default function BenefitsPanel() {
     </div>
   )
 }
-

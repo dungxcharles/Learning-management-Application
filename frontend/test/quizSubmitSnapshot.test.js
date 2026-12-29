@@ -4,10 +4,12 @@ import {
   buildQuestionNavItems,
   buildSubmitSnapshot,
   countUnansweredQuestions,
+  describeLeftSubmit,
   executeManualSubmit,
   isLostResponseError,
   reconcileAttemptStatusAfterSubmit,
 } from '../src/components/class/quizSubmitSnapshot.js'
+import { STRINGS } from '../src/constants/strings.js'
 import { createPerQuestionAutosaveQueue } from '../src/components/class/quizAutosaveQueue.js'
 import {
   clearAttemptDraft,
@@ -432,4 +434,30 @@ test('QZ-08.06 regression: lost-response flow stays locked until immediate recon
   assert.equal(locked, true, 'UI remains locked on SUBMITTED while transitioning to results')
   assert.equal(queue.isCancelled(), true)
   assert.deepEqual(readAttemptDraft(scope, storage), {})
+})
+
+test('PM-02: a submit that finished after the student left is reported without a false claim', () => {
+  const failed = (error, expired = false) => ({ ok: false, expired, error })
+  const network = failed({ code: 'ERR_NETWORK', request: {} })
+  const key = (outcome, state) => describeLeftSubmit(outcome, state && { state })?.message ?? null
+
+  assert.deepEqual(describeLeftSubmit({ ok: true }), { type: 'success', message: 'submitSuccess' })
+  assert.equal(key(failed({ status: 500 }), 'IN_PROGRESS'), 'leftNotSubmitted')
+  assert.equal(key(failed({ status: 400 })), 'leftNotSubmitted')
+  assert.equal(key(failed({ status: 409, code: 'ATTEMPT_TIME_EXPIRED' }, true)), 'leftTimeExpired')
+  assert.equal(key(network, 'EXPIRED'), 'leftTimeExpired')
+
+  // The server has the quiz: never an error.
+  assert.equal(describeLeftSubmit(network, { state: 'SUBMITTED' }).type, 'success')
+  assert.equal(describeLeftSubmit(failed({ status: 500 }), { state: 'SUBMITTED' }).type, 'success')
+  assert.equal(describeLeftSubmit(failed({ status: 409, code: 'ATTEMPT_ALREADY_SUBMITTED' })).type, 'success')
+
+  // No answer from the server itself: never claim that the quiz was not submitted.
+  for (const state of ['IN_PROGRESS', 'UNREACHABLE', 'ERROR']) assert.equal(key(network, state), 'leftUnconfirmed')
+  for (const status of [502, 504]) assert.equal(key(failed({ status }), 'IN_PROGRESS'), 'leftUnconfirmed')
+  assert.equal(key(failed({ status: 500 }), 'UNREACHABLE'), 'leftUnconfirmed')
+  assert.match(STRINGS.quizzes.leftUnconfirmed, /may already have been submitted/)
+
+  // An ended session is handled by the login redirect.
+  assert.equal(describeLeftSubmit(failed({ status: 401 })), null)
 })

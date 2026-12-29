@@ -1,16 +1,15 @@
 import { SAMPLE_TESTIMONIALS } from '../../constants/sampleTestimonials.js'
 import TestimonialCard from './TestimonialCard.jsx'
+import DrawnUnderline from './DrawnUnderline.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * TestimonialsMarquee — ui-spec §6.1 (FE-WEL-07), FE-D-08
- * Two counter-scrolling infinite marquee rows (Teacher to left 120s, Student to right 140s).
- * Pauses on hover, smooth fade edges with mask-image.
- * Accessible with aria-labelledby and prefers-reduced-motion fallback.
+ * TestimonialsMarquee — ui-spec §6.1 (FE-WEL-07, FE-WEL-16), FE-D-08, FE-D-35
+ * Two counter-scrolling infinite marquee rows with decorated heading.
  */
 export default function TestimonialsMarquee() {
-  const { title, description } = STRINGS.welcome.testimonials
+  const { eyebrow, titlePrefix, titleAccent, description } = STRINGS.welcome.testimonials
   const prefersReduced = usePrefersReducedMotion()
 
   const teachers = SAMPLE_TESTIMONIALS.filter((t) => t.group === 'teacher')
@@ -28,20 +27,24 @@ export default function TestimonialsMarquee() {
         scrollMarginTop: '80px',
       }}
     >
-      <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 48px', padding: '0 var(--space-6)' }}>
+      <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 48px', padding: '0 var(--space-6)' }}>
+        <span className="welcome-eyebrow-pill">{eyebrow}</span>
         <h2
           id="testimonials-title"
           style={{
-            fontSize: '36px',
+            fontSize: 'clamp(30px, 4vw, 40px)',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: '-0.025em',
             margin: '0 0 var(--space-3)',
             color: 'var(--color-text)',
           }}
         >
-          {title}
+          {titlePrefix}{' '}
+          <DrawnUnderline>
+            <span className="welcome-heading-accent">{titleAccent}</span>
+          </DrawnUnderline>
         </h2>
-        <p style={{ fontSize: '17px', color: 'var(--color-text-muted)', margin: 0 }}>
+        <p style={{ fontSize: '17px', color: 'var(--color-text-muted)', margin: 0, lineHeight: 1.6 }}>
           {description}
         </p>
       </div>
@@ -57,13 +60,13 @@ export default function TestimonialsMarquee() {
           overflow: prefersReduced ? 'auto' : 'hidden',
           WebkitMaskImage: prefersReduced
             ? 'none'
-            : 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            : 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
           maskImage: prefersReduced
             ? 'none'
-            : 'linear-gradient(to right, transparent, black 6%, black 94%, transparent)',
+            : 'linear-gradient(to right, transparent, black 15%, black 85%, transparent)',
         }}
       >
-        {/* Row 1: Teachers scrolling Left (120s) */}
+        {/* Row 1: Teachers scrolling Left (103s) (FE-WEL-08 §4.3) */}
         <div
           className="marquee-row marquee-row-left"
           style={{
@@ -78,7 +81,7 @@ export default function TestimonialsMarquee() {
               display: 'flex',
               gap: 'var(--space-5)',
               width: prefersReduced ? 'max-content' : 'max-content',
-              animation: prefersReduced ? 'none' : 'marqueeLeft 120s linear infinite',
+              animation: prefersReduced ? 'none' : 'marqueeLeft 103s linear infinite',
             }}
           >
             {teachers.map((item, idx) => (
@@ -93,7 +96,7 @@ export default function TestimonialsMarquee() {
           </div>
         </div>
 
-        {/* Row 2: Students scrolling Right (140s) */}
+        {/* Row 2: Students scrolling Right (120s) (FE-WEL-08 §4.3) */}
         <div
           className="marquee-row marquee-row-right"
           style={{
@@ -108,7 +111,7 @@ export default function TestimonialsMarquee() {
               display: 'flex',
               gap: 'var(--space-5)',
               width: prefersReduced ? 'max-content' : 'max-content',
-              animation: prefersReduced ? 'none' : 'marqueeRight 140s linear infinite',
+              animation: prefersReduced ? 'none' : 'marqueeRight 120s linear infinite',
             }}
           >
             {students.map((item, idx) => (

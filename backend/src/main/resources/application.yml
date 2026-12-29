@@ -7,6 +7,10 @@ server:
     # URL versioning per backend-architect practice; API contract in docs/api.md.
     # All endpoints live under /api/v1 (e.g. GET /api/v1/submissions/{id}/download, Spec §11 case 11).
     context-path: /api/v1
+  tomcat:
+    # SUP-11: Tomcat drops the connection when an upload it rejects is still larger than this (default 2 MB), so
+    # the client never sees the 413. Read and discard up to 100 MB; above that the connection is still closed.
+    max-swallow-size: 100MB
 
 spring:
   application:
@@ -19,6 +23,10 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:learnclass}
     username: ${DB_USER:learnclass}
     password: ${DB_PASSWORD:learnclass}
+    hikari:
+      # NFR-10: 50 concurrent users. Every request holds at most one connection (SUP-01), so the pool may be
+      # smaller than the number of users. Keep (pool size x app instances) below PostgreSQL max_connections (100).
+      maximum-pool-size: ${DB_POOL_MAX_SIZE:30}
   jpa:
     hibernate:
       # Schema is owned by backend/src/main/resources/schema.sql (Spec §8.1) — do not let

@@ -2,6 +2,8 @@
 
 [Danh mục kiểm thử UI](README.md) · [Plan FE-WEL-02](../../../plans/ui/fe-wel-02-feature-switcher.md)
 
+> **Bị thay thế (29/12/2026), không chạy bộ này nữa.** Khối Feature switcher đã bỏ khỏi trang; `#features` nay là Figure showcase. Dùng [FE-WEL v2](fe-wel-v2.md), `TC-FE-WEL-V2-01` và `-04`. Nội dung dưới giữ để truy vết.
+
 **Nguồn kết quả mong đợi** · [ui-spec](../../../docs/ui-spec.md) §6.1 FE-WEL-02, §4.5; ảnh tham chiếu mục "tạo nội dung học tập".
 
 | Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |

@@ -1,11 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
-import { CLASS_ERROR_ACTIONS, mapClassActionError } from '../services/classVisibility.js'
+import { CLASS_ERROR_ACTIONS, mapClassActionError, validateClassName } from '../services/classVisibility.js'
 import AssetImage from '../components/AssetImage.jsx'
 import Loading from '../components/Loading.jsx'
 import ConfirmModal from '../components/ConfirmModal.jsx'
+import FieldError from '../components/FieldError.jsx'
+import Modal from '../components/Modal.jsx'
 import ErrorBoundary from '../components/ErrorBoundary.jsx'
 import PagePanel from '../components/PagePanel.jsx'
 import PageHeader from '../components/PageHeader.jsx'
@@ -18,9 +20,12 @@ import QuizzesTab from '../components/class/QuizzesTab.jsx'
 import AssignmentsTab from '../components/class/AssignmentsTab.jsx'
 import MembersTab from '../components/class/MembersTab.jsx'
 import ProgressTab from '../components/class/ProgressTab.jsx'
+import { createRequestGuard } from '../components/class/quizResultAdapter.js'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
+import { useScreenGuard } from '../hooks/useScreenGuard.js'
+import { copyText } from '../utils/clipboard.js'
 
 /**
  * ClassDetailPage — ui-spec §6.7, FE-VIS-02.02 (mockup 01/02 shell)
@@ -33,12 +38,14 @@ export default function ClassDetailPage() {
 
   const [cls, setCls] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   // Edit class modal
   const [showEditModal, setShowEditModal] = useState(false)
   const [editName, setEditName] = useState('')
   const [editDesc, setEditDesc] = useState('')
   const [editLoading, setEditLoading] = useState(false)
+  const [editError, setEditError] = useState('')
 
   // Delete modal (Teacher)
   const [showDeleteModal, setShowDeleteModal] = useState(false)
@@ -50,67 +57,94 @@ export default function ClassDetailPage() {
 
   useDocumentTitle(cls?.name || 'Class Details')
 
+  const loadGuard = useRef(createRequestGuard())
+  const watchScreen = useScreenGuard(id)
+
   const loadClass = async () => {
+    const requestId = loadGuard.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await classService.getClassById(id)
+      if (!loadGuard.current.isCurrent(requestId)) return
       setCls(data)
-      setEditName(data.name)
-      setEditDesc(data.description || '')
     } catch (err) {
+      if (!loadGuard.current.isCurrent(requestId)) return
       if (err.status === 403) {
         navigate('/403', { replace: true })
       } else if (err.status === 404) {
         navigate('/404', { replace: true })
       } else {
-        showToast({
-          type: 'error',
-          message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS),
-        })
+        setCls(null)
+        setLoadError(mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS))
       }
     } finally {
-      setLoading(false)
+      if (loadGuard.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
+    // React Router keeps this page mounted between classes: no dialog of the previous class may stay open.
+    setShowEditModal(false)
+    setEditLoading(false)
+    setShowDeleteModal(false)
+    setDeleteLoading(false)
+    setShowLeaveModal(false)
+    setLeaveLoading(false)
     loadClass()
+    return () => loadGuard.current.invalidate()
   }, [id])
 
-  const handleCopyCode = () => {
+  const handleCopyCode = async () => {
     if (!cls?.code) return
-    navigator.clipboard.writeText(cls.code)
-    showToast({ type: 'success', message: STRINGS.classes.codeCopied })
+    const copied = await copyText(cls.code)
+    showToast(copied
+      ? { type: 'success', message: STRINGS.classes.codeCopied }
+      : { type: 'error', message: STRINGS.classes.codeCopyFailed })
+  }
+
+  const openEditModal = () => {
+    setEditName(cls.name)
+    setEditDesc(cls.description ?? '')
+    setEditError('')
+    setShowEditModal(true)
   }
 
   const handleEditSubmit = async (e) => {
     e.preventDefault()
-    if (!editName.trim()) return
+    const nameError = validateClassName(editName)
+    if (nameError) {
+      setEditError(nameError)
+      return
+    }
 
+    const isHere = watchScreen()
+    setEditError('')
     setEditLoading(true)
     try {
       const updated = await classService.updateClass(id, {
         name: editName,
         description: editDesc,
       })
-      setCls(updated)
-      setShowEditModal(false)
+      setCls((current) => (current?.id === updated.id ? updated : current))
+      if (isHere()) setShowEditModal(false)
       showToast({ type: 'success', message: 'Class updated successfully.' })
     } catch (err) {
-      showToast({
-        type: 'error',
-        message: mapClassActionError(err, CLASS_ERROR_ACTIONS.UPDATE_CLASS),
-      })
+      const message = mapClassActionError(err, CLASS_ERROR_ACTIONS.UPDATE_CLASS)
+      if (isHere()) setEditError(message)
+      else showToast({ type: 'error', message })
     } finally {
-      setEditLoading(false)
+      if (isHere()) setEditLoading(false)
     }
   }
 
   const handleDeleteClass = async () => {
+    const isHere = watchScreen()
     setDeleteLoading(true)
     try {
       await classService.deleteClass(id)
       showToast({ type: 'success', message: 'Class deleted successfully.' })
+      if (!isHere()) return
       setShowDeleteModal(false)
       navigate('/classes')
     } catch (err) {
@@ -118,17 +152,19 @@ export default function ClassDetailPage() {
         type: 'error',
         message: mapClassActionError(err, CLASS_ERROR_ACTIONS.DELETE_CLASS),
       })
-      setShowDeleteModal(false)
+      if (isHere()) setShowDeleteModal(false)
     } finally {
-      setDeleteLoading(false)
+      if (isHere()) setDeleteLoading(false)
     }
   }
 
   const handleLeaveClass = async () => {
+    const isHere = watchScreen()
     setLeaveLoading(true)
     try {
       await classService.leaveClass(id)
       showToast({ type: 'success', message: STRINGS.classes.leaveSuccess })
+      if (!isHere()) return
       setShowLeaveModal(false)
       navigate('/classes')
     } catch (err) {
@@ -136,9 +172,9 @@ export default function ClassDetailPage() {
         type: 'error',
         message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LEAVE_CLASS),
       })
-      setShowLeaveModal(false)
+      if (isHere()) setShowLeaveModal(false)
     } finally {
-      setLeaveLoading(false)
+      if (isHere()) setLeaveLoading(false)
     }
   }
 
@@ -147,6 +183,24 @@ export default function ClassDetailPage() {
       <div style={{ textAlign: 'center', padding: '80px 0' }}>
         <Loading label={STRINGS.common.loading} size={24} />
       </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <PagePanel>
+        <Breadcrumb items={buildClassBreadcrumbTrail({ classId: id })} />
+        <PageHeader title={STRINGS.classes.loadErrorTitle} />
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadClass}>
+            {STRINGS.classes.retryBtn}
+          </button>
+        </div>
+      </PagePanel>
     )
   }
 
@@ -170,6 +224,7 @@ export default function ClassDetailPage() {
   }
 
   const handleTabChange = (tabId) => {
+    if (tabId === activeTab) return
     navigate(`/classes/${id}/${tabId}`)
   }
 
@@ -224,7 +279,7 @@ export default function ClassDetailPage() {
               <button
                 type="button"
                 className="btn btn-secondary"
-                onClick={() => setShowEditModal(true)}
+                onClick={openEditModal}
                 style={{ fontSize: '13px', padding: '6px 12px' }}
               >
                 <AssetImage slot="ui-edit" alt="" width={14} height={14} />
@@ -274,67 +329,61 @@ export default function ClassDetailPage() {
 
       {/* Edit Class Modal */}
       {showEditModal && (
-        <div className="modal-backdrop" onClick={() => setShowEditModal(false)}>
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="edit-class-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 id="edit-class-title" className="modal-title">
-              {STRINGS.classes.editClassBtn}
-            </h3>
-            <form onSubmit={handleEditSubmit}>
-              <div className="form-group">
-                <label htmlFor="edit-name" className="form-label">
-                  {STRINGS.classes.classNameLabel} *
-                </label>
-                <input
-                  id="edit-name"
-                  type="text"
-                  className="form-input"
-                  value={editName}
-                  onChange={(e) => setEditName(e.target.value)}
-                  disabled={editLoading}
-                  required
-                />
-              </div>
+        <Modal labelledBy="edit-class-title" busy={editLoading} onClose={() => setShowEditModal(false)}>
+          <h3 id="edit-class-title" className="modal-title">
+            {STRINGS.classes.editClassBtn}
+          </h3>
+          <form onSubmit={handleEditSubmit}>
+            <div className="form-group">
+              <label htmlFor="edit-name" className="form-label">
+                {STRINGS.classes.classNameLabel} *
+              </label>
+              <input
+                id="edit-name"
+                type="text"
+                className="form-input"
+                value={editName}
+                onChange={(e) => setEditName(e.target.value)}
+                disabled={editLoading}
+                required
+              />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="edit-desc" className="form-label">
-                  {STRINGS.classes.descriptionLabel}
-                </label>
-                <textarea
-                  id="edit-desc"
-                  className="form-input"
-                  style={{ minHeight: '80px', resize: 'vertical' }}
-                  value={editDesc}
-                  onChange={(e) => setEditDesc(e.target.value)}
-                  disabled={editLoading}
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="edit-desc" className="form-label">
+                {STRINGS.classes.descriptionLabel}
+              </label>
+              <textarea
+                id="edit-desc"
+                className="form-input"
+                style={{ minHeight: '80px', resize: 'vertical' }}
+                value={editDesc}
+                onChange={(e) => setEditDesc(e.target.value)}
+                disabled={editLoading}
+              />
+            </div>
 
-              <div className="modal-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setShowEditModal(false)}
-                  disabled={editLoading}
-                >
-                  {STRINGS.common.cancel}
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  disabled={editLoading}
-                >
-                  {editLoading ? <Loading size={16} label={STRINGS.common.saving} /> : STRINGS.common.save}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+            {editError && <FieldError message={editError} />}
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowEditModal(false)}
+                disabled={editLoading}
+              >
+                {STRINGS.common.cancel}
+              </button>
+              <button
+                type="submit"
+                className="btn btn-primary"
+                disabled={editLoading}
+              >
+                {editLoading ? <Loading size={16} label={STRINGS.common.saving} /> : STRINGS.common.save}
+              </button>
+            </div>
+          </form>
+        </Modal>
       )}
 
       {/* Delete Class Confirmation (Teacher) */}

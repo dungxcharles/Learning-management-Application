@@ -29,9 +29,16 @@ final class SubmissionGradePolicy {
         if (score == null || score.compareTo(BigDecimal.ZERO) < 0 || score.compareTo(BigDecimal.TEN) > 0 || score.scale() > 2) {
             errors.put("score", "Điểm phải từ 0 đến 10 và có tối đa hai chữ số thập phân");
         }
-        if (request != null && request.feedback() != null && request.feedback().length() > 5000) {
+        if (request != null && request.feedback() != null && request.feedback().trim().length() > 5000) {
             errors.put("feedback", "Nhận xét tối đa 5000 ký tự");
         }
         if (!errors.isEmpty()) throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
+    }
+
+    /** KT-009 (Spec §5.1): trim; nhận xét chỉ có khoảng trắng là không có nhận xét. */
+    static String normalizeFeedback(String raw) {
+        if (raw == null) return null;
+        String feedback = raw.trim();
+        return feedback.isEmpty() ? null : feedback;
     }
 }

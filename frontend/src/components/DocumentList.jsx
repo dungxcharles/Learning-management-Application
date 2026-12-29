@@ -5,6 +5,7 @@ import DocumentPreviewModal from './DocumentPreviewModal.jsx'
 import { getFileSlot } from './FileChip.jsx'
 import { documentService } from '../services/documentService.js'
 import { STRINGS } from '../constants/strings.js'
+import { formatDateTimeGmt7 } from '../utils/dateTime.js'
 import { useToast } from '../context/ToastContext.jsx'
 
 function formatFileSize(bytes) {
@@ -13,15 +14,6 @@ function formatFileSize(bytes) {
   const sizes = ['B', 'KB', 'MB', 'GB']
   const i = Math.floor(Math.log(bytes) / Math.log(k))
   return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
-}
-
-function formatDate(isoStr) {
-  if (!isoStr) return '—'
-  return new Date(isoStr).toLocaleDateString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
 }
 
 /**
@@ -65,8 +57,8 @@ export default function DocumentList({
                   Class
                 </th>
               )}
-              <th style={{ width: '160px', textAlign: 'left' }}>
-                {STRINGS.documents?.columns?.date || 'Date posted'}
+              <th style={{ width: '180px', textAlign: 'left' }}>
+                {STRINGS.documents?.columns?.date || 'Date posted (GMT+7)'}
               </th>
               <th style={{ width: '100px', textAlign: 'left' }}>
                 {STRINGS.documents?.columns?.size || 'Size'}
@@ -128,7 +120,7 @@ export default function DocumentList({
 
                   {/* Date posted column */}
                   <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
-                    {formatDate(doc.uploadedAt)}
+                    {formatDateTimeGmt7(doc.uploadedAt)}
                   </td>
 
                   {/* Size column */}

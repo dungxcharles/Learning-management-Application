@@ -657,6 +657,12 @@
    4. HORIZONTAL FORM LAYOUT (Mockup 03)
    ========================================================================== */
 
+/* SUP-06: user-written text keeps its line breaks and wraps long words */
+.multiline-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .form-horizontal {
   display: flex;
   flex-direction: column;
@@ -892,8 +898,6 @@
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   color: var(--color-text-muted);
-  font-size: 20px;
-  line-height: 1;
   cursor: pointer;
   transition: background-color var(--dur-fast), color var(--dur-fast);
 }
@@ -1161,22 +1165,27 @@
   white-space: nowrap;
 }
 
-/* Progress KPI Grid — RMK-03.03 (UI-12 / AC-RMK-06) */
+/* Progress KPI Grid — RMK-03.03 (UI-12 / AC-RMK-06).
+   Columns follow the width of the content area: a media query cannot see the 240px sidebar (KT-017). */
+.progress-content {
+  container-type: inline-size;
+}
+
 .progress-kpi-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
 }
 
-@media (max-width: 1023px) {
+@container (min-width: 540px) {
   .progress-kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 599px) {
+@container (min-width: 780px) {
   .progress-kpi-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
@@ -1291,7 +1300,7 @@
     display: block;
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.45);
+    background-color: var(--color-overlay);
     z-index: 150;
   }
 

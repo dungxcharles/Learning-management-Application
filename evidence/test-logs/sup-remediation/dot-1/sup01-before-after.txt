@@ -1,0 +1,33 @@
+# SUP-01 before fix - base 25f555f, PostgreSQL 16.16, JDK 17, pool 10
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 13.85 s <<< FAILURE! -- in com.learnclass.quiz.QuizSingleConnectionIntegrationTest
+[SUP-01] GET detail: requests=50 status={200=7, 401=26, 500=17} p50=30034ms p95=30055ms max=30056ms submitted=7/50
+[SUP-01] GET detail + teacher progress: requests=55 status={200=1, 401=28, 500=26} p50=30020ms p95=30028ms max=30038ms submitted=1/50
+[SUP-01] GET list: requests=50 status={200=6, 401=31, 500=13} p50=30024ms p95=30044ms max=30048ms submitted=6/50
+[SUP-01] POST start: requests=50 status={401=34, 409=9, 500=7} p50=30019ms p95=30066ms max=30076ms submitted=9/50
+[ERROR] Tests run: 4, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 122.7 s <<< FAILURE! -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+[ERROR] Tests run: 9, Failures: 8, Errors: 0, Skipped: 0
+HikariPool-1 - Connection is not available, request timed out after 2001ms (total=1, active=1, idle=0, waiting=0)
+
+# SUP-01 after fix - same tests, same pool 10
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 11.12 s -- in com.learnclass.quiz.QuizAttemptStartIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.793 s -- in com.learnclass.quiz.QuizProgressIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.065 s -- in com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.166 s -- in com.learnclass.quiz.QuizSingleConnectionIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.010 s -- in com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.391 s -- in com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.896 s -- in com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+[SUP-01] GET detail: requests=50 status={200=50} p50=80ms p95=102ms max=103ms submitted=50/50
+[SUP-01] GET detail (again): requests=50 status={200=50} p50=30ms p95=35ms max=35ms submitted=50/50
+[SUP-01] GET detail + teacher progress: requests=55 status={200=55} p50=54ms p95=90ms max=104ms submitted=50/50
+[SUP-01] GET list: requests=50 status={200=50} p50=55ms p95=69ms max=73ms submitted=50/50
+[SUP-01] POST start: requests=50 status={409=50} p50=86ms p95=130ms max=137ms submitted=50/50
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.587 s -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+[INFO] Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+# SUP-01 again inside the full clean verify
+[SUP-01] GET detail: requests=50 status={200=50} p50=40ms p95=46ms max=48ms submitted=50/50
+[SUP-01] GET detail (again): requests=50 status={200=50} p50=17ms p95=19ms max=20ms submitted=50/50
+[SUP-01] GET detail + teacher progress: requests=55 status={200=55} p50=26ms p95=55ms max=62ms submitted=50/50
+[SUP-01] GET list: requests=50 status={200=50} p50=29ms p95=36ms max=36ms submitted=50/50
+[SUP-01] POST start: requests=50 status={409=50} p50=35ms p95=56ms max=58ms submitted=50/50

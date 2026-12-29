@@ -1,0 +1,35 @@
+{'base': 611, 'new': 609, 'dark': 611}
+khối | cỡ | trước | sau | nền đậm nhất (nhỏ nhất)
+- | thường | 2.80 | 2.80 | 2.80
+benefits | lớn | 2.69 | 2.63 | 2.42
+benefits | thường | 3.26 | 3.26 | 3.26
+capabilities | lớn | 2.23 | 2.44 | 2.05
+capabilities | thường | 7.13 | 7.84 | 7.52
+faq | lớn | 2.57 | 2.39 | 2.05
+faq | thường | 3.26 | 3.26 | 3.26
+features | lớn | 13.93 | 13.93 | 12.57
+features | thường | 2.57 | 2.30 | 2.05
+hero-statement-desc | thường | 9.42 | 8.74 | 7.52
+hero-statement-title | lớn | 2.57 | 2.40 | 2.05
+intro | thường | 2.80 | 2.80 | 2.80
+statement-eyebrow | thường | 8.63 | 8.75 | 7.07
+statement-h-xl | lớn | 2.57 | 2.27 | 2.05
+statement-lead-1 | thường | 9.03 | 8.23 | 7.32
+testimonials | lớn | 2.57 | 2.42 | 2.05
+testimonials | thường | 3.26 | 3.26 | 3.26
+tutorials | lớn | 2.57 | 2.23 | 2.05
+tutorials | thường | 2.57 | 2.33 | 2.05
+welcome-footer | lớn | 16.14 | 16.14 | 16.14
+welcome-footer | thường | 6.99 | 6.99 | 6.99
+welcome-navbar | thường | 2.80 | 2.80 | 2.80
+--- đạt trước khi sửa, không đạt sau khi sửa: 3
+trang trí  dark features 'e' rgb(28, 25, 23) 32 12.89 (mờ 0.92) -> 2.27 (mờ 0.38, 1366px)
+trang trí  dark features 'i' rgb(28, 25, 23) 32 5.91 (mờ 0.69) -> 2.27 (mờ 0.38, 1366px)
+trang trí  new features 't' rgb(28, 25, 23) 32 15.41 (mờ 0.98) -> 2.70 (mờ 0.43, 1366px)
+--- chữ nội dung dưới ngưỡng, gộp theo màu chữ (trước / sau / nền đậm nhất)
+rgb(234, 88, 12) cần 4.5 3.26 / 3.26 / 3.26 | 1, 2, 3, Community, FAQ, Walkthroughs
+rgb(249, 115, 22) cần 3 2.23 / 2.23 / 2.05 | Key benefits, LearnClass, LearnClass?, Students stay focused., how it works, more teaching., one place, teachers and students
+rgb(249, 115, 22) cần 4.5 2.57 / 2.30 / 2.05 | 01, 01 / 05, 02, 02 / 05, 03, 03 / 05, 04, 04 / 05, 05, 05 / 05
+rgb(255, 255, 255) cần 4.5 2.80 / 2.80 / 2.80 | Get started, Sign up
+--- chữ nội dung đạt, thấp nhất trên nền đậm nhất: (6.90451081180285, 'features', 'Shuffle questions and options', 'rgb(68, 64, 60)')
+số chữ nội dung khác nhau: {'base': 212, 'new': 212, 'dark': 212}

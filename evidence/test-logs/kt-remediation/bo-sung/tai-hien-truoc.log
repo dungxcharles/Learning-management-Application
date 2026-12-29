@@ -1,0 +1,89 @@
+Kịch bản PM-08, PM-09 trên bản cũ cbc47ee
+
+##### bg0
+# 390px
+LỖI  vừa tải: canvas 36×18, vùng vẽ 36×18
+ĐẠT  canvas hiện dần đến rõ hẳn
+LỖI  sau 6 giây: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 550×900: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 320×600: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 390×768: canvas 1×1, vùng vẽ 1×1
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  100 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 768px
+LỖI  vừa tải: canvas 75×37, vùng vẽ 75×37
+ĐẠT  canvas hiện dần đến rõ hẳn
+LỖI  sau 6 giây: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 928×900: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 608×600: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 768×768: canvas 1×1, vùng vẽ 1×1
+LỖI  cuộn ngang: 12px, trang rộng hơn cửa sổ 12px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  191 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== 11 mục LỖI
+
+##### bg1
+# 1024px
+LỖI  vừa tải: canvas 75×37, vùng vẽ 75×37
+ĐẠT  canvas hiện dần đến rõ hẳn
+LỖI  sau 6 giây: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1184×900: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 864×600: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1024×768: canvas 1×1, vùng vẽ 1×1
+LỖI  cuộn ngang: 12px, trang rộng hơn cửa sổ 12px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  204 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 1366px
+LỖI  vừa tải: canvas 9×4, vùng vẽ 9×4
+ĐẠT  canvas hiện dần đến rõ hẳn
+LỖI  sau 6 giây: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1526×900: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1206×600: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1366×768: canvas 1×1, vùng vẽ 1×1
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  221 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== 11 mục LỖI
+
+##### bg2
+# 1920px
+LỖI  vừa tải: canvas 75×37, vùng vẽ 75×37
+ĐẠT  canvas hiện dần đến rõ hẳn
+LỖI  sau 6 giây: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 2080×900: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1760×600: canvas 1×1, vùng vẽ 1×1
+LỖI  đổi cửa sổ 1920×768: canvas 1×1, vùng vẽ 1×1
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  221 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== 5 mục LỖI
+
+##### asg
+# Lưu nháp mới
+ĐẠT  đã lưu DRAFT
+LỖI  chỉ có toast "SUCCESS Draft saved successfully."; nhãn: Assigned!
+# Lưu nháp lại
+ĐẠT  đã lưu
+ĐẠT  chỉ có toast "SUCCESS Draft saved successfully."; nhãn: không có
+# Publish lỗi
+ĐẠT  vẫn DRAFT, không có hiệu ứng; báo: The assignment could not be published. Please try again.
+# Publish bài nháp
+ĐẠT  đã giao (bấm lại sau lần lỗi)
+ĐẠT  hiệu ứng: Assigned! (1 lần)
+# Save & Publish bài mới
+ĐẠT  hiệu ứng: Assigned! (1 lần)
+# Sửa bài đã giao
+ĐẠT  đã lưu
+ĐẠT  không có hiệu ứng
+# Student nộp bài
+ĐẠT  hiệu ứng: Turned in!
+  console: []
+  console: []
+== 1 mục LỖI

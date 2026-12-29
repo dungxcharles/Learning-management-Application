@@ -18,7 +18,9 @@ import com.learnclass.quiz.dto.SubmitAttemptResponse;
 import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -68,6 +70,7 @@ public class QuizAttemptService {
     private final QuizAutoSubmitService quizAutoSubmitService;
     private final ClassMemberRepository classMemberRepository;
     private final ObjectMapper objectMapper;
+    private final TransactionTemplate txTemplate;
 
     public QuizAttemptService(QuizRepository quizRepository,
                               QuestionRepository questionRepository,
@@ -77,7 +80,8 @@ public class QuizAttemptService {
                               QuizScoringService quizScoringService,
                               QuizAutoSubmitService quizAutoSubmitService,
                               ClassMemberRepository classMemberRepository,
-                              ObjectMapper objectMapper) {
+                              ObjectMapper objectMapper,
+                              PlatformTransactionManager transactionManager) {
         this.quizRepository = quizRepository;
         this.questionRepository = questionRepository;
         this.questionOptionRepository = questionOptionRepository;
@@ -87,9 +91,9 @@ public class QuizAttemptService {
         this.quizAutoSubmitService = quizAutoSubmitService;
         this.classMemberRepository = classMemberRepository;
         this.objectMapper = objectMapper;
+        this.txTemplate = new TransactionTemplate(transactionManager);
     }
 
-    @Transactional
     public QuizAttemptResponse startOrResume(Long quizId) {
         return startOrResumeAt(quizId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
     }
@@ -373,22 +377,26 @@ public class QuizAttemptService {
         }
     }
 
-    @Transactional
+    /**
+     * SUP-01: hai pha nối tiếp, mỗi pha một giao dịch riêng nên một request chỉ giữ tối đa 1 DB connection:
+     *  1. Tự thu Attempt cũ đã quá hạn. Pha này commit trước, nên `409 ATTEMPT_ALREADY_SUBMITTED` ở pha 2
+     *     không thể rollback trạng thái `SUBMITTED` vừa chốt.
+     *  2. Khóa `quiz` → `class_member`, kiểm quyền rồi trả lượt đang làm hoặc tạo lượt mới.
+     */
     QuizAttemptResponse startOrResumeAt(Long quizId, User user, Instant serverNow) {
+        quizAttemptRepository.findByQuizIdAndStudentId(quizId, user.getId())
+                .filter(attempt -> quizAutoSubmitService.isEligibleForReadTriggeredAutoSubmit(attempt, serverNow))
+                .ifPresent(attempt -> quizAutoSubmitService.tryAutoSubmitAttempt(attempt.getId(), serverNow));
+        return txTemplate.execute(status -> startOrResumeLocked(quizId, user, serverNow));
+    }
+
+    private QuizAttemptResponse startOrResumeLocked(Long quizId, User user, Instant serverNow) {
         LockedStartContext ctx = lockStartContext(quizId, user);
         Quiz quiz = ctx.quiz();
 
         Optional<QuizAttempt> existingOpt = quizAttemptRepository.findByQuizIdAndStudentId(quiz.getId(), user.getId());
         if (existingOpt.isPresent()) {
             QuizAttempt existing = existingOpt.get();
-            if (existing.getStatus() == QuizAttemptStatus.IN_PROGRESS
-                    && quizAutoSubmitService.isEligibleForReadTriggeredAutoSubmit(existing, serverNow)) {
-                QuizAutoSubmitService.AutoSubmitOutcome outcome =
-                        quizAutoSubmitService.tryAutoSubmitAttempt(existing.getId(), serverNow);
-                if (outcome != null && outcome.attempt() != null) {
-                    existing = outcome.attempt();
-                }
-            }
             if (existing.getStatus() == QuizAttemptStatus.SUBMITTED) {
                 throw new BusinessException(409, "ATTEMPT_ALREADY_SUBMITTED",
                         "Bạn đã nộp bài Quiz này, không thể làm lại");

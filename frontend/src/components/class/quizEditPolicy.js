@@ -8,10 +8,22 @@ export function toQuizDeadlineInput(iso) {
   return `${year}-${month}-${day}T${time}`
 }
 
+/** ISO string, null when there is no deadline, or undefined when `value` is not a date the API accepts. */
 export function resolveQuizDeadline(value, originalDeadline) {
   // Preserve seconds/fractions when the displayed minute has not changed.
   if (originalDeadline && value === toQuizDeadlineInput(originalDeadline)) return originalDeadline
-  return value ? new Date(`${value}:00+07:00`).toISOString() : null
+  if (!value) return null
+  const parsed = new Date(`${value}:00+07:00`)
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString()
+}
+
+/**
+ * PM-01: a half-typed datetime-local field reports value '' with validity.badInput = true,
+ * so an invalid deadline must not be mistaken for an empty one.
+ */
+export function readQuizDeadline({ value, badInput = false, originalDeadline = null }) {
+  const deadline = badInput ? undefined : resolveQuizDeadline(value, originalDeadline)
+  return deadline === undefined ? { deadline: null, invalid: true } : { deadline, invalid: false }
 }
 
 export function isQuizDeadlineLocked(quiz) {

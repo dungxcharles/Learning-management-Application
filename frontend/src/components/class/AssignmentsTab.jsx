@@ -12,7 +12,11 @@ import StatusBadge from '../StatusBadge.jsx'
 import AssetImage from '../AssetImage.jsx'
 import AssignmentSubmissionsView from './AssignmentSubmissionsView.jsx'
 import { STRINGS } from '../../constants/strings.js'
+import { useMascot } from '../../context/MascotContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
+import { useScreenGuard } from '../../hooks/useScreenGuard.js'
+import { formatDateTimeGmt7Label } from '../../utils/dateTime.js'
+import { formatScore } from '../../utils/formatScore.js'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 import { createRequestGuard } from './quizResultAdapter.js'
 import {
@@ -22,8 +26,7 @@ import {
 } from './assignmentSavePublish.js'
 
 function displayGmt7(iso) {
-  const { date, time } = gmt7DateTimeParts(iso)
-  return date ? `${date.split('-').reverse().join('/')} ${time} GMT+7` : STRINGS.assignments.noDeadline
+  return iso ? formatDateTimeGmt7Label(iso) : STRINGS.assignments.noDeadline
 }
 
 function studentStatusLabel(status) {
@@ -42,9 +45,12 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [linkedState, setLinkedState] = useState(null)
   const [linkedRetry, setLinkedRetry] = useState(0)
   const { showToast } = useToast()
+  const mascot = useMascot()
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const editorRequests = useRef(createRequestGuard())
+  const listRequests = useRef(createRequestGuard())
   const savePublishCoordinator = useRef(createSaveAndPublishCoordinator())
 
   // Sub-views: 'list' | 'editor' | 'student-detail' | 'grading'
@@ -77,6 +83,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [submitLoading, setSubmitLoading] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [showReplaceConfirm, setShowReplaceConfirm] = useState(false)
+  const watchScreen = useScreenGuard(`${classId}:${view}:${selectedAs?.id}`)
 
   const backToList = () => {
     editorRequests.current.invalidate()
@@ -124,20 +131,30 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }, [classId, linkedAssignmentId, isTeacher, linkedRetry])
 
   const loadAssignments = async () => {
+    const requestId = listRequests.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await assignmentService.listAssignments(classId)
-      setAssignments(data)
+      if (!listRequests.current.isCurrent(requestId)) return
+      setAssignments(data || [])
     } catch (err) {
-      showToast({ type: 'error', message: STRINGS.assignments.loadFailed })
+      if (!listRequests.current.isCurrent(requestId)) return
+      const message = STRINGS.assignments.loadFailed
+      setAssignments([])
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
-      setLoading(false)
+      if (listRequests.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
     loadAssignments()
-    return () => editorRequests.current.invalidate()
+    return () => {
+      editorRequests.current.invalidate()
+      listRequests.current.invalidate()
+    }
   }, [classId])
 
   // Refresh from server time rather than relying on the device clock, including
@@ -359,6 +376,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       if (outcome.status === 'ignored_in_flight') return
       if (outcome.status === 'published') {
         showToast({ type: 'success', message: STRINGS.assignments.publishSuccess })
+        mascot.play('assign')
         setView('list')
         loadAssignments()
         return
@@ -380,14 +398,19 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }
 
   const handleOpenStudent = async (as) => {
+    const requestId = editorRequests.current.next()
     try {
-      setSelectedAs(await assignmentService.readAssignment(as.id))
+      const assignment = await assignmentService.readAssignment(as.id)
+      if (!editorRequests.current.isCurrent(requestId)) return
+      setSelectedAs(assignment)
       setSubmissionFile(null)
       setSubmitError('')
       setShowReplaceConfirm(false)
       setView('student-detail')
     } catch {
-      showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      if (editorRequests.current.isCurrent(requestId)) {
+        showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      }
     }
   }
 
@@ -432,23 +455,33 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       setShowReplaceConfirm(true)
       return
     }
+    const isHere = watchScreen()
     setSubmitLoading(true)
+    const assignmentId = selectedAs.id
     try {
-      const submitted = await assignmentService.submitAssignmentFile(selectedAs.id, submissionFile)
-      setSelectedAs((current) => ({ ...current, studentStatus: 'SUBMITTED', studentSubmission: {
+      const submitted = await assignmentService.submitAssignmentFile(assignmentId, submissionFile)
+      setSelectedAs((current) => (current?.id !== assignmentId ? current : { ...current, studentStatus: 'SUBMITTED', studentSubmission: {
         id: submitted.id, filename: submitted.originalFileName, submittedAt: submitted.submittedAt,
         grade: submitted.score, feedback: submitted.feedback,
       } }))
       showToast({ type: 'success', message: replacing ? STRINGS.assignments.replaceSuccess : STRINGS.assignments.submitSuccess })
-      setShowReplaceConfirm(false)
-      setSubmissionFile(null)
+      mascot.play('submit')
+      if (isHere()) {
+        setShowReplaceConfirm(false)
+        setSubmissionFile(null)
+      }
       loadAssignments()
     } catch (err) {
-      setSubmitError(err.code === 'DEADLINE_EXCEEDED' ? STRINGS.assignments.errors.deadlinePassed
+      const message = err.code === 'DEADLINE_EXCEEDED' ? STRINGS.assignments.errors.deadlinePassed
         : err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded
           : err.fieldErrors?.file ? STRINGS.assignments.errors.fileTypeInvalid
-            : replacing ? STRINGS.assignments.replaceFailed : STRINGS.assignments.submitFailed)
-      setShowReplaceConfirm(false)
+            : replacing ? STRINGS.assignments.replaceFailed : STRINGS.assignments.submitFailed
+      if (isHere()) {
+        setSubmitError(message)
+        setShowReplaceConfirm(false)
+      } else {
+        showToast({ type: 'error', message })
+      }
     } finally {
       setSubmitLoading(false)
     }
@@ -675,7 +708,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
                 {STRINGS.assignments.instructionsLabel}
               </h3>
-              <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
+              <p className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
                 {selectedAs.instructions}
               </p>
             </div>
@@ -712,10 +745,10 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   marginBottom: '4px',
                 }}
               >
-                {STRINGS.assignments.gradingScore}: {Number(sub.grade).toFixed(2)} / 10
+                {STRINGS.assignments.gradingScore}: {formatScore(sub.grade)} / 10
               </div>
               {sub.feedback && (
-                <div style={{ fontSize: '14px', color: 'var(--color-text)' }}>
+                <div className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text)' }}>
                   {STRINGS.assignments.gradingFeedback}: {sub.feedback}
                 </div>
               )}
@@ -733,7 +766,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
             </> : studentStatus === 'PROCESSING' ? <span role="status">{STRINGS.assignments.submissionProcessing}</span>
               : studentStatus === 'MISSING' ? <span>{STRINGS.assignments.badges.missing}</span>
                 : studentStatus === 'NOT_SUBMITTED' ? <span>{STRINGS.assignments.badges.notSubmitted}</span> : null}
-            <div>{STRINGS.assignments.gradeReceived}: {sub?.grade ?? '—'}</div>
+            <div>{STRINGS.assignments.gradeReceived}: {formatScore(sub?.grade)}</div>
             {canSubmit && <><AttachButton
               id="as-student-file"
               file={submissionFile}
@@ -778,6 +811,16 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} />
+        </div>
+      ) : loadError ? (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadAssignments}>
+            {STRINGS.classes.retryBtn}
+          </button>
         </div>
       ) : assignments.length === 0 ? (
         <EmptyState

@@ -11,7 +11,7 @@ Mỗi case là một file riêng, **tự đủ để một agent chưa từng th
 1. [HANDOFF.md](HANDOFF.md) — mục trên cùng là việc agent trước vừa làm xong + `Next action`.
 2. [FE-PL-00](fe-pl-00-decisions.md) — các quyết định của vòng này (FE-D-10..16). **Phải xong trước mọi case khác.**
 3. File case được giao.
-4. Tham chiếu **chỉ đọc** ở gốc repo (không sửa): [AGENTS.md](../../../AGENTS.md), [docs/mockups/README.md](../../../docs/mockups/README.md) và các ảnh `docs/mockups/*.png` (ảnh chỉ để tham chiếu bố cục), `docs/ui-spec.md`.
+4. Tham chiếu **chỉ đọc** ở gốc repo (không sửa): [AGENTS.md](../../../../AGENTS.md), [docs/mockups/README.md](../../../../docs/mockups/README.md) và các ảnh `docs/mockups/*.png` (ảnh chỉ để tham chiếu bố cục), `docs/ui-spec.md`.
 
 Tệp của vòng này, nằm cạnh README: [ASSETS.md](ASSETS.md) (slot ảnh mới), [INDEX.md](INDEX.md) (component/service/hàm mới), [TESTS.md](TESTS.md) (toàn bộ TC), [EVIDENCE.md](EVIDENCE.md) (kết quả chạy thật), [ROOT-SYNC.md](ROOT-SYNC.md) (việc đồng bộ ra gốc repo — **chỉ người phụ trách làm**).
 
@@ -51,7 +51,7 @@ Chỉ ghi PASS khi đã chạy phép kiểm thật. Chưa chạy thì ghi "Chưa
 | 05 | [FE-PL-05](fe-pl-05-documents-list.md) | Danh sách tài liệu đơn giản, menu "...", preview | 04 | PASS |
 | 06 | [FE-PL-06](fe-pl-06-attach-alignment.md) | Nút Attach dùng chung + căn lề toàn app | 04 | PASS |
 | 07 | [FE-PL-07](fe-pl-07-quiz-results.md) | Bỏ "Autosave active", màu điểm theo mức | 00 | PASS |
-| 08 | [FE-PL-08](fe-pl-08-grading-save-all.md) | Chấm bài: box bằng nhau, Save all | 06 | PASS |
+| 08 | [FE-PL-08](fe-pl-08-grading-save-all.md) | Chấm bài: box bằng nhau, Save all | 06 | PASS (prototype; đã thay bằng chấm từng dòng, CR `1c5194f` + `SUP-19`) |
 | 09 | [FE-PL-09](fe-pl-09-sidebar-aggregate.md) | Sidebar Home/Classes/Documents/Quizzes/Results + 4 trang tổng hợp | 02, 04, 05, 07 | PASS |
 | 10 | [FE-PL-10](fe-pl-10-notifications.md) | Chuông thông báo cạnh user | 04, 08, 09 | PASS |
 | 11 | [FE-PL-11](fe-pl-11-empty-states.md) | Màn hình không có lớp / lớp trống + dữ liệu test | 09, 10 | PASS |
