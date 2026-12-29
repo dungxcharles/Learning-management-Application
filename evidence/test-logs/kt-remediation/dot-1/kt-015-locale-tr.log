@@ -1,0 +1,6 @@
+[base] JVM tr-TR: đăng ký KT_ISTANBUL_A3165E -> (201, 'kt_ıstanbul_a3165e')
+[base] đăng nhập bằng chữ thường -> 401
+[base] nhập mã có chữ I bằng chữ thường -> 400
+[new] JVM tr-TR: đăng ký KT_ISTANBUL_C72228 -> (201, 'kt_istanbul_c72228')
+[new] đăng nhập bằng chữ thường -> 200
+[new] nhập mã có chữ I bằng chữ thường -> 200

@@ -5,6 +5,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.TransientDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -26,6 +27,7 @@ import org.springframework.web.multipart.support.MissingServletRequestPartExcept
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import com.learnclass.config.JacksonConfig.NulCharacterException;
 import com.learnclass.storage.FileStorageException;
 
 import java.util.LinkedHashMap;
@@ -140,12 +142,25 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of(400, "BAD_REQUEST", "Dữ liệu multipart không hợp lệ"));
     }
 
-    /** Malformed JSON body → 400 */
+    /** JSON hỏng hoặc sai kiểu → 400; ký tự NUL trong chuỗi → 400 kèm tên trường (KT-008) */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleUnreadable(HttpMessageNotReadableException ex) {
+        if (ex.getCause() instanceof NulCharacterException nul) {
+            return ResponseEntity.badRequest().contentType(MediaType.APPLICATION_JSON).body(ApiError.of(400, "VALIDATION_ERROR",
+                    "Dữ liệu đầu vào không hợp lệ", Map.of(nul.fieldName(), "Định dạng không hợp lệ")));
+        }
         return ResponseEntity.badRequest()
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(ApiError.of(400, "BAD_REQUEST", "JSON không hợp lệ"));
+    }
+
+    /** KT-001: dòng đã bị transaction khác sửa hoặc xóa giữa lúc đọc và lúc ghi → 409, không phải DB ngừng phục vụ. */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ResponseEntity<ApiError> handleWriteConflict(Exception ex) {
+        log.warn("Concurrent write conflict: {}", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(ApiError.of(409, "CONFLICT", "Xung đột dữ liệu"));
     }
 
     /**
@@ -165,6 +180,9 @@ public class GlobalExceptionHandler {
     /** TransactionSystemException / JpaSystemException / PersistenceException chỉ trả 503 khi nguyên nhân gốc là kết nối/tạm thời. */
     @ExceptionHandler({TransactionSystemException.class, JpaSystemException.class, PersistenceException.class})
     public ResponseEntity<ApiError> handleTransactionOrPersistenceFailure(Exception ex) {
+        if (DatabaseExceptions.isWriteConflict(ex)) {
+            return handleWriteConflict(ex);
+        }
         if (DatabaseExceptions.isDatabaseUnavailable(ex)) {
             return databaseUnavailable(ex);
         }

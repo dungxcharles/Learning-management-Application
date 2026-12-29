@@ -295,6 +295,28 @@ class TeacherSubmissionIntegrationTest {
         assertEquals("New feedback", unchanged.getFeedback());
     }
 
+    /** KT-009 (Spec §5.1): trim trước khi kiểm độ dài và lưu; toàn khoảng trắng là không có nhận xét. */
+    @Test void feedbackIsTrimmedBeforeLengthCheckAndBlankBecomesNull() {
+        Long id = ((Number) upload(new byte[]{4, 5}, "work.pdf").getBody().get("id")).longValue();
+        String version = download(id, ownerToken, byte[].class).getHeaders().getFirst("X-Submission-File-Version");
+        assignment.updateDraft(assignment.getTitle(), assignment.getInstructions(), Instant.now().minusSeconds(10));
+        assignments.saveAndFlush(assignment);
+
+        ResponseEntity<Map> graded = grade(id, ownerToken, version, new BigDecimal("8"), "  Good work\n\tSee page 2  \n");
+        assertEquals(HttpStatus.OK, graded.getStatusCode());
+        assertEquals("Good work\n\tSee page 2", graded.getBody().get("feedback"));
+        assertEquals("Good work\n\tSee page 2", submissions.findById(id).orElseThrow().getFeedback());
+
+        assertEquals(HttpStatus.OK,
+                grade(id, ownerToken, version, new BigDecimal("8"), " ".repeat(200) + "x".repeat(5000)).getStatusCode());
+        assertEquals("x".repeat(5000), submissions.findById(id).orElseThrow().getFeedback());
+
+        assertEquals(HttpStatus.OK, grade(id, ownerToken, version, new BigDecimal("8"), " \n\t ").getStatusCode());
+        assertNull(submissions.findById(id).orElseThrow().getFeedback());
+        assertEquals(1, jdbc.queryForObject("SELECT grade_revision FROM submission WHERE id = ?", Integer.class, id),
+                "Chỉ đổi nhận xét không được tính là đổi điểm");
+    }
+
     @Test void deniedOrInvalidGradesLeaveSubmissionUnchanged() {
         Long id = ((Number) upload(new byte[]{1}, "work.pdf").getBody().get("id")).longValue();
         String version = download(id, ownerToken, byte[].class).getHeaders().getFirst("X-Submission-File-Version");

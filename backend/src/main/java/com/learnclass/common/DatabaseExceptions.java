@@ -1,7 +1,9 @@
 package com.learnclass.common;
 
+import jakarta.persistence.OptimisticLockException;
 import org.hibernate.exception.JDBCConnectionException;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.TransientDataAccessException;
 import org.springframework.transaction.CannotCreateTransactionException;
 
@@ -25,7 +27,19 @@ public final class DatabaseExceptions {
 
     private DatabaseExceptions() {}
 
+    /** KT-001: dòng đã bị transaction khác sửa hoặc xóa. Spring xếp lỗi này vào nhóm Transient nhưng DB vẫn phục vụ. */
+    public static boolean isWriteConflict(Throwable ex) {
+        Set<Throwable> visited = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Throwable current = ex; current != null && visited.add(current); current = current.getCause()) {
+            if (current instanceof OptimisticLockingFailureException || current instanceof OptimisticLockException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static boolean isDatabaseUnavailable(Throwable ex) {
+        if (isWriteConflict(ex)) return false;
         Set<Throwable> visited = Collections.newSetFromMap(new IdentityHashMap<>());
         Throwable current = ex;
         while (current != null && visited.add(current)) {

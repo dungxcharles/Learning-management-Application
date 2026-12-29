@@ -7,6 +7,7 @@ import com.learnclass.classes.Clazz;
 import com.learnclass.common.BusinessException;
 import com.learnclass.common.CurrentUser;
 import com.learnclass.common.DbClock;
+import com.learnclass.common.DeadlineRange;
 import com.learnclass.common.EligibilityPolicy;
 import com.learnclass.notification.NotificationEventStore;
 import com.learnclass.notification.NotificationProducer;
@@ -233,6 +234,10 @@ public class QuizService {
             // QZ-11 permits editing a published quiz with zero attempts even after its deadline.
             if (nextDeadline == null) {
                 errors.put("deadline", "Hạn nộp là bắt buộc cho Quiz đã giao");
+            } else if (!locked && !Objects.equals(nextDeadline, quiz.getDeadline())
+                    && !nextDeadline.isAfter(Instant.now())) {
+                // KT-007: an expired deadline may be kept, but a changed one must be in the future.
+                errors.putIfAbsent("deadline", "Hạn mới phải ở trong tương lai");
             }
             if (nextLimit == null) {
                 errors.put("timeLimit", "Thời gian làm bài phải từ 1 đến 180 phút");
@@ -505,6 +510,9 @@ public class QuizService {
         }
         if (req.description() != null && req.description().trim().length() > 5000) {
             errors.put("description", "Mô tả tối đa 5000 ký tự");
+        }
+        if (DeadlineRange.isOutside(req.deadline())) {
+            errors.put("deadline", DeadlineRange.MESSAGE);
         }
         if (req.timeLimit() != null && (req.timeLimit() < 1 || req.timeLimit() > 180)) {
             errors.put("timeLimit", "Thời gian làm bài phải từ 1 đến 180 phút");

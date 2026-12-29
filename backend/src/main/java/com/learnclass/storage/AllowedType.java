@@ -1,5 +1,6 @@
 package com.learnclass.storage;
 
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -23,6 +24,6 @@ public enum AllowedType {
     }
 
     public boolean allows(String extension) {
-        return extension != null && extensions.contains(extension.toLowerCase());
+        return extension != null && extensions.contains(extension.toLowerCase(Locale.ROOT));
     }
 }

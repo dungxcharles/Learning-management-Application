@@ -27,6 +27,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
@@ -90,7 +91,7 @@ public class ClassService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
         String name = req.name().trim();
-        String description = req.description() == null ? null : req.description().trim();
+        String description = normalizeDescription(req.description());
 
         // CL-01.03: sinh mã duy nhất, race → unique constraint → thử lại
         for (int attempt = 0; attempt < MAX_CODE_ATTEMPTS; attempt++) {
@@ -138,7 +139,7 @@ public class ClassService {
         User student = CurrentUser.get();
 
         // Chuẩn hóa + kiểm định dạng §5.1
-        String code = req.joinCode() == null ? "" : req.joinCode().trim().toUpperCase();
+        String code = req.joinCode() == null ? "" : req.joinCode().trim().toUpperCase(Locale.ROOT);
         if (!JOIN_CODE_PATTERN.matcher(code).matches()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
                     Map.of("joinCode", "Mã tham gia phải gồm đúng 6 ký tự chữ in hoa hoặc số"));
@@ -195,6 +196,13 @@ public class ClassService {
             errors.put("description", "Mô tả tối đa 5000 ký tự");
         }
         return errors;
+    }
+
+    /** KT-009: mô tả rỗng sau trim lưu NULL, như Quiz và Document. */
+    private static String normalizeDescription(String raw) {
+        if (raw == null) return null;
+        String description = raw.trim();
+        return description.isEmpty() ? null : description;
     }
 
     /**
@@ -285,16 +293,21 @@ public class ClassService {
     /**
      * CL-02.03 — PUT /classes/{id}: chỉ Teacher CHỦ lớp được sửa; validation như CL-01
      * (name 3–150 trim, description ≤ 5000) → 400 fieldErrors. Thành công → 200 ClassResponse mới.
+     * KT-001: khóa `classes` trước khi đọc để đua với xóa lớp trả 404 thay vì ghi đè dòng đã mất.
      */
     @Transactional
     public ClassResponse updateClass(Long classId, CreateClassRequest req) {
-        Clazz clazz = requireClassOwner(classId);
+        Clazz clazz = classRepository.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        if (!isClassOwner(clazz, CurrentUser.get())) {
+            throw new BusinessException(403, "FORBIDDEN", "Chỉ Teacher chủ lớp mới có quyền này");
+        }
         Map<String, String> errors = validateClassFields(req.name(), req.description());
         if (!errors.isEmpty()) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
         clazz.setName(req.name().trim());
-        clazz.setDescription(req.description() == null ? null : req.description().trim());
+        clazz.setDescription(normalizeDescription(req.description()));
         Clazz saved = classRepository.save(clazz);
         boolean hidden = userHiddenClassRepository.existsByIdUserIdAndIdClassId(
                 CurrentUser.get().getId(), saved.getId());

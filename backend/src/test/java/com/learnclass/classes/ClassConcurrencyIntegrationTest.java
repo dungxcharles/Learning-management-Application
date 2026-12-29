@@ -33,7 +33,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** SUP-13 (trạng thái ẩn khi tham gia lại) và SUP-14 (sinh lại mã lớp khi bị trùng lúc ghi). */
+/** SUP-13 (trạng thái ẩn khi tham gia lại), SUP-14 (sinh lại mã lớp khi bị trùng lúc ghi), KT-001 (sửa lớp đua với xóa lớp). */
 @SpringBootTest
 class ClassConcurrencyIntegrationTest {
 
@@ -117,6 +117,53 @@ class ClassConcurrencyIntegrationTest {
         ExecutionException ex = assertThrows(ExecutionException.class, () -> hide.get(5, TimeUnit.SECONDS));
         assertEquals(403, assertInstanceOf(BusinessException.class, ex.getCause()).status());
         assertEquals(0, hiddenRows(clazz.id()));
+    }
+
+    /** KT-001: sửa lớp phải chờ khóa của transaction đang xóa rồi thấy lớp không còn, thay vì ghi đè dòng đã mất. */
+    @Test
+    void updateWaitsForConcurrentDelete_thenReturns404() throws Exception {
+        var clazz = createClass("Class A");
+
+        CompletableFuture<ClassResponse> update = new TransactionTemplate(txManager).execute(tx -> {
+            jdbc.queryForObject("SELECT id FROM classes WHERE id = ? FOR NO KEY UPDATE", Long.class, clazz.id());
+            jdbc.update("DELETE FROM classes WHERE id = ?", clazz.id());
+            CompletableFuture<ClassResponse> started = updateAsync(clazz.id(), "Renamed");
+            assertThrows(TimeoutException.class, () -> started.get(500, TimeUnit.MILLISECONDS),
+                    "PUT phải chờ khóa của lớp");
+            return started;
+        });
+
+        ExecutionException ex = assertThrows(ExecutionException.class, () -> update.get(5, TimeUnit.SECONDS));
+        assertEquals(404, assertInstanceOf(BusinessException.class, ex.getCause()).status());
+    }
+
+    /** KT-001: quyền chủ lớp được kiểm trên dòng đã khóa, không phải trên bản đọc trước khi khóa. */
+    @Test
+    void updateChecksOwnerOnLockedRow() throws Exception {
+        var clazz = createClass("Class A");
+        User newOwner = register("kt001_owner", "TEACHER");
+
+        CompletableFuture<ClassResponse> update = new TransactionTemplate(txManager).execute(tx -> {
+            jdbc.update("UPDATE classes SET teacher_id = ? WHERE id = ?", newOwner.getId(), clazz.id());
+            CompletableFuture<ClassResponse> started = updateAsync(clazz.id(), "Renamed");
+            assertThrows(TimeoutException.class, () -> started.get(500, TimeUnit.MILLISECONDS));
+            return started;
+        });
+
+        ExecutionException ex = assertThrows(ExecutionException.class, () -> update.get(5, TimeUnit.SECONDS));
+        assertEquals(403, assertInstanceOf(BusinessException.class, ex.getCause()).status());
+        assertEquals("Class A", jdbc.queryForObject("SELECT name FROM classes WHERE id = ?", String.class, clazz.id()));
+    }
+
+    private CompletableFuture<ClassResponse> updateAsync(Long classId, String name) {
+        return CompletableFuture.supplyAsync(() -> {
+            as(teacher);
+            try {
+                return classService.updateClass(classId, new CreateClassRequest(name, null));
+            } finally {
+                SecurityContextHolder.clearContext();
+            }
+        });
     }
 
     /** Mã bị lớp khác chiếm giữa lúc kiểm và lúc ghi: PostgreSQL báo trùng thật, lần thử sau phải thành công. */

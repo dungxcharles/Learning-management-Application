@@ -1,0 +1,78 @@
+# Khắc phục KT-001..KT-026 (kiểm thử độc lập ngày 29/12/2026)
+
+- **Nền:** `c180cd0d2a79d77e3a94b65b5d5ac80d90e2ed03`; nhánh `fix/kt-remediation`.
+- **Nguồn:** báo cáo kiểm thử độc lập trên `c180cd0` (trả trong chat, chép bảng phát hiện bên dưới) và quyết định của người giao việc.
+- **Trạng thái dùng trong file này:** Đạt / Không đạt / Chưa chạy. "Đạt" chỉ khi kịch bản tái hiện đã chạy lại trên bản đã sửa.
+- **Không sửa:** `schema.sql`, `V001`, `V002`, `pom.xml`, `package.json`; không thêm dependency.
+- **Log và ảnh:** `evidence/test-logs/kt-remediation/dot-N/`.
+
+## Bảng 26 phát hiện
+
+| Mã | Mức | Loại | Module | Tóm tắt | Đợt |
+|---|---|---|---|---|---|
+| KT-001 | Medium | Bug | Class | PUT đua DELETE lớp trả `503` | 1 |
+| KT-002 | Medium | Lệch spec | Điểm | Định dạng điểm không thống nhất (`8.00` và `8`) | 3 |
+| KT-003 | Medium | Bug | Document | Lỗi upload bị nuốt khi modal đóng | 2 |
+| KT-004 | Medium | Bug | Quiz | Hàng kết quả Quiz của Teacher chỉ mở được bằng chuột | 2 |
+| KT-005 | Medium | Lệch spec | Document, Class | Ngày kiểu en-US, có thể lệch ngày theo múi giờ máy | 3 |
+| KT-006 | Medium | Lệch spec | Welcome | 24 ảnh chân dung thật gắn với nhân vật hư cấu, không ghi nguồn | 3 |
+| KT-007 | Medium | Cần chốt | Quiz | Quiz đã giao, 0 Attempt nhận hạn mới trong quá khứ | 1 |
+| KT-008 | Low | Bug | API | Ký tự NUL và năm quá lớn trả `409` thay vì `400` | 1 |
+| KT-009 | Low | Lệch spec | Chấm bài, Class | Feedback không trim; mô tả lớp rỗng lưu `""` | 1 |
+| KT-010 | Low | Bug | Class | Báo "Join code copied" dù sao chép thất bại | 2 |
+| KT-011 | Low | Bug | Class | Edit Class giữ giá trị đã Cancel | 2 |
+| KT-012 | Low | Bug | Progress | Một lần polling lỗi làm trắng bảng Progress | 2 |
+| KT-013 | Low | Lệch spec | A11y | Ô câu hỏi thiếu nhãn; modal thiếu Escape/focus | 2 |
+| KT-014 | Low | Bug | Quiz, Assignment | Theo dõi request đang xử lý chỉ trong một JVM | 4 |
+| KT-015 | Low | Bug | Auth, Class, File | Đổi hoa/thường phụ thuộc locale máy chủ | 1 |
+| KT-016 | Low | Bug (kỹ thuật) | API | Nhận JSON sai kiểu | 1 |
+| KT-017 | Low | Bug | Progress | "10.00" tràn thẻ KPI ở khung 1211 px | 3 |
+| KT-018 | Low | Tài liệu | UI | Port UI, linh vật không có trong spec/plan/TC | 4 |
+| KT-019 | Low | Tài liệu | ui-spec | Còn mô tả prototype, tự đặt trên Spec | 4 |
+| KT-020 | Low | Tài liệu | README, handover | Sai số test, nhánh, trạng thái commit | 4 |
+| KT-021 | Low | Tài liệu | CURRENT | Nhiều mục "Hiện hành", Next action cũ | 4 |
+| KT-022 | Low | Tài liệu | PLAN, Spec | Thiếu mốc, trùng mã, dẫn mục không tồn tại | 4 |
+| KT-023 | Low | Tài liệu | Test Phần B | `cases.md` ghi "Chưa chạy", results ghi "Đạt" | 4 |
+| KT-024 | Low | Tài liệu | ERD | Ghi ràng buộc mà DB không có | 4 |
+| KT-025 | Low | Lệch spec | Frontend | Google Fonts, màu trực tiếp, mã chết | 3 |
+| KT-026 | Low | Test | BE, FE | Thiếu test cho các lỗi trên; ngưỡng 1,5 giây phụ thuộc máy | 4 |
+
+## Quyết định đã chốt
+
+| Mã | KT | Quyết định |
+|---|---|---|
+| D1 | KT-007 | Quiz đã giao, 0 Attempt: được giữ nguyên hạn cũ dù đã qua, hoặc đổi sang hạn tương lai. Hạn mới không ở tương lai trả `400 VALIDATION_ERROR` ở trường `deadline`. Quiz đã có Attempt giữ nguyên quy tắc QZ-11. |
+| D2 | KT-002 | Điểm hiển thị dạng gọn toàn hệ thống theo Spec §5.1: 8.00 → 8, 7.50 → 7.5, 6.67 → 6.67, 0 → 0, chưa có điểm → "—" (hoặc "Awaiting grade" ở chỗ đang dùng). API và DB không đổi. |
+| D3 | KT-014 | Sản phẩm chỉ hỗ trợ MỘT tiến trình Backend. Chỉ ghi rõ trong tài liệu. |
+| D4 | KT-018 | Giữ linh vật, PointerFx và Welcome v2 làm yêu cầu chính thức; bổ sung spec và TC. |
+| D5 | KT-006 | Giữ khối lời chứng thực mẫu, bỏ 24 ảnh chân dung, dùng chữ cái đầu tên. FE-D-08 (thay hoặc gỡ trước khi công khai) vẫn mở. |
+| D6 | KT-025 | Giữ Plus Jakarta Sans và JetBrains Mono, đặt file font trong `frontend/public/assets/fonts` kèm giấy phép, bỏ Google Fonts. |
+| D7 | KT-016 | Từ chối JSON sai kiểu bằng `400`, mọi payload hợp lệ frontend đang gửi vẫn chạy. |
+| D8 | KT-024 | Sửa ERD cho đúng thực tế. Không thêm CHECK, không tạo migration. |
+
+## Đợt 1 — Backend (2026-12-29T20:37+07:00)
+
+Nhánh `fix/kt-remediation`, nền `c180cd0`, chưa commit. Log và ảnh: [dot-1](test-logs/kt-remediation/dot-1/).
+
+| KT | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| KT-001 | `updateClass` đọc lớp không khóa rồi mới ghi; lỗi optimistic của Spring thuộc nhóm Transient nên bị coi là DB ngừng | Khóa bằng `lockById` trước khi kiểm chủ lớp; xung đột ghi thành `409`, không log "Database unavailable" (`DatabaseExceptions.isWriteConflict`) | PUT đua DELETE 60 vòng: `503` × 60 → `200` × 30, `404` × 30; đua PUT/join/hide/leave 40 vòng: 0 deadlock | Đạt |
+| KT-007 | `updateMetadata` chỉ đòi hạn khác null | Hạn đổi (so ở micro giây) phải ở tương lai khi Quiz đã giao và 0 Attempt | Hạn hôm qua: `200` → `400 deadline`, DB không đổi; giữ hạn cũ `200`; hạn tương lai `200` và Student làm được | Đạt |
+| KT-008 | NUL và năm ngoài miền chỉ bị PostgreSQL từ chối, rồi bị gộp thành `409` | Chặn NUL khi đọc JSON (`JacksonConfig`) và tham số multipart (`TextParameterAdvice`); `DeadlineRange` nhận năm 1–9999 | 23 vị trí NUL đều `400` kèm tên trường; năm ngoài miền `400`; log ERROR 0 | Đạt |
+| KT-009 | Feedback và mô tả lớp không qua bước chuẩn hóa | `normalizeFeedback`, `normalizeDescription`; kiểm độ dài sau trim | `"   hi   "` → `"hi"`; khoảng trắng → `NULL`; chỉ đổi feedback không sinh thông báo | Đạt |
+| KT-015 | `toLowerCase()`/`toUpperCase()` theo locale JVM | `Locale.ROOT` ở `AuthService`, `ClassService`, `AllowedType` | JVM `tr-TR`: `kt_ıstanbul` → `kt_istanbul`; nhập mã chữ thường có `i`: `400` → `200` | Đạt |
+| KT-016 | Jackson mặc định ép kiểu; `InstantDeserializer` nhận epoch | Tắt ép kiểu chung, `deadline` chỉ nhận chuỗi ISO-8601 | 14 payload sai kiểu từng được nhận hoặc đi tiếp → `400`; toàn bộ luồng frontend vẫn chạy | Đạt |
+
+**Kiểm chứng**
+
+- Test mới chạy trên code chưa sửa: 11 test thất bại đúng lỗi ([log](test-logs/kt-remediation/dot-1/test-moi-tren-code-cu.log)).
+- `mvn -B clean verify` trên bản sao, chia 3 phần song song, mỗi phần một PostgreSQL 16 riêng: **437/437** đạt, 71/71 lớp test, 0 skip (422 cũ + 15 mới) ([log](test-logs/kt-remediation/dot-1/backend-verify.log)).
+- Frontend không đổi mã nguồn: `npm run test:all` 188/188 ở `UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles`; build đạt.
+- Chromium 1366×768: 18/18 bước đạt, console sạch, chỉ có một `400` cố ý. Ảnh: [KT-007 trước](test-logs/kt-remediation/dot-1/kt007-truoc.png), [KT-007 sau](test-logs/kt-remediation/dot-1/kt007-sau.png), [KT-009 sau](test-logs/kt-remediation/dot-1/kt009-sau.png).
+- Không đổi kỳ vọng của test cũ nào.
+
+**Giới hạn và phát hiện mới**
+
+- `AllowedType` không gây lỗi quan sát được trong locale `tr`/`az`/`lt` vì `pdf`, `docx`, `txt` không có chữ `i`; sửa để thống nhất.
+- **PM-01 (mới, chưa sửa):** trong trình soạn Quiz, nhập hạn có năm 5 chữ số rồi bấm "Save & Publish" thì không có phản hồi, console báo `RangeError: Invalid time value` (`quizEditPolicy.js`, `resolveQuizDeadline`). "Save as Draft" chỉ báo lỗi chung. Lỗi có từ trước đợt này.
+

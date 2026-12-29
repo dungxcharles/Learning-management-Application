@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
@@ -54,7 +55,7 @@ public class AuthService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
-        String username = req.username().trim().toLowerCase();
+        String username = req.username().trim().toLowerCase(Locale.ROOT);
 
         // Pre-check (fast path); race condition handled by unique constraint → DataIntegrityViolationException
         if (userRepository.existsByUsername(username)) {
@@ -98,7 +99,7 @@ public class AuthService {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
         }
 
-        String username = req.username().trim().toLowerCase();
+        String username = req.username().trim().toLowerCase(Locale.ROOT);
 
         User user = userRepository.findByUsername(username).orElse(null);
         if (user == null || !passwordEncoder.matches(req.password(), user.getPasswordHash())) {

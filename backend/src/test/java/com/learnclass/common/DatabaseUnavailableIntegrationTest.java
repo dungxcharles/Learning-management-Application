@@ -17,12 +17,15 @@ import org.springframework.boot.test.mock.mockito.SpyBean;
 import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.dao.CannotAcquireLockException;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.IncorrectResultSizeDataAccessException;
 import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.dao.QueryTimeoutException;
 import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.transaction.CannotCreateTransactionException;
 import org.springframework.transaction.TransactionSystemException;
@@ -146,6 +149,24 @@ class DatabaseUnavailableIntegrationTest {
         doThrow(new TransactionSystemException("non-connection rollback", new IllegalStateException("bug")))
                 .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
         assertApiError(get("/classes", token), 500, "INTERNAL_ERROR");
+    }
+
+    /** KT-001: xung đột ghi không phải DB ngừng phục vụ. Lỗi khóa tạm thời vẫn là 503 (SUP-23). */
+    @Test
+    void optimisticConflict_409WithoutDatabaseUnavailableLog_lockFailureStill503(CapturedOutput output) throws Exception {
+        for (RuntimeException conflict : new RuntimeException[]{
+                new ObjectOptimisticLockingFailureException("Clazz", 1L),
+                new OptimisticLockingFailureException("row was updated or deleted"),
+                new TransactionSystemException("commit failed", new OptimisticLockingFailureException("stale row"))}) {
+            doThrow(conflict).when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+            assertApiError(get("/classes", token), 409, "CONFLICT");
+        }
+        assertFalse(output.getAll().contains("Database unavailable"), "Xung đột ghi không được báo là DB ngừng");
+        assertFalse(output.getAll().contains(" ERROR "), "Xung đột ghi không phải lỗi máy chủ");
+
+        doThrow(new CannotAcquireLockException("lock timeout"))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 503, "SERVICE_UNAVAILABLE");
     }
 
     private HttpRequest.Builder request(String path) {

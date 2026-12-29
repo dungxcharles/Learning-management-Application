@@ -154,6 +154,39 @@ class QuizEditIntegrationTest {
         assertEquals(HttpStatus.NO_CONTENT, request(HttpMethod.DELETE, "/quizzes/" + draft.getId(), ownerToken, null, Void.class).getStatusCode());
     }
 
+    /** KT-007 (D1): Quiz đã giao, 0 Attempt chỉ được giữ hạn cũ hoặc chọn hạn tương lai. */
+    @Test void publishedQuizWithoutAttemptsRejectsAnotherPastDeadlineAndKeepsData() {
+        for (Instant current : List.of(Instant.now().plusSeconds(600), Instant.now().minusSeconds(600))) {
+            Quiz quiz = quiz(current.truncatedTo(ChronoUnit.MICROS));
+            for (Instant past : List.of(Instant.now().minusSeconds(86_400), Instant.now().minusMillis(1),
+                    quiz.getDeadline().isBefore(Instant.now()) ? quiz.getDeadline().plusSeconds(60) : Instant.EPOCH)) {
+                var rejected = request(HttpMethod.PUT, "/quizzes/" + quiz.getId(), ownerToken,
+                        new CreateQuizRequest("Must not save", "Must not save", past, 15, true, true), Map.class);
+                assertEquals(HttpStatus.BAD_REQUEST, rejected.getStatusCode(), "deadline " + past);
+                assertEquals("VALIDATION_ERROR", rejected.getBody().get("errorCode"));
+                assertEquals(Set.of("deadline"), ((Map) rejected.getBody().get("fieldErrors")).keySet());
+                Quiz unchanged = quizzes.findById(quiz.getId()).orElseThrow();
+                assertEquals("Original Quiz", unchanged.getTitle());
+                assertEquals(quiz.getDeadline(), unchanged.getDeadline());
+                assertEquals(30, unchanged.getTimeLimit());
+            }
+        }
+    }
+
+    @Test void expiredPublishedQuizKeepsOldDeadlineEvenWithExtraSubMicrosecondDigits() {
+        Quiz quiz = quiz(Instant.now().minusSeconds(600).truncatedTo(ChronoUnit.MICROS));
+        var edited = request(HttpMethod.PUT, "/quizzes/" + quiz.getId(), ownerToken,
+                new CreateQuizRequest("Corrected title", null, quiz.getDeadline().plusNanos(999), 30, false, false), Map.class);
+        assertEquals(HttpStatus.OK, edited.getStatusCode());
+        assertEquals(quiz.getDeadline(), quizzes.findById(quiz.getId()).orElseThrow().getDeadline());
+    }
+
+    @Test void draftMayStillStoreAPastDeadlineUntilItIsPublished() {
+        Quiz draft = quizzes.saveAndFlush(new Quiz(clazz.getId(), "Draft Quiz", null, null, 30, false, false));
+        assertEquals(HttpStatus.OK, request(HttpMethod.PUT, "/quizzes/" + draft.getId(), ownerToken,
+                new CreateQuizRequest("Draft Quiz", null, Instant.now().minusSeconds(60), 30, false, false), Map.class).getStatusCode());
+    }
+
     @Test void onlyOwnerCanEditAndAttemptsLockStructureAndDeletionButAllowTitle() {
         Quiz quiz = quiz(Instant.now().plusSeconds(600).truncatedTo(ChronoUnit.MICROS));
         String path = "/quizzes/" + quiz.getId();

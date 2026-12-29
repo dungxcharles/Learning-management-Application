@@ -26,7 +26,7 @@ class SubmissionGradingService {
             BigDecimal oldScore = submission.getScore();
             BigDecimal newScore = request.score();
             boolean scoreChanged = oldScore == null || oldScore.compareTo(newScore) != 0;
-            submission.grade(newScore, request.feedback(), Instant.now());
+            submission.grade(newScore, SubmissionGradePolicy.normalizeFeedback(request.feedback()), Instant.now());
             if (scoreChanged) {
                 submission.incrementGradeRevision();
             }
