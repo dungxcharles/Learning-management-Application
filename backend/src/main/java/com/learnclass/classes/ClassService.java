@@ -155,7 +155,9 @@ public class ClassService {
                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
                 var existing = memberRepository.findByClassIdAndStudentId(lockedClass.getId(), student.getId());
                 if (existing.isPresent()) {
-                    return JoinClassResponse.of(lockedClass, existing.get(), true);
+                    boolean hidden = userHiddenClassRepository.existsByIdUserIdAndIdClassId(
+                            student.getId(), lockedClass.getId());
+                    return JoinClassResponse.of(lockedClass, existing.get(), true, hidden);
                 }
                 Instant serverJoinedAt = dbClock.now();
                 ClassMember m = memberRepository.saveAndFlush(
@@ -163,13 +165,14 @@ public class ClassService {
                 // SUP-13: membership mới luôn bắt đầu ở Active, kể cả khi còn sót trạng thái ẩn cũ
                 userHiddenClassRepository.deleteByUserIdAndClassId(student.getId(), lockedClass.getId());
                 notificationProducer.onClassMemberJoined(m, lockedClass, student);
-                return JoinClassResponse.of(lockedClass, m, false);
+                return JoinClassResponse.of(lockedClass, m, false, false);
             });
         } catch (DataIntegrityViolationException e) {
             // §11 case 1: lớp bảo vệ bổ sung nếu unique constraint kích hoạt đồng thời
             ClassMember winner = memberRepository.findByClassIdAndStudentId(found.getId(), student.getId())
                     .orElseThrow(() -> new BusinessException(500, "INTERNAL_ERROR", "Lỗi đồng thời khi tham gia lớp"));
-            return JoinClassResponse.of(found, winner, true);
+            boolean hidden = userHiddenClassRepository.existsByIdUserIdAndIdClassId(student.getId(), found.getId());
+            return JoinClassResponse.of(found, winner, true, hidden);
         }
     }
 

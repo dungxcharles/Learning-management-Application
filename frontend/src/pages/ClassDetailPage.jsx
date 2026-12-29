@@ -195,6 +195,7 @@ export default function ClassDetailPage() {
   }
 
   const handleTabChange = (tabId) => {
+    if (tabId === activeTab) return
     navigate(`/classes/${id}/${tabId}`)
   }
 

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import AssetImage from '../AssetImage.jsx'
 import { STRINGS } from '../../constants/strings.js'
@@ -9,9 +10,11 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
  * Sticky navbar for the landing page with brand scroll-to-top, anchor navigation, and auth state check.
  */
 export default function WelcomeNavbar() {
-  const currentUser = authService.getCurrentUser()
+  const [currentUser, setCurrentUser] = useState(authService.getCurrentUser)
   const location = useLocation()
   const prefersReducedMotion = usePrefersReducedMotion()
+
+  useEffect(() => authService.subscribe(setCurrentUser), [])
 
   const getScrollBehavior = () => {
     const reduced = prefersReducedMotion

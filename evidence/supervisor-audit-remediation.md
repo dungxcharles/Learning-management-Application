@@ -154,3 +154,40 @@ Sửa thêm trong cùng phạm vi: 21 neo tới mục không tồn tại trong `
 - [Kết quả kiểm liên kết, log, secret, ERD và file không được sửa](test-logs/sup-remediation/dot-3/docs-checks.txt)
 
 **Next action:** DỪNG CHỜ REVIEW CHỐT CUỐI TOÀN BỘ 3 ĐỢT TRƯỚC KHI COMMIT / MERGE VÀO `main`.
+
+## Đợt 4 — Khắc phục Kiểm định Độc lập (`QA-01` → `QA-13`) — 2026-12-29 19:00 (UTC+07:00)
+
+- **Nhánh:** `fix/supervisor-audit-remediation`, nền **`69b4afa`**. Chưa commit/push/merge.
+- **Ràng buộc giữ nguyên:** `0` sửa `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package.json`; `0` thư viện icon/emoji ngoài (`AssetImage`), `0` mã hex ngoài `tokens.css`, 100% UI tiếng Anh.
+- **Quyết định `QA-09` do người dùng chốt:** do 10 file test backend cũ dùng mảng byte dummy (như `new byte[]{1, 2}`, mảng `0x00` cho `.pdf`/`.txt`, `"Hello PDF Content"`), chỉ bật **sanitize `originalFileName`** (basename, bỏ `../`, `\`, ký tự điều khiển `\r\n`) và **giữ nguyên 10 file test cũ không sửa**; kiểm magic bytes dời sang `V003`.
+
+### Kết quả theo mã phát hiện
+
+| Mã | Mức | Phần xử lý | Kiểm chứng |
+|---|---|---|---|
+| `QA-01` | P1 | Kiểm `user.getTokenVersion().equals(principal.getTokenVersion())` sau `lockById` tại `UserController.updateMe()` và `AuthService.logout()`; cập nhật `UserConcurrentUpdateIntegrationTest` (cả nhánh `PUT /users/me` sau `logout`/`changePassword` → `401` giữ nguyên `display_name`, và `logout` cũ sau `changePassword` → `401` không bump `2 → 3`, JWT v2 vẫn `200`) | Backend **422/422 PASS** (2 thứ tự Surefire) |
+| `QA-02` | P2 | `FileValidator.normalizeMime()` tách tham số RFC-2045 (như `text/plain; charset=utf-8` → `text/plain`, MIME lỗi cú pháp → `400`); `FileStorageService.store()` lưu MIME đã chuẩn hóa | Unit + `DocumentUploadIntegrationTest` + Live HTTP (`201`) |
+| `QA-03` | P2 | `MembersTab.jsx` bọc `createRequestGuard()`, reset sạch khi đổi `classId`, đổi `joinedAt` sang `formatDateTimeGmt7` (`DD/MM/YYYY HH:mm GMT+7`) | FE unit test (`TZ=UTC`, `America/Los_Angeles`, `Asia/Ho_Chi_Minh`) + Live browser `1366×768` |
+| `QA-04` | P2 | `ProfilePage.jsx` tách `useEffect` reset thông báo theo `[currentUser?.id]`, giữ bền `<p role="status">` `"Profile updated successfully."` sau khi đổi tên | Live browser `1366×768` (`1200 ms` vẫn hiển thị bền) |
+| `QA-05` | P2 | `WelcomeNavbar.jsx` đăng ký `authService.subscribe(...)`; `resolvePostLoginRedirect` chặn thêm `/\` và `\` | FE `authErrorHandling.test.js` (19/19) + Live browser thu hồi `token_version` từ xa (`Open app` → `Sign in` trên `/`, `/classes` đá về `/login`) |
+| `QA-06` | P2 | Tạo `DatabaseExceptions.isDatabaseUnavailable()`, thu hẹp `GlobalExceptionHandler` & `JwtAuthFilter` chỉ trả `503` cho lỗi hạ tầng/tạm thời; lỗi lập trình SQL (`BadSqlGrammarException`, `InvalidDataAccessApiUsageException`, `IncorrectResultSizeDataAccessException`, `TransactionSystemException` không do kết nối) trả `500 INTERNAL_ERROR` | `DatabaseUnavailableIntegrationTest` (5/5 PASS) |
+| `QA-07` | P2 | Thêm `loadError` + `.class-error-banner` (`AssetImage` `ui-warning` + nút `Retry`) cho `DocumentsTab`, `QuizzesTab`, `AssignmentsTab`, `MembersTab`, `QuizResultView` — không hiển thị nhầm `EmptyState` khi gặp `503` | Live browser `1366×768` cả 5/5 màn gặp `503` + bấm `Retry` hồi phục dữ liệu thật |
+| `QA-08` | P2 | `quizSave.js` (`haveQuestionsChanged` + kiểm `quiz.isLocked` mới từ server) & `QuizzesTab.jsx`: sửa metadata không bắn `PUT /questions` thừa; có sửa câu hỏi khi Quiz vừa khóa báo rõ bằng tiếng Anh | `quizSave.test.js` (5/5 PASS) |
+| `QA-09` | P3 | `FileValidator.sanitizeOriginalFilename()` + `FileStorageService.store()` làm sạch basename/traversal/ký tự điều khiển; không bật magic bytes theo quyết định người dùng | `FileValidatorTest`, `FileStorageServiceTest`, `DocumentUploadIntegrationTest` + Live HTTP |
+| `QA-10` | P3 | Thêm `boolean hidden` vào `JoinClassResponse`, điền từ `user_hidden_class` trong `ClassService.joinClass`, `resolveJoinClassOutcome` ưu tiên `joinedClass.hidden` | `ClassJoinIntegrationTest`, `ClassVisibilityIntegrationTest`, `classVisibility.test.js` (10/10) + Live HTTP |
+| `QA-11` | P3 | `ClassDetailPage.jsx` bỏ qua `navigate` khi `tabId === activeTab`; `unsavedChangesRegistry.js` + `useUnsavedChangesGuard.js` (`push` + `replace`) + `AccountMenu.jsx` hỏi xác nhận trước khi `Sign out` / `Switch account` | `unsavedChangesRegistry.test.js` (3/3) + Live browser `1366×768` |
+| `QA-12` | P3 | `StatusBadge.jsx` thêm `Correct`/`Incorrect`, `QuizResultView.jsx:64` dùng `Correct`/`Incorrect`, `OverviewDocumentsPage.jsx` dùng `STRINGS.documents.menu.preview` | Live browser `1366×768` (Question 1 `Correct`, Question 2 `Incorrect`, `Preview` modal mở `.txt` sạch) |
+| `QA-13` | P3 | Đồng bộ `docs/api.md`, `docs/ui-index.md`, `docs/handover/demo-seed.md`, `README.md`, `frontend/README.md`, `docs/handover/final-report.md`, `CURRENT.md` và báo cáo này | Quét liên kết (`0` hỏng), quét secret (`0` rò rỉ), `git diff --check` exit `0` |
+
+### Kiểm chứng tổng hợp đợt `QA-01..13`
+
+- **Backend (PostgreSQL 16 UTF-8 cô lập + JDK 17, `ddl-auto=validate`):**
+  - `mvn -B -o clean verify` (thứ tự mặc định): **422/422 PASS** (`0` fail/error/skip, `HHH90003004 = 0`, `BUILD SUCCESS`).
+  - `mvn -B -o test -Dsurefire.runOrder=reversealphabetical`: **422/422 PASS** (`0` fail/error/skip, `HHH90003004 = 0`, `BUILD SUCCESS`).
+- **Frontend (`npm run test:all` + `npm run build` + bundle audit):**
+  - **185/185 PASS** ở cả 3 múi giờ (`Asia/Ho_Chi_Minh`, `TZ=UTC`, `TZ=America/Los_Angeles`).
+  - Production build sạch: `index-CZ8_WXaz.js` (551.33 kB), `index-IZELLnWR.css` (55.69 kB); `0` hit `demo123`, `loginAs`, `mockDb`, `cls-a`, `demo_teacher`, `/demo-states`, `0` chunk `DemoStatesPage-*.js`, `0` mã hex ngoài `tokens.css`.
+- **Trình duyệt Desktop thật (`1366×768`, production `dist` + JAR mới):** **5/5 kịch bản PASS** (`QA-03`, `QA-04`, `QA-05`, `QA-07`, `QA-11`, `QA-12`), `0` pageerror, `0` JS console error ngoài các mã `401`/`503` chủ đích, `0` lỗi log phía backend.
+- **Dọn dẹp:** Đã dừng toàn bộ daemon thử, xóa container `learnclass-qa-fix-pg` và `/tmp/learnclass-qa-fix`; cổng `15498`/`18198`/`15298` `CLOSED`; `learnclass-postgres`, `postgres-spring-boot` và `backend/uploads/` (`147` mục) nguyên vẹn.
+
+**Next action:** DỪNG CHỜ REVIEW CHỐT CUỐI `QA-01..13` TRƯỚC KHI COMMIT / MERGE VÀO `main`.

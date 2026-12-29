@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import AssetImage from './AssetImage.jsx'
 import { authService } from '../services/authService.js'
+import { confirmUnsavedLeave } from '../hooks/unsavedChangesRegistry.js'
 import { STRINGS } from '../constants/strings.js'
 
 function initials(name) {
@@ -107,13 +108,13 @@ export default function AccountMenu() {
           </button>
           <button type="button" className="account-menu-item" role="menuitem" tabIndex={-1}
             ref={(element) => { itemsRef.current[1] = element }} disabled={signingOut}
-            onClick={() => endSessionAndLogin('switch')}>
+            onClick={() => { setOpen(false); confirmUnsavedLeave(() => endSessionAndLogin('switch')) }}>
             <AssetImage slot="auth-field-user" width={18} height={18} alt="" />
             {pendingAction === 'switch' ? STRINGS.auth.switchingAccount : STRINGS.auth.switchAccountBtn}
           </button>
           <button type="button" className="account-menu-item" role="menuitem" tabIndex={-1}
             ref={(element) => { itemsRef.current[2] = element }} disabled={signingOut}
-            onClick={() => endSessionAndLogin('logout')}>
+            onClick={() => { setOpen(false); confirmUnsavedLeave(() => endSessionAndLogin('logout')) }}>
             <AssetImage slot="nav-logout" width={18} height={18} alt="" />
             {pendingAction === 'logout' ? 'Signing out…' : STRINGS.auth.signOutBtn}
           </button>

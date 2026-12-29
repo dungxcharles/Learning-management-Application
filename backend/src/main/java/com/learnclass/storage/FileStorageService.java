@@ -65,8 +65,11 @@ public class FileStorageService {
             try { Files.deleteIfExists(target); } catch (IOException ignored) {}
             throw FileStorageException.storageError("Ghi file lên đĩa thất bại", e);
         }
-        log.info("Stored file {} ({} bytes) as {}", file.getOriginalFilename(), file.getSize(), uuid);
-        return new StoredFile(uuid, file.getOriginalFilename(), file.getSize(), file.getContentType());
+        String safeOriginalName = FileValidator.sanitizeOriginalFilename(file.getOriginalFilename());
+        String normalizedMime = FileValidator.normalizeMime(file.getContentType());
+        log.info("Stored file {} ({} bytes) as {}", safeOriginalName, file.getSize(), uuid);
+        return new StoredFile(uuid, safeOriginalName, file.getSize(),
+                normalizedMime != null ? normalizedMime : file.getContentType());
     }
 
     /**

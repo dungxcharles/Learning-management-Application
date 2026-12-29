@@ -1,6 +1,7 @@
 package com.learnclass.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.learnclass.common.DatabaseExceptions;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import io.jsonwebtoken.Claims;
@@ -76,9 +77,14 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             } catch (JwtException | IllegalArgumentException e) {
                 // Token không hợp lệ → để SecurityContext trống; entry point trả 401 JSON (AU-04.03)
             } catch (DataAccessException | TransactionException | PersistenceException e) {
-                log.error("Database unavailable while authenticating a request", e);
-                SecurityConfig.writeError(response, objectMapper, 503, "SERVICE_UNAVAILABLE",
-                        "Dịch vụ tạm thời không khả dụng, vui lòng thử lại sau");
+                if (DatabaseExceptions.isDatabaseUnavailable(e)) {
+                    log.error("Database unavailable while authenticating a request", e);
+                    SecurityConfig.writeError(response, objectMapper, 503, "SERVICE_UNAVAILABLE",
+                            "Dịch vụ tạm thời không khả dụng, vui lòng thử lại sau");
+                    return;
+                }
+                log.error("Unexpected database error while authenticating a request", e);
+                SecurityConfig.writeError(response, objectMapper, 500, "INTERNAL_ERROR", "Lỗi hệ thống");
                 return;
             }
         }

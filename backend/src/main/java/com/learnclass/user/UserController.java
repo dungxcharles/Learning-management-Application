@@ -57,7 +57,12 @@ public class UserController {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
                     Map.of("displayName", "Tên hiển thị phải từ 2 đến 100 ký tự"));
         }
-        User user = userRepository.lockById(CurrentUser.id()).orElseThrow(CurrentUser::invalidSession);
+        User principal = CurrentUser.get();
+        User user = userRepository.lockById(principal.getId()).orElseThrow(CurrentUser::invalidSession);
+        // QA-01 / SUP-02: phiên bị thu hồi (logout / đổi mật khẩu) trong lúc chờ khóa → từ chối 401
+        if (!user.getTokenVersion().equals(principal.getTokenVersion())) {
+            throw CurrentUser.invalidSession();
+        }
         user.setDisplayName(trimmed);
         return ResponseEntity.ok(UserResponse.from(user));
     }

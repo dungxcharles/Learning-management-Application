@@ -534,4 +534,23 @@ class DocumentUploadIntegrationTest {
                 HttpMethod.DELETE, new HttpEntity<>(ownerHeaders), Map.class);
         assertEquals(HttpStatus.OK, deleteEmptyClass.getStatusCode());
     }
+
+    @Test
+    void uploadTxtWithCharsetParamAndSanitizedFilename_201_QA02_QA09() {
+        String teacher = registerAndLogin("teacher_qa02", Role.TEACHER);
+        Long classId = createClass(teacher, "QA02 Class");
+
+        byte[] content = "UTF-8 text notes".getBytes(StandardCharsets.UTF_8);
+        ResponseEntity<Map> res = upload(teacher, classId, "UTF8 Notes", null,
+                "../../../../etc/utf8_notes.txt", "text/plain; charset=utf-8", content);
+        assertEquals(HttpStatus.CREATED, res.getStatusCode(), String.valueOf(res.getBody()));
+        assertEquals("utf8_notes.txt", res.getBody().get("originalFileName"));
+        assertEquals("TXT", res.getBody().get("fileType"));
+        assertEquals("text/plain", res.getBody().get("contentType"));
+
+        Long docId = ((Number) res.getBody().get("id")).longValue();
+        Document saved = documentRepository.findById(docId).orElseThrow();
+        assertEquals("utf8_notes.txt", saved.getOriginalFileName());
+        assertEquals("text/plain", saved.getContentType());
+    }
 }

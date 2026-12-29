@@ -37,6 +37,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const { showToast } = useToast()
   const [documents, setDocuments] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   // Upload/Edit modal
   const [showModal, setShowModal] = useState(false)
@@ -61,12 +62,16 @@ export default function DocumentsTab({ classId, isTeacher }) {
     const requestId = listGuard.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await documentService.getDocuments(classId)
       if (!listGuard.current.isCurrent(requestId)) return
       setDocuments(data || [])
     } catch (err) {
       if (!listGuard.current.isCurrent(requestId)) return
-      showToast({ type: 'error', message: STRINGS.documents.errors.loadFailed })
+      const message = STRINGS.documents.errors.loadFailed
+      setDocuments([])
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
       if (listGuard.current.isCurrent(requestId)) setLoading(false)
     }
@@ -285,6 +290,16 @@ export default function DocumentsTab({ classId, isTeacher }) {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} />
+        </div>
+      ) : loadError ? (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadDocs}>
+            {STRINGS.classes.retryBtn}
+          </button>
         </div>
       ) : documents.length === 0 ? (
         <EmptyState message={STRINGS.documents.empty} slot="empty-documents" />

@@ -1,5 +1,7 @@
 package com.learnclass.storage;
 
+import org.springframework.http.InvalidMediaTypeException;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -12,7 +14,8 @@ import java.util.Set;
  *
  * Rules:
  *  - Max size: 10,485,760 bytes (10 MB). 0-byte file → reject.
- *  - Check BOTH extension and MIME type.
+ *  - Check BOTH extension and MIME type (stripping RFC-2045 parameters like "; charset=utf-8", QA-02).
+ *  - Sanitize originalFilename to basename without path traversal or control chars (QA-09).
  *  - DOC allows .pdf/.docx/.txt; AS allows .pdf/.docx only.
  */
 @Component
@@ -42,26 +45,64 @@ public class FileValidator {
                     "File vượt quá dung lượng tối đa 10 MB (10,485,760 bytes)");
         }
 
-        String original = file.getOriginalFilename();
-        String ext = extensionOf(original);
+        String sanitized = sanitizeOriginalFilename(file.getOriginalFilename());
+        String ext = extensionOf(sanitized);
         if (ext == null || !type.allows(ext)) {
             throw FileStorageException.badRequest(
                     "Định dạng ." + (ext == null ? "?" : ext) + " không được phép. Chỉ chấp nhận: "
                             + String.join(", ", type.extensions()));
         }
 
-        String mime = file.getContentType();
+        String rawMime = file.getContentType();
+        String normalizedMime = normalizeMime(rawMime);
         Set<String> acceptedMimes = MIME_BY_EXT.get(ext);
-        if (mime == null || !acceptedMimes.contains(mime.toLowerCase(Locale.ROOT))) {
+        if (normalizedMime == null || !acceptedMimes.contains(normalizedMime)) {
             throw FileStorageException.badRequest(
-                    "Kiểu MIME '" + mime + "' không khớp với phần mở rộng ." + ext);
+                    "Kiểu MIME '" + rawMime + "' không khớp với phần mở rộng ." + ext);
         }
     }
 
+    /**
+     * QA-02: Chuẩn hóa media type (bỏ tham số sau ';' như '; charset=utf-8') về dạng type/subtype chữ thường.
+     * Trả về null nếu header MIME rỗng hoặc sai cú pháp RFC 2045.
+     */
+    public static String normalizeMime(String rawMime) {
+        if (rawMime == null || rawMime.isBlank()) {
+            return null;
+        }
+        try {
+            MediaType parsed = MediaType.parseMediaType(rawMime);
+            return (parsed.getType() + "/" + parsed.getSubtype()).toLowerCase(Locale.ROOT);
+        } catch (InvalidMediaTypeException e) {
+            return null;
+        }
+    }
+
+    /**
+     * QA-09: Làm sạch tên file gốc từ client: bỏ ký tự điều khiển (\r, \n, NUL, < 0x20, 0x7F),
+     * chỉ giữ phần basename sau dấu '/' hoặc '\' cuối cùng và cắt khoảng trắng hai đầu.
+     */
+    public static String sanitizeOriginalFilename(String rawFilename) {
+        if (rawFilename == null) {
+            return null;
+        }
+        StringBuilder cleaned = new StringBuilder(rawFilename.length());
+        for (int i = 0; i < rawFilename.length(); i++) {
+            char ch = rawFilename.charAt(i);
+            if (ch >= 0x20 && ch != 0x7F) {
+                cleaned.append(ch);
+            }
+        }
+        String withoutCtrl = cleaned.toString();
+        int slash = Math.max(withoutCtrl.lastIndexOf('/'), withoutCtrl.lastIndexOf('\\'));
+        String base = slash >= 0 ? withoutCtrl.substring(slash + 1) : withoutCtrl;
+        return base.trim();
+    }
+
     private static String extensionOf(String filename) {
-        if (filename == null) return null;
+        if (filename == null || filename.isEmpty()) return null;
         int dot = filename.lastIndexOf('.');
-        if (dot < 0 || dot == filename.length() - 1) return null;
+        if (dot <= 0 || dot == filename.length() - 1) return null;
         return filename.substring(dot + 1).toLowerCase(Locale.ROOT);
     }
 }

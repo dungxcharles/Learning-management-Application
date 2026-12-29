@@ -509,6 +509,7 @@ export const STRINGS = {
       questionsLoadFailed: 'Quiz questions could not be loaded. Please try again.',
       saveFailed: 'Quiz could not be saved. Please try again.',
       questionsNotSaved: 'Quiz details were saved, but the questions were not. Your questions are still in this form.',
+      questionsLockedDuringSave: 'Quiz details were saved, but question changes could not be saved because a student has already started this quiz.',
       submitFailed: 'Quiz could not be submitted. Please try again.',
       timeExpired: 'Time has expired. Your quiz is being collected.',
       forbidden: 'You do not have permission to perform this action.',

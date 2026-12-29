@@ -108,9 +108,12 @@ export function resolveJoinClassOutcome(existingClasses, joinedClass) {
   if (!alreadyJoined) {
     return { alreadyJoined: false, wasHidden: false, navigateTo: null }
   }
+  const wasHidden = typeof joinedClass.hidden === 'boolean'
+    ? joinedClass.hidden
+    : Boolean(existing?.hidden)
   return {
     alreadyJoined: true,
-    wasHidden: Boolean(existing?.hidden),
+    wasHidden,
     navigateTo: `/classes/${encodeURIComponent(targetId)}/stream`,
   }
 }

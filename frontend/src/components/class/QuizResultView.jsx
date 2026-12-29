@@ -61,7 +61,7 @@ function QuestionBreakdownList({ questions, isTeacher = false }) {
               <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-muted)' }}>
                 Question {qIndex + 1}
               </span>
-              <StatusBadge status={isCorrect ? 'Completed' : 'Missing'} />
+              <StatusBadge status={isCorrect ? 'Correct' : 'Incorrect'} />
             </div>
 
             <h4 style={{ fontSize: '15px', fontWeight: 600, margin: '0 0 var(--space-3)' }}>
@@ -126,6 +126,8 @@ function QuestionBreakdownList({ questions, isTeacher = false }) {
 export default function QuizResultView({ quizId, attemptId = null, isTeacher, onBack }) {
   const { showToast } = useToast()
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
+  const [retryCount, setRetryCount] = useState(0)
   const [quizTitle, setQuizTitle] = useState('')
   const [studentResult, setStudentResult] = useState(null)
   const [teacherAttempts, setTeacherAttempts] = useState([])
@@ -149,6 +151,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
     const load = async () => {
       try {
         setLoading(true)
+        setLoadError('')
         setSelectedTeacherAttempt(null)
         setSelectedTeacherDetail(null)
         setDetailLoading(false)
@@ -160,7 +163,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
           ])
           if (!mounted) return
           setQuizTitle(quiz.title || '')
-          setTeacherAttempts(attempts)
+          setTeacherAttempts(attempts || [])
         } else {
           const res = await quizService.getQuizResults(quizId, attemptId)
           if (!mounted) return
@@ -169,8 +172,11 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
         }
       } catch (err) {
         if (!mounted) return
-        if (!isTeacher) setStudentResult(null)
-        showToast({ type: 'error', message: mapQuizResultError(err, 'Failed to load quiz results.') })
+        const message = mapQuizResultError(err, 'Failed to load quiz results.')
+        setLoadError(message)
+        if (isTeacher) setTeacherAttempts([])
+        else setStudentResult(null)
+        showToast({ type: 'error', message })
       } finally {
         if (mounted) setLoading(false)
       }
@@ -179,7 +185,7 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
     return () => {
       mounted = false
     }
-  }, [quizId, attemptId, isTeacher])
+  }, [quizId, attemptId, isTeacher, retryCount])
 
   const handleInspectTeacherAttempt = async (att) => {
     if (!att || att.status !== 'SUBMITTED') return
@@ -210,12 +216,35 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
     )
   }
 
+  if (loadError) {
+    return (
+      <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
+        <PageHeader title={quizTitle ? `Results: ${quizTitle}` : STRINGS.quizzes.resultsTitle} onBack={onBack} />
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={() => setRetryCount((n) => n + 1)}>
+            {STRINGS.classes.retryBtn}
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   if (!isTeacher && !studentResult) {
     return (
       <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
         <PageHeader title={quizTitle ? `Results: ${quizTitle}` : STRINGS.quizzes.resultsTitle} onBack={onBack} />
-        <div className="content-card" style={{ textAlign: 'center', padding: 'var(--space-8)', color: 'var(--color-text-muted)' }}>
-          Results could not be loaded.
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            Results could not be loaded.
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={() => setRetryCount((n) => n + 1)}>
+            {STRINGS.classes.retryBtn}
+          </button>
         </div>
       </div>
     )

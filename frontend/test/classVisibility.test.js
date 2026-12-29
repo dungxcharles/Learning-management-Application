@@ -336,3 +336,15 @@ test('SUP-09: resolveJoinClassOutcome trusts the server flag over a stale class 
     alreadyJoined: false, wasHidden: false, navigateTo: null,
   })
 })
+
+test('QA-10: resolveJoinClassOutcome prefers server hidden flag over empty or stale client class list', () => {
+  assert.deepEqual(resolveJoinClassOutcome([], { id: 10, alreadyJoined: true, hidden: true }), {
+    alreadyJoined: true, wasHidden: true, navigateTo: '/classes/10/stream',
+  })
+  assert.deepEqual(resolveJoinClassOutcome([{ id: 10, hidden: true }], { id: 10, alreadyJoined: true, hidden: false }), {
+    alreadyJoined: true, wasHidden: false, navigateTo: '/classes/10/stream',
+  })
+  assert.deepEqual(resolveJoinClassOutcome([{ id: 10, hidden: false }], { id: 10, alreadyJoined: true, hidden: true }), {
+    alreadyJoined: true, wasHidden: true, navigateTo: '/classes/10/stream',
+  })
+})

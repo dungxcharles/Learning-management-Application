@@ -191,7 +191,23 @@ test('GK-06: resolvePostLoginRedirect preserves query string on deep links and r
   assert.equal(resolvePostLoginRedirect(undefined), '/classes')
   assert.equal(resolvePostLoginRedirect(null), '/classes')
   assert.equal(resolvePostLoginRedirect({ pathname: '//evil.example/phish', search: '?a=1' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/\\evil.example/phish', search: '?a=1' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/\\', search: '' }), '/classes')
+  assert.equal(resolvePostLoginRedirect({ pathname: '/classes\\evil', search: '' }), '/classes')
   assert.equal(resolvePostLoginRedirect({ pathname: 'https://evil.example', search: '' }), '/classes')
+})
+
+test('QA-05: an expired session on welcome page "/" clears cache and notifies subscribers without navigating', async () => {
+  const values = setup((config) => rejectResponse(config, 401, 'UNAUTHORIZED'))
+  window.location = { href: '/', pathname: '/', search: '' }
+  const notified = new Promise((resolve) => {
+    const unsubscribe = authService.subscribe((user) => { unsubscribe(); resolve(user) })
+  })
+  await authService.initSession()
+  assert.equal(await notified, null)
+  assert.equal(values.has('jwt'), false)
+  assert.equal(values.has('learnclass_auth_user'), false)
+  assert.equal(window.location.href, '/')
 })
 
 test('SUP-23: a 503 keeps the JWT, cached user and quiz drafts, and does not navigate', async () => {

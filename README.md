@@ -126,14 +126,14 @@ Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — V
 ### Kiểm thử & Build tiêu chuẩn
 
 ```bash
-# Backend: toàn bộ 415 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
+# Backend: toàn bộ 422 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
 cd backend && mvn -B clean verify
 
-# Frontend: toàn bộ 178 unit tests (Node built-in runner) và đóng gói production build
+# Frontend: toàn bộ 185 unit tests (Node built-in runner) và đóng gói production build
 cd frontend && npm run test:all && npm run build
 ```
 
-**Mốc hiện tại (29/12/2026):** mã nguồn tại `9472e1c`, nhánh `fix/supervisor-audit-remediation` (tách từ `main` `25f555f`), gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, cải tiến tham gia lại lớp và đợt khắc phục audit `SUP-01..23`. Backend **415/415**, Frontend **178/178**. Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
+**Mốc hiện tại (29/12/2026):** nhánh `fix/supervisor-audit-remediation` (nền `69b4afa` + khắc phục kiểm định độc lập `QA-01..13`, tách từ `main` `25f555f`), gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, cải tiến tham gia lại lớp, khắc phục audit `SUP-01..23` và `QA-01..13`. Backend **422/422**, Frontend **185/185**. Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
 
 ## 📋 Danh mục bàn giao tuần 16 (`Spec.md §13.3`)
 

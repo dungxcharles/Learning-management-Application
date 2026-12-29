@@ -41,7 +41,7 @@ Mọi lỗi dùng body thống nhất ở trên và luôn là JSON, kể cả kh
 | `415` | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type` không được hỗ trợ |
 | `500` | `STORAGE_ERROR` | Ghi file lên đĩa thất bại (`SUP-12`) |
 | `500` | `INTERNAL_ERROR` | Lỗi chưa lường trước |
-| `503` | `SERVICE_UNAVAILABLE` | Database không phục vụ được, kể cả khi đang kiểm JWT (`SUP-23`); lỗi khóa hoặc deadlock chưa có handler riêng cũng vào đây. Client **không** được coi là hết phiên: giữ JWT và cho thử lại |
+| `503` | `SERVICE_UNAVAILABLE` | Database không phục vụ được, kể cả khi đang kiểm JWT (`SUP-23`, `QA-06`): chỉ áp dụng cho lỗi hạ tầng/tạm thời (`DataAccessResourceFailureException`, `TransientDataAccessException`, `CannotCreateTransactionException` hoặc `TransactionSystemException`/`JpaSystemException`/`PersistenceException` do lỗi kết nối/ngắt DB); lỗi lập trình SQL không tạm thời (`BadSqlGrammarException`, `InvalidDataAccessApiUsageException`, `IncorrectResultSizeDataAccessException`...) trả `500 INTERNAL_ERROR`. Client **không** được coi là hết phiên: giữ JWT và cho thử lại |
 
 #### Mã thành công của `DELETE`
 
@@ -92,7 +92,8 @@ Request `{ "joinCode": "ABC123" }`. Trả `200 OK` cho cả lần tham gia đầ
   "teacherId": 3,
   "createdAt": "2026-12-01T02:00:00Z",
   "joinedAt": "2026-12-29T09:15:30.123456Z",
-  "alreadyJoined": false
+  "alreadyJoined": false,
+  "hidden": false
 }
 ```
 
@@ -104,6 +105,7 @@ Request `{ "joinCode": "ABC123" }`. Trả `200 OK` cho cả lần tham gia đầ
 | `createdAt` | timestamp UTC | Thời điểm tạo lớp |
 | `joinedAt` | timestamp UTC | Giờ DB lúc tạo membership; gửi lặp trả đúng giá trị gốc |
 | `alreadyJoined` | boolean | `false`: request này vừa tạo membership. `true`: đã là thành viên từ trước (`SUP-09`) |
+| `hidden` | boolean | Trạng thái ẩn hiện tại của lớp đối với chính Student gọi API (`QA-10`); luôn `false` khi `alreadyJoined: false` |
 
 - `alreadyJoined: false`: dòng ẩn cũ trong `user_hidden_class` (nếu còn) bị xóa cùng transaction, nên lớp hiện ở Active; Teacher nhận thông báo `CLASS_MEMBER_JOINED`.
 - `alreadyJoined: true`: không ghi dữ liệu, không tạo thông báo, trạng thái Hidden giữ nguyên.
@@ -132,7 +134,7 @@ Request `{ "joinCode": "ABC123" }`. Trả `200 OK` cho cả lần tham gia đầ
 | :--- | :--- | :--- |
 | GET/POST | `/classes/{id}/quizzes` | list (teacher sees DRAFT, student only PUBLISHED); QZ-01 create DRAFT |
 | GET/PUT/DELETE | `/quizzes/{id}` | QZ-11 edit locks once ≥1 attempt (only title/description + deadline extension); delete 409 |
-| PUT | `/quizzes/{id}/questions` | QZ-02 bulk edit questions (4 options, exactly 1 correct); locked after first attempt |
+| GET/PUT | `/quizzes/{id}/questions` | QZ-02 owner reads/bulk-edits questions (4 options, exactly 1 correct); PUT locked after first attempt |
 | POST | `/quizzes/{id}/publish` | QZ-03 publish validation → 400 with fieldErrors |
 | POST | `/quizzes/{id}/attempts` | QZ-04 start/resume → exactly 1 attempt (UNIQUE + tx lock); returns effective_end_time + presentation_order |
 | PUT | `/attempts/{id}/answers/{questionId}` | QZ-06 autosave (optionId; 5s grace §5.2/§11 case 6) |
@@ -434,7 +436,7 @@ Giữ nguyên 100% quy tắc `STAB-10` (write-once `notification_state.activated
   - `GET /notifications`, `PATCH /notifications/{id}/read`, `GET /notifications/{id}/target` và `PATCH /notifications/read-all` hoạt động thống nhất cho cả Student và Teacher; không nhận `recipientId`/`readAt` từ client.
 - **Kết quả kiểm đối chiếu:** `0` sai lệch giữa hợp đồng tài liệu và runtime đã nghiệm thu (`378/378` Backend tests, `158/158` Frontend tests, `QA-01` & `QA-02` Đạt). Chi tiết lưu tại `evidence/test-logs/sprint-3-rel-01/contract-sync-audit.json`.
 
-### 5. Đối chiếu sau đợt khắc phục audit (`SUP-01..23` — 29/12/2026)
+### 5. Đối chiếu sau đợt khắc phục audit (`SUP-01..23` & `QA-01..13` — 29/12/2026)
 
-- **Thay đổi hợp đồng so với mốc 28/12:** thêm `alreadyJoined` cho `POST /classes/join`; `406`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE`; thiếu tham số hoặc part trả `400` thay vì `500`; request quá cỡ tới 100 MB nhận `413`; mật khẩu mới giới hạn 72 byte UTF-8. Không thêm hoặc bớt endpoint.
-- **Kiểm chứng:** **415/415** Backend, **178/178** Frontend. Số `378/378` và `158/158` ở trên là của mốc 28/12. Bằng chứng: [evidence/supervisor-audit-remediation.md](../evidence/supervisor-audit-remediation.md).
+- **Thay đổi hợp đồng so với mốc 28/12:** thêm `alreadyJoined` (`SUP-09`) và `hidden` (`QA-10`) cho `POST /classes/join`; `406`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE` (thu hẹp chỉ bắt lỗi hạ tầng/tạm thời của DB tại `QA-06`); thiếu tham số hoặc part trả `400` thay vì `500`; request quá cỡ tới 100 MB nhận `413`; chuẩn hóa tham số MIME như `text/plain; charset=utf-8` (`QA-02`) và làm sạch `originalFileName` (`QA-09`); mật khẩu mới giới hạn 72 byte UTF-8. Không thêm hoặc bớt endpoint (giữ nguyên **51 endpoint**).
+- **Kiểm chứng:** **422/422** Backend (cả 2 thứ tự Surefire mặc định & `reversealphabetical`), **185/185** Frontend (cả 3 múi giờ). Số `378/378` và `158/158` ở trên là của mốc 28/12. Bằng chứng: [evidence/supervisor-audit-remediation.md](../evidence/supervisor-audit-remediation.md).

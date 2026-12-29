@@ -32,6 +32,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const { showToast } = useToast()
   const [quizzes, setQuizzes] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   // Sub-views: 'list' | 'take' | 'result' | 'editor'
   const [activeView, setActiveView] = useState('list')
@@ -57,6 +58,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const mountedRef = useRef(true)
+  const initialQuestionsRef = useRef([])
   const editLoadGuardRef = useRef(null)
   if (!editLoadGuardRef.current) {
     editLoadGuardRef.current = createRequestGuard()
@@ -85,15 +87,16 @@ export default function QuizzesTab({ classId, isTeacher }) {
     const requestId = listGuardRef.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await quizService.getQuizzes(classId)
       if (!listGuardRef.current.isCurrent(requestId)) return
-      setQuizzes(data)
+      setQuizzes(data || [])
     } catch (err) {
       if (!listGuardRef.current.isCurrent(requestId)) return
-      showToast({
-        type: 'error',
-        message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.loadFailed,
-      })
+      const message = err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.loadFailed
+      setQuizzes([])
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
       if (listGuardRef.current.isCurrent(requestId)) setLoading(false)
     }
@@ -115,6 +118,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setShuffleQuestions(false)
     setShuffleOptions(false)
     setQuestions([])
+    initialQuestionsRef.current = []
     setQuestionErrors({})
     setQuestionsLoading(false)
     setEditorError('')
@@ -130,6 +134,10 @@ export default function QuizzesTab({ classId, isTeacher }) {
     setShuffleQuestions(Boolean(quiz.shuffleQuestions))
     setShuffleOptions(Boolean(quiz.shuffleOptions))
     setQuestions(loadedQuestions)
+    initialQuestionsRef.current = (loadedQuestions || []).map((q) => ({
+      ...q,
+      options: Array.isArray(q.options) ? [...q.options] : ['', '', '', ''],
+    }))
   }
 
   const openEditEditor = async (quiz, conflictMessage = '') => {
@@ -343,15 +351,24 @@ export default function QuizzesTab({ classId, isTeacher }) {
         questions,
       }
 
-      const { quiz, questionsError } = await saveQuizWithQuestions({
-        editingQuiz, classId, payload, questions, service: quizService,
+      const { quiz, questionsError, lockedDuringSave } = await saveQuizWithQuestions({
+        editingQuiz,
+        classId,
+        payload,
+        questions,
+        initialQuestions: initialQuestionsRef.current,
+        service: quizService,
       })
       if (editorStillOpen()) setEditingQuiz(quiz)
       if (questionsError) {
-        const reason = mapSaveError(questionsError)
-        const message = reason === STRINGS.quizzes.errors.saveFailed
-          ? STRINGS.quizzes.errors.questionsNotSaved
-          : `${STRINGS.quizzes.errors.questionsNotSaved} ${reason}`
+        const message = lockedDuringSave
+          ? STRINGS.quizzes.errors.questionsLockedDuringSave
+          : (() => {
+              const reason = mapSaveError(questionsError)
+              return reason === STRINGS.quizzes.errors.saveFailed
+                ? STRINGS.quizzes.errors.questionsNotSaved
+                : `${STRINGS.quizzes.errors.questionsNotSaved} ${reason}`
+            })()
         if (editorStillOpen()) setEditorError(message)
         else showToast({ type: 'error', message })
         loadQuizzes()
@@ -757,6 +774,16 @@ export default function QuizzesTab({ classId, isTeacher }) {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} />
+        </div>
+      ) : loadError ? (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadQuizzes}>
+            {STRINGS.classes.retryBtn}
+          </button>
         </div>
       ) : quizzes.length === 0 ? (
         <EmptyState

@@ -53,11 +53,14 @@ export default function ProfilePage() {
 
   useEffect(() => {
     setDisplayName(currentUser?.displayName || '')
+  }, [currentUser?.id, currentUser?.displayName])
+
+  useEffect(() => {
     setNameError('')
     setNameSuccess('')
     setPassErrors({})
     setPassSuccess('')
-  }, [currentUser?.id, currentUser?.displayName])
+  }, [currentUser?.id])
 
   const handleUpdateProfile = async (e) => {
     e.preventDefault()

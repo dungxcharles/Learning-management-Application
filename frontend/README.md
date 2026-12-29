@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 178 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ 185 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)
@@ -36,9 +36,9 @@ Các lệnh test tách theo nhóm chức năng hiện có trong `frontend/packag
 - `npm run test:notifications` — kiểm 7 loại thông báo Student/Teacher, deep-link và `Mark all as read` (`STAB-11`, `PB-05`)
 - `npm run test:polish` — kiểm nhóm polish (`PB-02`)
 
-`breadcrumbTrail.test.js`, `formatCount.test.js`, `passwordRules.test.js` và `quizSave.test.js` không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`.
+`breadcrumbTrail.test.js`, `formatCount.test.js`, `passwordRules.test.js`, `quizSave.test.js` và `unsavedChangesRegistry.test.js` không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`.
 
-Bản build gần nhất (29/12/2026, mã nguồn `9472e1c`): `index-CxIrvg2e.js` (547.00 kB) và `index-IZELLnWR.css` (55.69 kB). `npm run test:all` đạt **178/178**. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
+Bản build gần nhất (29/12/2026, nhánh `fix/supervisor-audit-remediation` sau `QA-01..13`): `index-CZ8_WXaz.js` (551.33 kB) và `index-IZELLnWR.css` (55.69 kB). `npm run test:all` đạt **185/185** trên cả 3 múi giờ. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
 
 ---
 

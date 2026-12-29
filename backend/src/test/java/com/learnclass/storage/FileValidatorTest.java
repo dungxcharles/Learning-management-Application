@@ -65,4 +65,33 @@ class FileValidatorTest {
         MockMultipartFile f = file("fake.pdf", "image/png", 100);
         assertThrows(FileStorageException.class, () -> validator.validate(f, AllowedType.DOC));
     }
+
+    @Test
+    void txtWithCharsetParameterIsAccepted_QA02() {
+        MockMultipartFile utf8 = file("notes.txt", "text/plain; charset=utf-8", 32);
+        MockMultipartFile upper = file("notes.txt", "TEXT/PLAIN; charset=UTF-8", 32);
+        assertDoesNotThrow(() -> validator.validate(utf8, AllowedType.DOC));
+        assertDoesNotThrow(() -> validator.validate(upper, AllowedType.DOC));
+    }
+
+    @Test
+    void malformedMimeHeaderIsRejected400_QA02() {
+        MockMultipartFile broken = file("notes.txt", "not a valid mime;;;", 32);
+        FileStorageException ex = assertThrows(FileStorageException.class,
+                () -> validator.validate(broken, AllowedType.DOC));
+        assertEquals(400, ex.status());
+    }
+
+    @Test
+    void sanitizeOriginalFilenameStripsPathAndControlChars_QA09() {
+        assertEquals("passwd.pdf", FileValidator.sanitizeOriginalFilename("../../../../etc/passwd.pdf"));
+        assertEquals("report.docx", FileValidator.sanitizeOriginalFilename("C:\\fakepath\\dir\\report.docx"));
+        assertEquals("cleanname.txt", FileValidator.sanitizeOriginalFilename("  ../bad\r\n/clean\r\nname.txt  "));
+        assertNull(FileValidator.sanitizeOriginalFilename(null));
+
+        MockMultipartFile dotOnly = file("../../.pdf", "application/pdf", 16);
+        FileStorageException ex = assertThrows(FileStorageException.class,
+                () -> validator.validate(dotOnly, AllowedType.DOC));
+        assertEquals(400, ex.status());
+    }
 }

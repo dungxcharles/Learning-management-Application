@@ -1,14 +1,18 @@
 package com.learnclass.common;
 
+import jakarta.persistence.PersistenceException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.dao.DataAccessException;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.TransientDataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
-import org.springframework.transaction.TransactionException;
+import org.springframework.orm.jpa.JpaSystemException;
+import org.springframework.transaction.CannotCreateTransactionException;
+import org.springframework.transaction.TransactionSystemException;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -144,9 +148,30 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of(400, "BAD_REQUEST", "JSON không hợp lệ"));
     }
 
-    /** SUP-23: DB không phục vụ được → 503. Vi phạm ràng buộc dữ liệu vẫn đi vào handler riêng ở trên. */
-    @ExceptionHandler({DataAccessException.class, TransactionException.class})
+    /**
+     * SUP-23 / QA-06: Chỉ lỗi hạ tầng hoặc tạm thời của DB mới trả 503.
+     * Lỗi lập trình/SQL không tạm thời (BadSqlGrammarException, InvalidDataAccessApiUsageException, ...)
+     * rơi về handler 500 bên dưới.
+     */
+    @ExceptionHandler({
+            DataAccessResourceFailureException.class,
+            TransientDataAccessException.class,
+            CannotCreateTransactionException.class
+    })
     public ResponseEntity<ApiError> handleDatabaseUnavailable(Exception ex) {
+        return databaseUnavailable(ex);
+    }
+
+    /** TransactionSystemException / JpaSystemException / PersistenceException chỉ trả 503 khi nguyên nhân gốc là kết nối/tạm thời. */
+    @ExceptionHandler({TransactionSystemException.class, JpaSystemException.class, PersistenceException.class})
+    public ResponseEntity<ApiError> handleTransactionOrPersistenceFailure(Exception ex) {
+        if (DatabaseExceptions.isDatabaseUnavailable(ex)) {
+            return databaseUnavailable(ex);
+        }
+        return handleAll(ex);
+    }
+
+    private ResponseEntity<ApiError> databaseUnavailable(Exception ex) {
         log.error("Database unavailable", ex);
         return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
                 .contentType(MediaType.APPLICATION_JSON)

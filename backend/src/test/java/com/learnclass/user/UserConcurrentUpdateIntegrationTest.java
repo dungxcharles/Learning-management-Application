@@ -75,11 +75,17 @@ class UserConcurrentUpdateIntegrationTest {
     void profileUpdateRacingLogout_neverRevivesTheOldToken(boolean profileFirst) throws Exception {
         List<ResponseEntity<Map>> res = race(profileFirst, this::updateProfile, this::logout);
 
-        assertEquals(200, res.get(0).getStatusCode().value());
         assertEquals(200, res.get(1).getStatusCode().value());
-        assertEquals("New Name", column("display_name"));
         assertEquals(2, column("token_version"));
         assertEquals(401, me(oldToken));
+        if (profileFirst) {
+            assertEquals(200, res.get(0).getStatusCode().value());
+            assertEquals("New Name", column("display_name"));
+        } else {
+            // QA-01: logout giành khóa trước → PUT /users/me của phiên cũ phải bị từ chối 401 và không đổi tên
+            assertEquals(401, res.get(0).getStatusCode().value());
+            assertEquals("Old Name", column("display_name"));
+        }
     }
 
     @ParameterizedTest(name = "profile update queued first = {0}")
@@ -87,33 +93,45 @@ class UserConcurrentUpdateIntegrationTest {
     void profileUpdateRacingPasswordChange_neverRevivesOldPasswordOrToken(boolean profileFirst) throws Exception {
         List<ResponseEntity<Map>> res = race(profileFirst, this::updateProfile, this::changePassword);
 
-        assertEquals(200, res.get(0).getStatusCode().value());
         assertEquals(200, res.get(1).getStatusCode().value());
-        assertEquals("New Name", column("display_name"));
         assertEquals(2, column("token_version"));
         assertEquals(401, me(oldToken));
         assertEquals(200, me((String) res.get(1).getBody().get("accessToken")), "JWT mới phải mang tokenVersion mới");
         assertEquals(401, login(OLD_PASSWORD));
         assertEquals(200, login(NEW_PASSWORD));
+        if (profileFirst) {
+            assertEquals(200, res.get(0).getStatusCode().value());
+            assertEquals("New Name", column("display_name"));
+        } else {
+            // QA-01: changePassword giành khóa trước → PUT /users/me của phiên cũ bị từ chối 401
+            assertEquals(401, res.get(0).getStatusCode().value());
+            assertEquals("Old Name", column("display_name"));
+        }
     }
 
     @ParameterizedTest(name = "logout queued first = {0}")
     @ValueSource(booleans = {true, false})
-    void logoutRacingPasswordChange_leavesNoUsableToken(boolean logoutFirst) throws Exception {
+    void logoutRacingPasswordChange_staleSessionCannotMutateAfterRevocation(boolean logoutFirst) throws Exception {
         List<ResponseEntity<Map>> res = race(logoutFirst, this::logout, this::changePassword);
 
-        assertEquals(200, res.get(0).getStatusCode().value());
+        ResponseEntity<Map> logoutRes = res.get(0);
+        ResponseEntity<Map> changeRes = res.get(1);
         assertEquals(401, me(oldToken));
-        ResponseEntity<Map> change = res.get(1);
-        if (change.getStatusCode().value() == 200) {
-            // Đổi mật khẩu xong rồi mới logout: JWT vừa cấp cũng bị thu hồi.
-            assertEquals(401, me((String) change.getBody().get("accessToken")));
-            assertEquals(200, login(NEW_PASSWORD));
-        } else {
-            // Logout xong trước: phiên đã bị thu hồi thì không được đổi mật khẩu hay nhận JWT mới.
-            assertEquals(401, change.getStatusCode().value());
+        assertEquals(2, column("token_version"), "Không được bump token_version quá 1 lần bởi phiên cũ");
+        if (logoutFirst) {
+            // Logout giành khóa trước: phiên v1 bị thu hồi → changePassword nhận 401, mật khẩu giữ nguyên.
+            assertEquals(200, logoutRes.getStatusCode().value());
+            assertEquals(401, changeRes.getStatusCode().value());
             assertEquals(401, login(NEW_PASSWORD));
             assertEquals(200, login(OLD_PASSWORD));
+        } else {
+            // QA-01: changePassword giành khóa trước (v1 -> v2) → logout cũ (v1) nhận 401, JWT v2 vẫn dùng được.
+            assertEquals(200, changeRes.getStatusCode().value());
+            assertEquals(401, logoutRes.getStatusCode().value());
+            assertEquals(200, me((String) changeRes.getBody().get("accessToken")),
+                    "Logout cũ (v1) không được thu hồi JWT v2 mới cấp từ changePassword");
+            assertEquals(200, login(NEW_PASSWORD));
+            assertEquals(401, login(OLD_PASSWORD));
         }
     }
 

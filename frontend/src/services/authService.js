@@ -20,7 +20,7 @@ function cacheUser(user) {
  */
 export function resolvePostLoginRedirect(fromLocation) {
   const pathname = typeof fromLocation?.pathname === 'string' ? fromLocation.pathname : ''
-  if (!pathname || !pathname.startsWith('/') || pathname.startsWith('//')) {
+  if (!pathname || !pathname.startsWith('/') || /^\/[/\\]/.test(pathname) || pathname.includes('\\')) {
     return '/classes'
   }
   const search = typeof fromLocation?.search === 'string' && fromLocation.search.startsWith('?')

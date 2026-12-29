@@ -18,8 +18,14 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.dao.DataAccessResourceFailureException;
+import org.springframework.dao.IncorrectResultSizeDataAccessException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.dao.QueryTimeoutException;
+import org.springframework.jdbc.BadSqlGrammarException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.orm.jpa.JpaSystemException;
 import org.springframework.transaction.CannotCreateTransactionException;
+import org.springframework.transaction.TransactionSystemException;
 
 import javax.sql.DataSource;
 import java.net.URI;
@@ -27,6 +33,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.SQLTransientConnectionException;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
@@ -109,6 +117,35 @@ class DatabaseUnavailableIntegrationTest {
         doThrow(new CannotCreateTransactionException("connection lost"))
                 .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
         assertApiError(get("/classes", token), 503, "SERVICE_UNAVAILABLE");
+        doThrow(new QueryTimeoutException("query timed out"))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 503, "SERVICE_UNAVAILABLE");
+        doThrow(new TransactionSystemException("tx commit failed", new SQLTransientConnectionException("pool closed")))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 503, "SERVICE_UNAVAILABLE");
+        doThrow(new JpaSystemException(new RuntimeException("conn terminated",
+                new SQLException("FATAL: terminating connection", "08006"))))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 503, "SERVICE_UNAVAILABLE");
+    }
+
+    @Test
+    void nonTransientProgrammingDataErrors_return500Not503_QA06() throws Exception {
+        doThrow(new BadSqlGrammarException("query", "SELECT broken", new SQLException("syntax error", "42601")))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 500, "INTERNAL_ERROR");
+
+        doThrow(new InvalidDataAccessApiUsageException("invalid query parameter"))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 500, "INTERNAL_ERROR");
+
+        doThrow(new IncorrectResultSizeDataAccessException(1, 2))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 500, "INTERNAL_ERROR");
+
+        doThrow(new TransactionSystemException("non-connection rollback", new IllegalStateException("bug")))
+                .when(classRepository).findByTeacherIdOrderByCreatedAtDesc(any());
+        assertApiError(get("/classes", token), 500, "INTERNAL_ERROR");
     }
 
     private HttpRequest.Builder request(String path) {

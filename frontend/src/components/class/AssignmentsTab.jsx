@@ -44,6 +44,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const { showToast } = useToast()
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
   const editorRequests = useRef(createRequestGuard())
   const listRequests = useRef(createRequestGuard())
   const savePublishCoordinator = useRef(createSaveAndPublishCoordinator())
@@ -128,12 +129,16 @@ export default function AssignmentsTab({ classId, isTeacher }) {
     const requestId = listRequests.current.next()
     try {
       setLoading(true)
+      setLoadError('')
       const data = await assignmentService.listAssignments(classId)
       if (!listRequests.current.isCurrent(requestId)) return
-      setAssignments(data)
+      setAssignments(data || [])
     } catch (err) {
       if (!listRequests.current.isCurrent(requestId)) return
-      showToast({ type: 'error', message: STRINGS.assignments.loadFailed })
+      const message = STRINGS.assignments.loadFailed
+      setAssignments([])
+      setLoadError(message)
+      showToast({ type: 'error', message })
     } finally {
       if (listRequests.current.isCurrent(requestId)) setLoading(false)
     }
@@ -791,6 +796,16 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       {loading ? (
         <div style={{ textAlign: 'center', padding: '60px 0' }}>
           <Loading label={STRINGS.common.loading} />
+        </div>
+      ) : loadError ? (
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadAssignments}>
+            {STRINGS.classes.retryBtn}
+          </button>
         </div>
       ) : assignments.length === 0 ? (
         <EmptyState

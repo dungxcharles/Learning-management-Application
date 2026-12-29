@@ -115,9 +115,14 @@ public class AuthService {
      */
     @Transactional
     public void logout() {
-        userRepository.lockById(CurrentUser.id())
-                .orElseThrow(CurrentUser::invalidSession)
-                .bumpTokenVersion();
+        User principal = CurrentUser.get();
+        User user = userRepository.lockById(principal.getId())
+                .orElseThrow(CurrentUser::invalidSession);
+        // QA-01 / SUP-02: phiên đã bị thu hồi trước đó (vd. đổi mật khẩu) không được bump thêm lần nữa
+        if (!user.getTokenVersion().equals(principal.getTokenVersion())) {
+            throw CurrentUser.invalidSession();
+        }
+        user.bumpTokenVersion();
     }
 
     private Map<String, String> validate(RegisterRequest req) {
