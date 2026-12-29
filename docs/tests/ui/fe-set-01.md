@@ -10,3 +10,4 @@
 | `TC-FE-SET-01-02` | Xóa file ảnh bất kỳ trong `public/assets` hoặc chưa có file | Mở trang có `AssetImage` | Hiện khung nét đứt đúng kích thước, không vỡ layout, không lỗi console chặn render. |
 | `TC-FE-SET-01-03` | Chưa đăng nhập | Mở trực tiếp `/classes`, rồi `/khong-co` | Về `/login` rồi `/404`. |
 | `TC-FE-SET-01-04` | Bật `prefers-reduced-motion: reduce` trong DevTools | Gọi hook `usePrefersReducedMotion` ở một trang thử | Trả `true`; thả về thì trả `false`. |
+| `TC-FE-SET-01-05` | Từng modal ở ui-spec §4.6 | Mở, gõ 20 ký tự, `Tab` và `Shift+Tab` hết vòng, Escape, mở lại lần hai; giữ hộp thoại thay bài nộp mở hơn 6 giây | Focus không rời ô đang gõ, không ra ngoài modal, không nhảy khi polling, trả về nút đã mở. |

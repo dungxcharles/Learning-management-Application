@@ -52,7 +52,7 @@
 
 ## Đợt 1 — Backend (2026-12-29T20:37+07:00)
 
-Nhánh `fix/kt-remediation`, nền `c180cd0`, chưa commit. Log và ảnh: [dot-1](test-logs/kt-remediation/dot-1/).
+Nhánh `fix/kt-remediation`, nền `c180cd0`, đã commit tại `5bce99e`. Log và ảnh: [dot-1](test-logs/kt-remediation/dot-1/).
 
 | KT | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
 |---|---|---|---|---|
@@ -76,3 +76,34 @@ Nhánh `fix/kt-remediation`, nền `c180cd0`, chưa commit. Log và ảnh: [dot-
 - `AllowedType` không gây lỗi quan sát được trong locale `tr`/`az`/`lt` vì `pdf`, `docx`, `txt` không có chữ `i`; sửa để thống nhất.
 - **PM-01 (mới, chưa sửa):** trong trình soạn Quiz, nhập hạn có năm 5 chữ số rồi bấm "Save & Publish" thì không có phản hồi, console báo `RangeError: Invalid time value` (`quizEditPolicy.js`, `resolveQuizDeadline`). "Save as Draft" chỉ báo lỗi chung. Lỗi có từ trước đợt này.
 
+## Đợt 2 — Frontend hành vi (2026-12-29T21:11+07:00)
+
+Nhánh `fix/kt-remediation`, nền `5bce99e`, chưa commit. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [dot-2](test-logs/kt-remediation/dot-2/).
+
+| KT | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| KT-013 | Mỗi modal tự dựng nền và phím; `ConfirmModal` chạy lại effect focus khi `onCancel` đổi; ô soạn Quiz chỉ có placeholder | Khung chung `Modal.jsx`, hàm thuần `modalBehavior.js`; callback giữ bằng ref; nhãn riêng và liên kết lỗi trong `QuizzesTab` | Tab ra ngoài 7–11/12 lần → 0; hộp thoại thay bài sau 7,2 giây: focus nhảy về Cancel → giữ nguyên; 18 ô: 6 tên → 18 tên | Đạt |
+| KT-003 | Modal đóng được khi đang gửi; sau khi chờ vẫn cập nhật hoặc điều hướng dù đã rời; mất phản hồi bị coi như thất bại chắc chắn | `busy` trong `Modal`; `useScreenGuard`; `classifyDocumentSaveError` | Lỗi `500` mất cùng form → hiện trong modal, giữ form; Back khi gửi: không thông báo → toast; mất phản hồi: báo có thể đã lưu và tải lại danh sách | Đạt |
+| KT-011 | Giá trị form chỉ nạp khi tải lớp | Nạp từ lớp hiện tại mỗi lần mở; lỗi lưu hiện trong modal | Mở lại thấy bản nháp đã hủy → thấy giá trị đã lưu | Đạt |
+| KT-010 | Báo thành công mà không chờ `writeText` | `utils/clipboard.js` dùng ở hai trang | Bị từ chối vẫn báo "copied", có unhandled rejection → báo lỗi, console sạch | Đạt |
+| KT-012 | `catch` luôn xóa số liệu | `resolveProgressFailure` và cảnh báo `role="status"` | Một lần `503` làm trắng → giữ thẻ và bảng, cảnh báo tự mất | Đạt |
+| KT-004 | Chỉ `tr` có `onClick` | Cột nút `View`, chặn nổi bọt, nhớ nút vừa dùng | Bàn phím không mở được → Enter/Space mở, mỗi lần 1 request | Đạt |
+| PM-01 | `toISOString()` trên ngày không hợp lệ; ngày gõ dở có `value` rỗng | `readQuizDeadline` dùng `validity.badInput` | `RangeError` không thông báo, ngày gõ dở lưu hạn thành `NULL` → báo lỗi, 0 request, DB giữ hạn | Đạt |
+
+**Kiểm chứng**
+
+- Kịch bản tái hiện chạy trên bản cũ rồi bản mới, Chromium 1366×768, backend thật và PostgreSQL 16 riêng, proxy chèn lỗi: [trước](test-logs/kt-remediation/dot-2/tai-hien-truoc.log), [sau](test-logs/kt-remediation/dot-2/tai-hien-sau.log). Bản mới, gồm cả hồi quy giao diện: **239/239** phép kiểm đạt, console trống.
+- Bản dev (React StrictMode) chạy lại phần modal, sửa lớp và upload: đạt; console chỉ có cảnh báo "Future Flag" sẵn có của React Router.
+- `npm run test:all`: **202/202** ở `UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles` (188 cũ + 14 mới); `npm run build` đạt ([log](test-logs/kt-remediation/dot-2/frontend-test-build.log)).
+- Test mới của `PM-01` và phân loại lỗi upload chạy với logic cũ: 5 test thất bại đúng lỗi ([log](test-logs/kt-remediation/dot-2/test-moi-tren-logic-cu.log)). Hai hàm chưa có ở bản cũ được nối tạm vào logic cũ để so sánh. Hàm mới tách ra (`modalBehavior`, `copyText`, `resolveProgressFailure`) không có bản cũ, nên lỗi được chứng minh bằng kịch bản trình duyệt.
+- Không đổi kỳ vọng của test cũ nào. Không có file backend trong diff nên không chạy lại `mvn verify`.
+- Chỉ kiểm bằng trình duyệt, không có test tự động trong repo: gắn focus/phím của `Modal.jsx`, `useScreenGuard`, toast khi rời màn hình, nhãn trong trình soạn Quiz, nút `View` của KT-004, nạp lại form của KT-011.
+
+**Giới hạn và phát hiện mới (chưa sửa)**
+
+- Phím bấm trong iframe PDF không tới trang, nên Escape không đóng được khi focus ở trong iframe. Trình xem PDF của Chromium tự lấy focus lúc tải xong; trong 2 giây đầu focus được trả về nút đóng.
+- **PM-02:** đang nộp Quiz mà rời trang, nếu nộp lỗi thì không có thông báo (`QuizTakeView`). Bản nháp vẫn còn trên máy.
+- **PM-03:** Edit Class, tên chỉ có khoảng trắng: bấm Save không có phản hồi.
+- **PM-04:** tạo lớp mất phản hồi mạng chỉ báo thất bại, dù server có thể đã tạo lớp.
+- **PM-05:** toast góc dưới phải che nút `Save & Publish` trong vài giây sau khi lưu nháp rồi mở sửa ngay.
+- Khi kết nối keep-alive bị cắt trước header phản hồi, Chromium tự gửi lại POST và có thể tạo hai tài liệu. Ứng dụng không điều khiển được việc này nếu không đổi API.

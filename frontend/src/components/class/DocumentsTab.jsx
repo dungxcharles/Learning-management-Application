@@ -9,14 +9,17 @@ import EmptyState from '../EmptyState.jsx'
 import Loading from '../Loading.jsx'
 import FieldError from '../FieldError.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
+import Modal from '../Modal.jsx'
 import FileChip from '../FileChip.jsx'
 import { resolveDocumentTitleOnFileSelect, resolveFileSelection } from '../documentFileSelection.js'
 import {
+  classifyDocumentSaveError,
   runSequentialDocumentBatchUpload,
   validateBatchDocumentFiles,
 } from '../documentPreviewAndBatch.js'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { useScreenGuard } from '../../hooks/useScreenGuard.js'
 import { createRequestGuard } from './quizResultAdapter.js'
 
 function formatFileSize(bytes) {
@@ -57,8 +60,9 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const [deleteLoading, setDeleteLoading] = useState(false)
 
   const listGuard = useRef(createRequestGuard())
+  const watchScreen = useScreenGuard(`${classId}:${documentId}`)
 
-  const loadDocs = async () => {
+  const loadDocs = async ({ quiet = false } = {}) => {
     const requestId = listGuard.current.next()
     try {
       setLoading(true)
@@ -71,13 +75,17 @@ export default function DocumentsTab({ classId, isTeacher }) {
       const message = STRINGS.documents.errors.loadFailed
       setDocuments([])
       setLoadError(message)
-      showToast({ type: 'error', message })
+      if (!quiet) showToast({ type: 'error', message })
     } finally {
       if (listGuard.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
+    setShowModal(false)
+    setSubmitting(false)
+    setDeleteTarget(null)
+    setDeleteLoading(false)
     if (documentId === null) loadDocs()
     return () => listGuard.current.invalidate()
   }, [classId, documentId])
@@ -159,6 +167,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const handleFormSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    const isHere = watchScreen()
 
     if (isBatchMode) {
       setSubmitting(true)
@@ -172,7 +181,10 @@ export default function DocumentsTab({ classId, isTeacher }) {
           errorMessages: STRINGS.documents.errors,
           uploadOne: (payload) => documentService.uploadDocument(classId, payload),
         })
-        if (report.succeeded.length > 0) {
+        const unconfirmed = report.failed.some((item) => item.errorCode === 'uploadUnconfirmed')
+        if (isHere() && unconfirmed) {
+          loadDocs({ quiet: true })
+        } else if (isHere() && report.succeeded.length > 0) {
           const createdDocs = report.succeeded.map((item) => item.document).filter(Boolean)
           setDocuments((current) => {
             const createdIds = new Set(createdDocs.map((d) => d.id))
@@ -184,16 +196,16 @@ export default function DocumentsTab({ classId, isTeacher }) {
             type: 'success',
             message: `Uploaded ${report.succeeded.length} documents successfully.`,
           })
-          setShowModal(false)
+          if (isHere()) setShowModal(false)
         } else {
-          setBatchReport(report)
+          if (isHere()) setBatchReport(report)
           showToast({
             type: report.succeeded.length > 0 ? 'info' : 'error',
             message: `${report.succeeded.length} of ${report.total} documents uploaded; ${report.failed.length} failed.`,
           })
         }
       } finally {
-        setSubmitting(false)
+        if (isHere()) setSubmitting(false)
       }
       return
     }
@@ -228,38 +240,43 @@ export default function DocumentsTab({ classId, isTeacher }) {
           description: description?.trim() || '',
           file: selectedFile,
         })
-        setDocuments((current) => [created, ...current.filter((doc) => doc.id !== created.id)])
+        if (isHere()) setDocuments((current) => [created, ...current.filter((doc) => doc.id !== created.id)])
         showToast({ type: 'success', message: 'Document uploaded successfully.' })
       }
+      if (!isHere()) return
       setShowModal(false)
       if (editingDoc) loadDocs()
     } catch (err) {
-      const field = Object.keys(err.fieldErrors || {})[0]
-      const fieldMessage = field === 'title'
-        ? STRINGS.documents.errors.titleInvalid
-        : field === 'description'
-          ? STRINGS.documents.errors.descriptionTooLong
-          : field === 'file'
-            ? (err.status === 413 ? STRINGS.documents.errors.fileSizeExceeded : STRINGS.documents.errors.fileTypeInvalid)
-            : null
-      setError(fieldMessage || STRINGS.documents.errors.uploadFailed)
+      const reason = classifyDocumentSaveError(err)
+      // Saving the same edit twice is harmless, so only a new upload needs the "may already be saved" warning.
+      const unconfirmed = reason === 'uploadUnconfirmed' && !editingDoc
+      const message = (reason === 'uploadUnconfirmed' && !unconfirmed ? null : STRINGS.documents.errors[reason])
+        ?? STRINGS.documents.errors.uploadFailed
+      if (!isHere()) {
+        showToast({ type: 'error', message })
+        return
+      }
+      setError(message)
+      if (unconfirmed) loadDocs({ quiet: true })
     } finally {
-      setSubmitting(false)
+      if (isHere()) setSubmitting(false)
     }
   }
 
   const handleDeleteConfirm = async () => {
     if (!deleteTarget) return
+    const isHere = watchScreen()
     setDeleteLoading(true)
     try {
       await documentService.deleteDocument(deleteTarget.id)
       showToast({ type: 'success', message: 'Document deleted successfully.' })
+      if (!isHere()) return
       setDeleteTarget(null)
       loadDocs()
     } catch (err) {
       showToast({ type: 'error', message: STRINGS.documents.errors.deleteFailed })
     } finally {
-      setDeleteLoading(false)
+      if (isHere()) setDeleteLoading(false)
     }
   }
 
@@ -314,175 +331,167 @@ export default function DocumentsTab({ classId, isTeacher }) {
 
       {/* Upload/Edit Modal */}
       {showModal && (
-        <div className="modal-backdrop" onClick={() => setShowModal(false)}>
-          <div
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="doc-modal-title"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 id="doc-modal-title" className="modal-title">
-              {editingDoc ? STRINGS.documents.editDocBtn : STRINGS.documents.uploadBtn}
-            </h3>
-            <form onSubmit={handleFormSubmit}>
-              {!isBatchMode && (
-                <div className="form-group">
-                  <label htmlFor="doc-title" className="form-label">
-                    {STRINGS.documents.docTitleLabel} *
-                  </label>
-                  <input
-                    id="doc-title"
-                    type="text"
-                    className="form-input"
-                    value={title}
-                    onChange={(e) => {
-                      const next = e.target.value
-                      setTitle(next)
-                      setTitleManuallyEdited(next.trim().length > 0)
-                    }}
-                    disabled={submitting}
-                    required
-                  />
-                </div>
-              )}
-
+        <Modal labelledBy="doc-modal-title" busy={submitting} onClose={() => setShowModal(false)}>
+          <h3 id="doc-modal-title" className="modal-title">
+            {editingDoc ? STRINGS.documents.editDocBtn : STRINGS.documents.uploadBtn}
+          </h3>
+          <form onSubmit={handleFormSubmit}>
+            {!isBatchMode && (
               <div className="form-group">
-                <label htmlFor="doc-desc" className="form-label">
-                  {isBatchMode ? 'Description (optional, applied to uploaded files)' : STRINGS.documents.descriptionLabel}
+                <label htmlFor="doc-title" className="form-label">
+                  {STRINGS.documents.docTitleLabel} *
                 </label>
-                <textarea
-                  id="doc-desc"
+                <input
+                  id="doc-title"
+                  type="text"
                   className="form-input"
-                  style={{ minHeight: '80px', resize: 'vertical' }}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
+                  value={title}
+                  onChange={(e) => {
+                    const next = e.target.value
+                    setTitle(next)
+                    setTitleManuallyEdited(next.trim().length > 0)
+                  }}
                   disabled={submitting}
+                  required
                 />
               </div>
+            )}
 
-              <div className="form-group">
-                <label htmlFor="doc-file" className="form-label">
-                  {editingDoc ? 'Replace file (Optional)' : `${STRINGS.documents.fileLabel} *`}
-                </label>
-                <AttachButton
-                  id="doc-file"
-                  file={isBatchMode ? null : selectedFile}
-                  existingFileName={editingDoc ? (editingDoc.originalFilename || editingDoc.title) : undefined}
-                  multiple={!editingDoc}
-                  onSelect={(file) => {
-                    setSelectedFile(file)
-                    if (file) {
-                      setTitle((current) => resolveDocumentTitleOnFileSelect({
-                        currentTitle: current,
-                        titleManuallyEdited,
-                        fileName: file.name,
-                      }))
-                    }
-                  }}
-                  onSelectMany={handleMultiFilePick}
-                  onValidationChange={(message) => {
-                    setFileSelectionError(message)
-                    setError(message)
-                  }}
-                  onRemove={() => {
-                    setSelectedFile(null)
-                    setBatchFiles([])
-                    setBatchReport(null)
-                    setFileSelectionError('')
-                    setError('')
-                  }}
-                  accept=".pdf,.docx,.txt"
-                  maxSizeMB={10}
-                  helper={editingDoc
-                    ? STRINGS.documents.hint
-                    : 'Select one or multiple files (PDF, DOCX, TXT, max 10 MB each).'}
-                  disabled={submitting}
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="doc-desc" className="form-label">
+                {isBatchMode ? 'Description (optional, applied to uploaded files)' : STRINGS.documents.descriptionLabel}
+              </label>
+              <textarea
+                id="doc-desc"
+                className="form-input"
+                style={{ minHeight: '80px', resize: 'vertical' }}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                disabled={submitting}
+              />
+            </div>
 
-              {isBatchMode && !batchReport && (
-                <div className="doc-batch-panel" aria-label="Selected files for batch upload">
-                  <p className="doc-batch-heading">
-                    {batchFiles.length} files selected (each file uses its filename as title):
-                  </p>
-                  <ul className="doc-batch-list">
-                    {validatedBatchPreview.map((entry) => (
-                      <li key={`${entry.fileName}:${entry.index}`} className={`doc-batch-item ${entry.valid ? '' : 'is-invalid'}`}>
-                        <div className="doc-batch-item-info">
-                          <span className="doc-batch-name">{entry.fileName}</span>
-                          <span className="doc-batch-meta">
-                            {formatFileSize(entry.fileSize)}
-                            {entry.valid ? ` · Title: ${entry.derivedTitle}` : ` · ${entry.errorMessage}`}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          className="btn btn-secondary doc-batch-remove-btn"
-                          disabled={submitting}
-                          onClick={() => handleRemoveBatchFile(entry.index)}
-                        >
-                          Remove
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+            <div className="form-group">
+              <label htmlFor="doc-file" className="form-label">
+                {editingDoc ? 'Replace file (Optional)' : `${STRINGS.documents.fileLabel} *`}
+              </label>
+              <AttachButton
+                id="doc-file"
+                file={isBatchMode ? null : selectedFile}
+                existingFileName={editingDoc ? (editingDoc.originalFilename || editingDoc.title) : undefined}
+                multiple={!editingDoc}
+                onSelect={(file) => {
+                  setSelectedFile(file)
+                  if (file) {
+                    setTitle((current) => resolveDocumentTitleOnFileSelect({
+                      currentTitle: current,
+                      titleManuallyEdited,
+                      fileName: file.name,
+                    }))
+                  }
+                }}
+                onSelectMany={handleMultiFilePick}
+                onValidationChange={(message) => {
+                  setFileSelectionError(message)
+                  setError(message)
+                }}
+                onRemove={() => {
+                  setSelectedFile(null)
+                  setBatchFiles([])
+                  setBatchReport(null)
+                  setFileSelectionError('')
+                  setError('')
+                }}
+                accept=".pdf,.docx,.txt"
+                maxSizeMB={10}
+                helper={editingDoc
+                  ? STRINGS.documents.hint
+                  : 'Select one or multiple files (PDF, DOCX, TXT, max 10 MB each).'}
+                disabled={submitting}
+              />
+            </div>
 
-              {batchReport && (
-                <div className="doc-batch-report" role="status" aria-label="Batch upload results">
-                  <p className="doc-batch-heading">
-                    Upload results: {batchReport.succeeded.length} succeeded, {batchReport.failed.length} failed
-                  </p>
-                  <ul className="doc-batch-list">
-                    {batchReport.results.map((item) => (
-                      <li key={`${item.fileName}:${item.index}`} className={`doc-batch-item ${item.status === 'succeeded' ? 'is-success' : 'is-invalid'}`}>
-                        <div className="doc-batch-item-info">
-                          <span className="doc-batch-name">{item.fileName}</span>
-                          <span className="doc-batch-meta">
-                            {item.status === 'succeeded'
-                              ? `Uploaded as "${item.title}"`
-                              : item.errorMessage}
-                          </span>
-                        </div>
-                        <span className={`doc-batch-badge ${item.status === 'succeeded' ? 'doc-batch-badge--ok' : 'doc-batch-badge--err'}`}>
-                          {item.status === 'succeeded' ? 'Uploaded' : 'Failed'}
+            {isBatchMode && !batchReport && (
+              <div className="doc-batch-panel" aria-label="Selected files for batch upload">
+                <p className="doc-batch-heading">
+                  {batchFiles.length} files selected (each file uses its filename as title):
+                </p>
+                <ul className="doc-batch-list">
+                  {validatedBatchPreview.map((entry) => (
+                    <li key={`${entry.fileName}:${entry.index}`} className={`doc-batch-item ${entry.valid ? '' : 'is-invalid'}`}>
+                      <div className="doc-batch-item-info">
+                        <span className="doc-batch-name">{entry.fileName}</span>
+                        <span className="doc-batch-meta">
+                          {formatFileSize(entry.fileSize)}
+                          {entry.valid ? ` · Title: ${entry.derivedTitle}` : ` · ${entry.errorMessage}`}
                         </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-
-              {error && <FieldError message={error} />}
-
-              <div className="modal-actions">
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => setShowModal(false)}
-                  disabled={submitting}
-                >
-                  {batchReport ? STRINGS.common.close : STRINGS.common.cancel}
-                </button>
-                {!batchReport && (
-                  <button type="submit" className="btn btn-primary" disabled={submitting}>
-                    {submitting ? (
-                      <Loading size={16} label={STRINGS.common.saving} />
-                    ) : editingDoc ? (
-                      STRINGS.common.save
-                    ) : isBatchMode ? (
-                      `Upload ${batchFiles.length} Files`
-                    ) : (
-                      STRINGS.documents.uploadBtn
-                    )}
-                  </button>
-                )}
+                      </div>
+                      <button
+                        type="button"
+                        className="btn btn-secondary doc-batch-remove-btn"
+                        disabled={submitting}
+                        onClick={() => handleRemoveBatchFile(entry.index)}
+                      >
+                        Remove
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </form>
-          </div>
-        </div>
+            )}
+
+            {batchReport && (
+              <div className="doc-batch-report" role="status" aria-label="Batch upload results">
+                <p className="doc-batch-heading">
+                  Upload results: {batchReport.succeeded.length} succeeded, {batchReport.failed.length} failed
+                </p>
+                <ul className="doc-batch-list">
+                  {batchReport.results.map((item) => (
+                    <li key={`${item.fileName}:${item.index}`} className={`doc-batch-item ${item.status === 'succeeded' ? 'is-success' : 'is-invalid'}`}>
+                      <div className="doc-batch-item-info">
+                        <span className="doc-batch-name">{item.fileName}</span>
+                        <span className="doc-batch-meta">
+                          {item.status === 'succeeded'
+                            ? `Uploaded as "${item.title}"`
+                            : item.errorMessage}
+                        </span>
+                      </div>
+                      <span className={`doc-batch-badge ${item.status === 'succeeded' ? 'doc-batch-badge--ok' : 'doc-batch-badge--err'}`}>
+                        {item.status === 'succeeded' ? 'Uploaded' : 'Failed'}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {error && <FieldError message={error} />}
+
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="btn btn-secondary"
+                onClick={() => setShowModal(false)}
+                disabled={submitting}
+              >
+                {batchReport ? STRINGS.common.close : STRINGS.common.cancel}
+              </button>
+              {!batchReport && (
+                <button type="submit" className="btn btn-primary" disabled={submitting}>
+                  {submitting ? (
+                    <Loading size={16} label={STRINGS.common.saving} />
+                  ) : editingDoc ? (
+                    STRINGS.common.save
+                  ) : isBatchMode ? (
+                    `Upload ${batchFiles.length} Files`
+                  ) : (
+                    STRINGS.documents.uploadBtn
+                  )}
+                </button>
+              )}
+            </div>
+          </form>
+        </Modal>
       )}
 
       {/* Delete Confirmation */}

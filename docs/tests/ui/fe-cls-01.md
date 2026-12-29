@@ -10,3 +10,6 @@
 | `TC-FE-CLS-01-02` | Student chưa vào lớp B | Nhập mã lớp B bằng chữ thường; rồi nhập mã sai | Vào được lớp (mã chuẩn hóa). Mã sai báo lỗi. |
 | `TC-FE-CLS-01-03` | Lớp A có học sinh đã làm bài | Teacher xóa học sinh đó; Student đó bấm Rời lớp | Cả hai báo `409` có lý do, tư cách thành viên giữ nguyên. |
 | `TC-FE-CLS-01-04` | Lớp A có dữ liệu, lớp B trống | Teacher xóa lớp A rồi lớp B | Lớp A bị chặn với lý do. Lớp B xóa được. |
+| `TC-FE-CLS-01-05` | Teacher ở lớp có mô tả | Mở Edit Class, sửa rồi đóng bằng Cancel, nền, Escape; mở lại; xóa hết mô tả và lưu; lưu khi server lỗi | Mở lại luôn thấy giá trị đã lưu. Mô tả rỗng lưu được. Lưu lỗi thì giữ nội dung đang sửa. |
+| `TC-FE-CLS-01-06` | Có Join Code trên màn hình | Bấm sao chép khi được phép; bị từ chối; không có clipboard | Chỉ báo thành công sau khi ghi xong. Hai trường hợp sau báo lỗi, hướng dẫn chép thủ công. Console không có lỗi. |
+| `TC-FE-CLS-01-07` | Đang gửi tạo/vào/xóa/sửa lớp | Bấm Back của trình duyệt | Không bị tự điều hướng. Lỗi báo bằng toast. Modal của lớp cũ không hiện ở lớp khác. |

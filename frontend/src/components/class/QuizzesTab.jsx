@@ -4,7 +4,7 @@ import QuizLinkedView from './QuizLinkedView.jsx'
 import { quizService } from '../../services/quizService.js'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
 import { createBlankQuestion, saveQuizWithQuestions } from './quizSave.js'
-import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
+import { toQuizDeadlineInput, readQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
 import {
   QUIZ_TIME_LIMIT_PRESETS,
   applyQuizTimeLimitPreset,
@@ -22,6 +22,17 @@ import QuizResultView from './QuizResultView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
 import { formatCount } from '../../utils/formatCount.js'
+
+function questionLabel(key, questionIndex, optionIndex = 0) {
+  return STRINGS.quizzes.editor[key]
+    .replace('{question}', questionIndex + 1)
+    .replace('{option}', optionIndex + 1)
+}
+
+function isOptionValid(option) {
+  const text = (option || '').trim()
+  return text.length > 0 && text.length <= 500
+}
 
 /**
  * QuizzesTab — ui-spec §6.7, FE-VIS-04.01, QZ-01.04, QZ-02.04
@@ -58,6 +69,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
   const mountedRef = useRef(true)
+  const deadlineInputRef = useRef(null)
   const initialQuestionsRef = useRef([])
   const editLoadGuardRef = useRef(null)
   if (!editLoadGuardRef.current) {
@@ -233,8 +245,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
         return
       }
       for (let j = 0; j < 4; j++) {
-        const opt = (q.options[j] || '').trim()
-        if (!opt || opt.length > 500) {
+        if (!isOptionValid(q.options[j])) {
           perQuestion[i] = STRINGS.quizzes.errors.optionContentInvalid
           return
         }
@@ -312,9 +323,19 @@ export default function QuizzesTab({ classId, isTeacher }) {
       return
     }
 
+    const resolvedDeadline = readQuizDeadline({
+      value: deadline,
+      badInput: Boolean(deadlineInputRef.current?.validity?.badInput),
+      originalDeadline: editingQuiz?.deadline,
+    })
+    if (resolvedDeadline.invalid) {
+      setEditorError(STRINGS.quizzes.errors.deadlineInvalid)
+      return
+    }
+
     if (publishImmediate) {
       const referenceNow = editingQuiz?.serverTime ? Date.parse(editingQuiz.serverTime) : Date.now()
-      if (!deadline || Date.parse(resolveQuizDeadline(deadline, editingQuiz?.deadline)) <= referenceNow) {
+      if (!resolvedDeadline.deadline || Date.parse(resolvedDeadline.deadline) <= referenceNow) {
         setEditorError(STRINGS.quizzes.errors.deadlineFuture)
         return
       }
@@ -344,7 +365,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
       const payload = {
         title: trimmedTitle,
         description: description.trim(),
-        deadline: resolveQuizDeadline(deadline, editingQuiz?.deadline),
+        deadline: resolvedDeadline.deadline,
         timeLimit: parsedTimeLimit,
         shuffleQuestions,
         shuffleOptions,
@@ -550,6 +571,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       Deadline (GMT+7; optional for draft)
                     </label>
                     <input
+                      ref={deadlineInputRef}
                       id="qz-deadline"
                       type="datetime-local"
                       className="form-input"
@@ -672,6 +694,9 @@ export default function QuizzesTab({ classId, isTeacher }) {
                       type="text"
                       className="form-input"
                       placeholder="Enter question text..."
+                      aria-label={questionLabel('questionLabel', qIdx)}
+                      aria-invalid={questionErrors[qIdx] === STRINGS.quizzes.errors.questionContentInvalid || undefined}
+                      aria-describedby={questionErrors[qIdx] ? `qz-question-error-${qIdx}` : undefined}
                       value={q.text}
                       onChange={(e) => updateQuestionText(qIdx, e.target.value)}
                       disabled={isLocked || editorSubmitting}
@@ -689,11 +714,15 @@ export default function QuizzesTab({ classId, isTeacher }) {
                           onChange={() => updateCorrectIndex(qIdx, optIdx)}
                           style={{ accentColor: 'var(--color-accent)' }}
                           title="Mark as correct answer"
+                          aria-label={questionLabel('correctLabel', qIdx, optIdx)}
                         />
                         <input
                           type="text"
                           className="form-input"
                           placeholder={`Option ${optIdx + 1}`}
+                          aria-label={questionLabel('optionLabel', qIdx, optIdx)}
+                          aria-invalid={(questionErrors[qIdx] === STRINGS.quizzes.errors.optionContentInvalid && !isOptionValid(opt)) || undefined}
+                          aria-describedby={questionErrors[qIdx] ? `qz-question-error-${qIdx}` : undefined}
                           value={opt}
                           onChange={(e) => updateOptionText(qIdx, optIdx, e.target.value)}
                           disabled={isLocked || editorSubmitting}
@@ -702,7 +731,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
                     ))}
                   </div>
 
-                  {questionErrors[qIdx] && <FieldError message={questionErrors[qIdx]} />}
+                  {questionErrors[qIdx] && <FieldError id={`qz-question-error-${qIdx}`} message={questionErrors[qIdx]} />}
                 </div>
               ))}
 

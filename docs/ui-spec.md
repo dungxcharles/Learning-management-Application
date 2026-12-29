@@ -90,6 +90,16 @@ Màn hình app (sau đăng nhập) dùng cùng token. **Bảng màu đã đóng 
 - Theo Spec §9.5: tối ưu ≥ 1280px, không vỡ khung từ 768px, Chrome/Edge/Firefox bản mới.
 - Mọi input có `<label>`. Badge trạng thái có **chữ + màu**.
 - Accordion dùng `<button aria-expanded>`, nhóm radio dùng `role="radiogroup"` có phím mũi tên, tab dùng `role="tablist"`. Có `:focus-visible` rõ ràng.
+- **Modal** (`components/Modal.jsx`, `KT-013`, `KT-003`), áp dụng cho hộp thoại xác nhận, xem trước tài liệu, đăng/sửa tài liệu, tạo/vào/sửa lớp:
+  - Khi mở, focus vào `Cancel` (hộp thoại xác nhận), ô nhập đầu tiên (form) hoặc nút đóng (xem trước). Render lại hay polling không được kéo focus đi.
+  - `Tab`/`Shift+Tab` đi vòng trong modal. Escape, bấm nền và Cancel đóng modal rồi trả focus về nút đã mở.
+  - Đang gửi thì cả ba cách đóng đều bị khóa và focus ở lại trong modal. Lỗi hiện trong modal, giữ nguyên dữ liệu đã nhập. Hộp thoại xác nhận không có dữ liệu nhập nên vẫn báo lỗi bằng toast hoặc trên trang như trước.
+  - Rời màn hình bằng nút Back khi đang gửi: kết quả báo bằng toast, không tự điều hướng người dùng.
+  - Giới hạn: phím bấm trong `<iframe>` PDF không tới trang, nên Escape chỉ đóng modal khi focus ở ngoài iframe. Nút đóng luôn tới được bằng `Tab`.
+- **Upload mới không nhận được phản hồi HTTP:** giữ modal, tải lại danh sách và báo `The connection was lost, so this document may already have been saved. Check the document list before trying again.` Không tự gửi lại.
+- **Trình soạn Quiz:** mỗi ô có tên truy cập riêng: `Question 2 text`, `Question 2, option 3`, `Mark option 3 as the correct answer for question 2`. Lỗi của câu hỏi liên kết với ô bằng `aria-describedby`.
+- **Kết quả Quiz (Teacher):** hàng `SUBMITTED` có nút `View`, tên truy cập `View results of {tên học sinh}`; quay lại danh sách thì focus về nút đó.
+- **Tiến độ:** polling lỗi tạm thời giữ số liệu và hiện `Progress could not be refreshed. These figures may be out of date.` trong vùng `role="status"`, chỉ đọc một lần. `403`/`404` xóa số liệu.
 
 ## 5. Route map
 

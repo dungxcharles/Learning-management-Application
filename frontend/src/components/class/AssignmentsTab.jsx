@@ -14,6 +14,7 @@ import AssignmentSubmissionsView from './AssignmentSubmissionsView.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { useMascot } from '../../context/MascotContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
+import { useScreenGuard } from '../../hooks/useScreenGuard.js'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 import { createRequestGuard } from './quizResultAdapter.js'
 import {
@@ -81,6 +82,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [submitLoading, setSubmitLoading] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [showReplaceConfirm, setShowReplaceConfirm] = useState(false)
+  const watchScreen = useScreenGuard(`${classId}:${view}:${selectedAs?.id}`)
 
   const backToList = () => {
     editorRequests.current.invalidate()
@@ -453,6 +455,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       setShowReplaceConfirm(true)
       return
     }
+    const isHere = watchScreen()
     setSubmitLoading(true)
     const assignmentId = selectedAs.id
     try {
@@ -463,15 +466,22 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       } }))
       showToast({ type: 'success', message: replacing ? STRINGS.assignments.replaceSuccess : STRINGS.assignments.submitSuccess })
       mascot.play('submit')
-      setShowReplaceConfirm(false)
-      setSubmissionFile(null)
+      if (isHere()) {
+        setShowReplaceConfirm(false)
+        setSubmissionFile(null)
+      }
       loadAssignments()
     } catch (err) {
-      setSubmitError(err.code === 'DEADLINE_EXCEEDED' ? STRINGS.assignments.errors.deadlinePassed
+      const message = err.code === 'DEADLINE_EXCEEDED' ? STRINGS.assignments.errors.deadlinePassed
         : err.status === 413 ? STRINGS.assignments.errors.fileSizeExceeded
           : err.fieldErrors?.file ? STRINGS.assignments.errors.fileTypeInvalid
-            : replacing ? STRINGS.assignments.replaceFailed : STRINGS.assignments.submitFailed)
-      setShowReplaceConfirm(false)
+            : replacing ? STRINGS.assignments.replaceFailed : STRINGS.assignments.submitFailed
+      if (isHere()) {
+        setSubmitError(message)
+        setShowReplaceConfirm(false)
+      } else {
+        showToast({ type: 'error', message })
+      }
     } finally {
       setSubmitLoading(false)
     }

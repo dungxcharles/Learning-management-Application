@@ -87,6 +87,13 @@ export default function DocumentRowMenu({
     }
   }, [isOpen, onClose])
 
+  // The menu item disappears with the menu, so focus goes back to the trigger before a modal opens (KT-013).
+  const choose = (action) => {
+    onClose()
+    buttonRef.current?.focus()
+    action(doc)
+  }
+
   return (
     <div style={{ position: 'relative', display: 'inline-block' }}>
       <button
@@ -142,10 +149,7 @@ export default function DocumentRowMenu({
             type="button"
             role="menuitem"
             style={menuItemStyle}
-            onClick={() => {
-              onClose()
-              onOpen(doc)
-            }}
+            onClick={() => choose(onOpen)}
           >
             {STRINGS.documents.menu.download}
           </button>
@@ -154,10 +158,7 @@ export default function DocumentRowMenu({
             type="button"
             role="menuitem"
             style={menuItemStyle}
-            onClick={() => {
-              onClose()
-              onPreview(doc)
-            }}
+            onClick={() => choose(onPreview)}
           >
             {STRINGS.documents.menu.preview}
           </button>
@@ -175,10 +176,7 @@ export default function DocumentRowMenu({
                 type="button"
                 role="menuitem"
                 style={menuItemStyle}
-                onClick={() => {
-                  onClose()
-                  onEdit(doc)
-                }}
+                onClick={() => choose(onEdit)}
               >
                 {STRINGS.documents.menu.edit}
               </button>
@@ -186,10 +184,7 @@ export default function DocumentRowMenu({
                 type="button"
                 role="menuitem"
                 style={{ ...menuItemStyle, color: 'var(--color-danger)' }}
-                onClick={() => {
-                  onClose()
-                  onDelete(doc)
-                }}
+                onClick={() => choose(onDelete)}
               >
                 {STRINGS.documents.menu.delete}
               </button>

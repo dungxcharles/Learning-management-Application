@@ -460,6 +460,7 @@ export const STRINGS = {
     createSuccess: 'Class created successfully.',
     createdWithCode: 'Class created! Share this join code with your students:',
     codeCopied: 'Join code copied to clipboard!',
+    codeCopyFailed: 'The join code could not be copied. Select the code on screen and copy it manually.',
     copyCode: 'Copy code',
     tabs: {
       stream: 'Stream',
@@ -540,6 +541,7 @@ export const STRINGS = {
       fileEmpty: 'File is empty. Please select a file with content.',
       fileSizeExceeded: 'File size must not exceed 10 MB.',
       uploadFailed: 'The document could not be uploaded. Please try again.',
+      uploadUnconfirmed: 'The connection was lost, so this document may already have been saved. Check the document list before trying again.',
       downloadFailed: 'The document could not be downloaded. Please try again.',
       loadFailed: 'Documents could not be loaded. Please try again.',
       deleteFailed: 'The document could not be deleted. Please try again.',
@@ -590,11 +592,19 @@ export const STRINGS = {
     deleteSuccess: 'Quiz deleted successfully.',
     deleteNotFound: 'This quiz has already been removed.',
     deleteFailed: 'The quiz could not be deleted. Please try again.',
+    viewAttemptBtn: 'View',
+    viewAttemptLabel: 'View results of {name}',
+    editor: {
+      questionLabel: 'Question {question} text',
+      optionLabel: 'Question {question}, option {option}',
+      correctLabel: 'Mark option {option} as the correct answer for question {question}',
+    },
     errors: {
       titleRequired: 'Title is required.',
       titleInvalid: 'Title must be between 3 and 200 characters.',
       descriptionTooLong: 'Description must not exceed 5,000 characters.',
       deadlineFuture: 'Deadline must be in the future.',
+      deadlineInvalid: 'Enter a complete, valid deadline with a four-digit year.',
       timeLimitRange: 'Time limit must be between 1 and 180 minutes.',
       needQuestions: 'Quiz must have at least one question to publish.',
       needQuestionsPublished: 'A published quiz must have at least one question.',
@@ -741,6 +751,7 @@ export const STRINGS = {
     forbidden: 'Only the class teacher can view this progress.',
     notFound: 'The selected item is no longer available in this class.',
     loadFailed: 'Progress could not be loaded. Please try again.',
+    stale: 'Progress could not be refreshed. These figures may be out of date.',
     noEligibleStudents: 'No students are required to complete this item.',
     cards: {
       toComplete: 'To complete',

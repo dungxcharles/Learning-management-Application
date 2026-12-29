@@ -137,6 +137,8 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
   const [showReview, setShowReview] = useState(false)
   const mountedRef = useRef(true)
   const detailRequestIdRef = useRef(0)
+  const viewButtonsRef = useRef(new Map())
+  const lastViewedIdRef = useRef(null)
 
   useEffect(() => {
     mountedRef.current = true
@@ -187,8 +189,16 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
     }
   }, [quizId, attemptId, isTeacher, retryCount])
 
+  // KT-004: back in the list, focus returns to the View button of the attempt that was open.
+  useEffect(() => {
+    if (selectedTeacherAttempt || lastViewedIdRef.current === null) return
+    viewButtonsRef.current.get(lastViewedIdRef.current)?.focus()
+    lastViewedIdRef.current = null
+  }, [selectedTeacherAttempt])
+
   const handleInspectTeacherAttempt = async (att) => {
     if (!att || att.status !== 'SUBMITTED') return
+    lastViewedIdRef.current = att.id
     const reqId = ++detailRequestIdRef.current
     try {
       setSelectedTeacherAttempt(att)
@@ -465,12 +475,15 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                 <th>Score</th>
                 <th>Time taken</th>
                 <th>Submitted at</th>
+                <th>
+                  <span className="visually-hidden">{STRINGS.common.actions}</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               {teacherAttempts.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '32px', color: 'var(--color-text-muted)' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '32px', color: 'var(--color-text-muted)' }}>
                     No attempts submitted yet.
                   </td>
                 </tr>
@@ -484,8 +497,8 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                       style={{ cursor: isSubmitted ? 'pointer' : 'default' }}
                       title={isSubmitted ? 'Click to inspect answers' : undefined}
                     >
-                      <td style={{ fontWeight: 600 }}>{att.displayName || att.username}</td>
-                      <td style={{ color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
+                      <td style={{ fontWeight: 600, minWidth: '120px', overflowWrap: 'anywhere' }}>{att.displayName || att.username}</td>
+                      <td style={{ minWidth: '130px', overflowWrap: 'anywhere', color: 'var(--color-text-muted)', fontFamily: 'var(--font-mono)', fontSize: '13px' }}>
                         {att.username}
                       </td>
                       <td>
@@ -499,6 +512,26 @@ export default function QuizResultView({ quizId, attemptId = null, isTeacher, on
                       </td>
                       <td style={{ color: 'var(--color-text-muted)', fontSize: '13px' }}>
                         {formatDateTimeGmt7(att.submittedAt)}
+                      </td>
+                      <td>
+                        {isSubmitted && (
+                          <button
+                            ref={(el) => {
+                              if (el) viewButtonsRef.current.set(att.id, el)
+                              else viewButtonsRef.current.delete(att.id)
+                            }}
+                            type="button"
+                            className="btn btn-secondary"
+                            aria-label={STRINGS.quizzes.viewAttemptLabel.replace('{name}', () => att.displayName || att.username)}
+                            onClick={(event) => {
+                              event.stopPropagation()
+                              handleInspectTeacherAttempt(att)
+                            }}
+                            style={{ fontSize: '13px', padding: '4px 10px' }}
+                          >
+                            {STRINGS.quizzes.viewAttemptBtn}
+                          </button>
+                        )}
                       </td>
                     </tr>
                   )
