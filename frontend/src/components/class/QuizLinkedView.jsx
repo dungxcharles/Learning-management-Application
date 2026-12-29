@@ -28,7 +28,7 @@ export default function QuizLinkedView({ quizId, classId, isTeacher, onBack, onE
   const { quiz } = state
   return <section>
     <PageHeader title={quiz.title} onBack={onBack} />
-    <p>{quiz.description}</p>
+    <p className="multiline-text">{quiz.description}</p>
     <p><StatusBadge status={statusLabel(quiz, isTeacher ? 'TEACHER' : 'STUDENT')} /></p>
     <p>Deadline (GMT+7): {quiz.deadline ? formatDateTimeGmt7(quiz.deadline) : 'No deadline'}</p>
     <p>{quiz.questionCount} questions</p>

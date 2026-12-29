@@ -657,6 +657,12 @@
    4. HORIZONTAL FORM LAYOUT (Mockup 03)
    ========================================================================== */
 
+/* SUP-06: user-written text keeps its line breaks and wraps long words */
+.multiline-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 .form-horizontal {
   display: flex;
   flex-direction: column;

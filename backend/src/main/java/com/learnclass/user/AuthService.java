@@ -115,9 +115,9 @@ public class AuthService {
      */
     @Transactional
     public void logout() {
-        User user = CurrentUser.get();
-        user.bumpTokenVersion();
-        userRepository.save(user);
+        userRepository.lockById(CurrentUser.id())
+                .orElseThrow(CurrentUser::invalidSession)
+                .bumpTokenVersion();
     }
 
     private Map<String, String> validate(RegisterRequest req) {

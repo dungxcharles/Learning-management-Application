@@ -1,0 +1,31 @@
+# Before fix
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 6.264 s <<< FAILURE! -- in com.learnclass.user.UserConcurrentUpdateIntegrationTest
+[ERROR] Tests run: 6, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 1.037 s <<< FAILURE! -- in com.learnclass.common.ClientErrorIntegrationTest
+[ERROR]   ClientErrorIntegrationTest.loginWithTextPlain_415:81->assertApiError:173 {"timestamp":"2026-12-29T09:27:23.356388662Z","status":500,"errorCode":"INTERNAL_ERROR","message":"Lỗi hệ thống","fie
+[ERROR]   ClientErrorIntegrationTest.loginWithUnsupportedAccept_406StillReturnsJsonError:88->assertApiError:173 {"timestamp":"2026-12-29T09:27:22.860394786Z","status":401,"errorCode":"UNAUTHORIZED","m
+[ERROR]   ClientErrorIntegrationTest.malformedMultipart_400:98->assertApiError:173 {"timestamp":"2026-12-29T09:27:23.495515204Z","status":500,"errorCode":"INTERNAL_ERROR","message":"Lỗi hệ thống","fie
+[ERROR]   ClientErrorIntegrationTest.missingRequiredParameterOrPart_400WithItsName:127 Status expected:<400> but was:<500>
+[ERROR]   UserConcurrentUpdateIntegrationTest.logoutRacingPasswordChange_leavesNoUsableToken:110 expected: <401> but was: <200>
+[ERROR]   UserConcurrentUpdateIntegrationTest.logoutRacingPasswordChange_leavesNoUsableToken:110 expected: <401> but was: <200>
+[ERROR]   UserConcurrentUpdateIntegrationTest.profileUpdateRacingLogout_neverRevivesTheOldToken:80 expected: <New Name> but was: <Old Name>
+[ERROR]   UserConcurrentUpdateIntegrationTest.profileUpdateRacingLogout_neverRevivesTheOldToken:81 expected: <2> but was: <1>
+[ERROR]   UserConcurrentUpdateIntegrationTest.profileUpdateRacingPasswordChange_neverRevivesOldPasswordOrToken:92 expected: <New Name> but was: <Old Name>
+[ERROR]   UserConcurrentUpdateIntegrationTest.profileUpdateRacingPasswordChange_neverRevivesOldPasswordOrToken:93 expected: <2> but was: <1>
+[ERROR] Tests run: 12, Failures: 10, Errors: 0, Skipped: 0
+
+# After fix
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.094 s -- in com.learnclass.config.JwtAuthFilterIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.051 s -- in com.learnclass.user.UserConcurrentUpdateIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.482 s -- in com.learnclass.user.AuthLogoutIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.607 s -- in com.learnclass.user.ChangePasswordIntegrationTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.984 s -- in com.learnclass.user.AuthServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.683 s -- in com.learnclass.user.UserProfileIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.601 s -- in com.learnclass.user.AuthServiceLoginTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.017 s -- in com.learnclass.common.ClientErrorIntegrationTest
+[INFO] Tests run: 54, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+# After fix, final ClientErrorIntegrationTest (7 tests)
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.876 s -- in com.learnclass.common.ClientErrorIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

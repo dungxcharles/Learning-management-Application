@@ -37,7 +37,7 @@ export default function DocumentLinkedView({ classId, documentId, onBack }) {
   }
   return <section className="document-linked">
     <PageHeader title={doc.title} onBack={onBack} />
-    <dl><dt>File</dt><dd>{doc.originalFilename}</dd><dt>Type</dt><dd>{doc.fileType}</dd><dt>Size</dt><dd>{doc.fileSizeBytes} bytes</dd><dt>Posted (GMT+7)</dt><dd>{formatDateTimeGmt7(doc.createdAt)}</dd><dt>Description</dt><dd>{doc.description || 'No description'}</dd></dl>
+    <dl><dt>File</dt><dd>{doc.originalFilename}</dd><dt>Type</dt><dd>{doc.fileType}</dd><dt>Size</dt><dd>{doc.fileSizeBytes} bytes</dd><dt>Posted (GMT+7)</dt><dd>{formatDateTimeGmt7(doc.createdAt)}</dd><dt>Description</dt><dd className="multiline-text">{doc.description || 'No description'}</dd></dl>
     <button className="btn btn-primary" type="button" disabled={downloading} onClick={download}>{downloading ? 'Downloading...' : 'Download'}</button>
   </section>
 }

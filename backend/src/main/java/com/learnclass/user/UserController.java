@@ -45,6 +45,7 @@ public class UserController {
     }
 
     @PutMapping("/me")
+    @Transactional
     public ResponseEntity<UserResponse> updateMe(@RequestBody UpdateProfileRequest request) {
         String displayName = request.displayName();
         if (displayName == null || displayName.isBlank()) {
@@ -56,9 +57,8 @@ public class UserController {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
                     Map.of("displayName", "Tên hiển thị phải từ 2 đến 100 ký tự"));
         }
-        User user = CurrentUser.get();
+        User user = userRepository.lockById(CurrentUser.id()).orElseThrow(CurrentUser::invalidSession);
         user.setDisplayName(trimmed);
-        user = userRepository.save(user);
         return ResponseEntity.ok(UserResponse.from(user));
     }
 
@@ -70,13 +70,19 @@ public class UserController {
      *  2. newPassword sai §5.1 (bắt buộc, 6–72, không space đầu/cuối) → 400 fieldErrors.newPassword
      *  3. confirmPassword không khớp → 400 fieldErrors.confirmPassword
      *
-     * Hợp lệ: hash mới + bumpTokenVersion + save trong CÙNG @Transactional (AU-06.02),
+     * Hợp lệ: hash mới + bumpTokenVersion trên dòng `users` đã khóa, trong CÙNG @Transactional (AU-06.02),
      * rồi cấp JWT mới với tokenVersion mới (AU-06.03) → 200 LoginResponse như login.
      */
     @PutMapping("/me/password")
     @Transactional
     public ResponseEntity<LoginResponse> changePassword(@RequestBody ChangePasswordRequest request) {
-        User user = CurrentUser.get();
+        User principal = CurrentUser.get();
+        User user = userRepository.lockById(principal.getId()).orElseThrow(CurrentUser::invalidSession);
+
+        // Phiên bị thu hồi (logout / đổi mật khẩu khác) trong lúc chờ khóa → không cấp JWT mới cho phiên đó
+        if (!user.getTokenVersion().equals(principal.getTokenVersion())) {
+            throw CurrentUser.invalidSession();
+        }
 
         // 1. Mật khẩu hiện tại phải đúng
         if (request.currentPassword() == null
@@ -109,7 +115,6 @@ public class UserController {
         // AU-06.02: hash mới + bump tokenVersion cùng giao dịch
         user.setPasswordHash(passwordEncoder.encode(newPassword));
         user.bumpTokenVersion();
-        user = userRepository.save(user);
 
         // AU-06.03: cấp JWT mới (claims tự mang tokenVersion mới)
         String token = jwtService.issueToken(user);

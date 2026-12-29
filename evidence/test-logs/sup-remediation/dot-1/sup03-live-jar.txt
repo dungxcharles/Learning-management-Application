@@ -1,0 +1,8 @@
+# SUP-03 on the final packaged JAR
+## login, Content-Type text/plain
+{"timestamp":"2026-12-29T09:37:16.685008528Z","status":415,"errorCode":"UNSUPPORTED_MEDIA_TYPE","message":"Content-Type không được hỗ trợ","fieldErrors":null} -> HTTP 415
+## GET /users/me, Accept application/xml
+{"timestamp":"2026-12-29T09:37:16.722193810Z","status":406,"errorCode":"NOT_ACCEPTABLE","message":"Định dạng phản hồi yêu cầu không được hỗ trợ","fieldErrors":null} -> HTTP 406
+## wrong login, Accept application/xml
+{"timestamp":"2026-12-29T09:37:16.734027768Z","status":401,"errorCode":"AUTH_INVALID","message":"Tên đăng nhập hoặc mật khẩu không đúng","fieldErrors":null} -> HTTP 401
+backend log: ERROR=0 HHH90003004=0

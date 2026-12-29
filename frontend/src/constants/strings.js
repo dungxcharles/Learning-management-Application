@@ -396,6 +396,7 @@ export const STRINGS = {
     backToActiveBtn: 'Back to Active classes',
     loadError: 'Failed to load classes.',
     retryBtn: 'Retry',
+    loadErrorTitle: 'Class unavailable',
     hiddenBadge: 'Hidden',
   },
 

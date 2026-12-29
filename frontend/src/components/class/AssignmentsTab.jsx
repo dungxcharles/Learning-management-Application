@@ -675,7 +675,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
               <h3 style={{ fontSize: '14px', fontWeight: 600, color: 'var(--color-text)', marginBottom: 'var(--space-2)' }}>
                 {STRINGS.assignments.instructionsLabel}
               </h3>
-              <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
+              <p className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
                 {selectedAs.instructions}
               </p>
             </div>
@@ -715,7 +715,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                 {STRINGS.assignments.gradingScore}: {Number(sub.grade).toFixed(2)} / 10
               </div>
               {sub.feedback && (
-                <div style={{ fontSize: '14px', color: 'var(--color-text)' }}>
+                <div className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text)' }}>
                   {STRINGS.assignments.gradingFeedback}: {sub.feedback}
                 </div>
               )}

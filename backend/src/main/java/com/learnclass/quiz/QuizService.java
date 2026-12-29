@@ -77,7 +77,10 @@ public class QuizService {
 
     // ================= QZ-01 =================
 
-    @Transactional(readOnly = true)
+    /**
+     * SUP-01: cố ý KHÔNG bọc `@Transactional`. Đường đọc này có thể gọi `tryAutoSubmitAttempt` (`REQUIRES_NEW`);
+     * nếu bọc giao dịch bên ngoài, mỗi request giữ 2 connection và pool sẽ cạn khi cả lớp cùng hết giờ.
+     */
     public List<QuizResponse> listByClass(Long classId) {
         Clazz clazz = classRepository.findById(classId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
@@ -141,7 +144,7 @@ public class QuizService {
                 .toList();
     }
 
-    @Transactional(readOnly = true)
+    /** SUP-01: cố ý KHÔNG bọc `@Transactional`, lý do như `listByClass`. */
     public QuizResponse getDetail(Long quizId) {
         Quiz quiz = quizRepository.findById(quizId)
                 .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy Quiz"));

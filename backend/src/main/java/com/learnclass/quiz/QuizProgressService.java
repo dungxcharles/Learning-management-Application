@@ -14,7 +14,6 @@ import com.learnclass.user.Role;
 import com.learnclass.user.User;
 import com.learnclass.user.UserRepository;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -43,7 +42,10 @@ public class QuizProgressService {
         this.results = results;
     }
 
-    @Transactional(readOnly = true)
+    /**
+     * SUP-01: cố ý KHÔNG bọc `@Transactional`. Mỗi Student quá hạn có thể kích hoạt `tryAutoSubmitAttempt` (`REQUIRES_NEW`);
+     * nếu bọc giao dịch bên ngoài, mỗi request giữ 2 connection và pool sẽ cạn khi cả lớp cùng hết giờ.
+     */
     public QuizProgressResponse getProgress(Long classId, Long quizId) {
         return getProgressAt(classId, quizId, CurrentUser.get(), Instant.now().truncatedTo(ChronoUnit.MICROS));
     }

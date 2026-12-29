@@ -33,6 +33,7 @@ export default function ClassDetailPage() {
 
   const [cls, setCls] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState('')
 
   // Edit class modal
   const [showEditModal, setShowEditModal] = useState(false)
@@ -53,6 +54,7 @@ export default function ClassDetailPage() {
   const loadClass = async () => {
     try {
       setLoading(true)
+      setLoadError('')
       const data = await classService.getClassById(id)
       setCls(data)
       setEditName(data.name)
@@ -63,10 +65,8 @@ export default function ClassDetailPage() {
       } else if (err.status === 404) {
         navigate('/404', { replace: true })
       } else {
-        showToast({
-          type: 'error',
-          message: mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS),
-        })
+        setCls(null)
+        setLoadError(mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS))
       }
     } finally {
       setLoading(false)
@@ -147,6 +147,24 @@ export default function ClassDetailPage() {
       <div style={{ textAlign: 'center', padding: '80px 0' }}>
         <Loading label={STRINGS.common.loading} size={24} />
       </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <PagePanel>
+        <Breadcrumb items={buildClassBreadcrumbTrail({ classId: id })} />
+        <PageHeader title={STRINGS.classes.loadErrorTitle} />
+        <div className="class-error-banner" role="alert">
+          <p className="class-error-banner-text class-error-banner-text--with-image">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {loadError}
+          </p>
+          <button type="button" className="btn btn-secondary" onClick={loadClass}>
+            {STRINGS.classes.retryBtn}
+          </button>
+        </div>
+      </PagePanel>
     )
   }
 
