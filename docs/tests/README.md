@@ -6,6 +6,10 @@
 
 **Bộ bổ sung STAB (07/12/2026):** [Test theo từng task trong 7 chặng](stabilization/README.md), giữ 43 TC sản phẩm và ma trận 20 AC theo [đặc tả đã duyệt](../stabilization/spec.md). Mỗi task STAB-00..12 có file test và tập kiểm bắt buộc; chỉ đủ toàn bộ Đạt mới được qua. [Kết quả hiện hành](stabilization/results.md) phân biệt kiểm tài liệu với test ứng dụng (Chưa chạy). B07/B09/B10 rút khỏi đợt, không đánh dấu đã sửa.
 
+**Bộ bổ sung Phần B (`PART-B v1.0` · 27/12/2026):** [Bộ test & 27 GATE Phần B](part-b/README.md) theo [Spec Phần B](../part-b/spec.md) · [Kết quả hiện hành](part-b/results.md).
+
+**Bộ bổ sung Hoàn thiện UI/UX Desktop & Remark (`RMK v1.0` · 29/12/2026):** [Bộ test & 14 GATE RMK v1.0](remark-desktop/README.md) · [Chi tiết 14 GATE](remark-desktop/gates.md) · [Kết quả hiện hành](remark-desktop/results.md) theo [Spec RMK v1.0](../remark-desktop/spec.md) và [Remark.md](../remark-desktop/Remark.md).
+
 ## Cách sử dụng
 
 1. Tìm mã case trong danh mục rồi mở test tương ứng. Mỗi dòng có điều kiện chuẩn bị, thao tác và kết quả mong đợi theo Spec hiện tại. Case nền tảng, hiệu năng và bàn giao dùng điều khoản Spec hoặc đầu ra của plan khi không có mã AC riêng.
