@@ -11,6 +11,7 @@ import {
   getVisibleClasses,
   mapClassActionError,
   partitionClasses,
+  resolveJoinClassOutcome,
   shouldAcceptVisibilityResponse,
 } from '../src/services/classVisibility.js'
 
@@ -276,4 +277,49 @@ test('AUD-03: mapClassActionError maps JOIN_CLASS, CREATE_CLASS, LOAD_CLASSES, H
     assert.equal(actual, expected, `${action} should return expected English message`)
     assert.equal(VIETNAMESE_CHAR_RE.test(actual), false, `${action} leaked Vietnamese text: ${actual}`)
   }
+})
+
+test('resolveJoinClassOutcome handles new class, already-joined active, already-joined hidden, and missing id safely', () => {
+  const existing = [
+    { id: 10, name: 'Applied Algorithms', hidden: false },
+    { id: 11, name: 'Software Engineering', hidden: true },
+  ]
+
+  // 1. New class (including rejoin after leave/remove)
+  assert.deepEqual(resolveJoinClassOutcome(existing, { id: 12, name: 'Databases' }), {
+    alreadyJoined: false,
+    wasHidden: false,
+    navigateTo: null,
+  })
+
+  // 2. Already enrolled and active (numeric vs string id)
+  assert.deepEqual(resolveJoinClassOutcome(existing, { id: '10', name: 'Applied Algorithms' }), {
+    alreadyJoined: true,
+    wasHidden: false,
+    navigateTo: '/classes/10/stream',
+  })
+
+  // 3. Already enrolled and hidden (must preserve hidden flag without unhiding)
+  assert.deepEqual(resolveJoinClassOutcome(existing, { id: 11, name: 'Software Engineering' }), {
+    alreadyJoined: true,
+    wasHidden: true,
+    navigateTo: '/classes/11/stream',
+  })
+
+  // 4. Null / undefined / missing id / non-array existing list
+  assert.deepEqual(resolveJoinClassOutcome(existing, null), {
+    alreadyJoined: false,
+    wasHidden: false,
+    navigateTo: null,
+  })
+  assert.deepEqual(resolveJoinClassOutcome(existing, {}), {
+    alreadyJoined: false,
+    wasHidden: false,
+    navigateTo: null,
+  })
+  assert.deepEqual(resolveJoinClassOutcome(null, { id: 10 }), {
+    alreadyJoined: false,
+    wasHidden: false,
+    navigateTo: null,
+  })
 })

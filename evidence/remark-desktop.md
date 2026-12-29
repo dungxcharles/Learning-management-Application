@@ -149,3 +149,23 @@ Ghi nhận bằng chứng kiểm thử thực tế cho từng lượt triển kh
 - Xác minh sau dọn: `docker ps -a` chỉ còn `learnclass-postgres` nguyên vẹn, cổng `15447`/`18106`/`15202` đều `CLOSED`.
 - **Tổng kết đợt `RMK v1.0`:** **14/14 GATE Đạt**, **11/11 AC Đạt**.
 - **Next action:** Dừng chờ Supervisor review chốt cuối toàn đợt `RMK v1.0` trước khi commit/push/merge.
+
+---
+
+## Cải tiến UX nhỏ (Phương án 1 — Join lại mã lớp đã tham gia) — 2026-12-29 15:53 (UTC+07:00)
+
+- **Nhánh:** `main` (nền HEAD `f812fd9`, chưa commit/push/merge; thuần Frontend — `0` sửa `backend/**`, `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package.json`).
+- **Tệp đã sửa:**
+  - `frontend/src/services/classVisibility.js`: thêm hàm thuần `resolveJoinClassOutcome(existingClasses, joinedClass)` trả `{ alreadyJoined, wasHidden, navigateTo }`.
+  - `frontend/src/constants/strings.js`: bổ sung `STRINGS.classes.alreadyJoined` và `STRINGS.classes.alreadyJoinedHidden`.
+  - `frontend/src/pages/ClassListPage.jsx`: dùng `useNavigate()` + `resolveJoinClassOutcome(classes, joined)` trong `handleJoinSubmit` để điều hướng thẳng `/classes/${joined.id}/stream` và hiện toast tiếng Anh tương ứng khi lớp đã tham gia (không gọi `unhideClass` khi lớp đang ẩn).
+  - `frontend/test/classVisibility.test.js`: thêm unit test phủ đủ 4 nhánh của `resolveJoinClassOutcome`.
+- **Kiểm chứng:**
+  - `npm run test:classes`: **8/8 PASS**; `npm run test:all`: **165/165 PASS** (`0` fail, `0` skip); `npm run build`: **PASS** (`index-CdMjwgWe.js`).
+  - Trình duyệt thật trên cụm thử cô lập (`learnclass-joinux-pg:15448` / backend `18107` / preview `15203`, Desktop `1366×768`, Student `student_joinux`, host-verified `BROWSER_HOST_FACTS`, `0` console/page/5xx error):
+    1. Join lớp mới (`OFDFYX`): giữ nguyên `/classes`, toast `"Joined class successfully."`, `Active classes 2` / `Hidden classes 0`.
+    2. Join lại lớp đang Active (`YHFE8M`): đóng modal, toast `"You are already enrolled in this class."`, điều hướng thẳng `/classes/1/stream`, quay về `/classes` vẫn `Active classes 2`.
+    3. Ẩn lớp (`Hidden classes 1`) → nhập lại mã lớp (`OFDFYX`): đóng modal, toast `"You are already enrolled in this class (hidden)."`, điều hướng thẳng `/classes/2/stream`, **`0` lời gọi `DELETE /classes/2/hide`**, quay về `/classes` lớp vẫn nằm ở `Hidden classes 1`.
+    4. Hồi quy `FUNC-01`: `Leave Class` lớp đang ẩn → nhập mã `OFDFYX` join lại → tính là join mới, ở `/classes`, toast `"Joined class successfully."`, `Active classes 2` / `Hidden classes 0`.
+- **Dọn dẹp:** Đã tắt daemon `18107` & `15203`, xóa `learnclass-joinux-pg` và `logs/join-ux/`; `docker ps -a` chỉ còn `learnclass-postgres`, cổng `15448`/`18107`/`15203` đều `CLOSED`, `git diff --check` exit `0`.
+- **Next action:** Dừng chờ review trước khi commit/push/merge.

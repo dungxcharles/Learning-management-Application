@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
 import { authService } from '../services/authService.js'
@@ -13,6 +13,7 @@ import {
   getVisibleClasses,
   mapClassActionError,
   partitionClasses,
+  resolveJoinClassOutcome,
   shouldAcceptVisibilityResponse,
 } from '../services/classVisibility.js'
 import EmptyState from '../components/EmptyState.jsx'
@@ -50,6 +51,7 @@ function formatClassDate(iso) {
  */
 export default function ClassListPage() {
   useDocumentTitle('Classes')
+  const navigate = useNavigate()
   const { showToast } = useToast()
   const currentUser = authService.getCurrentUser()
   const isTeacher = currentUser?.role === 'TEACHER'
@@ -223,10 +225,21 @@ export default function ClassListPage() {
 
     setJoinLoading(true)
     try {
-      await classService.joinClass(joinCode.trim().toUpperCase())
-      showToast({ type: 'success', message: STRINGS.classes.joinSuccess })
+      const joined = await classService.joinClass(joinCode.trim().toUpperCase())
+      const outcome = resolveJoinClassOutcome(classes, joined)
       setShowJoinModal(false)
       setJoinCode('')
+      if (outcome.alreadyJoined && outcome.navigateTo) {
+        showToast({
+          type: 'info',
+          message: outcome.wasHidden
+            ? STRINGS.classes.alreadyJoinedHidden
+            : STRINGS.classes.alreadyJoined,
+        })
+        navigate(outcome.navigateTo)
+        return
+      }
+      showToast({ type: 'success', message: STRINGS.classes.joinSuccess })
       setView(CLASS_VIEWS.ACTIVE)
       loadClasses(scopeKeyRef.current)
     } catch (err) {

@@ -354,6 +354,8 @@ export const STRINGS = {
     emptyTeacher: 'You have not created any classes yet.',
     emptyStudent: 'You have not joined any classes yet.',
     joinSuccess: 'Joined class successfully.',
+    alreadyJoined: 'You are already enrolled in this class.',
+    alreadyJoinedHidden: 'You are already enrolled in this class (hidden).',
     leaveSuccess: 'You have left the class.',
     createSuccess: 'Class created successfully.',
     createdWithCode: 'Class created! Share this join code with your students:',
