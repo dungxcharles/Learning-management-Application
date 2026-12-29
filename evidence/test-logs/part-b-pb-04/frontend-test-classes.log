@@ -1,0 +1,14 @@
+npm notice run learnclass-frontend@0.1.0 test:classes
+npm notice run node --test test/classVisibility.test.js
+✔ partitionClasses separates Active and Hidden classes while preserving order (0.92238ms)
+✔ applyClassVisibilityChange toggles Hide and Unhide immutably and getVisibleClasses follows selected view (0.185729ms)
+✔ switching accounts resets visibility state and rejects stale responses from previous session (0.143457ms)
+✔ formatDescriptionPreview collapses blank descriptions and normalizes whitespace safely (0.135651ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51.297869

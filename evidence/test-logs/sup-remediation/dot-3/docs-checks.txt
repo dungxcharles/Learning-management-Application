@@ -1,0 +1,48 @@
+Dot 3 - kiem tai lieu va bang chung - 2026-12-29 17:18 (UTC+07:00), HEAD 9472e1c + thay doi chua commit
+
+== Lien ket noi bo (moi file .md trong repo, bo code block)
+Truoc: links 6813 broken 199   (157 trong frontend/docs/patches/, 42 o noi khac)
+Sau:   links 6327 broken 0
+Neo toi muc trong file: truoc 21 hong (evidence/sprint-1.md), sau: anchors 142 bad 0 | target bi gitignore 0 []
+
+== Log trong evidence/
+File .log: 51, con bi .gitignore chan: 0, dung luong: 5168863 byte, lon nhat: 508125 byte
+docs/handover/final-report.md | duong dan log va txt duoc dan: 7 thieu 0 bi chan 0
+evidence/part-b.md | duong dan log va txt duoc dan: 22 thieu 0 bi chan 0
+evidence/sprint-3.md | duong dan log va txt duoc dan: 148 thieu 0 bi chan 0
+evidence/ui.md | duong dan log va txt duoc dan: 44 thieu 0 bi chan 0
+evidence/remark-desktop.md | duong dan log va txt duoc dan: 0 thieu 0 bi chan 0
+evidence/supervisor-audit-remediation.md | duong dan log va txt duoc dan: 11 thieu 0 bi chan 0
+
+== Quet secret trong .log va .txt cua evidence/
+So file .log/.txt da quet: 1241
+Dong in mat khau tam cua Spring: 380 | chua che: 0
+Cap khoa mat khau/secret/token: 380 | gia tri chua che: 0
+JWT: 0
+Bearer: 0
+hash BCrypt: 0
+mat khau trong URL: 0
+private key: 0
+token dich vu: 0
+
+== So sanh docs/erd.md voi schema.sql (ten bang va ten cot)
+15 15 set()
+users 7 ok
+classes 6 ok
+class_member 4 ok
+document 10 ok
+quiz 11 ok
+question 4 ok
+question_option 4 ok
+quiz_attempt 9 ok
+quiz_answer 5 ok
+assignment 11 ok
+submission 12 ok
+notification_state 2 ok
+notification_event 14 ok
+notification 5 ok
+user_hidden_class 3 ok
+
+== File khong duoc sua
+git diff --name-only HEAD -- backend/src/ frontend/src/ backend/pom.xml frontend/package.json: 0 file
+git diff --check: exit 0

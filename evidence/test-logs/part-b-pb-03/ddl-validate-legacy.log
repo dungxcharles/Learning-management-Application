@@ -1,0 +1,41 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-27T21:33:43.329+07:00  INFO 543 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Starting LearnClassApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 543 (/home/mitsuhou/Documents/2026.1/software engineer/learning-management-application/backend/target/learnclass-backend-0.1.0-SNAPSHOT.jar started by mitsuhou in /home/mitsuhou/Documents/2026.1/software engineer/learning-management-application)
+2026-12-27T21:33:43.331+07:00  INFO 543 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-27T21:33:43.842+07:00  INFO 543 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-27T21:33:43.903+07:00  INFO 543 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 14 JPA repository interfaces.
+2026-12-27T21:33:44.301+07:00  INFO 543 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18125 (http)
+2026-12-27T21:33:44.310+07:00  INFO 543 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-27T21:33:44.310+07:00  INFO 543 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-27T21:33:44.330+07:00  INFO 543 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-27T21:33:44.331+07:00  INFO 543 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 971 ms
+2026-12-27T21:33:44.434+07:00  INFO 543 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-27T21:33:44.472+07:00  INFO 543 --- [learnclass] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-27T21:33:44.502+07:00  INFO 543 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-27T21:33:44.684+07:00  INFO 543 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-27T21:33:44.703+07:00  INFO 543 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-27T21:33:44.767+07:00  INFO 543 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@698f4aa
+2026-12-27T21:33:44.774+07:00  INFO 543 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-27T21:33:45.408+07:00  INFO 543 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-27T21:33:45.437+07:00  INFO 543 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T21:33:45.689+07:00  INFO 543 --- [learnclass] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-27T21:33:46.400+07:00  WARN 543 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [REDACTED]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-27T21:33:46.405+07:00  INFO 543 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-27T21:33:46.703+07:00  INFO 543 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18125 (http) with context path '/api/v1'
+2026-12-27T21:33:46.713+07:00  INFO 543 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Started LearnClassApplication in 3.678 seconds (process running for 3.991)
+2026-12-27T21:33:46.782+07:00  INFO 543 --- [learnclass] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-27T21:33:46.784+07:00  INFO 543 --- [learnclass] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-27T21:33:46.785+07:00  INFO 543 --- [learnclass] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

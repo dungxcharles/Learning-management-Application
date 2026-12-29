@@ -1,0 +1,76 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-28T13:47:58.465+07:00  INFO 43523 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Starting LearnClassApplication v0.1.0-SNAPSHOT using Java 21.0.13.1 with PID 43523 (/home/mitsuhou/Documents/2026.1/software engineer/learning-management-application/backend/target/learnclass-backend-0.1.0-SNAPSHOT.jar started by mitsuhou in /home/mitsuhou/Documents/2026.1/software engineer/learning-management-application)
+2026-12-28T13:47:58.467+07:00  INFO 43523 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T13:47:58.961+07:00  INFO 43523 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T13:47:59.023+07:00  INFO 43523 --- [learnclass] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 15 JPA repository interfaces.
+2026-12-28T13:47:59.470+07:00  INFO 43523 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 18131 (http)
+2026-12-28T13:47:59.479+07:00  INFO 43523 --- [learnclass] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28T13:47:59.480+07:00  INFO 43523 --- [learnclass] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-28T13:47:59.503+07:00  INFO 43523 --- [learnclass] [           main] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring embedded WebApplicationContext
+2026-12-28T13:47:59.504+07:00  INFO 43523 --- [learnclass] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1011 ms
+2026-12-28T13:47:59.611+07:00  INFO 43523 --- [learnclass] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-28T13:47:59.649+07:00  INFO 43523 --- [learnclass] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.3.Final
+2026-12-28T13:47:59.682+07:00  INFO 43523 --- [learnclass] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-12-28T13:47:59.851+07:00  INFO 43523 --- [learnclass] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T13:47:59.869+07:00  INFO 43523 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T13:47:59.934+07:00  INFO 43523 --- [learnclass] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@7645e64
+2026-12-28T13:47:59.942+07:00  INFO 43523 --- [learnclass] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T13:48:00.572+07:00  INFO 43523 --- [learnclass] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T13:48:00.600+07:00  INFO 43523 --- [learnclass] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T13:48:00.872+07:00  INFO 43523 --- [learnclass] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-28T13:48:01.610+07:00  WARN 43523 --- [learnclass] [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: [REDACTED]
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-28T13:48:01.619+07:00  INFO 43523 --- [learnclass] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-28T13:48:01.945+07:00  INFO 43523 --- [learnclass] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 18131 (http) with context path '/api/v1'
+2026-12-28T13:48:01.953+07:00  INFO 43523 --- [learnclass] [           main] com.learnclass.LearnClassApplication     : Started LearnClassApplication in 3.766 seconds (process running for 4.047)
+2026-12-28T13:48:16.287+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-7] o.a.c.c.C.[.[localhost].[/api/v1]        : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T13:48:16.287+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-7] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T13:48:16.288+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-7] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-12-28T13:48:17.224+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-9] c.learnclass.storage.FileStorageService  : Stored file qa02_syllabus_a.pdf (607 bytes) as b88e69a3-0d95-4247-a442-b2679cdf3996
+2026-12-28T13:48:17.288+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-1] c.learnclass.storage.FileStorageService  : Stored file qa02_10mb_a.pdf (10400000 bytes) as c1fedec4-b0e9-4365-a1c6-808f22fa7d3b
+2026-12-28T13:48:17.418+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-9] c.learnclass.storage.FileStorageService  : Stored file qa02_syllabus_b.pdf (607 bytes) as 6c1af810-611d-4f3e-b561-cd9800c1c964
+2026-12-28T13:48:17.464+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-1] c.learnclass.storage.FileStorageService  : Stored file qa02_10mb_b.pdf (10400000 bytes) as a858d748-2342-4002-a23d-dfde983c5a8d
+2026-12-28T13:48:18.748+07:00  INFO 43523 --- [learnclass] [1-18131-exec-50] c.learnclass.storage.FileStorageService  : Stored file perf_s11_report_10mb.pdf (10400000 bytes) as 343b7a1f-d78c-492e-a140-7036acb5a46b
+2026-12-28T13:48:18.800+07:00  INFO 43523 --- [learnclass] [1-18131-exec-45] c.learnclass.storage.FileStorageService  : Stored file perf_s12_report_10mb.pdf (10400000 bytes) as d92ce240-48e0-4342-b4ae-4d9589499dca
+2026-12-28T13:48:18.843+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-3] c.learnclass.storage.FileStorageService  : Stored file perf_s13_report_10mb.pdf (10400000 bytes) as 003ade54-0c15-4fa9-9847-eaecb81a1b68
+2026-12-28T13:48:18.901+07:00  INFO 43523 --- [learnclass] [1-18131-exec-24] c.learnclass.storage.FileStorageService  : Stored file perf_s18_report_10mb.pdf (10400000 bytes) as 80ff5b54-9f5c-4496-8e93-9a72679f3251
+2026-12-28T13:48:18.901+07:00  INFO 43523 --- [learnclass] [1-18131-exec-42] c.learnclass.storage.FileStorageService  : Stored file perf_s30_report_10mb.pdf (10400000 bytes) as ef05ebf8-4e9d-4d05-b4a0-0d164dc83c3c
+2026-12-28T13:48:18.910+07:00  INFO 43523 --- [learnclass] [1-18131-exec-46] c.learnclass.storage.FileStorageService  : Stored file perf_s32_report_10mb.pdf (10400000 bytes) as 65ebd4fe-0a4d-4bed-b7ee-f9065e5d6abf
+2026-12-28T13:48:18.910+07:00  INFO 43523 --- [learnclass] [.1-18131-exec-6] c.learnclass.storage.FileStorageService  : Stored file perf_s16_report_10mb.pdf (10400000 bytes) as 37e655b8-2b2c-4135-bc74-e057776dfd1f
+2026-12-28T13:48:18.918+07:00  INFO 43523 --- [learnclass] [1-18131-exec-27] c.learnclass.storage.FileStorageService  : Stored file perf_s34_report_10mb.pdf (10400000 bytes) as 303365ee-42f2-4a9c-8b8b-567ef439256a
+2026-12-28T13:48:18.919+07:00  INFO 43523 --- [learnclass] [1-18131-exec-21] c.learnclass.storage.FileStorageService  : Stored file perf_s17_report_10mb.pdf (10400000 bytes) as bff3393d-8b95-4b3e-90d5-b3a90c3a4eba
+2026-12-28T13:48:18.927+07:00  INFO 43523 --- [learnclass] [1-18131-exec-11] c.learnclass.storage.FileStorageService  : Stored file perf_s31_report_10mb.pdf (10400000 bytes) as 14a5c2b0-3817-4890-ba77-d9d0ffc67528
+2026-12-28T13:48:18.927+07:00  INFO 43523 --- [learnclass] [1-18131-exec-19] c.learnclass.storage.FileStorageService  : Stored file perf_s15_report_10mb.pdf (10400000 bytes) as e7a42fe4-0597-4502-8bab-411a6387b708
+2026-12-28T13:48:18.935+07:00  INFO 43523 --- [learnclass] [1-18131-exec-18] c.learnclass.storage.FileStorageService  : Stored file perf_s33_report_10mb.pdf (10400000 bytes) as 5b989c7d-d397-4224-bd17-f51a8565da5d
+2026-12-28T13:48:18.936+07:00  INFO 43523 --- [learnclass] [1-18131-exec-14] c.learnclass.storage.FileStorageService  : Stored file perf_s14_report_10mb.pdf (10400000 bytes) as 9eefde5d-748b-48a2-98e2-159c640d42f0
+2026-12-28T13:49:33.259+07:00  INFO 43523 --- [learnclass] [1-18131-exec-21] c.learnclass.storage.FileStorageService  : Stored file qa02_syllabus_a.pdf (607 bytes) as 53dac09a-1449-4afe-b710-a4576ded4f67
+2026-12-28T13:49:33.299+07:00  INFO 43523 --- [learnclass] [1-18131-exec-36] c.learnclass.storage.FileStorageService  : Stored file qa02_10mb_a.pdf (10400000 bytes) as b6dc7eea-998b-4838-95d7-fceddb0f44d9
+2026-12-28T13:49:33.346+07:00  INFO 43523 --- [learnclass] [1-18131-exec-18] c.learnclass.storage.FileStorageService  : Stored file qa02_syllabus_b.pdf (607 bytes) as 866c44c5-26f3-44e2-8ea9-e2885ed65e37
+2026-12-28T13:49:33.387+07:00  INFO 43523 --- [learnclass] [1-18131-exec-43] c.learnclass.storage.FileStorageService  : Stored file qa02_10mb_b.pdf (10400000 bytes) as ec7a63ca-3d41-467b-8b86-9362de834821
+2026-12-28T13:49:34.172+07:00  INFO 43523 --- [learnclass] [1-18131-exec-84] c.learnclass.storage.FileStorageService  : Stored file perf_s11_report_10mb.pdf (10400000 bytes) as 8d217786-2f17-4ed9-a450-c7051cf19047
+2026-12-28T13:49:34.215+07:00  INFO 43523 --- [learnclass] [1-18131-exec-21] c.learnclass.storage.FileStorageService  : Stored file perf_s12_report_10mb.pdf (10400000 bytes) as 50c13d6e-937c-4f07-b12e-0e93e2cef47c
+2026-12-28T13:49:34.257+07:00  INFO 43523 --- [learnclass] [1-18131-exec-89] c.learnclass.storage.FileStorageService  : Stored file perf_s13_report_10mb.pdf (10400000 bytes) as c8582f5a-ec31-401c-999b-4453438522f4
+2026-12-28T13:49:34.315+07:00  INFO 43523 --- [learnclass] [1-18131-exec-78] c.learnclass.storage.FileStorageService  : Stored file perf_s18_report_10mb.pdf (10400000 bytes) as 1179bf88-bc7d-4383-810c-6dee3fcbcde4
+2026-12-28T13:49:34.320+07:00  INFO 43523 --- [learnclass] [1-18131-exec-18] c.learnclass.storage.FileStorageService  : Stored file perf_s34_report_10mb.pdf (10400000 bytes) as 8b4a7aa8-b359-4f4d-b66e-06772f6048a9
+2026-12-28T13:49:34.324+07:00  INFO 43523 --- [learnclass] [1-18131-exec-61] c.learnclass.storage.FileStorageService  : Stored file perf_s14_report_10mb.pdf (10400000 bytes) as 9e12ad4c-67f2-4639-9fc4-a495b95c6705
+2026-12-28T13:49:34.329+07:00  INFO 43523 --- [learnclass] [1-18131-exec-64] c.learnclass.storage.FileStorageService  : Stored file perf_s31_report_10mb.pdf (10400000 bytes) as 28a321ef-dacf-4c7a-acff-45855b8c560b
+2026-12-28T13:49:34.334+07:00  INFO 43523 --- [learnclass] [1-18131-exec-81] c.learnclass.storage.FileStorageService  : Stored file perf_s15_report_10mb.pdf (10400000 bytes) as 2ce706ee-6ed1-4b5d-8d8f-8b1dc2b556a2
+2026-12-28T13:49:34.338+07:00  INFO 43523 --- [learnclass] [1-18131-exec-76] c.learnclass.storage.FileStorageService  : Stored file perf_s32_report_10mb.pdf (10400000 bytes) as a0c97239-ad81-4c2e-8125-ceb17f7c57f5
+2026-12-28T13:49:34.344+07:00  INFO 43523 --- [learnclass] [1-18131-exec-88] c.learnclass.storage.FileStorageService  : Stored file perf_s16_report_10mb.pdf (10400000 bytes) as 59416031-5258-48c6-a69f-91b3d8d4fe0c
+2026-12-28T13:49:34.346+07:00  INFO 43523 --- [learnclass] [1-18131-exec-17] c.learnclass.storage.FileStorageService  : Stored file perf_s30_report_10mb.pdf (10400000 bytes) as 8b4ebc57-2465-444a-b1da-02ee219df95a
+2026-12-28T13:49:34.352+07:00  INFO 43523 --- [learnclass] [1-18131-exec-43] c.learnclass.storage.FileStorageService  : Stored file perf_s17_report_10mb.pdf (10400000 bytes) as 0cf95600-86b1-4112-b17b-4fbd76092f11
+2026-12-28T13:49:34.353+07:00  INFO 43523 --- [learnclass] [1-18131-exec-66] c.learnclass.storage.FileStorageService  : Stored file perf_s33_report_10mb.pdf (10400000 bytes) as 79fe63cf-d5b0-41a3-8524-4761388bc9f9
+2026-12-28T13:49:54.833+07:00  INFO 43523 --- [learnclass] [1-18131-exec-63] c.learnclass.storage.FileStorageService  : Stored file qa02_a2_handout.pdf (596 bytes) as 95cb2364-321d-40d1-8b51-b539aa9e8474

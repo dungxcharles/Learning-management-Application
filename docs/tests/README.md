@@ -1,10 +1,20 @@
 # LearnClass — Bộ test case tham chiếu
 
-**Trạng thái bàn giao:** Đã soạn 89 kịch bản cho 50 case trong plan. Các kịch bản đều **chưa chạy trên ứng dụng**.
+**Trạng thái bàn giao (29/12/2026):** 92 kịch bản cho 50 case trong plan. Ứng dụng đã được nghiệm thu qua Sprint 1–3, `QA-01`, `QA-02`, `REL-01` và các đợt bổ sung; các file kịch bản giữ expected, kết quả thực tế nằm trong evidence:
+
+| Phạm vi | Kết quả | Bằng chứng |
+|---|---|---|
+| MVP Sprint 1–3 (`QA-01`, `QA-02`) | 42/42 AC, 14/14 tình huống §11, 9/9 NFR-01..09, Demo 8/8 bước; `NFR-10` Đạt | [Sprint 1](../../evidence/sprint-1.md), [2](../../evidence/sprint-2.md), [3](../../evidence/sprint-3.md) |
+| `STAB v1.1` (`STAB-00..12`) | 59/59 GATE, 20/20 AC, đã chốt | [results](stabilization/results.md) |
+| `PART-B v1.0` (`LP-02..04`, `PB-01..06`) | 26/27 GATE và 22/23 AC Đạt; `GATE-PB-06-04` và `AC-PB-G02` **Đạt có ngoại lệ** | [results](part-b/results.md) |
+| `RMK v1.0` (`RMK-01..05`) | 14/14 GATE, 11/11 AC, đã chốt | [results](remark-desktop/results.md) |
+| Tham gia lại lớp (`25f555f`, `SUP-09`) | [`TC-CL-03-03..05`](sprint-1/cl-03.md) Đạt | [evidence](../../evidence/supervisor-audit-remediation.md) |
+| Khắc phục audit `SUP-01..23` | Backend 415/415, Frontend 178/178 | [evidence](../../evidence/supervisor-audit-remediation.md) |
+| Microsoft Edge, Mozilla Firefox (Spec §9.5) | **Chưa chạy** | [lý do](../handover/final-report.md) |
 
 [Spec và tiêu chí nghiệm thu](../../Spec.md) · [Roadmap](../../PLAN.md) · [Demo §12.7](e2e-demo.md) · [Ma trận §11 và NFR](coverage.md)
 
-**Bộ bổ sung STAB (07/12/2026):** [Test theo từng task trong 7 chặng](stabilization/README.md), giữ 43 TC sản phẩm và ma trận 20 AC theo [đặc tả đã duyệt](../stabilization/spec.md). Mỗi task STAB-00..12 có file test và tập kiểm bắt buộc; chỉ đủ toàn bộ Đạt mới được qua. [Kết quả hiện hành](stabilization/results.md) phân biệt kiểm tài liệu với test ứng dụng (Chưa chạy). B07/B09/B10 rút khỏi đợt, không đánh dấu đã sửa.
+**Bộ bổ sung STAB (07/12/2026):** [Test theo từng task trong 7 chặng](stabilization/README.md), giữ 43 TC sản phẩm và ma trận 20 AC theo [đặc tả đã duyệt](../stabilization/spec.md). Mỗi task STAB-00..12 có file test và tập kiểm bắt buộc; chỉ đủ toàn bộ Đạt mới được qua. [Kết quả hiện hành](stabilization/results.md): đã chốt 59/59 GATE và 20/20 AC. B07/B09/B10 rút khỏi đợt này và được làm ở `PB-01`.
 
 **Bộ bổ sung Phần B (`PART-B v1.0` · 27/12/2026):** [Bộ test & 27 GATE Phần B](part-b/README.md) theo [Spec Phần B](../part-b/spec.md) · [Kết quả hiện hành](part-b/results.md).
 
@@ -31,7 +41,7 @@
 | [AU-06 · Đổi mật khẩu và thay phiên](sprint-1/au-06.md) | 2 |
 | [CL-01 · Tạo lớp và sinh mã tham gia](sprint-1/cl-01.md) | 1 |
 | [CL-02 · Danh sách, chi tiết và sửa lớp](sprint-1/cl-02.md) | 1 |
-| [CL-03 · Tham gia lớp bằng mã](sprint-1/cl-03.md) | 2 |
+| [CL-03 · Tham gia lớp bằng mã](sprint-1/cl-03.md) | 5 |
 | [CL-04 · Rời lớp và xóa thành viên](sprint-1/cl-04.md) | 2 |
 | [CL-05 · Xóa lớp rỗng](sprint-1/cl-05.md) | 1 |
 | [DOC-01 · Đăng tài liệu lớp](sprint-1/doc-01.md) | 1 |

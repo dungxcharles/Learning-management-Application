@@ -9,8 +9,8 @@
 - **Sản phẩm:** LearnClass — Hệ thống Quản lý Học tập Web (Learning Management System)
 - **Môn học:** Nhập môn Công nghệ Phần mềm — Trường Công nghệ Thông tin và Truyền thông (SoICT), Đại học Bách khoa Hà Nội (HUST)
 - **Đội dự án (Global ICT Program IT-E7, lớp ICT-K69):** Lưu Thành Trung, Nguyễn Tiến Dũng, Nguyễn Khắc Khiêm, Vũ Sinh Hùng, Đinh Huy Nam Khánh, Trần Quang Thắng (phân công vai trò M1–M6 theo [Spec.md §13.1](../../Spec.md))
-- **Nhánh / Mốc bàn giao:** nhánh `feat/remaining`, nền chốt sau kiểm toán độc lập (đã hoàn tất MVP Sprint 1–3, `STAB v1.1`, `PART-B v1.0`, `QA-01`, `QA-02`, `REL-01` và đóng trọn gói `AUD-01..09`, `FIND-01..03`, `GK-01..06`, `MIN-01..02`)
-- **Ngày hoàn tất kiểm chứng bàn giao (`REL-01` & Zero-Trust Audit):** `28/12/2026`
+- **Nhánh / Mốc bàn giao:** nhánh `fix/supervisor-audit-remediation`, mã nguồn chốt tại **`9472e1c`** (tách từ `main` `25f555f`; chưa merge vào `main` tại lúc viết). Gồm MVP Sprint 1–3, `STAB v1.1`, CR `1c5194f`, `PART-B v1.0`, `QA-01`, `QA-02`, `REL-01`, `AUD-01..09`, `FIND-01..03`, `GK-01..06`, `MIN-01..02`, `RMK v1.0` (`f812fd9`), cải tiến tham gia lại lớp (`25f555f`) và khắc phục audit `SUP-01..23` (`f6e72e6`, `9472e1c`, cùng đợt đồng bộ tài liệu này)
+- **Ngày kiểm chứng:** `REL-01` & Zero-Trust Audit lần 1 `28/12/2026`; bản cuối sau `RMK v1.0` và `SUP-01..23` `29/12/2026`
 - **Công nghệ cốt lõi:** Java 17/21 · Spring Boot 3.x · Spring Security (JWT + `tokenVersion`) · Spring Data JPA / Hibernate (`ddl-auto=validate`) · PostgreSQL 16/18 (15 bảng) · React 18 · Vite 5 · React Router 6 · Axios (0 thư viện icon ngoài, 0 dependency test ngoài)
 
 ---
@@ -21,9 +21,9 @@
 |---:|---|---|---|
 | 1 | Ứng dụng Web **LearnClass** hoàn chỉnh phục vụ Demo §12.7 | Backend Spring Boot ([backend/](../../backend/)) + Frontend React/Vite ([frontend/](../../frontend/)) — đã chạy thông suốt 8/8 bước Demo §12.7 trên trình duyệt thật | **Đạt** |
 | 2 | Toàn bộ mã nguồn Backend, Frontend và `docker-compose.yml` | [backend/pom.xml](../../backend/pom.xml), [backend/src/](../../backend/src/), [frontend/package.json](../../frontend/package.json), [frontend/src/](../../frontend/src/), [docker-compose.yml](../../docker-compose.yml) | **Đạt** |
-| 3 | Bản Đặc tả yêu cầu sản phẩm | [Spec.md](../../Spec.md) (Baseline v2.0 MVP) · [docs/stabilization/spec.md](../stabilization/spec.md) (`STAB v1.1`) · [docs/part-b/spec.md](../part-b/spec.md) (`PART-B v1.0`) | **Đạt** |
+| 3 | Bản Đặc tả yêu cầu sản phẩm | [Spec.md](../../Spec.md) (Baseline v2.0 MVP) · [docs/stabilization/spec.md](../stabilization/spec.md) (`STAB v1.1`) · [docs/part-b/spec.md](../part-b/spec.md) (`PART-B v1.0`) · [docs/remark-desktop/spec.md](../remark-desktop/spec.md) (`RMK v1.0`) | **Đạt** |
 | 4 | Tài liệu Thiết kế hệ thống (ERD, REST API, UI Spec, Mockups) | [docs/erd.md](../erd.md) (15 bảng) · [docs/api.md](../api.md) (51 endpoints `/api/v1`) · [docs/ui-spec.md](../ui-spec.md) · [docs/ui-index.md](../ui-index.md) · [docs/mockups/README.md](../mockups/README.md) | **Đạt** |
-| 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & báo cáo kết quả kiểm thử | [docs/tests/README.md](../tests/README.md) · [docs/tests/e2e-demo.md](../tests/e2e-demo.md) · [docs/handover/demo-seed.md](demo-seed.md) · [evidence/sprint-1.md](../../evidence/sprint-1.md) · [evidence/sprint-2.md](../../evidence/sprint-2.md) · [evidence/sprint-3.md](../../evidence/sprint-3.md) · [evidence/stabilization.md](../../evidence/stabilization.md) · [evidence/part-b.md](../../evidence/part-b.md) | **Đạt** |
+| 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & báo cáo kết quả kiểm thử | [docs/tests/README.md](../tests/README.md) · [docs/tests/e2e-demo.md](../tests/e2e-demo.md) · [docs/handover/demo-seed.md](demo-seed.md) · [evidence/sprint-1.md](../../evidence/sprint-1.md) · [evidence/sprint-2.md](../../evidence/sprint-2.md) · [evidence/sprint-3.md](../../evidence/sprint-3.md) · [evidence/stabilization.md](../../evidence/stabilization.md) · [evidence/part-b.md](../../evidence/part-b.md) · [evidence/remark-desktop.md](../../evidence/remark-desktop.md) · [evidence/supervisor-audit-remediation.md](../../evidence/supervisor-audit-remediation.md) | **Đạt** |
 | 6 | Tài liệu hướng dẫn cài đặt, khởi chạy, sử dụng & Báo cáo tổng kết | [README.md](../../README.md) · [frontend/README.md](../../frontend/README.md) · [docs/handover/final-report.md](final-report.md) (tài liệu này) | **Đạt** |
 
 ---
@@ -31,6 +31,18 @@
 ## 3. Tổng hợp kết quả nghiệm thu toàn dự án
 
 ### 3.1. Bộ kiểm thử tự động & Đóng gói bản cuối
+
+**Bản cuối (`9472e1c`, 29/12/2026):**
+
+| Tầng kiểm thử | Lệnh chuẩn | Kết quả thực tế | Bằng chứng |
+|---|---|---|---|
+| **Backend Unit & Integration** | `mvn -B -o clean verify`, JDK 17, PostgreSQL 16.16 UTF-8 15 bảng, `ddl-auto=validate` | **415/415 PASS** (`0` fail, `0` error, `0` skip, `HHH90003004=0`) | [backend-verify-final.txt](../../evidence/test-logs/sup-remediation/dot-2/backend-verify-final.txt) |
+| **Frontend Unit Tests** | `npm run test:all` | **178/178 PASS** | [frontend-test-build-bundle.txt](../../evidence/test-logs/sup-remediation/dot-2/frontend-test-build-bundle.txt) |
+| **Frontend Production Build & Bundle Audit** | `npm run build` | **PASS** (`index-CxIrvg2e.js` 547.00 kB, `index-IZELLnWR.css` 55.69 kB; `0` tham chiếu `demo123`, `loginAs`, `mockDb`) | [frontend-test-build-bundle.txt](../../evidence/test-logs/sup-remediation/dot-2/frontend-test-build-bundle.txt) |
+
+Cấu hình vận hành của bản cuối: `DB_POOL_MAX_SIZE` (mặc định **30** kết nối cho mỗi Backend) và `server.tomcat.max-swallow-size: 100MB` (để upload quá cỡ nhận được `413`). Hướng dẫn ở [README.md](../../README.md).
+
+**Mốc `REL-01` (28/12/2026), giữ để truy vết.** Migration `V002`, dry-run `REL-01.02`, `QA-01` và `QA-02` không chạy lại sau mốc này; `schema.sql`, `V001`, `V002` không đổi từ đó.
 
 | Tầng kiểm thử | Lệnh chuẩn | Kết quả thực tế | Bằng chứng |
 |---|---|---|---|
@@ -47,7 +59,12 @@
 | **MVP Sprint 1–3 (`QA-01`)** | 42 AC (`Spec.md §12.1–§12.6`), 14 tình huống đồng thời (`§11.1–§11.14`), 9 NFR (`NFR-01..09`), Demo E2E 8 bước (`§12.7`) | **42/42 AC**, **14/14 §11**, **9/9 NFR**, **8/8 bước Demo Đạt** (`U-17` xóa PDF A vật lý, BCrypt `$2a$`, `0` defect mở sau khi đóng `DEF-QA01-01`) | [ac-coverage-matrix.json](../../evidence/test-logs/sprint-3-qa-01/ac-coverage-matrix.json) · [concurrency-nfr-matrix.json](../../evidence/test-logs/sprint-3-qa-01/concurrency-nfr-matrix.json) · [e2e-demo-results.json](../../evidence/test-logs/sprint-3-qa-01/e2e-demo-results.json) |
 | **Hiệu năng 50 người dùng (`QA-02` / `NFR-10`)** | 50 tài khoản đồng thời (`>= 500` API req, `p95 < 1.5 s`), truyền file `10,400,000` bytes đơn & 10 đồng thời (`p95 < 5.0 s`), đo trình duyệt đa lớp | **Đạt:** Pha 1 `626/626` (`0` lỗi, **`p95 = 50.90 ms`**, `max = 106.64 ms`, `1,607.61 RPS`); Pha 2 Download 10× **`p95 = 80.35 ms`**, Upload 10× **`p95 = 89.58 ms`** (`15/15` tệp 10.4 MB trên đĩa); Pha 3 UI `52/52` `200 OK` (API `max = 60.33 ms`, tải 10 MB `22.66 ms`); `0` lỗi backend | [phase1-50users-api.json](../../evidence/test-logs/sprint-3-qa-02/phase1-50users-api.json) · [phase2-10mb-transfer.json](../../evidence/test-logs/sprint-3-qa-02/phase2-10mb-transfer.json) · [phase3-browser-timing.json](../../evidence/test-logs/sprint-3-qa-02/phase3-browser-timing.json) |
 | **Đợt ổn định `STAB v1.1`** | 59 GATE bắt buộc, 20 AC Phần A (`STAB-00` → `STAB-12`) | **59/59 GATE**, **20/20 AC Phần A Đạt** | [docs/tests/stabilization/results.md](../tests/stabilization/results.md) · [evidence/stabilization.md](../../evidence/stabilization.md) |
-| **Đợt Phần B `PART-B v1.0`** | 27 GATE bắt buộc (Wave 1–3: `LP-02..04` + `PB-01..06`), 23 AC, Responsive 4 khung hình | **27/27 GATE**, **23/23 AC Đạt**; đo tự động **68/68** ô (12 nhóm màn hình × `390×844`/`768`/`1105`/`1920`, `0` tràn ngang) | [docs/tests/part-b/results.md](../tests/part-b/results.md) · [evidence/part-b.md](../../evidence/part-b.md) · [viewport-12x4-measurements.json](../../evidence/test-logs/part-b-pb-06/viewport-12x4-measurements.json) |
+| **Đợt Phần B `PART-B v1.0`** | 27 GATE bắt buộc (Wave 1–3: `LP-02..04` + `PB-01..06`), 23 AC, Responsive 4 khung hình | **26/27 GATE Đạt + 1 Đạt có ngoại lệ**, **22/23 AC Đạt + `AC-PB-G02` Đạt có ngoại lệ**: còn lỗi Mobile/Tablet `UI-03`, `UI-06`, `UI-10` ([Remark.md mục C](../remark-desktop/Remark.md)), tạm hoãn theo `RMK-D-04`. Phép đo **68/68** ô (`scrollWidth - innerWidth`) bị `overflow-x: clip` che nên không phát hiện được nội dung bị cắt | [docs/tests/part-b/results.md](../tests/part-b/results.md) · [evidence/part-b.md](../../evidence/part-b.md) · [viewport-12x4-measurements.json](../../evidence/test-logs/part-b-pb-06/viewport-12x4-measurements.json) |
+| **Hoàn thiện Desktop `RMK v1.0`** | 14 GATE (`RMK-01..05`), 11 AC, Desktop `1366×768` & `1920×1080` | **14/14 GATE**, **11/11 AC Đạt** (`f812fd9`); gồm sửa `FUNC-01` (tham gia lại lớp vẫn bị ẩn) | [docs/tests/remark-desktop/results.md](../tests/remark-desktop/results.md) · [evidence/remark-desktop.md](../../evidence/remark-desktop.md) |
+| **Tham gia lại lớp (`25f555f` + `SUP-09`)** | Nhập lại mã của lớp đã tham gia: báo rõ, mở đúng lớp, giữ trạng thái ẩn | **Đạt**; server trả `alreadyJoined` | [TC-CL-03-03..05](../tests/sprint-1/cl-03.md) · [evidence](../../evidence/supervisor-audit-remediation.md) |
+| **Khắc phục audit `SUP-01..23`** | 23 phát hiện, 3 đợt | Đợt 1 và 2: 19 mục đã sửa trong mã và kiểm chứng. Đợt 3: `SUP-05`, `SUP-07`, `SUP-08`, `SUP-22` chỉ sửa tài liệu và bằng chứng. `SUP-05` ghi nhận ngoại lệ, **không** sửa lỗi Mobile/Tablet | [mục 3.4](#34-khắc-phục-audit-sup-0123-29122026) · [evidence](../../evidence/supervisor-audit-remediation.md) |
+
+**Chấm bài:** `FE-PL-08` của prototype (một nút **Save all** cho cả bảng) đã được thay bằng chấm trực tiếp từng dòng theo CR `1c5194f` ([báo cáo](../../evidence/cr-grading-direct/report.md)) trong `AssignmentSubmissionsView.jsx`. `SUP-19` bổ sung hộp thoại hỏi trước khi rời màn hình lúc còn phần chưa lưu.
 
 ### 3.3. Khắc phục kiểm toán độc lập (Zero-Trust Audit trên nền `7421ef1`)
 
@@ -63,6 +80,19 @@
   - `GK-01..06` & `MIN-01..02`: Sửa toàn bộ khóa `STRINGS.*` bị thiếu trên `ClassDetailPage`/`DocumentsTab` (`0` `undefined`), chuẩn hóa XML & dịch tiếng Anh `69/69` SVG, ẩn `/demo-states` trên 3 trang lỗi ở production (`0` tham chiếu), thay 5 slot `media-*` sang SVG vector `16:10` (`0` HTTP `404` trên `/`), giữ `from.search` khi redirect sau Login (`158/158` FE tests), bổ sung `@ExceptionHandler(HttpRequestMethodNotSupportedException.class)` trả `405 METHOD_NOT_ALLOWED` (`378/378` BE tests trên `alphabetical` & `reversealphabetical`) và đồng bộ tên bundle `index-BrLSEY4W.js` cùng tổng số test trên toàn tài liệu ([gk-verification.json](../../evidence/test-logs/sprint-3-audit-fixes/gk-verification.json)).
 - **Quyết định giữ nguyên hợp đồng (`AUD-06` & `AUD-10`):** Giữ nguyên có chủ đích các điểm hợp đồng đã chốt theo `Spec.md` & `docs/api.md` (không đổi cấu trúc/hành vi `AUD-06` & `AUD-10` nhằm bảo toàn 100% tương thích ngược với đặc tả nghiệm thu và bộ test tích hợp hiện hữu).
 
+### 3.4. Khắc phục audit `SUP-01..23` (29/12/2026)
+
+Không đổi `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package.json`.
+
+| Nhóm | Mã | Kết quả |
+|---|---|---|
+| Tải cao và tương tranh | `SUP-01`, `SUP-02`, `SUP-13`, `SUP-14` | 50 Attempt hết hạn cùng lúc: 0 lỗi, chậm nhất 137 ms. Token đã thu hồi không dùng lại được khi có request đồng thời. Khóa lớp theo một thứ tự; trùng mã lớp tự thử lại |
+| Mã lỗi API | `SUP-03`, `SUP-11`, `SUP-12`, `SUP-23` | `400`, `406`, `413`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE` đúng nguyên nhân; DB ngừng không còn làm mất phiên hoặc bản nháp quiz |
+| Phiên và dữ liệu đang nhập | `SUP-10`, `SUP-16`, `SUP-19`, `SUP-20` | Phản hồi `401` đến muộn không xóa phiên mới; đăng nhập lại về đúng trang; lưu câu hỏi lỗi không mất nội dung; hỏi trước khi bỏ điểm chưa lưu; đổi lớp nhanh không hiện nhầm lớp |
+| Lớp học và mật khẩu | `SUP-09`, `SUP-15`, `SUP-21` | `alreadyJoined` do server trả; mật khẩu không quá 72 byte UTF-8 |
+| Giao diện và mã chết | `SUP-04`, `SUP-06`, `SUP-17`, `SUP-18` | Trang lớp có màn lỗi và Retry; đề bài giữ xuống dòng; không còn tài khoản demo trong bundle; nút đóng dùng `AssetImage` |
+| Tài liệu và bằng chứng | `SUP-05`, `SUP-07`, `SUP-08`, `SUP-22` | `AC-PB-G02` ghi lại đúng là Đạt có ngoại lệ; 51 file `.log` được đưa vào Git; tài liệu và liên kết nội bộ được đồng bộ |
+
 ---
 
 ## 4. Minh bạch phạm vi: Hạng mục `Chưa chạy` & Ngoài phạm vi / Dời `V003`
@@ -74,7 +104,13 @@
   - **Mozilla Firefox:** **`Chưa chạy`** — máy chủ Linux có `/usr/bin/firefox` nhưng công cụ trình duyệt tự động trong quy trình kiểm thử chỉ chạy trên động cơ Chromium webview, chưa chạy lượt kiểm hồi quy tự động trên Firefox.
 - **Lưu ý điều kiện mạng `QA-02` (`NFR-10`):** Các phép đo thực hiện trên loopback `127.0.0.1` (~0 ms độ trễ mạng); trên mạng LAN/WAN thực tế (ví dụ `100 Mbps`, truyền thuần `10.4 MB` mất tối thiểu `~0.83 s`), độ trễ ứng dụng `<= 90 ms` vẫn còn biên độ an toàn rất lớn dưới ngưỡng `5.0 s`.
 
-### 4.2. Các tính năng nằm ngoài phạm vi bàn giao (hoặc dời `V003`)
+### 4.2. Lỗi và giới hạn đã biết của bản cuối
+- **Mobile/Tablet:** `UI-03` (card Assignment ở `390×844`), `UI-06` (thanh nav và tab ở `768×1024`), `UI-10` (bảng `/results` ở `390×844`) cùng phần Mobile của `UI-01`, `UI-04`, `UI-14`, tạm hoãn theo `RMK-D-04`.
+- Upload trên 100 MB bị ngắt kết nối thay vì nhận `413`.
+- Hộp thoại “chưa lưu điểm” không chặn được nút Back của trình duyệt.
+- Mọi lỗi truy cập DB chưa có handler riêng, gồm khóa và deadlock, trả `503`.
+
+### 4.3. Các tính năng nằm ngoài phạm vi bàn giao (hoặc dời `V003`)
 - **Đã loại bỏ có chủ đích:** `G10` (cho phép Student upload Document & xem danh sách Members — loại bỏ theo quyết định `PB-D-03` tại [docs/part-b/spec.md](../part-b/spec.md) để bảo toàn 100% ma trận phân quyền `Spec.md §4.2` & `U-14` cùng toàn bộ test `403`).
 - **Dời sang phiên bản sau (`V003` — không thuộc phạm vi MVP / `PART-B v1.0`):**
   - `G09` (đăng Note, `@tag`, đính kèm file bài đăng trên Stream và thông báo từ bài đăng/tag — cần thiết kế bảng & phân quyền riêng ở `V003`).
@@ -94,5 +130,7 @@
    - Tổng hợp Sprint 1–3, `QA-01`, `QA-02`, `REL-01`: [evidence/sprint-1.md](../../evidence/sprint-1.md), [evidence/sprint-2.md](../../evidence/sprint-2.md), [evidence/sprint-3.md](../../evidence/sprint-3.md)
    - Đợt STAB & CR chấm bài trực tiếp: [evidence/stabilization.md](../../evidence/stabilization.md), [evidence/cr-grading-direct/report.md](../../evidence/cr-grading-direct/report.md)
    - Đợt Phần B (`PB-01..06`): [evidence/part-b.md](../../evidence/part-b.md)
+   - Đợt `RMK v1.0` và tham gia lại lớp: [evidence/remark-desktop.md](../../evidence/remark-desktop.md)
+   - Khắc phục audit `SUP-01..23`: [evidence/supervisor-audit-remediation.md](../../evidence/supervisor-audit-remediation.md)
    - Nhật ký kiểm chứng giao diện: [evidence/ui.md](../../evidence/ui.md)
-   - Log & JSON kiểm chứng chi tiết từng đợt: `evidence/test-logs/sprint-3-lp-02/`, `sprint-3-lp-03-04/`, `part-b-pb-01..06/`, `sprint-3-qa-01/`, `sprint-3-qa-02/`, `sprint-3-rel-01/`, `sprint-3-audit-fixes/`
+   - Log & JSON kiểm chứng chi tiết từng đợt: `evidence/test-logs/sprint-3-lp-02/`, `sprint-3-lp-03-04/`, `part-b-pb-01..06/`, `sprint-3-qa-01/`, `sprint-3-qa-02/`, `sprint-3-rel-01/`, `sprint-3-audit-fixes/`, `remark-desktop/`, `sup-remediation/`

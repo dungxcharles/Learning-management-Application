@@ -1,0 +1,36 @@
+npm notice run learnclass-frontend@0.1.0 test:overview
+npm notice run node --test test/overviewData.test.js test/overviewDocumentsData.test.js test/overviewHomeData.test.js test/overviewResultsData.test.js test/globalStatusFilter.test.js
+✔ PB-06.01 (G07): Student status filter classifies Quizzes and Assignments strictly using serverTime (independent of client Date.now) (1.430439ms)
+✔ PB-06.01 (G07): Teacher status filter separates Upcoming, Ready to grade (assignments only), Draft, and Past due (0.551614ms)
+✔ PB-06.01 (G07): buildGlobalFilterParams preserves both classId and status for F5 reload (0.123899ms)
+✔ PB-06.01 (G07): collectReadyToGradeProgress queries only past-due published assignments with concurrency <= 4, partial retry, and abort support (7.648093ms)
+✔ global order: deadline first, null last, class ascending and resource descending (0.94866ms)
+✔ status and exact link preserve server state without client eligibility calculations (0.338072ms)
+✔ fan-out limits concurrency to four and keeps failures distinct from empty results (5.554464ms)
+✔ zero classes performs zero resource calls; aborted work starts no more requests (0.226727ms)
+✔ assignment score uses only own submission and keeps zero distinct from ungraded or absent (0.121875ms)
+✔ retry replaces failed classes only, preserving successful rows without duplicate batches (0.139759ms)
+✔ a malformed or mismatched class payload stays an explicit failure instead of an empty or rewritten list (0.109521ms)
+✔ documentTarget builds safe deep-link and rejects malformed ids (0.771558ms)
+✔ compareOverviewDocuments sorts by microsecond createdAt desc, classId asc, id desc (0.552816ms)
+✔ collectOverviewDocuments enforces concurrency <= 4 and keeps errors distinct from empty classes (13.993354ms)
+✔ zero classes and aborted signal start zero requests; mid-flight abort rejects stale load (11.431672ms)
+✔ filterDocumentBatches filters by selected class and mergeDocumentBatches retries failed classes only (0.343022ms)
+✔ mismatched classId payload becomes an explicit class failure instead of empty or rewritten list (0.173113ms)
+✔ recent activity uses publishedAt ?? createdAt, STAB-09 tie-break, excludes DRAFT, never uses deadline, caps at 15 (2.545611ms)
+✔ upcoming deadlines uses serverTime, sorts deadline ASC, caps at 6, and excludes submitted/graded for Student (4.500922ms)
+✔ collectHomeSources bounds concurrency to <= 4, retries only failed tasks, and respects AbortController (13.40622ms)
+✔ Home GMT+7 timestamps remain identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (79.33169ms)
+✔ student results keep score 0.00 distinct from Awaiting grade, include submitTime, and build exact targets (2.008595ms)
+✔ teacher results read stats directly from LP-01..04 without client recalculation, preserve 0.00 vs em-dash, and cap concurrency <= 4 (9.521858ms)
+✔ teacher results surface missing stats or progress failure and Retry calls only failed items (0.770606ms)
+✔ Results GMT+7 formatting is identical across UTC, Asia/Ho_Chi_Minh, and America/Los_Angeles (83.990196ms)
+✔ production overview pages have zero imports of legacyOverviewService, legacyStreamService, or mock/db.js (0.553307ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.130387

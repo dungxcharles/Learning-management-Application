@@ -108,6 +108,8 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - **Điều kiện để tiếp tục / Next action:** Toàn bộ gói `ui-mockup-patch` (`FE-VIS-01` đến `FE-VIS-04`) và bộ asset đã hoàn tất 100%, sẵn sàng nghiệm thu prototype.
 - **Bảng tra:** Đã cập nhật 15 mục tương ứng vào [docs/ui-index.md](../docs/ui-index.md).
 
+<a id="fe-api-01"></a>
+
 ## FE-API-01 — Nối API thật cho module AU + CL (frontend) — 2026-11-18 23:23:43 (UTC+0700)
 
 - Phạm vi: chỉ trong `frontend/src/`. Không đụng các service còn lại (documentService, quizService, assignmentService, progressService, notificationService, overviewService, streamService, mock/db.js) — các tab Documents/Quizzes/Assignments/Progress trong ClassDetail vẫn dùng mock vì backend DOC/QZ/AS/LP chưa có (Sprint sau).
@@ -156,6 +158,8 @@ Thêm mục mới ở **cuối** file cho mỗi phiên, giữ mục cũ. Theo m�
 - Lỗi tải danh sách và xóa tài liệu hiển thị chuỗi tiếng Anh từ `constants/strings.js`; không lộ thông báo backend.
 - Test tiện ích lựa chọn file: PASS 3/3. `npm run build`: PASS.
 - Browser acceptance `TC-FE-DOC-01-01..04`, `TC-FE-VIS-02-03..04`: **Chưa chạy — dừng sau backend test fail; không khởi động/restart server**.
+
+<a id="doc-bug-upload-mime-2026-11-21"></a>
 
 ## DOC bug upload MIME — 2026-11-21 23:15 (UTC+07:00)
 

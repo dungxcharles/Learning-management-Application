@@ -1,0 +1,16 @@
+npm notice run learnclass-frontend@0.1.0 build
+npm notice run vite build
+vite v5.4.21 building for production...
+transforming...
+✓ 201 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.53 kB │ gzip:   0.34 kB
+dist/assets/index-B416l9bg.css   41.42 kB │ gzip:   7.03 kB
+dist/assets/index-BmrtVUcz.js   549.72 kB │ gzip: 155.29 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.15s

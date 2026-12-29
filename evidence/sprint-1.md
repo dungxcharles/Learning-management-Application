@@ -1,5 +1,7 @@
 # Sprint 1 — Bằng chứng và kết quả
 
+<a id="set-01"></a>
+
 ## SET-01.01 — Phiên bản công cụ khai báo
 
 ### Backend (Maven/Spring Boot)
@@ -189,6 +191,8 @@
 
 ---
 
+<a id="set-02"></a>
+
 ## SET-02 — Khởi tạo PostgreSQL và quản lý schema
 
 ### SET-02.01 — Rà cấu hình
@@ -250,6 +254,8 @@
 
 ---
 
+<a id="set-03"></a>
+
 ## SET-03 — Xác minh đường chạy backend & frontend
 
 ### SET-03.01 — Cấu hình đã chốt
@@ -304,6 +310,8 @@ cd frontend && npm install && npm run dev
 
 ---
 
+<a id="ui-01"></a>
+
 ## UI-01 — Layout, định tuyến và trạng thái dùng chung (Spec §9)
 
 ### UI-01.01 — Route map
@@ -353,6 +361,8 @@ File: `frontend/src/components/Layout.jsx`
 
 ---
 
+<a id="sto-01"></a>
+
 ## STO-01 — Dịch vụ lưu file dùng chung (Spec §5.3, §8.4)
 
 ### Class đã tạo trong package storage/
@@ -383,6 +393,8 @@ File: `frontend/src/components/Layout.jsx`
 | STO-01.05 | ✅ PASS (revoke & cleanup) |
 | STO-01.06 | ✅ PASS (orphan detection) |
 | **STO-01 (case)** | **✅ HOÀN TẤT** |
+
+<a id="au-01"></a>
 
 ## AU-01 — Đăng ký tài khoản (backend) — 2026-11-18 01:13:09 (UTC+07:00)
 
@@ -429,6 +441,8 @@ File: `frontend/src/components/Layout.jsx`
 | AU-01.05 | Bỏ qua (frontend) |
 | AU-01.06 | PASS (AC-AU-01 đạt đủ) |
 | **AU-01 (backend)** | **HOÀN TẤT** |
+
+<a id="au-02"></a>
 
 ## AU-02 — Đăng nhập và cấp JWT (backend) — 2026-11-18 01:34:58 (UTC+0700)
 
@@ -478,6 +492,8 @@ File: `frontend/src/components/Layout.jsx`
 - Đã sửa AuthService.register(): trim().toLowerCase(). Thêm test
   usernameWithSpacesTrimmedBeforeSave. mvn test: 32 tests, 0 failures, 0 errors (31 cũ + 1 mới) — BUILD SUCCESS.
 
+<a id="au-04"></a>
+
 ## AU-04 — Phân quyền tài nguyên ở backend (JWT filter + 401/403 chuẩn) — 2026-11-18 01:55:18 (UTC+0700)
 
 ### Phạm vi thực hiện
@@ -521,6 +537,8 @@ File: `frontend/src/components/Layout.jsx`
 | AU-04.05 | PASS (test) / curl: chưa chạy (cần restart backend) |
 | **AU-04 (backend)** | **PASS** |
 
+<a id="au-03-backend"></a>
+
 ## AU-03 (backend) — Đăng xuất vô hiệu hóa JWT — 2026-11-18 09:33:55 (UTC+0700)
 
 ### Phạm vi
@@ -537,6 +555,8 @@ File: `frontend/src/components/Layout.jsx`
 
 ### Curl verification
 - Chưa chạy — backend port 8080 vẫn chạy code cũ (theo yêu cầu không restart).
+
+<a id="au-05-backend"></a>
 
 ## AU-05 (backend) — Xem/sửa hồ sơ — 2026-11-18 09:33:55 (UTC+0700)
 
@@ -563,6 +583,8 @@ File: `frontend/src/components/Layout.jsx`
 |------|-----------|
 | AU-03 (backend) | PASS |
 | AU-05 (backend) | PASS |
+
+<a id="au-06-backend"></a>
 
 ## AU-06 (backend) — Đổi mật khẩu và thay phiên — 2026-11-18 10:36:22 (UTC+0700)
 
@@ -605,6 +627,8 @@ File: `frontend/src/components/Layout.jsx`
 | AU-06.05 (test) | PASS (AC-AU-06, TC-AU-06-01/02) |
 | **AU-06 (backend)** | **HOÀN TẤT — module AU backend xong** |
 
+<a id="cl-01-backend"></a>
+
 ## CL-01 (backend) — Tạo lớp và sinh mã tham gia — 2026-11-18 14:53:12 (UTC+0700)
 
 ### Phạm vi
@@ -642,6 +666,8 @@ File: `frontend/src/components/Layout.jsx`
 | CL-01.03 | PASS |
 | CL-01.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-01 (backend)** | **PASS** |
+
+<a id="cl-03-backend"></a>
 
 ## CL-03 (backend) — Tham gia lớp bằng mã Join Code — 2026-11-18 16:16:58 (UTC+0700)
 
@@ -686,6 +712,8 @@ File: `frontend/src/components/Layout.jsx`
 | CL-03.03 | PASS |
 | CL-03.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-03 (backend)** | **PASS** |
+
+<a id="cl-02-backend"></a>
 
 ## CL-02 (backend) — Danh sách, chi tiết và sửa lớp — 2026-11-18 16:53:23 (UTC+0700)
 
@@ -733,6 +761,8 @@ File: `frontend/src/components/Layout.jsx`
 | CL-02.04 | Frontend — đã ghi vào CURRENT.md "Việc còn lại" |
 | **CL-02 (backend)** | **PASS** |
 
+<a id="cl-04-backend"></a>
+
 ## CL-04 (backend) — Rời lớp (Student) / xóa thành viên (Teacher), rule 409 — 2026-11-18 17:21:19 (UTC+0700)
 
 - Phạm vi: `backend/src/main/java/com/learnclass/classes/` (mới: dto/MessageResponse; sửa: ClassMemberRepository +lockByClassIdAndStudentId (PESSIMISTIC_WRITE), ClassService +leaveClass/removeMember/checkNoActivity/hasActivityInClass, inject JdbcTemplate; ClassController +POST /classes/{id}/leave, +DELETE /classes/{id}/members/{studentId}) và `backend/src/test/java/com/learnclass/classes/ClassLeaveRemoveIntegrationTest.java`. Không đụng ngoài scope (Spec/frontend/schema.sql/docs/api.md/user/config/common/quiz/assignment không sửa; Clazz/ClassMember entity giữ nguyên).
@@ -771,6 +801,8 @@ File: `frontend/src/components/Layout.jsx`
 | CL-04.05 | Chưa chạy — chờ QZ-04/AS-03 (Sprint 2) |
 | **CL-04 (backend)** | **PASS** |
 
+<a id="cl-05-backend"></a>
+
 ## CL-05 (backend) — Xóa lớp rỗng (DELETE /classes/{id}, 409 nếu còn dữ liệu) — 2026-11-18 21:19:28 (UTC+0700)
 
 - Phạm vi: `backend/src/main/java/com/learnclass/classes/` (sửa: ClassRepository +lockById (PESSIMISTIC_WRITE), ClassMemberRepository +countByClassId, ClassService +deleteClass/countOf; ClassController +DELETE /classes/{id}) và `backend/src/test/java/com/learnclass/classes/ClassDeleteIntegrationTest.java`. Không đụng ngoài scope (Spec/schema.sql/frontend/docs/api.md/user/config/common không sửa; không tạo entity Document/Quiz/Assignment — đếm bằng JdbcTemplate như CL-04, javadoc ghi rõ sẽ thay bằng repository check ở Sprint 2).
@@ -806,6 +838,8 @@ File: `frontend/src/components/Layout.jsx`
 | CL-05.04 (bảo toàn dữ liệu phụ thuộc) | PASS (assert trong test: không cascade) |
 | Ca cạnh tranh thật | Chưa chạy — chờ DOC-01/QZ-01/AS-01 (Sprint 2) |
 | **CL-05 (backend)** | **PASS** |
+
+<a id="live-curl-sau-merge"></a>
 
 ## Live curl sau merge (backend 8080, code CL-05 mới nhất) — 2026-11-18 21:35 (UTC+0700)
 
@@ -848,6 +882,8 @@ Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayN
 - **Kết quả mong đợi / thực tế:** Mong đợi toàn bộ backend tests xanh, gồm DOC-01 401/403/validation/413 và lưu file+DB; build frontend PASS. Hai lần chạy đầu (20:29, 23:44 local) không kết nối DB. Sau khi chạy với quyền localhost, lượt test thứ ba kết nối DB thành công; 102/103 test đạt, 1 lỗi ở `DocumentUploadIntegrationTest.uploadFileSizeExceeds10MB_413`: TestRestTemplate/JDK client gặp `chunked transfer encoding, state: READING_LENGTH` khi đọc response cho file 10 MiB + 1 byte, chưa xác minh được 413. Dừng theo quy trình, không chạy lượt thứ hai. Dependencies được cài xong (`npm ci`: 91 packages); `npm run build` PASS (Vite 5.4.21, 170 modules, 2026-11-21 08:40 local). `git diff --check` PASS.
 - **Phần còn thiếu / điều kiện tiếp tục:** DOC-01 chưa PASS; cần chốt/khắc phục test nhánh quá giới hạn và chạy `mvn test` hai lần liên tiếp đạt. Chưa chạy trình duyệt — chờ người duyệt trình duyệt. Không chạy/restart server 8080/5173.
 - **Bằng chứng:** `backend/target/surefire-reports/com.learnclass.document.DocumentUploadIntegrationTest.txt`; kết quả lệnh trong phiên.
+
+<a id="doc-01-nghiệm-thu-tiếp-tục-2026-11-21-0857"></a>
 
 ### DOC-01 — nghiệm thu tiếp tục 2026-11-21 08:57 (UTC+07:00)
 
@@ -893,6 +929,8 @@ Sau verify: mật khẩu demo_teacher đã đổi lại về `demo123`, displayN
 - Hai lượt full `mvn test` liên tiếp: mỗi lượt 107/107 PASS. `npm run build`: PASS (Vite 5.4.21, 170 modules). `git diff --check`: PASS.
 - Browser `TC-FE-DOC-01-03`: **Chưa chạy — chờ người duyệt trình duyệt**.
 - Kết quả case: DOC-04 backend/frontend automated acceptance PASS; browser acceptance còn chờ duyệt.
+
+<a id="doc-05-nghiệm-thu-2026-11-21-0918"></a>
 
 ### DOC-05 — nghiệm thu 2026-11-21 09:18 (UTC+07:00)
 

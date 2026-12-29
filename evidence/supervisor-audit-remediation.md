@@ -1,4 +1,4 @@
-# Khắc phục phát hiện kiểm toán SUP-01..SUP-22
+# Khắc phục phát hiện kiểm toán SUP-01..SUP-23
 
 ## Đợt 1 — SUP-01, SUP-02, SUP-03, SUP-04, SUP-06 — 2026-12-29 16:37 (UTC+07:00)
 
@@ -114,3 +114,43 @@ Người dùng duyệt phương án A ngày 2026-12-29: đổi đúng 9 kỳ v�
 - Đã xóa container `learnclass-sup-pg` cùng các DB thử, dừng backend, proxy và hai preview của phép thử, xóa file tạm. `learnclass-postgres`, `postgres-spring-boot` và `backend/uploads/` (146 mục) giữ nguyên.
 - Lượt verify cuối dùng một container `learnclass-sup-pg` mới, cũng đã xóa cùng file tạm.
 - **Next action:** Dừng chờ người dùng commit Đợt 2. Chưa mở Đợt 3.
+
+## Đợt 3 — SUP-05, SUP-07, SUP-08, SUP-22 — 2026-12-29 17:18 (UTC+07:00)
+
+- **Nhánh:** `fix/supervisor-audit-remediation`, nền `9472e1c` (Đợt 2). Chưa commit/push/merge.
+- **Phạm vi:** chỉ tài liệu, `.gitignore` và bằng chứng. Không sửa `backend/src`, `frontend/src`, `pom.xml`, `package.json`. Không chạy lại test vì mã nguồn không đổi; số **415/415** và **178/178** là của Đợt 2.
+
+### Kết quả trước và sau
+
+| Mã | Trước | Sau |
+|---|---|---|
+| SUP-05 | `AC-PB-G02` ghi Đạt dựa trên phép đo bị `overflow-x: clip` che | **Đạt có ngoại lệ**, dẫn `UI-03`, `UI-06`, `UI-10` và `RMK-D-04`; `GATE-PB-06-04` ghi giống vậy. `FE-PL-08` (Save all) ghi rõ đã được CR `1c5194f` thay thế |
+| SUP-07 | 51 file `.log` được báo cáo dẫn tới nhưng bị `.gitignore` chặn | Có ngoại lệ `!evidence/**/*.log`; cả 51 file (5,1 MB) sẵn sàng đưa vào Git |
+| SUP-08 | `api.md`, `erd.md`, `Spec.md`, README, báo cáo và kết quả test ghi trạng thái cũ | Khớp mã nguồn hiện tại. Sơ đồ ERD đủ 15 bảng, tên cột khớp `schema.sql` |
+| SUP-22 | 199 liên kết hỏng trên 6.813 | **0** trên 6.327 (đã xóa 79 file của `frontend/docs/patches/`) |
+
+Sửa thêm trong cùng phạm vi: 21 neo tới mục không tồn tại trong `evidence/sprint-1.md`; bổ sung `TC-CL-03-03..05` cho luồng tham gia lại lớp.
+
+### Cách xử lý liên kết hỏng
+
+- 157 liên kết mất theo `frontend/docs/patches/`. Thư mục này đã được Git theo dõi nên lấy lại được từ `9472e1c`.
+- 23 liên kết sai đường dẫn tương đối: sửa đường dẫn.
+- 19 liên kết tới file không còn hoặc không có trong repo: 3 ở `AGENTS.md` thay bằng tài liệu đang có, 16 đổi thành chữ thường. Trong đó có 5 chỗ dẫn log `before-preview-requests.log` và `after-preview-requests.log` của `STAB-11.02`, `STAB-11.03`. Các log này không có trong repo và cũng không có trong lịch sử Git, nên **không khôi phục được**.
+
+### Quét secret
+
+- 1.241 file `.log` và `.txt`: 0 JWT, 0 Bearer, 0 hash BCrypt, 0 khóa hoặc token. Cả 380 dòng in mật khẩu tạm của Spring đã được che từ trước, không phải che thêm.
+- `evidence/test-logs/sprint-3-qa-02/load_test_qa02.py` (đã có trong Git từ `QA-02`) chứa một mật khẩu cố định cho tài khoản do script tự tạo trong DB thử. Không phải mật khẩu thật.
+
+### Giới hạn
+
+- Log Maven gốc có khoảng trắng cuối dòng. Sau khi `git add`, `git diff --cached --check` sẽ báo các dòng này; giữ nguyên để không sửa bằng chứng gốc.
+- Sơ đồ Mermaid mới được đối chiếu tên bảng và cột với `schema.sql`, chưa xem hình vẽ trên GitLab.
+- Microsoft Edge và Mozilla Firefox vẫn **Chưa chạy**. Lỗi Mobile/Tablet `UI-03`, `UI-06`, `UI-10` vẫn còn. Các mục dời `V003` không đổi.
+- Các nhánh Git cũ (local và `origin`) giữ nguyên theo yêu cầu.
+
+### Bằng chứng
+
+- [Kết quả kiểm liên kết, log, secret, ERD và file không được sửa](test-logs/sup-remediation/dot-3/docs-checks.txt)
+
+**Next action:** DỪNG CHỜ REVIEW CHỐT CUỐI TOÀN BỘ 3 ĐỢT TRƯỚC KHI COMMIT / MERGE VÀO `main`.

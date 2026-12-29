@@ -1,0 +1,25 @@
+npm notice run learnclass-frontend@0.1.0 test:documents
+npm notice run node --test test/documentFileSelection.test.js test/documentMenuPosition.test.js test/documentPreviewAndBatch.test.js
+✔ invalid extension clears a previously selected file (0.62192ms)
+✔ oversized selection clears a previously selected file (0.089302ms)
+✔ empty selection is rejected (Spec 5.3: no 0-byte file) (0.066158ms)
+✔ valid selection replaces the previous file and cancel keeps it (0.500826ms)
+✔ one-row menu can extend below the table while remaining inside the viewport (0.594758ms)
+✔ bottom-edge trigger opens the menu above itself (0.079884ms)
+✔ top-edge trigger opens below itself (0.065286ms)
+✔ menus stay within all viewport edges at narrow and desktop sizes (0.303405ms)
+✔ oversized overlays receive viewport limits and can scroll within those limits (0.083982ms)
+✔ PB-06.03 (G11): getDocumentPreviewKind classifies TXT, PDF, DOCX from fileType or filename (0.641077ms)
+✔ PB-06.03 (G11): mapDocumentPreviewError returns pure English messages for 403/404/network without Vietnamese leakage (0.146332ms)
+✔ PB-06.03 (G11): createBlobUrlManager revokes previous URL on replace and on close/unmount (zero leak) (0.525053ms)
+✔ PB-06.03 (G11): batch upload validates files independently and uploads valid files strictly sequentially without aborting on invalid file (8.542899ms)
+✔ PB-06.03 (G11): server error on one valid file does not prevent uploading remaining valid files (0.346098ms)
+✔ PB-06.03 (G11): DocumentPreviewModal has zero dangerouslySetInnerHTML, zero Sample Content, and revokes ObjectURLs (0.388199ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.021019

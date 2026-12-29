@@ -1,5 +1,7 @@
 # FE-PL-08 — Chấm bài: box file bằng nhau, Save all
 
+> **Đã được thay thế (29/12/2026):** nút **Save all** không còn trong sản phẩm. CR `1c5194f` chuyển sang chấm trực tiếp từng dòng (**Save Grade**) trong `AssignmentSubmissionsView.jsx`; `SUP-19` bổ sung hộp thoại hỏi trước khi rời màn hình lúc còn phần chưa lưu. `AssignmentGradingView.jsx` đã xóa. Nội dung dưới đây chỉ là lịch sử prototype.
+
 [Danh mục](README.md) · **Cần trước:** [FE-PL-06](fe-pl-06-attach-alignment.md) (dùng quy tắc căn lề) · **Đầu ra:** bảng chấm tự luận đồng đều, một nút lưu cho cả lớp. Ảnh tham chiếu: `docs/mockups/06-grading-teacher.png`.
 
 ## Hiện trạng (đã kiểm)

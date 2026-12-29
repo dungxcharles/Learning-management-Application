@@ -105,6 +105,9 @@ mvn spring-boot:run
 
 Backend chạy tại `http://localhost:8080/api/v1` — thấy log `Started LearnClassApplication` là OK.
 
+* **Cấu hình khi nhiều người dùng cùng lúc:** `DB_POOL_MAX_SIZE` đặt số kết nối DB tối đa của mỗi Backend (mặc định **30**). Giữ tổng (số kết nối × số Backend đang chạy) dưới `max_connections` của PostgreSQL (mặc định 100).
+* **Giới hạn upload:** mỗi file tối đa 10 MB, mỗi request 12 MB. Request vượt mức nhận `413`; `max-swallow-size: 100MB` cho phép server đọc bỏ phần thừa để client nhận được lỗi này. Request trên 100 MB bị ngắt kết nối.
+
 ### Bước 3 — Chạy Frontend (terminal 2)
 
 ```bash
@@ -123,12 +126,14 @@ Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — V
 ### Kiểm thử & Build tiêu chuẩn
 
 ```bash
-# Backend: toàn bộ 378 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
+# Backend: toàn bộ 415 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
 cd backend && mvn -B clean verify
 
-# Frontend: toàn bộ 158 unit tests (Node built-in runner) và đóng gói production build
+# Frontend: toàn bộ 178 unit tests (Node built-in runner) và đóng gói production build
 cd frontend && npm run test:all && npm run build
 ```
+
+**Mốc hiện tại (29/12/2026):** mã nguồn tại `9472e1c`, nhánh `fix/supervisor-audit-remediation` (tách từ `main` `25f555f`), gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, cải tiến tham gia lại lớp và đợt khắc phục audit `SUP-01..23`. Backend **415/415**, Frontend **178/178**. Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
 
 ## 📋 Danh mục bàn giao tuần 16 (`Spec.md §13.3`)
 
@@ -136,9 +141,9 @@ cd frontend && npm run test:all && npm run build
 |---|---|---|
 | 1 | Ứng dụng Web LearnClass hoàn chỉnh phục vụ Demo §12.7 | [backend/](backend/) · [frontend/](frontend/) |
 | 2 | Mã nguồn Backend, Frontend và `docker-compose.yml` | [docker-compose.yml](docker-compose.yml) · [backend/pom.xml](backend/pom.xml) · [frontend/package.json](frontend/package.json) |
-| 3 | Đặc tả yêu cầu sản phẩm (MVP + STAB + Phần B) | [Spec.md](Spec.md) · [docs/stabilization/spec.md](docs/stabilization/spec.md) · [docs/part-b/spec.md](docs/part-b/spec.md) |
+| 3 | Đặc tả yêu cầu sản phẩm (MVP + STAB + Phần B + RMK) | [Spec.md](Spec.md) · [docs/stabilization/spec.md](docs/stabilization/spec.md) · [docs/part-b/spec.md](docs/part-b/spec.md) · [docs/remark-desktop/spec.md](docs/remark-desktop/spec.md) |
 | 4 | Tài liệu Thiết kế hệ thống (ERD, REST API, UI Spec, Mockups) | [docs/erd.md](docs/erd.md) · [docs/api.md](docs/api.md) · [docs/ui-spec.md](docs/ui-spec.md) · [docs/mockups/README.md](docs/mockups/README.md) |
-| 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & bằng chứng nghiệm thu | [docs/tests/README.md](docs/tests/README.md) · [docs/tests/e2e-demo.md](docs/tests/e2e-demo.md) · [docs/handover/demo-seed.md](docs/handover/demo-seed.md) · [evidence/sprint-3.md](evidence/sprint-3.md) |
+| 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & bằng chứng nghiệm thu | [docs/tests/README.md](docs/tests/README.md) · [docs/tests/e2e-demo.md](docs/tests/e2e-demo.md) · [docs/handover/demo-seed.md](docs/handover/demo-seed.md) · [evidence/sprint-3.md](evidence/sprint-3.md) · [evidence/remark-desktop.md](evidence/remark-desktop.md) · [evidence/supervisor-audit-remediation.md](evidence/supervisor-audit-remediation.md) |
 | 6 | Hướng dẫn cài đặt/chạy & Báo cáo tổng kết dự án | [README.md](README.md) · [frontend/README.md](frontend/README.md) · [docs/handover/final-report.md](docs/handover/final-report.md) |
 
 ---

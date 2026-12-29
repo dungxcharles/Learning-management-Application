@@ -6,7 +6,24 @@
 **Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần  
 **Công nghệ cốt lõi:** Java Spring Boot, Spring Security + JWT, PostgreSQL, React.js, Docker (môi trường phát triển)
 
-**Bổ sung đã duyệt ngày 07/12/2026:** [STAB v1.1 — đặc tả triển khai đợt ổn định](docs/stabilization/spec.md) là đặc tả bổ sung cho nhánh `feat/stabilization-navigation`. Phần A gom toàn bộ yêu cầu cần triển khai; Phần B cuối tài liệu gom việc để sau. Trong phạm vi đợt này, các quy tắc sidebar/trang toàn cục/Notifications/Stream và làm rõ 401 trong tài liệu bổ sung được ưu tiên trước mô tả baseline tương ứng. Các quy tắc khác của baseline giữ nguyên. Bản Word là bản đọc xuất từ Markdown. [Plan](plans/stabilization/README.md) và [test đối chiếu](docs/tests/stabilization/README.md) theo dõi riêng; bộ AC đã được duyệt không có nghĩa ứng dụng đã được sửa hoặc nghiệm thu.
+**Bổ sung đã duyệt ngày 07/12/2026:** [STAB v1.1 — đặc tả triển khai đợt ổn định](docs/stabilization/spec.md) là đặc tả bổ sung cho nhánh `feat/stabilization-navigation`. Phần A gom toàn bộ yêu cầu cần triển khai; Phần B cuối tài liệu gom việc để sau. Trong phạm vi đợt này, các quy tắc sidebar/trang toàn cục/Notifications/Stream và làm rõ 401 trong tài liệu bổ sung được ưu tiên trước mô tả baseline tương ứng. Các quy tắc khác của baseline giữ nguyên. Bản Word là bản đọc xuất từ Markdown. [Plan](plans/stabilization/README.md) và [test đối chiếu](docs/tests/stabilization/README.md) theo dõi riêng; đợt này đã triển khai và nghiệm thu ([kết quả](docs/tests/stabilization/results.md)).
+
+**Các bổ sung có hiệu lực sau baseline (cập nhật 29/12/2026).** Khi baseline và tài liệu dưới đây khác nhau, áp dụng tài liệu ra sau, trong phạm vi của nó:
+
+| Thứ tự | Bổ sung | Nguồn | Nội dung thay baseline |
+|---:|---|---|---|
+| 1 | `STAB v1.1` (07/12/2026) | [docs/stabilization/spec.md](docs/stabilization/spec.md) | Thông báo trong ứng dụng cho Student, trang Quizzes và Assignments toàn cục, tab Stream, menu tài khoản, xử lý `401` |
+| 2 | CR `1c5194f` (27/12/2026) | [báo cáo](evidence/cr-grading-direct/report.md) | Teacher chấm và sửa điểm trực tiếp từng dòng, không cần tải file trước |
+| 3 | `PART-B v1.0` (27/12/2026) | [docs/part-b/spec.md](docs/part-b/spec.md) | Sidebar 7 mục; Home, Documents, Results toàn cục; ẩn lớp cá nhân; xem trước `.txt` và `.pdf`; thông báo cho Teacher; giao diện `390×844` |
+| 4 | `RMK v1.0` (29/12/2026) | [docs/remark-desktop/spec.md](docs/remark-desktop/spec.md) | Hoàn thiện Desktop, breadcrumb, sửa `FUNC-01`; tạm hoãn nhóm Mobile/Tablet (`RMK-D-04`) |
+| 5 | Tham gia lại lớp `25f555f` (29/12/2026) | [docs/api.md](docs/api.md#response-post-classesjoin) | Nhập lại mã của lớp đã tham gia: báo rõ và mở lớp |
+| 6 | Khắc phục audit `SUP-01..23` (29/12/2026) | [evidence](evidence/supervisor-audit-remediation.md) | `alreadyJoined`; mã lỗi `406`, `415`, `500 STORAGE_ERROR`, `503` (`405` có từ `MIN-02`); mật khẩu không quá 72 byte UTF-8 |
+
+Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, được giữ nguyên để truy vết:
+
+- **§1.4** (không có thông báo hoặc quả chuông): đã có trang Notifications theo `STAB v1.1` và `PART-B v1.0`. AI, bảng tin thảo luận và dashboard học sinh độc lập vẫn ngoài phạm vi.
+- **§3.3** (không xem trước file, không giao diện dưới `768px`): đã có xem trước `.txt`, `.pdf` và giao diện `390×844`; phần Mobile/Tablet còn lỗi đã biết (`AC-PB-G02` Đạt có ngoại lệ). Các mục khác của §3.3 vẫn ngoài phạm vi.
+- **§9.1** (9 nhóm màn hình, 4 tab lớp): đã thêm Home, Notifications, Documents, Quizzes, Assignments, Results toàn cục và tab Stream.
 
 ---
 

@@ -1,5 +1,7 @@
 # Đợt Phần B & Tiền quyết (`PART-B v1.0`) — Bằng chứng & Bàn giao
 
+> **Đính chính 29/12/2026 (`SUP-05`):** `AC-PB-G02` được đổi từ Đạt thành **Đạt có ngoại lệ**. Xem [mục đính chính cuối file](#đính-chính-sup-05-2026-12-29). Các mục lịch sử bên dưới giữ nguyên nội dung tại thời điểm chạy.
+
 ## Wave 0 — Chốt & Nâng cấp Spec, Hợp đồng API/ERD, Plan, Kiến trúc Code Test & 27 GATE đạt chuẩn STAB (2026-12-27 19:26 UTC+07:00)
 
 - **Ngày giờ, nhánh và người phụ trách:** `2026-12-27 19:26 UTC+07:00`, nhánh `feat/remaining` (tách từ `main` tại `1c5194f`), Supervisor (AI) phối hợp người phụ trách chốt phạm vi và rà soát độ chi tiết chuẩn STAB.
@@ -208,3 +210,15 @@
 - **Trạng thái:** **Đạt (`4/4 GATE PB-06`, tổng `27/27 GATE` & `23/23 AC` Wave 1–3 — chờ Supervisor review chốt Wave 3 trước khi sang `QA-01`/`QA-02`/`REL-01`)**.
 - **Log / ảnh đối chiếu:** `evidence/test-logs/part-b-pb-06/` (`frontend-test-overview.log`, `frontend-test-auth.log`, `frontend-test-documents.log`, `frontend-test-all.log`, `frontend-build.log`, `backend-pb06-full-verify.log`, `viewport-12x4-measurements.json`, `live-backend.log`, `live-proxy.log`, `live-seed-summary.json`, `live-switch-account-probe.json`, `live-db-readback.json`, `browser-pb06-mobile-390.png`).
 - **Tài nguyên thử đã dọn & tài nguyên người dùng bảo toàn:** Đã dừng sạch 3 daemon thử (`15453` PG, `18128` Backend, `15206` Preview), xóa `/tmp/learnclass_pb06_*`, che `Using generated security password` trong log, xác nhận `ALL_PB06_TEST_PORTS_CLOSED` và `PB06_SECRET_SCAN_PASS`. DB dev và dịch vụ người dùng bảo toàn 100%. Không tự commit/push/merge.
+
+---
+
+## Đính chính `SUP-05` (2026-12-29)
+
+- **Phạm vi:** chỉ sửa tài liệu. Không sửa giao diện, không chạy lại phép đo của `PB-06`.
+- **`AC-PB-G02`, `GATE-PB-06-04`, `TC-PB-18`: Đạt có ngoại lệ** (trước đó ghi Đạt). Tổng Wave 1–3 đọc là **26/27 GATE Đạt + 1 Đạt có ngoại lệ** và **22/23 AC Đạt + 1 Đạt có ngoại lệ**.
+- **Lý do:** bảng [68/68 ô](test-logs/part-b-pb-06/viewport-12x4-measurements.json) đo `scrollWidth - innerWidth` ở gốc trang. `.app-content-wrapper` và `.welcome-page` đặt `overflow-x: clip`, nên phần tràn bị cắt và không làm tăng `scrollWidth`; hiệu số bằng `0` không chứng minh nội dung hiển thị đủ.
+- **Lỗi còn lại:** `UI-03` (card Assignment ở `390×844`), `UI-06` (nav và tab ở `768×1024`, tab lớp ở Mobile), `UI-10` (bảng `/results` ở `390×844`). Ảnh và mô tả ở [Remark.md mục C.2](../docs/remark-desktop/Remark.md); đã chốt tạm hoãn theo `RMK-D-04` trong [Spec RMK v1.0](../docs/remark-desktop/spec.md).
+- **Phần vẫn đạt:** Sidebar drawer ở `390×844` (chuột, `Escape`, trả focus, tự đóng khi đổi trang), trang không cuộn ngang, `0` lỗi console.
+- **`FE-PL-08` (Save all):** đã được thay bằng chấm trực tiếp từng dòng trong `AssignmentSubmissionsView.jsx` theo CR `1c5194f` ([báo cáo](cr-grading-direct/report.md)); hộp thoại hỏi trước khi rời màn hình lúc còn phần chưa lưu do `SUP-19` bổ sung ([evidence](supervisor-audit-remediation.md)).
+- **Trạng thái review:** Wave 3 đã được chốt tại `b83ae9a` và merge vào `main` tại `283431f`; các cụm “chờ Supervisor review” phía trên là trạng thái cũ.

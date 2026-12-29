@@ -6,6 +6,8 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 
 ## Tài khoản demo
 
+Chỉ là dữ liệu mock của `/demo-states` ở chế độ DEV, **không đăng nhập được vào sản phẩm**. Tài khoản thật tạo ở `/register`.
+
 | Vai trò | Username | Mật khẩu | Display Name | Ghi chú |
 |---|---|---|---|---|
 | Teacher | `teacher_demo` | `Teacher123@` | Dr. Alexander Smith | Sở hữu lớp CS101A và AI900B |
@@ -34,6 +36,7 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 | Theo dõi phần tử vào khung nhìn | `hooks/useInView.js` | `useInView` | `({ threshold, once, rootMargin })` | FE-SET-01.05 |
 | Kiểm tra tùy chọn giảm chuyển động | `hooks/usePrefersReducedMotion.js` | `usePrefersReducedMotion` | — | FE-SET-01.05 |
 | Đặt tiêu đề tab trình duyệt | `hooks/useDocumentTitle.js` | `useDocumentTitle` | `(title)` | FE-SET-01.05 |
+| Hỏi trước khi rời màn hình lúc còn thay đổi chưa lưu (link trong app, F5, đóng tab; không chặn nút Back của trình duyệt) | `hooks/useUnsavedChangesGuard.js` | `useUnsavedChangesGuard` | `(dirty)` → `{ asking, requestLeave, stay, discard }` | SUP-19 |
 
 ## Trang Welcome
 
@@ -58,23 +61,23 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 
 | Màn hình / route | File | Export | Service dùng | Step |
 |---|---|---|---|---|
-| Đăng nhập (`/login`), giữ lỗi AUTH_INVALID và form | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService` | STAB-02.01 |
-| Đăng ký (`/register`), đồng bộ `AuthSplitLayout` 100% tiếng Anh, 2 nút Show/Hide độc lập (`aria-label`/`aria-pressed`), lỗi username trùng bằng tiếng Anh | `pages/RegisterPage.jsx`, `styles/auth.css`, `public/assets/auth/hero.svg` | `default` (RegisterPage) | `authService`, `AuthSplitLayout` | PB-02.02 Đạt (cập nhật từ STAB-02.03) |
-| Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService` | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
-| Danh sách lớp học (`/classes`), bộ lọc `Active classes` / `Hidden classes`, nút `Hide`/`Unhide` cá nhân, `Description` gọn không tràn & tên 150 ký tự hiển thị đầy đủ | `pages/ClassListPage.jsx`, `styles/classNames.css` | `default` (ClassListPage) | `classService`, `classVisibility`, `authService` | PB-04.02 Đạt (cập nhật từ STAB-05.03, STAB-04.01, FE-VIS-02.01) |
-| Khung chi tiết lớp (`/classes/:id/*`) | `pages/ClassDetailPage.jsx`, `styles/classNames.css` | `default` (ClassDetailPage) | `classService`, `authService` | STAB-05.03 Đạt, FE-VIS-02.02 |
+| Đăng nhập (`/login`), giữ lỗi AUTH_INVALID và form | `pages/LoginPage.jsx` | `default` (LoginPage) | `authService`, `loginRedirect` | SUP-10 (về lại đúng trang và query sau khi đăng nhập), STAB-02.01 |
+| Đăng ký (`/register`), đồng bộ `AuthSplitLayout` 100% tiếng Anh, 2 nút Show/Hide độc lập (`aria-label`/`aria-pressed`), lỗi username trùng bằng tiếng Anh | `pages/RegisterPage.jsx`, `styles/auth.css`, `public/assets/auth/hero.svg` | `default` (RegisterPage) | `authService`, `passwordRules`, `AuthSplitLayout` | SUP-21 (72 byte UTF-8), PB-02.02 Đạt (cập nhật từ STAB-02.03) |
+| Hồ sơ và đổi mật khẩu (`/profile`) | `pages/ProfilePage.jsx` | `default` (ProfilePage) | `authService`, `passwordRules` | SUP-21, STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
+| Danh sách lớp học (`/classes`), bộ lọc `Active classes` / `Hidden classes`, nút `Hide`/`Unhide` cá nhân, `Description` gọn không tràn & tên 150 ký tự hiển thị đầy đủ | `pages/ClassListPage.jsx`, `styles/classNames.css` | `default` (ClassListPage) | `classService`, `classVisibility`, `authService` | SUP-09 (`alreadyJoined`: báo rõ và mở lớp đã tham gia), PB-04.02 Đạt (cập nhật từ STAB-05.03, STAB-04.01, FE-VIS-02.01) |
+| Khung chi tiết lớp (`/classes/:id/*`), có màn lỗi kèm **Retry** khi tải lớp thất bại; bỏ phản hồi cũ khi đổi lớp nhanh | `pages/ClassDetailPage.jsx`, `styles/classNames.css` | `default` (ClassDetailPage) | `classService`, `authService` | SUP-04, SUP-20, STAB-05.03 Đạt, FE-VIS-02.02 |
 | Tab Tài liệu lớp học, nhãn Upload/Edit Document | `components/class/DocumentsTab.jsx` | `default` (DocumentsTab) | `documentService` | STAB-04.02 Đạt, FE-VIS-02.03 |
 | Danh sách/bảng tài liệu | `components/DocumentList.jsx` | `default` (DocumentList) | `documentService`, `useToast` | DOC-02.03, DOC-03.04 |
 | Menu thao tác tài liệu: portal/body, fixed theo viewport, đóng khi cuộn ngoài menu; vị trí/container05.01 Đạt, keyboard/Escape/focus/quyền/Empty05.02 Đạt13/13 | `components/DocumentRowMenu.jsx`, `components/documentMenuPosition.js` | `default` (DocumentRowMenu), `getDocumentMenuPosition` | callback từ `DocumentList` | STAB-05.01/run-02 Đạt (24/24 chuột,4/4scroll), STAB-05.02/run-02 Đạt (13/13), DOC-03.04, DOC-04.04, DOC-05.03 |
-| Tab quản lý Quiz: sửa/gia hạn theo khóa Attempt, DELETE thật, trường khóa kèm lý do và tải lại form/danh sách sau 409 | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService`, `quizResultAdapter`, `quizEditPolicy` | FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-10.05, QZ-11.05/.06, FE-QZ-01.04/.05, Quiz cleanup, Quiz UX |
+| Tab quản lý Quiz: sửa/gia hạn theo khóa Attempt, DELETE thật, trường khóa kèm lý do và tải lại form/danh sách sau 409 | `components/class/QuizzesTab.jsx` | `default` (QuizzesTab) | `quizService`, `quizSave`, `quizResultAdapter`, `quizEditPolicy` | SUP-16, FE-VIS-04.01, QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-10.05, QZ-11.05/.06, FE-QZ-01.04/.05, Quiz cleanup, Quiz UX |
+| Lưu Quiz kèm câu hỏi: báo phần đã lưu khi câu hỏi lỗi, lưu lại không tạo Quiz thứ hai; câu hỏi mới chưa chọn sẵn đáp án | `components/class/quizSave.js` | `createBlankQuestion`, `saveQuizWithQuestions` | `quizService` (truyền vào qua `service`) | SUP-16 |
 | Giờ nhập Deadline GMT+7, giữ giây/phần lẻ khi không đổi và khóa hạn theo giờ server | `components/class/quizEditPolicy.js` | `toQuizDeadlineInput`, `resolveQuizDeadline`, `isQuizDeadlineLocked` | `utils/dateTime` | QZ-11.05 |
 | Giao diện làm Quiz có đồng hồ/autosave và lưới điều hướng câu | `components/class/QuizTakeView.jsx` | `default` (QuizTakeView) | `quizService`, `quizAutosaveQueue`, `quizDraftStorage`, `quizSubmitSnapshot`, `quizTimer` | FE-VIS-04.02, QZ-04.05, QZ-05.04, QZ-06.03..05, QZ-08.05..06, QZ-07.01, QZ-07.05, QZ-10.05, Quiz UX |
 | Ảnh chụp nộp bài, đối chiếu mất phản hồi & mục điều hướng câu Quiz | `components/class/quizSubmitSnapshot.js` | `countUnansweredQuestions`, `buildQuestionNavItems`, `buildSubmitSnapshot`, `executeManualSubmit`, `isLostResponseError`, `reconcileAttemptStatusAfterSubmit` | `quizDraftStorage`, `quizTimer` | QZ-08.05, QZ-08.06, QZ-07.05, Quiz UX |
 | Giao diện kết quả và rà soát bài Quiz | `components/class/QuizResultView.jsx` | `default` (QuizResultView) | `quizService`, `quizResultAdapter` | FE-VIS-04.03, QZ-10.05, Quiz cleanup |
 | Bộ chuyển đổi kết quả, định dạng điểm gọn & GMT+7 cho Quiz | `components/class/quizResultAdapter.js` | `adaptAttemptResult`, `adaptTeacherAttemptRow`, `formatCompactScore`, `formatDateTimeGmt7`, `createRequestGuard`, `formatAttemptScoreCell`, `getOptionReviewNote` | — | QZ-10.05, Quiz cleanup |
 | Tab Assignment: nhãn ngày/giờ riêng và GMT+7, giữ Deadline khi lưu; Teacher soạn/giao/sửa theo khóa Submission/Graded, thay/bỏ file đề, xác nhận xóa qua API và làm mới sau409; loại phản hồi form cũ; Student xem/nộp/thay file theo giờ server | `components/class/AssignmentsTab.jsx` | `default` (AssignmentsTab) | `assignmentService`, `ConfirmModal`, `createRequestGuard` | STAB-04.03/run-02 Đạt, AS-01.04, AS-02.05, AS-03.05, AS-04.05, AS-05.04, AS-06.04, AS-09.05, AS-10.04, FE-AS-01.04/05, FE-VIS-03.01/02 |
-| Danh sách bài nộp, tải file hiện hành, chấm và sửa điểm của Teacher; polling không chồng request khi mạng chậm, tải lại ngay sau chấm/409 | `components/class/AssignmentSubmissionsView.jsx` | `default` (AssignmentSubmissionsView) | `assignmentService` | STAB-03.01 (tên file wrap trong cột), hồi quySTAB-03.04Đạt, AS-06.04, AS-07.06, AS-08.04, FE-AS-02.04, FE-VIS-03.03 |
-| Giao diện chấm điểm bài nộp (Teacher) | `components/class/AssignmentGradingView.jsx` | `default` (AssignmentGradingView) | `assignmentService` | FE-VIS-03.04 |
+| Danh sách bài nộp, tải file hiện hành, chấm và sửa điểm trực tiếp từng dòng của Teacher (thay **Save all** cũ của `FE-PL-08`); hỏi trước khi rời lúc còn điểm chưa lưu; polling không chồng request khi mạng chậm, tải lại ngay sau chấm/409 | `components/class/AssignmentSubmissionsView.jsx` | `default` (AssignmentSubmissionsView) | `assignmentService`, `assignmentGrading`, `useUnsavedChangesGuard` | SUP-19, CR `1c5194f`, STAB-03.01 (tên file wrap trong cột), hồi quySTAB-03.04Đạt, AS-06.04, AS-07.06, AS-08.04, FE-AS-02.04, FE-VIS-03.03 |
 | Tab Danh sách học sinh (Teacher) | `components/class/MembersTab.jsx` | `default` (MembersTab) | `classService` | FE-VIS-02.04 |
 | Tab Báo cáo tiến độ (Teacher): Quiz (`LP-01`) và Assignment (`LP-02`) qua endpoint hợp nhất `/classes/{classId}/progress`, 6 thẻ thống kê đọc trực tiếp `stats` từ server (`LP-03`/`LP-04`, `Graded: X / Submitted: Y`, `0.00` khác `—`), 4 trạng thái + thông báo `Processing`, EmptyState rõ ràng, Feedback wrap an toàn, refresh 5s, giờ GMT+7 | `components/class/ProgressTab.jsx` | `default` (ProgressTab) | `progressService`, `quizProgress`, `assignmentProgress`, `utils/dateTime` | AS-08.04, FE-VIS-04.04, LP-01..04 browser PASS |
 | Chuyển đổi roster Quiz (`LP-01`), đọc trực tiếp `stats` server (`LP-03`/`LP-04`), bộ chọn bài Published và đường đọc progress hợp nhất theo `classId`/`id`/`type` (`quiz` & `assignment`) | `services/quizProgress.js` | `buildQuizProgress`, `createProgressReader` | `assignmentProgress` | LP-01..04 browser PASS |
@@ -88,9 +91,11 @@ Mọi đường dẫn tính từ `frontend/src/`. Cột **Step** là step tạo 
 
 | Miền | File service | Hàm | Lỗi có thể ném | Step |
 |---|---|---|---|---|
-| Tài khoản & Phiên | `services/authService.js` | `login`, `loginAs`, `register`, `fetchMe`, `initSession`, `updateProfile`, `changePassword`, `logout`, `getCurrentUser` | 400, 401, 403, 409 | STAB-02.01/.02; hồi quy STAB-02.04 |
+| Tài khoản & Phiên | `services/authService.js` | `login`, `register`, `fetchMe`, `initSession`, `updateProfile`, `changePassword`, `logout`, `switchAccount`, `getCurrentUser`, `subscribe`; `resolvePostLoginRedirect` | 400, 401, 403, 409, 503 (giữ phiên) | SUP-10, SUP-17 (gỡ `loginAs`), STAB-02.01/.02; hồi quy STAB-02.04 |
+| Giữ đường dẫn đang mở khi hết phiên và đọc lại sau đăng nhập | `services/loginRedirect.js` | `buildLoginUrl`, `readLoginReturn` | — | SUP-10 |
+| Quy tắc mật khẩu mới: 6–72 ký tự và không quá 72 byte UTF-8 | `services/passwordRules.js` | `getNewPasswordProblem` | Trả khóa câu lỗi trong `STRINGS.auth.errors`, `null` khi hợp lệ | SUP-21 |
 | Dọn storage thuộc phiên, giữ preference ngoài phiên | `services/sessionStorage.js` | `clearSessionStorage` | Dọn JWT, user và prefix quiz-draft khi 401/logout | STAB-02.02; hồi quy STAB-02.04 |
-| Client API, phân biệt AUTH_INVALID Login với 401 phiên/403 | `api/axios.js` | `default` (api) | Chuẩn hóa status/code/fieldErrors; dọn phiên đúng nhánh | STAB-02.02; hồi quy STAB-02.04 |
+| Client API, phân biệt AUTH_INVALID Login với 401 phiên/403 | `api/axios.js` | `default` (api) | Chuẩn hóa status/code/fieldErrors; chỉ dọn phiên khi token bị từ chối là token hiện tại; `503` giữ phiên | STAB-02.02; hồi quy STAB-02.04 |
 | Lớp học | `services/classService.js`, `services/classVisibility.js` | `getClasses({ includeHidden, signal })`, `hideClass`, `unhideClass`, `getClassById`, `createClass`, `updateClass`, `joinClass`, `deleteClass`, `getMembers`, `removeMember`, `leaveClass` + pure visibility helpers | 400, 401, 403, 404, 409 | PB-04.02 Đạt (cập nhật từ FE-SET-01.06) |
 | Tài liệu | `services/documentService.js` | `getDocuments`, `uploadDocument`, `updateDocument`, `deleteDocument`, `downloadDocument`, `openDocument` | 400, 401, 403, 404, 413 | DOC-01..DOC-05 |
 | Quiz | `services/quizService.js` | `getQuizzes`, `getQuizById`, `createQuiz`, `getQuestions`, `saveQuestions`, `updateQuiz`, `publishQuiz`, `deleteQuiz` (DELETE thật), `startAttempt`, `getAttempt`, `saveAnswer`, `submitAttempt`, `getAttemptResult`, `getQuizResults`, `getTeacherAttempts` | 400, 401, 403, 404, 409 | QZ-01.04, QZ-02.04, QZ-03.05, QZ-04.05, QZ-06.03, QZ-08.05, QZ-10.05, QZ-11.05/.06 |
@@ -124,11 +129,10 @@ STAB-05.04/run-02 hoàn tất09/12/2026:đã xóa đúngQA20quaUI sau xác nhậ
 
 | Chức năng | File | Export | Props / tham số | Step |
 |---|---|---|---|---|
-| Trang chờ route toàn cục chưa nối dữ liệu | `pages/PendingFeaturePage.jsx` | `default` (PendingFeaturePage) | `title` | STAB-07.01 Đạt |
 | Menu tài khoản header | `components/AccountMenu.jsx` | `default` (AccountMenu) | — | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
 | Theo dõi user cache cho header | `services/authService.js` | `authService.subscribe` | `listener`, trả unsubscribe | STAB-07.03/run-02 Đạt; hồi quy07.04 Đạt |
 
-STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/stabilization/STAB-07/README.md). Hồi quy120/120 browser,37/37 API/dữ liệu,69/69 frontend/build Đạt; names100 ký tự ở768/1105/1920, F5/tab/quyền/đổi account đúng. Header không mount NotificationBell mock. PendingFeaturePage chỉ nhận shell, nội dung thật thuộc08/11; Stream thuộc09; chưa nhận TC-NAV-01/04 toàn luồng.
+STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/stabilization/STAB-07/README.md). Hồi quy120/120 browser,37/37 API/dữ liệu,69/69 frontend/build Đạt; names100 ký tự ở768/1105/1920, F5/tab/quyền/đổi account đúng. Header không mount NotificationBell mock.
 
 ## STAB-08 — Quizzes và Assignments toàn cục
 
@@ -142,9 +146,8 @@ STAB-07 hoàn thành4/4 GATE ngày10/12/2026: [hồ sơ và Word](../evidence/st
 | Tổng hợp qua service | `services/overviewService.js`, `services/overviewData.js` | GET classes rồi fan-out đúng loại tài nguyên, tối đa4; không fallback mock |
 | Mở đúng Quiz | `components/class/QuizLinkedView.jsx`, `QuizzesTab.jsx` | query quizId, kiểm classId/quyền, đọc metadata trước hành động làm bài |
 | Mở đúng Assignment | `components/class/AssignmentsTab.jsx` | query assignmentId, Student chi tiết/Teacher Draft editor/Published Submissions, F5 đúng mục |
-| Prototype cũ không có route | `services/legacyOverviewService.js` | Chỉ Home/OverviewDocuments/Results cũ; các URL này vẫn redirect Classes nhưSTAB-07 |
 
-Notifications vẫn dùng PendingFeaturePage; Stream và producer/publishedAt còn theo các task sau. STAB-08 đã hoàn tất; chưa nhận AC-NAV-01 toàn luồng vì Notifications/hồi quy cuối còn theo11/12.
+STAB-08 đã hoàn tất. Stream làm ở STAB-09, Notifications ở STAB-11, `AC-NAV-01` toàn luồng đạt ở STAB-12.
 
 Hồi quy08.04:301/301 browser,61/61 API +29/29 đối chiếu cuối,76/76 frontend/build;12layout/F5 và12error/Retry sau một dòng `overflow-wrap:anywhere` ở `styles/globalResources.css`. [Word35/35trang đã kiểm](../evidence/stabilization/STAB-08/STAB-08.04/run-01/report.docx); nguồn/log lỗi trước sửa được giữ.
 
@@ -174,7 +177,7 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 
 ## STAB-11 — Trang Notifications & tích hợp
 
-Đã hoàn tất triển khai và hồi quy trọn bộ `STAB-11.01..04` (`6/6 GATE Đạt`, dừng chờ review chốt task; [mục lục STAB-11](../evidence/stabilization/STAB-11/README.md)):
+Đã hoàn tất triển khai và hồi quy trọn bộ `STAB-11.01..04` (`6/6 GATE Đạt`, đã chốt; [mục lục STAB-11](../evidence/stabilization/STAB-11/README.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
@@ -185,7 +188,7 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 
 ## PB-01 — Sidebar 7 mục & Khôi phục ba trang toàn cục (`B07`, `B09`, `B10`)
 
-Đã hoàn tất triển khai và nghiệm thu `PB-01.01`..`PB-01.04` (`4/4 GATE` Đạt — chờ Supervisor review chốt `PB-01`; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
+Đã hoàn tất triển khai và nghiệm thu `PB-01.01`..`PB-01.04` (`4/4 GATE` Đạt, đã chốt; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
@@ -196,11 +199,11 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 | Pure logic tổng hợp Home toàn cục | `services/overviewHomeData.js` | `collectHomeSources`, `buildHomeOverview` | Tái dùng `projectStreamSource` & `sortStreamEvents` (`streamData.js`), fan-out pool chung `<= 4`, chỉ retry phần `(classId, source)` lỗi | PB-01.03 |
 | Trang Results toàn cục (`/results`, `B10`) | `pages/ResultsPage.jsx` | `default` (ResultsPage) | 100% API thật, lọc lớp `?classId=`, `GMT+7`; **Student**: Quiz `SUBMITTED` (gồm `0.00` + `submitTime` từ `/attempts/{id}`) & Assignment có `ownSubmission` (`Awaiting grade` vs điểm kể cả `0.00`); **Teacher**: gọi `GET /classes/{id}/progress?type=quiz\|assignment&id=...` đọc trực tiếp `stats.completed`, `stats.eligible`, `stats.average` (`LP-01..04`, `null → "—"`, `0 → "0.00"`, cấm tự tính lại ở client) | PB-01.04 |
 | Pure logic tổng hợp Results toàn cục | `services/overviewResultsData.js` | `collectStudentResults`, `buildStudentResults`, `collectTeacherResults`, `buildTeacherResults` | Giới hạn đồng thời `<= 4`, `AbortController`, chỉ retry phần lỗi, ném lỗi rõ khi thiếu `stats` | PB-01.04 |
-| Dịch vụ tổng hợp toàn cục (API thật) | `services/overviewService.js` | `overviewService` (`getUserClasses`, `getResources`, `getDocuments`, `getHomeSources`, `getStudentResults`, `getTeacherResults`) | Gỡ hoàn toàn import `legacyOverviewService.js`, `legacyStreamService.js`, `mock/db.js` khỏi mọi trang sản phẩm (`0` tham chiếu trong source & bundle) | PB-01.02..04 |
+| Dịch vụ tổng hợp toàn cục (API thật) | `services/overviewService.js` | `overviewService` (`getUserClasses`, `getResources`, `getDocuments`, `getHomeSources`, `getStudentResults`, `getTeacherResults`) | Không trang sản phẩm nào import dữ liệu mock (`mock/db.js` chỉ còn dùng cho `/demo-states` ở DEV) | PB-01.02..04 |
 
 ## PB-02 — Gói UI/UX Polish không đổi Schema (`G01, G03, G04, G05, G11-nhẹ, G12-nhẹ, G13`)
 
-Đã hoàn tất triển khai và nghiệm thu `PB-02.01`..`PB-02.04` (`4/4 GATE` Đạt — khép Wave 2 `8/8 GATE`, chờ Supervisor review; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
+Đã hoàn tất triển khai và nghiệm thu `PB-02.01`..`PB-02.04` (`4/4 GATE` Đạt — khép Wave 2 `8/8 GATE`, đã chốt; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
@@ -213,17 +216,17 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 
 ## PB-04 — G08: Hide lớp cá nhân, danh sách lớp ẩn & bố cục lớp
 
-Đã hoàn tất triển khai và nghiệm thu `PB-04.01`..`PB-04.03` (`3/3 GATE` Đạt — chờ Supervisor review chốt `PB-04`; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
+Đã hoàn tất triển khai và nghiệm thu `PB-04.01`..`PB-04.03` (`3/3 GATE` Đạt, đã chốt; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
 | API lớp học & ẩn/hiện cá nhân | `services/classService.js` | `classService` (`getClasses({ includeHidden, signal })`, `hideClass`, `unhideClass`, …) | Gọi `GET /classes?includeHidden=false\|true`, `POST /classes/{id}/hide` (`204`), `DELETE /classes/{id}/hide` (`204`); giữ nguyên `deleteClass` (`200` `CL-05`) | PB-04.02 |
-| Pure logic phân tách Active/Hidden & cách ly phiên | `services/classVisibility.js` | `CLASS_VIEWS`, `getSessionScopeKey`, `createInitialVisibilityState`, `partitionClasses`, `getVisibleClasses`, `applyClassVisibilityChange`, `shouldAcceptVisibilityResponse`, `formatDescriptionPreview` | Tách Active vs Hidden, toggle Hide/Unhide bất biến, xóa sạch state & loại bỏ response cũ khi đổi tài khoản (`test/classVisibility.test.js` 4/4 PASS) | PB-04.02 |
+| Pure logic phân tách Active/Hidden & cách ly phiên | `services/classVisibility.js` | `CLASS_VIEWS`, `getSessionScopeKey`, `createInitialVisibilityState`, `partitionClasses`, `getVisibleClasses`, `applyClassVisibilityChange`, `shouldAcceptVisibilityResponse`, `formatDescriptionPreview`, `resolveJoinClassOutcome`, `mapClassActionError` | `resolveJoinClassOutcome` ưu tiên `alreadyJoined` của server (SUP-09). Tách Active vs Hidden, toggle Hide/Unhide bất biến, xóa sạch state & loại bỏ response cũ khi đổi tài khoản (`test/classVisibility.test.js` 4/4 PASS) | PB-04.02 |
 | Trang `/classes` với **Active classes** / **Hidden classes**, **Hide** / **Unhide** & Description gọn | `pages/ClassListPage.jsx`, `styles/classNames.css`, `constants/strings.js` | `default` (`ClassListPage`) | 100% tiếng Anh, 0 icon library, 0 mã hex ngoài token; thẻ lớp dùng `<div>` ngoài (tránh lồng `<button>` trong `<a>`), thao tác chuột & bàn phím (`Enter`), Description 2 dòng gọn + bảo toàn tên lớp 150 ký tự không khoảng trắng (`STAB-05`) ở `768`/`1280` | PB-04.02..03 |
 
 ## PB-05 — Notifications mở rộng (Sự kiện Teacher in-app & `Mark all as read`)
 
-Đã hoàn tất triển khai và nghiệm thu `PB-05.01`..`PB-05.04` (`4/4 GATE` Đạt — chờ Supervisor review chốt `PB-05`; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
+Đã hoàn tất triển khai và nghiệm thu `PB-05.01`..`PB-05.04` (`4/4 GATE` Đạt, đã chốt; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
@@ -233,7 +236,7 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 
 ## PB-06 — Nhóm trạng thái nâng cao (`G07`), Tài khoản (`G06`), Preview/Batch Documents (`G11`) & Mobile `390×844` (`G02`)
 
-Đã hoàn tất triển khai và nghiệm thu `PB-06.01`..`PB-06.04` (`4/4 GATE` Đạt — khép Wave 3 `27/27 GATE` & `23/23 AC`, chờ Supervisor review trước khi sang `QA-01`/`QA-02`/`REL-01`; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
+Đã hoàn tất triển khai và nghiệm thu `PB-06.01`..`PB-06.04` (3 GATE Đạt, `GATE-PB-06-04` Đạt có ngoại lệ; đã chốt; [evidence/part-b.md](../evidence/part-b.md), [results.md](tests/part-b/results.md)):
 
 | Chức năng | File | Export | Ghi chú | Step |
 |---|---|---|---|---|
@@ -241,4 +244,4 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 | Thanh lọc lớp + trạng thái trên `/quizzes` & `/assignments` | `components/GlobalResourcesPage.jsx`, `services/overviewService.js`, `styles/globalResources.css` | `default` (`GlobalResourcesPage`), `overviewService.getReadyToGradeProgress`, `overviewService.getServerTime` | Đồng bộ `?classId=&status=` bền sau `F5`, hiển thị cột `Grading` cho Teacher Assignment, báo lỗi riêng + `Retry` nếu tải progress thất bại | PB-06.01 |
 | **Switch account** & hoàn thiện `/profile` tiếng Anh (`G06`) | `components/AccountMenu.jsx`, `services/authService.js`, `pages/ProfilePage.jsx`, `constants/strings.js` | `default` (`AccountMenu`, `ProfilePage`), `authService.switchAccount` | Menu tài khoản 3 mục (`View profile`, `Switch account`, `Sign out`) hoạt động chuột & bàn phím (`ArrowUp/Down/Home/End/Escape`); **Switch account** gọi `AU-03` logout thu hồi JWT (`401`) + `clearSessionStorage()`, 0 JWT song song; `/profile` ánh xạ 100% lỗi backend sang tiếng Anh (`test/authErrorHandling.test.js` 10/10 PASS) | PB-06.02 |
 | Preview `.txt`/`.pdf` thật & Upload nhiều Documents tuần tự (`G11`) | `components/documentPreviewAndBatch.js`, `components/DocumentPreviewModal.jsx`, `components/class/DocumentsTab.jsx`, `components/AttachButton.jsx`, `services/documentService.js` | `getDocumentPreviewKind`, `mapDocumentPreviewError`, `createBlobUrlManager`, `validateBatchDocumentFiles`, `runSequentialDocumentBatchUpload`, `documentService.fetchDocumentBlob` | Preview blob qua JWT: `.txt` render React `<pre>` escape chống XSS (0 `dangerouslySetInnerHTML`), `.pdf` render `<iframe>` Blob URL + `URL.revokeObjectURL` khi đóng/unmount, `.docx` metadata + Download (0 sample giả), `403` không logout; Upload nhiều file tuần tự báo kết quả độc lập từng file (`test/documentPreviewAndBatch.test.js` 6/6 PASS) | PB-06.03 |
-| Responsive Mobile `390×844` & Sidebar Drawer (`G02`) | `components/Layout.jsx`, `pages/ClassDetailPage.jsx`, `styles/app.css`, `styles/globalResources.css`, `index.css` | `default` (`Layout`) | Riêng `<= 767px`: Sidebar chuyển thành off-canvas drawer có nút `Menu` (`aria-expanded`/`aria-controls`), đóng bằng nút Close/backdrop/`Escape` (trả focus về `Menu`) & tự đóng khi đổi route; bảng cuộn ngang gọn trong `.table-card`; bảo toàn 100% `768`/`1105`/`1920` (đo tự động 68/68 ô 0 tràn ngang) | PB-06.04 |
+| Responsive Mobile `390×844` & Sidebar Drawer (`G02`) | `components/Layout.jsx`, `pages/ClassDetailPage.jsx`, `styles/app.css`, `styles/globalResources.css`, `index.css` | `default` (`Layout`) | Riêng `<= 767px`: Sidebar chuyển thành off-canvas drawer có nút `Menu` (`aria-expanded`/`aria-controls`), đóng bằng nút Close/backdrop/`Escape` (trả focus về `Menu`) & tự đóng khi đổi route; bảng cuộn ngang gọn trong `.table-card`; bảo toàn 100% `768`/`1105`/`1920` (đo 68/68 ô không cuộn ngang ở cấp trang). **Đạt có ngoại lệ:** còn `UI-03`, `UI-06`, `UI-10`, tạm hoãn theo `RMK-D-04` | PB-06.04 |

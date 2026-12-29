@@ -1,6 +1,6 @@
 # LearnClass — ERD & Data Model (Spec.md §8.1, Baseline v2.0)
 
-Canonical DDL: `backend/src/main/resources/schema.sql` (**15 tables** hiện hành = 11 bảng baseline MVP dưới đây + 3 bảng Notifications `V001` + bảng `user_hidden_class` `V002`; toàn bộ `UNIQUE`, `CHECK`, `TRIGGER` và JSONB `presentation_order`). Các phần thiết kế lịch sử STAB-06 và Wave 0 được giữ nguyên để truy vết.
+Canonical DDL: `backend/src/main/resources/schema.sql` (**15 tables** hiện hành = 11 bảng baseline MVP + 3 bảng Notifications `V001` + bảng `user_hidden_class` `V002`; toàn bộ `UNIQUE`, `CHECK`, `TRIGGER` và JSONB `presentation_order`). Sơ đồ dưới đây vẽ đủ 15 bảng đang chạy. Các phần STAB-06 và `V002` phía sau ghi lại quá trình thiết kế; câu “chưa triển khai” trong đó là trạng thái tại ngày lập.
 
 ## Entity relationship diagram
 
@@ -21,6 +21,12 @@ erDiagram
     question_option ||--o{ quiz_answer : "selected_option_id"
     assignment ||--o{ submission : "UNIQUE(assignment_id,student_id)"
     users ||--o{ submission : "1 current submission"
+    users ||--o{ notification_event : "acts (actor_id)"
+    classes |o--o{ notification_event : "class_id, SET NULL on delete"
+    notification_event ||--o{ notification : "UNIQUE(event_id,recipient_id)"
+    users ||--o{ notification : "receives (recipient_id)"
+    users ||--o{ user_hidden_class : "hides (user_id)"
+    classes ||--o{ user_hidden_class : "class_id, CASCADE on delete"
 
     users {
         bigint id PK
@@ -69,6 +75,7 @@ erDiagram
         boolean shuffle_questions
         boolean shuffle_options
         timestamptz created_at
+        timestamptz published_at "V001, nullable, only when PUBLISHED"
     }
     question {
         bigint id PK
@@ -113,6 +120,7 @@ erDiagram
         varchar attachment_stored_path
         bigint attachment_size
         timestamptz created_at
+        timestamptz published_at "V001, nullable, only when PUBLISHED"
     }
     submission {
         bigint id PK
@@ -126,9 +134,46 @@ erDiagram
         numeric score "NULL=ungraded"
         varchar feedback
         timestamptz graded_at
+        bigint grade_revision "V001, default 0, >=0"
         unique assignment_id_student_id
     }
+    notification_state {
+        smallint id PK "always 1"
+        timestamptz activated_at "write-once cutoff, NULL = off"
+    }
+    notification_event {
+        uuid id PK
+        varchar source_type "DOCUMENT|QUIZ|ASSIGNMENT|SUBMISSION|CLASS_MEMBER"
+        bigint source_id
+        varchar event_family "CREATED|PUBLISHED|GRADE_CHANGED|SUBMITTED|JOINED"
+        bigint source_version ">=1"
+        varchar type "7 types"
+        bigint class_id FK "nullable"
+        bigint actor_id FK
+        varchar target_type "DOCUMENT|QUIZ|ASSIGNMENT|CLASS"
+        bigint target_id
+        varchar title
+        timestamptz occurred_at
+        numeric score_before "grade events only"
+        numeric score_after "grade events only"
+        unique source_type_id_family_version
+    }
+    notification {
+        bigint id PK
+        uuid event_id FK
+        bigint recipient_id FK
+        timestamptz read_at "NULL=unread"
+        timestamptz created_at
+        unique event_id_recipient_id
+    }
+    user_hidden_class {
+        bigint user_id PK,FK
+        bigint class_id PK,FK
+        timestamptz hidden_at
+    }
 ```
+
+`notification_state` là bảng một dòng, không có khóa ngoại nên đứng riêng trong sơ đồ. `source_id` và `target_id` của `notification_event` là tham chiếu theo loại, không phải khóa ngoại.
 
 ## Lifecycle rules (Spec §8.4)
 
@@ -251,11 +296,11 @@ Toàn bộ schema 14 bảng (`schema.sql` và `V001__stabilization_publish_notif
 
 ---
 
-## PART-B — Thiết kế ERD & Migration `V002` gọn (Wave 0 — 27/12/2026)
+## PART-B — ERD & Migration `V002` gọn (đã triển khai)
 
-Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-04`) và [docs/api.md §PART-B](api.md). **Tại Wave 0 đây là thiết kế đã chốt phạm vi, chưa sửa `schema.sql` hay tạo file SQL migration.** Thực thi ở task **`PB-03`** (Wave 3A) trước khi code `G08` và `Notifications mở rộng`.
+Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-04`) và [docs/api.md §PART-B](api.md). Thiết kế chốt ở Wave 0 (27/12/2026), **đã triển khai ở `PB-03` (`e472277`)**: `schema.sql` có đủ 15 bảng và có file `V002__part_b_hide_and_notifications.sql`. `G08` dùng bảng này từ `PB-04`, Notifications mở rộng từ `PB-05`.
 
-Target sau `V002`: **15 bảng** = 14 bảng hiện hành (`V001`) + 1 bảng mới `user_hidden_class` + mở rộng `CHECK` constraint trên `notification_event`. **Không** thay đổi bất kỳ PK/FK/dữ liệu cũ nào và **không** thêm bảng cho `G09` hay nhiều file `G12` (để sau ở `V003`).
+Sau `V002`: **15 bảng** = 14 bảng của `V001` + 1 bảng mới `user_hidden_class` + mở rộng `CHECK` constraint trên `notification_event`. **Không** thay đổi bất kỳ PK/FK/dữ liệu cũ nào và **không** thêm bảng cho `G09` hay nhiều file `G12` (để sau ở `V003`).
 
 ### 1. Bảng mới thứ 15: `user_hidden_class` (`G08`)
 

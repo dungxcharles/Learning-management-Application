@@ -2,12 +2,12 @@
 
 Base path: `/api/v1` (backend context-path). Content type `application/json`, except uploads (`multipart/form-data`) and downloads (`application/octet-stream`).
 
-Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài liệu để giữ nguyên lịch sử hợp đồng. **Mốc bàn giao tuần 16 (`REL-01.03`, 28/12/2026):** toàn bộ API MVP + STAB (`STAB-09`/`STAB-10`) + Wave 1 (`LP-02..04`) + Wave 3 (`G08` Hide lớp & Notifications mở rộng) đều đã được triển khai, kiểm chứng và đối chiếu khớp 100% với mã nguồn thực tế (xem mục đối chiếu cuối tài liệu).
+Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài liệu để giữ nguyên lịch sử hợp đồng. **Mốc bàn giao tuần 16 (`REL-01.03`, 28/12/2026):** toàn bộ API MVP + STAB (`STAB-09`/`STAB-10`) + Wave 1 (`LP-02..04`) + Wave 3 (`G08` Hide lớp & Notifications mở rộng) đều đã được triển khai, kiểm chứng và đối chiếu với mã nguồn (xem mục đối chiếu cuối tài liệu). **Cập nhật 29/12/2026:** phần Conventions và các bảng endpoint bên dưới đã gồm thay đổi của `25f555f` và đợt khắc phục audit `SUP-01..23`. Các mục STAB-06 ở nửa sau ghi “chưa triển khai” hoặc “chưa là API đang chạy” là trạng thái tại ngày lập, không phải hiện trạng.
 
 ## Conventions (binding, Spec §10.2)
 
-- Success: `200 OK` / `201 Created`.
-- `400` validation / bad file / `DEADLINE_EXCEEDED` · `401` missing/expired/revoked JWT · `403` wrong role or not class owner/member · `404` not found · `409` business lock (CL-04/CL-05, QZ-11, AS-09/AS-10, §11 races) · `413` file > 10 MB.
+- Success: `200 OK` / `201 Created` / `204 No Content`. `DELETE` không dùng chung một mã: xem [bảng dưới](#mã-thành-công-của-delete).
+- `400` validation / bad file / `DEADLINE_EXCEEDED` · `401` missing/expired/revoked JWT · `403` wrong role or not class owner/member · `404` not found · `409` business lock (CL-04/CL-05, QZ-11, AS-09/AS-10, §11 races) · `413` file > 10 MB. Mã lỗi đầy đủ ở [bảng dưới](#bảng-mã-lỗi-chuẩn).
 - Quiz and Assignment `deadline` inputs are normalized to PostgreSQL microsecond precision (sub-microsecond digits truncated) before comparison or persistence. Create/update responses return that normalized deadline, so reusing an unchanged API value after the first attempt/submission does not produce a false deadline conflict.
 - Unified error body:
 
@@ -20,6 +20,36 @@ Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài li
   "fieldErrors": { "title": "Tiêu đề không được để trống" }
 }
 ```
+
+#### Bảng mã lỗi chuẩn
+
+Mọi lỗi dùng body thống nhất ở trên và luôn là JSON, kể cả khi client gửi `Accept` khác. Nguồn: `GlobalExceptionHandler` và bộ lọc xác thực.
+
+| HTTP | `errorCode` | Khi nào |
+|---|---|---|
+| `400` | `VALIDATION_ERROR` | Trường, tham số hoặc part multipart sai hay thiếu; file sai định dạng (`fieldErrors`) |
+| `400` | `BAD_REQUEST` | JSON hoặc multipart không đọc được |
+| `400` | `DEADLINE_EXCEEDED`, `GRADING_NOT_OPEN`, `INVALID_ANSWER` | Quy tắc thời hạn, chấm bài, đáp án |
+| `401` | `UNAUTHORIZED` | Thiếu JWT, JWT hỏng, hết hạn hoặc đã thu hồi |
+| `401` | `AUTH_INVALID` | Sai username hoặc mật khẩu ở `/auth/login` |
+| `403` | `FORBIDDEN` | Sai vai trò, không phải chủ lớp hoặc thành viên |
+| `404` | `NOT_FOUND` | Không có tài nguyên hoặc đường dẫn |
+| `405` | `METHOD_NOT_ALLOWED` | Đường dẫn có thật nhưng không nhận method này |
+| `406` | `NOT_ACCEPTABLE` | Không trả được định dạng trong `Accept` |
+| `409` | `CONFLICT` hoặc mã nghiệp vụ (`CLASS_NOT_EMPTY`, `MEMBER_HAS_ACTIVITY`, `QUIZ_LOCKED`, `SUBMISSION_CHANGED`…) | Khóa nghiệp vụ hoặc xung đột đồng thời |
+| `413` | `PAYLOAD_TOO_LARGE` | File trên 10 MB hoặc request trên 12 MB. Server đọc bỏ tối đa 100 MB (`max-swallow-size`) để client nhận được `413`; body lớn hơn mức đó bị ngắt kết nối |
+| `415` | `UNSUPPORTED_MEDIA_TYPE` | `Content-Type` không được hỗ trợ |
+| `500` | `STORAGE_ERROR` | Ghi file lên đĩa thất bại (`SUP-12`) |
+| `500` | `INTERNAL_ERROR` | Lỗi chưa lường trước |
+| `503` | `SERVICE_UNAVAILABLE` | Database không phục vụ được, kể cả khi đang kiểm JWT (`SUP-23`); lỗi khóa hoặc deadlock chưa có handler riêng cũng vào đây. Client **không** được coi là hết phiên: giữ JWT và cho thử lại |
+
+#### Mã thành công của `DELETE`
+
+| Endpoint | Mã | Body |
+|---|---|---|
+| `DELETE /documents/{id}` | `200 OK` | Rỗng |
+| `DELETE /classes/{id}`, `DELETE /classes/{id}/members/{studentId}` | `200 OK` | `{ "message": "…" }` |
+| `DELETE /quizzes/{id}`, `DELETE /assignments/{id}`, `DELETE /classes/{id}/hide` | `204 No Content` | Không có |
 
 - All timestamps UTC ISO-8601 (`2026-11-15T16:59:59Z`); server time is the only clock (Spec §5.2, NFR-07).
 - Every endpoint except `/auth/**` requires `Authorization: Bearer <jwt>`; backend checks `tokenVersion` (AU-03/AU-06, NFR-02), including file downloads.
@@ -36,22 +66,55 @@ Thiết kế bổ sung STAB-06 và Phần B (Wave 0) nằm ở nửa sau tài li
 | PUT | `/users/me` | AU-05 update display_name only (username/role ignored) |
 | PUT | `/users/me/password` | AU-06 change password → bump token_version + new JWT |
 
+**Quy tắc mật khẩu mới** (`/auth/register`, `/users/me/password`): 6–72 ký tự, **không quá 72 byte UTF-8**, không có khoảng trắng ở đầu hoặc cuối. BCrypt chỉ dùng 72 byte đầu, nên mật khẩu có dấu hoặc emoji có thể vượt giới hạn dù chưa tới 72 ký tự. Vi phạm trả `400 VALIDATION_ERROR` (`SUP-21`). Đăng nhập không áp quy tắc này.
+
 ### CL — classes
 | Method | Path | Summary |
 | :--- | :--- | :--- |
 | GET/POST | `/classes` | CL-02 list (`?includeHidden=false\|true`, mặc định `false`, có `boolean hidden`); CL-01 create (teacher only) → `joinCode` (`hidden: false`) |
 | POST/DELETE | `/classes/{id}/hide` | G08 ẩn / bỏ ẩn lớp cá nhân (idempotent, trả `204 No Content`; không thu hồi quyền `/classes/{id}`) |
 | GET/PUT/DELETE | `/classes/{id}` | CL-02 detail+edit (`ClassResponse` có `hidden`, `ClassDetailResponse` giữ nguyên baseline); CL-05 delete (empty-only → `200 OK`, còn dữ liệu → `409 CLASS_NOT_EMPTY`) |
-| POST | `/classes/join` | CL-03 join by code (student; uppercase-normalized; idempotent via UNIQUE) |
+| POST | `/classes/join` | CL-03 join by code (student; uppercase-normalized; idempotent via UNIQUE) → `200 OK`, xem [response](#response-post-classesjoin) |
 | POST | `/classes/{id}/leave` | CL-04 student leaves (409 if has attempt/submission) |
 | GET | `/classes/{id}/members` | CL-02 teacher only — students get 403 (U-14) |
 | DELETE | `/classes/{id}/members/{studentId}` | CL-04 remove member (same 409 rule) |
+
+#### Response `POST /classes/join`
+
+Request `{ "joinCode": "ABC123" }`. Trả `200 OK` cho cả lần tham gia đầu và lần gửi lặp:
+
+```json
+{
+  "id": 12,
+  "name": "Algorithms",
+  "description": "Week 1 to 15",
+  "joinCode": "ABC123",
+  "teacherId": 3,
+  "createdAt": "2026-12-01T02:00:00Z",
+  "joinedAt": "2026-12-29T09:15:30.123456Z",
+  "alreadyJoined": false
+}
+```
+
+| Trường | Kiểu | Ý nghĩa |
+|---|---|---|
+| `id`, `name`, `description` | number, string, string hoặc `null` | Thông tin lớp |
+| `joinCode` | string | Mã đã chuẩn hóa chữ in hoa |
+| `teacherId` | number | Teacher chủ lớp |
+| `createdAt` | timestamp UTC | Thời điểm tạo lớp |
+| `joinedAt` | timestamp UTC | Giờ DB lúc tạo membership; gửi lặp trả đúng giá trị gốc |
+| `alreadyJoined` | boolean | `false`: request này vừa tạo membership. `true`: đã là thành viên từ trước (`SUP-09`) |
+
+- `alreadyJoined: false`: dòng ẩn cũ trong `user_hidden_class` (nếu còn) bị xóa cùng transaction, nên lớp hiện ở Active; Teacher nhận thông báo `CLASS_MEMBER_JOINED`.
+- `alreadyJoined: true`: không ghi dữ liệu, không tạo thông báo, trạng thái Hidden giữ nguyên.
+- Hai request đồng thời tạo đúng một membership và chỉ một response có `alreadyJoined: false`.
+- Lỗi: `400 VALIDATION_ERROR` (mã sai định dạng), `403 FORBIDDEN` (Teacher), `404 NOT_FOUND` (không có mã).
 
 ### DOC — documents (teacher-owner write; member read; JWT-gated download §5.3)
 | Method | Path | Summary |
 | :--- | :--- | :--- |
 | GET/POST | `/classes/{id}/documents` | DOC-02 list; DOC-01 upload (multipart, pdf/docx/txt ≤10MB) |
-| PUT/DELETE | `/documents/{id}` | DOC-04 edit/replace file (atomic, old file kept on failure); DOC-05 delete + purge file |
+| PUT/DELETE | `/documents/{id}` | DOC-04 edit/replace file (atomic, old file kept on failure); DOC-05 delete + purge file (`200 OK`, body rỗng) |
 | GET | `/documents/{id}/download` | DOC-03 stream with original name; 403 outside class |
 
 `POST /classes/{id}/documents` accepts multipart fields `title` (required, 3–200 characters after trim), `description` (optional, up to 5,000 characters), and `file` (required; `.pdf`, `.docx`, `.txt`, matching MIME, 1–10,485,760 bytes). Only the class owner may upload. On `201 Created`, the response includes `id`, `classId`, `title`, `description`, `originalFileName`, `fileType`, `contentType`, `fileSize`, `createdAt`, and `updatedAt`; it never exposes `storedFilePath`. Validation errors use the standard §10.2 body, with file size excess returning `413 PAYLOAD_TOO_LARGE`.
@@ -318,14 +381,14 @@ Backend Notifications (`com.learnclass.notification`, `DbClock`, `Submission.gra
 
 ---
 
-## PART-B — Hợp đồng API đợt Phần B (Wave 0 — 27/12/2026)
+## PART-B — Hợp đồng API đợt Phần B (đã triển khai)
 
-Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-01..04`). Đây là hợp đồng mục tiêu cho **Wave 2 & Wave 3** (chưa triển khai code tại Wave 0; `LP-02..04` đã mô tả ở mục `### LP` phía trên).
+Nguồn: [Spec Phần B](part-b/spec.md) (`PB-D-01..04`). Hợp đồng được chốt ở Wave 0 (27/12/2026) và **đã triển khai đủ ở Wave 2 và Wave 3** (`PB-01..06`, chốt tại `b83ae9a`); `LP-02..04` mô tả ở mục `### LP` phía trên.
 
 ### 1. Nguồn dữ liệu thật cho `B07`, `B09`, `B10` và `G07` (Wave 2 & Wave 3D)
 
 Tái sử dụng các endpoint REST đã kiểm quyền ở server, theo cùng mô hình fan-out có giới hạn đồng thời (`<= 4`) + `AbortController` + phân tách lỗi từng lớp của `STAB-08`/`STAB-09`:
-- **`B07` (`/documents`):** `GET /classes` → `GET /classes/{classId}/documents`; tải file qua `GET /documents/{id}/download` (JWT). Không dùng `legacyOverviewService` / `mock/db.js`.
+- **`B07` (`/documents`):** `GET /classes` → `GET /classes/{classId}/documents`; tải file qua `GET /documents/{id}/download` (JWT). Không dùng dữ liệu mock.
 - **`B09` (`/home`):** `GET /classes` → fan-out `documents` + `quizzes` + `assignments`.
   - *Recent Activity* (tối đa 15 mục): dùng đúng quy tắc `publishedAt ?? createdAt` (với nhãn `Published`/`Created`/`Posted`) và tie-break của `STAB-09`; Student chỉ thấy `PUBLISHED`.
   - *Upcoming Deadlines* (tối đa 6 mục): các Quiz/Assignment `PUBLISHED` có `deadline > serverTime` (sắp xếp `deadline ASC`); với Student loại mục đã `SUBMITTED`/`GRADED`.
@@ -370,3 +433,8 @@ Giữ nguyên 100% quy tắc `STAB-10` (write-once `notification_state.activated
   - `GET /api/v1/classes/{classId}/progress?type=quiz|assignment&id={itemId}` là endpoint hợp nhất duy nhất cho cả Quiz và Assignment, trả object `stats { eligible, completed, incomplete, submitted, graded, average, max, min }` tính tại server (`BigDecimal HALF_UP` scale 2).
   - `GET /notifications`, `PATCH /notifications/{id}/read`, `GET /notifications/{id}/target` và `PATCH /notifications/read-all` hoạt động thống nhất cho cả Student và Teacher; không nhận `recipientId`/`readAt` từ client.
 - **Kết quả kiểm đối chiếu:** `0` sai lệch giữa hợp đồng tài liệu và runtime đã nghiệm thu (`378/378` Backend tests, `158/158` Frontend tests, `QA-01` & `QA-02` Đạt). Chi tiết lưu tại `evidence/test-logs/sprint-3-rel-01/contract-sync-audit.json`.
+
+### 5. Đối chiếu sau đợt khắc phục audit (`SUP-01..23` — 29/12/2026)
+
+- **Thay đổi hợp đồng so với mốc 28/12:** thêm `alreadyJoined` cho `POST /classes/join`; `406`, `415`, `500 STORAGE_ERROR`, `503 SERVICE_UNAVAILABLE`; thiếu tham số hoặc part trả `400` thay vì `500`; request quá cỡ tới 100 MB nhận `413`; mật khẩu mới giới hạn 72 byte UTF-8. Không thêm hoặc bớt endpoint.
+- **Kiểm chứng:** **415/415** Backend, **178/178** Frontend. Số `378/378` và `158/158` ở trên là của mốc 28/12. Bằng chứng: [evidence/supervisor-audit-remediation.md](../evidence/supervisor-audit-remediation.md).

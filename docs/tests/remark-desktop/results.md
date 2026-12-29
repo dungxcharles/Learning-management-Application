@@ -4,6 +4,8 @@
 
 Bảng theo dõi kết quả hiện hành của **14 GATE bắt buộc** (`RMK-01`..`RMK-05`) và **11 AC** (`AC-RMK-01`..`AC-RMK-11`). Chỉ đánh dấu **Đạt** khi đủ code test tự động + kiểm trình duyệt thật Desktop (`1366×768` & `1920×1080`) + ảnh đối chiếu sau sửa khớp `docs/remark-desktop/image/`.
 
+> **Trạng thái chốt cuối (29/12/2026):** `RMK v1.0` đã được chốt và commit tại `f812fd9`, có trên `main`. **14/14 GATE**, **11/11 AC**. Số test trong bảng là của lúc chạy; bản hiện tại (`9472e1c`) là Backend 415/415, Frontend 178/178. Nhóm Mobile/Tablet (`UI-03`, `UI-06`, `UI-10`) nằm ngoài đợt này theo `RMK-D-04` và **chưa sửa**.
+
 ## 1. Kết quả theo task (14 GATE bắt buộc)
 
 | Task | Số GATE bắt buộc | Đã đạt | Trạng thái | Actual / Bằng chứng hoặc điều kiện còn thiếu |
@@ -13,7 +15,7 @@ Bảng theo dõi kết quả hiện hành của **14 GATE bắt buộc** (`RMK-0
 | [RMK-03 · Điều Hướng Breadcrumb & Lưới KPI Progress](gates.md#rmk-03) | 3 | 3 | **Đạt** | `GATE-RMK-03-01..03` Đạt (2026-12-29): tạo `Breadcrumb.jsx` + `breadcrumbTrail.js` (`breadcrumbTrail.test.js` 4/4 PASS), thay nút `←` cấp lớp trong `ClassDetailPage.jsx` → **`0`** màn hình còn 2 nút `←` chồng dọc trên mọi màn con Student & Teacher; lưới 6 thẻ KPI `ProgressTab.jsx` xếp 1 hàng × 6 đều nhau (`y = 512.53`) trên cả `Quizzes` & `Assignments` tại `1366×768` & `1920×1080`. Xem [evidence/remark-desktop.md](../../../evidence/remark-desktop.md). |
 | [RMK-04 · Trau Chuốt Welcome, Stream, Results & Register](gates.md#rmk-04) | 3 | 3 | **Đạt** | `GATE-RMK-04-01..03` Đạt (2026-12-29): Welcome `/` sạch giao cắt pill `"Progress"` với `<h1>` ở `1366×768` & `1920×1080`, bỏ lặp chữ `"LearnClass"` ở navbar, `0/23` `<img>` rỗng, giữ `G01`/`G03`; Stream 3 màu badge `Document`/`Quiz`/`Assignment` + `View` cam, hover không gạch chân mô tả ở Stream & Classes, `/results` link màu cam + deep-link `AUD-04`; `/register` `padding-right: 72px` không đè `Show`, footer tách màu muted/cam, lỗi gọn trong `1366×768`; Quizzes hiển thị `"1 question"` & `"1 attempt"` (`formatCount.test.js` 2/2 PASS). Xem [evidence/remark-desktop.md](../../../evidence/remark-desktop.md). |
 | [RMK-05 · Sửa `FUNC-01` Backend & Hồi Quy Desktop Toàn Cục](gates.md#rmk-05) | 3 | 3 | **Đạt** | `GATE-RMK-05-01..03` Đạt (2026-12-29): bổ sung `userHiddenClassRepository.deleteByUserIdAndClassId(...)` trong `ClassService.leaveClass()` & `removeMember()` (cùng `@Transactional`, giữ nguyên lock order `classes → class_member`); thêm 3 integration test trong `ClassVisibilityIntegrationTest.java` (targeted **16/16 PASS**); full clean Backend `mvn -B -o clean verify` trên JDK 17 + DB 15 bảng cô lập đạt **381/381 PASS** (`0` fail/error/skip, `HHH90003004=0`, `Nothing to compile=0`); Frontend `npm run test:all` **164/164 PASS** + `npm run build` sạch; kiểm trình duyệt thật tái hiện `FUNC-01` (ẩn → rời → vào lại → `Active classes 2`, `Hidden classes 0`, toast `Joined class successfully.`) + smoke-test Desktop `1366×768` & `1920×1080` (`0` console/page/5xx error). Xem [evidence/remark-desktop.md](../../../evidence/remark-desktop.md). |
-| **Tổng** | **14** | **14** | **Hoàn tất `RMK v1.0` — Chờ Supervisor review chốt cuối** | Hoàn tất trọn bộ `RMK-01..05` (**14/14 GATE**, **11/11 AC**) trên nhánh `feature/update-ui` (`381/381` BE + `164/164` FE + production build + trình duyệt thật Desktop `1366×768` & `1920×1080`, `0` lỗi console/page/5xx, `0` sửa schema/migration/dependencies). |
+| **Tổng** | **14** | **14** | **Hoàn tất `RMK v1.0`, đã chốt tại `f812fd9`** | Hoàn tất trọn bộ `RMK-01..05` (**14/14 GATE**, **11/11 AC**) trên nhánh `feature/update-ui` (`381/381` BE + `164/164` FE + production build + trình duyệt thật Desktop `1366×768` & `1920×1080`, `0` lỗi console/page/5xx, `0` sửa schema/migration/dependencies). |
 
 ## 2. Nghiệm thu 11 AC (`AC-RMK-01`..`AC-RMK-11`)
 
@@ -30,3 +32,13 @@ Bảng theo dõi kết quả hiện hành của **14 GATE bắt buộc** (`RMK-0
 | `AC-RMK-09` | `UI-14` | `RMK-04` | **Đạt** | `/register` `padding-right: 72px` hết đè `Show`, footer tách màu muted/cam, lỗi gọn trong `1366×768`; Quizzes hiển thị `"1 question"` / `"1 attempt"` (`formatCount.test.js` `2/2` PASS). [after-UI-14-register](../../../evidence/test-logs/remark-desktop/rmk-04/after-UI-14-register-1366.png), [after-UI-14-quizzes](../../../evidence/test-logs/remark-desktop/rmk-04/after-UI-14-quizzes-pluralization-1366.png). |
 | `AC-RMK-10` | `FUNC-01` | `RMK-05` | **Đạt** | `ClassService.leaveClass()` & `removeMember()` dọn `user_hidden_class` cùng transaction; 3 integration test mới trong `ClassVisibilityIntegrationTest` PASS; kiểm trình duyệt thật ẩn → rời → vào lại → hiện ngay ở `Active classes (2)` / `Hidden classes (0)`. [after-FUNC-01](../../../evidence/test-logs/remark-desktop/rmk-05/after-FUNC-01-rejoin-visible-1366.png). |
 | `AC-RMK-11` | Hồi quy toàn đợt | `RMK-05` | **Đạt** | Backend `mvn -B -o clean verify` (JDK 17, DB 15 bảng cô lập) **381/381 PASS** (`HHH90003004=0`); Frontend `npm run test:all` **164/164 PASS** + `npm run build` sạch; smoke-test Desktop `1366×768` & `1920×1080` đạt `0` console/page/5xx error; `0` sửa schema/migration/dependencies. |
+
+## 3. Thay đổi sau khi chốt `RMK v1.0`
+
+| Phạm vi | Thay đổi | Kiểm | Kết quả |
+|---|---|---|---|
+| Tham gia lại lớp (`25f555f`) | Nhập lại mã của lớp đã tham gia thì báo rõ và mở lớp, không đổi trạng thái ẩn | [`TC-CL-03-03`, `TC-CL-03-04`](../sprint-1/cl-03.md) | **Đạt** |
+| `AC-RMK-10` (`FUNC-01`), gia cố bởi `SUP-09`, `SUP-13` | Server trả `alreadyJoined`; tham gia mới luôn xóa dòng ẩn cũ, kể cả khi dòng đó còn sót từ trước | [`TC-CL-03-05`](../sprint-1/cl-03.md) | **Đạt** |
+| `AC-RMK-01` (modal preview), chỉnh bởi `SUP-18` | Nút đóng dùng `AssetImage` thay ký tự `×` | Trình duyệt 1366×768 | **Đạt** |
+
+Bằng chứng: [remark-desktop.md](../../../evidence/remark-desktop.md), [supervisor-audit-remediation.md](../../../evidence/supervisor-audit-remediation.md).
