@@ -1,0 +1,149 @@
+FE-WEL v2 và các điều kiện của PM-08, chạy lại trên bản build cuối
+
+##### FE-WEL v2
+# TC-FE-WEL-V2-01 thứ tự khối
+  toạ độ: {"y":[-10,260,0,1528,2313,6131,7440,8200,11172,12170],"st":[5531,6605]}
+ĐẠT  đủ mọi khối
+ĐẠT  đúng thứ tự: Testimonials, Figure, Statement, Benefits, Statement, Features, Tutorials, FAQ, Footer
+ĐẠT  không còn neo #use-cases
+# TC-FE-WEL-V2-02 điều hướng
+ĐẠT  Features cuộn tới #features
+ĐẠT  Tutorials cuộn tới #tutorials
+ĐẠT  FAQ cuộn tới #faq
+ĐẠT  Sign in tới /login
+ĐẠT  Sign up tới /register
+ĐẠT  Get started tới /register
+ĐẠT  đã đăng nhập: Open app/classes
+# TC-FE-WEL-V2-03 Intro
+ĐẠT  1366: khung lớn dần 608 → 919 → 1351 → 1351 → 1351 px
+ĐẠT  900: không ghim ({"stage":false,"w":885,"h":535})
+# TC-FE-WEL-V2-04 Figure showcase
+ĐẠT  cuộn qua các bước 1, 2, 3, 4, 5
+ĐẠT  phím mũi tên: bước 1 → 2
+ĐẠT  900: 5 bước xếp dọc
+# TC-FE-WEL-V2-05 WebGL
+ĐẠT  có WebGL: canvas phải phủ nền, bề rộng thật 472px
+ĐẠT  chặn WebGL: không còn canvas, nền radial-gradient(circle at 50%
+ĐẠT  không lỗi console
+# TC-FE-WEL-V2-06 reduced-motion
+ĐẠT  không ghim Intro và Figure showcase
+ĐẠT  animation đang chạy: 0
+ĐẠT  chữ còn ẩn: 0
+# TC-FE-WEL-V2-07 khung hình
+ĐẠT  390px: tràn ngang 0px
+ĐẠT  390px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  390px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  768px: tràn ngang 0px
+ĐẠT  768px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  768px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  1024px: tràn ngang 0px
+ĐẠT  1024px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1024px cuối trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px: tràn ngang 0px
+ĐẠT  1366px đầu trang: nút có tâm bị linh vật che: 0
+ĐẠT  1366px cuối trang: nút có tâm bị linh vật che: 0
+# TC-FE-WEL-V2-08 nội dung
+ĐẠT  {"img":0,"card":6,"tut":5,"faq":8,"tes":24}
+ĐẠT  FAQ: chỉ một câu mở
+  từ ngoài phạm vi: null
+# TC-FE-WEL-V2-09 mạng
+ĐẠT  0 request ra ngoài
+ĐẠT  phản hồi lỗi: 0
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+##### bg0
+# 390px
+ĐẠT  vừa tải: canvas 375×768, vùng vẽ 131×268
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 375×768, vùng vẽ 131×268
+ĐẠT  đổi cửa sổ 550×900: canvas 535×900, vùng vẽ 187×315
+ĐẠT  đổi cửa sổ 320×600: canvas 305×600, vùng vẽ 106×210
+ĐẠT  đổi cửa sổ 390×768: canvas 375×768, vùng vẽ 131×268
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  101 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 768px
+ĐẠT  vừa tải: canvas 753×768, vùng vẽ 376×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 753×768, vùng vẽ 376×384
+ĐẠT  đổi cửa sổ 928×900: canvas 913×900, vùng vẽ 456×450
+ĐẠT  đổi cửa sổ 608×600: canvas 593×600, vùng vẽ 296×300
+ĐẠT  đổi cửa sổ 768×768: canvas 753×768, vùng vẽ 376×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  191 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== tất cả ĐẠT
+
+##### bg1
+# 1024px
+ĐẠT  vừa tải: canvas 1009×768, vùng vẽ 504×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1009×768, vùng vẽ 504×384
+ĐẠT  đổi cửa sổ 1184×900: canvas 1169×900, vùng vẽ 584×450
+ĐẠT  đổi cửa sổ 864×600: canvas 849×600, vùng vẽ 424×300
+ĐẠT  đổi cửa sổ 1024×768: canvas 1009×768, vùng vẽ 504×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  203 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 1366px
+ĐẠT  vừa tải: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  đổi cửa sổ 1526×900: canvas 1511×900, vùng vẽ 755×450
+ĐẠT  đổi cửa sổ 1206×600: canvas 1191×600, vùng vẽ 595×300
+ĐẠT  đổi cửa sổ 1366×768: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  219 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== tất cả ĐẠT
+
+##### bg2
+# 1920px
+ĐẠT  vừa tải: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  đổi cửa sổ 2080×900: canvas 2065×900, vùng vẽ 1032×450
+ĐẠT  đổi cửa sổ 1760×600: canvas 1745×600, vùng vẽ 872×300
+ĐẠT  đổi cửa sổ 1920×768: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  221 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== tất cả ĐẠT
+
+##### bgx
+# Chuyển động
+ĐẠT  bình thường: nền thay đổi theo thời gian
+# Rời Welcome
+ĐẠT  Sign in → /login: không còn lớp nền
+ĐẠT  Sign up → /register: không còn lớp nền
+ĐẠT  Open app → /classes: không còn lớp nền
+ĐẠT  Back về Welcome: nền hiện lại, phủ kín
+# Chặn WebGL
+ĐẠT  390px: bỏ canvas, còn gradient phủ 375×768
+ĐẠT  1366px: bỏ canvas, còn gradient phủ 1351×768
+ĐẠT  đủ nội dung như khi có WebGL
+# Mất context giữa chừng
+ĐẠT  bỏ canvas, còn gradient
+# Máy chậm (25 khung/giây)
+ĐẠT  675×384 → 472×268 → 337×192 → bỏ canvas; còn gradient, đủ nội dung
+# Reduced-motion
+ĐẠT  canvas 1351×768
+ĐẠT  sau 2,5 giây và di chuột: ảnh nền giống từng byte
+ĐẠT  đổi cửa sổ: vẫn phủ kín
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT

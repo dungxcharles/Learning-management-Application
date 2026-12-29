@@ -48,7 +48,7 @@ Bảng dưới là **danh sách duy nhất và đầy đủ** của các mã `FE
 | `FE-D-30` | Không có nơi nào trong code hoặc tài liệu dùng riêng mã này. | **Không áp dụng**; không dùng lại số này | mô tả lại từ code 29/12/2026 |
 | `FE-D-31` | Khối 5 hàng hướng dẫn (`TutorialRows`) và chữ LearnClass cỡ lớn ở chân trang (`FooterWordmark`). | Hiệu lực | mô tả lại từ code 29/12/2026 |
 | `FE-D-32` | Navbar của Welcome chia ba vùng: logo, liên kết, nút tài khoản. | Hiệu lực | mô tả lại từ code 29/12/2026 |
-| `FE-D-33` | Nền chuyển động của Welcome vẽ bằng WebGL, có phương án thay thế. | Hiệu lực; hiện chưa đạt do lỗi `PM-08` (§6.1) | mô tả lại từ code 29/12/2026 |
+| `FE-D-33` | Nền chuyển động của Welcome vẽ bằng WebGL, có phương án thay thế. | Hiệu lực | mô tả lại từ code 29/12/2026 |
 | `FE-D-34` | Trình tự mở trang: nền, tiêu đề, nút và chip, cuối cùng là Navbar. Giữ hai khối Benefits và Features; không gắn khối `BubbleRail`. | Hiệu lực | mô tả lại từ code 29/12/2026 |
 | `FE-D-35` | Phong cách Welcome v2: chữ ba mức tương phản, nhãn và phần nhấn cam ở tiêu đề khối, ô ảnh nhiều màu, nền kính không viền. | Hiệu lực | mô tả lại từ code 29/12/2026 |
 | `FE-D-36` | **Linh vật chỉ hiện trong ứng dụng khi nằm trong sidebar** (rộng từ 1024px và cao từ 580px). Ngoài điều kiện đó ẩn cả linh vật lẫn nút Hide/Show. | Hiệu lực | Quyết định D9, 29/12/2026 (`PM-06`) |
@@ -154,7 +154,7 @@ Bảng này là bộ hiệu ứng gốc. Chuyển động của Welcome v2 ở �
 | Hide/Show | Nút **Hide** thu linh vật lại, còn nút **Show mascot**. Lựa chọn giữ nguyên khi đổi trang và khi đổi kích thước cửa sổ; tải lại trang thì về mặc định là hiện |
 | Hành vi | Xuất hiện sau 1,5 giây. Khi rảnh thì liếm lông, vươn người, ngủ sau 30 giây. Nhìn theo con trỏ trong 400px, giơ vuốt trong 150px |
 | Nộp bài | Student nộp hoặc thay file Assignment thành công: chạy một trong 5 hiệu ứng, kèm nhãn `Turned in!`. Nộp Quiz không có hiệu ứng |
-| Giao bài | Teacher tạo Assignment mới (kể cả lưu nháp lần đầu) hoặc giao Assignment thành công: mèo bắt cá, kèm nhãn `Assigned!`. Nhãn tắt sau 3,5 giây hoặc khi bấm Escape. Linh vật đang ẩn thì không phát hiệu ứng và không phát bù |
+| Giao bài | Teacher giao Assignment (Publish) thành công: mèo bắt cá, kèm nhãn `Assigned!`, đúng một lần. Lưu nháp lần đầu, lưu nháp lại, sửa bài đã giao và giao bài bị lỗi thì không phát. Nhãn tắt sau 3,5 giây hoặc khi bấm Escape. Linh vật đang ẩn thì không phát hiệu ứng và không phát bù |
 | Reduced-motion | Không chuyển động; nhãn vẫn hiện |
 | Không che nút | Trong ứng dụng, linh vật và nhãn không được đè lên bất kỳ phần tử bấm được nào, ở đầu trang và cuối trang |
 
@@ -191,7 +191,7 @@ Tab trong lớp: Teacher thấy **Stream | Documents | Quizzes | Assignments | M
 
 | # | Khối | Mã | Neo | Nội dung và hành vi |
 |---:|---|---|---|---|
-| 0 | Nền chuyển động | `FE-MO-02`, `FE-VIS-05` | — | Canvas WebGL màu cam phủ sau cả trang, `aria-hidden`, chuyển nhẹ theo chuột, dừng khi tab bị ẩn. Máy chậm thì tự giảm độ phân giải. **Phương án thay thế:** không có WebGL, mất context hoặc vẫn chậm ở mức thấp nhất thì bỏ canvas và dùng nền tĩnh; nội dung không đổi. **Lỗi đã biết `PM-08` (chưa sửa):** thiếu CSS cho `.welcome-bg-fixed` và canvas nên canvas co còn 1 px, người dùng hiện chỉ thấy nền trơn |
+| 0 | Nền chuyển động | `FE-MO-02`, `FE-VIS-05` | — | Canvas WebGL màu cam phủ sau cả trang, `aria-hidden`, chuyển nhẹ theo chuột, dừng khi tab bị ẩn. Máy chậm thì tự giảm độ phân giải. **Phương án thay thế:** không có WebGL, mất context hoặc vẫn chậm ở mức thấp nhất thì bỏ canvas và dùng nền tĩnh; nội dung không đổi. Kích thước canvas do `.welcome-bg-fixed canvas` trong `welcome-v2.css` quy định; thiếu quy tắc này thì canvas tự co còn 1 px |
 | 1 | Navbar | `FE-WEL-01`, `FE-WEL-10` | — | Cố định ở đầu trang, hiện sau cùng. Liên kết Features, Tutorials, FAQ; nút **Sign in**, **Sign up**, hoặc **Open app** khi đã đăng nhập |
 | 2 | Hero | `FE-WEL-01`, `FE-WEL-08`, `FE-WEL-10` | — | Tiêu đề, mô tả, nút **Get started** và 6 chip nổi (ẩn dưới 1024px) |
 | 3 | Intro | `FE-WEL-10` | `#intro` | Khung `LearnClass classroom overview`. Từ 1024×720 khung lớn dần theo cuộn đến kín màn hình; nhỏ hơn thì là khung 16:9 bình thường. **Chưa có video**, đang dùng hình minh họa SVG |
@@ -205,7 +205,7 @@ Tab trong lớp: Teacher thấy **Stream | Documents | Quizzes | Assignments | M
 | 11 | FAQ | `FE-WEL-05`, `FE-WEL-16` | `#faq` | 8 câu hỏi |
 | 12 | Footer | `FE-WEL-06`, `FE-WEL-14` | — | Cột Product (Features, Tutorials, FAQ), Account (Sign in, Register), chữ LearnClass cỡ lớn |
 
-- `FE-WEL-09` là bộ chuyển động và ghim theo cuộn dùng chung cho các khối trên. `FE-WEL-13` (`BubbleRail`) **không áp dụng**: không gắn vào trang và mã nguồn component không có trong nhánh này, chỉ còn CSS. `FE-WEL-15` không có nơi nào dùng.
+- `FE-WEL-09` là bộ chuyển động và ghim theo cuộn dùng chung cho các khối trên. `FE-WEL-13` (`BubbleRail`) **không áp dụng**: không gắn vào trang và nhánh này không có component lẫn CSS của nó. `FE-WEL-15` không có nơi nào dùng.
 - **Reduced-motion:** nền chỉ vẽ một khung tĩnh; chữ, thẻ, tiêu đề gõ chữ hiện ngay trạng thái cuối; Intro và Figure showcase không ghim theo cuộn; hai hàng lời chứng thực đứng yên và cuộn ngang được; liên kết neo nhảy ngay.
 - Chữ của trang nằm trong `STRINGS.welcome` (`src/constants/strings.js`) và là bản chốt. Không thêm tính năng không có thật (`FE-D-04`).
 

@@ -2,6 +2,38 @@
 /* All colors use tokens from tokens.css (zero hex colors). */
 
 /* ==========================================================================
+   0. FIXED BACKGROUND (FE-MO-02, FE-D-33)
+   The canvas needs its size from here: HeroShaderBackground sets the drawing
+   buffer from clientWidth/clientHeight, so without it the canvas shrinks to 1px.
+   The gradient is what remains without WebGL or on a slow machine.
+   ========================================================================== */
+
+.welcome-bg-fixed {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 30%,
+    color-mix(in srgb, var(--color-accent) 22%, var(--color-bg)) 0%,
+    var(--color-accent-tint) 45%,
+    var(--color-bg) 80%
+  );
+}
+
+.welcome-bg-fixed canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-out);
+}
+
+.welcome-bg-fixed canvas.is-ready {
+  opacity: 1;
+}
+
+/* ==========================================================================
    1. NAVBAR (3-ZONE FIXED, DELAYED INTRO) & HERO INTRO (FE-WEL-10, FE-D-34)
    ========================================================================== */
 
@@ -720,150 +752,6 @@
 }
 
 /* ==========================================================================
-   5. CAPABILITIES BUBBLE RAIL (FE-WEL-13)
-   ========================================================================== */
-
-.capabilities-section {
-  scroll-margin-top: var(--welcome-nav-h, 68px);
-}
-
-.bubble-rail-pin.is-pin-mode {
-  height: 160vh;
-  position: relative;
-  --p: 0;
-}
-
-.bubble-rail-pin.is-pin-mode .bubble-rail-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: var(--space-10);
-}
-
-.bubble-rail-pin.is-scroll-mode {
-  padding: 64px 0 32px;
-}
-
-.capabilities-header {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-}
-
-.capabilities-title {
-  font-size: clamp(30px, 4vw, 40px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  margin: 0 0 var(--space-3);
-}
-
-.capabilities-desc {
-  font-size: 16px;
-  color: var(--color-text-muted);
-  margin: 0;
-  line-height: 1.6;
-}
-
-.bubble-rail-viewport {
-  width: 100%;
-  height: 220px;
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.bubble-rail-pin.is-scroll-mode .bubble-rail-viewport {
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  padding: 0 var(--space-6);
-}
-
-.bubble-rail-track {
-  position: relative;
-  height: 180px;
-  width: var(--rail-width, 1600px);
-  flex-shrink: 0;
-  transform: translateX(calc(var(--rail-start, 100px) + var(--p, 0) * -1 * var(--rail-travel, 600px)));
-  will-change: transform;
-}
-
-.bubble-rail-pin.is-scroll-mode .bubble-rail-track {
-  transform: none;
-  will-change: auto;
-}
-
-.bubble-item {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  transform: translate3d(var(--x, 0px), calc(-50% + var(--y, 0px) + var(--dy, 0px)), 0);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  scroll-snap-align: center;
-  will-change: transform;
-}
-
-.bubble-circle {
-  width: var(--bubble-size, 84px);
-  height: var(--bubble-size, 84px);
-  border-radius: var(--radius-full);
-  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 200ms var(--ease-out-expo), border-color 200ms var(--ease-out-expo);
-}
-
-.bubble-item:hover .bubble-circle,
-.bubble-item.is-highlighted .bubble-circle {
-  transform: scale(1.12);
-  border-color: var(--color-accent);
-}
-
-.bubble-icon {
-  width: 40% !important;
-  height: 40% !important;
-}
-
-.bubble-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--color-text);
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  white-space: nowrap;
-  opacity: 0;
-  transform: translateY(-4px);
-  transition: opacity 180ms ease, transform 180ms ease;
-  pointer-events: none;
-}
-
-.bubble-item:hover .bubble-label {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.capabilities-cards-wrap {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-}
-
-/* ==========================================================================
    6. TUTORIAL ROWS (FE-WEL-14 §1)
    ========================================================================== */
 
@@ -872,6 +760,8 @@
   margin: 0 auto;
   padding: 96px var(--space-6);
   scroll-margin-top: var(--welcome-nav-h, 68px);
+  /* Rows wait 36px to the side, more than the 24px padding. Not hidden: that would create a scroll container. */
+  overflow-x: clip;
 }
 
 .tutorials-header {

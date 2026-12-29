@@ -130,11 +130,11 @@ Mở trình duyệt tại [http://localhost:5173/](http://localhost:5173/) — V
 # Backend: toàn bộ 437 unit + integration tests (cần PostgreSQL UTF-8 learnclass_test) và đóng gói JAR
 cd backend && mvn -B clean verify
 
-# Frontend: toàn bộ 226 unit tests (Node built-in runner) và đóng gói production build
+# Frontend: toàn bộ 229 unit tests (Node built-in runner) và đóng gói production build
 cd frontend && npm run test:all && npm run build
 ```
 
-**Bản được kiểm (29/12/2026):** nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi của Đợt 4 khắc phục `KT-001..026`. Gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, tham gia lại lớp, `SUP-01..23`, `KD-01..13` (evidence cũ ghi `QA-01..13`), Welcome v2 và linh vật. Backend **437/437** (JDK 17, PostgreSQL 16), Frontend **226/226** ở UTC, Asia/Ho_Chi_Minh và America/Los_Angeles; 50 học sinh cùng lúc hết giờ Quiz: phản hồi chậm nhất 184 ms ([evidence](evidence/kt-remediation.md)). Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
+**Bản được kiểm (29/12/2026):** nhánh `fix/kt-remediation`, commit nền `cbc47ee` cùng thay đổi của lượt bổ sung `PM-08..10`. Gồm MVP, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, tham gia lại lớp, `SUP-01..23`, `KD-01..13` (evidence cũ ghi `QA-01..13`), Welcome v2 và linh vật. Backend **437/437** (JDK 17, PostgreSQL 16; chạy ở Đợt 4, sau đó Backend không đổi), Frontend **229/229** ở UTC, Asia/Ho_Chi_Minh và America/Los_Angeles; 50 học sinh cùng lúc hết giờ Quiz: phản hồi chậm nhất 184 ms ([evidence](evidence/kt-remediation.md)). Microsoft Edge và Mozilla Firefox **Chưa chạy**. Giao diện Mobile/Tablet còn lỗi đã biết, tạm hoãn theo `RMK-D-04`. Chi tiết: [báo cáo tổng kết](docs/handover/final-report.md).
 
 **Đo hiệu năng** (ngưỡng 1,5 giây của `NFR-10`): test thường chỉ in số đo; muốn bắt lỗi theo ngưỡng thì chạy riêng, xem [QA-02](docs/tests/sprint-3/qa-02.md).
 

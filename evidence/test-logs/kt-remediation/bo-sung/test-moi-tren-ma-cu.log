@@ -1,0 +1,9 @@
+== mã cũ cbc47ee, test mới sourceRules
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  AssertionError [ERR_ASSERTION]: missing rule: .welcome-bg-fixed
+✖ failing tests:
+ℹ fail 2
+ℹ pass 7
+ℹ tests 9
+✖ PM-08: the Welcome background covers the screen and gives its canvas a size (0.866993ms)
+✖ PM-09: the Assigned! effect is played once, only after a successful publish (0.517338ms)

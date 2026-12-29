@@ -2,7 +2,7 @@
 
 [Danh mục kiểm thử UI](README.md)
 
-**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.7, `FE-D-25`, `FE-D-36`. Kết quả chạy: [evidence KT-018 và PM-06](../../../evidence/kt-remediation.md).
+**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.7, `FE-D-25`, `FE-D-36`. Kết quả chạy: [evidence KT-018, PM-06 và PM-09](../../../evidence/kt-remediation.md).
 
 | Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|
@@ -11,9 +11,10 @@
 | `TC-FE-MO-03-53` | — | Mở `/login`, `/register`, `/403`, `/404`; vào làm một Quiz | Không có linh vật |
 | `TC-FE-MO-03-54` | — | Mở `/` ở 390, 900, 1366 px | Linh vật nổi ở góc dưới bên phải |
 | `TC-FE-MO-03-55` | Cửa sổ 1366px | Bấm **Hide**, đổi khung 1000 → 390 → 1366, chuyển trang; bấm **Show mascot** | Vẫn giữ lựa chọn Hide; bấm Show thì hiện lại. Không lỗi console |
-| `TC-FE-MO-03-56` | Teacher, 1366px | Tạo và giao Assignment; đang chạy hiệu ứng thì thu cửa sổ còn 900px rồi mở lại | Hiệu ứng kèm nhãn `Assigned!`. Thu nhỏ thì dừng ngay; mở lại không phát bù |
+| `TC-FE-MO-03-56` | Teacher, 1366px | Bấm **Save & Publish** với bài mới, rồi với một bài nháp có sẵn; đang chạy hiệu ứng thì thu cửa sổ còn 900px rồi mở lại | Mỗi lần giao thành công có hiệu ứng kèm nhãn `Assigned!` đúng một lần. Thu nhỏ thì dừng ngay; mở lại không phát bù |
 | `TC-FE-MO-03-57` | Student, 1366px | Nộp Assignment; bấm Escape | Hiệu ứng kèm nhãn `Turned in!`; Escape đóng nhãn |
 | `TC-FE-MO-03-58` | Bật `prefers-reduced-motion: reduce` | Mở `/home` | Linh vật đứng yên, 0 animation chạy |
+| `TC-FE-MO-03-59` | Teacher, 1366px | Tạo bài mới, bấm **Save Draft**; mở lại bài nháp, sửa, bấm **Save Draft**; làm cho lệnh giao bài lỗi rồi bấm **Save & Publish**; sửa một bài đã giao, bấm **Save Changes** | Chỉ có thông báo lưu hoặc báo lỗi. Không có hiệu ứng, không có nhãn `Assigned!` |
 
 Số dưới 50 thuộc bộ test ở nhánh `origin/feature/UI-prototype_01`, không chép sang vì mô tả cả phần chưa port. Code còn dẫn ba mã sau nên giữ nghĩa ở đây:
 

@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 226 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ 229 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)
@@ -38,7 +38,7 @@ Các lệnh test tách theo nhóm chức năng hiện có trong `frontend/packag
 
 14 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
 
-Bản được kiểm (29/12/2026, nhánh `fix/kt-remediation`, commit nền `957cd10` cùng thay đổi Đợt 4): `index-fiJDN29P.js` 616.09 kB và `index-zuCCZi_z.css` 123.08 kB. `npm run test:all` đạt **226/226** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
+Bản được kiểm (29/12/2026, nhánh `fix/kt-remediation`, commit nền `cbc47ee` cùng thay đổi của lượt bổ sung `PM-08..10`): `index-BoLUMF5y.js` 616.07 kB và `index-C8IDZift.css` 120.98 kB. `npm run test:all` đạt **229/229** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
 
 ---
 

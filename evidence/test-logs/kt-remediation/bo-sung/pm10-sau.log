@@ -1,0 +1,68 @@
+PM-10: bản đã sửa. Ảnh tĩnh các hàng Tutorials (shd): 30/30 cặp trước/sau trùng từng pixel
+
+##### sx0
+# 390px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 375 = clientWidth 375
+# 600px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 585 = clientWidth 585
+# 768px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 753 = clientWidth 753
+# 900px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 885 = clientWidth 885
+  console: []
+== tất cả ĐẠT
+
+##### sx1
+# 1024px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1009 = clientWidth 1009
+# 1100px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1085 = clientWidth 1085
+# 1206px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1191 = clientWidth 1191
+  console: []
+== tất cả ĐẠT
+
+##### sx2
+# 1280px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1265 = clientWidth 1265
+# 1366px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1351 = clientWidth 1351
+# 1920px
+ĐẠT  trước khối: 5/5 hàng còn chờ
+ĐẠT  10 lần đo: scrollX 0, scrollWidth 1905 = clientWidth 1905
+  console: []
+== tất cả ĐẠT
+
+##### tut
+# Trượt vào, 768px
+ĐẠT  lúc chờ: lệch -36/36, 36/-36, -36/36, 36/-36, -36/36, mờ hẳn
+ĐẠT  5/5 hàng trượt qua vị trí giữa rồi về 0, hiện rõ (được, được, được, được, được)
+ĐẠT  mép ảnh chỉ bị cắt trong 40 ms đầu, lúc đó độ rõ tối đa 0.32
+# Trượt vào, 1366px
+ĐẠT  lúc chờ: lệch -36/36, 36/-36, -36/36, 36/-36, -36/36, mờ hẳn
+ĐẠT  5/5 hàng trượt qua vị trí giữa rồi về 0, hiện rõ (được, được, được, được, được)
+ĐẠT  mép ảnh chỉ bị cắt trong 40 ms đầu, lúc đó độ rõ tối đa 0.32
+# Reduced-motion
+ĐẠT  cả 5 hàng hiện ngay khi chưa cuộn tới, không lệch
+ĐẠT  không cuộn ngang
+# Figure showcase ghim, 1366px
+ĐẠT  hero-intro-sticky: đứng yên ở 0px suốt 760px cuộn
+ĐẠT  figure-showcase-sticky: đứng yên ở 84px suốt 2250px cuộn
+ĐẠT  2 khối ghim (Intro, Figure showcase)
+  console: []
+== tất cả ĐẠT
+
+##### shd
+   {"media":[617,1251],"section":[76,1276],"sh":"0 10px 15px -3px rgba(0, 0, 0, .08), 0 4px 6px -4px rgba(0, 0, 0, .04)"}
+ĐẠT  30 ảnh
+  console: []
+== tất cả ĐẠT

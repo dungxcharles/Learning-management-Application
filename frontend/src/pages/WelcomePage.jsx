@@ -14,7 +14,7 @@ import WelcomeFooter from '../components/welcome/WelcomeFooter.jsx'
 
 /**
  * WelcomePage — Landing page at '/' (ui-spec §6.1, Welcome v2.2 FE-WEL-09..16, FE-D-26..35)
- * Note: BubbleRail (FE-WEL-13) is intentionally unmounted per FE-D-34 while preserving its source code.
+ * BubbleRail (FE-WEL-13) is not part of this page (FE-D-34) and has no source code in this branch.
  */
 export default function WelcomePage() {
   useDocumentTitle('') // Renders just "LearnClass"

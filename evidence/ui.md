@@ -725,3 +725,15 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Đã làm:** đặc tả ở `docs/ui-spec.md` §2, §4.7, §4.8, §6.1; thêm bộ TC [FE-MO-03](../docs/tests/ui/fe-mo-03.md), [FE-MO-04](../docs/tests/ui/fe-mo-04.md), [FE-WEL v2](../docs/tests/ui/fe-wel-v2.md); linh vật trong ứng dụng chỉ hiện khi nằm trong sidebar (`FE-D-36`).
 - **Kết quả:** FE-MO-03 11/11, FE-MO-04 5/5, FE-WEL v2 8/9. `TC-FE-WEL-V2-05` **Không đạt**: nền WebGL không hiện (`PM-08`), có từ `c180cd0`, chưa sửa.
 - **Chi tiết và log:** [kt-remediation.md, Đợt 4](kt-remediation.md).
+
+### 2026-12-29 23:15 (UTC+07:00) — Nền Welcome, nhãn `Assigned!`, CSS BubbleRail (`PM-08`, `PM-09`)
+- **Nhánh:** `fix/kt-remediation`, commit nền `cbc47ee`.
+- **Đã làm:** thêm CSS nền cố định và canvas vào `welcome-v2.css`; `Assigned!` chỉ phát khi giao bài thành công; gỡ CSS BubbleRail không dùng.
+- **Kết quả:** Frontend 228/228 ở 3 múi giờ, FE-MO-03 12/12, FE-WEL v2 8/9. `TC-FE-WEL-V2-07` **Không đạt**: Welcome cuộn ngang được 12 px ở 768 và 1024 px (`PM-10`), có từ `c180cd0`, chưa sửa.
+- **Chi tiết và log:** [kt-remediation.md, lượt bổ sung](kt-remediation.md).
+
+### 2026-12-29 23:45 (UTC+07:00) — Welcome hết cuộn ngang (`PM-10`)
+- **Nhánh:** `fix/kt-remediation`, commit nền `cbc47ee`.
+- **Đã làm:** `overflow-x: clip` cho `.tutorials-section`.
+- **Kết quả:** `scrollX` luôn bằng 0 ở 10 bề rộng; Frontend 229/229 ở 3 múi giờ; FE-WEL v2 9/9. `PM-11` (tương phản màu cam) để mở, cần quyết định thiết kế.
+- **Chi tiết và log:** [kt-remediation.md, mục PM-10](kt-remediation.md).

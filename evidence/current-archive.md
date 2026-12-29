@@ -1,8 +1,33 @@
 # Lưu trữ CURRENT.md
 
-Nội dung dưới vạch là **nguyên văn** `CURRENT.md` tại commit `957cd10` (29/12/2026), chuyển sang đây khi rút gọn CURRENT (`KT-021`). Chỉ khác một điểm: thêm `../` vào 375 liên kết tương đối cho đúng vị trí mới. Đây là **lịch sử**: các mục ghi "Hiện hành" hoặc "Next action" chỉ đúng tại thời điểm của mục đó. Trạng thái hiện nay xem [CURRENT.md](../CURRENT.md).
+Nội dung dưới vạch `current-archive:begin` là **nguyên văn** `CURRENT.md` tại commit `957cd10` (29/12/2026), chuyển sang đây khi rút gọn CURRENT (`KT-021`). Chỉ khác một điểm: thêm `../` vào 375 liên kết tương đối cho đúng vị trí mới. Đây là **lịch sử**: các mục ghi "Hiện hành" hoặc "Next action" chỉ đúng tại thời điểm của mục đó. Trạng thái hiện nay xem [CURRENT.md](../CURRENT.md).
 
 SHA-256 của bản gốc: `d3160bca39bc2b54720228260fbea0244f075522e53e8ea551257899bf8e47eb`. Cách kiểm: bỏ phần đầu tới hết vạch, bỏ `../` ở đầu các liên kết tương đối, rồi so với `git show 957cd10:CURRENT.md`.
+
+## CURRENT.md tại commit `cbc47ee` (Đợt 4/4, chuyển sang đây ở lượt bổ sung)
+
+Nguyên văn, chỉ thêm `../` vào liên kết và hạ một bậc tiêu đề. Đối chiếu: `git show cbc47ee:CURRENT.md`.
+
+Lịch sử các mốc trước nằm nguyên văn ở [evidence/current-archive.md](../evidence/current-archive.md). Kế hoạch: [PLAN.md](../PLAN.md). Yêu cầu: [Spec.md](../Spec.md).
+
+### Hiện hành — Khắc phục KT-001..026, Đợt 4/4 (29/12/2026 22:47 GMT+7)
+
+- **Nhánh:** `fix/kt-remediation`, commit nền `957cd10`. Đợt 1–3 đã commit (`5bce99e`, `f3465d4`, `957cd10`); Đợt 4 nằm trong cây làm việc, chưa commit.
+- **Đã làm:** `KT-014`, `KT-018..024`, `KT-026`, `PM-06`, `PM-07`. Code sản phẩm chỉ đổi phần linh vật và kiểm tên lớp.
+- **Kết quả:** Backend 437/437; Frontend 226/226 ở 3 múi giờ; hiệu năng chậm nhất 184 ms, ngưỡng 1.500 ms; trình duyệt 578/579. Mục đỏ duy nhất là `PM-08`.
+- **Bằng chứng:** [evidence/kt-remediation.md](../evidence/kt-remediation.md), log và ảnh ở [dot-4](../evidence/test-logs/kt-remediation/dot-4/).
+- **Môi trường:** database, Backend và trình duyệt thử của đợt này đã dọn. Không đụng container hay server có sẵn.
+
+### Việc còn mở
+
+- `PM-08`: nền chuyển động của Welcome không hiện vì thiếu CSS cho `.welcome-bg-fixed` và canvas. Chờ quyết định sửa.
+- `FE-D-08`: thay hoặc gỡ lời chứng thực mẫu trước khi công khai.
+- Microsoft Edge và Mozilla Firefox: Chưa chạy.
+- `UI-03`, `UI-06`, `UI-10` và phần Mobile tạm hoãn theo `RMK-D-04`, gồm trang Documents của Teacher tràn ngang ở 390 px.
+
+### Next action
+
+Người phụ trách review Đợt 4, quyết định `PM-08`, rồi commit và mở merge request vào `main`.
 
 <!-- current-archive:begin -->
 # LearnClass — Trạng thái hiện tại

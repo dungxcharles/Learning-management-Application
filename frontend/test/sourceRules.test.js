@@ -69,3 +69,36 @@ test('KT-017: the progress cards follow the width of their container, not of the
   assert.deepEqual(rules, [['@container (min-width: 540px)', '3'], ['@container (min-width: 780px)', '6']])
   assert.match(read('src/components/class/ProgressTab.jsx'), /className="progress-content"[\s\S]*progress-kpi-grid/)
 })
+
+test('PM-08: the Welcome background covers the screen and gives its canvas a size', () => {
+  assert.match(read('src/pages/WelcomePage.jsx'), /className="welcome-bg-fixed"[^>]*>\s*<HeroShaderBackground \/>/)
+  assert.match(read('src/components/welcome/HeroShaderBackground.jsx'), /className=\{isReady \? 'is-ready' : ''\}/)
+  assert.match(read('src/index.css'), /@import '\.\/styles\/welcome-v2\.css'/)
+  const css = read('src/styles/welcome-v2.css')
+  const rule = (selector) => {
+    const start = css.indexOf(`\n${selector} {`)
+    assert.notEqual(start, -1, `missing rule: ${selector}`)
+    return css.slice(start, css.indexOf('\n}', start))
+  }
+  const layer = rule('.welcome-bg-fixed')
+  for (const part of [/position: fixed;/, /inset: 0;/, /z-index: 0;/, /pointer-events: none;/, /background: radial-gradient\(/]) {
+    assert.match(layer, part)
+  }
+  const canvas = rule('.welcome-bg-fixed canvas')
+  for (const part of [/width: 100%;/, /height: 100%;/, /opacity: 0;/]) assert.match(canvas, part)
+  assert.match(rule('.welcome-bg-fixed canvas.is-ready'), /opacity: 1;/)
+})
+
+test('PM-09: the Assigned! effect is played once, only after a successful publish', () => {
+  const page = read('src/components/class/AssignmentsTab.jsx')
+  assert.equal(page.match(/mascot\.play\('assign'\)/g)?.length, 1)
+  assert.match(page, /if \(outcome\.status === 'published'\) \{[^}]*\}\)\s*mascot\.play\('assign'\)/)
+})
+
+test('PM-10: Tutorial rows waiting to slide in do not make Welcome scroll sideways', () => {
+  assert.match(read('src/components/welcome/TutorialRows.jsx'), /<section id="tutorials" className="tutorials-section">/)
+  const css = read('src/styles/welcome-v2.css')
+  const section = css.match(/\n\.tutorials-section \{([^}]*)\}/)?.[1] ?? ''
+  assert.match(section, /overflow-x: clip;/)
+  assert.doesNotMatch(section, /overflow(-[xy])?: (hidden|auto|scroll)/)
+})

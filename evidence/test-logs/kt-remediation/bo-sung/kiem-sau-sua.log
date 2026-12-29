@@ -1,0 +1,127 @@
+Kịch bản: PM-08, PM-09, BubbleRail trên bản đã sửa ('sau')
+
+##### bg0
+# 390px
+ĐẠT  vừa tải: canvas 375×768, vùng vẽ 131×268
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 375×768, vùng vẽ 131×268
+ĐẠT  đổi cửa sổ 550×900: canvas 535×900, vùng vẽ 187×315
+ĐẠT  đổi cửa sổ 320×600: canvas 305×600, vùng vẽ 106×210
+ĐẠT  đổi cửa sổ 390×768: canvas 375×768, vùng vẽ 131×268
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  101 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 768px
+ĐẠT  vừa tải: canvas 753×753, vùng vẽ 376×376
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 753×753, vùng vẽ 376×376
+ĐẠT  đổi cửa sổ 928×900: canvas 913×885, vùng vẽ 456×442
+ĐẠT  đổi cửa sổ 608×600: canvas 593×600, vùng vẽ 296×300
+ĐẠT  đổi cửa sổ 768×768: canvas 753×753, vùng vẽ 376×376
+LỖI  cuộn ngang: 12px, trang rộng hơn cửa sổ 12px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  190 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== 1 mục LỖI
+
+##### bg1
+# 1024px
+ĐẠT  vừa tải: canvas 1009×753, vùng vẽ 504×376
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1009×753, vùng vẽ 504×376
+ĐẠT  đổi cửa sổ 1184×900: canvas 1169×885, vùng vẽ 584×442
+ĐẠT  đổi cửa sổ 864×600: canvas 849×585, vùng vẽ 424×292
+ĐẠT  đổi cửa sổ 1024×768: canvas 1009×753, vùng vẽ 504×376
+LỖI  cuộn ngang: 12px, trang rộng hơn cửa sổ 12px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  203 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+# 1366px
+ĐẠT  vừa tải: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  đổi cửa sổ 1526×900: canvas 1511×900, vùng vẽ 755×450
+ĐẠT  đổi cửa sổ 1206×600: canvas 1191×585, vùng vẽ 595×292
+ĐẠT  đổi cửa sổ 1366×768: canvas 1351×768, vùng vẽ 675×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  219 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== 1 mục LỖI
+
+##### bg2
+# 1920px
+ĐẠT  vừa tải: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  canvas hiện dần đến rõ hẳn
+ĐẠT  sau 6 giây: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  đổi cửa sổ 2080×900: canvas 2065×900, vùng vẽ 1032×450
+ĐẠT  đổi cửa sổ 1760×600: canvas 1745×600, vùng vẽ 872×300
+ĐẠT  đổi cửa sổ 1920×768: canvas 1905×768, vùng vẽ 952×384
+ĐẠT  cuộn ngang: 0px, trang rộng hơn cửa sổ 0px
+ĐẠT  lớp nền không góp phần làm trang rộng ra
+ĐẠT  221 lượt nút/liên kết trên cả trang: 0 bị lớp nền che
+ĐẠT  0 request ra ngoài
+  console: []
+== tất cả ĐẠT
+
+##### bgx
+# Chuyển động
+ĐẠT  bình thường: nền thay đổi theo thời gian
+# Rời Welcome
+ĐẠT  Sign in → /login: không còn lớp nền
+ĐẠT  Sign up → /register: không còn lớp nền
+ĐẠT  Open app → /classes: không còn lớp nền
+ĐẠT  Back về Welcome: nền hiện lại, phủ kín
+# Chặn WebGL
+ĐẠT  390px: bỏ canvas, còn gradient phủ 375×768
+ĐẠT  1366px: bỏ canvas, còn gradient phủ 1351×768
+ĐẠT  đủ nội dung như khi có WebGL
+# Mất context giữa chừng
+ĐẠT  bỏ canvas, còn gradient
+# Máy chậm (25 khung/giây)
+ĐẠT  675×384 → 472×268 → 337×192 → bỏ canvas; còn gradient, đủ nội dung
+# Reduced-motion
+ĐẠT  canvas 1351×768
+ĐẠT  sau 2,5 giây và di chuột: ảnh nền giống từng byte
+ĐẠT  đổi cửa sổ: vẫn phủ kín
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+  console: []
+== tất cả ĐẠT
+
+##### bgdark
+ĐẠT  chụp 90 khung của canvas
+  console: []
+== tất cả ĐẠT
+
+##### asg
+# Lưu nháp mới
+ĐẠT  đã lưu DRAFT
+ĐẠT  chỉ có toast "SUCCESS Draft saved successfully."; nhãn: không có
+# Lưu nháp lại
+ĐẠT  đã lưu
+ĐẠT  chỉ có toast "SUCCESS Draft saved successfully."; nhãn: không có
+# Publish lỗi
+ĐẠT  vẫn DRAFT, không có hiệu ứng; báo: The assignment could not be published. Please try again.
+# Publish bài nháp
+ĐẠT  đã giao (bấm lại sau lần lỗi)
+ĐẠT  hiệu ứng: Assigned! (1 lần)
+# Save & Publish bài mới
+ĐẠT  hiệu ứng: Assigned! (1 lần)
+# Sửa bài đã giao
+ĐẠT  đã lưu
+ĐẠT  không có hiệu ứng
+# Student nộp bài
+ĐẠT  hiệu ứng: Turned in!
+  console: []
+  console: []
+== tất cả ĐẠT
+
+##### bub
+ĐẠT  79 ảnh; phần tử dùng class đã gỡ: 0
+  console: []
+== tất cả ĐẠT

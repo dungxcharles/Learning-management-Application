@@ -248,6 +248,96 @@ Công tắc hiệu năng đã chứng minh trên bản sao tạm hạ ngưỡng 
 
 **Giới hạn còn lại:** `FE-D-08` vẫn mở. Edge và Firefox **Chưa chạy**. `UI-03`, `UI-06`, `UI-10` và phần Mobile tạm hoãn, gồm trang Documents của Teacher tràn ngang ở 390 px. Lựa chọn Hide/Show mất khi tải lại trang. Toast có thể che nút khoảng 0,2 giây khi màn hình vừa đổi.
 
+## Lượt bổ sung sau Đợt 4 — PM-08, PM-09, BubbleRail (2026-12-29T23:15+07:00)
+
+Nhánh `fix/kt-remediation`. **HEAD đầu lượt:** `cbc47eee3a97ea50265a2b1dd195f43c27cb3eb9`, cây sạch, bắt đầu 2026-12-29T22:55+07:00. Chỉ đổi frontend, test frontend và tài liệu. Log và ảnh: [bo-sung](test-logs/kt-remediation/bo-sung/).
+
+**Quyết định thêm:** D11 (`PM-09`): hiệu ứng và nhãn `Assigned!` chỉ phát khi giao bài thành công. Lưu nháp lần đầu và lưu nháp lại không phát.
+
+| Mã | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| PM-08 | Khi port ở `c180cd0`, ba quy tắc CSS của `.welcome-bg-fixed` không được chép sang | Đưa ba quy tắc vào `welcome-v2.css` | Canvas co từ 75×37 còn 1×1 → phủ kín cửa sổ ở 5 bề rộng, cả sau 6 giây và khi đổi cỡ. Ảnh 1366 px: [trước](test-logs/kt-remediation/bo-sung/pm08-1366-truoc.png), [sau](test-logs/kt-remediation/bo-sung/pm08-1366-sau.png) | Đạt. Hai lỗi có từ trước tách riêng: `PM-10` (đã sửa, mục dưới), `PM-11` (để mở) |
+| PM-09 | Luồng lưu nháp gọi `mascot.play('assign')` khi bài là bài mới | Bỏ lời gọi đó, giữ lời gọi ở luồng giao bài | Lưu nháp mới: có nhãn `Assigned!` → chỉ có thông báo lưu. Ảnh: [trước](test-logs/kt-remediation/bo-sung/pm09-luu-nhap-truoc.png), [sau](test-logs/kt-remediation/bo-sung/pm09-luu-nhap-sau.png) | Đạt |
+| BubbleRail | Component không được port nhưng CSS và comment thì còn | Xác nhận không file nào dùng, gỡ cả mục CSS (`.bubble-*` và các lớp `.capabilities-*` đi kèm), sửa comment ở `WelcomePage.jsx` | CSS 123.08 → 120.96 kB (đã tính phần thêm cho `PM-08`). 79 cặp ảnh ở 4 bề rộng: 77 cặp trùng từng pixel, 2 cặp lệch 1 mức màu ở 28 và 52 pixel; hai lần chạy cùng một bản cũng lệch như vậy | Đạt |
+
+### Kiểm trên trình duyệt
+
+Chromium, bản build thật, Backend và database riêng. Log: [trước khi sửa](test-logs/kt-remediation/bo-sung/tai-hien-truoc.log), [sau khi sửa](test-logs/kt-remediation/bo-sung/kiem-sau-sua.log).
+
+| Điều kiện | Kết quả |
+|---|---|
+| 390, 768, 1024, 1366, 1920 px: lúc vừa tải, sau 6 giây, đổi cửa sổ ba lần | Canvas phủ kín ở mọi lần đo |
+| Chặn WebGL (390 và 1366 px), mất context giữa chừng | Bỏ canvas, còn gradient, đủ nội dung |
+| Máy chậm, giả lập 25 khung/giây | Vùng vẽ giảm 675×384 → 472×268 → 337×192 rồi bỏ canvas; còn gradient, đủ nội dung |
+| Reduced-motion | Ảnh nền giống từng byte sau 2,5 giây và sau khi di chuột |
+| Nút và liên kết | 0 phần tử bị lớp nền che khi cuộn hết trang |
+| Rời Welcome sang `/login`, `/register`, `/classes`, rồi Back | Lớp nền mất; Back thì hiện lại |
+| Console, mạng | Không lỗi, 0 request ra ngoài |
+| **Không cuộn ngang được** | 390, 1366, 1920 px đạt. **768 và 1024 px Không đạt**: cuộn được 12 px. Bản cũ cũng vậy; ẩn lớp nền đi thì trang vẫn rộng như thế. Đã sửa ở mục `PM-10` bên dưới |
+| **Chữ đạt ngưỡng tương phản ở mọi khối** | **Không đạt**: chữ cam và chữ trắng trên nút cam dưới ngưỡng từ trước (`PM-11`) |
+| `PM-09`: lưu nháp mới, lưu nháp lại, giao bài lỗi, sửa bài đã giao | Không có hiệu ứng |
+| `PM-09`: giao bài nháp, giao bài mới | `Assigned!` đúng một lần |
+| `PM-09`: Student nộp bài | `Turned in!` đúng một lần |
+
+**Tương phản** ([log](test-logs/kt-remediation/bo-sung/tuong-phan.log)): đo 212 đoạn chữ nội dung ở 390, 768, 1366, 1920 px, trên bản cũ, bản mới, và bản mới phủ kín màu đậm nhất của canvas. Màu đậm nhất lấy từ 90 khung hình chạy nhanh, có rê chuột: `rgb(253, 213, 183)`. Không đoạn nào chuyển từ đạt sang không đạt. Log còn nêu 3 chữ cái trang trí (`aria-hidden`) bị chụp lúc đang mờ dần, không phải do nền. Chữ thường màu tối thấp nhất 6.90:1. Các chữ dưới ngưỡng:
+
+| Chữ | Ngưỡng | Trước | Sau | Trên màu nền đậm nhất |
+|---|---|---|---|---|
+| Phần nhấn màu cam `#F97316` trong tiêu đề ("one place", "how it works"…) | 3 | từ 2.23 | từ 2.23 | 2.05 |
+| Số thứ tự màu cam cỡ 12 px ("01 / 05", "01"…) | 4.5 | từ 2.57 | từ 2.30 | 2.05 |
+| Nhãn cam đậm ("FAQ", "Community", "Walkthroughs"; số 1, 2, 3 ở Benefits) | 4.5 | 3.26 | 3.26 | 3.26 |
+| Chữ trắng trên nút cam ("Get started", "Sign up") | 4.5 | 2.80 | 2.80 | 2.80 |
+
+Màu `#F97316` trên nền trắng tuyệt đối cũng chỉ đạt 2.80:1, nên nền mới không phải nguyên nhân. Nhưng ở vệt cam đậm, hai nhóm đầu giảm thêm, tới 2.05:1. Theo yêu cầu, không tự đổi bảng màu.
+
+### Test và hồi quy
+
+- **Hai test mới** trong `sourceRules.test.js`: ba quy tắc CSS của `PM-08`; `mascot.play('assign')` chỉ có một chỗ, sau khi giao thành công. Cả hai **đỏ trên `cbc47ee`** ([log](test-logs/kt-remediation/bo-sung/test-moi-tren-ma-cu.log)). Chúng đọc mã nguồn, không chạy giao diện.
+- **Frontend:** `npm ci`, rồi **228/228** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles; build đạt: JS 616.07 kB, CSS 120.96 kB ([log](test-logs/kt-remediation/bo-sung/frontend-test-build.log)).
+- **Backend:** không đổi, không chạy lại. Số 437/437 thuộc Đợt 4.
+- **TC giao diện** trên bản build thật ([log](test-logs/kt-remediation/bo-sung/hai-bo-tc.log)): [FE-MO-03](../docs/tests/ui/fe-mo-03.md) **12/12**, gồm `TC-FE-MO-03-59` mới. [FE-WEL v2](../docs/tests/ui/fe-wel-v2.md) **8/9**: `TC-FE-WEL-V2-05` nay đạt, `TC-FE-WEL-V2-07` **Không đạt** (`PM-10`).
+
+### Phát hiện mới
+
+- **`PM-10`, Welcome cuộn ngang được 12 px** (đã sửa, mục dưới) ở cửa sổ 768, 900, 1024, 1100, 1206 px; 390, 600 và từ 1280 px trở lên thì không. Các hàng Tutorials chưa cuộn tới nằm lệch ngang 36 px chờ hiệu ứng, trong khi lề chỉ 24 px. Quy tắc chặn tràn (`overflow-x: clip` trong `index.css`) chỉ áp dưới 768 px. Có từ `c180cd0`.
+- **`PM-11`, tương phản của màu cam** ở Welcome: bảng trên. **Để mở, cần quyết định thiết kế** (`D12`).
+
+**Đính chính Đợt 4:** `TC-FE-WEL-V2-07` khi đó ghi Đạt là sai. Script so bề rộng trang với `innerWidth`, vốn gồm cả 15 px thanh cuộn, nên bỏ sót 12 px. Lượt này so với `clientWidth`. 12 trang sau đăng nhập ở 768, 1024, 1366 px với cả hai vai trò đã đo lại bằng cách mới: tràn 0 px.
+
+**Giới hạn còn lại:** như Đợt 4. Tốc độ thật của nền trên máy có GPU chưa đo; môi trường thử vẽ WebGL bằng CPU nên phép kiểm ở 5 bề rộng dùng đồng hồ khung hình giả lập 60 khung/giây.
+
+## PM-10 — Welcome cuộn ngang (2026-12-29T23:45+07:00)
+
+Làm tiếp trên cây làm việc của lượt bổ sung, HEAD vẫn là `cbc47ee`. **Quyết định thêm:** D12 (`PM-11`): không đổi bảng màu ở nhánh này.
+
+| Mã | Nguyên nhân gốc | Cách sửa | Trước → sau | Trạng thái |
+|---|---|---|---|---|
+| PM-10 | Các hàng Tutorials chờ ở vị trí lệch 36 px, lề của khối chỉ 24 px | `overflow-x: clip` cho `.tutorials-section`; giữ nguyên độ lệch 36 px | Ở 768, 900, 1024, 1100, 1206 px: `scrollX` 12 → 0. Ảnh 1024 px: [trước](test-logs/kt-remediation/bo-sung/pm10-cuon-phai-1024-truoc.png), [sau](test-logs/kt-remediation/bo-sung/pm10-cuon-phai-1024-sau.png) | Đạt |
+| PM-11 | Màu cam `#F97316` quá sáng cho chữ | Không sửa, theo D12 | Số đo ở mục trên: thấp nhất 2.05:1 với chữ cam, 2.80:1 với chữ trắng trên nút cam | **Để mở, cần quyết định thiết kế** |
+
+Kiểm trên trình duyệt ([trước](test-logs/kt-remediation/bo-sung/pm10-truoc.log), [sau](test-logs/kt-remediation/bo-sung/pm10-sau.log)):
+
+| Điều kiện | Kết quả |
+|---|---|
+| 390, 600, 768, 900, 1024, 1100, 1206, 1280, 1366, 1920 px; đầu trang, trước Tutorials, đầu khối, giữa khối, cuối trang; đo ngay và sau 1 giây | 100/100 lần đo: `scrollX` 0, `scrollWidth` bằng `clientWidth` |
+| Hàng Tutorials trượt vào, 768 và 1366 px | 5/5 hàng, từ 36 px về 0 |
+| Bóng và viền ảnh, 6 bề rộng × 5 hàng | 30/30 cặp ảnh trước/sau trùng từng pixel |
+| Mép ảnh lúc đang trượt | Bị cắt tối đa 12 px trong khoảng 40 ms đầu, khi ảnh còn mờ (độ rõ tới 0,32). [Trước](test-logs/kt-remediation/bo-sung/pm10-dang-truot-1366-truoc.png), [sau](test-logs/kt-remediation/bo-sung/pm10-dang-truot-1366-sau.png) |
+| Figure showcase và Intro | Vẫn ghim, đứng yên suốt đoạn cuộn |
+| Reduced-motion | 5 hàng hiện ngay, không lệch, không cuộn ngang |
+
+**Hồi quy**
+
+- Test mới `PM-10` trong `sourceRules.test.js` **đỏ trên mã trước khi sửa** ([log](test-logs/kt-remediation/bo-sung/pm10-test-tren-ma-truoc.log)).
+- Frontend: `npm ci`, rồi **229/229** ở 3 múi giờ; build đạt: JS 616.07 kB, CSS 120.98 kB ([log](test-logs/kt-remediation/bo-sung/pm10-frontend-test-build.log)).
+- [FE-WEL v2](../docs/tests/ui/fe-wel-v2.md): **9/9** trên bản build cuối, và các điều kiện của `PM-08` đạt lại đủ ([log](test-logs/kt-remediation/bo-sung/pm10-hoi-quy-welcome.log)).
+- FE-MO-03 12/12 chạy trước khi sửa `PM-10`; lần sửa này chỉ thêm một dòng CSS cho khối Tutorials nên không chạy lại. Backend không đổi.
+
+**Ghi nhận thêm, chưa sửa**
+
+- Ở 1024 px, chip trang trí "Quizzes" và "Progress" chạm vào hai đầu dòng mô tả của Hero. Có cả trên bản trước khi sửa.
+- Ở một số lần tải trang, trình duyệt thử vẽ thêm một bản sao đầu linh vật sau chữ "one place" của Hero ([ảnh trên `cbc47ee`](test-logs/kt-remediation/bo-sung/ghi-nhan-dau-meo-cbc47ee.png)). Có lần chỉ chớp một khung, có lần giữ nguyên suốt lần tải đó: 1 trong 7 lần tải trên `cbc47ee`, 1 trong 7 trên bản cuối. Không có phần tử nào trong trang ở vị trí này. Chưa gặp trong 319 ảnh khi trình duyệt không vẽ WebGL. Chưa xác định nguyên nhân; có thể do môi trường giả lập GPU bằng CPU. Nên mở Welcome trên máy có GPU để xem có gặp không.
+
 ## Trạng thái cuối cùng
 
 | Mã | Đợt | Trạng thái |
@@ -255,6 +345,7 @@ Công tắc hiệu năng đã chứng minh trên bản sao tạm hạ ngưỡng 
 | KT-001, KT-007, KT-008, KT-009, KT-015, KT-016 | 1 (`5bce99e`) | Đạt |
 | KT-003, KT-004, KT-010, KT-011, KT-012, KT-013, PM-01 | 2 (`f3465d4`) | Đạt |
 | KT-002, KT-005, KT-006, KT-017, KT-025, PM-02, PM-03, PM-04, PM-05 | 3 (`957cd10`) | Đạt |
-| KT-014, KT-019, KT-020, KT-021, KT-022, KT-023, KT-024, KT-026, PM-06, PM-07 | 4 | Đạt |
-| KT-018 | 4 | Đạt phần đặc tả và mã `FE-D`; một TC mới Không đạt do `PM-08` |
-| PM-08 (mới) | — | Chưa sửa, chờ quyết định |
+| KT-014, KT-019, KT-020, KT-021, KT-022, KT-023, KT-024, KT-026, PM-06, PM-07 | 4 (`cbc47ee`) | Đạt |
+| KT-018 | 4 (`cbc47ee`), bổ sung | Đạt; 26/26 TC đạt |
+| PM-08, PM-09, PM-10 | Bổ sung | Đạt |
+| PM-11 (có từ trước) | — | Để mở, cần quyết định thiết kế (`D12`) |

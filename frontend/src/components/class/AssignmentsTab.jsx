@@ -288,7 +288,6 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       if (!editorRequests.current.isCurrent(requestId)) return
       showToast({ type: 'success', message: editingAs?.status === 'PUBLISHED'
         ? STRINGS.assignments.saveChangesSuccess : STRINGS.assignments.saveDraftSuccess })
-      if (!editingAs) mascot.play('assign')
       setView('list')
       loadAssignments()
     } catch (err) {
