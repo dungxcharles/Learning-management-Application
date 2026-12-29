@@ -12,6 +12,7 @@ import StatusBadge from '../StatusBadge.jsx'
 import AssetImage from '../AssetImage.jsx'
 import AssignmentSubmissionsView from './AssignmentSubmissionsView.jsx'
 import { STRINGS } from '../../constants/strings.js'
+import { useMascot } from '../../context/MascotContext.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
 import { getScoreTone, scoreToneVars } from '../../utils/scoreTone.js'
 import { createRequestGuard } from './quizResultAdapter.js'
@@ -42,6 +43,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [linkedState, setLinkedState] = useState(null)
   const [linkedRetry, setLinkedRetry] = useState(0)
   const { showToast } = useToast()
+  const mascot = useMascot()
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -283,6 +285,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       if (!editorRequests.current.isCurrent(requestId)) return
       showToast({ type: 'success', message: editingAs?.status === 'PUBLISHED'
         ? STRINGS.assignments.saveChangesSuccess : STRINGS.assignments.saveDraftSuccess })
+      if (!editingAs) mascot.play('assign')
       setView('list')
       loadAssignments()
     } catch (err) {
@@ -371,6 +374,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       if (outcome.status === 'ignored_in_flight') return
       if (outcome.status === 'published') {
         showToast({ type: 'success', message: STRINGS.assignments.publishSuccess })
+        mascot.play('assign')
         setView('list')
         loadAssignments()
         return
@@ -458,6 +462,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
         grade: submitted.score, feedback: submitted.feedback,
       } }))
       showToast({ type: 'success', message: replacing ? STRINGS.assignments.replaceSuccess : STRINGS.assignments.submitSuccess })
+      mascot.play('submit')
       setShowReplaceConfirm(false)
       setSubmissionFile(null)
       loadAssignments()

@@ -1,9 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { STRINGS } from '../constants/strings.js'
 
 /**
- * Confirmation modal — Spec §5.4, §9.2
- * Shared by delete, leave, and submit confirmations.
+ * Confirmation modal — Spec §5.4, §9.2, FE-AUTH-02 §4
+ * Shared by delete, leave, sign-out, and submit confirmations.
+ * Focuses Cancel button on open (prevents accidental Enter confirm) and restores focus on close.
  */
 export default function ConfirmModal({
   open,
@@ -16,11 +17,25 @@ export default function ConfirmModal({
   onCancel,
   loading = false,
 }) {
+  const cancelBtnRef = useRef(null)
+  const previousFocusRef = useRef(null)
+
   useEffect(() => {
     if (!open) return
-    const onKey = (e) => e.key === 'Escape' && onCancel?.()
+    previousFocusRef.current = document.activeElement
+    cancelBtnRef.current?.focus()
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') onCancel?.()
+    }
     window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      const prev = previousFocusRef.current
+      if (prev && prev.isConnected && typeof prev.focus === 'function') {
+        prev.focus()
+      }
+    }
   }, [open, onCancel])
 
   if (!open) return null
@@ -38,6 +53,7 @@ export default function ConfirmModal({
         {message && <p className="modal-message">{message}</p>}
         <div className="modal-actions">
           <button
+            ref={cancelBtnRef}
             type="button"
             className="btn btn-secondary"
             onClick={onCancel}

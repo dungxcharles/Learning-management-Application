@@ -6,11 +6,28 @@
   --color-accent-tint: #FFF3E8;
   --color-accent-faint: #FFFAF5;
 
-  /* Text palette */
-  --color-text: #111111;
-  --color-text-muted: #6B6B6B;
-  --color-text-faint: #9A9A9A;
+  /* Text palette (FE-D-35: clear 3-tier hierarchy, high contrast from afar) */
+  --color-text: #1C1917;
+  --color-text-muted: #44403C;
+  --color-text-faint: #57534E;
   --color-text-inverse: #FFFFFF;
+
+  /* Welcome-scoped secondary accent hues (FE-WEL-08; app workspace remains orange per FE-D-09) */
+  --color-violet: #7C3AED;
+  --color-violet-bg: #F5F3FF;
+  --color-violet-border: #DDD6FE;
+
+  --color-pink: #DB2777;
+  --color-pink-bg: #FDF2F8;
+  --color-pink-border: #FBCFE8;
+
+  /* Welcome-scoped chip label dark hues (>= 4.5:1 on white chip surface) */
+  --color-chip-classes-text: #9A3412;
+  --color-chip-documents-text: #1D4ED8;
+  --color-chip-quizzes-text: #6D28D9;
+  --color-chip-assignments-text: #15803D;
+  --color-chip-grading-text: #BE185D;
+  --color-chip-progress-text: #B45309;
 
   /* Surfaces & backgrounds */
   --color-bg: #FFFFFF;
@@ -63,17 +80,40 @@
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
   --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
 
-  /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Typography (FE-D-35) */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --dur-fast: 200ms;
   --dur-base: 500ms;
   --dur-slow: 700ms;
+  --stagger: 70ms;
+  --stagger-cap: 8;
+  --reveal-distance: 24px;
+  --slide-distance: 32px;
+  --pop-from: 0.92;
+  --pop-peak: 1.04;
+  --dur-reveal-soft: 1200ms;
+  --stagger-soft: 160ms;
+  --reveal-distance-soft: 32px;
 
   /* Controls & Layout */
   --control-height: 40px;
+
+  /* Mascot (FE-D-25) */
+  --mascot-stripe: #C2410C;
+  --mascot-tongue: #F472B6;
+
+  /* Motion v2 (FE-WEL-09) */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-intro: 800ms;
+  --intro-distance: 24px;
+  --intro-blur: 12px;
+  --intro-step: 150ms;
+  --letter-stagger: 25ms;
+  --letter-distance: 48px;
 }
 

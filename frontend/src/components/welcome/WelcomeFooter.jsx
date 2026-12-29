@@ -1,47 +1,29 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import AssetImage from '../AssetImage.jsx'
+import FooterWordmark from './FooterWordmark.jsx'
 import { STRINGS } from '../../constants/strings.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * WelcomeFooter — ui-spec §6.1 (FE-WEL-06, PB-02.01 G01)
- * Footer with brand scroll-to-top link, product navigation links, and account shortcuts.
+ * WelcomeFooter — ui-spec §6.1 (FE-WEL-06, FE-WEL-14 §2–§3, AC-RMK-07)
+ * Footer with brand, updated Product/Account links, animated FooterWordmark, and copyright.
  */
 export default function WelcomeFooter() {
   const { productTitle, accountTitle, links } = STRINGS.welcome.footer
-  const location = useLocation()
   const prefersReducedMotion = usePrefersReducedMotion()
-
-  const getScrollBehavior = () => {
-    const reduced = prefersReducedMotion
-      || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
-    return reduced ? 'auto' : 'smooth'
-  }
-
-  const handleBrandClick = (e) => {
-    if (location.pathname === '/') {
-      e.preventDefault()
-      window.scrollTo({ top: 0, behavior: getScrollBehavior() })
-    }
-  }
 
   const scrollToSection = (e, id) => {
     e.preventDefault()
     const element = document.getElementById(id)
     if (element) {
-      element.scrollIntoView({ behavior: getScrollBehavior() })
+      const reduced = prefersReducedMotion
+        || (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+      element.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
     }
   }
 
   return (
-    <footer
-      style={{
-        backgroundColor: 'var(--color-surface)',
-        borderTop: '1px solid var(--color-border)',
-        padding: '60px var(--space-8) 40px',
-        marginTop: '60px',
-      }}
-    >
+    <footer className="welcome-footer">
       <div
         style={{
           maxWidth: '1200px',
@@ -49,29 +31,15 @@ export default function WelcomeFooter() {
           display: 'grid',
           gridTemplateColumns: '2fr 1fr 1fr',
           gap: 'var(--space-10)',
-          marginBottom: '60px',
+          marginBottom: '48px',
         }}
         className="footer-grid"
       >
-        {/* Brand Info */}
+        {/* Brand Info (logo.svg already embeds "LearnClass" — no duplicate text) */}
         <div style={{ maxWidth: '360px' }}>
-          <Link
-            to="/"
-            className="welcome-footer-brand"
-            onClick={handleBrandClick}
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 'var(--space-2)',
-              marginBottom: 'var(--space-3)',
-              textDecoration: 'none',
-            }}
-          >
+          <div style={{ display: 'flex', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
             <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
-            <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--color-text)' }}>
-              {STRINGS.brand.name}
-            </span>
-          </Link>
+          </div>
           <p style={{ fontSize: '14px', color: 'var(--color-text-muted)', lineHeight: 1.6, margin: 0 }}>
             {STRINGS.brand.tagline}
           </p>
@@ -103,11 +71,11 @@ export default function WelcomeFooter() {
             </li>
             <li>
               <a
-                href="#use-cases"
-                onClick={(e) => scrollToSection(e, 'use-cases')}
+                href="#tutorials"
+                onClick={(e) => scrollToSection(e, 'tutorials')}
                 style={{ fontSize: '14px', color: 'var(--color-text-muted)', textDecoration: 'none' }}
               >
-                {links.useCases}
+                {links.tutorials}
               </a>
             </li>
             <li>
@@ -150,12 +118,15 @@ export default function WelcomeFooter() {
                 to="/register"
                 style={{ fontSize: '14px', color: 'var(--color-text-muted)', textDecoration: 'none' }}
               >
-                {links.register}
+                {links.signUp}
               </Link>
             </li>
           </ul>
         </div>
       </div>
+
+      {/* Oversized LearnClass wordmark with flying "Lea" (FE-WEL-14 §2) */}
+      <FooterWordmark />
 
       <div
         style={{
@@ -173,4 +144,3 @@ export default function WelcomeFooter() {
     </footer>
   )
 }
-

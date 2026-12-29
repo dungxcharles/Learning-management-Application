@@ -1,0 +1,343 @@
+/* LearnClass Motion Foundation — ui-spec §4.4, §4.5, FE-MO-01 */
+
+/* Keyframes — transform and opacity only, no hex colors (FE-D-06, FE-D-09) */
+@keyframes moFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes moFadeSoft {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance-soft));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes moRiseIn {
+  0% {
+    transform: translateY(110%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes moPop {
+  0% {
+    transform: scale(var(--pop-from));
+  }
+
+  60% {
+    transform: scale(var(--pop-peak));
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes moSlideX {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-distance) * var(--mo-dir, 1)));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes vtFadeOut {
+  0% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes vtSlideOutX {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(calc(var(--slide-distance) * var(--mo-dir, 1) * -1));
+  }
+}
+
+/* Common Classes */
+.mo-enter {
+  animation-name: moFadeUp;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
+  animation-fill-mode: backwards;
+}
+
+.mo-reveal {
+  opacity: 0;
+}
+
+.mo-reveal.is-in {
+  opacity: 1;
+  animation-name: moFadeUp;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
+  animation-fill-mode: backwards;
+}
+
+/* Soft reveal for features panel (FE-WEL-08 §6) */
+.mo-reveal.mo-reveal-soft.is-in {
+  opacity: 1;
+  animation-name: moFadeSoft;
+  animation-duration: var(--dur-reveal-soft);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(min(var(--i, 0), 6) * var(--stagger-soft));
+  animation-fill-mode: backwards;
+}
+
+.mo-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.mo-word-inner {
+  display: inline-block;
+  animation-name: moRiseIn;
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
+  animation-fill-mode: backwards;
+}
+
+.mo-pop {
+  animation-name: moPop;
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-spring);
+  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
+  animation-fill-mode: backwards;
+}
+
+.mo-slide-x {
+  animation-name: moSlideX;
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-out);
+  animation-delay: calc(min(var(--i, 0), var(--stagger-cap)) * var(--stagger) + var(--mo-base, 0ms));
+  animation-fill-mode: backwards;
+}
+
+/* Stage and Scenes — FE-MO-04 §4 */
+.mo-stage {
+  display: grid;
+  overflow: clip;
+  position: relative;
+  width: 100%;
+}
+
+.mo-stage-scene {
+  grid-area: 1 / 1;
+  width: 100%;
+  transform: translateX(calc((var(--scene-i, 0) - var(--scene-active, 0)) * 100%));
+  will-change: transform;
+}
+
+.mo-stage.is-ready .mo-stage-scene {
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+/* ==========================================================================
+   Motion v2 — Welcome v2 Primitives (FE-WEL-09, FE-D-26)
+   ========================================================================== */
+
+@keyframes moIntro {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--intro-distance, 24px));
+    filter: blur(var(--intro-blur, 12px));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes moIntroCta {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--intro-distance, 24px)) scale(0.96);
+    filter: blur(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes moLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--letter-distance, 48px)) rotateX(-25deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes moTypeLetter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) rotateX(-20deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes moCaretBlink {
+
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.mo-intro,
+.mo-intro-cta {
+  opacity: 0;
+}
+
+.is-in .mo-intro,
+.mo-intro.is-in {
+  animation-name: moIntro;
+  animation-duration: var(--dur-intro, 800ms);
+  animation-timing-function: var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-delay: calc(var(--d, 0) * var(--intro-step, 150ms));
+  animation-fill-mode: both;
+}
+
+.is-in .mo-intro-cta,
+.mo-intro-cta.is-in {
+  animation-name: moIntroCta;
+  animation-duration: var(--dur-intro, 800ms);
+  animation-timing-function: var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-delay: calc(var(--d, 1.7) * var(--intro-step, 150ms));
+  animation-fill-mode: both;
+}
+
+.mo-split-text {
+  display: inline-block;
+  perspective: 600px;
+}
+
+.mo-split-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mo-letter {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: bottom center;
+}
+
+.mo-split-text.is-in .mo-letter {
+  animation-name: moLetter;
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  animation-delay: calc(var(--split-delay, 0ms) + var(--li, 0) * var(--letter-stagger, 25ms));
+  animation-fill-mode: both;
+}
+
+.mo-typewriter {
+  display: inline-flex;
+  align-items: baseline;
+  perspective: 400px;
+}
+
+.mo-type-letter {
+  display: inline-block;
+  animation: moTypeLetter 300ms var(--ease-out-expo, cubic-bezier(0.16, 1, 0.3, 1)) both;
+}
+
+.mo-caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 2px;
+  background-color: var(--color-accent);
+  vertical-align: -0.08em;
+  animation: moCaretBlink 1s steps(2, start) infinite;
+}
+
+/* Reduced Motion Override — FE-MO-01 §7, FE-MO-04 §4, FE-WEL-09 §7 */
+@media (prefers-reduced-motion: reduce) {
+
+  .mo-enter,
+  .mo-reveal.is-in,
+  .mo-reveal.mo-reveal-soft.is-in,
+  .mo-pop,
+  .mo-slide-x,
+  .mo-word-inner,
+  .is-in .mo-intro,
+  .mo-intro.is-in,
+  .is-in .mo-intro-cta,
+  .mo-intro-cta.is-in,
+  .mo-split-text.is-in .mo-letter,
+  .mo-type-letter,
+  .mo-caret {
+    animation: none !important;
+  }
+
+  .mo-reveal,
+  .mo-reveal-soft,
+  .mo-intro,
+  .mo-intro-cta,
+  .mo-letter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .mo-caret {
+    display: none !important;
+  }
+
+  .mo-stage.is-ready .mo-stage-scene {
+    transition: none !important;
+  }
+}

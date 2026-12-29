@@ -1,0 +1,1131 @@
+/* LearnClass Welcome v2 Styles — FE-WEL-10..14, FE-D-26..31 */
+/* All colors use tokens from tokens.css (zero hex colors). */
+
+/* ==========================================================================
+   1. NAVBAR (3-ZONE FIXED, DELAYED INTRO) & HERO INTRO (FE-WEL-10, FE-D-34)
+   ========================================================================== */
+
+.welcome-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--welcome-nav-h, 68px);
+  background-color: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 var(--space-8);
+}
+
+.welcome-nav-left {
+  display: flex;
+  align-items: center;
+  justify-self: start;
+}
+
+.welcome-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.welcome-brand:hover {
+  text-decoration: none;
+}
+
+.welcome-brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.welcome-nav-links {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  gap: var(--space-8);
+}
+
+.welcome-nav-link {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--dur-fast);
+}
+
+.welcome-nav-link:hover {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.welcome-nav-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 14px;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1px solid var(--color-border-hover);
+  color: var(--color-text);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background-color: var(--color-surface);
+  border-color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.welcome-nav-pill {
+  border-radius: var(--radius-full) !important;
+  padding: 8px 20px;
+  font-weight: 600;
+  transform: none !important;
+}
+
+.welcome-nav-pill:hover {
+  text-decoration: none;
+}
+
+@keyframes navIntro {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.welcome-navbar-intro {
+  animation: navIntro 600ms var(--ease-out-expo) 1350ms both;
+}
+
+@keyframes bgFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.welcome-hero-wrap {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.welcome-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: calc(var(--welcome-nav-h, 68px) + var(--space-6)) var(--space-6) var(--space-8);
+  text-align: center;
+  overflow: visible;
+}
+
+.welcome-hero .hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.welcome-hero .hero-copy::before {
+  animation: bgFadeIn 700ms var(--ease-out-expo) 200ms both;
+}
+
+.hero-statement-title {
+  font-size: clamp(42px, 5.8vw, 72px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-6);
+}
+
+.hero-title-line {
+  display: block;
+}
+
+.hero-title-accent {
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.hero-statement-desc {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0 auto var(--space-8);
+  max-width: 60ch;
+}
+
+.hero-cta-wrap {
+  display: inline-block;
+}
+
+.hero-cta-btn {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 15px 36px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-cta-btn:hover {
+  text-decoration: none;
+}
+
+@keyframes chipIntro {
+  0% {
+    opacity: 0;
+    transform: scale(0.78) rotate(var(--chip-rot, 0deg));
+  }
+  100% {
+    opacity: var(--chip-opacity, 0.75);
+    transform: scale(1) rotate(var(--chip-rot, 0deg));
+  }
+}
+
+/* ==========================================================================
+   2. COUPLED HERO + INTRO VIDEO DETENT SCROLL STAGE (FE-WEL-10 §3, FE-D-34)
+   ========================================================================== */
+
+.hero-intro-stage {
+  height: calc(100vh + var(--stage-scroll, 760px));
+  position: relative;
+}
+
+.hero-intro-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-stage-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: opacity, transform;
+}
+
+.intro-video-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.intro-video-frame {
+  width: 100vw;
+  height: 100vh;
+  transform: scale(0.45);
+  border-radius: 53.33px;
+  overflow: hidden;
+  will-change: transform, border-radius;
+  box-shadow: 0 30px 80px -20px color-mix(in srgb, var(--color-text) var(--intro-shadow-pct, 22%), transparent);
+  background-color: var(--color-surface);
+}
+
+.intro-video--static {
+  padding: 0 var(--space-6) 64px;
+}
+
+.intro-video-static-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Restored BenefitsPanel + FeaturesPanel container (FE-D-34, FE-D-35) */
+.welcome-panels-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px var(--space-6) 40px;
+  scroll-margin-top: var(--welcome-nav-h, 68px);
+}
+
+/* Decorated section eyebrow pill & heading accent (FE-WEL-16, FE-D-35) */
+.welcome-eyebrow-pill {
+  display: inline-block;
+  margin-bottom: var(--space-4);
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent-tint);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 28%, transparent);
+  color: var(--color-accent-hover);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.welcome-heading-accent {
+  color: var(--color-accent);
+}
+
+/* Soft borderless frosted glass BenefitsPanel surface (FE-D-35) */
+.welcome-benefits-panel {
+  background-color: color-mix(in srgb, var(--color-bg) 52%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: none;
+  border-radius: var(--radius-xl);
+  padding: 56px var(--space-8);
+  box-shadow: 0 12px 40px -16px color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.welcome-benefit-item {
+  background-color: color-mix(in srgb, var(--color-bg) 42%, transparent);
+  border: none;
+  transition: background-color var(--dur-fast);
+}
+
+.welcome-benefit-item:hover {
+  background-color: color-mix(in srgb, var(--color-bg) 72%, transparent);
+}
+
+/* Warm cream-to-peach WelcomeFooter surface (Option A, FE-D-35) */
+.welcome-footer {
+  background: linear-gradient(180deg, var(--color-accent-faint) 0%, var(--color-accent-tint) 100%);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 22%, var(--color-border));
+  padding: 64px var(--space-8) 80px;
+  margin-top: 64px;
+}
+
+/* ==========================================================================
+   3. FIGURE SHOWCASE (FE-WEL-11)
+   ========================================================================== */
+
+.figure-showcase-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px var(--space-6) 80px;
+  scroll-margin-top: var(--welcome-nav-h, 68px);
+}
+
+.figure-showcase-header {
+  text-align: center;
+  max-width: 1120px;
+  margin: 0 auto 64px;
+}
+
+.figure-showcase-title {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.figure-showcase-typewriter-title {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 0.24em;
+  font-size: clamp(22px, 4.2vw, 52px);
+  line-height: 1.15;
+  margin: 0;
+}
+
+.figure-showcase-typewriter-title .statement-typewriter-slot {
+  text-align: left;
+  min-width: 10.8ch;
+}
+
+.figure-showcase-desc {
+  font-size: 17px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.figure-showcase-pin {
+  position: relative;
+  height: calc(100vh + 4 * 70vh);
+  --step-p: 0;
+}
+
+.figure-showcase-sticky {
+  position: sticky;
+  top: calc(var(--welcome-nav-h, 68px) + var(--space-4));
+  height: min(680px, calc(100vh - var(--welcome-nav-h, 68px) - 32px));
+  display: grid;
+  grid-template-columns: minmax(320px, 40%) 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.figure-showcase-progress-wrap {
+  display: flex;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.figure-progress-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.figure-progress-seg {
+  width: 4px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.figure-progress-seg--past {
+  background-color: var(--color-accent);
+}
+
+.figure-progress-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-accent);
+  transform-origin: top center;
+  transform: scaleY(var(--step-p, 0.2));
+}
+
+.figure-showcase-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.figure-step-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.figure-step-counter {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+}
+
+.figure-step-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.figure-copy-stage {
+  display: grid;
+  min-height: 210px;
+  margin-bottom: var(--space-6);
+}
+
+.figure-copy-panel {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 240ms var(--ease-out-expo), transform 240ms var(--ease-out-expo);
+}
+
+.figure-copy-panel.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.figure-lead {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-5);
+}
+
+.figure-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.figure-bullet-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.figure-bullet-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.figure-step-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.figure-step-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast), color var(--dur-fast);
+}
+
+.figure-step-btn.is-active {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+  color: var(--color-text);
+}
+
+.figure-step-btn-num {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.figure-showcase-right {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.figure-stage-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 100%;
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.figure-stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  transition: opacity 500ms var(--ease-out-expo), transform 500ms var(--ease-out-expo), visibility 0s linear 500ms;
+}
+
+.figure-stage-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+  visibility: visible;
+  transition: opacity 500ms var(--ease-out-expo), transform 500ms var(--ease-out-expo), visibility 0s linear 0s;
+}
+
+.figure-showcase-stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.figure-stacked-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.figure-stage-frame--stacked {
+  max-width: 680px;
+}
+
+.figure-showcase-footer {
+  margin-top: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  font-size: 15px;
+  color: var(--color-text-muted);
+}
+
+.figure-showcase-cta {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   4. STATEMENT TYPOGRAPHY (FE-WEL-12)
+   ========================================================================== */
+
+.statement-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 108px var(--space-6) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 8vw, 104px);
+}
+
+.statement-section--compact {
+  padding: clamp(56px, 8vw, 96px) var(--space-6);
+}
+
+.statement-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  row-gap: clamp(20px, 3vw, 40px);
+  column-gap: var(--space-4);
+}
+
+.statement-eyebrow {
+  grid-column: 1 / 5;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
+}
+
+.statement-h-xl {
+  margin: 0;
+  font-size: clamp(48px, 8vw, 112px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.statement-h-xl--left {
+  grid-column: 1 / 13;
+  text-align: left;
+}
+
+.statement-h-xl--right {
+  grid-column: 3 / 13;
+  text-align: right;
+  color: var(--color-accent);
+}
+
+.statement-lead-1 {
+  grid-column: 8 / 13;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  max-width: 34ch;
+  color: var(--color-text-muted);
+}
+
+.statement-h-md {
+  grid-column: 1 / 10;
+  margin: 0;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+}
+
+.statement-typewriter-slot {
+  display: inline-block;
+  min-width: 11ch;
+  color: var(--color-accent);
+}
+
+.statement-lead-2 {
+  grid-column: 1 / 5;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 30ch;
+  color: var(--color-text-muted);
+}
+
+.statement-center-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.statement-h-lg {
+  margin: 0;
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+}
+
+.statement-lead-3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  max-width: 40ch;
+  color: var(--color-text-muted);
+}
+
+/* ==========================================================================
+   5. CAPABILITIES BUBBLE RAIL (FE-WEL-13)
+   ========================================================================== */
+
+.capabilities-section {
+  scroll-margin-top: var(--welcome-nav-h, 68px);
+}
+
+.bubble-rail-pin.is-pin-mode {
+  height: 160vh;
+  position: relative;
+  --p: 0;
+}
+
+.bubble-rail-pin.is-pin-mode .bubble-rail-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-10);
+}
+
+.bubble-rail-pin.is-scroll-mode {
+  padding: 64px 0 32px;
+}
+
+.capabilities-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.capabilities-title {
+  font-size: clamp(30px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.capabilities-desc {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.bubble-rail-viewport {
+  width: 100%;
+  height: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.bubble-rail-pin.is-scroll-mode .bubble-rail-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0 var(--space-6);
+}
+
+.bubble-rail-track {
+  position: relative;
+  height: 180px;
+  width: var(--rail-width, 1600px);
+  flex-shrink: 0;
+  transform: translateX(calc(var(--rail-start, 100px) + var(--p, 0) * -1 * var(--rail-travel, 600px)));
+  will-change: transform;
+}
+
+.bubble-rail-pin.is-scroll-mode .bubble-rail-track {
+  transform: none;
+  will-change: auto;
+}
+
+.bubble-item {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate3d(var(--x, 0px), calc(-50% + var(--y, 0px) + var(--dy, 0px)), 0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  scroll-snap-align: center;
+  will-change: transform;
+}
+
+.bubble-circle {
+  width: var(--bubble-size, 84px);
+  height: var(--bubble-size, 84px);
+  border-radius: var(--radius-full);
+  background-color: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 200ms var(--ease-out-expo), border-color 200ms var(--ease-out-expo);
+}
+
+.bubble-item:hover .bubble-circle,
+.bubble-item.is-highlighted .bubble-circle {
+  transform: scale(1.12);
+  border-color: var(--color-accent);
+}
+
+.bubble-icon {
+  width: 40% !important;
+  height: 40% !important;
+}
+
+.bubble-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  pointer-events: none;
+}
+
+.bubble-item:hover .bubble-label {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.capabilities-cards-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* ==========================================================================
+   6. TUTORIAL ROWS (FE-WEL-14 §1)
+   ========================================================================== */
+
+.tutorials-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 96px var(--space-6);
+  scroll-margin-top: var(--welcome-nav-h, 68px);
+}
+
+.tutorials-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 72px;
+}
+
+.tutorials-title {
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.tutorials-desc {
+  font-size: 17px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.tutorials-list {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 10vw, 140px);
+}
+
+.tutorial-row {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.tutorial-row--reversed {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.tutorial-row--reversed .tutorial-row-copy {
+  order: 2;
+}
+
+.tutorial-row--reversed .tutorial-row-media {
+  order: 1;
+}
+
+.tutorial-row-copy {
+  opacity: 0;
+  transform: translateX(-36px);
+  transition: opacity var(--dur-slow) var(--ease-out-expo), transform var(--dur-slow) var(--ease-out-expo);
+}
+
+.tutorial-row--reversed .tutorial-row-copy {
+  transform: translateX(36px);
+}
+
+.tutorial-row-media {
+  opacity: 0;
+  transform: translateX(36px);
+  transition: opacity var(--dur-slow) var(--ease-out-expo) 150ms, transform var(--dur-slow) var(--ease-out-expo) 150ms;
+}
+
+.tutorial-row--reversed .tutorial-row-media {
+  transform: translateX(-36px);
+}
+
+.tutorial-row.is-in .tutorial-row-copy,
+.tutorial-row.is-in .tutorial-row-media {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tutorial-row-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-2);
+}
+
+.tutorial-row-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 var(--space-3);
+}
+
+.tutorial-row-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   7. FOOTER WORDMARK (FE-WEL-14 §2, FE-D-34)
+   ========================================================================== */
+
+@keyframes wmFloat {
+  0% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  100% {
+    transform: translateY(-0.032em) rotate(0.8deg);
+  }
+}
+
+.footer-wordmark-wrap {
+  max-width: 1280px;
+  margin: 0 auto 24px;
+  padding-top: 0.45em;
+  font-size: clamp(72px, 17vw, 240px);
+  text-align: center;
+  overflow: visible;
+  --p: 0;
+}
+
+.footer-wordmark {
+  display: inline-flex;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: var(--color-text);
+  user-select: none;
+}
+
+.wm-letter {
+  display: inline-block;
+  transition: transform 200ms var(--ease-out-expo);
+}
+
+.wm-letter--accent {
+  color: var(--color-accent);
+}
+
+.wm-letter--fly {
+  transition: none;
+  transform: translateY(calc(var(--p, 0) * var(--lift, 0em))) rotate(calc(var(--p, 0) * var(--rot, 0deg)));
+  will-change: transform;
+}
+
+.wm-letter-float {
+  display: inline-block;
+  will-change: transform;
+}
+
+.footer-wordmark-wrap.is-floating .wm-letter-float {
+  animation: wmFloat var(--float-dur, 3s) ease-in-out var(--float-delay, 0s) infinite alternate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wm-letter:not(.wm-letter--fly):hover {
+    transform: translateY(-0.04em);
+  }
+}
+
+/* ==========================================================================
+   8. RESPONSIVE & REDUCED MOTION
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .welcome-navbar {
+    grid-template-columns: auto 1fr auto;
+    padding: 0 var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .welcome-nav-links {
+    gap: var(--space-4);
+  }
+
+  .welcome-nav-actions {
+    gap: 10px;
+  }
+
+  .welcome-nav-pill {
+    padding: 7px 14px;
+  }
+
+  .welcome-hero-wrap {
+    min-height: auto;
+  }
+
+  .welcome-hero {
+    padding: calc(var(--welcome-nav-h, 68px) + 56px) var(--space-6) 64px;
+  }
+
+  .statement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .statement-eyebrow,
+  .statement-h-xl--left,
+  .statement-h-xl--right,
+  .statement-lead-1,
+  .statement-h-md,
+  .statement-lead-2 {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .tutorial-row,
+  .tutorial-row--reversed {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  .tutorial-row--reversed .tutorial-row-copy,
+  .tutorial-row--reversed .tutorial-row-media {
+    order: unset;
+  }
+}
+
+@media (max-width: 767px) {
+  .welcome-nav-links {
+    display: none;
+  }
+
+  .welcome-navbar {
+    grid-template-columns: 1fr auto;
+  }
+
+  .wm-letter--fly,
+  .footer-wordmark-wrap.is-floating .wm-letter-float {
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-navbar-intro,
+  .welcome-hero .hero-copy::before {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .tutorial-row-copy,
+  .tutorial-row-media {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .wm-letter--fly,
+  .footer-wordmark-wrap.is-floating .wm-letter-float {
+    transform: none !important;
+    animation: none !important;
+  }
+}

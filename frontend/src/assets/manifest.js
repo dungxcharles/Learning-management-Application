@@ -16,7 +16,12 @@ export const ASSET_MANIFEST = {
   'hero-chip-grading': { src: '/assets/hero/chip-grading.svg', width: 24, height: 24, type: 'image' },
   'hero-chip-progress': { src: '/assets/hero/chip-progress.svg', width: 24, height: 24, type: 'image' },
 
-  // Welcome: Features Switcher Media (16:10 vector illustrations on disk — zero 404 requests)
+  // Welcome: Intro & Features Media (16:10/16:9 English vector illustrations on disk — zero 404 requests)
+  'media-intro': {
+    src: '/assets/usecases/art-weekly.svg',
+    aspect: '16/9',
+    type: 'image',
+  },
   'media-classes': {
     src: '/assets/usecases/art-weekly.svg',
     aspect: '16/10',
@@ -106,8 +111,8 @@ export const ASSET_MANIFEST = {
   'ui-attach': { src: '/assets/ui/attach.svg', width: 20, height: 20, type: 'image' },
   'ui-check-circle': { src: '/assets/ui/check-circle.svg', width: 20, height: 20, type: 'image' },
 
-  // UI Polish Slots (FE-PL-03..10)
-  'auth-hero': { src: '/assets/auth/hero.svg', width: 1920, height: 1080, type: 'image' },
+  // UI Polish Slots (FE-PL-03..10, FE-AUTH-02)
+  'auth-hero': { src: '/assets/auth/hero-a.jpg', width: 2560, height: 1440, type: 'image' },
   'auth-field-user': { src: '/assets/auth/field-user.svg', width: 20, height: 20, type: 'image' },
   'auth-field-lock': { src: '/assets/auth/field-lock.svg', width: 20, height: 20, type: 'image' },
   'nav-stream': { src: '/assets/nav/stream.svg', width: 20, height: 20, type: 'image' },
@@ -115,5 +120,18 @@ export const ASSET_MANIFEST = {
   'nav-home': { src: '/assets/nav/home.svg', width: 20, height: 20, type: 'image' },
   'nav-results': { src: '/assets/nav/results.svg', width: 20, height: 20, type: 'image' },
   'ui-bell': { src: '/assets/ui/bell.svg', width: 20, height: 20, type: 'image' },
+
+  // Welcome: Testimonial Avatars (FE-WEL-08 §4.2)
+  ...Array.from({ length: 24 }, (_, i) => {
+    const num = String(i + 1).padStart(2, '0')
+    return {
+      [`avatar-testimonial-${num}`]: {
+        src: `/assets/avatars/testimonials/${num}.jpg`,
+        width: 44,
+        height: 44,
+        type: 'image',
+      },
+    }
+  }).reduce((acc, curr) => ({ ...acc, ...curr }), {}),
 }
 

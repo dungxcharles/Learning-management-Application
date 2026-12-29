@@ -61,8 +61,14 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
   useEffect(() => {
     mountedRef.current = true
+    if (typeof document !== 'undefined') {
+      document.body.dataset.quizTaking = 'true'
+    }
     return () => {
       mountedRef.current = false
+      if (typeof document !== 'undefined') {
+        delete document.body.dataset.quizTaking
+      }
     }
   }, [])
 
@@ -486,7 +492,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: '80px 0' }}>
+      <div className="quiz-take-view" data-quiz-taking="true" style={{ textAlign: 'center', padding: '80px 0' }}>
         <Loading label="Preparing quiz..." size={24} />
       </div>
     )
@@ -503,7 +509,7 @@ export default function QuizTakeView({ quizId, onFinished, onCancel }) {
   const isLastQuestion = currentQIndex === totalQuestions - 1
 
   return (
-    <div style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
+    <div className="quiz-take-view" data-quiz-taking="true" style={{ maxWidth: '800px', margin: '0 auto', paddingBottom: 'var(--space-12)' }}>
       {/* Header with Clock Pill */}
       <PageHeader
         title={`Quiz: ${attempt.quizTitle}`}

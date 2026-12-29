@@ -1,0 +1,1241 @@
+/* Mascot Styles — ui-spec §4.5, FE-MO-03, FE-D-25
+ * All colors come exclusively from design tokens in tokens.css (zero hex/rgb).
+ * Only transform and opacity are animated.
+ */
+
+/* =========================================================
+   1. Container, Sizing, Layering, Entrance, Label & Controls
+   ========================================================= */
+.mascot {
+  --mascot-size: 96px;
+  position: fixed;
+  right: var(--space-6);
+  bottom: 96px;
+  z-index: 90;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.mascot--collapsed {
+  gap: 0;
+}
+
+.mascot-visual {
+  position: relative;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  pointer-events: none;
+}
+
+.mascot-enter {
+  animation-name: moPop;
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-spring);
+  animation-delay: var(--mo-base, 1500ms);
+  animation-fill-mode: backwards;
+}
+
+.mascot-cat {
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+  display: block;
+  overflow: visible;
+  pointer-events: auto;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mascot-cat * {
+  transform-box: view-box;
+}
+
+.mascot-cat--switch {
+  animation: mascotSwitchPop var(--dur-fast) var(--ease-spring);
+}
+
+@keyframes mascotSwitchPop {
+  0% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.03);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.mascot-stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: calc(var(--mascot-size) * 2);
+  height: calc(var(--mascot-size) * 5 / 3);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mascot-stage * {
+  transform-box: view-box;
+}
+
+/* Event Label Chip (FE-MO-03 §8.3) */
+.mascot-chip {
+  pointer-events: auto;
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  right: 0;
+  max-width: calc(100vw - 2 * var(--space-4));
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  animation-name: moPop;
+  animation-duration: var(--dur-base);
+  animation-timing-function: var(--ease-spring);
+  animation-fill-mode: backwards;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.mascot-chip--leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* Hide / Show Button (FE-MO-03 §9.3) */
+.mascot-toggle-btn {
+  pointer-events: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+  outline: none;
+  line-height: 1.4;
+  box-shadow: var(--shadow-sm);
+}
+
+.mascot-toggle-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+  background-color: var(--color-surface);
+}
+
+.mascot-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   2. Token Color Mapping (FE-MO-03 §3.3)
+   ========================================================= */
+.cat-fur {
+  fill: var(--color-accent);
+}
+
+.cat-cream {
+  fill: var(--color-accent-tint);
+}
+
+.cat-ink {
+  fill: var(--color-text);
+}
+
+.cat-white {
+  fill: var(--color-bg);
+}
+
+.cat-pink-ear {
+  fill: var(--color-pink-border);
+}
+
+.cat-nose {
+  fill: var(--mascot-tongue);
+}
+
+.cat-shadow-fill {
+  fill: var(--color-accent-tint);
+  opacity: 0.8;
+}
+
+.cat-mouth-inside {
+  fill: var(--color-danger);
+}
+
+.cat-tongue-fill {
+  fill: var(--mascot-tongue);
+}
+
+.cat-tongue-crease {
+  fill: none;
+  stroke: var(--mascot-stripe);
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+
+.cat-stroke-tail {
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+
+.cat-stroke-tail-puff {
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 11;
+  stroke-linecap: round;
+}
+
+.cat-stroke-stripe {
+  fill: none;
+  stroke: var(--mascot-stripe);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cat-stroke-body-stripe {
+  fill: none;
+  stroke: var(--color-accent-hover);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cat-stroke-brow {
+  fill: none;
+  stroke: var(--mascot-stripe);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.cat-stroke-mouth {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cat-stroke-eyes-closed {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cat-stroke-shine {
+  fill: none;
+  stroke: var(--color-accent-tint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cat-stroke-claw {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.cat-stroke-zzz {
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Prop colors (FE-MO-03 §3.3) */
+.fx-paper-bg {
+  fill: var(--color-bg);
+  stroke: var(--color-border-hover);
+  stroke-width: 1.5;
+}
+
+.fx-paper-line {
+  fill: none;
+  stroke: var(--color-border-hover);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.fx-stamp-accent {
+  fill: var(--color-accent);
+}
+
+.fx-box-body {
+  fill: var(--color-warning);
+}
+
+.fx-box-flap {
+  fill: var(--color-warning-border);
+}
+
+.fx-box-seam {
+  fill: none;
+  stroke: var(--color-warning-border);
+  stroke-width: 2;
+}
+
+.fx-flag-pole {
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fx-flag-cloth {
+  fill: var(--color-success);
+}
+
+.fx-shelf {
+  fill: var(--color-border-hover);
+}
+
+.fx-cup-body {
+  fill: var(--color-info-bg);
+  stroke: var(--color-info);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.fx-cup-handle {
+  fill: none;
+  stroke: var(--color-info);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fx-drop {
+  fill: var(--color-info);
+}
+
+.fx-mouse-body {
+  fill: var(--color-border-hover);
+}
+
+.fx-mouse-ear {
+  fill: var(--color-pink-border);
+}
+
+.fx-mouse-tail {
+  fill: none;
+  stroke: var(--color-border-hover);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.fx-fish-body {
+  fill: var(--color-info);
+}
+
+.fx-fish-belly {
+  fill: var(--color-info-border);
+}
+
+.fx-fish-fin {
+  fill: var(--color-info);
+}
+
+.fx-fish-fin-shade {
+  fill: var(--color-text);
+  opacity: 0.2;
+}
+
+/* =========================================================
+   3. Default Layer Visibility & Pivots (FE-MO-03 §3.4)
+   ========================================================= */
+.cat-rig {
+  transform-origin: 48px 88px;
+}
+
+.cat-head {
+  transform-origin: 48px 62px;
+}
+
+.cat-body {
+  transform-origin: 48px 88px;
+}
+
+.cat-tail {
+  transform-origin: 74px 78px;
+}
+
+.cat-tongue {
+  transform-origin: 41px 51px;
+  opacity: 0;
+}
+
+.cat-paw-raised-left {
+  transform-origin: 34px 66px;
+  opacity: 0;
+}
+
+.cat-paw-raised-right {
+  transform-origin: 62px 66px;
+  opacity: 0;
+}
+
+.cat-claws {
+  opacity: 0;
+}
+
+.cat-shine,
+.cat-zzz,
+.cat-eyes-closed,
+.cat-eyes-wide,
+.cat-eyes-angry,
+.cat-mouth-open,
+.cat-back-bristle,
+.cat-legs-stand,
+.cat-body-loaf,
+.cat-body-curl,
+.cat-tail-puff {
+  opacity: 0;
+}
+
+.cat-pupils {
+  transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+  transition: transform 80ms linear;
+}
+
+/* =========================================================
+   4. Base Sit Animation (Breathing + Tail)
+   ========================================================= */
+.mascot-cat[data-pose="sit"] .cat-body {
+  animation: catBreathe 3s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="sit"] .cat-tail {
+  animation: catTailWag 3.4s ease-in-out infinite;
+}
+
+@keyframes catBreathe {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.02);
+  }
+}
+
+@keyframes catTailWag {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* =========================================================
+   5. Idle Pose: lick-fur (4.2s, matches cat-lick-demo.html)
+   ========================================================= */
+.mascot-cat[data-pose="lick-fur"] .cat-body {
+  animation: catBreathe 3s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-tail {
+  animation: catTailWag 3.4s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-head {
+  animation: catLickFurHead 4.2s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-tongue {
+  animation: catLickFurTongue 4.2s linear infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-shine {
+  animation: catLickFurShine 4.2s linear infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-eyes-open {
+  animation: catLickFurEyesOpen 4.2s steps(1, end) infinite;
+}
+
+.mascot-cat[data-pose="lick-fur"] .cat-eyes-closed {
+  animation: catLickFurEyesClosed 4.2s steps(1, end) infinite;
+}
+
+@keyframes catLickFurHead {
+  0% { transform: none; }
+  8% { transform: translate(-7px, 5px) rotate(-30deg); }
+  16% { transform: translate(-9px, 7px) rotate(-35deg); }
+  24% { transform: translate(-7px, 5px) rotate(-30deg); }
+  32% { transform: translate(-9px, 7px) rotate(-35deg); }
+  40% { transform: translate(-7px, 5px) rotate(-30deg); }
+  48% { transform: translate(-9px, 7px) rotate(-35deg); }
+  56% { transform: translate(-7px, 5px) rotate(-30deg); }
+  68%, 100% { transform: none; }
+}
+
+@keyframes catLickFurTongue {
+  0%, 10% { opacity: 0; transform: scaleX(0.3); }
+  13% { opacity: 1; transform: scaleX(0.7); }
+  16% { opacity: 1; transform: scaleX(1); }
+  20% { opacity: 0; transform: scaleX(0.5); }
+  26% { opacity: 0; transform: scaleX(0.3); }
+  29% { opacity: 1; transform: scaleX(0.7); }
+  32% { opacity: 1; transform: scaleX(1); }
+  36% { opacity: 0; transform: scaleX(0.5); }
+  42% { opacity: 0; transform: scaleX(0.3); }
+  45% { opacity: 1; transform: scaleX(0.7); }
+  48% { opacity: 1; transform: scaleX(1); }
+  52%, 100% { opacity: 0; transform: scaleX(0.5); }
+}
+
+@keyframes catLickFurShine {
+  0%, 14% { opacity: 0; }
+  18% { opacity: 1; }
+  24%, 30% { opacity: 0; }
+  34% { opacity: 1; }
+  40%, 46% { opacity: 0; }
+  50% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@keyframes catLickFurEyesOpen {
+  0% { opacity: 1; }
+  6% { opacity: 0; }
+  66% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes catLickFurEyesClosed {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  66% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* =========================================================
+   6. Idle Pose: lick-paw (3.6s)
+   ========================================================= */
+.mascot-cat[data-pose="lick-paw"] .cat-body {
+  animation: catBreathe 3s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-tail {
+  animation: catTailWag 3.4s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-paw-raised-right {
+  opacity: 1;
+  animation: catLickPawArm 3.6s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-head {
+  animation: catLickPawHead 3.6s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-tongue {
+  transform-origin: 52px 51px;
+  animation: catLickPawTongue 3.6s linear infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-eyes-open {
+  animation: catLickPawEyesOpen 3.6s steps(1, end) infinite;
+}
+
+.mascot-cat[data-pose="lick-paw"] .cat-eyes-closed {
+  animation: catLickPawEyesClosed 3.6s steps(1, end) infinite;
+}
+
+@keyframes catLickPawArm {
+  0%, 100% { transform: translate(-6px, 2px) rotate(0deg); }
+  15%, 45%, 75% { transform: translate(-8px, -1px) rotate(-6deg); }
+  30%, 60% { transform: translate(-6px, 2px) rotate(6deg); }
+}
+
+@keyframes catLickPawHead {
+  0%, 100% { transform: none; }
+  12% { transform: rotate(6deg) translate(2px, 2px); }
+  24% { transform: rotate(2deg) translate(1px, 1px); }
+  36% { transform: rotate(6deg) translate(2px, 2px); }
+  48% { transform: rotate(2deg) translate(1px, 1px); }
+  60% { transform: rotate(6deg) translate(2px, 2px); }
+  74% { transform: rotate(2deg) translate(1px, 1px); }
+  88% { transform: none; }
+}
+
+@keyframes catLickPawTongue {
+  0%, 10% { opacity: 0; transform: scaleX(-0.3); }
+  18% { opacity: 1; transform: scaleX(-0.65); }
+  25% { opacity: 0; transform: scaleX(-0.3); }
+  34% { opacity: 1; transform: scaleX(-0.65); }
+  42% { opacity: 0; transform: scaleX(-0.3); }
+  56% { opacity: 1; transform: scaleX(-0.65); }
+  66%, 100% { opacity: 0; transform: scaleX(-0.3); }
+}
+
+@keyframes catLickPawEyesOpen {
+  0% { opacity: 1; }
+  8% { opacity: 0; }
+  82% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes catLickPawEyesClosed {
+  0% { opacity: 0; }
+  8% { opacity: 1; }
+  82% { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* =========================================================
+   7. Idle Pose: stretch (3s, plays once)
+   ========================================================= */
+.mascot-cat[data-pose="stretch"] .cat-body {
+  transform-origin: 20px 86px;
+  animation: catStretchBody 3s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-head {
+  animation: catStretchHead 3s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-paws {
+  animation: catStretchPaws 3s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-tail {
+  animation: catStretchTail 3s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-eyes-open {
+  animation: catStretchEyesOpen 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-eyes-closed {
+  animation: catStretchEyesClosed 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-mouth-closed {
+  animation: catStretchEyesOpen 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="stretch"] .cat-mouth-open {
+  animation: catStretchEyesClosed 3s steps(1, end) 1 forwards;
+}
+
+@keyframes catStretchBody {
+  0%, 100% { transform: none; }
+  35%, 70% { transform: scaleX(1.12) rotate(-12deg) translateY(-4px); }
+}
+
+@keyframes catStretchHead {
+  0%, 100% { transform: none; }
+  35%, 70% { transform: translate(-10px, 14px) rotate(-8deg); }
+}
+
+@keyframes catStretchPaws {
+  0%, 100% { transform: none; }
+  35%, 70% { transform: translateX(-10px) scaleX(1.15); }
+}
+
+@keyframes catStretchTail {
+  0%, 100% { transform: none; }
+  35%, 70% { transform: translate(4px, -10px) rotate(-18deg); }
+}
+
+@keyframes catStretchEyesOpen {
+  0% { opacity: 1; }
+  20% { opacity: 0; }
+  80%, 100% { opacity: 1; }
+}
+
+@keyframes catStretchEyesClosed {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80%, 100% { opacity: 0; }
+}
+
+/* =========================================================
+   8. Rest / Sleep Poses: loaf, sleep-curl, wake
+   ========================================================= */
+.mascot-cat[data-pose="loaf"] .cat-body-sit,
+.mascot-cat[data-pose="loaf"] .cat-paws,
+.mascot-cat[data-pose="loaf"] .cat-tail,
+.mascot-cat[data-pose="loaf"] .cat-eyes-open {
+  opacity: 0;
+}
+
+.mascot-cat[data-pose="loaf"] .cat-body-loaf,
+.mascot-cat[data-pose="loaf"] .cat-eyes-closed {
+  opacity: 1;
+}
+
+.mascot-cat[data-pose="loaf"] .cat-head {
+  transform: translate(-4px, 14px);
+}
+
+.mascot-cat[data-pose="loaf"] .cat-body {
+  animation: catSleepBreathe 4s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-body-sit,
+.mascot-cat[data-pose="sleep-curl"] .cat-paws,
+.mascot-cat[data-pose="sleep-curl"] .cat-tail,
+.mascot-cat[data-pose="sleep-curl"] .cat-eyes-open {
+  opacity: 0;
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-body-curl,
+.mascot-cat[data-pose="sleep-curl"] .cat-eyes-closed,
+.mascot-cat[data-pose="sleep-curl"] .cat-zzz {
+  opacity: 1;
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-head {
+  transform: translate(-6px, 22px) rotate(-14deg) scale(0.92);
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-body {
+  animation: catSleepBreathe 4s ease-in-out infinite;
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-zzz-1 {
+  animation: catZzzFloat 3s ease-out infinite;
+}
+
+.mascot-cat[data-pose="sleep-curl"] .cat-zzz-2 {
+  animation: catZzzFloat 3s ease-out 1.5s infinite;
+}
+
+@keyframes catSleepBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.015); }
+}
+
+@keyframes catZzzFloat {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.8); }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(4px, -12px) scale(1.05); }
+}
+
+.mascot-cat[data-pose="wake"] .cat-rig {
+  animation: moPop 400ms var(--ease-spring) 1;
+}
+
+/* =========================================================
+   9. Pointer Reactions: watch (r2), swat-hiss (r1 / tap)
+   ========================================================= */
+.mascot-cat[data-pose="watch"] .cat-eyes-open,
+.mascot-cat[data-pose="watch"] .cat-paws {
+  opacity: 0;
+}
+
+.mascot-cat[data-pose="watch"] .cat-eyes-wide,
+.mascot-cat[data-pose="watch"] .cat-legs-stand {
+  opacity: 1;
+}
+
+.mascot-cat[data-pose="watch"] .cat-body-sit {
+  transform: translateY(-6px) scaleY(0.9);
+}
+
+.mascot-cat[data-pose="watch"] .cat-head {
+  transform: translateY(-8px);
+}
+
+.mascot-cat[data-pose="watch"] .cat-tail {
+  transform: translateY(-4px) rotate(-14deg);
+}
+
+/* swat-hiss: arched bristled back, puffed tail, angry eyes, open mouth, clawing paw */
+.mascot-cat[data-pose="swat-hiss"][data-swat-side="right"] .cat-rig {
+  transform: scaleX(-1);
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-eyes-open,
+.mascot-cat[data-pose="swat-hiss"] .cat-brow,
+.mascot-cat[data-pose="swat-hiss"] .cat-mouth-closed,
+.mascot-cat[data-pose="swat-hiss"] .cat-tail-normal {
+  opacity: 0;
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-eyes-angry,
+.mascot-cat[data-pose="swat-hiss"] .cat-mouth-open,
+.mascot-cat[data-pose="swat-hiss"] .cat-back-bristle,
+.mascot-cat[data-pose="swat-hiss"] .cat-tail-puff,
+.mascot-cat[data-pose="swat-hiss"] .cat-paw-raised-left,
+.mascot-cat[data-pose="swat-hiss"] .cat-paw-raised-left .cat-claws {
+  opacity: 1;
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-body {
+  animation: catHissShake 120ms linear infinite;
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-body-sit {
+  transform: translateY(-5px) scaleY(1.06);
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-head {
+  transform: translate(-3px, -2px) rotate(-5deg);
+}
+
+.mascot-cat[data-pose="swat-hiss"] .cat-paw-raised-left {
+  animation: catSwatArm 400ms ease-in-out infinite;
+}
+
+@keyframes catHissShake {
+  0%, 100% { transform: translateX(-1px); }
+  50% { transform: translateX(1px); }
+}
+
+@keyframes catSwatArm {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-35deg); }
+}
+
+/* =========================================================
+   10. Event Effects: Cat Choreography & Stage Props (§8.5–8.7)
+   ========================================================= */
+
+/* --- 10.1 paw-stamp (2400ms) --- */
+.mascot-cat[data-pose="effect-paw-stamp"] .cat-paw-raised-left {
+  animation: catPawStampArm 2.4s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-paw-stamp"] .cat-head {
+  animation: catPawStampHead 2.4s ease-in-out 1 forwards;
+}
+
+.fx-paw-stamp .fx-paper-sheet {
+  animation: fxPaperSlide 2.4s var(--ease-out) 1 forwards;
+}
+
+.fx-paw-stamp .fx-stamp-mark {
+  transform-origin: 105px 143px;
+  animation: fxStampPop 2.4s var(--ease-spring) 1 forwards;
+}
+
+@keyframes catPawStampArm {
+  0%, 12% { opacity: 0; transform: rotate(20deg); }
+  14% { opacity: 1; transform: rotate(20deg); }
+  30% { opacity: 1; transform: rotate(42deg) translateY(-6px); }
+  38%, 45% { opacity: 1; transform: rotate(-28deg) translate(-6px, 16px); }
+  58% { opacity: 1; transform: rotate(15deg); }
+  62%, 100% { opacity: 0; transform: rotate(15deg); }
+}
+
+@keyframes catPawStampHead {
+  0%, 12% { transform: none; }
+  28%, 48% { transform: translate(-4px, 4px) rotate(-10deg); }
+  62%, 85% { transform: rotate(4deg); }
+  100% { transform: none; }
+}
+
+@keyframes fxPaperSlide {
+  0% { opacity: 0; transform: translateX(-60px) scale(0.92); }
+  14% { opacity: 1; transform: translateX(0) scale(1); }
+  82% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-50px); }
+}
+
+@keyframes fxStampPop {
+  0%, 35% { opacity: 0; transform: scale(0.4); }
+  41% { opacity: 1; transform: scale(1.12); }
+  48%, 82% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+/* --- 10.2 cardboard-box (2800ms) --- */
+.mascot-cat[data-pose="effect-cardboard-box"] .cat-rig {
+  animation: catBoxHide 2.8s ease-in-out 1 forwards;
+}
+
+.fx-cardboard-box .fx-box-front {
+  animation: fxBoxSlide 2.8s var(--ease-out) 1 forwards;
+}
+
+.fx-cardboard-box .fx-box-flag {
+  transform-origin: 112px 108px;
+  animation: fxBoxFlag 2.8s var(--ease-spring) 1 forwards;
+}
+
+@keyframes catBoxHide {
+  0%, 18% { transform: none; }
+  38% { transform: translateY(28px) scaleY(0.7); }
+  55%, 76% { transform: translateY(10px) scaleY(0.92); }
+  92%, 100% { transform: none; }
+}
+
+@keyframes fxBoxSlide {
+  0% { opacity: 0; transform: translateX(-90px); }
+  18%, 78% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(-90px); }
+}
+
+@keyframes fxBoxFlag {
+  0%, 60% { opacity: 0; transform: scaleY(0.2); }
+  70% { opacity: 1; transform: scaleY(1.08); }
+  76%, 80% { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: translateX(-90px); }
+}
+
+/* --- 10.3 crumple-paper (2600ms) --- */
+.mascot-cat[data-pose="effect-crumple-paper"] .cat-rig {
+  animation: catPounce 2.6s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-crumple-paper"] .cat-paw-raised-left {
+  animation: catBatPaw 2.6s ease-in-out 1 forwards;
+}
+
+.fx-crumple-paper .fx-flat-paper {
+  transform-origin: 97px 65px;
+  animation: fxFlatPaper 2.6s ease-in-out 1 forwards;
+}
+
+.fx-crumple-paper .fx-paper-ball {
+  transform-origin: 98px 137px;
+  animation: fxBallArc 2.6s ease-in-out 1 forwards;
+}
+
+.fx-crumple-paper .fx-bin-box {
+  transform-origin: 35px 154px;
+  animation: fxBinPop 2.6s var(--ease-spring) 1 forwards;
+}
+
+@keyframes catPounce {
+  0%, 44% { transform: none; }
+  54% { transform: translateY(-18px) scale(1.03); }
+  63% { transform: translateY(2px) scaleX(1.08) scaleY(0.92); }
+  72%, 100% { transform: none; }
+}
+
+@keyframes catBatPaw {
+  0%, 48% { opacity: 0; }
+  52% { opacity: 1; transform: rotate(25deg); }
+  62% { opacity: 1; transform: rotate(-35deg); }
+  68%, 100% { opacity: 0; }
+}
+
+@keyframes fxFlatPaper {
+  0% { opacity: 0; transform: translateY(-16px); }
+  14% { opacity: 1; transform: none; }
+  22% { opacity: 1; transform: scale(0.75) rotate(-14deg); }
+  28% { opacity: 1; transform: scale(0.45) rotate(18deg); }
+  32%, 100% { opacity: 0; transform: scale(0.2); }
+}
+
+@keyframes fxBallArc {
+  0%, 28% { opacity: 0; transform: translate(0, -72px) scale(0.6); }
+  34% { opacity: 1; transform: translate(0, -60px) scale(1); }
+  44% { opacity: 1; transform: translate(0, 0); }
+  48% { opacity: 1; transform: translate(-2px, -10px); }
+  54% { opacity: 1; transform: translate(0, 0); }
+  66% { opacity: 1; transform: translate(-34px, -44px) rotate(-160deg); }
+  78% { opacity: 1; transform: translate(-64px, -6px) rotate(-320deg); }
+  84%, 100% { opacity: 0; transform: translate(-64px, 4px) scale(0.6); }
+}
+
+@keyframes fxBinPop {
+  0% { opacity: 0; transform: translateX(-20px); }
+  16%, 75% { opacity: 1; transform: none; }
+  81% { opacity: 1; transform: scale(1.08, 0.92); }
+  88% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: translateX(-20px); }
+}
+
+/* --- 10.4 knock-cup (2600ms) --- */
+.mascot-cat[data-pose="effect-knock-cup"] .cat-paw-raised-left {
+  animation: catKnockArm 2.6s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-knock-cup"] .cat-head {
+  animation: catKnockHead 2.6s ease-in-out 1 forwards;
+}
+
+.fx-knock-cup .fx-shelf {
+  animation: fxShelfShow 2.6s var(--ease-out) 1 forwards;
+}
+
+.fx-knock-cup .fx-cup {
+  transform-origin: 84px 104px;
+  animation: fxCupFall 2.6s ease-in 1 forwards;
+}
+
+.fx-knock-cup .fx-drop-1 {
+  animation: fxSplash1 2.6s ease-out 1 forwards;
+}
+
+.fx-knock-cup .fx-drop-2 {
+  animation: fxSplash2 2.6s ease-out 1 forwards;
+}
+
+.fx-knock-cup .fx-drop-3 {
+  animation: fxSplash3 2.6s ease-out 1 forwards;
+}
+
+@keyframes catKnockArm {
+  0%, 15% { opacity: 0; transform: translateX(8px); }
+  22% { opacity: 1; transform: translateX(0); }
+  46% { opacity: 1; transform: translateX(-18px) rotate(-12deg); }
+  56% { opacity: 1; transform: translateX(-8px); }
+  62%, 100% { opacity: 0; }
+}
+
+@keyframes catKnockHead {
+  0%, 18% { transform: none; }
+  32%, 48% { transform: rotate(-7deg); }
+  58%, 100% { transform: none; }
+}
+
+@keyframes fxShelfShow {
+  0% { opacity: 0; transform: translateX(-20px); }
+  15%, 86% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateX(-20px); }
+}
+
+@keyframes fxCupFall {
+  0% { opacity: 0; transform: scale(0.85); }
+  15%, 38% { opacity: 1; transform: none; }
+  50% { opacity: 1; transform: translateX(-34px) rotate(-18deg); }
+  73% { opacity: 1; transform: translate(-44px, 44px) rotate(-92deg); }
+  88% { opacity: 1; transform: translate(-44px, 44px) rotate(-92deg); }
+  100% { opacity: 0; transform: translate(-44px, 44px) rotate(-92deg); }
+}
+
+@keyframes fxSplash1 {
+  0%, 72% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  78% { opacity: 1; transform: translate(-4px, -14px) scale(1); }
+  88%, 100% { opacity: 0; transform: translate(-8px, 0) scale(0.6); }
+}
+
+@keyframes fxSplash2 {
+  0%, 73% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  79% { opacity: 1; transform: translate(-12px, -10px) scale(1); }
+  89%, 100% { opacity: 0; transform: translate(-18px, 2px) scale(0.6); }
+}
+
+@keyframes fxSplash3 {
+  0%, 73% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  79% { opacity: 1; transform: translate(8px, -12px) scale(1); }
+  89%, 100% { opacity: 0; transform: translate(14px, 2px) scale(0.6); }
+}
+
+/* --- 10.5 mouse-run (2800ms) --- */
+.mascot-cat[data-pose="effect-mouse-run"] .cat-eyes-open {
+  animation: catMouseEyesOpen 2.8s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-mouse-run"] .cat-eyes-wide {
+  animation: catMouseEyesWide 2.8s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-mouse-run"] .cat-pupils {
+  animation: catMousePupils 2.8s linear 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-mouse-run"] .cat-head {
+  animation: catMouseHead 2.8s ease-in-out 1 forwards;
+}
+
+.fx-mouse-run .fx-mouse-mover {
+  animation: fxMousePath 2.8s linear 1 forwards;
+}
+
+.fx-mouse-run .fx-mouse-bob {
+  animation: fxMouseHop 120ms ease-in-out infinite;
+}
+
+@keyframes catMouseEyesOpen {
+  0%, 66% { opacity: 0; }
+  68%, 100% { opacity: 1; }
+}
+
+@keyframes catMouseEyesWide {
+  0%, 66% { opacity: 1; }
+  68%, 100% { opacity: 0; }
+}
+
+@keyframes catMousePupils {
+  0% { transform: translate(-3px, 2px); }
+  45% { transform: translate(0px, 3px); }
+  66%, 100% { transform: translate(3px, 2px); }
+}
+
+@keyframes catMouseHead {
+  0%, 35% { transform: rotate(-4deg); }
+  55% { transform: rotate(6deg); }
+  75%, 90% { transform: rotate(-8deg); }
+  100% { transform: none; }
+}
+
+@keyframes fxMousePath {
+  0% { opacity: 0; transform: translateX(-28px); }
+  8% { opacity: 1; transform: translateX(-10px); }
+  62% { opacity: 1; transform: translateX(158px); }
+  74%, 100% { opacity: 0; transform: translateX(188px); }
+}
+
+@keyframes fxMouseHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* --- 10.6 fish-catch (3000ms, assign) --- */
+.mascot-cat[data-pose="effect-fish-catch"] .cat-head {
+  animation: catFishHead 3s ease-in-out 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-eyes-open {
+  animation: catFishEyesOpen 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-eyes-wide {
+  animation: catFishEyesWide 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-eyes-closed {
+  animation: catFishEyesClosed 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-mouth-closed {
+  animation: catFishMouthClosed 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-mouth-open {
+  animation: catFishMouthOpen 3s steps(1, end) 1 forwards;
+}
+
+.mascot-cat[data-pose="effect-fish-catch"] .cat-tongue {
+  animation: catFishTongue 3s linear 1 forwards;
+}
+
+.fx-fish-catch .fx-fish-mover {
+  transform-origin: 34px 44px;
+  animation: fxFishArc 3s ease-in 1 forwards;
+}
+
+.fx-fish-catch .fx-fish-wiggle {
+  transform-origin: 34px 44px;
+  animation: fxFishWiggle 200ms ease-in-out infinite;
+}
+
+@keyframes catFishHead {
+  0%, 8% { transform: none; }
+  22%, 29% { transform: translate(-2px, -4px) rotate(-10deg); }
+  34% { transform: translateY(3px); }
+  40%, 47% { transform: translateY(1px); }
+  55%, 74% { transform: rotate(3deg); }
+  84%, 100% { transform: none; }
+}
+
+@keyframes catFishEyesOpen {
+  0%, 10% { opacity: 1; }
+  11%, 76% { opacity: 0; }
+  77%, 100% { opacity: 1; }
+}
+
+@keyframes catFishEyesWide {
+  0%, 10% { opacity: 0; }
+  11%, 36% { opacity: 1; }
+  37%, 100% { opacity: 0; }
+}
+
+@keyframes catFishEyesClosed {
+  0%, 36% { opacity: 0; }
+  37%, 76% { opacity: 1; }
+  77%, 100% { opacity: 0; }
+}
+
+@keyframes catFishMouthClosed {
+  0%, 12% { opacity: 1; }
+  13%, 31% { opacity: 0; }
+  32%, 37% { opacity: 1; }
+  38%, 41% { opacity: 0; }
+  42%, 45% { opacity: 1; }
+  46%, 49% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+
+@keyframes catFishMouthOpen {
+  0%, 12% { opacity: 0; }
+  13%, 31% { opacity: 1; }
+  32%, 37% { opacity: 0; }
+  38%, 41% { opacity: 1; }
+  42%, 45% { opacity: 0; }
+  46%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes catFishTongue {
+  0%, 52% { opacity: 0; transform: scaleX(0.3); }
+  58% { opacity: 1; transform: scaleX(0.75) rotate(12deg); }
+  63% { opacity: 0; transform: scaleX(0.4); }
+  68% { opacity: 1; transform: scaleX(0.75) rotate(-10deg); }
+  74%, 100% { opacity: 0; transform: scaleX(0.3); }
+}
+
+@keyframes fxFishArc {
+  0% { opacity: 0; transform: translate(-24px, -24px) rotate(12deg); }
+  8% { opacity: 1; transform: translate(0px, -12px) rotate(18deg); }
+  20% { opacity: 1; transform: translate(58px, 12px) rotate(26deg); }
+  30% { opacity: 1; transform: translate(108px, 68px) rotate(36deg) scale(0.85); }
+  34%, 100% { opacity: 0; transform: translate(112px, 72px) scale(0.15); }
+}
+
+@keyframes fxFishWiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+/* =========================================================
+   11. Responsive (< 768px), Desktop Sidebar Dock & Reduced Motion (§9.1, §10)
+   ========================================================= */
+/* Dock mascot into the unused lower space of the fixed 240px app sidebar on Desktop
+   so it never overlaps right-aligned table actions (Save Grade, Delete, Notifications) or Toast. */
+@media (min-width: 1024px) and (min-height: 580px) {
+  body:has(.app-sidebar) .mascot {
+    left: var(--space-5);
+    right: auto;
+    bottom: var(--space-5);
+    width: calc(var(--sidebar-width, 240px) - 2 * var(--space-5));
+  }
+}
+
+@media (max-width: 767px) {
+  .mascot {
+    --mascot-size: 64px;
+    right: var(--space-4);
+    bottom: 80px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-enter,
+  .mascot-cat,
+  .mascot-cat *,
+  .mascot-stage *,
+  .mascot-chip {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .mascot-chip--leaving {
+    opacity: 0 !important;
+    transform: none !important;
+  }
+}

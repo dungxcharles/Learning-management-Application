@@ -27,7 +27,17 @@
   overflow: hidden;
 }
 
-/* Background Hero Artwork Layer (covers 100% full screen edge-to-edge, z-index: 0) — FE-PL-15 */
+@keyframes authBgFade {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Background Hero Artwork Layer (covers 100% full screen edge-to-edge, z-index: 0) — FE-PL-15, FE-AUTH-02 */
 .auth-hero-bg-layer {
   position: absolute;
   inset: 0;
@@ -36,6 +46,16 @@
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  animation: authBgFade 600ms var(--ease-out-expo, ease) both;
+}
+
+/* Soft translucent right-side white gradient behind form (FE-AUTH-02 §2) */
+.auth-hero-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to left, rgba(255, 255, 255, 0.35), transparent 55%);
+  pointer-events: none;
 }
 
 .auth-hero-bg-layer img,
@@ -46,6 +66,7 @@
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
+  object-position: left center !important;
   aspect-ratio: unset !important;
   display: block;
 }
@@ -79,14 +100,14 @@
   box-sizing: border-box;
 }
 
-/* Frosted glass translucent sign-in card — extra blur & translucency */
+/* Frosted glass translucent auth card (FE-AUTH-02 §1–§2; retains RMK-04 compact fit on 1366x768) */
 .auth-form-card {
   width: 100%;
   max-width: 440px;
-  background-color: rgba(255, 255, 255, 0.45);
+  background-color: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.72);
   border-radius: var(--radius-md);
   padding: var(--space-6) var(--space-8);
   box-shadow: 0 20px 45px -8px rgba(0, 0, 0, 0.12), 0 4px 16px -2px rgba(0, 0, 0, 0.05);
@@ -98,7 +119,7 @@
   font-weight: 700;
   color: var(--color-text);
   text-align: center;
-  margin: 0 0 var(--space-6);
+  margin: 0 0 var(--space-5);
 }
 
 .auth-input-group {
@@ -253,5 +274,11 @@
   .auth-form-card {
     max-width: 100%;
     box-shadow: var(--shadow-sm);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-hero-bg-layer {
+    animation: none !important;
   }
 }

@@ -6,8 +6,10 @@ import { authService } from '../../services/authService.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
 /**
- * WelcomeNavbar — ui-spec §6.1 (FE-WEL-01, PB-02.01 G01/G03)
- * Sticky navbar for the landing page with brand scroll-to-top, anchor navigation, and auth state check.
+ * WelcomeNavbar — ui-spec §6.1 (FE-WEL-01, FE-WEL-10 §1, FE-D-32, FE-D-34, G01/G03, AC-RMK-07, QA-05)
+ * Fixed 3-zone navbar that reveals last after Hero intro (no layout shift).
+ * Subscribes to authService so "Open app" switches to "Sign in" automatically when a session expires.
+ * Brand click scrolls to top respecting prefers-reduced-motion; no duplicate text beside brand-logo SVG.
  */
 export default function WelcomeNavbar() {
   const [currentUser, setCurrentUser] = useState(authService.getCurrentUser)
@@ -38,93 +40,73 @@ export default function WelcomeNavbar() {
   }
 
   return (
-    <nav
-      className="welcome-navbar"
-      style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        height: '68px',
-        backgroundColor: 'rgba(255, 255, 255, 0.95)',
-        backdropFilter: 'blur(8px)',
-        borderBottom: '1px solid var(--color-border)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: '0 var(--space-8)',
-      }}
-    >
-      <Link
-        to="/"
-        className="welcome-brand"
-        onClick={handleBrandClick}
-        aria-label={STRINGS.brand.name}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'var(--space-2)',
-          textDecoration: 'none',
-        }}
-      >
-        <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
-      </Link>
+    <nav className="welcome-navbar welcome-navbar-intro">
+      {/* Left zone: Brand (logo.svg already embeds "LearnClass" — no duplicate text per AC-RMK-07) */}
+      <div className="welcome-nav-left">
+        <Link
+          to="/"
+          className="welcome-brand"
+          onClick={handleBrandClick}
+          aria-label={STRINGS.brand.name}
+        >
+          <AssetImage slot="brand-logo" alt={STRINGS.brand.name} width={120} height={28} />
+        </Link>
+      </div>
 
-      <div
-        className="welcome-nav-links"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 'var(--space-6)',
-        }}
-      >
+      {/* Center zone: Section navigation */}
+      <div className="welcome-nav-links">
         <a
           href="#features"
+          className="welcome-nav-link"
           onClick={(e) => scrollToSection(e, 'features')}
-          style={{
-            color: 'var(--color-text-muted)',
-            fontSize: '14px',
-            fontWeight: 500,
-            textDecoration: 'none',
-          }}
         >
           {STRINGS.welcome.nav.features}
         </a>
         <a
-          href="#use-cases"
-          onClick={(e) => scrollToSection(e, 'use-cases')}
-          style={{
-            color: 'var(--color-text-muted)',
-            fontSize: '14px',
-            fontWeight: 500,
-            textDecoration: 'none',
-          }}
+          href="#tutorials"
+          className="welcome-nav-link"
+          onClick={(e) => scrollToSection(e, 'tutorials')}
         >
-          {STRINGS.welcome.nav.useCases}
+          {STRINGS.welcome.nav.tutorials}
         </a>
         <a
           href="#faq"
+          className="welcome-nav-link"
           onClick={(e) => scrollToSection(e, 'faq')}
-          style={{
-            color: 'var(--color-text-muted)',
-            fontSize: '14px',
-            fontWeight: 500,
-            textDecoration: 'none',
-          }}
         >
           {STRINGS.welcome.nav.faq}
         </a>
+      </div>
 
+      {/* Right zone: Separated pill auth buttons without pointer attraction */}
+      <div className="welcome-nav-actions">
         {currentUser ? (
-          <Link to="/classes" className="btn btn-primary" style={{ padding: '8px 18px' }}>
+          <Link
+            to="/classes"
+            className="btn btn-primary welcome-nav-pill"
+            data-fx="off"
+          >
             {STRINGS.welcome.nav.openApp}
           </Link>
         ) : (
-          <Link to="/login" className="btn btn-primary" style={{ padding: '8px 18px' }}>
-            {STRINGS.welcome.nav.signIn}
-          </Link>
+          <>
+            <Link
+              to="/login"
+              className="btn btn-ghost welcome-nav-pill welcome-nav-signin"
+              data-fx="off"
+            >
+              {STRINGS.welcome.nav.signIn}
+            </Link>
+            <Link
+              to="/register"
+              className="btn btn-primary welcome-nav-pill welcome-nav-signup"
+              data-fx="off"
+            >
+              {STRINGS.welcome.nav.signUp}
+            </Link>
+          </>
         )}
       </div>
     </nav>
   )
 }
-

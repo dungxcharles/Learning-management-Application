@@ -1,0 +1,54 @@
+/* Pointer Effects — ui-spec §4.5, FE-D-11, FE-MO-04 §11
+ * Scoped to Welcome page buttons and explicit [data-fx] opt-ins so post-login
+ * grading tables, modals, and menus never shift or dodge the pointer.
+ */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 1. Radial glow on Welcome buttons */
+  .welcome-page button:hover:not(:disabled):not([aria-disabled="true"]):not([data-fx="off"]):not([data-fx~="off"]),
+  .welcome-page .btn:hover:not(:disabled):not([aria-disabled="true"]):not([data-fx="off"]):not([data-fx~="off"]),
+  .welcome-page a.btn:hover:not([data-fx="off"]):not([data-fx~="off"]) {
+    background-image: radial-gradient(
+      circle 64px at var(--fx-x, 50%) var(--fx-y, 50%),
+      color-mix(in srgb, var(--color-accent) 14%, transparent),
+      transparent
+    );
+  }
+
+  /* Inverse white glow for Welcome primary buttons */
+  .welcome-page .btn-primary:hover:not(:disabled):not([aria-disabled="true"]):not([data-fx="off"]):not([data-fx~="off"]) {
+    background-image: radial-gradient(
+      circle 64px at var(--fx-x, 50%) var(--fx-y, 50%),
+      color-mix(in srgb, var(--color-text-inverse) 24%, transparent),
+      transparent
+    );
+  }
+
+  /* 2. Magnet-far & magnet-strong for explicit CTA buttons */
+  [data-fx~="magnet-far"]:not(:disabled):not([aria-disabled="true"]):not([data-fx="off"]):not([data-fx~="off"]) {
+    transform: translate(var(--fx-tx, 0px), var(--fx-ty, 0px));
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+
+  [data-fx~="magnet-strong"]:not(:disabled):not([aria-disabled="true"]):not([data-fx="off"]):not([data-fx~="off"]) {
+    transform: translate3d(var(--fx-tx, 0px), var(--fx-ty, 0px), 0);
+    transition: background-color var(--dur-fast), box-shadow var(--dur-fast);
+    will-change: transform;
+  }
+
+  /* 3. Tilt and spotlight for Welcome cards */
+  [data-fx~="card"]:not([data-fx="off"]):not([data-fx~="off"]) {
+    transform: perspective(800px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg));
+    transition: transform var(--dur-base) var(--ease-out), background-image var(--dur-base) var(--ease-out);
+  }
+
+  [data-fx~="card"]:hover:not([data-fx="off"]):not([data-fx~="off"]) {
+    transition: none;
+    will-change: transform;
+    background-image: radial-gradient(
+      circle 180px at var(--fx-x, 50%) var(--fx-y, 50%),
+      color-mix(in srgb, var(--color-accent) 12%, transparent),
+      transparent 70%
+    );
+  }
+}
