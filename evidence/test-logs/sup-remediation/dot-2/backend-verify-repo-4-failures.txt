@@ -1,0 +1,79 @@
+# mvn -B -o clean verify on the repository as delivered - PostgreSQL 16.16 UTF8/C, JDK 17
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 8.484 s -- in com.learnclass.assignment.AssignmentDeleteIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.094 s -- in com.learnclass.assignment.AssignmentLateJoinAccessIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in com.learnclass.assignment.SubmissionAccessPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.learnclass.assignment.AssignmentPublishValidationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.739 s -- in com.learnclass.assignment.TeacherSubmissionIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.learnclass.assignment.SubmissionGradePolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.137 s -- in com.learnclass.assignment.SubmissionGradingPendingNotificationIntegrationTest
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.42 s -- in com.learnclass.assignment.SubmissionIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in com.learnclass.assignment.SubmissionReceiptTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0 s -- in com.learnclass.assignment.AssignmentTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.learnclass.assignment.SubmissionProcessingRegistryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.learnclass.assignment.AssignmentStudentStatusTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 17.89 s -- in com.learnclass.assignment.AssignmentDraftIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in com.learnclass.storage.FileStorageServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in com.learnclass.storage.FileValidatorTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.415 s -- in com.learnclass.LearnClassApplicationTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.398 s -- in com.learnclass.classes.ClassJoinIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.635 s -- in com.learnclass.classes.ClassCreateIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.175 s -- in com.learnclass.classes.ClassLeaveRemoveIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.357 s -- in com.learnclass.classes.ClassVisibilityIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.504 s -- in com.learnclass.classes.ClassDeleteIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.086 s -- in com.learnclass.classes.ClassViewsIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.036 s -- in com.learnclass.classes.ClassConcurrencyIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.748 s -- in com.learnclass.publication.PublicationMetadataIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.417 s -- in com.learnclass.config.JwtAuthFilterIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.learnclass.config.JwtServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.835 s -- in com.learnclass.user.UserConcurrentUpdateIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.428 s -- in com.learnclass.user.AuthLogoutIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.751 s -- in com.learnclass.user.ChangePasswordIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.449 s -- in com.learnclass.user.AuthServiceTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.615 s -- in com.learnclass.user.UserProfileIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.569 s -- in com.learnclass.user.AuthServiceLoginTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.334 s -- in com.learnclass.notification.NotificationProducerIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.826 s -- in com.learnclass.notification.NotificationMarkAllReadIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.932 s -- in com.learnclass.notification.NotificationCutoffAndMembershipIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.374 s -- in com.learnclass.notification.NotificationServiceMarkReadTest
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.180 s <<< FAILURE! -- in com.learnclass.notification.TeacherNotificationIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.372 s -- in com.learnclass.notification.NotificationStorageAndApiIntegrationTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in com.learnclass.notification.NotificationCursorTest
+[ERROR] Tests run: 7, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 4.784 s <<< FAILURE! -- in com.learnclass.notification.NotificationReliabilityAndConcurrencyIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.164 s -- in com.learnclass.notification.NotificationTargetGuardAndTeacherEmptyIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in com.learnclass.notification.NotificationProducerPolicyTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.053 s -- in com.learnclass.quiz.QuizEntityMappingTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.680 s -- in com.learnclass.quiz.QuizAttemptStartIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.091 s -- in com.learnclass.quiz.QuizShufflePresentationTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.learnclass.quiz.QuizEditPolicyTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.learnclass.quiz.QuizManualSubmitTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.360 s -- in com.learnclass.quiz.QuizProgressIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.857 s -- in com.learnclass.quiz.QuizReadVisibilityIntegrationTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.047 s -- in com.learnclass.quiz.QuizCreateDraftIntegrationTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.805 s -- in com.learnclass.quiz.QuizSingleConnectionIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.049 s -- in com.learnclass.quiz.QuestionEntityMappingTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.595 s -- in com.learnclass.quiz.QuizPublishIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.452 s -- in com.learnclass.quiz.QuizAutoSubmitEligibilityTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.258 s -- in com.learnclass.quiz.QuizAutoSubmitIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.623 s -- in com.learnclass.quiz.QuizResultIntegrationTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.575 s -- in com.learnclass.quiz.QuizResultAccessTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.407 s -- in com.learnclass.quiz.QuizInFlightTrackingTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.191 s -- in com.learnclass.quiz.QuizQuestionsIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.018 s -- in com.learnclass.quiz.QuizAutosaveIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.534 s -- in com.learnclass.quiz.QuizScoringServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.405 s -- in com.learnclass.quiz.QuizManualSubmitIntegrationTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.739 s -- in com.learnclass.quiz.QuizLateJoinAccessIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.783 s -- in com.learnclass.quiz.QuizDeadlineStressIntegrationTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 16.55 s -- in com.learnclass.quiz.QuizEditIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.548 s -- in com.learnclass.common.DatabaseUnavailableIntegrationTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.437 s -- in com.learnclass.common.ClientErrorIntegrationTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.184 s -- in com.learnclass.progress.AssignmentProgressIntegrationTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in com.learnclass.progress.ProgressStatsCalculatorTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.453 s -- in com.learnclass.document.DocumentUploadIntegrationTest
+[ERROR]   NotificationReliabilityAndConcurrencyIntegrationTest.assignmentGradingRollbackPreservesScoreGradeRevisionAndZeroFakeEvents:457 expected: <500 INTERNAL_SERVER_ERROR> but was: <503 SERVICE_UNAVAILABLE>
+[ERROR]   NotificationReliabilityAndConcurrencyIntegrationTest.documentUploadRollbackCleansDbEventsAndPhysicalFile:351 expected: <500 INTERNAL_SERVER_ERROR> but was: <503 SERVICE_UNAVAILABLE>
+[ERROR]   NotificationReliabilityAndConcurrencyIntegrationTest.quizAndAssignmentPublishRollbackLeavesDraftNullPublishedAtAndZeroEvents:391 expected: <500 INTERNAL_SERVER_ERROR> but was: <503 SERVICE_UNAVAILABLE>
+[ERROR]   TeacherNotificationIntegrationTest.faultInjectionRollbackOnJoinAndSubmitLeavesZeroOrphanRowsAndAllowsCleanRetry:402 expected: <500 INTERNAL_SERVER_ERROR> but was: <503 SERVICE_UNAVAILABLE>
+[ERROR] Tests run: 415, Failures: 4, Errors: 0, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  03:15 min
+HHH90003004: 0

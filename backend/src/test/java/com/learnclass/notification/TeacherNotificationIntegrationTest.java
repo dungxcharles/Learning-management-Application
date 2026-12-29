@@ -399,7 +399,7 @@ class TeacherNotificationIntegrationTest {
             throw new DataAccessResourceFailureException("PB-05 join rollback fault");
         }).when(eventStore).insertRecipientsIfAbsent(any(), any(), any());
 
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 jsonReq(HttpMethod.POST, "/classes/join", sJoin.token(), Map.of("joinCode", joinCode)).getStatusCode());
         assertFalse(members.existsByClassIdAndStudentId(classId, sJoin.id()), "Join membership must roll back");
         assertEquals(0, jdbc.queryForObject(
@@ -409,7 +409,7 @@ class TeacherNotificationIntegrationTest {
                 jdbc.queryForObject("SELECT COUNT(*) FROM notification WHERE recipient_id = ?", Integer.class, teacherA.id()));
 
         // 3b. Fault late inside submit transaction -> Submission + event + notification ALL roll back
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, submitPdf(asgId, sSub.token(), "rolled-back.pdf").getStatusCode());
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, submitPdf(asgId, sSub.token(), "rolled-back.pdf").getStatusCode());
         assertTrue(submissions.findByAssignmentIdAndStudentId(asgId, sSub.id()).isEmpty(), "Submission must roll back");
         assertEquals(0, jdbc.queryForObject(
                 "SELECT COUNT(*) FROM notification_event WHERE actor_id = ? AND type = 'ASSIGNMENT_SUBMITTED'",

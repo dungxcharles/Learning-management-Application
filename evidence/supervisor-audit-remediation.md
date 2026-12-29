@@ -41,3 +41,76 @@
 
 - Đã xóa container `learnclass-sup-pg`, dừng backend, proxy và hai preview của phép thử, xóa file tạm. `learnclass-postgres`, `postgres-spring-boot` và `backend/uploads/` (146 mục) giữ nguyên.
 - **Next action:** Dừng chờ duyệt Đợt 1 trước khi mở Đợt 2.
+
+## Đợt 2 — SUP-09 → SUP-21, SUP-23 và mã chết — 2026-12-29 17:00 (UTC+07:00)
+
+- **Nhánh:** `fix/supervisor-audit-remediation`, nền `f6e72e6` (Đợt 1). Chưa commit/push/merge.
+- **Trạng thái: đạt (cập nhật 17:07).** Backend 415/415 sau khi đổi 9 kỳ vọng được duyệt, xem "Quyết định về 4 test cũ". Chờ người dùng commit.
+- **Môi trường thử:** PostgreSQL 16.16 riêng (UTF-8, locale `C`), JDK 17, `ddl-auto=validate`, trình duyệt trong ứng dụng ở 1366×768 trên bản build production.
+- **Không đổi:** `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package.json`.
+
+### Kết quả trước và sau
+
+| Mã | Trước sửa | Sau sửa |
+|---|---|---|
+| SUP-09, 15 | Frontend đoán "đã tham gia" theo danh sách đang hiển thị | Server trả `alreadyJoined`; danh sách cũ vẫn báo đúng và mở đúng lớp |
+| SUP-10 | `401` đến muộn của token cũ xóa phiên mới; hết phiên thì mất trang đang mở | Chỉ xóa phiên khi token bị từ chối là token hiện tại; đăng nhập lại về đúng trang và query; F5 dùng cache ngay và kiểm phiên ở nền |
+| SUP-11 | Upload 40 MB bị ngắt kết nối | `413 PAYLOAD_TOO_LARGE` (test 40 MB; trên JAR 13 MB và 60 MB) |
+| SUP-12 | Lỗi lưu file trả `VALIDATION_ERROR`, mất nguyên nhân | `500 STORAGE_ERROR`, giữ `cause`, có `log.error` |
+| SUP-13 | Dòng ẩn cũ còn lại sau khi tham gia lớp; ẩn lớp không chờ khóa lớp | Dòng ẩn bị xóa khi tham gia mới; khóa theo thứ tự `classes → class_member` |
+| SUP-14 | Trùng mã lúc ghi làm hỏng cả giao dịch ngoài | Mỗi lần thử một giao dịch riêng, lần hai thành công |
+| SUP-16 | Lưu câu hỏi lỗi không cho biết quiz đã lưu; câu mới chọn sẵn đáp án 1 | Báo rõ phần nào đã lưu, giữ câu hỏi đã nhập, lưu lại không tạo quiz thứ hai; câu mới chưa chọn đáp án |
+| SUP-17 | `demo123`, `loginAs` nằm trong bundle | 0 kết quả |
+| SUP-18 | Nút đóng dùng ký tự `×`; lỗi nhận diện qua chuỗi tiếng Việt | `AssetImage`; dựa vào `fieldErrors` |
+| SUP-19 | Rời màn chấm điểm mất điểm đang nhập | Hỏi lại khi đổi tab, dùng sidebar hoặc nút quay lại; không hỏi khi chưa nhập gì |
+| SUP-20 | Đổi lớp nhanh: `/classes/2` hiện lớp 1 | Giữ đúng lớp 2 |
+| SUP-21 | Mật khẩu trên 72 byte UTF-8 được nhận | Bị từ chối ở đăng ký và đổi mật khẩu |
+| SUP-23 | JWT hợp lệ khi DB hỏng nhận `401`, frontend xóa phiên | `503 SERVICE_UNAVAILABLE`; token giả hoặc hỏng vẫn `401`; phiên và bản nháp quiz còn nguyên |
+
+Mã chết: đã xóa `AssignmentGradingView.jsx`, `PendingFeaturePage.jsx`, `legacyOverviewService.js`, `legacyStreamService.js` và 57 khóa `STRINGS` không còn nơi dùng.
+
+### Phép kiểm
+
+- **Kết quả cuối, backend `mvn -B -o clean verify` trên repo: 415/415**, 0 fail/error/skip, `HHH90003004` = 0 (12 test mới).
+- Lượt trước khi đổi kỳ vọng: 411/415, 4 fail, `HHH90003004` = 0.
+- Lượt chạy thử trên bản sao tạm trước khi xin duyệt, chỉ đổi 9 kỳ vọng `500` thành `503` trong hai file test: **415/415**, `HHH90003004` = 0.
+- Frontend `npm run test:all`: **178/178** (13 test mới); `npm run build` đạt; bundle có 0 `demo123`, `loginAs`, `mockDb`.
+- SUP-23 kiểm trên JAR bằng cách dừng thật container DB thử. SUP-20 so sánh với bản build của `f6e72e6`.
+- Kiểm trình duyệt phát hiện hai lỗi do chính phần sửa SUP-10 và SUP-16, đã sửa: phiên hết hạn làm trang `/register` nhảy sang `/login`; thông báo lưu một phần nói "still below" trong khi câu hỏi nằm phía trên. Ảnh SUP-16 chụp trước khi đổi câu chữ này; câu hiện tại là "Your questions are still in this form."
+- Lần đầu kiểm SUP-23 trên trình duyệt không hợp lệ vì proxy giả lập còn một rule `401`. Đã gỡ rule và chạy lại; kết quả trên là của lần chạy lại.
+
+### Quyết định về 4 test cũ
+
+4 test cũ giả lập lỗi DB bằng `DataAccessResourceFailureException` và mong `500`. SUP-23 yêu cầu đúng loại lỗi này trả `503`, nên không thể giữ cả hai.
+
+- `NotificationReliabilityAndConcurrencyIntegrationTest`: 3 test.
+- `TeacherNotificationIntegrationTest`: 1 test.
+
+Người dùng duyệt phương án A ngày 2026-12-29: đổi đúng 9 kỳ vọng status từ `500` sang `503` (7 trong file đầu, 2 trong file sau). Các assertion về rollback DB, 0 thông báo giả và xóa file vật lý giữ nguyên. Diff của hai file chỉ có 9 dòng này.
+
+### Giới hạn
+
+- Upload trên 100 MB vẫn bị ngắt kết nối thay vì nhận `413`.
+- Cảnh báo SUP-19 không chặn được nút Back của trình duyệt.
+- Mọi `DataAccessException` chưa có handler riêng nay trả `503`, gồm cả lỗi khóa hoặc deadlock.
+- Chưa kiểm bằng tay trên Firefox và Edge.
+- Đợt 3 chưa chạy, nên `docs/api.md` chưa có `alreadyJoined`, `503`, `STORAGE_ERROR`, và `docs/ui-index.md` chưa bỏ các file đã xóa.
+
+### Chờ người dùng quyết định, chưa xóa
+
+- `frontend/docs/patches/`: `Spec.md`, `ui-mockup-patch`, `ui-spec-pack`, `ui-testimonials-patch`.
+- Nhánh local: `codex/stab08-global`, `feat/remaining`, `feature/quiz`.
+- Nhánh trên `origin`: `SE-ver2`, `codex/stab08-global`, `codex/stab09-complete`, `feat/remaining`, `feat/stab07-complete`, `feat/stabilization-navigation`, `feature/AU-backend`, `feature/UI-prototype_01`, `feature/assignments`, `feature/class-management`, `feature/docs`, `feature/quiz`.
+
+### Bằng chứng
+
+- [Backend verify cuối](test-logs/sup-remediation/dot-2/backend-verify-final.txt), [lượt có 4 fail](test-logs/sup-remediation/dot-2/backend-verify-repo-4-failures.txt), [bản chạy thử 503](test-logs/sup-remediation/dot-2/backend-verify-trial-503.txt), [test backend trước và sau](test-logs/sup-remediation/dot-2/backend-red-green.txt)
+- [Frontend test, build và bundle](test-logs/sup-remediation/dot-2/frontend-test-build-bundle.txt), [phép thử trên JAR](test-logs/sup-remediation/dot-2/live-jar.txt)
+- SUP-20: [trước](test-logs/sup-remediation/dot-2/before-SUP-20-wrong-class-1366.jpg), [sau](test-logs/sup-remediation/dot-2/after-SUP-20-right-class-1366.jpg)
+- [SUP-09](test-logs/sup-remediation/dot-2/after-SUP-09-already-joined-1366.jpg), [SUP-16](test-logs/sup-remediation/dot-2/after-SUP-16-partial-save-1366.jpg), [SUP-18](test-logs/sup-remediation/dot-2/after-SUP-18-preview-close-1366.jpg), [SUP-19](test-logs/sup-remediation/dot-2/after-SUP-19-discard-dialog-1366.jpg), [SUP-21](test-logs/sup-remediation/dot-2/after-SUP-21-register-72-bytes-1366.jpg), [SUP-23](test-logs/sup-remediation/dot-2/after-SUP-23-db-down-1366.jpg)
+
+### Dọn dẹp
+
+- Đã xóa container `learnclass-sup-pg` cùng các DB thử, dừng backend, proxy và hai preview của phép thử, xóa file tạm. `learnclass-postgres`, `postgres-spring-boot` và `backend/uploads/` (146 mục) giữ nguyên.
+- Lượt verify cuối dùng một container `learnclass-sup-pg` mới, cũng đã xóa cùng file tạm.
+- **Next action:** Dừng chờ người dùng commit Đợt 2. Chưa mở Đợt 3.

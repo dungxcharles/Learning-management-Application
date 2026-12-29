@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { assignmentService } from '../../services/assignmentService.js'
 import { STRINGS } from '../../constants/strings.js'
+import ConfirmModal from '../ConfirmModal.jsx'
 import Loading from '../Loading.jsx'
 import PageHeader from '../PageHeader.jsx'
 import StatusBadge from '../StatusBadge.jsx'
@@ -8,9 +9,11 @@ import AssetImage from '../AssetImage.jsx'
 import FieldError from '../FieldError.jsx'
 import { getFileSlot } from '../FileChip.jsx'
 import { useToast } from '../../context/ToastContext.jsx'
+import { useUnsavedChangesGuard } from '../../hooks/useUnsavedChangesGuard.js'
 import {
   clearRowState,
   getGradingLockReason,
+  hasUnsavedGrading,
   resolveSubmissionFileVersion,
   updateGradingFormField,
 } from '../../services/assignmentGrading.js'
@@ -41,6 +44,7 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
   const requestSequence = useRef(0)
   const inFlightRequests = useRef(0)
   const { showToast } = useToast()
+  const leaveGuard = useUnsavedChangesGuard(hasUnsavedGrading(forms, rows))
 
   const load = useCallback(async (force = false) => {
     // A slow poll must finish before another poll can supersede its response.
@@ -117,7 +121,7 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
   if (loading) return <Loading label={STRINGS.common.loading} />
   return <div>
     <PageHeader title={assignment ? `${STRINGS.assignments.submissionsTitle}: ${assignment.title}` : STRINGS.assignments.submissionsTitle}
-      onBack={onBack} subtitle={assignment && `${STRINGS.assignments.deadlineDisplay}: ${gmt7(assignment.deadline)}`} />
+      onBack={() => leaveGuard.requestLeave(onBack)} subtitle={assignment && `${STRINGS.assignments.deadlineDisplay}: ${gmt7(assignment.deadline)}`} />
     {error && <p role="alert">{error}</p>}
     {!error && rows.length === 0 && <p>{STRINGS.assignments.submissionsEmpty}</p>}
     {rows.length > 0 && <div className="table-card" style={{ overflowX: 'auto' }}>
@@ -161,5 +165,15 @@ export default function AssignmentSubmissionsView({ assignmentId, onBack }) {
         </tr>)}</tbody>
       </table>
     </div>}
+    <ConfirmModal
+      open={leaveGuard.asking}
+      title={STRINGS.assignments.gradingDiscardTitle}
+      message={STRINGS.assignments.gradingDiscardMsg}
+      confirmLabel={STRINGS.assignments.gradingDiscardConfirm}
+      cancelLabel={STRINGS.assignments.gradingDiscardCancel}
+      danger
+      onConfirm={() => { setForms({}); leaveGuard.discard() }}
+      onCancel={leaveGuard.stay}
+    />
   </div>
 }

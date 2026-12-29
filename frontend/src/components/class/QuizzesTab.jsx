@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import QuizLinkedView from './QuizLinkedView.jsx'
 import { quizService } from '../../services/quizService.js'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
+import { createBlankQuestion, saveQuizWithQuestions } from './quizSave.js'
 import { toQuizDeadlineInput, resolveQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
 import {
   QUIZ_TIME_LIMIT_PRESETS,
@@ -60,12 +61,17 @@ export default function QuizzesTab({ classId, isTeacher }) {
   if (!editLoadGuardRef.current) {
     editLoadGuardRef.current = createRequestGuard()
   }
+  const listGuardRef = useRef(null)
+  if (!listGuardRef.current) {
+    listGuardRef.current = createRequestGuard()
+  }
 
   useEffect(() => {
     mountedRef.current = true
     return () => {
       mountedRef.current = false
       editLoadGuardRef.current.invalidate()
+      listGuardRef.current.invalidate()
     }
   }, [])
 
@@ -76,17 +82,20 @@ export default function QuizzesTab({ classId, isTeacher }) {
   }
 
   const loadQuizzes = async () => {
+    const requestId = listGuardRef.current.next()
     try {
       setLoading(true)
       const data = await quizService.getQuizzes(classId)
+      if (!listGuardRef.current.isCurrent(requestId)) return
       setQuizzes(data)
     } catch (err) {
+      if (!listGuardRef.current.isCurrent(requestId)) return
       showToast({
         type: 'error',
         message: err.status === 403 ? STRINGS.quizzes.errors.forbidden : STRINGS.quizzes.errors.loadFailed,
       })
     } finally {
-      setLoading(false)
+      if (listGuardRef.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
@@ -155,12 +164,7 @@ export default function QuizzesTab({ classId, isTeacher }) {
   const addQuestion = () => {
     setQuestions([
       ...questions,
-      {
-        id: `q-${Date.now()}-${questions.length + 1}`,
-        text: '',
-        options: ['', '', '', ''],
-        correctIndex: 0,
-      },
+      createBlankQuestion(`q-${Date.now()}-${questions.length + 1}`),
     ])
   }
 
@@ -326,6 +330,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
     }
 
     setEditorSubmitting(true)
+    const requestId = editLoadGuardRef.current.next()
+    const editorStillOpen = () => mountedRef.current && editLoadGuardRef.current.isCurrent(requestId)
     try {
       const payload = {
         title: trimmedTitle,
@@ -337,35 +343,39 @@ export default function QuizzesTab({ classId, isTeacher }) {
         questions,
       }
 
-      let savedQuizId
-      if (editingQuiz) {
-        const updated = await quizService.updateQuiz(editingQuiz.id, payload)
-        setEditingQuiz(updated)
-        if (!editingQuiz.isLocked) await quizService.saveQuestions(editingQuiz.id, questions)
-        savedQuizId = editingQuiz.id
-        if (!publishImmediate) {
-          showToast({ type: 'success', message: STRINGS.quizzes.updateSuccess })
-        }
-      } else {
-        const created = await quizService.createQuiz(classId, payload)
-        setEditingQuiz(created)
-        savedQuizId = created.id
-        if (questions.length > 0) {
-          await quizService.saveQuestions(created.id, questions)
-        }
-        if (!publishImmediate) {
-          showToast({ type: 'success', message: STRINGS.quizzes.createSuccess })
-        }
+      const { quiz, questionsError } = await saveQuizWithQuestions({
+        editingQuiz, classId, payload, questions, service: quizService,
+      })
+      if (editorStillOpen()) setEditingQuiz(quiz)
+      if (questionsError) {
+        const reason = mapSaveError(questionsError)
+        const message = reason === STRINGS.quizzes.errors.saveFailed
+          ? STRINGS.quizzes.errors.questionsNotSaved
+          : `${STRINGS.quizzes.errors.questionsNotSaved} ${reason}`
+        if (editorStillOpen()) setEditorError(message)
+        else showToast({ type: 'error', message })
+        loadQuizzes()
+        return
       }
 
-      if (publishImmediate && savedQuizId) {
-        await quizService.publishQuiz(savedQuizId)
+      if (publishImmediate) {
+        await quizService.publishQuiz(quiz.id)
         showToast({ type: 'success', message: STRINGS.quizzes.publishSuccess })
+      } else {
+        showToast({
+          type: 'success',
+          message: editingQuiz ? STRINGS.quizzes.updateSuccess : STRINGS.quizzes.createSuccess,
+        })
       }
 
-      closeEditor()
+      if (editorStillOpen()) closeEditor()
       loadQuizzes()
     } catch (err) {
+      if (!editorStillOpen()) {
+        showToast({ type: 'error', message: mapSaveError(err) })
+        loadQuizzes()
+        return
+      }
       if (err?.code === 'QUIZ_ALREADY_PUBLISHED') {
         showToast({ type: 'info', message: STRINGS.quizzes.errors.alreadyPublished })
         closeEditor()

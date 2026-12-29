@@ -1,0 +1,37 @@
+# New/changed backend tests BEFORE the fixes
+# The joinCodeTakenAtInsertTime error in this first run came from the test harness itself; the valid red run is the SUP-14 block below.
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.402 s -- in com.learnclass.classes.ClassJoinIntegrationTest
+[ERROR] Tests run: 4, Failures: 2, Errors: 1, Skipped: 0, Time elapsed: 2.102 s <<< FAILURE! -- in com.learnclass.classes.ClassConcurrencyIntegrationTest
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.926 s <<< FAILURE! -- in com.learnclass.user.ChangePasswordIntegrationTest
+[ERROR] Tests run: 13, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.202 s <<< FAILURE! -- in com.learnclass.user.AuthServiceTest
+[ERROR] Tests run: 4, Failures: 3, Errors: 0, Skipped: 0, Time elapsed: 1.728 s <<< FAILURE! -- in com.learnclass.common.DatabaseUnavailableIntegrationTest
+[ERROR] Tests run: 9, Failures: 1, Errors: 1, Skipped: 0, Time elapsed: 2.475 s <<< FAILURE! -- in com.learnclass.common.ClientErrorIntegrationTest
+[ERROR]   ClassConcurrencyIntegrationTest.hideWaitsForConcurrentLeave_andLeavesNoHiddenRow:101->lambda$hideWaitsForConcurrentLeave_andLeavesNoHiddenRow$2:112 hide phải chờ khóa của lớp ==> Expected java.util.concurrent.TimeoutException to be thrown, but nothing was thrown.
+[ERROR]   ClassConcurrencyIntegrationTest.newMembership_clearsStaleHiddenRow:78 expected: <0> but was: <1>
+[ERROR]   ClientErrorIntegrationTest.storageWriteFailure_500StorageErrorWithCauseLogged:148->assertApiError:215 expected: <STORAGE_ERROR> but was: <VALIDATION_ERROR>
+[ERROR]   DatabaseUnavailableIntegrationTest.login_databaseDown_503:100->assertApiError:125 {"timestamp":"2026-12-29T09:44:53.917117523Z","status":500,"errorCode":"INTERNAL_ERROR","message":"Lỗi hệ thống","fieldErrors":null} ==> expected: <503> but was: <500>
+[ERROR]   DatabaseUnavailableIntegrationTest.serviceEndpoint_databaseFailsAfterAuthentication_503:108->assertApiError:125 {"timestamp":"2026-12-29T09:44:54.205184632Z","status":500,"errorCode":"INTERNAL_ERROR","message":"Lỗi hệ thống","fieldErrors":null} ==> expected: <503> but was: <500>
+[ERROR]   DatabaseUnavailableIntegrationTest.validJwt_databaseDown_503_andSessionWorksAgainAfterRecovery:78->assertApiError:125 {"timestamp":"2026-12-29T09:44:53.466143345Z","status":401,"errorCode":"UNAUTHORIZED","message":"Phiên không hợp lệ hoặc đã hết hạn","fieldErrors":null} ==> expected: <503> but was: <401>
+[ERROR]   AuthServiceTest.passwordOver72Utf8Bytes_rejected_exactly72BytesAccepted:75 Expected com.learnclass.common.BusinessException to be thrown, but nothing was thrown.
+[ERROR]   ChangePasswordIntegrationTest.newPasswordOver72Utf8Bytes_400_andNothingChanges:104 expected: <400> but was: <200>
+[ERROR]   ClassConcurrencyIntegrationTest.joinCodeTakenAtInsertTime_retriesInNewTransaction:130->createClass:145->lambda$joinCodeTakenAtInsertTime_retriesInNewTransaction$4:127->saveWithTakenCodeFirst:139 ClassCast class com.learnclass.classes.Clazz cannot be cast to class java.lang.Class (com.learnclass.classes.Clazz is in unna
+[ERROR]   ClientErrorIntegrationTest.uploadFarOver12Mb_returns413InsteadOfConnectionReset:136->post:193 » IO chunked transfer encoding, state: READING_LENGTH
+[ERROR] Tests run: 45, Failures: 8, Errors: 2, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  21.031 s
+HHH90003004: 0
+
+# SUP-14 with the outer @Transactional put back
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 4.394 s <<< FAILURE! -- in com.learnclass.classes.ClassConcurrencyIntegrationTest
+[ERROR]   ClassConcurrencyIntegrationTest.joinCodeTakenAtInsertTime_retriesInNewTransaction:142->createClass:154->lambda$joinCodeTakenAtInsertTime_retriesInNewTransaction$4:133 » AssertionFailure null id in com.learnclass.classes.Clazz entry (don't flush the Session after an exception occurs)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] BUILD FAILURE
+[INFO] Total time:  9.297 s
+HHH90003004: 0
+
+# SUP-13/14 with the fix
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.282 s -- in com.learnclass.classes.ClassConcurrencyIntegrationTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  10.092 s
+HHH90003004: 0

@@ -45,6 +45,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   const [assignments, setAssignments] = useState([])
   const [loading, setLoading] = useState(true)
   const editorRequests = useRef(createRequestGuard())
+  const listRequests = useRef(createRequestGuard())
   const savePublishCoordinator = useRef(createSaveAndPublishCoordinator())
 
   // Sub-views: 'list' | 'editor' | 'student-detail' | 'grading'
@@ -124,20 +125,26 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }, [classId, linkedAssignmentId, isTeacher, linkedRetry])
 
   const loadAssignments = async () => {
+    const requestId = listRequests.current.next()
     try {
       setLoading(true)
       const data = await assignmentService.listAssignments(classId)
+      if (!listRequests.current.isCurrent(requestId)) return
       setAssignments(data)
     } catch (err) {
+      if (!listRequests.current.isCurrent(requestId)) return
       showToast({ type: 'error', message: STRINGS.assignments.loadFailed })
     } finally {
-      setLoading(false)
+      if (listRequests.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
     loadAssignments()
-    return () => editorRequests.current.invalidate()
+    return () => {
+      editorRequests.current.invalidate()
+      listRequests.current.invalidate()
+    }
   }, [classId])
 
   // Refresh from server time rather than relying on the device clock, including
@@ -380,14 +387,19 @@ export default function AssignmentsTab({ classId, isTeacher }) {
   }
 
   const handleOpenStudent = async (as) => {
+    const requestId = editorRequests.current.next()
     try {
-      setSelectedAs(await assignmentService.readAssignment(as.id))
+      const assignment = await assignmentService.readAssignment(as.id)
+      if (!editorRequests.current.isCurrent(requestId)) return
+      setSelectedAs(assignment)
       setSubmissionFile(null)
       setSubmitError('')
       setShowReplaceConfirm(false)
       setView('student-detail')
     } catch {
-      showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      if (editorRequests.current.isCurrent(requestId)) {
+        showToast({ type: 'error', message: STRINGS.assignments.openFailed })
+      }
     }
   }
 
@@ -433,9 +445,10 @@ export default function AssignmentsTab({ classId, isTeacher }) {
       return
     }
     setSubmitLoading(true)
+    const assignmentId = selectedAs.id
     try {
-      const submitted = await assignmentService.submitAssignmentFile(selectedAs.id, submissionFile)
-      setSelectedAs((current) => ({ ...current, studentStatus: 'SUBMITTED', studentSubmission: {
+      const submitted = await assignmentService.submitAssignmentFile(assignmentId, submissionFile)
+      setSelectedAs((current) => (current?.id !== assignmentId ? current : { ...current, studentStatus: 'SUBMITTED', studentSubmission: {
         id: submitted.id, filename: submitted.originalFileName, submittedAt: submitted.submittedAt,
         grade: submitted.score, feedback: submitted.feedback,
       } }))

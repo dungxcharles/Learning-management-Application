@@ -45,3 +45,14 @@ export function clearRowState(map, rowId) {
   delete next[rowId]
   return next
 }
+
+/** True when a score or feedback box differs from what is saved for that row (SUP-19). */
+export function hasUnsavedGrading(forms, rows) {
+  return rows.some((row) => {
+    const form = forms[row.id]
+    if (!form) return false
+    const score = form.score.trim()
+    const scoreChanged = row.score == null || score === '' ? score !== '' || row.score != null : Number(score) !== Number(row.score)
+    return scoreChanged || form.feedback !== (row.feedback ?? '')
+  })
+}

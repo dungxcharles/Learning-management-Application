@@ -25,14 +25,14 @@ function adaptQuiz(quiz) {
 
 function adaptQuestion(q) {
   const opts = Array.isArray(q.options) ? q.options : []
-  const correctIndex = Math.max(0, opts.findIndex((o) => Boolean(o.isCorrect)))
+  const correctIndex = opts.findIndex((o) => Boolean(o.isCorrect))
   return {
     id: q.id,
     orderIndex: q.orderIndex,
     text: q.content ?? '',
     options: [0, 1, 2, 3].map((i) => opts[i]?.content ?? ''),
     optionIds: opts.map((o) => o.id),
-    correctIndex,
+    correctIndex: correctIndex < 0 ? null : correctIndex,
   }
 }
 

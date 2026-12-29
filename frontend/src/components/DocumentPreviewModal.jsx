@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { STRINGS } from '../constants/strings.js'
 import { formatDateTimeGmt7 } from '../utils/dateTime.js'
 import { documentService } from '../services/documentService.js'
+import AssetImage from './AssetImage.jsx'
 import Loading from './Loading.jsx'
 import {
   DOCUMENT_PREVIEW_KINDS,
@@ -131,7 +132,7 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
             onClick={onClose}
             aria-label="Close preview"
           >
-            ×
+            <AssetImage slot="ui-close" alt="" width={16} height={16} />
           </button>
         </div>
 

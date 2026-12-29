@@ -90,6 +90,7 @@ export function applyClassVisibilityChange(classes, classId, hidden) {
  * Determine the UX outcome after POST /classes/join succeeds (idempotent 200 OK).
  * - New enrollment (including rejoin after leave/remove): stay on /classes and refresh Active list.
  * - Already enrolled (active or hidden): preserve hidden state and navigate straight to class stream.
+ * The server's `alreadyJoined` decides; the loaded list may be stale and is only the fallback (SUP-09).
  */
 export function resolveJoinClassOutcome(existingClasses, joinedClass) {
   const joinedId = joinedClass?.id
@@ -101,12 +102,15 @@ export function resolveJoinClassOutcome(existingClasses, joinedClass) {
   const existing = list.find(
     (item) => item && item.id !== undefined && item.id !== null && String(item.id) === targetId,
   )
-  if (!existing) {
+  const alreadyJoined = typeof joinedClass.alreadyJoined === 'boolean'
+    ? joinedClass.alreadyJoined
+    : Boolean(existing)
+  if (!alreadyJoined) {
     return { alreadyJoined: false, wasHidden: false, navigateTo: null }
   }
   return {
     alreadyJoined: true,
-    wasHidden: Boolean(existing.hidden),
+    wasHidden: Boolean(existing?.hidden),
     navigateTo: `/classes/${encodeURIComponent(targetId)}/stream`,
   }
 }

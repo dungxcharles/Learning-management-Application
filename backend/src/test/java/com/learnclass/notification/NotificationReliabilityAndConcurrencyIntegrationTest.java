@@ -348,7 +348,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         MultiValueMap<String, Object> upload1 = new LinkedMultiValueMap<>();
         upload1.add("title", "Rollback Doc EventFail");
         upload1.add("file", filePart("rb1.txt", "rollback payload 1".getBytes(StandardCharsets.UTF_8)));
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 multipartReq(HttpMethod.POST, "/classes/" + classId + "/documents", teacherToken, upload1).getStatusCode());
 
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM document WHERE class_id = ?", Integer.class, classId));
@@ -367,7 +367,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         MultiValueMap<String, Object> upload2 = new LinkedMultiValueMap<>();
         upload2.add("title", "Rollback Doc PostWriteFail");
         upload2.add("file", filePart("rb2.txt", "rollback payload 2".getBytes(StandardCharsets.UTF_8)));
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 multipartReq(HttpMethod.POST, "/classes/" + classId + "/documents", teacherToken, upload2).getStatusCode());
 
         assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM document WHERE class_id = ?", Integer.class, classId));
@@ -388,7 +388,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         // 2a. Event insert fault on Quiz Publish -> DRAFT, published_at NULL, 0 events
         doThrow(new DataAccessResourceFailureException("STAB-10.03 quiz event fault"))
                 .when(eventStore).insertEventIfAbsent(any());
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 jsonReq(HttpMethod.POST, "/quizzes/" + quizId + "/publish", teacherToken, null).getStatusCode());
         assertEquals("DRAFT", jdbc.queryForObject("SELECT status FROM quiz WHERE id = ?", String.class, quizId));
         assertNull(dbInstant("SELECT published_at FROM quiz WHERE id = ?", quizId));
@@ -401,12 +401,12 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
             throw new DataAccessResourceFailureException("STAB-10.03 late pre-commit publish fault");
         }).when(eventStore).insertRecipientsIfAbsent(any(), any(), any());
 
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 jsonReq(HttpMethod.POST, "/quizzes/" + quizId + "/publish", teacherToken, null).getStatusCode());
         assertEquals("DRAFT", jdbc.queryForObject("SELECT status FROM quiz WHERE id = ?", String.class, quizId));
         assertNull(dbInstant("SELECT published_at FROM quiz WHERE id = ?", quizId));
 
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE,
                 jsonReq(HttpMethod.POST, "/assignments/" + asgId + "/publish", teacherToken, null).getStatusCode());
         assertEquals("DRAFT", jdbc.queryForObject("SELECT status FROM assignment WHERE id = ?", String.class, asgId));
         assertNull(dbInstant("SELECT published_at FROM assignment WHERE id = ?", asgId));
@@ -454,7 +454,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
             throw new DataAccessResourceFailureException("STAB-10.03 grading rollback fault");
         }).when(eventStore).insertRecipientsIfAbsent(any(), any(), any());
 
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, jsonReq(HttpMethod.PUT, "/submissions/" + subId + "/grade", teacherToken,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, jsonReq(HttpMethod.PUT, "/submissions/" + subId + "/grade", teacherToken,
                 Map.of("fileVersion", fileVersion, "score", 8, "feedback", "Should roll back")).getStatusCode());
 
         Submission afterFail1 = submissions.findById(subId).orElseThrow();
@@ -476,7 +476,7 @@ class NotificationReliabilityAndConcurrencyIntegrationTest {
         doThrow(new DataAccessResourceFailureException("STAB-10.03 grade update fault"))
                 .when(eventStore).insertEventIfAbsent(any());
 
-        assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, jsonReq(HttpMethod.PUT, "/submissions/" + subId + "/grade", teacherToken,
+        assertEquals(HttpStatus.SERVICE_UNAVAILABLE, jsonReq(HttpMethod.PUT, "/submissions/" + subId + "/grade", teacherToken,
                 Map.of("fileVersion", fileVersion, "score", 5, "feedback", "Should revert")).getStatusCode());
 
         Submission afterFail2 = submissions.findById(subId).orElseThrow();

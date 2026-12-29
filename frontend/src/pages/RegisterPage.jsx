@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { authService } from '../services/authService.js'
+import { getNewPasswordProblem } from '../services/passwordRules.js'
 import AssetImage from '../components/AssetImage.jsx'
 import AuthSplitLayout from '../components/AuthSplitLayout.jsx'
 import FieldError from '../components/FieldError.jsx'
@@ -9,19 +10,19 @@ import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 
-function mapRegisterFieldError(field, rawMessage) {
-  if (!rawMessage) return undefined
-  if (field === 'username') {
-    const normalized = String(rawMessage).toLowerCase()
-    if (rawMessage === 'Tên đăng nhập đã tồn tại' || normalized.includes('tồn tại') || normalized.includes('taken')) {
-      return STRINGS.auth.errors.usernameTaken
-    }
-    return STRINGS.auth.errors.usernameInvalid
+const USERNAME_PATTERN = /^[A-Za-z0-9_]{4,30}$/
+
+// Uses only which fields the server rejected, never its message text (SUP-18). A username that already passes the
+// format rule can only be rejected because it is taken.
+function mapRegisterFieldErrors(fieldErrors, username) {
+  const messages = STRINGS.auth.errors
+  return {
+    username: fieldErrors.username
+      && (USERNAME_PATTERN.test(username) ? messages.usernameTaken : messages.usernameInvalid),
+    displayName: fieldErrors.displayName && messages.displayNameInvalid,
+    password: fieldErrors.password && messages.passwordInvalid,
+    confirmPassword: fieldErrors.confirmPassword && messages.passwordMismatch,
   }
-  if (field === 'displayName') return STRINGS.auth.errors.displayNameInvalid
-  if (field === 'password') return STRINGS.auth.errors.passwordInvalid
-  if (field === 'confirmPassword') return STRINGS.auth.errors.passwordMismatch
-  return undefined
 }
 
 /**
@@ -49,14 +50,15 @@ export default function RegisterPage() {
   // Client pre-validation matching Spec §5.1 (server validates authoritatively as well).
   const validate = () => {
     const errs = {}
-    if (!/^[A-Za-z0-9_]{4,30}$/.test(username.trim())) {
+    if (!USERNAME_PATTERN.test(username.trim())) {
       errs.username = STRINGS.auth.errors.usernameInvalid
     }
     if (!displayName.trim() || displayName.trim().length < 2 || displayName.trim().length > 100) {
       errs.displayName = STRINGS.auth.errors.displayNameInvalid
     }
-    if (!password || password.length < 6 || password.length > 72 || password !== password.trim()) {
-      errs.password = STRINGS.auth.errors.passwordInvalid
+    const passwordProblem = getNewPasswordProblem(password)
+    if (passwordProblem) {
+      errs.password = STRINGS.auth.errors[passwordProblem]
     }
     if (password !== confirmPassword) {
       errs.confirmPassword = STRINGS.auth.errors.passwordMismatch
@@ -84,12 +86,7 @@ export default function RegisterPage() {
       navigate('/login')
     } catch (err) {
       if (err.status === 400 && err.fieldErrors) {
-        setErrors({
-          username: mapRegisterFieldError('username', err.fieldErrors.username),
-          displayName: mapRegisterFieldError('displayName', err.fieldErrors.displayName),
-          password: mapRegisterFieldError('password', err.fieldErrors.password),
-          confirmPassword: mapRegisterFieldError('confirmPassword', err.fieldErrors.confirmPassword),
-        })
+        setErrors(mapRegisterFieldErrors(err.fieldErrors, username.trim()))
       } else {
         setGeneralError(STRINGS.auth.errors.registerFailed)
       }

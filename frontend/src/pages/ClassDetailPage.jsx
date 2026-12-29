@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useParams, useNavigate, useLocation, Routes, Route, Navigate } from 'react-router-dom'
 import '../styles/classNames.css'
 import { classService } from '../services/classService.js'
@@ -18,6 +18,7 @@ import QuizzesTab from '../components/class/QuizzesTab.jsx'
 import AssignmentsTab from '../components/class/AssignmentsTab.jsx'
 import MembersTab from '../components/class/MembersTab.jsx'
 import ProgressTab from '../components/class/ProgressTab.jsx'
+import { createRequestGuard } from '../components/class/quizResultAdapter.js'
 import { STRINGS } from '../constants/strings.js'
 import { useToast } from '../context/ToastContext.jsx'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
@@ -51,15 +52,20 @@ export default function ClassDetailPage() {
 
   useDocumentTitle(cls?.name || 'Class Details')
 
+  const loadGuard = useRef(createRequestGuard())
+
   const loadClass = async () => {
+    const requestId = loadGuard.current.next()
     try {
       setLoading(true)
       setLoadError('')
       const data = await classService.getClassById(id)
+      if (!loadGuard.current.isCurrent(requestId)) return
       setCls(data)
       setEditName(data.name)
       setEditDesc(data.description || '')
     } catch (err) {
+      if (!loadGuard.current.isCurrent(requestId)) return
       if (err.status === 403) {
         navigate('/403', { replace: true })
       } else if (err.status === 404) {
@@ -69,12 +75,13 @@ export default function ClassDetailPage() {
         setLoadError(mapClassActionError(err, CLASS_ERROR_ACTIONS.LOAD_CLASS))
       }
     } finally {
-      setLoading(false)
+      if (loadGuard.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
     loadClass()
+    return () => loadGuard.current.invalidate()
   }, [id])
 
   const handleCopyCode = () => {
@@ -93,7 +100,7 @@ export default function ClassDetailPage() {
         name: editName,
         description: editDesc,
       })
-      setCls(updated)
+      setCls((current) => (current?.id === updated.id ? updated : current))
       setShowEditModal(false)
       showToast({ type: 'success', message: 'Class updated successfully.' })
     } catch (err) {

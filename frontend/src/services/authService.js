@@ -9,9 +9,6 @@ const AUTH_STORAGE_KEY = 'learnclass_auth_user'
 const JWT_KEY = 'jwt'
 const userListeners = new Set()
 
-// Demo accounts có thật trong DB (dùng cho trang /demo-states)
-const DEMO_PASSWORD = 'demo123'
-
 function cacheUser(user) {
   if (user) localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user))
   userListeners.forEach((listener) => listener(user))
@@ -75,19 +72,30 @@ export const authService = {
     }
   },
 
-  // AU-03.01 — GET /users/me: khôi phục phiên khi F5 (có jwt mà chưa có cache user).
+  // AU-03.01 — GET /users/me: khôi phục hoặc kiểm lại phiên khi F5.
   // 401 thì interceptor của axios.js tự dọn token + về /login (AU-03.02).
   async fetchMe() {
+    const token = localStorage.getItem(JWT_KEY)
+    const cachedBefore = localStorage.getItem(AUTH_STORAGE_KEY)
     const res = await api.get('/users/me')
-    cacheUser(res.data)
+    // Bỏ qua phản hồi cũ nếu trong lúc chờ đã đổi phiên hoặc hồ sơ đã được cập nhật
+    const unchanged = localStorage.getItem(JWT_KEY) === token
+      && localStorage.getItem(AUTH_STORAGE_KEY) === cachedBefore
+    if (unchanged && JSON.stringify(res.data) !== cachedBefore) cacheUser(res.data)
     return res.data
   },
 
-  // Gọi một lần khi app khởi động (App.jsx): nếu có jwt thì khôi phục user từ /users/me.
+  // Gọi một lần khi app khởi động (App.jsx). Có cache thì dùng ngay để không nhấp nháy và kiểm lại phiên ở nền:
+  // 401 do interceptor xử lý, lỗi khác giữ nguyên phiên (SUP-10). Chưa có cache thì phải chờ /users/me.
   async initSession() {
     if (!localStorage.getItem(JWT_KEY)) return null
     const cached = this.getCurrentUser()
-    if (cached) return cached
+    if (cached) {
+      this.fetchMe().catch(() => {
+        if (!localStorage.getItem(JWT_KEY)) cacheUser(null)
+      })
+      return cached
+    }
     try {
       return await this.fetchMe()
     } catch {
@@ -130,10 +138,5 @@ export const authService = {
   // Never stores parallel JWTs or retains previous account cache.
   async switchAccount() {
     return this.logout()
-  },
-
-  // Chỉ còn cho trang /demo-states: đăng nhập tài khoản demo thật (demo_teacher/demo_student).
-  async loginAs(username) {
-    return this.login(username, DEMO_PASSWORD)
   },
 }

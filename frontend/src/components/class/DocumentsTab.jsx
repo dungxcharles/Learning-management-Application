@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import DocumentLinkedView from './DocumentLinkedView.jsx'
 import { documentService } from '../../services/documentService.js'
@@ -17,6 +17,7 @@ import {
 } from '../documentPreviewAndBatch.js'
 import { STRINGS } from '../../constants/strings.js'
 import { useToast } from '../../context/ToastContext.jsx'
+import { createRequestGuard } from './quizResultAdapter.js'
 
 function formatFileSize(bytes) {
   if (!bytes) return '0 B'
@@ -54,20 +55,26 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const [deleteTarget, setDeleteTarget] = useState(null)
   const [deleteLoading, setDeleteLoading] = useState(false)
 
+  const listGuard = useRef(createRequestGuard())
+
   const loadDocs = async () => {
+    const requestId = listGuard.current.next()
     try {
       setLoading(true)
       const data = await documentService.getDocuments(classId)
+      if (!listGuard.current.isCurrent(requestId)) return
       setDocuments(data || [])
     } catch (err) {
+      if (!listGuard.current.isCurrent(requestId)) return
       showToast({ type: 'error', message: STRINGS.documents.errors.loadFailed })
     } finally {
-      setLoading(false)
+      if (listGuard.current.isCurrent(requestId)) setLoading(false)
     }
   }
 
   useEffect(() => {
     if (documentId === null) loadDocs()
+    return () => listGuard.current.invalidate()
   }, [classId, documentId])
 
   const openUploadModal = () => {

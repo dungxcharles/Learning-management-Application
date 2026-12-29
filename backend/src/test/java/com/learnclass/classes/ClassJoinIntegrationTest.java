@@ -114,6 +114,8 @@ class ClassJoinIntegrationTest {
         assertEquals(code, body.get("joinCode"));
         assertEquals("Lop Co Ma", body.get("name"));
         assertNotNull(body.get("joinedAt"), "joinedAt phải có (giờ server)");
+        assertNotNull(body.get("teacherId"));
+        assertEquals(false, body.get("alreadyJoined"));
 
         assertEquals(1, memberRepository.count());
         ClassMember m = memberRepository.findAll().get(0);
@@ -134,6 +136,8 @@ class ClassJoinIntegrationTest {
 
         assertEquals(200, r1.getStatusCode().value());
         assertEquals(200, r2.getStatusCode().value(), "join lặp phải trả 200 idempotent");
+        assertEquals(false, r1.getBody().get("alreadyJoined"));
+        assertEquals(true, r2.getBody().get("alreadyJoined"));
         assertEquals(1, memberRepository.count(), "không được tạo bản ghi trùng");
         // joinedAt trả về ở lần 2 phải đúng bằng bản ghi gốc trong DB (so qua Instant, không so chuỗi JSON vì DB làm tròn micro giây)
         ClassMember original = memberRepository.findAll().get(0);
@@ -156,6 +160,8 @@ class ClassJoinIntegrationTest {
             ResponseEntity<Map> r2 = f2.get(15, TimeUnit.SECONDS);
             assertEquals(200, r1.getStatusCode().value());
             assertEquals(200, r2.getStatusCode().value());
+            assertNotEquals(r1.getBody().get("alreadyJoined"), r2.getBody().get("alreadyJoined"),
+                    "đúng một request là lần tham gia mới");
         } finally {
             ex.shutdownNow();
         }

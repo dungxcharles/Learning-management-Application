@@ -76,7 +76,7 @@ public class ClassService {
         this.notificationProducer = notificationProducer;
     }
 
-    @Transactional
+    /** Không @Transactional: sau lỗi trùng mã, transaction PostgreSQL đã hỏng nên mỗi lần thử cần transaction riêng (SUP-14). */
     public ClassResponse createClass(CreateClassRequest req) {
         // CL-01.02: chỉ Teacher, chủ lớp từ phiên
         if (CurrentUser.role() != Role.TEACHER) {
@@ -100,11 +100,11 @@ public class ClassService {
             }
             Clazz clazz = new Clazz(name, description, code, teacher.getId());
             try {
-                return ClassResponse.from(classRepository.save(clazz));
+                return txTemplate.execute(tx -> ClassResponse.from(classRepository.saveAndFlush(clazz)));
             } catch (DataIntegrityViolationException e) {
-                // Mã vừa bị transaction khác chiếm (uq_classes_join_code) → thử mã mới
-                if (attempt == MAX_CODE_ATTEMPTS - 1) {
-                    throw new BusinessException(500, "INTERNAL_ERROR", "Không sinh được mã tham gia duy nhất");
+                // Mã vừa bị transaction khác chiếm → thử mã mới; vi phạm khác không tự hết khi thử lại
+                if (e.getMessage() == null || !e.getMessage().contains("uq_classes_join_code")) {
+                    throw e;
                 }
             }
         }
@@ -155,19 +155,21 @@ public class ClassService {
                         .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp với mã này"));
                 var existing = memberRepository.findByClassIdAndStudentId(lockedClass.getId(), student.getId());
                 if (existing.isPresent()) {
-                    return JoinClassResponse.of(lockedClass, existing.get());
+                    return JoinClassResponse.of(lockedClass, existing.get(), true);
                 }
                 Instant serverJoinedAt = dbClock.now();
                 ClassMember m = memberRepository.saveAndFlush(
                         new ClassMember(lockedClass.getId(), student.getId(), serverJoinedAt));
+                // SUP-13: membership mới luôn bắt đầu ở Active, kể cả khi còn sót trạng thái ẩn cũ
+                userHiddenClassRepository.deleteByUserIdAndClassId(student.getId(), lockedClass.getId());
                 notificationProducer.onClassMemberJoined(m, lockedClass, student);
-                return JoinClassResponse.of(lockedClass, m);
+                return JoinClassResponse.of(lockedClass, m, false);
             });
         } catch (DataIntegrityViolationException e) {
             // §11 case 1: lớp bảo vệ bổ sung nếu unique constraint kích hoạt đồng thời
             ClassMember winner = memberRepository.findByClassIdAndStudentId(found.getId(), student.getId())
                     .orElseThrow(() -> new BusinessException(500, "INTERNAL_ERROR", "Lỗi đồng thời khi tham gia lớp"));
-            return JoinClassResponse.of(found, winner);
+            return JoinClassResponse.of(found, winner, true);
         }
     }
 
@@ -299,16 +301,16 @@ public class ClassService {
     /**
      * PB-04 (G08) — POST /classes/{id}/hide: ẩn lớp cá nhân (idempotent, ON CONFLICT DO NOTHING).
      * Chỉ Teacher chủ lớp hoặc Student thành viên của lớp được ẩn; ngoài quyền → 403, lớp mất → 404.
+     * SUP-13: khóa `classes` trước khi kiểm membership (thứ tự classes → class_member) để không ghi trạng thái
+     * ẩn cho người vừa rời hoặc bị xóa khỏi lớp.
      */
     @Transactional
     public void hideClass(Long classId) {
         User user = CurrentUser.get();
-        requireClassMemberOrOwner(classId, user);
-        try {
-            userHiddenClassRepository.insertIgnore(user.getId(), classId);
-        } catch (DataIntegrityViolationException e) {
-            throw new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học");
-        }
+        Clazz clazz = classRepository.lockById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireClassMemberOrOwner(clazz, user);
+        userHiddenClassRepository.insertIgnore(user.getId(), classId);
     }
 
     /**
@@ -318,19 +320,19 @@ public class ClassService {
     @Transactional
     public void unhideClass(Long classId) {
         User user = CurrentUser.get();
-        requireClassMemberOrOwner(classId, user);
+        Clazz clazz = classRepository.findById(classId)
+                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+        requireClassMemberOrOwner(clazz, user);
         userHiddenClassRepository.deleteByUserIdAndClassId(user.getId(), classId);
     }
 
-    private Clazz requireClassMemberOrOwner(Long classId, User user) {
-        Clazz clazz = classRepository.findById(classId)
-                .orElseThrow(() -> new BusinessException(404, "NOT_FOUND", "Không tìm thấy lớp học"));
+    private void requireClassMemberOrOwner(Clazz clazz, User user) {
         if (isClassOwner(clazz, user)) {
-            return clazz;
+            return;
         }
         if (user.getRole() == Role.STUDENT
-                && memberRepository.existsByClassIdAndStudentId(classId, user.getId())) {
-            return clazz;
+                && memberRepository.existsByClassIdAndStudentId(clazz.getId(), user.getId())) {
+            return;
         }
         throw new BusinessException(403, "FORBIDDEN", "Bạn không có quyền thao tác với lớp học này");
     }

@@ -2,11 +2,13 @@ package com.learnclass.common;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.transaction.TransactionException;
 import org.springframework.web.HttpMediaTypeNotAcceptableException;
 import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
@@ -142,9 +144,24 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of(400, "BAD_REQUEST", "JSON không hợp lệ"));
     }
 
-    /** File validation & storage errors → 400 or 413 (Spec §5.3, §10.2) */
+    /** SUP-23: DB không phục vụ được → 503. Vi phạm ràng buộc dữ liệu vẫn đi vào handler riêng ở trên. */
+    @ExceptionHandler({DataAccessException.class, TransactionException.class})
+    public ResponseEntity<ApiError> handleDatabaseUnavailable(Exception ex) {
+        log.error("Database unavailable", ex);
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(ApiError.of(503, "SERVICE_UNAVAILABLE", "Dịch vụ tạm thời không khả dụng, vui lòng thử lại sau"));
+    }
+
+    /** File validation → 400 or 413 (Spec §5.3, §10.2); lỗi ghi đĩa → 500 STORAGE_ERROR (SUP-12) */
     @ExceptionHandler(FileStorageException.class)
     public ResponseEntity<ApiError> handleFileStorage(FileStorageException ex) {
+        if (ex.status() == 500) {
+            log.error("File storage failure", ex);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(ApiError.of(500, "STORAGE_ERROR", ex.getMessage()));
+        }
         String code = ex.status() == 413 ? "PAYLOAD_TOO_LARGE" : "VALIDATION_ERROR";
         return ResponseEntity.status(ex.status())
                 .contentType(MediaType.APPLICATION_JSON)

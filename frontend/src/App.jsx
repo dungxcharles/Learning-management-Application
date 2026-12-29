@@ -17,8 +17,8 @@ import { authService } from './services/authService.js'
  * Toast notifications via ToastProvider (Spec §9.2).
  *
  * FE-API-01 / AU-03.01: khi app khởi động mà có jwt trong localStorage thì gọi
- * GET /users/me để khôi phục phiên (F5 giữ phiên). 401 thì interceptor tự dọn về /login (AU-03.02).
- * Chặn render route cho tới khi khôi phục xong để route guard không đá về /login oan.
+ * GET /users/me để kiểm lại phiên (F5 giữ phiên). 401 thì interceptor tự dọn về /login (AU-03.02).
+ * Chỉ chặn render khi chưa có user trong cache, để route guard không đá về /login oan.
  */
 export default function App() {
   const [sessionReady, setSessionReady] = useState(false)

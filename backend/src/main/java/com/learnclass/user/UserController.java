@@ -67,7 +67,7 @@ public class UserController {
      *
      * Validate theo thứ tự, sai ở đâu dừng ở đó — KHÔNG đụng DB (TC-AU-06-02):
      *  1. currentPassword sai → 400 fieldErrors.currentPassword
-     *  2. newPassword sai §5.1 (bắt buộc, 6–72, không space đầu/cuối) → 400 fieldErrors.newPassword
+     *  2. newPassword sai §5.1 (bắt buộc, 6–72 ký tự và tối đa 72 byte UTF-8, không space đầu/cuối) → 400 fieldErrors.newPassword
      *  3. confirmPassword không khớp → 400 fieldErrors.confirmPassword
      *
      * Hợp lệ: hash mới + bumpTokenVersion trên dòng `users` đã khóa, trong CÙNG @Transactional (AU-06.02),
@@ -97,13 +97,10 @@ public class UserController {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
                     Map.of("newPassword", "Mật khẩu mới không được để trống"));
         }
-        if (newPassword.length() < 6 || newPassword.length() > 72) {
+        String violation = PasswordPolicy.violation(newPassword);
+        if (violation != null) {
             throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
-                    Map.of("newPassword", "Mật khẩu phải từ 6 đến 72 ký tự"));
-        }
-        if (!newPassword.equals(newPassword.trim())) {
-            throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ",
-                    Map.of("newPassword", "Mật khẩu không được có khoảng trắng ở đầu hoặc cuối"));
+                    Map.of("newPassword", violation));
         }
 
         // 3. Xác nhận khớp

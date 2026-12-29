@@ -3,6 +3,7 @@ package com.learnclass.common;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.learnclass.TestDbCleaner;
+import com.learnclass.storage.FileStorageService;
 import com.learnclass.user.AuthService;
 import com.learnclass.user.dto.LoginRequest;
 import com.learnclass.user.dto.RegisterRequest;
@@ -33,6 +34,8 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -40,7 +43,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/** SUP-03 (Spec §10.2): lỗi do client phải là 4xx với ApiError chuẩn, không rơi vào 500 và không ghi log ERROR. */
+/** SUP-03, SUP-11, SUP-12 (Spec §10.2): lỗi do client phải là 4xx với ApiError chuẩn, không rơi vào 500 và không ghi log ERROR. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ExtendWith(OutputCaptureExtension.class)
 class ClientErrorIntegrationTest {
@@ -56,6 +59,8 @@ class ClientErrorIntegrationTest {
     JdbcTemplate jdbc;
     @Autowired
     ObjectMapper json;
+    @Autowired
+    FileStorageService storage;
 
     final HttpClient http = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
     String token;
@@ -123,6 +128,32 @@ class ClientErrorIntegrationTest {
                 multipartBody(new byte[10 * 1024 * 1024 + 1])), 413, "PAYLOAD_TOO_LARGE");
         assertTrue(body.get("fieldErrors").has("file"), body.toString());
         assertNoErrorLog(output);
+    }
+
+    /** SUP-11: vượt max-request-size 12 MB và mức nuốt mặc định 2 MB của Tomcat, client vẫn phải đọc được 413. */
+    @Test
+    void uploadFarOver12Mb_returns413InsteadOfConnectionReset() throws Exception {
+        assertApiError(post("/classes/" + classId + "/documents",
+                "multipart/form-data; boundary=" + BOUNDARY, "application/json",
+                multipartBody(new byte[40 * 1024 * 1024])), 413, "PAYLOAD_TOO_LARGE");
+    }
+
+    /** SUP-12: lỗi ghi đĩa là lỗi máy chủ: mã riêng, không gắn vào field `file`, có log kèm nguyên nhân. */
+    @Test
+    void storageWriteFailure_500StorageErrorWithCauseLogged(CapturedOutput output) throws Exception {
+        Path dir = storage.storageDir();
+        Path moved = dir.resolveSibling(dir.getFileName() + "-sup12");
+        Files.move(dir, moved);
+        try {
+            JsonNode body = assertApiError(post("/classes/" + classId + "/documents",
+                    "multipart/form-data; boundary=" + BOUNDARY, "application/json", multipartBody(new byte[10])),
+                    500, "STORAGE_ERROR");
+            assertTrue(body.get("fieldErrors").isNull(), body.toString());
+            assertFalse(body.toString().contains(dir.toString()), "Không lộ đường dẫn máy chủ");
+        } finally {
+            Files.move(moved, dir);
+        }
+        assertTrue(output.getAll().contains("Caused by: java.nio.file.NoSuchFileException"), "Log phải giữ nguyên nhân");
     }
 
     /** Không endpoint thật nào hiện khai báo tham số/part bắt buộc, nên kiểm handler bằng controller giả. */
