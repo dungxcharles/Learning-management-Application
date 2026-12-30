@@ -2,13 +2,13 @@
 
 Lịch sử các mốc trước nằm nguyên văn ở [evidence/current-archive.md](evidence/current-archive.md). Kế hoạch: [PLAN.md](PLAN.md). Yêu cầu: [Spec.md](Spec.md).
 
-## Hiện hành — Lượt bổ sung sau Đợt 4: PM-08, PM-09, PM-10 (29/12/2026 23:45 GMT+7)
+## Hiện hành — `CR-DOC-ATTACH` & `CR-AS-SCORE-LABEL` (30/12/2026 13:15 GMT+7)
 
-- **Nhánh:** `fix/kt-remediation`, commit nền `cbc47ee`. Bốn đợt `KT-001..026` đã commit; lượt bổ sung nằm trong cây làm việc, chưa commit.
-- **Đã làm:** nền chuyển động của Welcome hiện lại (`PM-08`); nhãn `Assigned!` chỉ hiện khi giao bài thành công (`PM-09`); Welcome hết cuộn ngang (`PM-10`); gỡ CSS BubbleRail không dùng.
-- **Kết quả:** Frontend 229/229 ở 3 múi giờ, build đạt. FE-MO-03 12/12, FE-WEL v2 9/9. Backend không đổi, 437/437 là số của Đợt 4.
-- **Bằng chứng:** [evidence/kt-remediation.md](evidence/kt-remediation.md), log và ảnh ở [bo-sung](evidence/test-logs/kt-remediation/bo-sung/).
-- **Môi trường:** database, Backend và trình duyệt thử của lượt này đã dọn. Không đụng container hay server có sẵn.
+- **Nhánh:** `fix/doc-multi-attach-and-score-label`, commit nền `312b0fe` (`main`), đang chờ review trước khi commit.
+- **Đã làm:** cộng dồn tệp hợp lệ qua nhiều lần bấm **Attach** trong modal Upload Document (tệp lỗi giữ nguyên danh sách cũ + hiện lỗi ngay bên dưới, bỏ qua trùng `name + size + lastModified`, giữ nguyên `Edit Document`/`Assignment` 1 tệp); rút gọn hộp điểm đã chấm của Student ở Assignment từ `Score (0–10): X / 10` thành `Score: X / 10` (giữ `Score (0–10)` ở cột nhập điểm Teacher); cập nhật trực tiếp [docs/ui-spec.md](docs/ui-spec.md), [docs/part-b/spec.md](docs/part-b/spec.md) và [docs/ui-index.md](docs/ui-index.md).
+- **Kết quả:** Frontend **234/234** (229 cũ + 5 mới) ở 3 múi giờ (`UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles`), `npm run build` đạt, `git diff --check` đạt; kiểm trình duyệt thật trên cụm cô lập **15/15 bước Đạt** (0 console/page error). Backend không đổi mã nguồn, `437/437` là số của `312b0fe`.
+- **Bằng chứng:** [evidence/ui.md](evidence/ui.md) (mục `2026-12-30 13:15`).
+- **Môi trường:** container DB thử, Backend `18110` và Vite `5179` đã dọn sạch. Không đụng container hay server có sẵn (`learnclass-postgres:5432`).
 
 ## Việc còn mở
 
@@ -19,4 +19,4 @@ Lịch sử các mốc trước nằm nguyên văn ở [evidence/current-archive
 
 ## Next action
 
-Commit và mở merge request vào `main`.
+Review diff trên nhánh `fix/doc-multi-attach-and-score-label`, sau đó commit và merge vào `main` nếu đạt.

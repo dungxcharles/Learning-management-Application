@@ -685,6 +685,7 @@ export const STRINGS = {
     submissionsNoFile: 'No file',
     submissionsLoadFailed: 'Submissions could not be loaded. Please try again.',
     submissionsDownload: 'Download',
+    scoreLabel: 'Score',
     gradingScore: 'Score (0–10)',
     gradingFeedback: 'Feedback',
     gradingNoSubmission: 'No submission to grade.',

@@ -11,9 +11,10 @@ import FieldError from '../FieldError.jsx'
 import ConfirmModal from '../ConfirmModal.jsx'
 import Modal from '../Modal.jsx'
 import FileChip from '../FileChip.jsx'
-import { resolveDocumentTitleOnFileSelect, resolveFileSelection } from '../documentFileSelection.js'
+import { resolveDocumentTitleOnFileSelect } from '../documentFileSelection.js'
 import {
   classifyDocumentSaveError,
+  mergeDocumentUploadSelection,
   runSequentialDocumentBatchUpload,
   validateBatchDocumentFiles,
 } from '../documentPreviewAndBatch.js'
@@ -49,11 +50,12 @@ export default function DocumentsTab({ classId, isTeacher }) {
   const [titleManuallyEdited, setTitleManuallyEdited] = useState(false)
   const [description, setDescription] = useState('')
   const [selectedFile, setSelectedFile] = useState(null)
-  const [batchFiles, setBatchFiles] = useState([])
+  const [uploadFiles, setUploadFiles] = useState([])
   const [batchReport, setBatchReport] = useState(null)
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [fileSelectionError, setFileSelectionError] = useState('')
+  const [duplicateNotice, setDuplicateNotice] = useState('')
 
   // Delete modal
   const [deleteTarget, setDeleteTarget] = useState(null)
@@ -96,10 +98,11 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setTitleManuallyEdited(false)
     setDescription('')
     setSelectedFile(null)
-    setBatchFiles([])
+    setUploadFiles([])
     setBatchReport(null)
     setError('')
     setFileSelectionError('')
+    setDuplicateNotice('')
     setShowModal(true)
   }
 
@@ -109,16 +112,18 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setTitleManuallyEdited(Boolean(doc.title?.trim()))
     setDescription(doc.description || '')
     setSelectedFile(null)
-    setBatchFiles([])
+    setUploadFiles([])
     setBatchReport(null)
     setError('')
     setFileSelectionError('')
+    setDuplicateNotice('')
     setShowModal(true)
   }
 
-  const isBatchMode = !editingDoc && batchFiles.length >= 2
+  const singleUploadFile = !editingDoc && uploadFiles.length === 1 ? uploadFiles[0] : null
+  const isBatchMode = !editingDoc && uploadFiles.length >= 2
   const validatedBatchPreview = isBatchMode
-    ? validateBatchDocumentFiles(batchFiles, {
+    ? validateBatchDocumentFiles(uploadFiles, {
         accept: '.pdf,.docx,.txt',
         maxSizeMB: 10,
         errorMessages: STRINGS.documents.errors,
@@ -126,41 +131,41 @@ export default function DocumentsTab({ classId, isTeacher }) {
     : []
 
   const handleMultiFilePick = (pickedFiles) => {
-    setBatchReport(null)
+    if (batchReport) return
     if (!pickedFiles || pickedFiles.length === 0) return
 
-    if (pickedFiles.length === 1) {
-      const candidate = pickedFiles[0]
-      setBatchFiles([])
-      const result = resolveFileSelection(selectedFile, candidate, { accept: '.pdf,.docx,.txt', maxSizeMB: 10 })
-      const message = result.error ? STRINGS.documents.errors[result.error] : ''
-      setSelectedFile(result.file)
-      setFileSelectionError(message)
-      setError(message)
-      if (result.file) {
-        setTitle((current) => resolveDocumentTitleOnFileSelect({
-          currentTitle: current,
-          titleManuallyEdited,
-          fileName: result.file.name,
-        }))
-      }
-      return
-    }
-
-    // Multiple files selected: switch to batch sequential upload mode
-    setSelectedFile(null)
-    setFileSelectionError('')
+    const merged = mergeDocumentUploadSelection(uploadFiles, pickedFiles, {
+      accept: '.pdf,.docx,.txt',
+      maxSizeMB: 10,
+      errorMessages: STRINGS.documents.errors,
+    })
+    setUploadFiles(merged.files)
+    setFileSelectionError(merged.errorMessage)
+    setDuplicateNotice(merged.duplicateNotice)
     setError('')
-    setBatchFiles(pickedFiles)
+
+    if (merged.files.length === 1 && merged.added.length === 1) {
+      setTitle((current) => resolveDocumentTitleOnFileSelect({
+        currentTitle: current,
+        titleManuallyEdited,
+        fileName: merged.files[0].name,
+      }))
+    }
   }
 
   const handleRemoveBatchFile = (removeIndex) => {
     setBatchReport(null)
-    const remaining = batchFiles.filter((_, idx) => idx !== removeIndex)
+    setFileSelectionError('')
+    setDuplicateNotice('')
+    setError('')
+    const remaining = uploadFiles.filter((_, idx) => idx !== removeIndex)
+    setUploadFiles(remaining)
     if (remaining.length === 1) {
-      handleMultiFilePick(remaining)
-    } else {
-      setBatchFiles(remaining)
+      setTitle((current) => resolveDocumentTitleOnFileSelect({
+        currentTitle: current,
+        titleManuallyEdited,
+        fileName: remaining[0].name,
+      }))
     }
   }
 
@@ -172,9 +177,11 @@ export default function DocumentsTab({ classId, isTeacher }) {
     if (isBatchMode) {
       setSubmitting(true)
       setBatchReport(null)
+      setFileSelectionError('')
+      setDuplicateNotice('')
       try {
         const report = await runSequentialDocumentBatchUpload({
-          files: batchFiles,
+          files: uploadFiles,
           description: description?.trim() || '',
           accept: '.pdf,.docx,.txt',
           maxSizeMB: 10,
@@ -215,17 +222,21 @@ export default function DocumentsTab({ classId, isTeacher }) {
       return
     }
 
-    if (fileSelectionError) {
+    if (editingDoc && fileSelectionError) {
       setError(fileSelectionError)
       return
     }
 
-    if (!editingDoc && !selectedFile) {
-      setError(STRINGS.documents.errors.fileRequired)
+    if (!editingDoc && !singleUploadFile) {
+      setError(fileSelectionError || STRINGS.documents.errors.fileRequired)
       return
     }
 
     setSubmitting(true)
+    if (!editingDoc) {
+      setFileSelectionError('')
+      setDuplicateNotice('')
+    }
     try {
       if (editingDoc) {
         await documentService.updateDocument(editingDoc.id, {
@@ -238,7 +249,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
         const created = await documentService.uploadDocument(classId, {
           title: title.trim(),
           description: description?.trim() || '',
-          file: selectedFile,
+          file: singleUploadFile,
         })
         if (isHere()) setDocuments((current) => [created, ...current.filter((doc) => doc.id !== created.id)])
         showToast({ type: 'success', message: 'Document uploaded successfully.' })
@@ -377,9 +388,10 @@ export default function DocumentsTab({ classId, isTeacher }) {
               </label>
               <AttachButton
                 id="doc-file"
-                file={isBatchMode ? null : selectedFile}
+                file={editingDoc ? selectedFile : singleUploadFile}
                 existingFileName={editingDoc ? (editingDoc.originalFilename || editingDoc.title) : undefined}
                 multiple={!editingDoc}
+                error={!editingDoc ? fileSelectionError : ''}
                 onSelect={(file) => {
                   setSelectedFile(file)
                   if (file) {
@@ -392,29 +404,44 @@ export default function DocumentsTab({ classId, isTeacher }) {
                 }}
                 onSelectMany={handleMultiFilePick}
                 onValidationChange={(message) => {
-                  setFileSelectionError(message)
-                  setError(message)
+                  if (editingDoc) {
+                    setFileSelectionError(message)
+                    setError(message)
+                  }
                 }}
                 onRemove={() => {
                   setSelectedFile(null)
-                  setBatchFiles([])
+                  setUploadFiles([])
                   setBatchReport(null)
                   setFileSelectionError('')
+                  setDuplicateNotice('')
                   setError('')
                 }}
                 accept=".pdf,.docx,.txt"
                 maxSizeMB={10}
                 helper={editingDoc
                   ? STRINGS.documents.hint
-                  : 'Select one or multiple files (PDF, DOCX, TXT, max 10 MB each).'}
-                disabled={submitting}
+                  : 'Select one or multiple files (PDF, DOCX, TXT, max 10 MB each). Click Attach again to add more.'}
+                disabled={submitting || Boolean(batchReport)}
               />
+              {!editingDoc && duplicateNotice && (
+                <div
+                  role="status"
+                  style={{
+                    fontSize: '12px',
+                    color: 'var(--color-text-muted)',
+                    marginTop: 'var(--space-1)',
+                  }}
+                >
+                  {duplicateNotice}
+                </div>
+              )}
             </div>
 
             {isBatchMode && !batchReport && (
               <div className="doc-batch-panel" aria-label="Selected files for batch upload">
                 <p className="doc-batch-heading">
-                  {batchFiles.length} files selected (each file uses its filename as title):
+                  {uploadFiles.length} files selected (each file uses its filename as title):
                 </p>
                 <ul className="doc-batch-list">
                   {validatedBatchPreview.map((entry) => (
@@ -465,7 +492,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
               </div>
             )}
 
-            {error && <FieldError message={error} />}
+            {error && (editingDoc || error !== fileSelectionError) && <FieldError message={error} />}
 
             <div className="modal-actions">
               <button
@@ -483,7 +510,7 @@ export default function DocumentsTab({ classId, isTeacher }) {
                   ) : editingDoc ? (
                     STRINGS.common.save
                   ) : isBatchMode ? (
-                    `Upload ${batchFiles.length} Files`
+                    `Upload ${uploadFiles.length} Files`
                   ) : (
                     STRINGS.documents.uploadBtn
                   )}
