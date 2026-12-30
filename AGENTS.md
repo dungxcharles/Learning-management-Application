@@ -15,10 +15,10 @@
 |---|---|
 | Hành vi, phân quyền, tiêu chí nghiệm thu | [Spec.md](Spec.md) |
 | Thiết kế API và dữ liệu | [API](docs/api.md), [ERD](docs/erd.md). Đối chiếu với yêu cầu tương ứng trong Spec. |
-| Giao diện | [Danh mục mockup](docs/mockups/README.md). Dùng ảnh để tham khảo bố cục và dùng Spec cho hành vi. |
-| Kịch bản QA và dữ liệu mẫu | [Tài liệu kiểm thử](docs/tests/README.md) và Spec §12 |
-| Đặc tả UI/UX prototype (Welcome và toàn bộ màn hình, mock, animation) | [docs/ui-spec.md](docs/ui-spec.md), [plans/ui/README.md](plans/ui/README.md) |
-| Tìm chức năng/component UI đã làm | [docs/ui-index.md](docs/ui-index.md) |
+| Giao diện & Wireframe | [Danh mục mockup](docs/mockups/README.md), [26 khung Wireframe](docs/frontend/wireframes-spec.md). Dùng ảnh/wireframe cho bố cục và dùng Spec cho hành vi. |
+| Kịch bản QA và dữ liệu mẫu | [Tài liệu kiểm thử](docs/tests/README.md), [Kiểm thử & chống Drift FE](docs/frontend/testing-and-anti-drift-spec.md) và Spec §12 |
+| Đặc tả UI/UX & SDD Frontend (6 bước: Flows, Wireframes, Design System, Component, Technical, Testing) | [docs/ui-spec.md](docs/ui-spec.md), [docs/frontend/README.md](docs/frontend/README.md), [plans/ui/README.md](plans/ui/README.md) |
+| Tìm chức năng/component UI đã làm | [docs/ui-index.md](docs/ui-index.md), [docs/frontend/component-spec.md](docs/frontend/component-spec.md) |
 | Lập kế hoạch, giao việc cho AI, quy ước làm việc nhóm | [Cách làm việc với AI](plans/ai-workflow.md), [TEAMWORK.md](TEAMWORK.md). Kiến trúc và bảo mật backend: tra [API](docs/api.md), [ERD](docs/erd.md) và Spec §4, §10. |
 
 ## Triển khai và bàn giao

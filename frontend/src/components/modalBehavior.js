@@ -1,4 +1,4 @@
-/** KT-013 / KT-003: quy tắc của Modal.jsx dưới dạng hàm thuần, không đụng DOM. */
+/** KT-012 / KT-003: quy tắc của Modal.jsx dưới dạng hàm thuần, không đụng DOM. */
 
 /** Đang gửi thì không cách nào đóng được; Escape để hủy bộ gõ (IME) cũng không tính là đóng. */
 export function canDismissModal({ busy = false, isComposing = false } = {}) {

@@ -18,13 +18,16 @@ export default function Mascot() {
     dismissEffect,
     section,
     isHidden,
+    welcomePresence,
     prefersReduced,
     forcedPose,
     sleepNowNonce,
   } = useMascot()
 
   const catRef = useRef(null)
-  const isActive = !isCollapsed && !isHidden
+  const isStrolling = welcomePresence === 'stroll-in' || welcomePresence === 'stroll-out'
+  const isOffscreen = welcomePresence === 'offscreen'
+  const isActive = !isCollapsed && !isHidden && !isOffscreen && !isStrolling
   const activeEffectId = effect && effect.active ? effect.id : null
 
   const { pose, zone, handleCatPointerDown } = useMascotBrain({
@@ -38,14 +41,16 @@ export default function Mascot() {
     section,
   })
 
-  if (isHidden) {
+  if (isHidden || isOffscreen) {
     return null
   }
 
-  const shouldDelayEntrance = !hasEntered && !prefersReduced
+  const shouldDelayEntrance = section !== 'welcome' && !hasEntered && !prefersReduced
+  const displayPose = isStrolling ? welcomePresence : pose
+  const presenceClass = isStrolling ? `mascot--${welcomePresence}` : ''
 
   return (
-    <div className={`mascot ${isCollapsed ? 'mascot--collapsed' : ''}`}>
+    <div className={`mascot ${isCollapsed ? 'mascot--collapsed' : ''} ${presenceClass}`}>
       {!isCollapsed && effect && (
         <div
           key={effect.playKey}
@@ -64,9 +69,9 @@ export default function Mascot() {
         >
           <CatSvg
             ref={catRef}
-            pose={pose}
-            zone={zone}
-            onPointerDown={handleCatPointerDown}
+            pose={displayPose}
+            zone={isStrolling ? 'far' : zone}
+            onPointerDown={isStrolling ? undefined : handleCatPointerDown}
           />
           <MascotStage activeEffectId={activeEffectId} playKey={effect?.playKey || 0} />
         </div>

@@ -12,6 +12,10 @@ import {
 import { useMascotSection } from '../hooks/useMascotSection.js'
 import { useMediaQuery } from '../hooks/useMediaQuery.js'
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion.js'
+import { subscribeScroll } from '../utils/scrollScheduler.js'
+
+const STROLL_IN_MS = 2200
+const STROLL_OUT_MS = 1700
 
 const MascotContext = createContext(null)
 
@@ -37,6 +41,10 @@ export function MascotProvider({ children }) {
   const [isCollapsed, setIsCollapsed] = useState(false)
   const [hasEntered, setHasEntered] = useState(() => prefersReduced)
   const [effect, setEffect] = useState(null) // { event, id, active, leaving, playKey }
+  // Welcome scroll presence: hidden on Hero & IntroVideo, lazily strolls in at #testimonials
+  const [welcomePresence, setWelcomePresence] = useState(() =>
+    section === 'welcome' ? 'offscreen' : 'present'
+  )
 
   // DEV preview controls (only used by DemoStatesPage in DEV)
   const [forcedPose, setForcedPose] = useState(null)
@@ -48,12 +56,98 @@ export function MascotProvider({ children }) {
   const chipDismissTimer = useRef(null)
   const removeDomTimer = useRef(null)
   const entranceTimer = useRef(null)
+  const strollTimer = useRef(null)
+  const welcomePresenceRef = useRef(welcomePresence)
+  welcomePresenceRef.current = welcomePresence
 
   const isHidden = isMascotHidden(section, useMediaQuery(MASCOT_DOCK_QUERY))
 
-  // Complete first-mount entrance once visible outside hidden sections
+  // On Welcome ('/'): hide on Hero & IntroVideo, saunter in at #testimonials, saunter out when scrolling back up
   useEffect(() => {
-    if (hasEntered || isHidden || isCollapsed) return
+    if (strollTimer.current) {
+      clearTimeout(strollTimer.current)
+      strollTimer.current = null
+    }
+
+    if (section !== 'welcome') {
+      welcomePresenceRef.current = 'present'
+      setWelcomePresence('present')
+      return
+    }
+
+    const evaluateWelcomeScroll = () => {
+      const target = document.getElementById('testimonials')
+      if (!target) return
+      const rect = target.getBoundingClientRect()
+      const vh = window.innerHeight || 800
+      const cur = welcomePresenceRef.current
+      const isCurrentlyShown = cur === 'present' || cur === 'stroll-in'
+
+      // Hysteresis: enter when Testimonials top reaches 88% of viewport, exit when pushed below 95%
+      const shouldShow = isCurrentlyShown ? rect.top <= vh * 0.95 : rect.top <= vh * 0.88
+
+      if (shouldShow && !isCurrentlyShown) {
+        if (strollTimer.current) {
+          clearTimeout(strollTimer.current)
+          strollTimer.current = null
+        }
+        if (prefersReduced) {
+          welcomePresenceRef.current = 'present'
+          setWelcomePresence('present')
+          setHasEntered(true)
+        } else {
+          welcomePresenceRef.current = 'stroll-in'
+          setWelcomePresence('stroll-in')
+          strollTimer.current = setTimeout(() => {
+            strollTimer.current = null
+            if (welcomePresenceRef.current === 'stroll-in') {
+              welcomePresenceRef.current = 'present'
+              setWelcomePresence('present')
+              setHasEntered(true)
+            }
+          }, STROLL_IN_MS)
+        }
+      } else if (!shouldShow && isCurrentlyShown) {
+        if (strollTimer.current) {
+          clearTimeout(strollTimer.current)
+          strollTimer.current = null
+        }
+        if (prefersReduced) {
+          welcomePresenceRef.current = 'offscreen'
+          setWelcomePresence('offscreen')
+        } else {
+          welcomePresenceRef.current = 'stroll-out'
+          setWelcomePresence('stroll-out')
+          strollTimer.current = setTimeout(() => {
+            strollTimer.current = null
+            if (welcomePresenceRef.current === 'stroll-out') {
+              welcomePresenceRef.current = 'offscreen'
+              setWelcomePresence('offscreen')
+            }
+          }, STROLL_OUT_MS)
+        }
+      }
+    }
+
+    welcomePresenceRef.current = 'offscreen'
+    setWelcomePresence('offscreen')
+
+    const rafId = window.requestAnimationFrame(evaluateWelcomeScroll)
+    const unsubscribe = subscribeScroll(evaluateWelcomeScroll)
+
+    return () => {
+      window.cancelAnimationFrame(rafId)
+      unsubscribe()
+      if (strollTimer.current) {
+        clearTimeout(strollTimer.current)
+        strollTimer.current = null
+      }
+    }
+  }, [section, prefersReduced])
+
+  // Complete first-mount entrance once visible outside hidden sections (non-Welcome)
+  useEffect(() => {
+    if (section === 'welcome' || hasEntered || isHidden || isCollapsed) return
 
     if (prefersReduced) {
       setHasEntered(true)
@@ -206,6 +300,7 @@ export function MascotProvider({ children }) {
     return () => {
       clearEffectTimers()
       if (entranceTimer.current) clearTimeout(entranceTimer.current)
+      if (strollTimer.current) clearTimeout(strollTimer.current)
     }
   }, [clearEffectTimers])
 
@@ -246,6 +341,7 @@ export function MascotProvider({ children }) {
     dismissEffect,
     section,
     isHidden,
+    welcomePresence,
     prefersReduced,
     forcedPose,
     setForcedPose,

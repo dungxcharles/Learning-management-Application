@@ -720,7 +720,7 @@ Source03/04 giữ;currentbranchcodex/stab08-global/HEAD348f35d cùngdiff08/09. F
 - **Chưa chạy / Ngoại lệ minh bạch:** Mô phỏng media query động `page.emulateMedia({ reducedMotion: 'reduce' })` không được sandbox `webview_browser` hỗ trợ (đã kiểm tĩnh đầy đủ các khối `@media (prefers-reduced-motion: reduce)` trong `index.css`, `motion.css`, `welcome-v2.css`, `mascot.css`, `auth.css`, `pointer-fx.css` và hook `usePrefersReducedMotion`).
 - **Điều kiện để tiếp tục / Next action:** Dừng chờ review Giai đoạn B (`feat/ui-port-prototype01`) trước khi commit/push/merge.
 
-### 2026-12-29 22:47 (UTC+07:00) — Đặc tả và kiểm chứng linh vật, con trỏ, Welcome v2 (`KT-018`, `PM-06`)
+### 2026-12-29 22:47 (UTC+07:00) — Đặc tả và kiểm chứng linh vật, con trỏ, Welcome v2 (`KT-017`, `PM-06`)
 - **Nhánh:** `fix/kt-remediation`, commit nền `957cd10`.
 - **Đã làm:** đặc tả ở `docs/ui-spec.md` §2, §4.7, §4.8, §6.1; thêm bộ TC [FE-MO-03](../docs/tests/ui/fe-mo-03.md), [FE-MO-04](../docs/tests/ui/fe-mo-04.md), [FE-WEL v2](../docs/tests/ui/fe-wel-v2.md); linh vật trong ứng dụng chỉ hiện khi nằm trong sidebar (`FE-D-36`).
 - **Kết quả:** FE-MO-03 11/11, FE-MO-04 5/5, FE-WEL v2 8/9. `TC-FE-WEL-V2-05` **Không đạt**: nền WebGL không hiện (`PM-08`), có từ `c180cd0`, chưa sửa.

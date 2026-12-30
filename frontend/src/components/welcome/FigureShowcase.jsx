@@ -29,8 +29,7 @@ function formatStepLabel(index, total) {
 
 /**
  * FigureShowcase — FE-WEL-11, FE-D-28
- * Pinned 5-step use-case showcase (text left, HTML/CSS animated figure right).
- * Replaces both FeatureSwitcher and UseCases at #features.
+ * Pinned 5-step use-case showcase (text left, realistic LearnClass UI HTML/CSS animated figure right).
  */
 export default function FigureShowcase() {
   const { tabs } = STRINGS.welcome.useCases
@@ -89,7 +88,7 @@ export default function FigureShowcase() {
 
   return (
     <section id="features" className="figure-showcase-section">
-      {/* Typewriter header replacing old Use Cases title/description (FE-D-35) */}
+      {/* Typewriter header (FE-D-35) */}
       <StagedReveal className="figure-showcase-header">
         <h2 className="mo-intro figure-showcase-title figure-showcase-typewriter-title" style={{ '--d': 0 }}>
           <span>{typewriterPrefix} </span>
@@ -194,7 +193,7 @@ export default function FigureShowcase() {
               </div>
             </div>
 
-            {/* Right column: 4:3 stacked figures */}
+            {/* Right column: 4:3 stacked realistic LearnClass HTML/CSS figures */}
             <div className="figure-showcase-right" aria-hidden="true">
               <div className="figure-stage-frame">
                 {FIGURE_COMPONENTS.map((FigureComp, idx) => {

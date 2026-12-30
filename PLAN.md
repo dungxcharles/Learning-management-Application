@@ -5,6 +5,7 @@
 | Mốc | Đầu ra | Kế hoạch |
 |---|---|---|
 | Chuẩn bị | Thống nhất cách giao việc, review và bàn giao cho AI | [Cách làm việc với AI](plans/ai-workflow.md) |
+| Đặc tả SDD Frontend · 14/11/2026 | Chốt bộ đặc tả Frontend 6 bước (`v1.0` trước UI Prototype & Sprint 1; cập nhật đồng bộ qua `STAB`, `PART-B`, `RMK`, `v2.2` `30/12/2026`) | [FE-SDD Overview](docs/frontend/README.md) · [UI/UX Spec](docs/ui-spec.md) · [Plan UI](plans/ui/README.md) |
 | Đợt ổn định STAB · 07/12/2026 | 7 chặng, STAB-00..12; mỗi task đủ test Đạt mới được qua, gặp chặn phải dừng hỏi | [Plan STAB](plans/stabilization/README.md) · [Spec bổ sung](docs/stabilization/spec.md) · [Test từng task](docs/tests/stabilization/README.md) |
 | Đợt Phần B & Tiền quyết · 27/12/2026 | Wave 1 (`LP-02..04`) → Wave 2 (Sidebar 7 mục, `B07/B09/B10`, Polish) → Wave 3 (`V002` gọn: `G08`, Notifications mở rộng, `G07/G06/G11/G02`) | [Plan Phần B](plans/part-b/README.md) · [Spec Phần B](docs/part-b/spec.md) · [Test Phần B](docs/tests/part-b/README.md) |
 | Đợt Hoàn Thiện UI/UX Desktop & Remark · 29/12/2026 | `RMK-01..05` (10 mục UI/UX Desktop từ [Remark.md](docs/remark-desktop/Remark.md) gồm Preview modal, `.visually-hidden`, bảng chấm bài, Breadcrumb, KPI Progress, Welcome/Stream/Register + `FUNC-01` Backend; bỏ `UI-08`, tạm hoãn Mobile/Tablet) | [Plan RMK v1.0](plans/remark-desktop/README.md) · [Spec RMK v1.0](docs/remark-desktop/spec.md) · [Test & 14 GATE](docs/tests/remark-desktop/README.md) |
@@ -12,7 +13,7 @@
 | Khắc phục audit · 29/12/2026 | `SUP-01..23`: tải cao, tương tranh, mã lỗi API, phiên, dữ liệu đang nhập (`f6e72e6`, `9472e1c`, `69b4afa`) | [Evidence](evidence/supervisor-audit-remediation.md) |
 | Kiểm định độc lập · 29/12/2026 | `KD-01..13`, evidence cũ ghi là `QA-01..13` (`d1b3eb5`) | [Evidence](evidence/supervisor-audit-remediation.md) · [bảng đối chiếu mã](#bí-danh-kd-0113) |
 | Port giao diện · 29/12/2026 | Welcome v2, linh vật, hiệu ứng con trỏ từ nhánh `UI-prototype_01` (`c180cd0`) | [Đặc tả](docs/ui-spec.md) §4.7, §4.8, §6.1 · [Evidence](evidence/ui.md) |
-| Khắc phục kiểm thử độc lập · 29/12/2026 | `KT-001..026`, `PM-01..10`, bốn đợt và một lượt bổ sung trên nhánh `fix/kt-remediation` | [Evidence và bảng trạng thái](evidence/kt-remediation.md) |
+| Khắc phục kiểm thử độc lập · 29/12/2026 | `KT-001..025`, `PM-01..10`, bốn đợt và một lượt bổ sung trên nhánh `fix/kt-remediation` | [Evidence và bảng trạng thái](evidence/kt-remediation.md) |
 | Sprint 1 · Tuần 10–11 | Đăng nhập, tạo hoặc tham gia lớp, đăng và tải tài liệu | [Sprint 1](plans/sprint-1/README.md) |
 | Sprint 2 · Tuần 12–13 | Giao Quiz/Assignment, chấm tự động Quiz và nhận file bài nộp | [Sprint 2](plans/sprint-2/README.md) |
 | Sprint 3 · Tuần 14–15 | Chấm Assignment, xem tiến độ và nghiệm thu MVP | [Sprint 3](plans/sprint-3/README.md) |

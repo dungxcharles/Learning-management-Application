@@ -87,7 +87,7 @@ export default function DocumentRowMenu({
     }
   }, [isOpen, onClose])
 
-  // The menu item disappears with the menu, so focus goes back to the trigger before a modal opens (KT-013).
+  // The menu item disappears with the menu, so focus goes back to the trigger before a modal opens (KT-012).
   const choose = (action) => {
     onClose()
     buttonRef.current?.focus()

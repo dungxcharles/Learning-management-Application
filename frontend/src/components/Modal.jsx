@@ -12,7 +12,7 @@ function getFocusable(dialog) {
 }
 
 /**
- * Modal — KT-013, KT-003. Khung chung cho mọi hộp thoại; chỉ render khi đang mở.
+ * Modal — KT-012, KT-003. Khung chung cho mọi hộp thoại; chỉ render khi đang mở.
  * Đưa focus vào khi mở (`initialFocusRef`, hoặc ô nhập đầu tiên, hoặc nút đầu tiên), giữ Tab bên trong,
  * Escape và nền để đóng, trả focus về nút đã mở. `busy` khóa mọi cách đóng.
  */

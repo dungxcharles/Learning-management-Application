@@ -13,6 +13,7 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
  */
 export default function WelcomeNavbar() {
   const [currentUser, setCurrentUser] = useState(authService.getCurrentUser)
+  const [introDone, setIntroDone] = useState(false)
   const location = useLocation()
   const prefersReducedMotion = usePrefersReducedMotion()
 
@@ -40,7 +41,10 @@ export default function WelcomeNavbar() {
   }
 
   return (
-    <nav className="welcome-navbar welcome-navbar-intro">
+    <nav
+      className={`welcome-navbar ${!introDone && !prefersReducedMotion ? 'welcome-navbar-intro' : ''}`}
+      onAnimationEnd={() => setIntroDone(true)}
+    >
       {/* Left zone: Brand (logo.svg already embeds "LearnClass" — no duplicate text per AC-RMK-07) */}
       <div className="welcome-nav-left">
         <Link

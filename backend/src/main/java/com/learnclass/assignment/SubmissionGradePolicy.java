@@ -35,7 +35,7 @@ final class SubmissionGradePolicy {
         if (!errors.isEmpty()) throw new BusinessException(400, "VALIDATION_ERROR", "Dữ liệu đầu vào không hợp lệ", errors);
     }
 
-    /** KT-009 (Spec §5.1): trim; nhận xét chỉ có khoảng trắng là không có nhận xét. */
+    /** KT-008 (Spec §5.1): trim; nhận xét chỉ có khoảng trắng là không có nhận xét. */
     static String normalizeFeedback(String raw) {
         if (raw == null) return null;
         String feedback = raw.trim();

@@ -9,7 +9,7 @@ test('KT-003: a modal cannot be dismissed while its request is running', () => {
   assert.equal(canDismissModal({ busy: false, isComposing: true }), false)
 })
 
-test('KT-013: Tab wraps only at the edges and lets the browser move focus in between', () => {
+test('KT-012: Tab wraps only at the edges and lets the browser move focus in between', () => {
   const at = (index, backward) => getTabTarget({ count: 4, index, backward })
   assert.deepEqual([0, 1, 2, 3].map((i) => at(i, false)), [null, null, null, 0])
   assert.deepEqual([0, 1, 2, 3].map((i) => at(i, true)), [3, null, null, null])
@@ -17,7 +17,7 @@ test('KT-013: Tab wraps only at the edges and lets the browser move focus in bet
   assert.equal(getTabTarget({ count: 1, index: 0, backward: true }), 0)
 })
 
-test('KT-013: Tab brings focus back when it is outside, on the dialog itself, or nothing is focusable', () => {
+test('KT-012: Tab brings focus back when it is outside, on the dialog itself, or nothing is focusable', () => {
   assert.equal(getTabTarget({ count: 3, inside: false }), 0)
   assert.equal(getTabTarget({ count: 3, inside: false, backward: true }), 2)
   // Dialog container focused while busy ends: forward is native, backward would leave the modal.
@@ -29,7 +29,7 @@ test('KT-013: Tab brings focus back when it is outside, on the dialog itself, or
   assert.equal(getTabTarget({ count: 0 }), -1)
 })
 
-test('KT-013: focus is parked on the dialog while busy and then returns to the button that was used', () => {
+test('KT-012: focus is parked on the dialog while busy and then returns to the button that was used', () => {
   assert.equal(getFocusRecovery({ focusUsable: true }), 'keep')
   assert.equal(getFocusRecovery({ busy: true, focusUsable: false }), 'dialog')
   assert.equal(getFocusRecovery({ busy: true, focusUsable: true, parked: true }), 'keep')

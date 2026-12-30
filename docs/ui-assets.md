@@ -14,13 +14,14 @@ Gợi ý định dạng: icon `.svg` (đơn sắc để nền tint đổi màu �
 
 ## Welcome
 
-Khối lời chứng thực (`FE-WEL-07`) chỉ dùng vòng tròn chữ cái đầu tên bằng CSS, không có slot ảnh. 24 ảnh chân dung đã được xóa ngày 29/12/2026 (`KT-006`).
+Khối lời chứng thực (`FE-WEL-07`, `FE-WEL-16`, `FE-D-35`) sử dụng 24 ảnh avatar thật (`avatar-testimonial-01..24`, cắt vuông phần trên 44×44, fallback vòng tròn chữ cái đầu 6 màu tint khi lỗi tải ảnh).
 
 | Slot | Đường dẫn | Kích thước | Ghi chú |
 |---|---|---|---|
 | `hero-chip-classes` `-documents` `-quizzes` `-assignments` `-grading` `-progress` | `hero/chip-<tên>.svg` | 24 × 24 | 6 chip đa sắc ở Hero |
-| `media-intro` | `usecases/art-weekly.svg` | 16:9 (`type: 'image'`) | Minh họa khung `IntroVideo` trên Welcome v2 (không phụ thuộc `.mp4` thiếu, `0` 404) |
-| `media-classes` `-documents` `-quizzes` `-assignments` `-progress` | `usecases/art-*.svg` | 16:10 (`type: 'image'`) | Minh họa tiếng Anh cho `TutorialRows` (trỏ tới SVG hiện hữu, `0` 404) |
+| `media-intro` | `media/intro/intro.mp4` + `media/intro/poster.jpg` | 16:9 (`type: 'video'`, 1920×1080, 60fps, ~5.64 MB) | Video giới thiệu thực tế 6 phân cảnh trên `IntroVideo` (player tối giản không controls mặc định) |
+| `media-classes` `-documents` `-quizzes` `-assignments` `-progress` | `media/features/<tên>.mp4` + `media/features/<tên>.jpg` | 16:10 (`type: 'video'`, 1280×800, ~0.54–1.21 MB) | 5 video thao tác thực tế cho `TutorialRows` (player tối giản hover-scrub + click pause/play) |
+| `avatar-testimonial-01` .. `avatar-testimonial-24` | `avatars/testimonials/01.jpg` .. `24.jpg` | 44 × 44 (`type: 'image'`) | 24 ảnh avatar cho khối Testimonials (01..12 giáo viên, 13..24 học sinh), có fallback vòng tròn initials |
 | `card-create-join` `-documents` `-quiz-build` `-quiz-take` `-assignments` `-progress` | `cards/<tên>.svg` | 24 × 24 (nền tint 40 × 40) | 6 icon SVG đa sắc nâng cấp cho `FeaturesPanel` (0 chữ tiếng Việt) |
 
 ## Xác thực (Auth)

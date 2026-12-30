@@ -2,7 +2,7 @@
 
 **Trạng thái:** Bản đặc tả hoàn chỉnh (Baseline v2.0) — Đã chốt quyết định kỹ thuật và nghiệp vụ để triển khai  
 **Nguồn:** Spec-prototype phiên bản 1.0 (30/10/2026) kết hợp chuẩn hóa kiến trúc hệ thống  
-**Bổ sung UI/UX (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-09` ở mục 14, do người phụ trách UI/UX chốt. Chi tiết giao diện prototype: `docs/ui-spec.md`.  
+**Bổ sung UI/UX & Đặc tả SDD Frontend (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-09` ở mục 14, do người phụ trách UI/UX (M2) chốt trước khi triển khai UI Prototype & Sprint 1. Toàn bộ hồ sơ đặc tả giao diện và kiến trúc Frontend theo 6 bước SDD nằm tại [docs/ui-spec.md](docs/ui-spec.md) và [docs/frontend/README.md](docs/frontend/README.md) (`v1.0` `14/11/2026`, nâng cấp đồng bộ qua các đợt đến `v2.2` `30/12/2026`).  
 **Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần  
 **Công nghệ cốt lõi:** Java Spring Boot, Spring Security + JWT, PostgreSQL, React.js, Docker (môi trường phát triển)
 
@@ -18,7 +18,8 @@
 | 4 | `RMK v1.0` (29/12/2026) | [docs/remark-desktop/spec.md](docs/remark-desktop/spec.md) | Hoàn thiện Desktop, breadcrumb, sửa `FUNC-01`; tạm hoãn nhóm Mobile/Tablet (`RMK-D-04`) |
 | 5 | Tham gia lại lớp `25f555f` (29/12/2026) | [docs/api.md](docs/api.md#response-post-classesjoin) | Nhập lại mã của lớp đã tham gia: báo rõ và mở lớp |
 | 6 | Khắc phục audit `SUP-01..23` (29/12/2026) | [evidence](evidence/supervisor-audit-remediation.md) | `alreadyJoined`; mã lỗi `406`, `415`, `500 STORAGE_ERROR`, `503` (`405` có từ `MIN-02`); mật khẩu không quá 72 byte UTF-8 |
-| 7 | Khắc phục `KT-001..026` (29/12/2026) | [evidence](evidence/kt-remediation.md) | Kiểm chặt kiểu JSON, ký tự NUL và năm của Deadline; một Backend cho mỗi database (§10.1); Welcome v2, linh vật và hiệu ứng con trỏ là yêu cầu chính thức (§9.6) |
+| 7 | Khắc phục `KT-001..025` (29/12/2026) | [evidence](evidence/kt-remediation.md) | Kiểm chặt kiểu JSON, ký tự NUL và năm của Deadline; một Backend cho mỗi database (§10.1); Welcome v2, linh vật và hiệu ứng con trỏ là yêu cầu chính thức (§9.6) |
+| 8 | Cập nhật Welcome v2.3, `FE-STR-01` & hủy `KT-006` cũ (30/12/2026) | [ui-spec](docs/ui-spec.md), [FE-SDD v2.2](docs/frontend/README.md), [FE-STR-01](docs/ui-spec-stream-spotlight.md), [ui-assets](docs/ui-assets.md) | Nạp 6 video thực tế (`intro.mp4` + 5 feature videos) với player tối giản (`MediaSlot`), phát sớm `IntroVideo`, 5 figure động HTML/CSS khớp giao diện LearnClass thật, mèo cam bò vào tại `#testimonials` trên Welcome, hiệu ứng Fast Pop Spotlight từ Stream/Notifications (`FE-STR-01`), giữ 24 ảnh avatar thật cho Testimonials (hủy quy tắc `KT-006` cũ, lùi mã `KT-007..026` → `KT-006..025`) |
 
 Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, được giữ nguyên để truy vết:
 
@@ -178,7 +179,7 @@ MVP được nghiệm thu khi:
 **E/D/A — Must**
 
 * Hệ thống kiểm tra tính hợp lệ của JWT, vai trò và quyền truy cập đối tượng trước mọi thao tác đọc/ghi.  
-* Dữ liệu chuỗi văn bản phải được cắt bỏ khoảng trắng thừa ở hai đầu (`trim()`) trước khi kiểm tra; trường bắt buộc không được rỗng hoặc chỉ chứa khoảng trắng. Trường tùy chọn chỉ có khoảng trắng được lưu là không có giá trị (`NULL`). Ký tự NUL (`\u0000`) trong mọi trường chữ trả `400`; xuống dòng và tab bên trong nội dung được giữ (`KT-008`, `KT-009`).
+* Dữ liệu chuỗi văn bản phải được cắt bỏ khoảng trắng thừa ở hai đầu (`trim()`) trước khi kiểm tra; trường bắt buộc không được rỗng hoặc chỉ chứa khoảng trắng. Trường tùy chọn chỉ có khoảng trắng được lưu là không có giá trị (`NULL`). Ký tự NUL (`\u0000`) trong mọi trường chữ trả `400`; xuống dòng và tab bên trong nội dung được giữ (`KT-007`, `KT-008`).
 * Khi xảy ra lỗi nhập liệu, Backend trả về mã lỗi `400 Bad Request` kèm danh sách chi tiết từng trường lỗi; Frontend giữ nguyên các dữ liệu hợp lệ người dùng đã nhập trên form.
 
 **Bảng quy chuẩn định dạng dữ liệu đầu vào:**
@@ -312,7 +313,7 @@ Toàn bộ yêu cầu dưới đây mang mức ưu tiên **Must** và tuân th�
 | **QZ-08** | Student xác nhận nộp bài thủ công khi còn thời gian làm | Khi xác nhận, giao diện gửi toàn bộ bộ đáp án đang hiện trên màn hình, gồm cả các lựa chọn chưa được autosave xác nhận. Backend kiểm tra các lựa chọn thuộc đề của Attempt, lưu bộ đáp án được gửi, chấm điểm và chuyển sang `SUBMITTED` trong cùng một giao dịch. Các câu bỏ trống được tính 0 điểm. `Submit Time` là thời điểm Backend nhận yêu cầu nộp hợp lệ. Khi đã chốt, request autosave hoặc nộp lặp không được thay đổi đáp án và kết quả. |
 | **QZ-09** | Hệ thống tính điểm Quiz (Chốt U-13 & P-05) | Công thức tính điểm chuẩn: $$\text{Score} = \text{ROUND}\left(\frac{\text{Số câu trả lời đúng}}{\text{Tổng số câu hỏi}} \times 10,\; 2\right)$$ Điểm lưu ở thang 10, làm tròn chuẩn toán học (`HALF_UP`) đến **2 chữ số thập phân**. |
 | **QZ-10** | Student và Teacher xem kết quả Quiz | Ngay khi Attempt `SUBMITTED`, Student thấy điểm và số câu đúng/tổng số câu. API chỉ trả chi tiết câu hỏi, lựa chọn của Student và đáp án đúng khi đã qua `Deadline + 5 giây` và đã xử lý xong các yêu cầu lưu/nộp của Quiz đến đúng hạn. Teacher xem được điểm và chi tiết của mỗi Attempt ngay khi Attempt đó `SUBMITTED`. |
-| **QZ-11** | Teacher sửa hoặc xóa Quiz (Chốt U-03 & U-11) | **Trường hợp 1 — Chưa có bất kỳ Student nào bắt đầu làm (0 Attempt):** Teacher được phép sửa toàn bộ thông tin, câu hỏi, cấu hình (kể cả khi Quiz đã qua Deadline nhưng chưa ai làm) và được phép xóa Quiz. Với Quiz đã giao, `Deadline` được giữ nguyên dù đã qua hoặc đổi sang một thời điểm trong tương lai; đổi sang hạn mới không ở tương lai trả `400` ở trường `deadline` (`KT-007`, quyết định `D1`). <br>**Trường hợp 2 — Đã có ít nhất 1 Student bắt đầu làm ($\ge 1$ Attempt):** Khóa hoàn toàn việc xóa Quiz; khóa chỉnh sửa danh sách câu hỏi, nội dung câu hỏi/lựa chọn, đáp án đúng, `Time Limit` và tùy chọn trộn đề. Teacher **chỉ được phép**: (a) Sửa `Title` và `Description` để đính chính câu chữ; (b) **Gia hạn `Deadline`** (chọn Deadline mới lớn hơn Deadline hiện tại) khi Quiz vẫn đang còn hạn (`Current Time <= Old Deadline`). Việc gia hạn Deadline chỉ áp dụng cho các học sinh chưa làm hoặc đang làm bị giới hạn bởi Deadline cũ (nhưng tổng thời gian làm của Attempt đang mở vẫn không vượt quá `Start Time + Time Limit`), tuyệt đối không mở lại các Attempt đã `SUBMITTED`. |
+| **QZ-11** | Teacher sửa hoặc xóa Quiz (Chốt U-03 & U-11) | **Trường hợp 1 — Chưa có bất kỳ Student nào bắt đầu làm (0 Attempt):** Teacher được phép sửa toàn bộ thông tin, câu hỏi, cấu hình (kể cả khi Quiz đã qua Deadline nhưng chưa ai làm) và được phép xóa Quiz. Với Quiz đã giao, `Deadline` được giữ nguyên dù đã qua hoặc đổi sang một thời điểm trong tương lai; đổi sang hạn mới không ở tương lai trả `400` ở trường `deadline` (`KT-006`, quyết định `D1`). <br>**Trường hợp 2 — Đã có ít nhất 1 Student bắt đầu làm ($\ge 1$ Attempt):** Khóa hoàn toàn việc xóa Quiz; khóa chỉnh sửa danh sách câu hỏi, nội dung câu hỏi/lựa chọn, đáp án đúng, `Time Limit` và tùy chọn trộn đề. Teacher **chỉ được phép**: (a) Sửa `Title` và `Description` để đính chính câu chữ; (b) **Gia hạn `Deadline`** (chọn Deadline mới lớn hơn Deadline hiện tại) khi Quiz vẫn đang còn hạn (`Current Time <= Old Deadline`). Việc gia hạn Deadline chỉ áp dụng cho các học sinh chưa làm hoặc đang làm bị giới hạn bởi Deadline cũ (nhưng tổng thời gian làm của Attempt đang mở vẫn không vượt quá `Start Time + Time Limit`), tuyệt đối không mở lại các Attempt đã `SUBMITTED`. |
 
 ### **7.5. AS — Assignment Management**
 
@@ -447,7 +448,7 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 ### **9.6. Quyết định giao diện (`FE-D`)**
 
-Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm ở [docs/ui-spec.md §2](docs/ui-spec.md#2-quyết-định-chốt). Mục này chỉ nêu các điểm chính.
+Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm ở [docs/ui-spec.md §2](docs/ui-spec.md#2-quyết-định-chốt); đặc tả Wireframes, Design System, Component Contract, Technical State Matrix và Kiểm thử chống Drift nằm ở [docs/frontend/README.md](docs/frontend/README.md). Mục này chỉ nêu các điểm chính.
 
 * **Mock data (`FE-D-01`) — hết hiệu lực từ Sprint 1–3:** mọi trang đã gọi Backend thật nên không còn lớp mock. Nội dung gốc giữ để truy vết: Giai đoạn prototype giao diện chạy hoàn toàn bằng dữ liệu mock thông qua `src/services`, không gọi HTTP thật. Mock phải thực thi các quy tắc nghiệp vụ trong tài liệu này (ví dụ `409` khi xóa lớp còn dữ liệu).
 * **Ngôn ngữ (`FE-D-02`):** Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ. Các câu cố định tiếng Việt ở mục 9.3 và 9.4 hiển thị bằng bản tiếng Anh tại `docs/ui-spec.md` §6.4. Tài liệu `.md` của dự án giữ tiếng Việt.  
@@ -455,9 +456,9 @@ Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm 
 * **Không icon (`FE-D-05`):** Không dùng thư viện icon, emoji hay ký tự biểu tượng. Mọi vị trí cần icon dùng ô ảnh (`AssetImage`) trỏ tới đường dẫn cố định để nhóm bổ sung ảnh sau; danh sách tại `docs/ui-assets.md`. Hình trang trí của animation (nét gạch chân, khung vẽ bằng SVG) và spinner CSS thuần không tính là icon.  
 * **Công nghệ và chuyển động (`FE-D-06`):** Không thêm dependency vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`; tôn trọng `prefers-reduced-motion`.  
 * **Truy cập demo (`FE-D-07`) — hết hiệu lực:** đăng nhập dùng tài khoản thật nên đã gỡ nút demo khỏi `/login` (`SUP-17`). Nội dung gốc: Màn hình Đăng nhập có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò khi review prototype.
-* **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.  
+* **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm, kèm 24 ảnh avatar tròn 44×44 (`avatar-testimonial-01..24`, tự fallback sang vòng tròn chữ cái đầu khi lỗi tải ảnh). Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.  
 * **Bám mockup, giữ bảng màu (`FE-D-09`):** Các màn hình có ảnh trong `docs/mockups/` bám theo bố cục của ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css`; không dùng màu tím của ảnh. Mockup chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec thì theo Spec (bảng đối chiếu ở `docs/ui-spec.md` §6.7).  
-* **Welcome v2 (`FE-D-26` đến `FE-D-35`), hiệu ứng con trỏ (`FE-D-22`) và linh vật (`FE-D-25`, `FE-D-36`):** là yêu cầu chính thức từ 29/12/2026. Linh vật không được che nút: trong ứng dụng nó chỉ hiện khi nằm trong sidebar. Cả ba tôn trọng `prefers-reduced-motion`. Đặc tả: `docs/ui-spec.md` §4.7, §4.8, §6.1.
+* **Welcome v2 (`FE-D-26` đến `FE-D-35`), hiệu ứng con trỏ (`FE-D-22`) và linh vật (`FE-D-25`, `FE-D-36`):** là yêu cầu chính thức từ 29/12/2026 (cập nhật v2.3 ngày 30/12/2026). Welcome sử dụng 6 video thực tế (`media-intro` 1080p 60fps và 5 video `TutorialRows` 1280×800) với trình phát tối giản (`MediaSlot`: bỏ controls mặc định, thanh tua cam khi hover, bấm giữa để tạm dừng/phát), `IntroVideo` phát ngay khi lộ diện, 5 figure động HTML/CSS khớp giao diện LearnClass thật. Linh vật trên Welcome ẩn ở Hero & IntroVideo và bò từ mép phải vào khi cuộn tới `#testimonials` (bò ra khi cuộn ngược lên); trong ứng dụng chỉ hiện khi nằm trong sidebar (`PM-06`), không che nút. Cả ba tôn trọng `prefers-reduced-motion`. Đặc tả: `docs/ui-spec.md` §4.7, §4.8, §6.1.
 
 ---
 
@@ -478,7 +479,7 @@ Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm 
 | **NFR-09** | E, Must | Giao diện tách biệt rõ luồng Teacher/Student; thông báo lỗi cụ thể; có hộp thoại xác nhận trước khi xóa/nộp bài. | Kiểm thử giao diện (UI QA) theo danh sách kiểm tra từng màn hình. |
 | **NFR-10** | A, Must | **Hiệu năng cơ bản (Chốt U-16):** Hệ thống đáp ứng tối thiểu 50 người dùng thao tác đồng thời (quy mô 1–2 lớp học làm bài cùng lúc); thời gian phản hồi API thông thường $< 1.5\text{ giây}$ và tải file 10MB $< 5\text{ giây}$ trong mạng nội bộ/tiêu chuẩn. | Kiểm thử tải cơ bản và đo thời gian phản hồi trên công cụ Developer Tools (Network). |
 
-**Giới hạn triển khai (chốt 29/12/2026, `KT-014`): chỉ chạy một tiến trình Backend cho mỗi database.** Hệ thống theo dõi các yêu cầu lưu/nộp Quiz và nộp file đang xử lý trong bộ nhớ của một JVM (`QuizAttemptInFlightTracker`, `SubmissionProcessingRegistry`). Nếu chạy từ hai Backend trên cùng database, tiến trình này không thấy yêu cầu của tiến trình kia, nên một bài đến đúng hạn có thể bị tự thu, bị mở kết quả hoặc cho chấm sớm (trái `QZ-07`, `QZ-10`, `AS-07`). Muốn chạy nhiều Backend phải chuyển trạng thái này sang nơi dùng chung trước.
+**Giới hạn triển khai (chốt 29/12/2026, `KT-013`): chỉ chạy một tiến trình Backend cho mỗi database.** Hệ thống theo dõi các yêu cầu lưu/nộp Quiz và nộp file đang xử lý trong bộ nhớ của một JVM (`QuizAttemptInFlightTracker`, `SubmissionProcessingRegistry`). Nếu chạy từ hai Backend trên cùng database, tiến trình này không thấy yêu cầu của tiến trình kia, nên một bài đến đúng hạn có thể bị tự thu, bị mở kết quả hoặc cho chấm sớm (trái `QZ-07`, `QZ-10`, `AS-07`). Muốn chạy nhiều Backend phải chuyển trạng thái này sang nơi dùng chung trước.
 
 ### **10.2. Chuẩn giao tiếp API (Standard API Contract)**
 
@@ -644,7 +645,7 @@ Toàn bộ các tiêu chí dưới đây là điều kiện bắt buộc (**Must
 1. Ứng dụng Web **LearnClass** hoạt động hoàn chỉnh, phục vụ trực tiếp buổi Demo nghiệm thu.  
 2. Toàn bộ mã nguồn (Source code) Backend, Frontend và file `docker-compose.yml` trên GitLab.  
 3. Bản Đặc tả yêu cầu sản phẩm (tài liệu `Spec.md` này).  
-4. Tài liệu Thiết kế hệ thống (Sơ đồ ERD cơ sở dữ liệu và danh sách REST API).  
+4. Tài liệu Thiết kế hệ thống (Sơ đồ ERD cơ sở dữ liệu `docs/erd.md`, Hợp đồng REST API `docs/api.md`, Đặc tả UI/UX & Kiến trúc Frontend SDD `docs/ui-spec.md` + `docs/frontend/`).  
 5. Bộ kịch bản kiểm thử (Test Cases), dữ liệu mẫu (Seed data) và báo cáo kết quả kiểm thử của M1.  
 6. Tài liệu Hướng dẫn cài đặt, khởi chạy và sử dụng cơ bản kèm Báo cáo tổng kết dự án.
 

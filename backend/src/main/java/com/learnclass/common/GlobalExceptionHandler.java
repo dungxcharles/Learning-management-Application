@@ -142,7 +142,7 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of(400, "BAD_REQUEST", "Dữ liệu multipart không hợp lệ"));
     }
 
-    /** JSON hỏng hoặc sai kiểu → 400; ký tự NUL trong chuỗi → 400 kèm tên trường (KT-008) */
+    /** JSON hỏng hoặc sai kiểu → 400; ký tự NUL trong chuỗi → 400 kèm tên trường (KT-007) */
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ApiError> handleUnreadable(HttpMessageNotReadableException ex) {
         if (ex.getCause() instanceof NulCharacterException nul) {

@@ -1166,7 +1166,7 @@
 }
 
 /* Progress KPI Grid — RMK-03.03 (UI-12 / AC-RMK-06).
-   Columns follow the width of the content area: a media query cannot see the 240px sidebar (KT-017). */
+   Columns follow the width of the content area: a media query cannot see the 240px sidebar (KT-016). */
 .progress-content {
   container-type: inline-size;
 }

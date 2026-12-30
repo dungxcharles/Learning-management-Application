@@ -1203,6 +1203,190 @@
 }
 
 /* =========================================================
+   10.7 Welcome Lazy Stroll-In / Stroll-Out (Hero/Intro hidden -> Testimonials)
+   ========================================================= */
+.mascot--stroll-in {
+  animation: mascotStrollIn 2200ms linear forwards;
+  will-change: transform, opacity;
+}
+
+.mascot--stroll-out {
+  animation: mascotStrollOut 1700ms linear forwards;
+  will-change: transform, opacity;
+}
+
+.mascot--stroll-in .mascot-toggle-btn,
+.mascot--stroll-out .mascot-toggle-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mascot-toggle-btn {
+  transition: opacity 280ms var(--ease-out), background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+
+/* 4 unhurried lazy crawl steps from offscreen right into resting spot */
+@keyframes mascotStrollIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(156px, 0, 0);
+  }
+  7% {
+    opacity: 1;
+    transform: translate3d(144px, 0, 0);
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(108px, 0, 0);
+  }
+  33% {
+    opacity: 1;
+    transform: translate3d(102px, 0, 0);
+  }
+  52% {
+    opacity: 1;
+    transform: translate3d(64px, 0, 0);
+  }
+  61% {
+    opacity: 1;
+    transform: translate3d(58px, 0, 0);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(20px, 0, 0);
+  }
+  89% {
+    opacity: 1;
+    transform: translate3d(12px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 3 unhurried lazy crawl steps back offscreen to the right */
+@keyframes mascotStrollOut {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(44px, 0, 0);
+  }
+  36% {
+    opacity: 1;
+    transform: translate3d(50px, 0, 0);
+  }
+  64% {
+    opacity: 1;
+    transform: translate3d(102px, 0, 0);
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(108px, 0, 0);
+  }
+  88% {
+    opacity: 0.85;
+    transform: translate3d(136px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(160px, 0, 0);
+  }
+}
+
+/* Low-slung lazy crawl body posture & waddle rhythm (keyed on container class so brain cleanup never overrides) */
+.mascot--stroll-in .mascot-cat .cat-rig {
+  animation: catStrollWaddle 550ms ease-in-out infinite;
+}
+
+.mascot--stroll-out .mascot-cat .cat-rig {
+  animation: catStrollWaddleOut 560ms ease-in-out infinite;
+}
+
+.mascot--stroll-in .mascot-cat .cat-body,
+.mascot--stroll-out .mascot-cat .cat-body {
+  animation: catStrollBody 550ms ease-in-out infinite;
+}
+
+.mascot--stroll-in .mascot-cat .cat-head,
+.mascot--stroll-out .mascot-cat .cat-head {
+  animation: catStrollHead 550ms ease-in-out infinite;
+}
+
+.mascot--stroll-in .mascot-cat .cat-tail,
+.mascot--stroll-out .mascot-cat .cat-tail {
+  animation: catStrollTail 1100ms ease-in-out infinite;
+}
+
+.mascot--stroll-in .mascot-cat .cat-paws,
+.mascot--stroll-out .mascot-cat .cat-paws {
+  animation: catStrollPaws 550ms ease-in-out infinite;
+}
+
+@keyframes catStrollWaddle {
+  0%, 100% {
+    transform: translateY(2px) rotate(-3deg);
+  }
+  45% {
+    transform: translateY(-2px) rotate(2.5deg);
+  }
+  70% {
+    transform: translateY(1px) rotate(1deg);
+  }
+}
+
+@keyframes catStrollWaddleOut {
+  0%, 100% {
+    transform: scaleX(-1) translateY(2px) rotate(-3deg);
+  }
+  45% {
+    transform: scaleX(-1) translateY(-2px) rotate(2.5deg);
+  }
+  70% {
+    transform: scaleX(-1) translateY(1px) rotate(1deg);
+  }
+}
+
+@keyframes catStrollBody {
+  0%, 100% {
+    transform: translateY(3px) scaleX(1.07) scaleY(0.91);
+  }
+  50% {
+    transform: translateY(1px) scaleX(1.02) scaleY(0.95);
+  }
+}
+
+@keyframes catStrollHead {
+  0%, 100% {
+    transform: translate(-3px, 5px) rotate(-3deg);
+  }
+  50% {
+    transform: translate(-1px, 3px) rotate(2deg);
+  }
+}
+
+@keyframes catStrollTail {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes catStrollPaws {
+  0%, 100% {
+    transform: translateX(-3px);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+/* =========================================================
    11. Responsive (< 768px), Desktop Sidebar Dock & Reduced Motion (§9.1, §10)
    ========================================================= */
 /* Dock mascot into the unused lower space of the fixed 240px app sidebar on Desktop
@@ -1233,6 +1417,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mascot--stroll-in,
+  .mascot--stroll-out,
   .mascot-enter,
   .mascot-cat,
   .mascot-cat *,

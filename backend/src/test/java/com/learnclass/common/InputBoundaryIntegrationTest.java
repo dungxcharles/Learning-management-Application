@@ -28,7 +28,7 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** KT-008 (ký tự NUL, năm ngoài 1–9999), KT-015 (locale máy chủ), KT-016 (JSON sai kiểu): dữ liệu client sai phải là 400. */
+/** KT-007 (ký tự NUL, năm ngoài 1–9999), KT-014 (locale máy chủ), KT-015 (JSON sai kiểu): dữ liệu client sai phải là 400. */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @ExtendWith(OutputCaptureExtension.class)
 class InputBoundaryIntegrationTest {
@@ -59,7 +59,7 @@ class InputBoundaryIntegrationTest {
         TestDbCleaner.cleanAll(jdbc);
         teacher = register("kt008_teacher", "TEACHER");
         student = register("kt008_student", "STUDENT");
-        clazz = ok(send("POST", "/classes", teacher, "{\"name\":\"KT-008 Class\"}"), 201);
+        clazz = ok(send("POST", "/classes", teacher, "{\"name\":\"KT-007 Class\"}"), 201);
     }
 
     @AfterEach
@@ -173,7 +173,7 @@ class InputBoundaryIntegrationTest {
         ok(send("POST", "/classes", teacher, "{\"name\":\"123456\",\"description\":\"\"}"), 201);
     }
 
-    /** KT-015: `I` và `i` đổi khác nhau trong locale Thổ Nhĩ Kỳ. */
+    /** KT-014: `I` và `i` đổi khác nhau trong locale Thổ Nhĩ Kỳ. */
     @Test
     void usernameAndJoinCode_doNotDependOnServerLocale() throws Exception {
         jdbc.update("UPDATE classes SET join_code = 'IIII11' WHERE id = ?", clazz.get("id").asLong());

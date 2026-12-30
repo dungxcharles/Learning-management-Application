@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import DocumentLinkedView from './DocumentLinkedView.jsx'
 import { documentService } from '../../services/documentService.js'
+import { useItemSpotlight } from '../../hooks/useItemSpotlight.js'
+import '../../styles/classStream.css'
 import AssetImage from '../AssetImage.jsx'
 import DocumentList from '../DocumentList.jsx'
 import AttachButton from '../AttachButton.jsx'
@@ -86,9 +87,9 @@ export default function DocumentsTab({ classId, isTeacher }) {
     setSubmitting(false)
     setDeleteTarget(null)
     setDeleteLoading(false)
-    if (documentId === null) loadDocs()
+    loadDocs()
     return () => listGuard.current.invalidate()
-  }, [classId, documentId])
+  }, [classId])
 
   const openUploadModal = () => {
     setEditingDoc(null)
@@ -280,14 +281,48 @@ export default function DocumentsTab({ classId, isTeacher }) {
     }
   }
 
-  if (documentId !== null) return <DocumentLinkedView key={`${classId}:${documentId}`} classId={classId} documentId={documentId} onBack={() => {
-    const next = new URLSearchParams(searchParams)
-    next.delete('documentId')
-    setSearchParams(next, { replace: true })
-  }} />
+  const clearDocumentParam = useCallback(() => {
+    setSearchParams((prev) => {
+      if (!prev.has('documentId')) return prev
+      const next = new URLSearchParams(prev)
+      next.delete('documentId')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
+
+  const {
+    spotlightId,
+    phase: spotlightPhase,
+    missingNotice,
+    dismissMissing,
+    dismissSpotlight,
+  } = useItemSpotlight({
+    targetId: documentId,
+    items: documents,
+    loading,
+    loadError,
+    onClearParam: clearDocumentParam,
+  })
 
   return (
     <div>
+      {missingNotice && (
+        <div className="spotlight-missing-banner" role="alert">
+          <p className="spotlight-missing-text">
+            <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+            {STRINGS.stream.spotlight.documentUnavailable}
+          </p>
+          <button
+            type="button"
+            className="spotlight-missing-close"
+            onClick={dismissMissing}
+            aria-label={STRINGS.stream.spotlight.dismiss}
+          >
+            <AssetImage slot="ui-close" alt="" width={14} height={14} />
+          </button>
+        </div>
+      )}
+
       {/* Top action row: Upload button right-aligned for teacher, no h2 (mockup 02) */}
       {isTeacher && (
         <div
@@ -326,6 +361,9 @@ export default function DocumentsTab({ classId, isTeacher }) {
           canManage={isTeacher}
           onEdit={openEditModal}
           onDelete={(doc) => setDeleteTarget(doc)}
+          spotlightId={spotlightId}
+          spotlightPhase={spotlightPhase}
+          onDismissSpotlight={dismissSpotlight}
         />
       )}
 

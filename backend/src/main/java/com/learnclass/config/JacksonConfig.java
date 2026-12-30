@@ -20,8 +20,8 @@ import java.time.Instant;
 
 /**
  * Quy tắc đọc JSON dùng chung cho mọi endpoint.
- * KT-016: giá trị phải đúng kiểu JSON; không tự đổi số/boolean thành chuỗi hoặc chuỗi thành số/boolean.
- * KT-008: ký tự NUL trong chuỗi bị từ chối vì PostgreSQL không lưu được.
+ * KT-015: giá trị phải đúng kiểu JSON; không tự đổi số/boolean thành chuỗi hoặc chuỗi thành số/boolean.
+ * KT-007: ký tự NUL trong chuỗi bị từ chối vì PostgreSQL không lưu được.
  */
 @Configuration
 public class JacksonConfig {

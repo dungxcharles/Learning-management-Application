@@ -4,7 +4,7 @@ Lịch sử các mốc trước nằm nguyên văn ở [evidence/current-archive
 
 ## Hiện hành — Lượt bổ sung sau Đợt 4: PM-08, PM-09, PM-10 (29/12/2026 23:45 GMT+7)
 
-- **Nhánh:** `fix/kt-remediation`, commit nền `cbc47ee`. Bốn đợt `KT-001..026` đã commit; lượt bổ sung nằm trong cây làm việc, chưa commit.
+- **Nhánh:** `fix/kt-remediation`, commit nền `cbc47ee`. Bốn đợt `KT-001..025` đã commit; lượt bổ sung nằm trong cây làm việc, chưa commit.
 - **Đã làm:** nền chuyển động của Welcome hiện lại (`PM-08`); nhãn `Assigned!` chỉ hiện khi giao bài thành công (`PM-09`); Welcome hết cuộn ngang (`PM-10`); gỡ CSS BubbleRail không dùng.
 - **Kết quả:** Frontend 229/229 ở 3 múi giờ, build đạt. FE-MO-03 12/12, FE-WEL v2 9/9. Backend không đổi, 437/437 là số của Đợt 4.
 - **Bằng chứng:** [evidence/kt-remediation.md](evidence/kt-remediation.md), log và ảnh ở [bo-sung](evidence/test-logs/kt-remediation/bo-sung/).

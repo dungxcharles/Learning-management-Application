@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import QuizLinkedView from './QuizLinkedView.jsx'
 import { quizService } from '../../services/quizService.js'
+import { useItemSpotlight } from '../../hooks/useItemSpotlight.js'
+import '../../styles/classStream.css'
 import { createRequestGuard, formatDateTimeGmt7 } from './quizResultAdapter.js'
 import { createBlankQuestion, saveQuizWithQuestions } from './quizSave.js'
 import { toQuizDeadlineInput, readQuizDeadline, isQuizDeadlineLocked } from './quizEditPolicy.js'
@@ -453,13 +454,28 @@ export default function QuizzesTab({ classId, isTeacher }) {
     }
   }
 
-  if (linkedQuizId && activeView === 'list') {
-    return <QuizLinkedView key={`${classId}:${linkedQuizId}`} quizId={linkedQuizId} classId={classId} isTeacher={isTeacher}
-      onBack={() => { const next = new URLSearchParams(searchParams); next.delete('quizId'); setSearchParams(next); loadQuizzes() }}
-      onEdit={openEditEditor}
-      onTake={(quiz) => { setSelectedQuizId(quiz.id); setActiveView('take') }}
-      onResult={(quiz) => { setSelectedQuizId(quiz.id); setSelectedAttemptId(quiz.attemptId ?? null); setActiveView('result') }} />
-  }
+  const clearQuizParam = useCallback(() => {
+    setSearchParams((prev) => {
+      if (!prev.has('quizId')) return prev
+      const next = new URLSearchParams(prev)
+      next.delete('quizId')
+      return next
+    }, { replace: true })
+  }, [setSearchParams])
+
+  const {
+    spotlightId,
+    phase: spotlightPhase,
+    missingNotice,
+    dismissMissing,
+    dismissSpotlight,
+  } = useItemSpotlight({
+    targetId: activeView === 'list' ? linkedQuizId : null,
+    items: quizzes,
+    loading,
+    loadError,
+    onClearParam: clearQuizParam,
+  })
 
   // 1. QUIZ TAKE VIEW
   if (activeView === 'take' && selectedQuizId) {
@@ -815,13 +831,52 @@ export default function QuizzesTab({ classId, isTeacher }) {
           </button>
         </div>
       ) : quizzes.length === 0 ? (
-        <EmptyState
-          message={isTeacher ? STRINGS.quizzes.emptyTeacher : STRINGS.quizzes.emptyStudent}
-          slot="empty-quizzes"
-        />
+        <>
+          {missingNotice && (
+            <div className="spotlight-missing-banner" role="alert">
+              <p className="spotlight-missing-text">
+                <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+                {STRINGS.stream.spotlight.quizUnavailable}
+              </p>
+              <button
+                type="button"
+                className="spotlight-missing-close"
+                onClick={dismissMissing}
+                aria-label={STRINGS.stream.spotlight.dismiss}
+              >
+                <AssetImage slot="ui-close" alt="" width={14} height={14} />
+              </button>
+            </div>
+          )}
+          <EmptyState
+            message={isTeacher ? STRINGS.quizzes.emptyTeacher : STRINGS.quizzes.emptyStudent}
+            slot="empty-quizzes"
+          />
+        </>
       ) : (
-        <div className="list-rows-container">
-          {quizzes.map((quiz) => {
+        <>
+          {missingNotice && (
+            <div className="spotlight-missing-banner" role="alert">
+              <p className="spotlight-missing-text">
+                <AssetImage slot="ui-warning" alt="" width={16} height={16} />
+                {STRINGS.stream.spotlight.quizUnavailable}
+              </p>
+              <button
+                type="button"
+                className="spotlight-missing-close"
+                onClick={dismissMissing}
+                aria-label={STRINGS.stream.spotlight.dismiss}
+              >
+                <AssetImage slot="ui-close" alt="" width={14} height={14} />
+              </button>
+            </div>
+          )}
+          <div
+            className={`list-rows-container ${spotlightId ? 'list-rows-container--spotlight-scope is-spotlighting' : ''}`}
+            data-spotlight-phase={spotlightPhase || undefined}
+          >
+            {quizzes.map((quiz) => {
+              const isSpotlightTarget = spotlightId !== null && String(quiz.id) === String(spotlightId)
             const isPublished = quiz.status === 'PUBLISHED'
             const isWaitingCollection =
               !isTeacher &&
@@ -844,7 +899,13 @@ export default function QuizzesTab({ classId, isTeacher }) {
             }
 
             return (
-              <div key={quiz.id} className="list-row-card">
+              <div
+                key={quiz.id}
+                data-spotlight-id={String(quiz.id)}
+                className={`list-row-card ${isSpotlightTarget ? 'is-spotlight-target' : ''}`}
+                data-spotlight-phase={isSpotlightTarget ? spotlightPhase || undefined : undefined}
+                onPointerDown={spotlightId && !isSpotlightTarget ? dismissSpotlight : undefined}
+              >
                 <div className="list-row-left">
                   <div className="list-row-info">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
@@ -962,7 +1023,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
               </div>
             )
           })}
-        </div>
+          </div>
+        </>
       )}
 
       {/* Delete Confirmation */}

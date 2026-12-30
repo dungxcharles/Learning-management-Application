@@ -4,7 +4,7 @@ Ngày cập nhật: 27/12/2026. Phiên bản: `PART-B v1.0`. Nhánh: `feat/remai
 
 **Phần I (Mục 1–8) là toàn bộ yêu cầu và tiền quyết cần triển khai trong đợt này. Phần II (Mục 9) là các mục loại bỏ hoặc để sau, tuyệt đối chưa triển khai.** Các quyết định phạm vi `PB-D-01` đến `PB-D-04` đã được người phụ trách chốt ngày 27/12/2026.
 
-Nguồn yêu cầu của đợt là `docs/part-b/spec.md`, bổ sung cho [Spec gốc](../../Spec.md) và [Spec STAB v1.1 Phần A](../stabilization/spec.md). Mọi quy tắc phân quyền, bảo mật file, Deadline server UTC, chấm điểm trực tiếp (`fileVersion` 64-hex) và write-once cutoff Notifications hiện hành tiếp tục áp dụng, trừ phần điều hướng Sidebar được cập nhật tường minh bởi quyết định `PB-D-02`. [Plan triển khai](../../plans/part-b/README.md), [Hợp đồng API](../api.md), [ERD & V002](../erd.md) và [Bộ test & GATE](../tests/part-b/README.md) đối chiếu trực tiếp các mã AC trong tài liệu này.
+Nguồn yêu cầu của đợt là `docs/part-b/spec.md`, bổ sung cho [Spec gốc](../../Spec.md) và [Spec STAB v1.1 Phần A](../stabilization/spec.md). Mọi quy tắc phân quyền, bảo mật file, Deadline server UTC, chấm điểm trực tiếp (`fileVersion` 64-hex) và write-once cutoff Notifications hiện hành tiếp tục áp dụng, trừ phần điều hướng Sidebar được cập nhật tường minh bởi quyết định `PB-D-02`. [Plan triển khai](../../plans/part-b/README.md), [Hợp đồng API](../api.md), [ERD & V002](../erd.md), [Đặc tả SDD Frontend v2.0](../frontend/README.md) (`27/12/2026`) và [Bộ test & GATE](../tests/part-b/README.md) đối chiếu trực tiếp các mã AC trong tài liệu này.
 
 ---
 

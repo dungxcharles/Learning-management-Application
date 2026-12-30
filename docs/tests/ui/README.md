@@ -1,6 +1,6 @@
 # Danh mục kiểm thử UI prototype
 
-Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7. Các TC là kịch bản chạy trên trình duyệt. Phần logic có test tự động trong `frontend/test/` (`npm run test:all`, Node test runner, không thêm dependency). Ghi kết quả thật (Đạt / Không đạt / Chưa chạy) vào [evidence/ui.md](../../../evidence/ui.md) hoặc evidence của đợt.
+Nguồn: [docs/ui-spec.md](../../ui-spec.md) §7 và [docs/frontend/testing-and-anti-drift-spec.md](../../frontend/testing-and-anti-drift-spec.md). Các TC là kịch bản chạy trên trình duyệt. Phần logic và luật chống lệch đặc tả có 39 file test tự động trong `frontend/test/` (`npm run test:all` — 236/236 TC, Node test runner, không thêm dependency). Ghi kết quả thật (Đạt / Không đạt / Chưa chạy) vào [evidence/ui.md](../../../evidence/ui.md) hoặc evidence của đợt.
 
 ## Kiểm tra chung cho mọi case
 

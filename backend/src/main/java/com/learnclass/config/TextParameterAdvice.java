@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.InitBinder;
 import java.beans.PropertyEditorSupport;
 
 /**
- * KT-008: từ chối ký tự NUL trong tham số chuỗi (query, multipart), cùng quy tắc với JSON ở {@link JacksonConfig}.
+ * KT-007: từ chối ký tự NUL trong tham số chuỗi (query, multipart), cùng quy tắc với JSON ở {@link JacksonConfig}.
  * Lỗi thành MethodArgumentTypeMismatchException → 400 kèm tên trường.
  */
 @ControllerAdvice
