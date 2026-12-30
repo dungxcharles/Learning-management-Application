@@ -2,7 +2,7 @@ package com.learnclass.common;
 
 import java.time.Instant;
 
-/** KT-007: hạn nộp chỉ nhận năm 1–9999 (UTC); ngoài khoảng này PostgreSQL hoặc giao diện không biểu diễn được. */
+/** KT-008: hạn nộp chỉ nhận năm 1–9999 (UTC); ngoài khoảng này PostgreSQL hoặc giao diện không biểu diễn được. */
 public final class DeadlineRange {
 
     public static final String MESSAGE = "Năm của hạn nộp phải từ 1 đến 9999";

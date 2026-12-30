@@ -1,7 +1,7 @@
 # LearnClass Frontend — Đặc tả Kiến trúc & Hợp đồng Component (Component Specification)
 
-**Mã tài liệu:** `FE-SDD-03` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 3 (*Component Specification*)  
-**Lịch sử chốt đặc tả trước triển khai:** `v1.0` (14/11/2026 — Primitives, Layout, Core Class Tabs & Hooks nền) → `v1.2` (07/12/2026 — `STAB` `AccountMenu`, `DocumentRowMenu`, `GlobalResourcesPage`, `StreamTab`, `NotificationsPage`) → `v2.0` (27/12/2026 — `PART-B` `HomePage`, `OverviewDocumentsPage`, `ResultsPage`, `DocumentPreviewModal`, `AssignmentSubmissionsView` direct grading) → `v2.1` (29/12/2026 — `RMK` `Breadcrumb`, `Modal` focus guard, Welcome v2/Motion/Mascot, `useScreenGuard`, `useUnsavedChangesGuard`) → `v2.2` (30/12/2026 — `MediaSlot` v2.3 & `useItemSpotlight`)  
+**Mã tài liệu:** `FE-SDD-03` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 3 (*Component Specification*)
+**Biên soạn tổng hợp:** `30/12/2026` từ các mốc đặc tả nguồn `09/11/2026` → `30/12/2026` (`ui-spec`, `STAB`, `PART-B`, `RMK`, `KT-001..026`, Welcome v2.3, `FE-STR-01`, `CR-DOC-ATTACH`, `CR-AS-SCORE-LABEL`)
 **Tệp thực thi chuẩn:** `frontend/src/components/**` · `frontend/src/pages/**` · `frontend/src/hooks/**` · `frontend/src/context/**` · [docs/ui-index.md](../ui-index.md)
 
 ---
@@ -29,6 +29,7 @@ frontend/src/
 │   ├── useMediaQuery.js                      # Theo dõi media query (MASCOT_DOCK_QUERY)
 │   ├── usePinnedSteps.js                     # Ghim bước theo cuộn cho FigureShowcase
 │   ├── useItemSpotlight.js                   # Hiệu ứng Jump & Fast Pop Spotlight (FE-STR-01)
+│   ├── itemSpotlightLogic.js                 # Máy trạng thái thuần & nhịp thời gian của useItemSpotlight
 │   ├── useScreenGuard.js                     # Kiểm người dùng còn ở màn đã bấm gửi (KT-003)
 │   ├── useUnsavedChangesGuard.js             # Hỏi trước khi rời màn khi còn dữ liệu chưa lưu
 │   ├── unsavedChangesRegistry.js             # Registry toàn cục cho Switch account / Sign out
@@ -48,9 +49,8 @@ frontend/src/
 │   │   ├── DocumentList.jsx, DocumentRowMenu.jsx (+ documentMenuPosition.js)
 │   │   ├── DocumentPreviewModal.jsx (+ documentPreviewAndBatch.js, documentFileSelection.js)
 │   ├── class/                                # Nghiệp vụ 6 tab trong lớp + Pure Coordinators
-│   │   ├── StreamTab.jsx, DocumentsTab.jsx, DocumentLinkedView.jsx
+│   │   ├── StreamTab.jsx, DocumentsTab.jsx
 │   │   ├── QuizzesTab.jsx (+ quizSave.js, quizEditPolicy.js, quizPresets.js)
-│   │   ├── QuizLinkedView.jsx
 │   │   ├── QuizTakeView.jsx (+ quizTimer.js, quizAutosaveQueue.js, quizDraftStorage.js, quizSubmitSnapshot.js)
 │   │   ├── QuizResultView.jsx (+ quizResultAdapter.js)
 │   │   ├── AssignmentsTab.jsx (+ assignmentSavePublish.js)
@@ -134,7 +134,7 @@ frontend/src/
   | `initialFocusRef` | `RefObject` | Không | `undefined` | Phần tử ưu tiên focus khi mở; mặc định chọn ô nhập đầu tiên hoặc nút đầu tiên. |
   | `children` | `ReactNode` | Có | — | Nội dung modal. |
 - **`ConfirmModal` Props:** `{ open, title, message, confirmLabel, cancelLabel, danger = false, onConfirm, onCancel, loading = false }`.
-- **States & A11y (`KT-012`, `KT-003`):** Mở chỉ khi `open === true`; `ConfirmModal` luôn đưa focus vào nút `Cancel` để tránh nhấn nhầm `Enter`; `Tab`/`Shift+Tab` xoay vòng trong modal (`getTabTarget`); khi nút đang focus bị `disabled` lúc gửi thì `getFocusRecovery` giữ focus ở lại dialog; đóng modal trả focus về `openerRef`.
+- **States & A11y (`KT-013`, `KT-003`):** Mở chỉ khi `open === true`; `ConfirmModal` luôn đưa focus vào nút `Cancel` để tránh nhấn nhầm `Enter`; `Tab`/`Shift+Tab` xoay vòng trong modal (`getTabTarget`); khi nút đang focus bị `disabled` lúc gửi thì `getFocusRecovery` giữ focus ở lại dialog; đóng modal trả focus về `openerRef`.
 
 ### 2.7. `Toast` (`components/Toast.jsx`, `context/ToastContext.jsx`, `toastPlacement.js`)
 - **Props / Context:** `ToastProvider` cung cấp `useToast() => { showToast({ type: 'success'|'error'|'info', message, duration = 4000 }) }`.
@@ -168,24 +168,22 @@ frontend/src/
 | **`DocumentList`** (`components/DocumentList.jsx`) | — | Bảng danh sách tài liệu của lớp; gắn `FileChip`, thời gian `GMT+7`, nút `Preview`/`Download` (Student) hoặc `DocumentRowMenu` (Teacher), hỗ trợ class highlight hàng spotlight (`FE-STR-01`). |
 | **`DocumentRowMenu`** (`components/DocumentRowMenu.jsx`) | `documentMenuPosition.js` (`getDocumentMenuPosition`) | Menu thao tác `Preview / Edit / Download / Delete` render qua portal `document.body` với `position: fixed` theo viewport, tự lật lên khi sát đáy, tự đóng khi cuộn ngoài menu (`STAB-05`). |
 | **`DocumentPreviewModal`** (`components/DocumentPreviewModal.jsx`) | `documentPreviewAndBatch.js`, `documentFileSelection.js` | Modal xem trước tài liệu qua JWT Blob: `.txt` render `<pre>` (0 `dangerouslySetInnerHTML`), `.pdf` render `<iframe>` Blob URL (tự `revokeObjectURL` khi đóng), `.docx` hiện metadata `GMT+7` + nút `Download`. |
-| **`DocumentLinkedView`** (`components/class/DocumentLinkedView.jsx`) | — | Component hỗ trợ hiển thị/điều hướng liên kết sâu tài liệu trong lớp (giữ tương thích luồng điều hướng tài liệu). |
 | **`StreamTab`** (`components/class/StreamTab.jsx`) | `services/streamData.js` | Luồng hoạt động chỉ đọc (`FE-D-11`), sắp theo `publishedAt ?? createdAt` (`STAB-09`); bấm mục Document/Quiz điều hướng kèm query kích hoạt Spotlight. |
-| **`DocumentsTab`** (`components/class/DocumentsTab.jsx`) | `documentFileSelection.js`, `documentPreviewAndBatch.js`, `useItemSpotlight` | Quản lý tài liệu trong lớp: upload đơn hoặc nhiều file tuần tự báo kết quả từng file, autofill tiêu đề bỏ đuôi mở rộng cuối, sửa/thay file, xác nhận xóa, xử lý mất phản hồi upload (`KT-003`), chạy Fast Pop Spotlight khi mở `?documentId=`. |
-| **`QuizzesTab`** (`components/class/QuizzesTab.jsx`) | `quizSave.js`, `quizEditPolicy.js`, `quizPresets.js`, `useItemSpotlight` | Danh sách Quiz + Trình soạn thảo Quiz của Teacher: 5 preset `Time Limit`, lưu Quiz+câu hỏi chống trùng (`SUP-16`), khóa sửa/chỉ gia hạn sau Attempt đầu (`QZ-11`), tải lại sau `409`, chạy Fast Pop Spotlight khi mở `?quizId=`. |
-| **`QuizLinkedView`** (`components/class/QuizLinkedView.jsx`) | — | Xử lý liên kết sâu `?quizId=` kiểm tra `classId`/quyền và đọc metadata trước khi cho hành động. |
+| **`DocumentsTab`** (`components/class/DocumentsTab.jsx`) | `documentFileSelection.js`, `documentPreviewAndBatch.js`, `useItemSpotlight` | Quản lý tài liệu trong lớp: upload đơn hoặc nhiều file tuần tự (cộng dồn qua nhiều lần bấm `Attach`, `CR-DOC-ATTACH`) báo kết quả từng file, autofill tiêu đề bỏ đuôi mở rộng cuối, sửa/thay file, xác nhận xóa, xử lý mất phản hồi upload (`KT-003`), chạy Fast Pop Spotlight khi mở `?documentId=` (refetch 1 lần nếu danh sách đã tải chưa chứa mục đó). |
+| **`QuizzesTab`** (`components/class/QuizzesTab.jsx`) | `quizSave.js`, `quizEditPolicy.js`, `quizPresets.js`, `useItemSpotlight` | Danh sách Quiz + Trình soạn thảo Quiz của Teacher: 5 preset `Time Limit`, lưu Quiz+câu hỏi chống trùng (`SUP-16`), khóa sửa/chỉ gia hạn sau Attempt đầu (`QZ-11`), tải lại sau `409`, chạy Fast Pop Spotlight khi mở `?quizId=` (refetch 1 lần nếu danh sách đã tải chưa chứa mục đó, không tự mở lượt làm bài). |
 | **`QuizTakeView`** (`components/class/QuizTakeView.jsx`) | `quizTimer.js`, `quizAutosaveQueue.js`, `quizDraftStorage.js`, `quizSubmitSnapshot.js` | Giao diện làm Quiz 1 câu/màn + lưới câu hỏi đánh số; gắn `data-quiz-taking="true"` ẩn Mascot; đếm ngược theo `serverTime`; autosave tuần tự + khôi phục nháp; nộp thủ công hoặc tự thu khi hết giờ; đối chiếu trạng thái khi mất phản hồi mạng (`PM-02`). |
 | **`QuizResultView`** (`components/class/QuizResultView.jsx`) | `quizResultAdapter.js` | Kết quả Quiz cho Student (ẩn đáp án chi tiết trước Deadline theo `QZ-10`) và bảng danh sách Attempt cho Teacher có nút `View` thật trên từng hàng và trả focus khi quay lại (`KT-004`). |
-| **`AssignmentsTab`** (`components/class/AssignmentsTab.jsx`) | `assignmentSavePublish.js` | Danh sách & Form Assignment cho Teacher (`Save Draft` / `Save & Publish` chống tạo trùng `PB-02.04`, khóa sửa theo `AS-09`, phát `mascot.play('assign')` đúng 1 lần khi Publish thành công `PM-09`) + Chi tiết/Nộp/Thay file cho Student (phát `mascot.play('submit')`). |
+| **`AssignmentsTab`** (`components/class/AssignmentsTab.jsx`) | `assignmentSavePublish.js` | Danh sách & Form Assignment cho Teacher (`Save Draft` / `Save & Publish` chống tạo trùng `PB-02.04`, khóa sửa theo `AS-09`, phát `mascot.play('assign')` đúng 1 lần khi Publish thành công `PM-09`) + Chi tiết/Nộp/Thay file cho Student (phát `mascot.play('submit')`, hiển thị `Score: X / 10` theo `CR-AS-SCORE-LABEL`). |
 | **`AssignmentSubmissionsView`** (`components/class/AssignmentSubmissionsView.jsx`) | `services/assignmentGrading.js`, `useUnsavedChangesGuard` | Bảng bài nộp & chấm điểm trực tiếp từng dòng của Teacher (`CR 1c5194f`), gửi `fileVersion`, khóa chấm trước Deadline, polling không chồng request, cảnh báo rời trang khi còn điểm chưa lưu (`SUP-19`). |
 | **`MembersTab`** (`components/class/MembersTab.jsx`) | — | Danh sách học sinh của lớp (chỉ Teacher), ngày tham gia `GMT+7`, xóa thành viên qua `ConfirmModal` tuân thủ điều kiện `CL-04`. |
-| **`ProgressTab`** (`components/class/ProgressTab.jsx`) | `services/progressService.js`, `quizProgress.js`, `assignmentProgress.js`, `progressPolling.js` | Bộ chọn Quiz/Assignment đồng bộ `?type=&id=` (`AUD-04`), 6 thẻ KPI đọc trực tiếp `stats` từ server co giãn `@container` (`KT-016`), polling 5s giữ số liệu khi lỗi mạng tạm thời (`KT-011`). |
+| **`ProgressTab`** (`components/class/ProgressTab.jsx`) | `services/progressService.js`, `quizProgress.js`, `assignmentProgress.js`, `progressPolling.js` | Bộ chọn Quiz/Assignment đồng bộ `?type=&id=` (`AUD-04`), 6 thẻ KPI đọc trực tiếp `stats` từ server co giãn `@container` (`KT-017`), polling 5s giữ số liệu khi lỗi mạng tạm thời (`KT-012`). |
 
 ---
 
 ## 5. Đặc tả Nhóm Welcome v2, Motion & Mascot
 
 ### 5.1. Welcome v2 (`components/welcome/**`)
-- **Cấu trúc lắp ráp trong `WelcomePage.jsx`:** `HeroShaderBackground` (WebGL + fallback tĩnh `PM-08`), `WelcomeNavbar` (sticky 3 vùng, tự ẩn khi `IntroVideo` phóng to `scale >= 0.88`), `IntroVideo` (nhận prop `hero={<WelcomeHero />}` chứa 6 `FloatingChip` & `DrawnUnderline`, phóng to/thu nhỏ đối xứng `0.45 → 1.00 → 0.45`), `TestimonialsMarquee` (lắp 24 `TestimonialCard` + `TestimonialAvatar` fallback vòng tròn initials), `FigureShowcase` (ghim 5 bước bằng `usePinnedSteps` đi cùng 5 figure HTML/CSS thuần 100% token: `WeeklyClassesFigure`, `QuickQuizzesFigure`, `HomeworkProjectsFigure`, `ExamReviewFigure`, `ProgressCheckinsFigure`), `StatementSection` (`variant="setup" | "roles"`), `BenefitsPanel` (3 lợi ích), `FeaturesPanel` (lưới 3×2), `TutorialRows` (5 hàng video `MediaSlot`, `overflow-x: clip` `PM-10`), `Faq` (accordion 8 câu `<button aria-expanded>`), `WelcomeFooter` & `FooterWordmark`.
+- **Cấu trúc lắp ráp trong `WelcomePage.jsx`:** `HeroShaderBackground` (WebGL + fallback tĩnh `PM-08`), `WelcomeNavbar` (sticky 3 vùng, tự ẩn khi `IntroVideo` phóng to `scale >= 0.88`), `IntroVideo` (nhận prop `hero={<WelcomeHero />}` chứa 6 `FloatingChip` & `DrawnUnderline`, phóng to/thu nhỏ đối xứng `0.45 → 1.00 → 0.45`), `TestimonialsMarquee` (lắp 24 `TestimonialCard` + `TestimonialAvatar` dùng vòng tròn chữ cái đầu tên theo `KT-006`/`D5`), `FigureShowcase` (ghim 5 bước bằng `usePinnedSteps` đi cùng 5 figure HTML/CSS thuần 100% token: `WeeklyClassesFigure`, `QuickQuizzesFigure`, `HomeworkProjectsFigure`, `ExamReviewFigure`, `ProgressCheckinsFigure`), `StatementSection` (`variant="setup" | "roles"`), `BenefitsPanel` (3 lợi ích), `FeaturesPanel` (lưới 3×2), `TutorialRows` (5 hàng video `MediaSlot`, `overflow-x: clip` `PM-10`), `Faq` (accordion 8 câu `<button aria-expanded>`), `WelcomeFooter` & `FooterWordmark`.
 
 ### 5.2. Bộ Motion (`components/motion/*.jsx`)
 - **`SplitText`:** Tách chữ để vào từng ký tự/từ theo `--letter-stagger`; tắt hoàn toàn khi reduced-motion.
@@ -209,7 +207,7 @@ frontend/src/
 | `usePrefersReducedMotion` (`hooks/usePrefersReducedMotion.js`) | `() => boolean` | Theo dõi media query `(prefers-reduced-motion: reduce)` động. |
 | `useMediaQuery` (`hooks/useMediaQuery.js`) | `(query) => boolean` | Theo dõi bất kỳ media query nào và cập nhật khi resize (`PM-06`). |
 | `usePinnedSteps` (`hooks/usePinnedSteps.js`) | `({ count, ... }) => { activeIndex, setStep, ... }` | Ghim và tính bước đang xem theo cuộn qua `scrollScheduler.js` cho `FigureShowcase`. |
-| `useItemSpotlight` (`hooks/useItemSpotlight.js`) | `({ targetId, items, loading, loadError, onClearParam }) => spotlightState` | Quản lý toàn bộ vòng đời Fast Pop Spotlight (`100ms → 240ms → 650ms → 260ms`), cuộn giữa khung, ngắt sớm khi tương tác, dọn query URL (`FE-STR-01`). |
+| `useItemSpotlight` (`hooks/useItemSpotlight.js`) & `itemSpotlightLogic.js` | `({ targetId, scopeKey, items, loading, loadError, onRefetch, onClearParam }) => spotlightState` | Quản lý vòng đời Fast Pop Spotlight (`100ms → 240ms → 650ms → 260ms`, reduced-motion `800ms`), refetch đúng 1 lần theo `scopeKey:id` nếu danh sách đã tải chưa chứa mục tiêu trước khi báo cảnh báo, cuộn giữa khung, ngắt sớm khi tương tác và dọn query URL (`FE-STR-01`). |
 | `useScreenGuard` (`hooks/useScreenGuard.js`) | `(key) => () => { isHere() }` | Xác nhận sau khi request bất đồng bộ hoàn tất người dùng vẫn đang ở đúng màn hình/lớp đó (`KT-003`). |
 | `useUnsavedChangesGuard` (`hooks/useUnsavedChangesGuard.js`) | `(dirty) => { asking, requestLeave, stay, discard }` | Chặn rời trang trong app + `beforeunload` khi còn điểm chưa lưu (`SUP-19`); kết nối với `unsavedChangesRegistry.js` (`registerUnsavedGuard`, `confirmUnsavedLeave`) cho `AccountMenu` (`KD-11`). |
 | `useMascotBrain` (`hooks/useMascotBrain.js`) | `(options) => mascotBrainState` | Điều khiển hành vi nhìn theo chuột (400px), giơ vuốt (150px), liếm lông/ngủ sau 30s nhàn rỗi. |

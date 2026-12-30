@@ -154,7 +154,7 @@ class QuizEditIntegrationTest {
         assertEquals(HttpStatus.NO_CONTENT, request(HttpMethod.DELETE, "/quizzes/" + draft.getId(), ownerToken, null, Void.class).getStatusCode());
     }
 
-    /** KT-006 (D1): Quiz đã giao, 0 Attempt chỉ được giữ hạn cũ hoặc chọn hạn tương lai. */
+    /** KT-007 (D1): Quiz đã giao, 0 Attempt chỉ được giữ hạn cũ hoặc chọn hạn tương lai. */
     @Test void publishedQuizWithoutAttemptsRejectsAnotherPastDeadlineAndKeepsData() {
         for (Instant current : List.of(Instant.now().plusSeconds(600), Instant.now().minusSeconds(600))) {
             Quiz quiz = quiz(current.truncatedTo(ChronoUnit.MICROS));

@@ -107,6 +107,94 @@ export function deriveBatchDocumentTitle(fileName) {
   return base || trimmedName
 }
 
+function fileIdentityKey(file) {
+  const name = typeof file?.name === 'string' ? file.name : ''
+  const size = Number(file?.size ?? 0)
+  const lastModified = file?.lastModified ?? null
+  return `${name}\0${size}\0${lastModified === null ? 'none' : lastModified}`
+}
+
+/**
+ * CR-DOC-ATTACH: Appends newly picked valid files onto the current Upload Document selection.
+ * Invalid files are rejected without modifying existing files; exact duplicates (name + size + lastModified) are skipped.
+ */
+export function mergeDocumentUploadSelection(
+  existingFiles,
+  pickedFiles,
+  { accept = '.pdf,.docx,.txt', maxSizeMB = 10, errorMessages = DEFAULT_ERROR_MESSAGES } = {},
+) {
+  const messages = { ...DEFAULT_ERROR_MESSAGES, ...errorMessages }
+  const existing = Array.isArray(existingFiles) ? existingFiles.filter(Boolean) : []
+  const picked = Array.isArray(pickedFiles)
+    ? pickedFiles.filter(Boolean)
+    : Array.from(pickedFiles || []).filter(Boolean)
+
+  if (picked.length === 0) {
+    return {
+      files: [...existing],
+      added: [],
+      rejected: [],
+      skippedDuplicates: [],
+      errorMessage: '',
+      duplicateNotice: '',
+    }
+  }
+
+  const files = [...existing]
+  const seenKeys = new Set(existing.map(fileIdentityKey))
+  const added = []
+  const rejected = []
+  const skippedDuplicates = []
+
+  for (let i = 0; i < picked.length; i += 1) {
+    const candidate = picked[i]
+    const fileName = candidate?.name || `File ${i + 1}`
+    const selection = resolveFileSelection(null, candidate, { accept, maxSizeMB })
+    if (selection.error) {
+      rejected.push({
+        file: candidate,
+        fileName,
+        errorCode: selection.error,
+        errorMessage: messages[selection.error] || messages.uploadFailed,
+      })
+      continue
+    }
+
+    const key = fileIdentityKey(candidate)
+    if (seenKeys.has(key)) {
+      skippedDuplicates.push(candidate)
+      continue
+    }
+
+    seenKeys.add(key)
+    files.push(candidate)
+    added.push(candidate)
+  }
+
+  let errorMessage = ''
+  if (rejected.length === 1 && existing.length === 0 && picked.length === 1) {
+    errorMessage = rejected[0].errorMessage
+  } else if (rejected.length > 0) {
+    errorMessage = rejected.map((item) => `${item.fileName}: ${item.errorMessage}`).join(' ')
+  }
+
+  const duplicateNames = skippedDuplicates.map((item) => item?.name).filter(Boolean)
+  const duplicateNotice = duplicateNames.length === 1
+    ? `Skipped duplicate file already attached: ${duplicateNames[0]}.`
+    : duplicateNames.length > 1
+      ? `Skipped duplicate files already attached: ${duplicateNames.join(', ')}.`
+      : ''
+
+  return {
+    files,
+    added,
+    rejected,
+    skippedDuplicates,
+    errorMessage,
+    duplicateNotice,
+  }
+}
+
 export function validateBatchDocumentFiles(
   files,
   { accept = '.pdf,.docx,.txt', maxSizeMB = 10, errorMessages = DEFAULT_ERROR_MESSAGES } = {},

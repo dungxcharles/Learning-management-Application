@@ -2,7 +2,7 @@
 
 > **Trạng thái (29/12/2026):** bộ plan đã làm xong ở giai đoạn prototype và giữ để truy vết. Sản phẩm nay gọi Backend thật. Case `FE-WEL-02`, `FE-WEL-04` bị thay thế; `FE-D-01`, `FE-D-07` hết hiệu lực. Welcome v2, linh vật và hiệu ứng con trỏ được port từ nhánh `UI-prototype_01` mà không có plan riêng ở đây: đặc tả ở [ui-spec](../../docs/ui-spec.md) §4.7, §4.8, §6.1, kịch bản ở [docs/tests/ui](../../docs/tests/ui/README.md).
 
-Nguồn: [docs/ui-spec.md](../../docs/ui-spec.md) và bộ đặc tả Frontend 6 bước SDD [docs/frontend/README.md](../../docs/frontend/README.md) (`v1.0` `14/11/2026`). Bộ plan này dựng **prototype frontend bấm được bằng mock data**, không backend. Làm theo thứ tự bảng dưới; case sau cần case trước (cột Cần trước trong từng file).
+Nguồn: [docs/ui-spec.md](../../docs/ui-spec.md) (và bản tổng hợp 6 bước SDD [docs/frontend/README.md](../../docs/frontend/README.md), biên soạn `30/12/2026`). Bộ plan này dựng **prototype frontend bấm được bằng mock data**, không backend. Làm theo thứ tự bảng dưới; case sau cần case trước (cột Cần trước trong từng file).
 
 ## Quy tắc cho model khi làm một case
 

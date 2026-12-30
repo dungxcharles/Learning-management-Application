@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 236 bài unit & spec-guard test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ bộ unit & spec-guard test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)
@@ -36,9 +36,9 @@ Các lệnh test tách theo nhóm chức năng hiện có trong `frontend/packag
 - `npm run test:notifications` — kiểm 7 loại thông báo Student/Teacher, deep-link và `Mark all as read` (`STAB-11`, `PB-05`)
 - `npm run test:polish` — kiểm autofill tiêu đề tài liệu, `Save & Publish` và preset thời gian Quiz (`PB-02`, `G13`)
 
-15 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `specCompliance`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
+16 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `itemSpotlight`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `specCompliance`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
 
-Bản được kiểm (nhánh `fix/kt-remediation` / `FE-SDD v2.2` `30/12/2026`): `npm run test:all` đạt **236/236** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles (`229/229` tại mốc `PM-10` ngày `29/12/2026` + `7` bài kiểm `specCompliance.test.js`). Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
+Bản được kiểm (nhánh `feat/final-look-ui` đồng bộ `main` ngày `30/12/2026`): `npm run test:all` đạt **246/246** (40 file test) ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
 
 ---
 

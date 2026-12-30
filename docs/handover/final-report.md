@@ -9,8 +9,8 @@
 - **Sản phẩm:** LearnClass — Hệ thống Quản lý Học tập Web (Learning Management System)
 - **Môn học:** Nhập môn Công nghệ Phần mềm — Trường Công nghệ Thông tin và Truyền thông (SoICT), Đại học Bách khoa Hà Nội (HUST)
 - **Đội dự án (Global ICT Program IT-E7, lớp ICT-K69):** Lưu Thành Trung, Nguyễn Tiến Dũng, Nguyễn Khắc Khiêm, Vũ Sinh Hùng, Đinh Huy Nam Khánh, Trần Quang Thắng (phân công vai trò M1–M6 theo [Spec.md §13.1](../../Spec.md))
-- **Bản được kiểm:** nhánh `fix/kt-remediation`, commit nền **`cbc47ee`** cùng thay đổi của lượt bổ sung (`PM-08..10`). Gồm MVP Sprint 1–3, `STAB v1.1`, CR `1c5194f`, `PART-B v1.0`, `QA-01`, `QA-02`, `REL-01`, `AUD-01..09`, `FIND-01..03`, `GK-01..06`, `MIN-01..02`, `RMK v1.0` (`f812fd9`), cải tiến tham gia lại lớp (`25f555f`), `SUP-01..23` (`f6e72e6`, `9472e1c`, `69b4afa`), `KD-01..13` (`d1b3eb5`), port giao diện (`c180cd0`) và `KT-001..025`
-- **Ngày kiểm chứng:** `REL-01` & Zero-Trust Audit lần 1 `28/12/2026`; `RMK v1.0`, `SUP-01..23`, `KD-01..13` và hồi quy cuối `KT-001..025` `29/12/2026`
+- **Bản được kiểm:** nhánh `fix/kt-remediation`, commit nền **`cbc47ee`** cùng thay đổi của lượt bổ sung (`PM-08..10`). Gồm MVP Sprint 1–3, `STAB v1.1`, CR `1c5194f`, `PART-B v1.0`, `QA-01`, `QA-02`, `REL-01`, `AUD-01..09`, `FIND-01..03`, `GK-01..06`, `MIN-01..02`, `RMK v1.0` (`f812fd9`), cải tiến tham gia lại lớp (`25f555f`), `SUP-01..23` (`f6e72e6`, `9472e1c`, `69b4afa`), `KD-01..13` (`d1b3eb5`), port giao diện (`c180cd0`) và `KT-001..026`
+- **Ngày kiểm chứng:** `REL-01` & Zero-Trust Audit lần 1 `28/12/2026`; `RMK v1.0`, `SUP-01..23`, `KD-01..13` và hồi quy cuối `KT-001..026` `29/12/2026`
 - **Bí danh:** `KD-01..13` là đợt kiểm định độc lập 29/12/2026, evidence cũ ghi `QA-01..13` ([bảng đối chiếu](../../PLAN.md#bí-danh-kd-0113)). `QA-01`, `QA-02` là hai case của Sprint 3
 - **Công nghệ cốt lõi:** Java 17/21 · Spring Boot 3.x · Spring Security (JWT + `tokenVersion`) · Spring Data JPA / Hibernate (`ddl-auto=validate`) · PostgreSQL 16/18 (15 bảng) · React 18 · Vite 5 · React Router 6 · Axios (0 thư viện icon ngoài, 0 dependency test ngoài)
 
@@ -23,7 +23,7 @@
 | 1 | Ứng dụng Web **LearnClass** hoàn chỉnh phục vụ Demo §12.7 | Backend Spring Boot ([backend/](../../backend/)) + Frontend React/Vite ([frontend/](../../frontend/)) — đã chạy thông suốt 8/8 bước Demo §12.7 trên trình duyệt thật | **Đạt** |
 | 2 | Toàn bộ mã nguồn Backend, Frontend và `docker-compose.yml` | [backend/pom.xml](../../backend/pom.xml), [backend/src/](../../backend/src/), [frontend/package.json](../../frontend/package.json), [frontend/src/](../../frontend/src/), [docker-compose.yml](../../docker-compose.yml) | **Đạt** |
 | 3 | Bản Đặc tả yêu cầu sản phẩm | [Spec.md](../../Spec.md) (Baseline v2.0 MVP) · [docs/stabilization/spec.md](../stabilization/spec.md) (`STAB v1.1`) · [docs/part-b/spec.md](../part-b/spec.md) (`PART-B v1.0`) · [docs/remark-desktop/spec.md](../remark-desktop/spec.md) (`RMK v1.0`) | **Đạt** |
-| 4 | Tài liệu Thiết kế hệ thống (ERD, REST API, UI/UX & Frontend SDD Specs, Mockups) | [docs/erd.md](../erd.md) (15 bảng) · [docs/api.md](../api.md) (51 endpoints `/api/v1`) · [docs/ui-spec.md](../ui-spec.md) · [docs/frontend/README.md](../frontend/README.md) (`FE-SDD v1.0..v2.2`: 26 Wireframes, Design System, Component, Technical, Testing/Anti-Drift) · [docs/ui-index.md](../ui-index.md) · [docs/mockups/README.md](../mockups/README.md) | **Đạt** |
+| 4 | Tài liệu Thiết kế hệ thống (ERD, REST API, UI Spec, Mockups) | [docs/erd.md](../erd.md) (15 bảng) · [docs/api.md](../api.md) (51 endpoints `/api/v1`) · [docs/ui-spec.md](../ui-spec.md) · [docs/ui-index.md](../ui-index.md) · [docs/mockups/README.md](../mockups/README.md) | **Đạt** |
 | 5 | Bộ kịch bản kiểm thử, dữ liệu mẫu & báo cáo kết quả kiểm thử | [docs/tests/README.md](../tests/README.md) · [docs/tests/e2e-demo.md](../tests/e2e-demo.md) · [docs/handover/demo-seed.md](demo-seed.md) · [evidence/sprint-1.md](../../evidence/sprint-1.md) · [evidence/sprint-2.md](../../evidence/sprint-2.md) · [evidence/sprint-3.md](../../evidence/sprint-3.md) · [evidence/stabilization.md](../../evidence/stabilization.md) · [evidence/part-b.md](../../evidence/part-b.md) · [evidence/remark-desktop.md](../../evidence/remark-desktop.md) · [evidence/supervisor-audit-remediation.md](../../evidence/supervisor-audit-remediation.md) | **Đạt** |
 | 6 | Tài liệu hướng dẫn cài đặt, khởi chạy, sử dụng & Báo cáo tổng kết | [README.md](../../README.md) · [frontend/README.md](../../frontend/README.md) · [docs/handover/final-report.md](final-report.md) (tài liệu này) | **Đạt** |
 
@@ -33,13 +33,13 @@
 
 ### 3.1. Bộ kiểm thử tự động & Đóng gói bản cuối
 
-**Hồi quy cuối `KT-001..025` (29/12/2026, nhánh `fix/kt-remediation`, commit nền `cbc47ee`; frontend chạy lại sau lượt bổ sung `PM-08..10`):**
+**Hồi quy cuối `KT-001..026` (29/12/2026, nhánh `fix/kt-remediation`, commit nền `cbc47ee`; frontend chạy lại sau lượt bổ sung `PM-08..10`):**
 
 | Tầng kiểm thử | Lệnh chuẩn | Kết quả thực tế | Bằng chứng |
 |---|---|---|---|
 | **Backend Unit & Integration** | `mvn -B clean verify`, JDK 17, PostgreSQL 16 UTF-8; 71 lớp test chia ba phần, mỗi phần một database riêng | **437/437 PASS** (`0` fail, `0` error, `0` skip); số của Đợt 4, sau đó Backend không đổi | [Đợt 4](../../evidence/kt-remediation.md) |
 | **Hiệu năng `NFR-10`** | `QuizDeadlineStressIntegrationTest` với `-Dlearnclass.perf=true`, chạy một mình | **Đạt**: 50 học sinh cùng lúc, `p95` cao nhất 179 ms, chậm nhất 184 ms, ngưỡng 1.500 ms | [log](../../evidence/test-logs/kt-remediation/dot-4/hieu-nang.log) |
-| **Frontend Unit Tests** | `npm ci` rồi `npm run test:all` ở `UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles` | **229/229 PASS ở cả 3 múi giờ** (mốc `PM-10`; nâng lên **236/236 PASS** sau khi đồng bộ `specCompliance.test.js` của `FE-SDD v2.2`) | [log](../../evidence/test-logs/kt-remediation/bo-sung/pm10-frontend-test-build.log) · [FE-SDD-05](../frontend/testing-and-anti-drift-spec.md) |
+| **Frontend Unit Tests** | `npm ci` rồi `npm run test:all` ở `UTC`, `Asia/Ho_Chi_Minh`, `America/Los_Angeles` | **229/229 PASS ở cả 3 múi giờ** | [log](../../evidence/test-logs/kt-remediation/bo-sung/pm10-frontend-test-build.log) |
 | **Frontend Production Build & Bundle Audit** | `npm run build` | **PASS** (`index-BoLUMF5y.js` 616.07 kB, `index-C8IDZift.css` 120.98 kB; `0` tham chiếu `demo123`, `loginAs`, `mockDb`, `cls-a`, `demo_teacher`, Google Fonts). Chuỗi `/demo-states` còn một chỗ, là nhãn vùng của linh vật; bản production không có trang này | [log](../../evidence/test-logs/kt-remediation/bo-sung/pm10-frontend-test-build.log) |
 | **Trình duyệt, hai vai trò (Đợt 4)** | JAR và bản build thật, DB mới từ `schema.sql`, `ddl-auto=validate`, Chromium | **578/579**; Demo §12.7 đạt 8/8 bước. Mục Không đạt khi đó là `PM-08`, nay đã sửa | [log](../../evidence/test-logs/kt-remediation/dot-4/hoi-quy-trinh-duyet.log) |
 | **Trình duyệt, lượt bổ sung** | Welcome, linh vật và các trang sau đăng nhập trên bản build mới, Chromium | `PM-08`, `PM-09`, `PM-10` đạt; FE-MO-03 **12/12**, FE-WEL v2 **9/9** trên bản build cuối. `PM-11` để mở (mục 4.2) | [PM-10](../../evidence/test-logs/kt-remediation/bo-sung/pm10-sau.log), [Welcome](../../evidence/test-logs/kt-remediation/bo-sung/pm10-hoi-quy-welcome.log), [kiểm sau sửa](../../evidence/test-logs/kt-remediation/bo-sung/kiem-sau-sua.log), [hai bộ TC](../../evidence/test-logs/kt-remediation/bo-sung/hai-bo-tc.log) |
@@ -69,7 +69,7 @@ Cấu hình vận hành của bản cuối: `DB_POOL_MAX_SIZE` (mặc định **
 | **Hoàn thiện Desktop `RMK v1.0`** | 14 GATE (`RMK-01..05`), 11 AC, Desktop `1366×768` & `1920×1080` | **14/14 GATE**, **11/11 AC Đạt** (`f812fd9`); gồm sửa `FUNC-01` (tham gia lại lớp vẫn bị ẩn) | [docs/tests/remark-desktop/results.md](../tests/remark-desktop/results.md) · [evidence/remark-desktop.md](../../evidence/remark-desktop.md) |
 | **Tham gia lại lớp (`25f555f` + `SUP-09`)** | Nhập lại mã của lớp đã tham gia: báo rõ, mở đúng lớp, giữ trạng thái ẩn | **Đạt**; server trả `alreadyJoined` | [TC-CL-03-03..05](../tests/sprint-1/cl-03.md) · [evidence](../../evidence/supervisor-audit-remediation.md) |
 | **Khắc phục audit `SUP-01..23` & `KD-01..13`** | 23 phát hiện `SUP` + 13 phát hiện kiểm định độc lập `KD-01..13` | `SUP-01..23` đã hoàn tất 3 đợt (`f6e72e6`, `9472e1c`, `69b4afa`); `KD-01..13` đóng trọn **1 P1 + 7 P2 + 5 P3** (riêng `KD-09` sanitize `originalFileName` và giữ nguyên 10 file test cũ theo quyết định người dùng). `SUP-05` ghi nhận ngoại lệ Mobile/Tablet | [mục 3.4](#34-khắc-phục-audit-sup-0123-29122026) · [evidence](../../evidence/supervisor-audit-remediation.md) |
-| **Khắc phục kiểm thử độc lập `KT-001..025`, `PM-01..11`** | 26 phát hiện và 11 mục phát sinh (`PM-11` để mở), bốn đợt và một lượt bổ sung trên nhánh `fix/kt-remediation` | Bảng trạng thái từng mã | [evidence](../../evidence/kt-remediation.md) |
+| **Khắc phục kiểm thử độc lập `KT-001..026`, `PM-01..11`** | 26 phát hiện và 11 mục phát sinh (`PM-11` để mở), bốn đợt và một lượt bổ sung trên nhánh `fix/kt-remediation` | Bảng trạng thái từng mã | [evidence](../../evidence/kt-remediation.md) |
 
 **Chấm bài:** `FE-PL-08` của prototype (một nút **Save all** cho cả bảng) đã được thay bằng chấm trực tiếp từng dòng theo CR `1c5194f` ([báo cáo](../../evidence/cr-grading-direct/report.md)) trong `AssignmentSubmissionsView.jsx`. `SUP-19` bổ sung hộp thoại hỏi trước khi rời màn hình lúc còn phần chưa lưu.
 
@@ -115,7 +115,7 @@ Không đổi `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package
 - **Mobile/Tablet:** `UI-03` (card Assignment ở `390×844`), `UI-06` (thanh nav và tab ở `768×1024`), `UI-10` (bảng `/results` ở `390×844`) cùng phần Mobile của `UI-01`, `UI-04`, `UI-14`, tạm hoãn theo `RMK-D-04`.
 - Trang Documents của Teacher tràn ngang ở `390px`; thuộc phần Mobile đang tạm hoãn.
 - **`PM-11`, tương phản màu cam ở Welcome — Để mở, cần quyết định thiết kế** (`D12`: không đổi bảng màu ở nhánh này). Dưới ngưỡng WCAG AA từ trước: chữ cam `#F97316` đạt 2.80:1 trên nền trắng, 2.05:1 trên vệt nền đậm nhất (cần 3:1 với chữ lớn, 4.5:1 với số thứ tự cỡ nhỏ); nhãn cam đậm 3.26:1 và chữ trắng trên nút cam 2.80:1 (cần 4.5:1). Chữ thường màu tối đạt từ 6.90:1. Số đo: [log](../../evidence/test-logs/kt-remediation/bo-sung/tuong-phan.log).
-- **Chỉ chạy một Backend cho mỗi database** (`KT-013`): trạng thái request nộp bài đang xử lý nằm trong bộ nhớ một JVM. Xem [README.md](../../README.md).
+- **Chỉ chạy một Backend cho mỗi database** (`KT-014`): trạng thái request nộp bài đang xử lý nằm trong bộ nhớ một JVM. Xem [README.md](../../README.md).
 - **`FE-D-08` vẫn mở:** lời chứng thực ở Welcome là nội dung mẫu, phải thay hoặc gỡ trước khi công khai.
 - Upload trên 100 MB bị ngắt kết nối thay vì nhận `413`.
 - Hộp thoại “chưa lưu điểm” nay chặn cả `Sign out` / `Switch account` và `replace` (`KD-11`), nhưng vẫn không chặn được nút Back của trình duyệt.
@@ -143,7 +143,7 @@ Không đổi `schema.sql`, `V001`, `V002`, `backend/pom.xml`, `frontend/package
    - Đợt STAB & CR chấm bài trực tiếp: [evidence/stabilization.md](../../evidence/stabilization.md), [evidence/cr-grading-direct/report.md](../../evidence/cr-grading-direct/report.md)
    - Đợt Phần B (`PB-01..06`): [evidence/part-b.md](../../evidence/part-b.md)
    - Đợt `RMK v1.0` và tham gia lại lớp: [evidence/remark-desktop.md](../../evidence/remark-desktop.md)
-   - Khắc phục `KT-001..025`, `PM-01..11`: [evidence/kt-remediation.md](../../evidence/kt-remediation.md)
+   - Khắc phục `KT-001..026`, `PM-01..11`: [evidence/kt-remediation.md](../../evidence/kt-remediation.md)
    - Khắc phục audit `SUP-01..23` và `KD-01..13`: [evidence/supervisor-audit-remediation.md](../../evidence/supervisor-audit-remediation.md)
    - Nhật ký kiểm chứng giao diện: [evidence/ui.md](../../evidence/ui.md)
    - Log & JSON kiểm chứng chi tiết từng đợt: `evidence/test-logs/sprint-3-lp-02/`, `sprint-3-lp-03-04/`, `part-b-pb-01..06/`, `sprint-3-qa-01/`, `sprint-3-qa-02/`, `sprint-3-rel-01/`, `sprint-3-audit-fixes/`, `remark-desktop/`, `sup-remediation/`

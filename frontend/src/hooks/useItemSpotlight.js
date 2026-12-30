@@ -1,19 +1,30 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion.js'
+import { SPOTLIGHT_TIMINGS, resolveSpotlightEvaluation } from './itemSpotlightLogic.js'
 
-const DELAY_MS = 100
-const POP_IN_MS = 240
-const HOLD_MS = 650
-const POP_OUT_MS = 260
-const REDUCED_HOLD_MS = 800
+const {
+  delayMs: DELAY_MS,
+  popInMs: POP_IN_MS,
+  holdMs: HOLD_MS,
+  popOutMs: POP_OUT_MS,
+  reducedHoldMs: REDUCED_HOLD_MS,
+} = SPOTLIGHT_TIMINGS
 
 /**
  * useItemSpotlight — FE-STR-01
  * Scrolls to a deep-linked item in a class tab (Documents / Quizzes), waits 100ms at rest,
  * then pops it up & out with an orange halo (240ms) -> Hold (650ms) -> drops back down (260ms).
- * Shows a missing-item notice if the linked ID is invalid or no longer in the class.
+ * Refetches once if a valid ID arrives on an already-loaded tab before showing a missing-item notice.
  */
-export function useItemSpotlight({ targetId, items, loading, loadError, onClearParam }) {
+export function useItemSpotlight({
+  targetId,
+  items,
+  loading,
+  loadError,
+  scopeKey = '',
+  onRefetch,
+  onClearParam,
+}) {
   const prefersReduced = usePrefersReducedMotion()
   const [spotlightId, setSpotlightId] = useState(null)
   const [phase, setPhase] = useState(null) // 'idle' | 'pop-in' | 'hold' | 'pop-out' | 'reduced' | null
@@ -21,6 +32,9 @@ export function useItemSpotlight({ targetId, items, loading, loadError, onClearP
 
   const timersRef = useRef([])
   const activeKeyRef = useRef(null)
+  const refetchedKeyRef = useRef(null)
+  const onRefetchRef = useRef(onRefetch)
+  onRefetchRef.current = onRefetch
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) clearTimeout(id)
@@ -50,16 +64,36 @@ export function useItemSpotlight({ targetId, items, loading, loadError, onClearP
     setMissingNotice(false)
   }, [])
 
+  // If a load is already in flight while targetId is present (e.g. fresh tab mount),
+  // mark this targetKey as freshly fetched so a deleted ID does not trigger a duplicate load.
   useEffect(() => {
-    if (!targetId || loading || loadError) return
+    if (loading && targetId) {
+      const idStr = String(targetId).trim()
+      if (idStr) refetchedKeyRef.current = `${scopeKey}:${idStr}`
+    }
+  }, [loading, targetId, scopeKey])
 
-    const idStr = String(targetId).trim()
-    if (activeKeyRef.current === idStr) return
+  useEffect(() => {
+    const decision = resolveSpotlightEvaluation({
+      targetId,
+      items,
+      loading,
+      loadError,
+      activeKey: activeKeyRef.current,
+      refetchedKey: refetchedKeyRef.current,
+      scopeKey,
+      canRefetch: typeof onRefetchRef.current === 'function',
+    })
 
-    const isValidNumericId = /^[1-9]\d*$/.test(idStr)
-    const exists = isValidNumericId && items.some((item) => String(item.id) === idStr)
+    if (decision.action === 'wait') return
 
-    if (!exists) {
+    if (decision.action === 'refetch') {
+      refetchedKeyRef.current = decision.targetKey
+      onRefetchRef.current?.()
+      return
+    }
+
+    if (decision.action === 'missing') {
       clearTimers()
       setSpotlightId(null)
       setPhase(null)
@@ -68,7 +102,8 @@ export function useItemSpotlight({ targetId, items, loading, loadError, onClearP
       return
     }
 
-    activeKeyRef.current = idStr
+    const { idStr, targetKey } = decision
+    activeKeyRef.current = targetKey
     setMissingNotice(false)
     clearTimers()
     setSpotlightId(idStr)
@@ -96,7 +131,7 @@ export function useItemSpotlight({ targetId, items, loading, loadError, onClearP
     return () => {
       window.cancelAnimationFrame(rafId)
     }
-  }, [targetId, items, loading, loadError, prefersReduced, clearTimers, finishSpotlight, onClearParam])
+  }, [targetId, items, loading, loadError, scopeKey, prefersReduced, clearTimers, finishSpotlight, onClearParam])
 
   useEffect(() => clearTimers, [clearTimers])
 

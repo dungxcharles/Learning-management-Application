@@ -1,17 +1,17 @@
 # LearnClass Frontend — Đặc tả Hệ thống Thiết kế (Design Specification)
 
-**Mã tài liệu:** `FE-SDD-02` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 2B (*UI/UX Specification — Design System, Tokens, CSS Primitives, Motion & Responsive*)  
-**Lịch sử chốt đặc tả trước triển khai:** `v1.0` (14/11/2026 — chốt bảng màu cam đóng băng `FE-D-09` & quy tắc không icon `FE-D-05`) → `v1.2` (07/12/2026 — `STAB` layout/portal) → `v2.0` (27/12/2026 — `PART-B` global controls & mobile drawer) → `v2.1` (29/12/2026 — `RMK` `.visually-hidden`, `@container` KPI, WOFF2 tự phục vụ `KT-024` & token Welcome v2/Mascot) → `v2.2` (30/12/2026 — token & nhịp `FE-STR-01` Spotlight)  
+**Mã tài liệu:** `FE-SDD-02` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 2B (*UI/UX Specification — Design System, Tokens, CSS Primitives, Motion & Responsive*)
+**Biên soạn tổng hợp:** `30/12/2026` từ các mốc đặc tả nguồn `09/11/2026` → `30/12/2026` (bảng màu cam đóng băng `FE-D-09`, `FE-D-05`, `STAB`, `PART-B`, `RMK`, WOFF2 tự phục vụ `KT-025`, `@container` KPI `KT-017`, Welcome v2/Mascot `KT-018`, `FE-STR-01`)
 **Tệp thực thi chuẩn:** [tokens.css](../../frontend/src/styles/tokens.css) · [fonts.css](../../frontend/src/styles/fonts.css) · [index.css](../../frontend/src/index.css) · [app.css](../../frontend/src/styles/app.css) · [auth.css](../../frontend/src/styles/auth.css) · [welcome-v2.css](../../frontend/src/styles/welcome-v2.css) · [docs/ui-assets.md](../ui-assets.md)
 
 ---
 
 ## 1. Nguyên tắc Hệ thống Thiết kế & Quy tắc Đóng băng
 
-1. **Nguồn màu duy nhất (`FE-D-09`, `KT-024`):** Toàn bộ màu sắc của ứng dụng bắt buộc khai báo tập trung tại `frontend/src/styles/tokens.css`. Nghiêm cấm viết trực tiếp mã `#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()` trong bất kỳ file `.css` hoặc `.jsx` nào khác *(ngoại lệ kỹ thuật duy nhất: `HeroShaderBackground.jsx` đọc biến CSS để chuyển sang uniform số cho WebGL, không định nghĩa màu riêng)*. Quy tắc này được kiểm tự động bởi [sourceRules.test.js](../../frontend/test/sourceRules.test.js).
+1. **Nguồn màu duy nhất (`FE-D-09`, `KT-025`):** Toàn bộ màu sắc của ứng dụng bắt buộc khai báo tập trung tại `frontend/src/styles/tokens.css`. Nghiêm cấm viết trực tiếp mã `#hex`, `rgb()`, `rgba()`, `hsl()`, `hsla()` trong bất kỳ file `.css` hoặc `.jsx` nào khác *(ngoại lệ kỹ thuật duy nhất: `HeroShaderBackground.jsx` đọc biến CSS để chuyển sang uniform số cho WebGL, không định nghĩa màu riêng)*. Quy tắc này được kiểm tự động bởi [sourceRules.test.js](../../frontend/test/sourceRules.test.js).
 2. **Đóng băng bảng màu cam cho khu vực sau đăng nhập (`FE-D-09`):** Ảnh mockup gốc dùng màu tím, nhưng sản phẩm LearnClass cố định bảng màu cam chủ đạo (`#F97316` / `#EA580C`). Các màu phụ (`--color-violet*`, `--color-pink*`, `--color-chip-*-text`) chỉ giới hạn phạm vi sử dụng trong trang công khai **Welcome (`/`)** (`FE-WEL-08`).
 3. **Không thư viện icon, không emoji, không glyph (`FE-D-05`):** Mọi biểu tượng (sidebar, tệp, đồng hồ, cảnh báo, đóng modal, chevron...) đều phải render qua component `AssetImage` nạp từ `src/assets/manifest.js` (`public/assets/`). Ngoại lệ SVG duy nhất được duyệt là linh vật mèo cam (`FE-D-25`) và nét gạch chân/khung vẽ trang trí của Welcome (`ui-spec §4.3`).
-4. **Tự chủ tài nguyên tĩnh & Không thêm thư viện ngoài (`KT-024`, `FE-D-06`):** Font chữ tự phục vụ dạng `.woff2` kèm giấy phép OFL 1.1; không gọi Google Fonts/CDN; không cài thư viện UI/CSS ngoài vào `frontend/package.json`.
+4. **Tự chủ tài nguyên tĩnh & Không thêm thư viện ngoài (`KT-025`, `FE-D-06`):** Font chữ tự phục vụ dạng `.woff2` kèm giấy phép OFL 1.1; không gọi Google Fonts/CDN; không cài thư viện UI/CSS ngoài vào `frontend/package.json`.
 
 ---
 
@@ -144,4 +144,4 @@ Trong kiến trúc LearnClass, các phần tử giao diện phi trạng thái (`
 | **`1024px .. 1279px`** | **Desktop hẹp** | Giữ Sidebar cố định `240px` (`FE-D-19`), chỉ danh sách mục trong sidebar cuộn dọc khi cửa sổ thấp; Mascot hiện khi `height >= 580px`. | **Đạt 100%** |
 | **`768px .. 1023px`** | **Tablet** | Sidebar chuyển thành thanh điều hướng ngang sticky (`overflow-x: auto` nội bộ); ẩn Mascot và 6 chip Hero; 0 cuộn ngang cấp trang (`ui-spec §4.6`). | **Đạt có ngoại lệ `RMK-D-04`** (`UI-06` ở `768×1024` tạm hoãn) |
 | **`<= 767px`** | **Mobile** | Sidebar chuyển thành Off-canvas Drawer mở bằng nút `Menu` (đóng bằng Close / Backdrop / `Escape` / đổi route, `PB-06.04`); bảng cuộn ngang cục bộ trong `.table-card`. | **Tạm hoãn theo `RMK-D-04`** (lỗi đã biết `UI-03`, `UI-10`, bảng Documents Teacher ở `390px`) |
-| **Container Query (`KT-016`)** | `.progress-content` (`container-type: inline-size`) | Lưới 6 thẻ KPI `.progress-kpi-grid` chia cột theo bề rộng thực của vùng nội dung: `@container (min-width: 540px)` → **3 cột**; `@container (min-width: 780px)` → **6 cột** (0 thẻ lẻ hàng `AC-RMK-06`). | **Đạt 100%** (khóa tự động trong `sourceRules.test.js`) |
+| **Container Query (`KT-017`)** | `.progress-content` (`container-type: inline-size`) | Lưới 6 thẻ KPI `.progress-kpi-grid` chia cột theo bề rộng thực của vùng nội dung: `@container (min-width: 540px)` → **3 cột**; `@container (min-width: 780px)` → **6 cột** (0 thẻ lẻ hàng `AC-RMK-06`). | **Đạt 100%** (khóa tự động trong `sourceRules.test.js`) |

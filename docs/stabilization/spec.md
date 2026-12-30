@@ -4,7 +4,7 @@ Ngày cập nhật: 07/12/2026. STAB v1.1. Nhánh `feat/stabilization-navigation
 
 **Phần A là toàn bộ yêu cầu cần triển khai trong đợt này. Phần B ở cuối là các việc để sau, chưa triển khai.** Bộ AC và các lựa chọn 1A–4A, 5B, 6A–8A đã được duyệt; phiên này viết lại cách trình bày theo mẫu người dùng, chưa sửa ứng dụng.
 
-Nguồn yêu cầu của đợt là `docs/stabilization/spec.md`; `spec-v1.1.docx` là bản Word để đọc. Tài liệu bổ sung các phần tương ứng của [Spec gốc](../../Spec.md); các quy tắc quyền, file, Deadline và chấm điểm còn lại tiếp tục áp dụng. Phần bố cục, component và hợp đồng kỹ thuật Frontend của đợt này được đồng bộ trong [Đặc tả SDD Frontend v1.2](../frontend/README.md) (`07/12/2026`). [Plan triển khai](../../plans/stabilization/README.md) và [43 testcase](../tests/stabilization/README.md) đối chiếu các mã AC ngay trong từng nhóm bên dưới.
+Nguồn yêu cầu của đợt là `docs/stabilization/spec.md`; `spec-v1.1.docx` là bản Word để đọc. Tài liệu bổ sung các phần tương ứng của [Spec gốc](../../Spec.md); các quy tắc quyền, file, Deadline và chấm điểm còn lại tiếp tục áp dụng. [Plan triển khai](../../plans/stabilization/README.md) và [43 testcase](../tests/stabilization/README.md) đối chiếu các mã AC ngay trong từng nhóm bên dưới.
 
 ## PHẦN A. CẦN TRIỂN KHAI TRONG ĐỢT NÀY
 

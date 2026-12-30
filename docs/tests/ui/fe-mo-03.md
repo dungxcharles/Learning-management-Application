@@ -2,7 +2,7 @@
 
 [Danh mục kiểm thử UI](README.md)
 
-**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.7, `FE-D-25`, `FE-D-36`. Kết quả chạy: [evidence KT-017, PM-06 và PM-09](../../../evidence/kt-remediation.md).
+**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.7, `FE-D-25`, `FE-D-36`. Kết quả chạy: [evidence KT-018, PM-06 và PM-09](../../../evidence/kt-remediation.md).
 
 | Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|

@@ -177,7 +177,7 @@ erDiagram
 
 ## Ràng buộc ở database và ở service
 
-Đối chiếu `schema.sql` với `pg_constraint` của database thật ngày 29/12/2026 (`KT-023`). Ngoài kiểu dữ liệu, độ dài tối đa của `VARCHAR`, `NOT NULL`, khóa chính và khóa ngoại, database chỉ có các ràng buộc ở cột giữa. Ghi thẳng vào database bằng SQL sẽ không bị chặn bởi các quy tắc ở cột phải.
+Đối chiếu `schema.sql` với `pg_constraint` của database thật ngày 29/12/2026 (`KT-024`). Ngoài kiểu dữ liệu, độ dài tối đa của `VARCHAR`, `NOT NULL`, khóa chính và khóa ngoại, database chỉ có các ràng buộc ở cột giữa. Ghi thẳng vào database bằng SQL sẽ không bị chặn bởi các quy tắc ở cột phải.
 
 | Bảng | Database ép (`CHECK`, `UNIQUE`, trigger) | Chỉ kiểm ở service (Spec §5) |
 |---|---|---|

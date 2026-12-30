@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { formatAttemptScoreCell, formatCompactScore } from '../src/components/class/quizResultAdapter.js'
 import { STRINGS } from '../src/constants/strings.js'
 import { hasUnsavedGrading, scoreInputValue, updateGradingFormField } from '../src/services/assignmentGrading.js'
@@ -60,4 +61,12 @@ test('KT-005: a timestamp with its timezone label does not depend on the device 
     if (originalTimezone === undefined) delete process.env.TZ
     else process.env.TZ = originalTimezone
   }
+})
+
+test('CR-AS-SCORE-LABEL: student graded assignment displays Score without redundant (0-10) while teacher grading input keeps range', () => {
+  assert.equal(STRINGS.assignments.scoreLabel, 'Score')
+  assert.equal(STRINGS.assignments.gradingScore, 'Score (0–10)')
+  const tabSource = readFileSync(new URL('../src/components/class/AssignmentsTab.jsx', import.meta.url), 'utf8')
+  assert.equal(tabSource.includes('{STRINGS.assignments.scoreLabel}: {formatScore(sub.grade)} / 10'), true)
+  assert.equal(tabSource.includes('{STRINGS.assignments.gradingScore}: {formatScore(sub.grade)} / 10'), false)
 })

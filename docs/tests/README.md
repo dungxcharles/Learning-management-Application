@@ -12,8 +12,8 @@
 | Khắc phục audit `SUP-01..23` (`69b4afa`) | Backend 415/415, Frontend 178/178 | [evidence](../../evidence/supervisor-audit-remediation.md) |
 | Kiểm định độc lập `KD-01..13`, evidence cũ ghi `QA-01..13` (`d1b3eb5`) | Backend 422/422, Frontend 185/185 | [evidence](../../evidence/supervisor-audit-remediation.md) · [đối chiếu mã](../../PLAN.md#bí-danh-kd-0113) |
 | Port giao diện: Welcome v2, linh vật, hiệu ứng con trỏ (`c180cd0`) | Frontend 188/188 | [evidence](../../evidence/ui.md) · kịch bản [FE-WEL v2](ui/fe-wel-v2.md), [FE-MO-03](ui/fe-mo-03.md), [FE-MO-04](ui/fe-mo-04.md) |
-| Khắc phục `KT-001..025`, `PM-01..10` (nhánh `fix/kt-remediation`, commit nền `cbc47ee` cùng thay đổi của lượt bổ sung) | Backend 437/437 (Đợt 4), Frontend 229/229 ở 3 múi giờ; trình duyệt: Đợt 4 578/579, lượt bổ sung FE-MO-03 12/12, FE-WEL v2 9/9. `PM-11` để mở | [evidence và bảng test theo mã](../../evidence/kt-remediation.md) |
-| Đồng bộ `FE-SDD v2.2` & Spec-Guard (`30/12/2026`) | Frontend **236/236 PASS** ở 3 múi giờ (`39` file test, gồm `specCompliance.test.js` khóa đồng bộ Spec ↔ Code) | [testing-and-anti-drift-spec.md](../frontend/testing-and-anti-drift-spec.md) |
+| Khắc phục `KT-001..026`, `PM-01..10` (nhánh `fix/kt-remediation`, commit nền `cbc47ee` cùng thay đổi của lượt bổ sung) | Backend 437/437 (Đợt 4), Frontend 229/229 ở 3 múi giờ; trình duyệt: Đợt 4 578/579, lượt bổ sung FE-MO-03 12/12, FE-WEL v2 9/9. `PM-11` để mở | [evidence và bảng test theo mã](../../evidence/kt-remediation.md) |
+| Đồng bộ `FE-SDD v2.2`, `FE-STR-01`, `CR-DOC-ATTACH` & `CR-AS-SCORE-LABEL` (`30–31/12/2026`) | Frontend **246/246 PASS** ở 3 múi giờ (`40` file test, gồm `itemSpotlight.test.js` và `specCompliance.test.js` khóa đồng bộ Spec ↔ Code) | [testing-and-anti-drift-spec.md](../frontend/testing-and-anti-drift-spec.md) · [evidence/ui.md](../../evidence/ui.md) |
 | Microsoft Edge, Mozilla Firefox (Spec §9.5) | **Chưa chạy** | [lý do](../handover/final-report.md) |
 
 [Spec và tiêu chí nghiệm thu](../../Spec.md) · [Roadmap](../../PLAN.md) · [Demo §12.7](e2e-demo.md) · [Ma trận §11 và NFR](coverage.md)

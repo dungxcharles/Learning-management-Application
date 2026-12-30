@@ -1,8 +1,8 @@
 # LearnClass Frontend — Đặc tả Bố cục & Wireframe Toàn bộ Màn hình (UI Wireframes)
 
-**Mã tài liệu:** `FE-SDD-01` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 2A (*UI/UX Specification — Wireframes*)  
-**Lịch sử chốt đặc tả trước triển khai:** `v1.0` (14/11/2026 — Core UI & Auth/Profile/Quiz Editor) → `v1.2` (07/12/2026 — `STAB v1.1` Shell/Global/Stream/Notifications) → `v2.0` (27/12/2026 — `PART-B v1.0` Sidebar 7 mục, Home/Docs/Results, Hide lớp, Preview/Batch, Direct Grading, Drawer) → `v2.1` (29/12/2026 — `RMK v1.0` Breadcrumb/KPI & Welcome v2/Mascot) → `v2.2` (30/12/2026 — Welcome v2.3 & `FE-STR-01` Spotlight)  
-**Tài liệu liên quan:** [README.md](README.md) · [design-system-spec.md](design-system-spec.md) · [docs/ui-spec.md](../ui-spec.md) · [docs/mockups/README.md](../mockups/README.md) · [FE-STR-01](../ui-spec-stream-spotlight.md)
+**Mã tài liệu:** `FE-SDD-01` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 2A (*UI/UX Specification — Wireframes*)
+**Biên soạn tổng hợp:** `30/12/2026` từ các mốc đặc tả nguồn `09/11/2026` → `30/12/2026` (`ui-spec`, `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, Welcome v2.3, `FE-STR-01`, `CR-DOC-ATTACH`, `CR-AS-SCORE-LABEL`)
+**Tài liệu liên quan:** [README.md](README.md) · [design-system-spec.md](design-system-spec.md) · [docs/ui-spec.md](../ui-spec.md) (gồm §4.6 `FE-STR-01`) · [docs/mockups/README.md](../mockups/README.md)
 
 ---
 
@@ -12,7 +12,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 | Mã WF | Màn hình / Khung nhìn | Ảnh mockup gốc | Khác biệt / Bổ sung theo Spec đã duyệt |
 |---|---|---|---|
-| `WF-01` | Welcome v2 (`/`) | Không có | 13 khối thực tế (`FE-WEL-01..16`, WebGL shader, 5 HTML/CSS figures, 6 video, 24 avatar, Mascot) |
+| `WF-01` | Welcome v2 (`/`) | Không có | 13 khối thực tế (`FE-WEL-01..16`, WebGL shader, 5 HTML/CSS figures, 6 video, 24 lời chứng thực vòng tròn chữ cái đầu tên `KT-006`/`D5`, Mascot) |
 | `WF-02..03` | Login & Register (`/login`, `/register`) | Không có (`00-demo` chỉ bìa) | `AuthSplitLayout` thẻ kính mờ, 100% tiếng Anh, Show/Hide mật khẩu độc lập (`FE-D-18`, `PB-02.02`) |
 | `WF-04..05` | App Shell (Desktop / Tablet / Mobile) | Tương ứng viền ngoài `01..08` | Bỏ màu tím (`FE-D-09`), Sidebar 7 mục (`PB-01`), bỏ chuông mock (`STAB-11`), Drawer Mobile (`PB-06.04`) |
 | `WF-06` | Profile (`/profile`) | Không có | Đổi Display Name inline giữ bền (`KD-04`), đổi mật khẩu ≤ 72 byte UTF-8 (`SUP-21`) |
@@ -29,7 +29,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | `WF-22` | Assignment Submissions & Direct Grading | `06-grading-teacher.png` | Chấm và lưu **trực tiếp từng dòng** kèm `Feedback` (`CR 1c5194f`), khóa trước Deadline, `unsavedChangesGuard` |
 | `WF-23` | Class Members Tab (Teacher) | Không có | Danh sách học sinh, ngày tham gia `GMT+7`, nút `Remove` theo điều kiện `CL-04` |
 | `WF-24` | Class Progress Tab (Teacher) | `08-progress-teacher.png` | Bỏ cột ĐTB/thanh % cá nhân của ảnh; giữ bộ chọn bài + 6 thẻ KPI `@container` đọc từ server + polling 5s (`LP-01..04`) |
-| `WF-25..26` | Modals (`Form`, `Preview`, `Confirm`) & Error Pages | Không có | Focus trap/return, khóa đóng khi `busy` (`KT-012`), 5 trang lỗi `/401..409`, `/network-error`, `/demo-states` (DEV) |
+| `WF-25..26` | Modals (`Form`, `Preview`, `Confirm`) & Error Pages | Không có | Focus trap/return, khóa đóng khi `busy` (`KT-013`), 5 trang lỗi `/401..409`, `/network-error`, `/demo-states` (DEV) |
 
 ---
 
@@ -106,7 +106,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 |---|---|---|
 | Nền & Navbar | `HeroShaderBackground`, `WelcomeNavbar` | Fallback nền tĩnh khi máy yếu/không WebGL (`PM-08`); bấm Logo ở `/` cuộn về đầu trang (`G01`). |
 | Intro & Showcase | `IntroVideo`, `FigureShowcase`, `figures/*.jsx` | Reduced-motion tắt ghim cuộn và hiện ngay trạng thái cuối (`FE-D-26..28`). |
-| Testimonials & Mascot | `TestimonialsMarquee`, `TestimonialAvatar`, `Mascot` | 24 nhân vật hư cấu (`FE-D-08`); mèo bò vào tại `#testimonials` (`stroll-in` 2.2s) và bò ra khi cuộn lên (`stroll-out` 1.7s). |
+| Testimonials & Mascot | `TestimonialsMarquee`, `TestimonialAvatar`, `Mascot` | 24 nhân vật hư cấu (`FE-D-08`) dùng vòng tròn chữ cái đầu tên (`KT-006`/`D5`); mèo bò vào tại `#testimonials` (`stroll-in` 2.2s) và bò ra khi cuộn lên (`stroll-out` 1.7s). |
 
 ### `WF-02` — Trang Đăng nhập (`/login`)
 
@@ -674,7 +674,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | Learning Progress      Type: [ Quizzes | Assignments ]   Item: [ Midterm Quiz    v ] |
 | [role="status": Progress could not be refreshed. These figures may be out of date.]  |
 +--------------------------------------------------------------------------------------+
-| [.progress-content — @container: >=780px 6 cột; 540..779px 3 cột (KT-016)]           |
+| [.progress-content — @container: >=780px 6 cột; 540..779px 3 cột (KT-017)]           |
 | +----------+ +----------+ +----------+ +----------+ +----------+ +----------+        |
 | |To compl. | |Completed | |Not compl.| | Average  | | Highest  | | Lowest   |        |
 | |    15    | |    12    | |     3    | |   7.83   | |    10    | |    0     |        |
@@ -692,7 +692,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 | Vùng | Component | Hành vi & Ràng buộc |
 |---|---|---|
-| KPI & Polling | `ProgressTab`, `progressService.js`, `progressPolling.js` | 6 thẻ đọc trực tiếp `stats` từ server (`LP-03/04`); `0` khác `—`; polling mỗi 5 giây không chồng request; lỗi mạng tạm giữ số liệu, `403/404` xóa số liệu (`KT-011`). |
+| KPI & Polling | `ProgressTab`, `progressService.js`, `progressPolling.js` | 6 thẻ đọc trực tiếp `stats` từ server (`LP-03/04`); `0` khác `—`; polling mỗi 5 giây không chồng request; lỗi mạng tạm giữ số liệu, `403/404` xóa số liệu (`KT-012`). |
 
 ---
 
@@ -724,7 +724,7 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 | Vùng | Component | Hành vi & Ràng buộc |
 |---|---|---|
-| Khung Modal chung | `Modal`, `modalBehavior.js`, `ConfirmModal`, `DocumentPreviewModal` | Focus trap `Tab`/`Shift+Tab`, đóng bằng `Escape`/backdrop trả focus về nút mở; khi `busy`/`loading` khóa tuyệt đối mọi cách đóng (`KT-012`, `KT-003`). |
+| Khung Modal chung | `Modal`, `modalBehavior.js`, `ConfirmModal`, `DocumentPreviewModal` | Focus trap `Tab`/`Shift+Tab`, đóng bằng `Escape`/backdrop trả focus về nút mở; khi `busy`/`loading` khóa tuyệt đối mọi cách đóng (`KT-013`, `KT-003`). |
 
 ### `WF-26` — 5 Trang Lỗi Hệ thống (`/401`, `/403`, `/404`, `/409`, `/network-error`) & `/demo-states`
 

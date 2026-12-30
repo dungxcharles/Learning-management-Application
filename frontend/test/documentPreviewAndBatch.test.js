@@ -9,6 +9,7 @@ import {
   deriveBatchDocumentTitle,
   getDocumentPreviewKind,
   mapDocumentPreviewError,
+  mergeDocumentUploadSelection,
   runSequentialDocumentBatchUpload,
   validateBatchDocumentFiles,
 } from '../src/components/documentPreviewAndBatch.js'
@@ -155,4 +156,105 @@ test('PB-06.03 (G11): DocumentPreviewModal has zero dangerouslySetInnerHTML, zer
   assert.equal(/sample content|simulated preview/i.test(modalSource), false)
   assert.equal(modalSource.includes('createBlobUrlManager'), true)
   assert.equal(modalSource.includes('manager.revoke()'), true)
+})
+
+test('CR-DOC-ATTACH: sequential Attach picks append valid files instead of overwriting', () => {
+  const f1 = { name: 'ScoreTable.pdf', size: 800, lastModified: 1001 }
+  const f2 = { name: 'Bai_9_Hoc_may.pdf', size: 3400, lastModified: 1002 }
+  const f3 = { name: 'Notes.docx', size: 1200, lastModified: 1003 }
+  const f4 = { name: 'Readme.txt', size: 300, lastModified: 1004 }
+
+  const step1 = mergeDocumentUploadSelection([], [f1])
+  assert.deepEqual(step1.files, [f1])
+  assert.deepEqual(step1.added, [f1])
+  assert.deepEqual(step1.rejected, [])
+  assert.deepEqual(step1.skippedDuplicates, [])
+  assert.equal(step1.errorMessage, '')
+  assert.equal(step1.duplicateNotice, '')
+
+  // Second single-file pick appends instead of replacing f1
+  const step2 = mergeDocumentUploadSelection(step1.files, [f2])
+  assert.deepEqual(step2.files, [f1, f2])
+  assert.deepEqual(step2.added, [f2])
+  assert.equal(step2.errorMessage, '')
+
+  // Third single-file pick appends onto batch list
+  const step3 = mergeDocumentUploadSelection(step2.files, [f3])
+  assert.deepEqual(step3.files, [f1, f2, f3])
+  assert.deepEqual(step3.added, [f3])
+
+  // Multi-file pick appends onto existing list instead of overwriting
+  const step4 = mergeDocumentUploadSelection([f1, f2], [f3, f4])
+  assert.deepEqual(step4.files, [f1, f2, f3, f4])
+  assert.deepEqual(step4.added, [f3, f4])
+})
+
+test('CR-DOC-ATTACH: invalid picked files are rejected while existing valid files remain intact', () => {
+  const existing = { name: 'ScoreTable.pdf', size: 800, lastModified: 1001 }
+  const validNew = { name: 'Summary.txt', size: 256, lastModified: 1002 }
+  const badExt = { name: 'photo.png', size: 500, lastModified: 1003 }
+  const emptyFile = { name: 'blank.pdf', size: 0, lastModified: 1004 }
+  const hugeFile = { name: 'huge.pdf', size: 10 * 1024 * 1024 + 1, lastModified: 1005 }
+
+  // Invalid single pick from empty list -> stays empty with standard error
+  const fromEmpty = mergeDocumentUploadSelection([], [badExt])
+  assert.deepEqual(fromEmpty.files, [])
+  assert.equal(fromEmpty.rejected.length, 1)
+  assert.equal(fromEmpty.rejected[0].errorCode, 'fileTypeInvalid')
+  assert.equal(fromEmpty.errorMessage, 'Only PDF, DOCX, and TXT files are supported.')
+
+  // Invalid single pick when valid file exists -> preserves existing, does NOT add bad file
+  const keepExisting = mergeDocumentUploadSelection([existing], [badExt])
+  assert.deepEqual(keepExisting.files, [existing])
+  assert.deepEqual(keepExisting.added, [])
+  assert.equal(keepExisting.rejected.length, 1)
+  assert.equal(keepExisting.rejected[0].errorCode, 'fileTypeInvalid')
+  assert.match(keepExisting.errorMessage, /photo\.png/)
+  assert.match(keepExisting.errorMessage, /PDF, DOCX, and TXT/)
+
+  // Mixed valid + invalid pick -> appends only valid files, reports rejected ones
+  const mixed = mergeDocumentUploadSelection([existing], [validNew, emptyFile, hugeFile])
+  assert.deepEqual(mixed.files, [existing, validNew])
+  assert.deepEqual(mixed.added, [validNew])
+  assert.deepEqual(mixed.rejected.map((r) => r.errorCode), ['fileEmpty', 'fileSizeExceeded'])
+  assert.match(mixed.errorMessage, /blank\.pdf/)
+  assert.match(mixed.errorMessage, /huge\.pdf/)
+})
+
+test('CR-DOC-ATTACH: duplicate files matching name + size + lastModified are skipped without blocking', () => {
+  const f1 = { name: 'ScoreTable.pdf', size: 800, lastModified: 1001 }
+  const f1Duplicate = { name: 'ScoreTable.pdf', size: 800, lastModified: 1001 }
+  const f1UpdatedTimestamp = { name: 'ScoreTable.pdf', size: 800, lastModified: 2002 }
+  const f1DifferentSize = { name: 'ScoreTable.pdf', size: 900, lastModified: 1001 }
+
+  const dup = mergeDocumentUploadSelection([f1], [f1Duplicate])
+  assert.deepEqual(dup.files, [f1])
+  assert.deepEqual(dup.added, [])
+  assert.equal(dup.skippedDuplicates.length, 1)
+  assert.equal(dup.errorMessage, '')
+  assert.match(dup.duplicateNotice, /ScoreTable\.pdf/)
+
+  // Duplicate inside the same pick is deduplicated
+  const samePickDup = mergeDocumentUploadSelection([], [f1, f1Duplicate])
+  assert.deepEqual(samePickDup.files, [f1])
+  assert.equal(samePickDup.skippedDuplicates.length, 1)
+
+  // Distinct lastModified or size with same filename is allowed
+  const distinctTime = mergeDocumentUploadSelection([f1], [f1UpdatedTimestamp])
+  assert.deepEqual(distinctTime.files, [f1, f1UpdatedTimestamp])
+  assert.deepEqual(distinctTime.skippedDuplicates, [])
+
+  const distinctSize = mergeDocumentUploadSelection([f1], [f1DifferentSize])
+  assert.deepEqual(distinctSize.files, [f1, f1DifferentSize])
+  assert.deepEqual(distinctSize.skippedDuplicates, [])
+})
+
+test('CR-DOC-ATTACH: DocumentsTab wires append helper, disables Attach on batchReport, and keeps Edit single-file', () => {
+  const tabSource = fs.readFileSync(
+    path.resolve(__dirname, '../src/components/class/DocumentsTab.jsx'),
+    'utf8',
+  )
+  assert.equal(tabSource.includes('mergeDocumentUploadSelection'), true)
+  assert.equal(tabSource.includes('multiple={!editingDoc}'), true)
+  assert.equal(tabSource.includes('disabled={submitting || Boolean(batchReport)}'), true)
 })

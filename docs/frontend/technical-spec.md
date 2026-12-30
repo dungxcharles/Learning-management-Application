@@ -1,7 +1,7 @@
 # LearnClass Frontend — Đặc tả Kỹ thuật & Hợp đồng Tích hợp Dữ liệu (Technical Specification)
 
-**Mã tài liệu:** `FE-SDD-04` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 4 (*Frontend Technical Specification*)  
-**Lịch sử chốt đặc tả trước triển khai:** `v1.0` (14/11/2026 — kiến trúc tách tầng `UI → services/*` & hợp đồng lỗi) → `v1.1` (18/11/2026 — nối `/api/v1` thật, JWT Interceptor, Quiz autosave/timer, upload ≤ 10 MB) → `v1.2` (07/12/2026 — `STAB` phân biệt `401`, fan-out `overviewService`, `streamData`, `notificationData`) → `v2.0` (27/12/2026 — `PART-B` `LP-02..04` `stats`, `classVisibility`, `globalStatusFilter` `serverTime`, Blob preview) → `v2.1` (29/12/2026 — `SUP/KD/KT` `isCurrentToken`, `503` giữ phiên, `isResponseLost`, `progressPolling`, `passwordRules` 72-byte) → `v2.2` (30/12/2026 — đồng bộ deep-link `FE-STR-01`)  
+**Mã tài liệu:** `FE-SDD-04` · **Phiên bản:** `v2.2` · **Bước SDD:** Bước 4 (*Frontend Technical Specification*)
+**Biên soạn tổng hợp:** `30/12/2026` từ các mốc đặc tả nguồn `09/11/2026` → `30/12/2026` (tách tầng `UI → services/*`, `/api/v1`, JWT Interceptor, `STAB`, `PART-B`, `SUP/KD/KT-001..026`, `CR-DOC-ATTACH`, `CR-AS-SCORE-LABEL`, `FE-STR-01`)
 **Tệp thực thi chuẩn:** [axios.js](../../frontend/src/api/axios.js) · `frontend/src/services/*.js` · `frontend/src/utils/*.js` · [docs/api.md](../api.md) · [Spec.md](../../Spec.md) (§5, §9.2, §10.2, §11)
 
 ---
@@ -49,7 +49,7 @@ flowchart LR
 | **Quizzes — Teacher** (`QuizzesTab`) | Khóa nút Save/Publish | Lưu câu hỏi + cài đặt; hiện preset `15/30/45/60/90` phút | `EmptyState` danh sách Quiz | Liên kết lỗi từng câu qua `aria-describedby`; không chọn sẵn đáp án đúng ở câu mới | Chuyển trang lỗi hoặc toast `403` | Đã có học sinh bắt đầu (`QZ-11`): khóa câu hỏi/cấu hình, chỉ mở gia hạn Deadline, tải lại form & danh sách | `saveQuizWithQuestions` giữ `quizId` đã tạo khi lưu câu hỏi lỗi để bấm lưu lại không tạo Quiz thứ hai (`SUP-16`) | Tải lại sau `409` / Publish / Delete |
 | **Quizzes — Student** (`QuizTakeView`, `QuizResultView`) | Spinner tải đề / nút `Submitting...` | 1 câu/màn + lưới câu hỏi + `Saving... / All changes saved`; điểm hiện ngay sau nộp; đáp án chỉ hiện sau Deadline (`QZ-10`) | Chưa có bài nào | Câu bỏ trống hiện `ConfirmModal` cảnh báo trước khi nộp | `403/404` báo lỗi và không tạo Attempt | Quá hạn / đã nộp: tự đồng bộ sang kết quả hoặc báo khóa | Mất phản hồi khi nộp (`isResponseLost`): gọi `reconcileAttemptStatusAfterSubmit()` kiểm 1 lần; rời trang xong vẫn báo Toast (`describeLeftSubmit`, `PM-02`) | Khôi phục nháp từ `quizDraftStorage` + đồng hồ `serverTime` |
 | **Assignments & Grading** (`AssignmentsTab`, `AssignmentSubmissionsView`) | Khóa nút trong lúc gửi file/điểm | `Save & Publish` chống trùng (`PB-02.04`); chấm trực tiếp từng dòng (`CR 1c5194f`); Mascot `Assigned!` / `Turned in!` | `EmptyState` danh sách bài tập / bài nộp | Kiểm file PDF/DOCX ≤ 10 MB; kiểm điểm `0..10` | Báo `403` bằng toast tiếng Anh | Khóa nội dung/xóa sau bài nộp (`AS-09/10`); chấm bài lệch `fileVersion` (`409`): báo lỗi và tải lại ngay | Upload thay file lỗi: server & UI giữ nguyên file cũ; rời trang lúc còn điểm chưa lưu bật `ConfirmModal` (`SUP-19`) | Polling bảng bài nộp không chồng request khi mạng chậm |
-| **Progress** (`ProgressTab`) | Spinner tải lần đầu | 6 thẻ KPI đọc trực tiếp `stats` từ server (`LP-03/04`); `0` khác `—` | `EmptyState` khi chưa có bài đã giao hoặc chưa có học sinh | — | `403 / 404`: `resolveProgressFailure` trả `clear` → xóa số liệu (`KT-011`) | — | Lỗi mạng tạm khi polling: `resolveProgressFailure` trả `keep` → giữ số liệu cũ + hiện `role="status"` 1 lần (`KT-011`) | Polling mỗi 5 giây theo `classId/type/id` |
+| **Progress** (`ProgressTab`) | Spinner tải lần đầu | 6 thẻ KPI đọc trực tiếp `stats` từ server (`LP-03/04`); `0` khác `—` | `EmptyState` khi chưa có bài đã giao hoặc chưa có học sinh | — | `403 / 404`: `resolveProgressFailure` trả `clear` → xóa số liệu (`KT-012`) | — | Lỗi mạng tạm khi polling: `resolveProgressFailure` trả `keep` → giữ số liệu cũ + hiện `role="status"` 1 lần (`KT-012`) | Polling mỗi 5 giây theo `classId/type/id` |
 | **Global Overview & Notifications** (`/home`, `/documents`, `/quizzes`, `/assignments`, `/results`, `/notifications`) | Spinner tải fan-out / khóa `Mark all as read` | Tổng hợp xuyên lớp (fan-out `<= 4`), đồng bộ URL `?classId=&status=`; Notifications `PATCH /read → GET /target` | `EmptyState` chỉ hiện khi 0 item **và** 0 lỗi (`PB-01`) | — | `403` ở 1 lớp trong fan-out: bỏ lớp đó, báo *"Your class access has changed."* và tải lại danh sách lớp | — | **Partial Error:** giữ nguyên dữ liệu các lớp thành công, liệt kê lớp lỗi kèm nút `Retry` chỉ gọi lại đúng phần lỗi | Hủy request cũ bằng `AbortController` + guard `scope` phiên |
 
 ---
@@ -68,9 +68,9 @@ flowchart LR
    - `isResponseLost(err)` phân biệt request đã gửi đi nhưng mất phản hồi HTTP (server có thể đã lưu) với lỗi từ chối rõ ràng từ server (`KT-003`, `PM-02`, `PM-04`).
    - `quizAutosaveQueue.js` xếp hàng lưu tuần tự đáp án; `quizDraftStorage.js` lưu nháp tạm theo phiên; `createSaveAndPublishCoordinator` bảo vệ luồng `Save & Publish` chống double-submit và tạo bản nháp trùng.
 5. **Tiện ích Dùng chung khác (`src/utils/*.js`):**
-   - `clipboard.js` (`copyText`): sao chép mã lớp, trả `Promise<boolean>` thay vì ném lỗi khi trình duyệt chặn clipboard (`KT-009`).
+   - `clipboard.js` (`copyText`): sao chép mã lớp, trả `Promise<boolean>` thay vì ném lỗi khi trình duyệt chặn clipboard (`KT-010`).
    - `formatCount.js` (`formatCount`): số ít/số nhiều tiếng Anh (`1 question`, `2 questions`, `RMK-04.03`).
-   - `initials.js` (`getInitials`): chữ cái đầu fallback cho `TestimonialAvatar` & avatar tài khoản.
+   - `initials.js` (`getInitials`): chữ cái đầu tên cho `TestimonialAvatar` (`KT-006`/`D5`) & avatar tài khoản.
    - `scrollScheduler.js` (`subscribeScroll`): gom toàn bộ listener cuộn của Welcome v2 vào 1 vòng `requestAnimationFrame` duy nhất (`FE-D-26`).
 
 ---

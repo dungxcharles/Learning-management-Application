@@ -116,17 +116,4 @@ export const ASSET_MANIFEST = {
   'nav-home': { src: '/assets/nav/home.svg', width: 20, height: 20, type: 'image' },
   'nav-results': { src: '/assets/nav/results.svg', width: 20, height: 20, type: 'image' },
   'ui-bell': { src: '/assets/ui/bell.svg', width: 20, height: 20, type: 'image' },
-
-  // Welcome: Testimonial Avatars (FE-WEL-08 §4.2, FE-D-35)
-  ...Array.from({ length: 24 }, (_, i) => {
-    const num = String(i + 1).padStart(2, '0')
-    return {
-      [`avatar-testimonial-${num}`]: {
-        src: `/assets/avatars/testimonials/${num}.jpg`,
-        width: 44,
-        height: 44,
-        type: 'image',
-      },
-    }
-  }).reduce((acc, curr) => ({ ...acc, ...curr }), {}),
 }

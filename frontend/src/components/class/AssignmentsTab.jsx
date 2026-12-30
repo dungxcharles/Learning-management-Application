@@ -745,7 +745,7 @@ export default function AssignmentsTab({ classId, isTeacher }) {
                   marginBottom: '4px',
                 }}
               >
-                {STRINGS.assignments.gradingScore}: {formatScore(sub.grade)} / 10
+                {STRINGS.assignments.scoreLabel}: {formatScore(sub.grade)} / 10
               </div>
               {sub.feedback && (
                 <div className="multiline-text" style={{ fontSize: '14px', color: 'var(--color-text)' }}>

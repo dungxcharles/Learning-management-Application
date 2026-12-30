@@ -236,7 +236,7 @@ public class QuizService {
                 errors.put("deadline", "Hạn nộp là bắt buộc cho Quiz đã giao");
             } else if (!locked && !Objects.equals(nextDeadline, quiz.getDeadline())
                     && !nextDeadline.isAfter(Instant.now())) {
-                // KT-006: an expired deadline may be kept, but a changed one must be in the future.
+                // KT-007: an expired deadline may be kept, but a changed one must be in the future.
                 errors.putIfAbsent("deadline", "Hạn mới phải ở trong tương lai");
             }
             if (nextLimit == null) {

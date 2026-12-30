@@ -1,5 +1,5 @@
 /**
- * KT-011: xử lý lỗi khi tải tiến độ.
+ * KT-012: xử lý lỗi khi tải tiến độ.
  * - 'keep': đã có số liệu và lỗi chỉ là tạm thời (mất mạng, 5xx) → giữ số liệu, cảnh báo có thể đã cũ.
  * - 'ignore': 401 → interceptor của api/axios.js đưa về trang đăng nhập.
  * - 'clear': không còn quyền, mục đã mất, hoặc chưa có số liệu nào → xóa và hiện lỗi.

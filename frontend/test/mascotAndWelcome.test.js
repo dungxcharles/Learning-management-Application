@@ -40,7 +40,7 @@ test('FE-MO-03: pickEffect avoids immediate repeats when pool has multiple items
   assert.equal(getEffectMeta('unknown', 'paw-stamp'), null)
 })
 
-test('Welcome v2 manifest and STRINGS completeness (24 testimonial avatars, 6 real videos, figures, mascot copy)', () => {
+test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, 6 real videos, figures, mascot copy)', () => {
   assert.equal(ASSET_MANIFEST['auth-hero']?.src, '/assets/auth/hero-a.jpg')
   assert.equal(ASSET_MANIFEST['media-intro']?.type, 'video')
   assert.equal(ASSET_MANIFEST['media-intro']?.src, '/assets/media/intro/intro.mp4')
@@ -49,7 +49,7 @@ test('Welcome v2 manifest and STRINGS completeness (24 testimonial avatars, 6 re
     assert.equal(ASSET_MANIFEST[key]?.type, 'video', key)
     assert.ok(ASSET_MANIFEST[key]?.poster, `${key} poster`)
   }
-  assert.equal(Object.keys(ASSET_MANIFEST).filter((key) => key.startsWith('avatar-testimonial-')).length, 24)
+  assert.deepEqual(Object.keys(ASSET_MANIFEST).filter((key) => key.startsWith('avatar-')), [])
   assert.equal(new Set(SAMPLE_TESTIMONIALS.map((item) => item.name)).size, 24)
   for (const item of SAMPLE_TESTIMONIALS) assert.match(getInitials(item.name), /^[A-Z]{2}$/)
   assert.equal(STRINGS.mascot.submit, 'Turned in!')

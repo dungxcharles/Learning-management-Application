@@ -474,6 +474,8 @@ export default function QuizzesTab({ classId, isTeacher }) {
     items: quizzes,
     loading,
     loadError,
+    scopeKey: String(classId),
+    onRefetch: () => loadQuizzes(),
     onClearParam: clearQuizParam,
   })
 

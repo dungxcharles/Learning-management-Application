@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { copyText } from '../src/utils/clipboard.js'
 
-test('KT-009: reports success only after writeText has finished', async () => {
+test('KT-010: reports success only after writeText has finished', async () => {
   let finish
   let settled = false
   const written = []
@@ -16,7 +16,7 @@ test('KT-009: reports success only after writeText has finished', async () => {
   assert.deepEqual(written, ['ABC123'])
 })
 
-test('KT-009: a denied, throwing or missing clipboard is a failure, never an exception', async () => {
+test('KT-010: a denied, throwing or missing clipboard is a failure, never an exception', async () => {
   assert.equal(await copyText('ABC123', { writeText: () => Promise.reject(new Error('NotAllowedError')) }), false)
   assert.equal(await copyText('ABC123', { writeText: () => { throw new Error('not focused') } }), false)
   assert.equal(await copyText('ABC123', null), false)

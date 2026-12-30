@@ -103,7 +103,7 @@ export default function DocumentPreviewModal({ open, doc, onClose, onOpen }) {
     }
   }, [open, doc?.id, previewKind, supportsInlinePreview, retryTick])
 
-  // KT-012: hand focus back when the PDF viewer grabs it on load. Pressing Tab means the user moved it on purpose.
+  // KT-013: hand focus back when the PDF viewer grabs it on load. Pressing Tab means the user moved it on purpose.
   useEffect(() => {
     if (!pdfUrl) return undefined
     const onBlur = () => setTimeout(() => {

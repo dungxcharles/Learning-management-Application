@@ -262,7 +262,7 @@ export default function ProgressTab({ classId }) {
         </div>
       ) : (
         <>
-          {/* KT-011: always mounted and unchanged between polls, so screen readers announce it once. */}
+          {/* KT-012: always mounted and unchanged between polls, so screen readers announce it once. */}
           <div role="status">
             {isStale && (
               <div className="class-error-banner">

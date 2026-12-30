@@ -2,7 +2,7 @@
 
 [Danh mục kiểm thử UI](README.md)
 
-**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.8, `FE-D-22`. Kết quả chạy: [evidence KT-017](../../../evidence/kt-remediation.md). Số dưới 50 thuộc bộ test ở nhánh `UI-prototype_01`, nơi hiệu ứng áp dụng cho mọi nút; không áp dụng ở bản này.
+**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §4.8, `FE-D-22`. Kết quả chạy: [evidence KT-018](../../../evidence/kt-remediation.md). Số dưới 50 thuộc bộ test ở nhánh `UI-prototype_01`, nơi hiệu ứng áp dụng cho mọi nút; không áp dụng ở bản này.
 
 | Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|

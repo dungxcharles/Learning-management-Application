@@ -2,7 +2,7 @@
 
 [Danh mục kiểm thử UI](README.md)
 
-**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §6.1 (`FE-WEL-08` đến `FE-WEL-16`, `FE-MO-02`, `FE-VIS-05`), `FE-D-26` đến `FE-D-35`. Kết quả chạy: [evidence KT-017, PM-08 và PM-10](../../../evidence/kt-remediation.md).
+**Nguồn kết quả mong đợi** · [ui-spec](../../ui-spec.md) §6.1 (`FE-WEL-08` đến `FE-WEL-16`, `FE-MO-02`, `FE-VIS-05`), `FE-D-26` đến `FE-D-35`. Kết quả chạy: [evidence KT-018, PM-08 và PM-10](../../../evidence/kt-remediation.md).
 
 | Mã kiểm thử | Chuẩn bị | Thao tác | Kết quả mong đợi |
 |---|---|---|---|
@@ -13,5 +13,5 @@
 | `TC-FE-WEL-V2-05` | Trình duyệt có WebGL; chặn WebGL; máy chậm (25 khung/giây) | Mở `/`, chờ ít nhất 5 giây, đổi kích thước cửa sổ; rồi sang `/login` và `/classes` | Có WebGL: canvas phủ kín cửa sổ ở mọi thời điểm, không co lại. Không có WebGL hoặc máy chậm: không còn canvas, nền gradient tĩnh, đủ nội dung. Không lỗi console. Trang khác không còn lớp nền |
 | `TC-FE-WEL-V2-06` | Bật reduced-motion | Mở `/`, cuộn hết trang | Mọi chữ và thẻ hiện ngay, không animation nào chạy, Intro và Figure showcase không ghim |
 | `TC-FE-WEL-V2-07` | 390, 600, 768, 900, 1024, 1100, 1206, 1280, 1366, 1920 px | Ở đầu trang, ngay trước Tutorials, trong khối và cuối trang: thử cuộn ngang bằng `behavior: 'instant'`, đọc `scrollX`; cuộn hết trang | `scrollX` luôn bằng 0, `scrollWidth` không lớn hơn `clientWidth` (không so với `innerWidth` vì có cả thanh cuộn); các hàng Tutorials vẫn trượt vào; nút và liên kết không bị linh vật che ở đầu và cuối trang |
-| `TC-FE-WEL-V2-08` | Mở `/` | Đếm nội dung, mở từng câu FAQ | 24 lời chứng thực hiển thị ảnh avatar thật (`01..24.jpg`, fallback vòng tròn initials nếu lỗi), 6 thẻ tính năng, 5 video hướng dẫn thực tế phát mượt với player tối giản, 8 câu hỏi; mở một câu thì câu khác đóng. Không nhắc tính năng ngoài phạm vi (`FE-D-04`) |
-| `TC-FE-WEL-V2-09` | Tab Network | Tải `/`, cuộn hết trang | 0 request ra ngoài (font, video, avatar đều tự phục vụ cục bộ), 0 file `404` |
+| `TC-FE-WEL-V2-08` | Mở `/` | Đếm nội dung, mở từng câu FAQ | 24 lời chứng thực dùng vòng tròn chữ cái đầu tên (`KT-006`/`D5`, 0 ảnh chân dung), 6 thẻ tính năng, 5 video hướng dẫn thực tế phát mượt với player tối giản, 8 câu hỏi; mở một câu thì câu khác đóng. Không nhắc tính năng ngoài phạm vi (`FE-D-04`) |
+| `TC-FE-WEL-V2-09` | Tab Network | Tải `/`, cuộn hết trang | 0 request ra ngoài (font, video tự phục vụ cục bộ), 0 ảnh chân dung, 0 file `404` |

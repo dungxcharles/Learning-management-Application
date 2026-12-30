@@ -14,14 +14,13 @@ Gợi ý định dạng: icon `.svg` (đơn sắc để nền tint đổi màu �
 
 ## Welcome
 
-Khối lời chứng thực (`FE-WEL-07`, `FE-WEL-16`, `FE-D-35`) sử dụng 24 ảnh avatar thật (`avatar-testimonial-01..24`, cắt vuông phần trên 44×44, fallback vòng tròn chữ cái đầu 6 màu tint khi lỗi tải ảnh).
+Khối lời chứng thực (`FE-WEL-07`, `FE-WEL-16`, `KT-006` / `D5`) dùng vòng tròn CSS chứa chữ cái đầu tên, **không dùng ảnh chân dung** và không có slot ảnh trong `manifest.js`.
 
 | Slot | Đường dẫn | Kích thước | Ghi chú |
 |---|---|---|---|
 | `hero-chip-classes` `-documents` `-quizzes` `-assignments` `-grading` `-progress` | `hero/chip-<tên>.svg` | 24 × 24 | 6 chip đa sắc ở Hero |
-| `media-intro` | `media/intro/intro.mp4` + `media/intro/poster.jpg` | 16:9 (`type: 'video'`, 1920×1080, 60fps, ~5.64 MB) | Video giới thiệu thực tế 6 phân cảnh trên `IntroVideo` (player tối giản không controls mặc định) |
-| `media-classes` `-documents` `-quizzes` `-assignments` `-progress` | `media/features/<tên>.mp4` + `media/features/<tên>.jpg` | 16:10 (`type: 'video'`, 1280×800, ~0.54–1.21 MB) | 5 video thao tác thực tế cho `TutorialRows` (player tối giản hover-scrub + click pause/play) |
-| `avatar-testimonial-01` .. `avatar-testimonial-24` | `avatars/testimonials/01.jpg` .. `24.jpg` | 44 × 44 (`type: 'image'`) | 24 ảnh avatar cho khối Testimonials (01..12 giáo viên, 13..24 học sinh), có fallback vòng tròn initials |
+| `media-intro` | `media/intro/intro.mp4` + `media/intro/poster.jpg` | 16:9 (`type: 'video'`, ~4.1 MB) | Video giới thiệu thực tế trên `IntroVideo` (player tối giản không controls mặc định) |
+| `media-classes` `-documents` `-quizzes` `-assignments` `-progress` | `media/features/<tên>.mp4` + `media/features/<tên>.jpg` | 16:10 (`type: 'video'`, 1280×800, ~0.6–1.1 MB) | 5 video thao tác thực tế cho `TutorialRows` (player tối giản hover-scrub + click pause/play) |
 | `card-create-join` `-documents` `-quiz-build` `-quiz-take` `-assignments` `-progress` | `cards/<tên>.svg` | 24 × 24 (nền tint 40 × 40) | 6 icon SVG đa sắc nâng cấp cho `FeaturesPanel` (0 chữ tiếng Việt) |
 
 ## Xác thực (Auth)

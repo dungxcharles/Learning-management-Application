@@ -198,7 +198,7 @@ public class ClassService {
         return errors;
     }
 
-    /** KT-008: mô tả rỗng sau trim lưu NULL, như Quiz và Document. */
+    /** KT-009: mô tả rỗng sau trim lưu NULL, như Quiz và Document. */
     private static String normalizeDescription(String raw) {
         if (raw == null) return null;
         String description = raw.trim();

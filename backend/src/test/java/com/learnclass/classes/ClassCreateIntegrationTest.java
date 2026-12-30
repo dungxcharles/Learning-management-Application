@@ -112,7 +112,7 @@ class ClassCreateIntegrationTest {
         assertEquals(2, classRepository.count());
     }
 
-    /** KT-008: mô tả toàn khoảng trắng lưu NULL khi tạo và sửa, như Quiz và Document. */
+    /** KT-009: mô tả toàn khoảng trắng lưu NULL khi tạo và sửa, như Quiz và Document. */
     @Test
     void blankDescriptionIsStoredAsNullOnCreateAndUpdate() {
         String token = registerAndLogin("teacher1", Role.TEACHER);

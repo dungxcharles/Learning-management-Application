@@ -4,7 +4,7 @@ Ngày lập: 29/12/2026. Phiên bản: `RMK v1.0`. Nền áp dụng: nhánh `mai
 
 **Phần I (Mục 0–6) là toàn bộ yêu cầu cần triển khai trong đợt này. Phần II (Mục 7) là các mục đã bỏ hoặc tạm hoãn, tuyệt đối không triển khai trong đợt này.** Toàn bộ nguồn phát hiện, số đo thực tế và ảnh minh chứng gốc nằm tại [Remark.md](Remark.md) và thư mục [image/](image/).
 
-Nguồn yêu cầu của đợt là `docs/remark-desktop/spec.md`, bổ sung cho [Spec gốc](../../Spec.md), [Spec STAB v1.1](../stabilization/spec.md) và [Spec Phần B v1.0](../part-b/spec.md). Mọi quy tắc phân quyền `§4.2`, bảo mật file `U-05`/`U-14`, Deadline server UTC, chấm bài trực tiếp (`fileVersion` 64-hex), Notifications write-once và cấu trúc DB 15 bảng (`schema.sql` + `V002`) tiếp tục áp dụng nguyên vẹn. [Đặc tả SDD Frontend v2.1](../frontend/README.md) (`29/12/2026`), [Plan triển khai](../../plans/remark-desktop/README.md) và [Bộ test & GATE](../tests/remark-desktop/README.md) đối chiếu trực tiếp các mã `AC-RMK-*` trong tài liệu này.
+Nguồn yêu cầu của đợt là `docs/remark-desktop/spec.md`, bổ sung cho [Spec gốc](../../Spec.md), [Spec STAB v1.1](../stabilization/spec.md) và [Spec Phần B v1.0](../part-b/spec.md). Mọi quy tắc phân quyền `§4.2`, bảo mật file `U-05`/`U-14`, Deadline server UTC, chấm bài trực tiếp (`fileVersion` 64-hex), Notifications write-once và cấu trúc DB 15 bảng (`schema.sql` + `V002`) tiếp tục áp dụng nguyên vẹn. [Plan triển khai](../../plans/remark-desktop/README.md) và [Bộ test & GATE](../tests/remark-desktop/README.md) đối chiếu trực tiếp các mã `AC-RMK-*` trong tài liệu này.
 
 ---
 

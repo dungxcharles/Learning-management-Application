@@ -295,7 +295,7 @@ class TeacherSubmissionIntegrationTest {
         assertEquals("New feedback", unchanged.getFeedback());
     }
 
-    /** KT-008 (Spec §5.1): trim trước khi kiểm độ dài và lưu; toàn khoảng trắng là không có nhận xét. */
+    /** KT-009 (Spec §5.1): trim trước khi kiểm độ dài và lưu; toàn khoảng trắng là không có nhận xét. */
     @Test void feedbackIsTrimmedBeforeLengthCheckAndBlankBecomesNull() {
         Long id = ((Number) upload(new byte[]{4, 5}, "work.pdf").getBody().get("id")).longValue();
         String version = download(id, ownerToken, byte[].class).getHeaders().getFirst("X-Submission-File-Version");

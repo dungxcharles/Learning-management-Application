@@ -86,7 +86,7 @@
 .notification-card--unread {
   background-color: var(--color-accent-faint);
   border-color: var(--color-border-hover);
-  border-left: 2px solid var(--color-accent);
+  border-left: 4px solid var(--color-accent);
 }
 
 .notification-card--unavailable {

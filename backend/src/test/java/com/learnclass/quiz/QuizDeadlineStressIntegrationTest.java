@@ -25,7 +25,7 @@ import static org.junit.jupiter.api.Assertions.*;
  *
  * Tính đúng (status, số bài đã thu, không ghi lại Attempt) luôn được kiểm và p50/p95/max luôn được in.
  * Ngưỡng 1,5 giây phụ thuộc máy nên chỉ làm test đỏ khi chạy riêng với {@code -Dlearnclass.perf=true}
- * (KT-025, docs/tests/sprint-3/qa-02.md).
+ * (KT-026, docs/tests/sprint-3/qa-02.md).
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.datasource.hikari.maximum-pool-size=10",
