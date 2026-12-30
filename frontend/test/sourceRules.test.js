@@ -35,9 +35,12 @@ test('KT-025: fonts are served by the app itself, with their licences', () => {
   }
 })
 
-test('KT-006, KT-025: every manifest slot points to a file, and no portrait photo is left', () => {
+test('KT-006, KT-025: every manifest slot points to a file (including video posters), and no portrait photo is left', () => {
   for (const [slot, asset] of Object.entries(ASSET_MANIFEST)) {
     assert.ok(existsSync(new URL(`public${asset.src}`, root)), `${slot}: ${asset.src}`)
+    if (asset.poster) {
+      assert.ok(existsSync(new URL(`public${asset.poster}`, root)), `${slot} poster: ${asset.poster}`)
+    }
   }
   assert.equal(existsSync(new URL('public/assets/avatars', root)), false)
 })

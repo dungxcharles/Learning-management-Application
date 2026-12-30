@@ -17,7 +17,7 @@ npm install
 # Chạy máy chủ phát triển (mặc định http://localhost:5173/)
 npm run dev
 
-# Chạy toàn bộ 229 bài unit test (Node.js built-in test runner, 0 dependency test ngoài)
+# Chạy toàn bộ bộ unit & spec-guard test (Node.js built-in test runner, 0 dependency test ngoài)
 npm run test:all
 
 # Đóng gói bản production build (đầu ra tại frontend/dist/)
@@ -36,9 +36,9 @@ Các lệnh test tách theo nhóm chức năng hiện có trong `frontend/packag
 - `npm run test:notifications` — kiểm 7 loại thông báo Student/Teacher, deep-link và `Mark all as read` (`STAB-11`, `PB-05`)
 - `npm run test:polish` — kiểm autofill tiêu đề tài liệu, `Save & Publish` và preset thời gian Quiz (`PB-02`, `G13`)
 
-14 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
+16 file sau không thuộc nhóm nào ở trên, chỉ chạy trong `npm run test:all`: `breadcrumbTrail`, `classFormErrors`, `clipboard`, `documentSaveError`, `formatCount`, `itemSpotlight`, `mascotAndWelcome`, `modalBehavior`, `passwordRules`, `progressPolling`, `quizSave`, `scoreAndDateFormat`, `sourceRules`, `specCompliance`, `toastPlacement`, `unsavedChangesRegistry` (đuôi `.test.js`).
 
-Bản được kiểm (29/12/2026, nhánh `fix/kt-remediation`, commit nền `cbc47ee` cùng thay đổi của lượt bổ sung `PM-08..10`): `index-BoLUMF5y.js` 616.07 kB và `index-C8IDZift.css` 120.98 kB. `npm run test:all` đạt **229/229** ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
+Bản được kiểm (nhánh `feat/final-look-ui` đồng bộ `main` ngày `30/12/2026`): `npm run test:all` đạt **246/246** (40 file test) ở UTC, Asia/Ho_Chi_Minh, America/Los_Angeles. Trình duyệt đã kiểm: Chromium. Microsoft Edge và Mozilla Firefox **Chưa chạy**.
 
 ---
 
@@ -84,6 +84,7 @@ Sidebar hiển thị thống nhất 7 mục theo thứ tự (tự động chuy�
 ## Tài liệu UI tham chiếu
 
 - Đặc tả giao diện: [docs/ui-spec.md](../docs/ui-spec.md)
+- Bộ hồ sơ Đặc tả Frontend theo 6 bước SDD (Wireframes, Design System, Component, Technical, Testing & Anti-Drift): [docs/frontend/README.md](../docs/frontend/README.md)
 - Danh mục thành phần & màn hình đã cài đặt: [docs/ui-index.md](../docs/ui-index.md)
 - Danh mục tài sản hình ảnh (`AssetImage`): [docs/ui-assets.md](../docs/ui-assets.md)
 - Danh mục mockup tham chiếu bố cục: [docs/mockups/README.md](../docs/mockups/README.md)

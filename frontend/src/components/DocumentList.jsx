@@ -26,6 +26,9 @@ export default function DocumentList({
   canManage = false,
   onEdit,
   onDelete,
+  spotlightId = null,
+  spotlightPhase = null,
+  onDismissSpotlight,
 }) {
   const { showToast } = useToast()
   const [openMenuId, setOpenMenuId] = useState(null)
@@ -45,7 +48,7 @@ export default function DocumentList({
 
   return (
     <>
-      <div className="table-card">
+      <div className={`table-card ${spotlightId ? 'table-card--spotlight-scope' : ''}`}>
         <table className="data-table" style={{ width: '100%', tableLayout: 'fixed' }}>
           <thead>
             <tr>
@@ -68,16 +71,24 @@ export default function DocumentList({
               </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody
+            className={spotlightId ? 'is-spotlighting' : undefined}
+            data-spotlight-phase={spotlightPhase || undefined}
+          >
             {documents.map((doc) => {
               const filename = doc.originalFilename || doc.title
               const slot = getFileSlot(filename)
               const isMenuOpen = openMenuId === doc.id
+              const isSpotlightTarget = spotlightId !== null && String(doc.id) === String(spotlightId)
 
               return (
                 <tr
                   key={doc.id}
-                  style={{ transition: 'background-color var(--dur-fast)' }}
+                  data-spotlight-id={String(doc.id)}
+                  className={isSpotlightTarget ? 'is-spotlight-target' : undefined}
+                  data-spotlight-phase={isSpotlightTarget ? spotlightPhase || undefined : undefined}
+                  onPointerDown={spotlightId && !isSpotlightTarget ? onDismissSpotlight : undefined}
+                  style={isSpotlightTarget ? undefined : { transition: 'background-color var(--dur-fast), opacity 180ms var(--ease-out)' }}
                 >
                   {/* Name column */}
                   <td>

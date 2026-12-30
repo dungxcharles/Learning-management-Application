@@ -18,7 +18,7 @@ Source: 9 screenshots extracted from `demo.md` (that file has since been deleted
 
 ## Screens with NO reference image
 
-These must be built from the spec text alone (§9.1, §9.2): 1. Public (Đăng nhập/Đăng ký), 2. Hồ sơ cá nhân, 6. Quiz (Teacher) — list + soạn thảo câu hỏi, plus all modals/toasts/empty/loading states.
+These must be built from the spec text (`Spec.md §9.1, §9.2`) and the ASCII wireframes in [docs/frontend/wireframes-spec.md](../frontend/wireframes-spec.md) (`WF-01..WF-26`, compiled `30/12/2026` from the approved wave specs): 0. Welcome (`WF-01`), 1. Public Auth (`WF-02..03`), 2. Profile (`WF-06`), Global workspace pages (`WF-07..12`), Class Stream & Members (`WF-14`, `WF-23`), 6. Quiz (Teacher) — list + question editor + attempts table (`WF-16..17`, `WF-19`), plus all modals/toasts/empty/loading/error states (`WF-25..26`).
 
 ## Binding rules (from Spec.md §1.4)
 

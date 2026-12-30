@@ -1,9 +1,9 @@
 # **Đặc tả sản phẩm Web App hỗ trợ quản lý và học tập**
 
-**Trạng thái:** Bản đặc tả hoàn chỉnh (Baseline v2.0) — Đã chốt quyết định kỹ thuật và nghiệp vụ để triển khai  
-**Nguồn:** Spec-prototype phiên bản 1.0 (30/10/2026) kết hợp chuẩn hóa kiến trúc hệ thống  
-**Bổ sung UI/UX (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-09` ở mục 14, do người phụ trách UI/UX chốt. Chi tiết giao diện prototype: `docs/ui-spec.md`.  
-**Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần  
+**Trạng thái:** Bản đặc tả hoàn chỉnh (Baseline v2.0) — Đã chốt quyết định kỹ thuật và nghiệp vụ để triển khai
+**Nguồn:** Spec-prototype phiên bản 1.0 (30/10/2026) kết hợp chuẩn hóa kiến trúc hệ thống
+**Bổ sung UI/UX (14/11/2026):** Thêm nhóm màn hình 0 (Welcome) ở mục 9.1, mục 9.6 và các quyết định `FE-D-01` đến `FE-D-09` ở mục 14, do người phụ trách UI/UX chốt. Chi tiết giao diện: [docs/ui-spec.md](docs/ui-spec.md); tài liệu tổng hợp kiến trúc SDD Frontend (biên soạn 30/12/2026 từ các mốc hiện hành): [docs/frontend/README.md](docs/frontend/README.md).
+**Bối cảnh dự án:** 6 tuần, 6 thành viên, 3 Sprint × 2 tuần
 **Công nghệ cốt lõi:** Java Spring Boot, Spring Security + JWT, PostgreSQL, React.js, Docker (môi trường phát triển)
 
 **Bổ sung đã duyệt ngày 07/12/2026:** [STAB v1.1 — đặc tả triển khai đợt ổn định](docs/stabilization/spec.md) là đặc tả bổ sung cho nhánh `feat/stabilization-navigation`. Phần A gom toàn bộ yêu cầu cần triển khai; Phần B cuối tài liệu gom việc để sau. Trong phạm vi đợt này, các quy tắc sidebar/trang toàn cục/Notifications/Stream và làm rõ 401 trong tài liệu bổ sung được ưu tiên trước mô tả baseline tương ứng. Các quy tắc khác của baseline giữ nguyên. Bản Word là bản đọc xuất từ Markdown. [Plan](plans/stabilization/README.md) và [test đối chiếu](docs/tests/stabilization/README.md) theo dõi riêng; đợt này đã triển khai và nghiệm thu ([kết quả](docs/tests/stabilization/results.md)).
@@ -18,7 +18,8 @@
 | 4 | `RMK v1.0` (29/12/2026) | [docs/remark-desktop/spec.md](docs/remark-desktop/spec.md) | Hoàn thiện Desktop, breadcrumb, sửa `FUNC-01`; tạm hoãn nhóm Mobile/Tablet (`RMK-D-04`) |
 | 5 | Tham gia lại lớp `25f555f` (29/12/2026) | [docs/api.md](docs/api.md#response-post-classesjoin) | Nhập lại mã của lớp đã tham gia: báo rõ và mở lớp |
 | 6 | Khắc phục audit `SUP-01..23` (29/12/2026) | [evidence](evidence/supervisor-audit-remediation.md) | `alreadyJoined`; mã lỗi `406`, `415`, `500 STORAGE_ERROR`, `503` (`405` có từ `MIN-02`); mật khẩu không quá 72 byte UTF-8 |
-| 7 | Khắc phục `KT-001..026` (29/12/2026) | [evidence](evidence/kt-remediation.md) | Kiểm chặt kiểu JSON, ký tự NUL và năm của Deadline; một Backend cho mỗi database (§10.1); Welcome v2, linh vật và hiệu ứng con trỏ là yêu cầu chính thức (§9.6) |
+| 7 | Khắc phục `KT-001..026` (29/12/2026) | [evidence](evidence/kt-remediation.md) | Kiểm chặt kiểu JSON, ký tự NUL và năm của Deadline; một Backend cho mỗi database (§10.1); Welcome v2, linh vật và hiệu ứng con trỏ là yêu cầu chính thức (§9.6); bỏ 24 ảnh chân dung giả (`D5` / `KT-006`) |
+| 8 | Hoàn thiện UI v2.3, `FE-STR-01`, `CR-DOC-ATTACH` & `CR-AS-SCORE-LABEL` (30/12/2026) | [ui-spec](docs/ui-spec.md), [ui-assets](docs/ui-assets.md), [FE-SDD tổng hợp](docs/frontend/README.md) | Nạp 6 video thực tế (`intro.mp4` + 5 feature videos) với trình phát tối giản `MediaSlot`, 5 figure động HTML/CSS, mèo cam bò vào tại `#testimonials` trên Welcome, Jump & Fast Pop Spotlight (`FE-STR-01`) từ Stream/Notifications, cộng dồn file khi bấm `Attach` nối tiếp (`CR-DOC-ATTACH`), rút gọn nhãn điểm Student `Score: X / 10` (`CR-AS-SCORE-LABEL`), giữ quyết định `D5` dùng vòng tròn initials cho Testimonials |
 
 Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, được giữ nguyên để truy vết:
 
@@ -31,20 +32,20 @@ Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, đư
 
 ## **Mục lục**
 
-1. Quy ước và căn cứ yêu cầu  
-2. Tổng quan sản phẩm  
-3. Phạm vi và tiêu chí thành công  
-4. Vai trò và phân quyền  
-5. Quy tắc nghiệp vụ và chuẩn hóa dữ liệu dùng chung  
-6. Hành trình người dùng  
-7. Yêu cầu chức năng  
-8. Dữ liệu, kiến trúc lưu trữ và vòng đời  
-9. Giao diện và tương tác  
-10. Yêu cầu phi chức năng và chuẩn giao tiếp API  
-11. Ngoại lệ và tình huống đồng thời  
-12. Tiêu chí nghiệm thu  
-13. Ràng buộc và sản phẩm bàn giao  
-14. Bảng truy vết các quyết định nghiệp vụ & kỹ thuật đã chốt  
+1. Quy ước và căn cứ yêu cầu
+2. Tổng quan sản phẩm
+3. Phạm vi và tiêu chí thành công
+4. Vai trò và phân quyền
+5. Quy tắc nghiệp vụ và chuẩn hóa dữ liệu dùng chung
+6. Hành trình người dùng
+7. Yêu cầu chức năng
+8. Dữ liệu, kiến trúc lưu trữ và vòng đời
+9. Giao diện và tương tác
+10. Yêu cầu phi chức năng và chuẩn giao tiếp API
+11. Ngoại lệ và tình huống đồng thời
+12. Tiêu chí nghiệm thu
+13. Ràng buộc và sản phẩm bàn giao
+14. Bảng truy vết các quyết định nghiệp vụ & kỹ thuật đã chốt
 15. Tổng kết rà soát và lộ trình thực thi
 
 ---
@@ -61,7 +62,7 @@ Các dòng baseline sau **không còn mô tả sản phẩm hiện tại**, đư
 
 ### **1.2. Mức ưu tiên**
 
-* **Must:** Thuộc phạm vi MVP bắt buộc phải hoàn thành và vượt qua toàn bộ tiêu chí nghiệm thu tại mục 12.  
+* **Must:** Thuộc phạm vi MVP bắt buộc phải hoàn thành và vượt qua toàn bộ tiêu chí nghiệm thu tại mục 12.
 * **Should:** Các tối ưu hóa trải nghiệm giao diện không làm thay đổi logic lõi (ví dụ: hiệu ứng chuyển trang, thông báo nhắc nhở nhẹ).
 
 ### **1.3. Truy vết**
@@ -70,8 +71,8 @@ Giữ nguyên mã yêu cầu **AU, CL, DOC, QZ, AS, LP** từ nguồn. Tiêu ch�
 
 ### **1.4. Các giới hạn khi diễn giải**
 
-* Hình giao diện (mockup) là tham chiếu bố cục; dữ liệu tên người, điểm, ngày và số học sinh trong hình chỉ là minh họa.  
-* Tên hiển thị chính thức của sản phẩm trên giao diện được chốt là **LearnClass**.  
+* Hình giao diện (mockup) là tham chiếu bố cục; dữ liệu tên người, điểm, ngày và số học sinh trong hình chỉ là minh họa.
+* Tên hiển thị chính thức của sản phẩm trên giao diện được chốt là **LearnClass**.
 * Không bổ sung AI, hệ thống thông báo (quả chuông), bảng tin thảo luận hoặc dashboard học sinh độc lập chỉ vì có biểu tượng trên hình mẫu.
 
 ---
@@ -117,10 +118,10 @@ Giáo viên cần một không gian tập trung để quản lý thành viên l�
 MVP được nghiệm thu khi:
 
 1. Teacher và Student hoàn thành trôi chảy kịch bản nghiệm thu tổng thể tại mục 12.7.
-2. Phân quyền đúng theo vai trò, quyền sở hữu lớp và tư cách thành viên ở cả tầng giao diện lẫn API/File.  
-3. Quiz chấm điểm tự động chính xác, bảo toàn thứ tự câu hỏi và lựa chọn khi bật trộn đề, xử lý đúng khi hết giờ.  
-4. Assignment lưu đúng file hiện hành, bảo toàn file cũ nếu tải lên lỗi, lưu đúng điểm và nhận xét.  
-5. Deadline, trạng thái bài làm và các chỉ số thống kê nhất quán trên mọi màn hình.  
+2. Phân quyền đúng theo vai trò, quyền sở hữu lớp và tư cách thành viên ở cả tầng giao diện lẫn API/File.
+3. Quiz chấm điểm tự động chính xác, bảo toàn thứ tự câu hỏi và lựa chọn khi bật trộn đề, xử lý đúng khi hết giờ.
+4. Assignment lưu đúng file hiện hành, bảo toàn file cũ nếu tải lên lỗi, lưu đúng điểm và nhận xét.
+5. Deadline, trạng thái bài làm và các chỉ số thống kê nhất quán trên mọi màn hình.
 6. Các thao tác vi phạm điều kiện khóa sửa/xóa bị hệ thống từ chối an toàn mà không làm hỏng dữ liệu.
 
 ### **3.3. Ngoài phạm vi (Out of Scope)**
@@ -143,10 +144,10 @@ MVP được nghiệm thu khi:
 
 ### **4.1. Nguyên tắc cốt lõi (E — Must)**
 
-* Mỗi tài khoản có duy nhất một vai trò (`TEACHER` hoặc `STUDENT`), được chọn lúc đăng ký.  
-* Không cho phép thay đổi vai trò hoặc `Username` trong suốt vòng đời tài khoản.  
-* Một lớp học thuộc quyền sở hữu của duy nhất một Teacher tạo ra lớp đó.  
-* Một Teacher có thể tạo và sở hữu nhiều lớp; một Student có thể tham gia nhiều lớp khác nhau.  
+* Mỗi tài khoản có duy nhất một vai trò (`TEACHER` hoặc `STUDENT`), được chọn lúc đăng ký.
+* Không cho phép thay đổi vai trò hoặc `Username` trong suốt vòng đời tài khoản.
+* Một lớp học thuộc quyền sở hữu của duy nhất một Teacher tạo ra lớp đó.
+* Một Teacher có thể tạo và sở hữu nhiều lớp; một Student có thể tham gia nhiều lớp khác nhau.
 * Mọi kiểm tra phân quyền phải được thực thi tại Backend (Spring Security / Service Layer), bao gồm cả các API tải file trực tiếp.
 
 ### **4.2. Ma trận phân quyền**
@@ -177,7 +178,7 @@ MVP được nghiệm thu khi:
 
 **E/D/A — Must**
 
-* Hệ thống kiểm tra tính hợp lệ của JWT, vai trò và quyền truy cập đối tượng trước mọi thao tác đọc/ghi.  
+* Hệ thống kiểm tra tính hợp lệ của JWT, vai trò và quyền truy cập đối tượng trước mọi thao tác đọc/ghi.
 * Dữ liệu chuỗi văn bản phải được cắt bỏ khoảng trắng thừa ở hai đầu (`trim()`) trước khi kiểm tra; trường bắt buộc không được rỗng hoặc chỉ chứa khoảng trắng. Trường tùy chọn chỉ có khoảng trắng được lưu là không có giá trị (`NULL`). Ký tự NUL (`\u0000`) trong mọi trường chữ trả `400`; xuống dòng và tab bên trong nội dung được giữ (`KT-008`, `KT-009`).
 * Khi xảy ra lỗi nhập liệu, Backend trả về mã lỗi `400 Bad Request` kèm danh sách chi tiết từng trường lỗi; Frontend giữ nguyên các dữ liệu hợp lệ người dùng đã nhập trên form.
 
@@ -201,8 +202,8 @@ MVP được nghiệm thu khi:
 
 **E/A — Must**
 
-* **Nguồn thời gian duy nhất:** Mọi kiểm tra về hạn nộp (Deadline), thời gian bắt đầu và thời gian kết thúc đều dùng đồng hồ của máy chủ Backend (`Server System Time`), tuyệt đối không tin tưởng đồng hồ trên trình duyệt của người dùng.  
-* **Chuẩn lưu trữ và trao đổi:** Cơ sở dữ liệu và API trao đổi thời gian theo chuẩn **UTC (ISO-8601, ví dụ: `2026-11-15T16:59:59Z`)**. Giao diện người dùng hiển thị theo múi giờ chuẩn Việt Nam (**GMT+7**, định dạng `DD/MM/YYYY HH:mm`).  
+* **Nguồn thời gian duy nhất:** Mọi kiểm tra về hạn nộp (Deadline), thời gian bắt đầu và thời gian kết thúc đều dùng đồng hồ của máy chủ Backend (`Server System Time`), tuyệt đối không tin tưởng đồng hồ trên trình duyệt của người dùng.
+* **Chuẩn lưu trữ và trao đổi:** Cơ sở dữ liệu và API trao đổi thời gian theo chuẩn **UTC (ISO-8601, ví dụ: `2026-11-15T16:59:59Z`)**. Giao diện người dùng hiển thị theo múi giờ chuẩn Việt Nam (**GMT+7**, định dạng `DD/MM/YYYY HH:mm`).
 * **Quy tắc biên (Boundary Rule):** Backend ghi nhận thời điểm bắt đầu Quiz khi tạo Attempt. Với Assignment, Backend ghi nhận thời điểm nhận đủ file trước khi kiểm tra định dạng và lưu. Dùng mốc tương ứng để xét hạn:
   $$\text{Start Time hoặc File Received At} \le \text{Deadline}$$
   *Deadline có độ chính xác đến giây. So sánh bằng thời điểm thực tế do Backend ghi nhận, kể cả phần lẻ của giây.*
@@ -214,23 +215,23 @@ MVP được nghiệm thu khi:
 
 **E/D/A — Must**
 
-* **Giới hạn dung lượng thống nhất:** Mọi tệp tải lên hệ thống (Tài liệu lớp học, File đề Assignment, File bài nộp của học sinh) đều có giới hạn dung lượng tối đa là **10 MB / file** ($10 \times 1024 \times 1024 = 10,485,760 \text{ bytes}$). Không cho phép tải lên file rỗng ($0 \text{ byte}$).  
+* **Giới hạn dung lượng thống nhất:** Mọi tệp tải lên hệ thống (Tài liệu lớp học, File đề Assignment, File bài nộp của học sinh) đều có giới hạn dung lượng tối đa là **10 MB / file** ($10 \times 1024 \times 1024 = 10,485,760 \text{ bytes}$). Không cho phép tải lên file rỗng ($0 \text{ byte}$).
 * **Kiểm tra định dạng:** Hệ thống kiểm tra cả phần mở rộng (extension) lẫn định dạng MIME type:
   * **Document (`DOC`):** Chấp nhận `.pdf`, `.docx`, `.txt`.
-  * **Assignment (`AS` - File đề và File bài nộp):** Chỉ chấp nhận `.pdf`, `.docx`.  
+  * **Assignment (`AS` - File đề và File bài nộp):** Chỉ chấp nhận `.pdf`, `.docx`.
 * **Cơ chế lưu trữ an toàn và thay thế nguyên tử (Atomic Replace):**
   * File vật lý được đổi tên thành chuỗi định danh ngẫu nhiên `UUID` khi lưu vào ổ cứng/lưu trữ đám mây để chống trùng lặp và lỗi ký tự tiếng Việt; tên file gốc (`original_file_name`) được lưu trong Database để trả về khi tải xuống.
   * Khi người dùng thay thế file mới (ở Document hoặc Submission), hệ thống phải lưu file mới thành công lên ổ đĩa trước, sau đó cập nhật đường dẫn mới vào Database trong một giao dịch (Transaction). Nếu quá trình tải lên thất bại hoặc bị ngắt quãng, bản ghi Database và file vật lý cũ được giữ nguyên 100%.
-  * Sau khi cập nhật sang file mới hoặc xóa bản ghi thành công, file vật lý cũ phải bị thu hồi quyền truy cập ngay lập tức và xóa khỏi ổ đĩa.  
+  * Sau khi cập nhật sang file mới hoặc xóa bản ghi thành công, file vật lý cũ phải bị thu hồi quyền truy cập ngay lập tức và xóa khỏi ổ đĩa.
 * **Bảo mật đường dẫn tải file:** Không cấu hình thư mục chứa file thành đường dẫn tĩnh công khai (Public static folder). Mọi yêu cầu tải file bắt buộc phải gọi qua REST API có đính kèm JWT để Backend kiểm tra quyền thành viên lớp hoặc quyền chủ sở hữu bài nộp trước khi truyền luồng dữ liệu (stream file) về trình duyệt.
 
 ### **5.4. Thao tác quan trọng và tính nhất quán**
 
 **E/D — Must**
 
-* Các thao tác **Xóa** (Lớp, Thành viên, Tài liệu, Quiz, Assignment) và **Nộp bài Quiz thủ công** bắt buộc phải có hộp thoại xác nhận (Confirmation Modal) trên giao diện.  
-* Tại thời điểm Backend xử lý yêu cầu, phải truy vấn kiểm tra lại trạng thái mới nhất trong Database (ví dụ: kiểm tra lại xem đã có học sinh nào bắt đầu làm Quiz chưa trước khi cho phép sửa/xóa), không tin tưởng trạng thái cũ lưu trên màn hình của người dùng.  
-* Sử dụng ràng buộc khóa duy nhất (Unique Constraint) ở tầng Database để đảm bảo việc bấm đúp chuột hoặc gửi lặp request không tạo ra 2 bản ghi thành viên lớp, 2 lượt làm Quiz (Attempt) hoặc 2 bài nộp (Submission) cho cùng một học sinh.  
+* Các thao tác **Xóa** (Lớp, Thành viên, Tài liệu, Quiz, Assignment) và **Nộp bài Quiz thủ công** bắt buộc phải có hộp thoại xác nhận (Confirmation Modal) trên giao diện.
+* Tại thời điểm Backend xử lý yêu cầu, phải truy vấn kiểm tra lại trạng thái mới nhất trong Database (ví dụ: kiểm tra lại xem đã có học sinh nào bắt đầu làm Quiz chưa trước khi cho phép sửa/xóa), không tin tưởng trạng thái cũ lưu trên màn hình của người dùng.
+* Sử dụng ràng buộc khóa duy nhất (Unique Constraint) ở tầng Database để đảm bảo việc bấm đúp chuột hoặc gửi lặp request không tạo ra 2 bản ghi thành viên lớp, 2 lượt làm Quiz (Attempt) hoặc 2 bài nộp (Submission) cho cùng một học sinh.
 * Phân biệt rõ ràng giữa trạng thái **chưa có điểm** (`score = NULL`, hiển thị là `"—"`) và **điểm 0** (`score = 0.0`, hiển thị là `"0"`).
 
 ### **5.5. Quy tắc xác định "Học sinh thuộc diện phải hoàn thành" (Chốt U-08)**
@@ -362,7 +363,7 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 ### **8.2. Máy trạng thái (State Machine) của Quiz**
 
-1. **Trạng thái của bản thân bài Quiz:** `DRAFT` $\longrightarrow$ `PUBLISHED`. (Một khi đã chuyển sang `PUBLISHED` thì không quay lại `DRAFT`).  
+1. **Trạng thái của bản thân bài Quiz:** `DRAFT` $\longrightarrow$ `PUBLISHED`. (Một khi đã chuyển sang `PUBLISHED` thì không quay lại `DRAFT`).
 2. **Trạng thái của một Học sinh đối với Quiz đã `PUBLISHED`:**
 
 | Trạng thái hiển thị | Điều kiện xác định logic |
@@ -374,7 +375,7 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 ### **8.3. Máy trạng thái của Assignment**
 
-1. **Trạng thái của bản thân Assignment:** `DRAFT` $\longrightarrow$ `PUBLISHED`.  
+1. **Trạng thái của bản thân Assignment:** `DRAFT` $\longrightarrow$ `PUBLISHED`.
 2. **Trạng thái của một Học sinh đối với Assignment đã `PUBLISHED`:**
 
 | Trạng thái hiển thị | Điều kiện xác định logic |
@@ -386,10 +387,10 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 ### **8.4. Vòng đời dữ liệu và cơ chế dọn dẹp file**
 
-* **Tài khoản (`User`):** Không có chức năng xóa tài khoản trong MVP.  
-* **Lớp học (`Class`):** Chỉ cho phép xóa cứng (Hard delete) khi không còn bất kỳ bản ghi phụ thuộc nào theo `CL-05`.  
-* **Thành viên lớp (`ClassMember`):** Xóa cứng bản ghi khỏi bảng `ClassMember` khi rời lớp hoặc bị giáo viên xóa theo điều kiện `CL-04`.  
-* **Tài liệu (`Document`):** Khi xóa tài liệu hoặc thay file mới, Backend thực hiện xóa file vật lý cũ trên ổ đĩa ngay sau khi Transaction Database thành công.  
+* **Tài khoản (`User`):** Không có chức năng xóa tài khoản trong MVP.
+* **Lớp học (`Class`):** Chỉ cho phép xóa cứng (Hard delete) khi không còn bất kỳ bản ghi phụ thuộc nào theo `CL-05`.
+* **Thành viên lớp (`ClassMember`):** Xóa cứng bản ghi khỏi bảng `ClassMember` khi rời lớp hoặc bị giáo viên xóa theo điều kiện `CL-04`.
+* **Tài liệu (`Document`):** Khi xóa tài liệu hoặc thay file mới, Backend thực hiện xóa file vật lý cũ trên ổ đĩa ngay sau khi Transaction Database thành công.
 * **Quiz & Assignment:** Chỉ cho phép xóa cứng khi chưa có học sinh nào bắt đầu làm (Quiz) hoặc nộp bài (Assignment). Khi xóa một Assignment có đính kèm file đề, phải xóa luôn file đề vật lý trên ổ đĩa.
 
 ---
@@ -420,29 +421,29 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 
 **E/D — Must**
 
-* **Loading State:** Vô hiệu hóa nút bấm (`disabled`) và hiển thị biểu tượng chờ (spinner) trong lúc đang gửi form hoặc tải file để chống bấm đúp.  
-* **Empty State:** Hiển thị thông báo thân thiện khi lớp chưa có học sinh, chưa có tài liệu, chưa có bài tập hoặc chưa có dữ liệu thống kê điểm.  
-* **Validation Error State:** Hiển thị thông báo lỗi màu đỏ kèm biểu tượng cảnh báo ngay bên dưới trường nhập liệu bị sai.  
-* **Permission / Session Error State:** Nếu API trả về `401` (hết hạn phiên/đăng xuất), tự động xóa dữ liệu lưu cục bộ và chuyển hướng về trang Đăng nhập. Nếu trả về `403`, hiển thị thông báo không có quyền truy cập.  
+* **Loading State:** Vô hiệu hóa nút bấm (`disabled`) và hiển thị biểu tượng chờ (spinner) trong lúc đang gửi form hoặc tải file để chống bấm đúp.
+* **Empty State:** Hiển thị thông báo thân thiện khi lớp chưa có học sinh, chưa có tài liệu, chưa có bài tập hoặc chưa có dữ liệu thống kê điểm.
+* **Validation Error State:** Hiển thị thông báo lỗi màu đỏ kèm biểu tượng cảnh báo ngay bên dưới trường nhập liệu bị sai.
+* **Permission / Session Error State:** Nếu API trả về `401` (hết hạn phiên/đăng xuất), tự động xóa dữ liệu lưu cục bộ và chuyển hướng về trang Đăng nhập. Nếu trả về `403`, hiển thị thông báo không có quyền truy cập.
 * **Conflict State (`409`):** Khi thao tác thất bại do dữ liệu trên server vừa thay đổi (ví dụ: Teacher bấm xóa Quiz đúng lúc vừa có học sinh bấm bắt đầu làm), hiển thị thông báo giải thích rõ nguyên nhân và tự động làm mới (refresh) lại dữ liệu trên màn hình.
 
 ### **9.3. Chuẩn tương tác màn hình Làm bài Quiz**
 
-* Hiển thị rõ bộ đếm thời gian còn lại tính từ `Effective End Time` do Server trả về.  
-* Hiển thị chỉ báo trạng thái lưu đáp án ở góc màn hình: *"Đang lưu..."* $\rightarrow$ *"Đã lưu tất cả thay đổi"* (chỉ báo *"Đã lưu"* khi API Backend trả về `200 OK`).  
+* Hiển thị rõ bộ đếm thời gian còn lại tính từ `Effective End Time` do Server trả về.
+* Hiển thị chỉ báo trạng thái lưu đáp án ở góc màn hình: *"Đang lưu..."* $\rightarrow$ *"Đã lưu tất cả thay đổi"* (chỉ báo *"Đã lưu"* khi API Backend trả về `200 OK`).
 * Khi bấm **Nộp bài**, nếu còn câu trống, hộp thoại cảnh báo: *"Bạn còn X câu chưa trả lời. Các câu bỏ trống sẽ bị tính 0 điểm. Bạn có chắc chắn muốn nộp bài?"* Khi Student xác nhận, giao diện gửi toàn bộ đáp án đang hiển thị ngay, kể cả khi autosave vẫn đang chờ phản hồi.
 * Khi đồng hồ về `00:00`, giao diện khóa chọn đáp án và xác nhận nộp thủ công, hiển thị *"Đã hết thời gian làm bài, hệ thống đang thu bài..."* và kiểm tra trạng thái cho đến khi Backend trả kết quả. Yêu cầu đã gửi được Backend xử lý theo ân hạn tại mục 5.2.
 
 ### **9.4. Chuẩn tương tác màn hình Assignment**
 
-* Tại màn hình nộp bài của Student, ghi chú rõ dưới khung chọn file: *"Hỗ trợ định dạng PDF, DOCX. Dung lượng tối đa 10 MB."*  
-* Khi Student đã có bài nộp và bấm chọn file mới để thay thế (khi còn hạn), hiển thị cảnh báo rõ: *"File mới sẽ thay thế hoàn toàn file đã nộp trước đó. Hệ thống không lưu lại lịch sử các file cũ."*  
+* Tại màn hình nộp bài của Student, ghi chú rõ dưới khung chọn file: *"Hỗ trợ định dạng PDF, DOCX. Dung lượng tối đa 10 MB."*
+* Khi Student đã có bài nộp và bấm chọn file mới để thay thế (khi còn hạn), hiển thị cảnh báo rõ: *"File mới sẽ thay thế hoàn toàn file đã nộp trước đó. Hệ thống không lưu lại lịch sử các file cũ."*
 * Tại màn hình chấm bài của Teacher, khóa ô nhập điểm đến khi qua Deadline và yêu cầu nộp/thay file đúng hạn của học sinh đã xử lý xong. Nếu nhận `409` do file đang được xử lý hoặc đã thay đổi, hiển thị lý do và tải lại thông tin bài nộp theo `AS-07`.
 
 ### **9.5. Hỗ trợ trình duyệt và khả năng truy cập cơ bản (Chốt U-15 & P-07)**
 
-* Giao diện thiết kế tối ưu cho màn hình máy tính (Desktop/Laptop từ `1280x720` trở lên) và hiển thị tương thích không vỡ khung trên máy tính bảng/màn hình nhỏ (`Responsive` cơ bản từ `768px`).  
-* Hỗ trợ các trình duyệt hiện đại: Google Chrome, Microsoft Edge, Mozilla Firefox (2 phiên bản mới nhất).  
+* Giao diện thiết kế tối ưu cho màn hình máy tính (Desktop/Laptop từ `1280x720` trở lên) và hiển thị tương thích không vỡ khung trên máy tính bảng/màn hình nhỏ (`Responsive` cơ bản từ `768px`).
+* Hỗ trợ các trình duyệt hiện đại: Google Chrome, Microsoft Edge, Mozilla Firefox (2 phiên bản mới nhất).
 * Mọi trường nhập liệu trong form phải có nhãn `<label>` rõ ràng; các trạng thái bài làm (`Submitted`, `Missing`, `Graded`, `Expired`) phải hiển thị bằng cả **chữ (Text Badge)** kết hợp màu sắc, không chỉ dùng mỗi màu sắc đơn thuần.
 
 ### **9.6. Quyết định giao diện (`FE-D`)**
@@ -450,13 +451,13 @@ Bảng dưới đây chuẩn hóa mô hình dữ liệu để đội ngũ Full-s
 Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm ở [docs/ui-spec.md §2](docs/ui-spec.md#2-quyết-định-chốt). Mục này chỉ nêu các điểm chính.
 
 * **Mock data (`FE-D-01`) — hết hiệu lực từ Sprint 1–3:** mọi trang đã gọi Backend thật nên không còn lớp mock. Nội dung gốc giữ để truy vết: Giai đoạn prototype giao diện chạy hoàn toàn bằng dữ liệu mock thông qua `src/services`, không gọi HTTP thật. Mock phải thực thi các quy tắc nghiệp vụ trong tài liệu này (ví dụ `409` khi xóa lớp còn dữ liệu).
-* **Ngôn ngữ (`FE-D-02`):** Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ. Các câu cố định tiếng Việt ở mục 9.3 và 9.4 hiển thị bằng bản tiếng Anh tại `docs/ui-spec.md` §6.4. Tài liệu `.md` của dự án giữ tiếng Việt.  
-* **Nội dung Welcome (`FE-D-04`):** Chỉ nêu tính năng có thật. Không nhắc AI, email, thanh toán, ứng dụng di động, tích hợp LMS ngoài, tuân thủ GDPR hay mã hóa; không có logo khách hàng, quyền riêng tư, bảng giá, liên hệ (theo mục 3.3).  
-* **Không icon (`FE-D-05`):** Không dùng thư viện icon, emoji hay ký tự biểu tượng. Mọi vị trí cần icon dùng ô ảnh (`AssetImage`) trỏ tới đường dẫn cố định để nhóm bổ sung ảnh sau; danh sách tại `docs/ui-assets.md`. Hình trang trí của animation (nét gạch chân, khung vẽ bằng SVG) và spinner CSS thuần không tính là icon.  
-* **Công nghệ và chuyển động (`FE-D-06`):** Không thêm dependency vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`; tôn trọng `prefers-reduced-motion`.  
+* **Ngôn ngữ (`FE-D-02`):** Giao diện chỉ có tiếng Anh, không có công tắc ngôn ngữ. Các câu cố định tiếng Việt ở mục 9.3 và 9.4 hiển thị bằng bản tiếng Anh tại `docs/ui-spec.md` §6.4. Tài liệu `.md` của dự án giữ tiếng Việt.
+* **Nội dung Welcome (`FE-D-04`):** Chỉ nêu tính năng có thật. Không nhắc AI, email, thanh toán, ứng dụng di động, tích hợp LMS ngoài, tuân thủ GDPR hay mã hóa; không có logo khách hàng, quyền riêng tư, bảng giá, liên hệ (theo mục 3.3).
+* **Không icon (`FE-D-05`):** Không dùng thư viện icon, emoji hay ký tự biểu tượng. Mọi vị trí cần icon dùng ô ảnh (`AssetImage`) trỏ tới đường dẫn cố định để nhóm bổ sung ảnh sau; danh sách tại `docs/ui-assets.md`. Hình trang trí của animation (nét gạch chân, khung vẽ bằng SVG) và spinner CSS thuần không tính là icon.
+* **Công nghệ và chuyển động (`FE-D-06`):** Không thêm dependency vào `frontend/package.json`. Animation dùng CSS và `IntersectionObserver`; tôn trọng `prefers-reduced-motion`.
 * **Truy cập demo (`FE-D-07`) — hết hiệu lực:** đăng nhập dùng tài khoản thật nên đã gỡ nút demo khỏi `/login` (`SUP-17`). Nội dung gốc: Màn hình Đăng nhập có hai nút **Demo as Teacher** và **Demo as Student** để vào thẳng từng vai trò khi review prototype.
-* **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.  
-* **Bám mockup, giữ bảng màu (`FE-D-09`):** Các màn hình có ảnh trong `docs/mockups/` bám theo bố cục của ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css`; không dùng màu tím của ảnh. Mockup chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec thì theo Spec (bảng đối chiếu ở `docs/ui-spec.md` §6.7).  
+* **Lời chứng thực mẫu (`FE-D-08`):** Welcome có khối **Trusted by teachers and students** gồm 24 lời chứng thực của nhân vật **hư cấu** (nội dung mẫu tại `docs/ui-sample-content.md`), chạy hai hàng ngược chiều rất chậm. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật. Phải thay bằng nội dung thật hoặc gỡ khối trước khi công khai.
+* **Bám mockup, giữ bảng màu (`FE-D-09`):** Các màn hình có ảnh trong `docs/mockups/` bám theo bố cục của ảnh, nhưng **giữ nguyên bảng màu hiện tại** trong `src/styles/tokens.css`; không dùng màu tím của ảnh. Mockup chỉ là tham chiếu bố cục; chỗ nào mâu thuẫn Spec thì theo Spec (bảng đối chiếu ở `docs/ui-spec.md` §6.7).
 * **Welcome v2 (`FE-D-26` đến `FE-D-35`), hiệu ứng con trỏ (`FE-D-22`) và linh vật (`FE-D-25`, `FE-D-36`):** là yêu cầu chính thức từ 29/12/2026. Linh vật không được che nút: trong ứng dụng nó chỉ hiện khi nằm trong sidebar. Cả ba tôn trọng `prefers-reduced-motion`. Đặc tả: `docs/ui-spec.md` §4.7, §4.8, §6.1.
 
 ---
@@ -484,7 +485,7 @@ Danh sách đầy đủ, trạng thái và nguồn của mọi mã `FE-D` nằm 
 
 Để 4 thành viên Full-stack (M3–M6) và Frontend (M2) tích hợp nhanh chóng mà không xảy ra lệch chuẩn, toàn bộ REST API tuân thủ quy ước sau:
 
-* **Định dạng dữ liệu:** `application/json` (trừ API upload file dùng `multipart/form-data` và API download file dùng `application/octet-stream`).  
+* **Định dạng dữ liệu:** `application/json` (trừ API upload file dùng `multipart/form-data` và API download file dùng `application/octet-stream`).
 * **Cấu trúc JSON phản hồi lỗi thống nhất:**
   ```json
   {
@@ -608,12 +609,12 @@ Toàn bộ các tiêu chí dưới đây là điều kiện bắt buộc (**Must
 
 ### **12.7. Kịch bản Demo nghiệm thu tổng thể (End-to-End Demo Script)**
 
-1. **Khởi tạo tài khoản:** Đăng ký 1 tài khoản `Teacher` và 2 tài khoản học sinh (`Student A`, `Student B`).  
-2. **Tạo và vào lớp:** Teacher đăng nhập, tạo lớp học mới và lấy mã `Join Code` 6 ký tự. `Student A` và `Student B` đăng nhập, nhập mã để tham gia lớp.  
-3. **Tài liệu:** Teacher đăng 1 file tài liệu PDF ($\le 10\text{ MB}$); `Student A` vào lớp tải tài liệu về máy thành công.  
+1. **Khởi tạo tài khoản:** Đăng ký 1 tài khoản `Teacher` và 2 tài khoản học sinh (`Student A`, `Student B`).
+2. **Tạo và vào lớp:** Teacher đăng nhập, tạo lớp học mới và lấy mã `Join Code` 6 ký tự. `Student A` và `Student B` đăng nhập, nhập mã để tham gia lớp.
+3. **Tài liệu:** Teacher đăng 1 file tài liệu PDF ($\le 10\text{ MB}$); `Student A` vào lớp tải tài liệu về máy thành công.
 4. **Tạo và làm Quiz:** Teacher tạo, bật trộn và giao Quiz. `Student A` làm bài, nhấn F5 sau khi autosave hoàn tất để kiểm tra thứ tự đề và đáp án được khôi phục. Sau đó chọn đáp án mới và nộp, kiểm tra điểm được chấm theo bộ đáp án trên màn hình khi xác nhận. Chi tiết đáp án được mở theo `QZ-10`.
-5. **Tạo và nộp Assignment:** Teacher tạo và giao 1 Assignment có đính kèm file đề DOCX và hạn nộp. `Student A` tải đề, nộp file bài làm PDF lần 1, sau đó chọn file PDF mới thay thế thành công trước hạn nộp.  
-6. **Chấm điểm Assignment:** Sau khi Assignment qua hạn nộp (hoặc thiết lập Deadline ngắn 1–2 phút để demo), `Student B` không nộp bài chuyển sang `Missing`; Teacher tải bài của `Student A`, nhập điểm và lời phê.  
+5. **Tạo và nộp Assignment:** Teacher tạo và giao 1 Assignment có đính kèm file đề DOCX và hạn nộp. `Student A` tải đề, nộp file bài làm PDF lần 1, sau đó chọn file PDF mới thay thế thành công trước hạn nộp.
+6. **Chấm điểm Assignment:** Sau khi Assignment qua hạn nộp (hoặc thiết lập Deadline ngắn 1–2 phút để demo), `Student B` không nộp bài chuyển sang `Missing`; Teacher tải bài của `Student A`, nhập điểm và lời phê.
 7. **Xem tiến độ và kết quả:** Teacher xem trạng thái và thống kê điểm của Quiz và Assignment. `Student A` xem điểm, lời phê Assignment và chi tiết Quiz khi đã qua cửa sổ nộp cuối cùng theo `QZ-10`.
 8. **Kiểm thử phòng vệ (Negative Cases):** Demo trực tiếp việc chặn `Student A` rời lớp khi đã làm bài (`CL-04`), chặn Teacher xóa lớp khi đang có dữ liệu (`CL-05`), chặn tải file vượt quá 10MB và chặn truy cập chéo bằng URL.
 
@@ -634,18 +635,18 @@ Toàn bộ các tiêu chí dưới đây là điều kiện bắt buộc (**Must
 
 ### **13.2. Quy định sử dụng Công nghệ và Docker (Chốt U-19)**
 
-* **Backend:** Java 17/21, Spring Boot 3.x, Spring Security, Spring Data JPA (Hibernate), PostgreSQL Driver, thư viện `jjwt` (JSON Web Token).  
-* **Frontend:** React.js (Vite/CRA), React Router, Axios, HTML5/CSS3 (hoặc thư viện UI như Tailwind/MUI/AntD tùy nhóm thống nhất).  
-* **Quản lý mã nguồn:** Git / GitLab (sử dụng Merge Request và phân nhánh theo tính năng).  
+* **Backend:** Java 17/21, Spring Boot 3.x, Spring Security, Spring Data JPA (Hibernate), PostgreSQL Driver, thư viện `jjwt` (JSON Web Token).
+* **Frontend:** React.js (Vite/CRA), React Router, Axios, HTML5/CSS3 (hoặc thư viện UI như Tailwind/MUI/AntD tùy nhóm thống nhất).
+* **Quản lý mã nguồn:** Git / GitLab (sử dụng Merge Request và phân nhánh theo tính năng).
 * **Vai trò của Docker (`docker-compose.yml`):** Được sử dụng để **khởi tạo nhanh cơ sở dữ liệu PostgreSQL đồng nhất** trên máy cá nhân của cả 6 thành viên mà không cần cài đặt PostgreSQL thủ công. Không yêu cầu đóng gói toàn bộ ứng dụng Spring Boot và React thành Docker Image hay triển khai lên hạ tầng Cloud phức tạp trong phạm vi nghiệm thu môn học/dự án này.
 
 ### **13.3. Danh mục sản phẩm bàn giao (Deliverables)**
 
-1. Ứng dụng Web **LearnClass** hoạt động hoàn chỉnh, phục vụ trực tiếp buổi Demo nghiệm thu.  
-2. Toàn bộ mã nguồn (Source code) Backend, Frontend và file `docker-compose.yml` trên GitLab.  
-3. Bản Đặc tả yêu cầu sản phẩm (tài liệu `Spec.md` này).  
-4. Tài liệu Thiết kế hệ thống (Sơ đồ ERD cơ sở dữ liệu và danh sách REST API).  
-5. Bộ kịch bản kiểm thử (Test Cases), dữ liệu mẫu (Seed data) và báo cáo kết quả kiểm thử của M1.  
+1. Ứng dụng Web **LearnClass** hoạt động hoàn chỉnh, phục vụ trực tiếp buổi Demo nghiệm thu.
+2. Toàn bộ mã nguồn (Source code) Backend, Frontend và file `docker-compose.yml` trên GitLab.
+3. Bản Đặc tả yêu cầu sản phẩm (tài liệu `Spec.md` này).
+4. Tài liệu Thiết kế hệ thống (Sơ đồ ERD cơ sở dữ liệu và danh sách REST API).
+5. Bộ kịch bản kiểm thử (Test Cases), dữ liệu mẫu (Seed data) và báo cáo kết quả kiểm thử của M1.
 6. Tài liệu Hướng dẫn cài đặt, khởi chạy và sử dụng cơ bản kèm Báo cáo tổng kết dự án.
 
 ---

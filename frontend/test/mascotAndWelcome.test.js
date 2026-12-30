@@ -40,9 +40,15 @@ test('FE-MO-03: pickEffect avoids immediate repeats when pool has multiple items
   assert.equal(getEffectMeta('unknown', 'paw-stamp'), null)
 })
 
-test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, intro media, figures, mascot copy)', () => {
+test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initials and no portrait slot, 6 real videos, figures, mascot copy)', () => {
   assert.equal(ASSET_MANIFEST['auth-hero']?.src, '/assets/auth/hero-a.jpg')
-  assert.equal(ASSET_MANIFEST['media-intro']?.type, 'image')
+  assert.equal(ASSET_MANIFEST['media-intro']?.type, 'video')
+  assert.equal(ASSET_MANIFEST['media-intro']?.src, '/assets/media/intro/intro.mp4')
+  assert.equal(ASSET_MANIFEST['media-intro']?.poster, '/assets/media/intro/poster.jpg')
+  for (const key of ['media-classes', 'media-documents', 'media-quizzes', 'media-assignments', 'media-progress']) {
+    assert.equal(ASSET_MANIFEST[key]?.type, 'video', key)
+    assert.ok(ASSET_MANIFEST[key]?.poster, `${key} poster`)
+  }
   assert.deepEqual(Object.keys(ASSET_MANIFEST).filter((key) => key.startsWith('avatar-')), [])
   assert.equal(new Set(SAMPLE_TESTIMONIALS.map((item) => item.name)).size, 24)
   for (const item of SAMPLE_TESTIMONIALS) assert.match(getInitials(item.name), /^[A-Z]{2}$/)
@@ -55,7 +61,7 @@ test('Welcome v2 manifest and STRINGS completeness (24 testimonials with initial
   assert.ok(STRINGS.welcome.showcase.figures.quick.scoreValue)
   assert.ok(STRINGS.welcome.showcase.figures.homework.gradeValue)
   assert.ok(STRINGS.welcome.showcase.figures.exam.reviewTitle)
-  assert.equal(STRINGS.welcome.showcase.figures.checkins.stats.length, 3)
+  assert.equal(STRINGS.welcome.showcase.figures.checkins.kpis.length, 4)
 })
 
 test('PM-06: app pages show the mascot only when it fits in the sidebar; Welcome is unchanged', () => {

@@ -1,6 +1,7 @@
 # LearnClass — Đặc tả UI/UX
 
-Đọc cùng [AGENTS.md](../AGENTS.md). File này đặc tả giao diện của ứng dụng. Kịch bản kiểm thử ở [docs/tests/ui/](tests/ui/README.md), danh sách ảnh/video ở [ui-assets.md](ui-assets.md), bảng tra code ở [ui-index.md](ui-index.md). Bộ plan của giai đoạn prototype ở [plans/ui/](../plans/ui/README.md).
+**Cập nhật:** `30/12/2026` (tài liệu sống từ prototype `14/11/2026`, đồng bộ qua `STAB v1.1`, `PART-B v1.0`, `RMK v1.0`, `KT-001..026`, `CR-DOC-ATTACH`, `CR-AS-SCORE-LABEL`, Welcome v2.3 & `FE-STR-01`).
+Đọc cùng [AGENTS.md](../AGENTS.md). File này đặc tả các quyết định giao diện (`FE-D`) và hành vi màn hình; bộ tài liệu tổng hợp kiến trúc Frontend 6 bước SDD (biên soạn `30/12/2026` từ các mốc Spec hiện hành) nằm tại [docs/frontend/README.md](frontend/README.md) ([Wireframes](frontend/wireframes-spec.md) · [Design System](frontend/design-system-spec.md) · [Component Spec](frontend/component-spec.md) · [Technical Spec](frontend/technical-spec.md) · [Testing & Anti-Drift](frontend/testing-and-anti-drift-spec.md)). Kịch bản kiểm thử ở [docs/tests/ui/](tests/ui/README.md), danh sách ảnh/video ở [ui-assets.md](ui-assets.md), bảng tra code ở [ui-index.md](ui-index.md). Bộ plan giai đoạn prototype ở [plans/ui/](../plans/ui/README.md).
 
 ## 1. Mục tiêu và thứ tự ưu tiên nguồn
 
@@ -143,6 +144,7 @@ Bảng này là bộ hiệu ứng gốc. Chuyển động của Welcome v2 ở �
 - **Upload mới không nhận được phản hồi HTTP:** giữ modal, tải lại danh sách và báo `The connection was lost, so this document may already have been saved. Check the document list before trying again.` Không tự gửi lại.
 - **Chọn nhiều tệp nối tiếp khi Upload Document (`CR-DOC-ATTACH`):** trong modal **Upload Document** (tạo mới), mỗi lần bấm **Attach** cộng dồn tệp hợp lệ vào danh sách đang chọn thay vì ghi đè (từ `1` tệp thêm tệp hợp lệ chuyển sang chế độ batch $\ge 2$ tệp; đang batch thêm tệp hợp lệ thì nối tiếp vào danh sách). Tệp không hợp lệ (sai định dạng ngoài `.pdf`/`.docx`/`.txt`, `0` byte hoặc `> 10 MB`) không được thêm vào danh sách, giữ nguyên toàn bộ tệp hợp lệ đã chọn và hiện lỗi ngay phía dưới khu vực **Attach** mà không chặn gửi các tệp hợp lệ đã chọn. Tệp trùng (`name`, `size`, `lastModified`) bị bỏ qua kèm ghi chú trạng thái không chặn submit. Bấm `Remove` từ chế độ batch xuống còn `1` tệp sẽ quay về chế độ `1` tệp (giữ `Title` nếu đã sửa tay, tự điền lại từ tên tệp nếu chưa sửa tay). Khóa nút **Attach** khi đang hiện bảng kết quả `Upload results`. Modal **Edit Document** (`DOC-04`) và **Assignment** (`AS-01`, `AS-03`, `AS-04`) giữ nguyên cơ chế `1` tệp (thay thế).
 - **Nhãn điểm đã chấm ở chi tiết Assignment của Student (`CR-AS-SCORE-LABEL`):** hộp điểm đã chấm hiển thị `Score: {điểm} / 10` (không lặp `(0–10)` khi đã có `/ 10`); bảng nhập điểm của Teacher ở trang `Submissions` giữ nguyên tiêu đề cột `Score (0–10)`.
+- **Jump & Fast Pop Spotlight từ Stream / Notifications (`FE-STR-01`, `hooks/useItemSpotlight.js` + `hooks/itemSpotlightLogic.js`):** bấm vào Document (`?documentId=`) hoặc Quiz (`?quizId=`) từ Stream/Notifications sẽ mở thẳng tab `Documents` / `Quizzes` của lớp (không tự tải file blob, không tự bắt đầu làm Quiz; riêng Assignment giữ nguyên mở chi tiết). Cuộn mượt đưa đúng mục vào giữa màn hình rồi chạy hiệu ứng **`100ms` chờ → `240ms` Pop-in → `650ms` Hold → `260ms` Pop-out (`~1.25s`)**, làm dịu nhẹ các mục xung quanh và dọn query URL bằng `replace: true` khi kết thúc hoặc người dùng tương tác sớm. Với `prefers-reduced-motion: reduce`: cuộn tức thì và tô nổi tĩnh `800ms` không zoom. Nếu đang mở sẵn đúng tab lớp mà nhận ID hợp lệ chưa có trong danh sách hiện tại, tải lại danh sách tối đa 1 lần trước khi hiện banner `role="alert"` (`This document/quiz is no longer available in this class.`). Không phát sinh thanh cuộn ngang ở `>= 768px`, dùng 100% token `tokens.css` và chuỗi trong `STRINGS`.
 - **Trình soạn Quiz:** mỗi ô có tên truy cập riêng: `Question 2 text`, `Question 2, option 3`, `Mark option 3 as the correct answer for question 2`. Lỗi của câu hỏi liên kết với ô bằng `aria-describedby`.
 - **Kết quả Quiz (Teacher):** hàng `SUBMITTED` có nút `View`, tên truy cập `View results of {tên học sinh}`; quay lại danh sách thì focus về nút đó.
 - **Tiến độ:** polling lỗi tạm thời giữ số liệu và hiện `Progress could not be refreshed. These figures may be out of date.` trong vùng `role="status"`, chỉ đọc một lần. `403`/`404` xóa số liệu.
@@ -151,13 +153,13 @@ Bảng này là bộ hiệu ứng gốc. Chuyển động của Welcome v2 ở �
 
 | Khía cạnh | Quy định |
 |---|---|
-| Nơi hiện | Trang Welcome: nổi ở góc dưới bên phải. Trong ứng dụng: chỉ hiện khi nằm trong sidebar, tức là cửa sổ rộng từ 1024px **và** cao từ 580px |
+| Nơi hiện | Trang Welcome (`/`): ẩn hoàn toàn ở Hero và `IntroVideo`; khi cuộn chạm `#testimonials` (`rect.top <= 88% vh`), mèo bò lững thững từ mép phải vào (`stroll-in`, 2,2 giây, 4 nhịp) rồi ngồi cố định ở góc dưới bên phải; cuộn ngược lên trên `#testimonials` (`rect.top > 95% vh`) thì quay mặt bò ra mép phải (`stroll-out`, 1,7 giây, 3 nhịp) rồi ẩn. Trong ứng dụng: chỉ hiện khi nằm trong sidebar, tức là cửa sổ rộng từ 1024px **và** cao từ 580px (`PM-06`) |
 | Nơi ẩn | `/login`, `/register`; lúc đang làm Quiz; các trang lỗi không có sidebar; mọi trang ứng dụng khi không đủ điều kiện trên. Khi ẩn thì nút Hide/Show cũng ẩn, không còn phần tử nhận focus, hiệu ứng hay bộ đếm giờ |
 | Hide/Show | Nút **Hide** thu linh vật lại, còn nút **Show mascot**. Lựa chọn giữ nguyên khi đổi trang và khi đổi kích thước cửa sổ; tải lại trang thì về mặc định là hiện |
 | Hành vi | Xuất hiện sau 1,5 giây. Khi rảnh thì liếm lông, vươn người, ngủ sau 30 giây. Nhìn theo con trỏ trong 400px, giơ vuốt trong 150px |
 | Nộp bài | Student nộp hoặc thay file Assignment thành công: chạy một trong 5 hiệu ứng, kèm nhãn `Turned in!`. Nộp Quiz không có hiệu ứng |
 | Giao bài | Teacher giao Assignment (Publish) thành công: mèo bắt cá, kèm nhãn `Assigned!`, đúng một lần. Lưu nháp lần đầu, lưu nháp lại, sửa bài đã giao và giao bài bị lỗi thì không phát. Nhãn tắt sau 3,5 giây hoặc khi bấm Escape. Linh vật đang ẩn thì không phát hiệu ứng và không phát bù |
-| Reduced-motion | Không chuyển động; nhãn vẫn hiện |
+| Reduced-motion | Không chuyển động (tắt cả animation `stroll-in`/`stroll-out`, hiện/ẩn tức thì theo vị trí `#testimonials`); nhãn vẫn hiện |
 | Không che nút | Trong ứng dụng, linh vật và nhãn không được đè lên bất kỳ phần tử bấm được nào, ở đầu trang và cuối trang |
 
 ### 4.8. Hiệu ứng con trỏ (`FE-D-22`, `FE-MO-04`)
@@ -196,14 +198,14 @@ Tab trong lớp: Teacher thấy **Stream | Documents | Quizzes | Assignments | M
 | 0 | Nền chuyển động | `FE-MO-02`, `FE-VIS-05` | — | Canvas WebGL màu cam phủ sau cả trang, `aria-hidden`, chuyển nhẹ theo chuột, dừng khi tab bị ẩn. Máy chậm thì tự giảm độ phân giải. **Phương án thay thế:** không có WebGL, mất context hoặc vẫn chậm ở mức thấp nhất thì bỏ canvas và dùng nền tĩnh; nội dung không đổi. Kích thước canvas do `.welcome-bg-fixed canvas` trong `welcome-v2.css` quy định; thiếu quy tắc này thì canvas tự co còn 1 px |
 | 1 | Navbar | `FE-WEL-01`, `FE-WEL-10` | — | Cố định ở đầu trang, hiện sau cùng. Liên kết Features, Tutorials, FAQ; nút **Sign in**, **Sign up**, hoặc **Open app** khi đã đăng nhập |
 | 2 | Hero | `FE-WEL-01`, `FE-WEL-08`, `FE-WEL-10` | — | Tiêu đề, mô tả, nút **Get started** và 6 chip nổi (ẩn dưới 1024px) |
-| 3 | Intro | `FE-WEL-10` | `#intro` | Khung `LearnClass classroom overview`. Từ 1024×720 khung lớn dần theo cuộn đến kín màn hình; nhỏ hơn thì là khung 16:9 bình thường. **Chưa có video**, đang dùng hình minh họa SVG |
-| 4 | Testimonials | `FE-WEL-07`, `FE-WEL-08`, `FE-WEL-16` | `#testimonials` | Hai hàng ngược chiều, nội dung mẫu (`FE-D-08`) |
-| 5 | Figure showcase | `FE-WEL-11` | `#features` | 5 bước Weekly classes, Quick quizzes, Homework and projects, Exam review, Progress check-ins; tiêu đề gõ chữ `One place for …`. Từ 1024×720 khối được ghim và đổi bước theo cuộn, bằng nút bước hoặc phím mũi tên. Nhỏ hơn thì các bước xếp dọc |
+| 3 | Intro | `FE-WEL-10` | `#intro` | Khung `LearnClass classroom overview` phát video thương hiệu `media-intro` (`media/intro/intro.mp4` 1920×1080 30fps + `poster.jpg`) qua `MediaSlot` (trình phát tối giản: ẩn controls mặc định, thanh tua cam ở đáy khi hover, nút phóng to toàn màn hình góc dưới phải + phím `F`, click giữa để Pause/Play kèm badge kính mờ). Từ 1024×720 khung lớn dần theo cuộn (`scale 0.45 → 1.00`), giữ toàn màn hình (thanh `WelcomeNavbar` tự ẩn mượt lên trên khi `scale >= 0.88`), rồi khi cuộn tiếp xuống dưới sẽ **thu nhỏ đối xứng lại về đúng kích thước ban đầu (`1.00 → 0.45`)** và hiện lại `WelcomeNavbar`; tự phát ngay khi bắt đầu lộ diện (`videoAlpha > 0.02`, `preload="auto"`, `threshold={0.05}`); nhỏ hơn thì là khung 16:9 bình thường |
+| 4 | Testimonials | `FE-WEL-07`, `FE-WEL-08`, `FE-WEL-16` | `#testimonials` | Hai hàng ngược chiều, nội dung mẫu (`FE-D-08`) dùng vòng tròn chữ cái đầu tên (`KT-006` / `D5`, không ảnh chân dung). Cũng là mốc kích hoạt linh vật mèo cam bò từ mép phải vào |
+| 5 | Figure showcase | `FE-WEL-11` | `#features` | 5 bước Weekly classes, Quick quizzes, Homework and projects, Exam review, Progress check-ins; tiêu đề gõ chữ `One place for …`. Cột phải là 5 figure động HTML/CSS thiết kế khớp giao diện web LearnClass thực tế (`figures/*.jsx` + `figures.css`, 100% token CSS, 0 hex/rgb). Từ 1024×720 khối được ghim và đổi bước theo cuộn, bằng nút bước hoặc phím mũi tên. Nhỏ hơn thì các bước xếp dọc |
 | 6 | Statement 1 | `FE-WEL-12` | — | `Less setup, more teaching.` |
 | 7 | Benefits | `FE-WEL-03`, `FE-WEL-16` | `#benefits` | Ba lợi ích đánh số |
 | 8 | Statement 2 | `FE-WEL-12`, `FE-WEL-16` | — | `Teachers stay organized. Students stay focused.` |
 | 9 | Features | `FE-WEL-03`, `FE-WEL-08`, `FE-WEL-16` | `#capabilities` | 6 thẻ tính năng, hiện lần lượt |
-| 10 | Tutorials | `FE-WEL-14` | `#tutorials` | 5 hàng hướng dẫn xen kẽ chữ và hình. **Chưa có video**, đang dùng hình minh họa SVG |
+| 10 | Tutorials | `FE-WEL-14` | `#tutorials` | 5 hàng hướng dẫn xen kẽ chữ và video thực tế 1280×800 16:10 (`media-classes`, `media-documents`, `media-quizzes`, `media-assignments`, `media-progress` `.mp4` + `.jpg`), dùng trình phát tối giản `MediaSlot` (hover-scrub + click Pause/Play) |
 | 11 | FAQ | `FE-WEL-05`, `FE-WEL-16` | `#faq` | 8 câu hỏi |
 | 12 | Footer | `FE-WEL-06`, `FE-WEL-14` | — | Cột Product (Features, Tutorials, FAQ), Account (Sign in, Register), chữ LearnClass cỡ lớn |
 
@@ -222,9 +224,9 @@ Các mục dưới đây là đặc tả từng khối. Mục nào bị thay th�
 - Nội dung mẫu, nhân vật **hư cấu** (`FE-D-08`): 24 lời chứng thực ở [ui-sample-content.md](ui-sample-content.md), lưu trong `src/constants/sampleTestimonials.js`, đầu file có comment `SAMPLE CONTENT: fictional people, replace before public release`. Tên viết không dấu, không nêu trường học hay doanh nghiệp có thật.
 - Tiêu đề `Trusted by teachers and students`; mô tả `Teachers and students use LearnClass for lessons, quizzes and assignments.`
 - Hai hàng thẻ: hàng trên (12 thẻ giáo viên) trôi sang **trái**, hàng dưới (12 thẻ học sinh) trôi sang **phải**. **Rất chậm**: một vòng 120 giây (hàng trên) và 140 giây (hàng dưới), `linear`, lặp vô hạn, liền mạch (nhân đôi danh sách rồi dịch `translateX` từ 0 đến -50%). Chạy bằng CSS animation, không dùng JavaScript để dịch chuyển. Hai mép trái/phải mờ dần (`mask-image`). Rê chuột vào hàng thì hàng đó tạm dừng.
-- Thẻ rộng cố định 272px, cao bằng nhau, viền nhạt, bo góc: vòng tròn CSS chứa chữ cái đầu (không icon, **không ảnh chân dung**, `KT-006`) + tên in đậm + `role, place` chữ nhạt + lời trích tối đa 5 dòng. Màu nền vòng tròn xoay vòng giữa 6 màu tint của token, chữ đậm cùng tông, tương phản ít nhất 4.5:1.
+- Thẻ rộng cố định 272px, cao bằng nhau, viền nhạt, bo góc: vòng tròn CSS chứa chữ cái đầu (không icon, **không ảnh chân dung**, `KT-006` / `D5`) + tên in đậm + `role, place` chữ nhạt + lời trích tối đa 5 dòng. Màu nền vòng tròn xoay vòng giữa 6 màu tint của token, chữ đậm cùng tông, tương phản ít nhất 4.5:1.
 - Bản nhân đôi để lặp phải có `aria-hidden="true"`; khối có `aria-labelledby` trỏ tới tiêu đề. Reduced-motion: không chuyển động, mỗi hàng cuộn ngang được (`overflow-x: auto`).
-- Không thêm slot ảnh nào vào [ui-assets.md](ui-assets.md).
+- Không thêm slot ảnh chân dung vào [ui-assets.md](ui-assets.md).
 
 **FE-WEL-02 — Feature switcher** (*Bị thay thế*)
 

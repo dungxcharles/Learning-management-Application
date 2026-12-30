@@ -4,7 +4,7 @@ import { STRINGS } from '../../constants/strings.js'
 import { subscribeScroll } from '../../utils/scrollScheduler.js'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js'
 
-const STAGE_SCROLL_PX = 760
+const STAGE_SCROLL_PX = 1220
 
 function clamp(v, min, max) {
   return v < min ? min : v > max ? max : v
@@ -16,19 +16,23 @@ function smoothstep(edge0, edge1, x) {
 }
 
 /**
- * Computes continuous Hero + IntroVideo parameters (FE-D-35, 1 detent ≈ 100px):
- * - No static pop-up: as soon as video glides up from below (~150px), it is ALREADY growing continuously
- * - 150..300px (entering through detent 3): scale grows smoothly 0.45 -> 0.68 while gliding to center
- * - 300..500px (detent 3 -> detent 5): scale grows smoothly 0.68 -> 0.95 (exact 95% at 500px)
- * - 500..600px (detent 5 -> detent 6): scale grows smoothly 0.95 -> 1.00 (full-bleed at 600px)
- * - 600..760px: Brief full-bleed hold before TestimonialsMarquee
+ * Computes continuous symmetric Hero + IntroVideo parameters (FE-D-35):
+ * - Enter (140..600px): glides up (+220px -> 0), fades in (0 -> 1), grows 0.45 -> 1.00
+ * - Hold  (600..820px): full-bleed 100% viewport (navbar auto-hidden)
+ * - Exit  (820..1180px): exact reverse — shrinks 1.00 -> 0.45, glides up & out (0 -> -220px),
+ *   fades out (1 -> 0) right as TestimonialsMarquee glides up immediately into view.
  */
 function computeStageMetrics(scrolledPx) {
   const heroAlpha = 1 - smoothstep(130, 270, scrolledPx)
   const heroY = -44 * smoothstep(110, 270, scrolledPx)
 
-  const videoAlpha = smoothstep(140, 210, scrolledPx)
-  const videoY = (1 - smoothstep(150, 320, scrolledPx)) * 220
+  const enterAlpha = smoothstep(140, 210, scrolledPx)
+  const exitAlpha = 1 - smoothstep(1090, 1185, scrolledPx)
+  const videoAlpha = enterAlpha * exitAlpha
+
+  const enterY = (1 - smoothstep(150, 320, scrolledPx)) * 220
+  const exitY = -smoothstep(1020, 1190, scrolledPx) * 220
+  const videoY = enterY + exitY
 
   let scale = 0.45
   if (scrolledPx <= 150) {
@@ -43,8 +47,13 @@ function computeStageMetrics(scrolledPx) {
   } else if (scrolledPx < 600) {
     const t = (scrolledPx - 500) / 100
     scale = 0.95 + 0.05 * smoothstep(0, 1, t) // exact 1.00 at detent 6 (600px)
+  } else if (scrolledPx <= 820) {
+    scale = 1.0 // full-bleed hold
+  } else if (scrolledPx < 1180) {
+    const t = (scrolledPx - 820) / 360
+    scale = 1.0 - 0.55 * smoothstep(0, 1, t) // exact mirror shrink: 1.00 -> 0.45
   } else {
-    scale = 1.0
+    scale = 0.45
   }
 
   const radiusProgress = clamp((scale - 0.45) / 0.55, 0, 1)
@@ -66,9 +75,9 @@ export default function IntroVideo({ hero = null }) {
   const frameRef = useRef(null)
   const prefersReduced = usePrefersReducedMotion()
   const [isDesktopLarge, setIsDesktopLarge] = useState(false)
-  const [isExpanded, setIsExpanded] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
-  const expandedRef = useRef(false)
+  const visibleRef = useRef(false)
 
   const isScrubMode = isDesktopLarge && !prefersReduced
 
@@ -82,7 +91,23 @@ export default function IntroVideo({ hero = null }) {
   }, [])
 
   useEffect(() => {
-    if (!isScrubMode || typeof window === 'undefined') return
+    if (!isScrubMode || typeof window === 'undefined') {
+      if (typeof document !== 'undefined') {
+        delete document.documentElement.dataset.welcomeNavHidden
+      }
+      return
+    }
+
+    let navHidden = false
+    const setNavHidden = (next) => {
+      if (next === navHidden) return
+      navHidden = next
+      if (next) {
+        document.documentElement.dataset.welcomeNavHidden = 'true'
+      } else {
+        delete document.documentElement.dataset.welcomeNavHidden
+      }
+    }
 
     const update = () => {
       const stage = stageRef.current
@@ -92,6 +117,7 @@ export default function IntroVideo({ hero = null }) {
       if (!stage || !heroLayer || !videoLayer || !frame) return
 
       const rect = stage.getBoundingClientRect()
+      const vh = window.innerHeight || 800
       const scrolledPx = clamp(-rect.top, 0, STAGE_SCROLL_PX)
       const { heroAlpha, heroY, videoAlpha, videoY, scale, borderRadius, shadowAlpha } =
         computeStageMetrics(scrolledPx)
@@ -110,18 +136,27 @@ export default function IntroVideo({ hero = null }) {
       frame.style.borderRadius = `${borderRadius.toFixed(2)}px`
       frame.style.setProperty('--intro-shadow-pct', `${shadowAlpha.toFixed(1)}%`)
 
-      if (scale >= 0.99 && !expandedRef.current) {
-        expandedRef.current = true
-        setIsExpanded(true)
-      } else if (scale < 0.93 && expandedRef.current) {
-        expandedRef.current = false
-        setIsExpanded(false)
+      // Auto-hide Welcome navbar when video reaches near full-screen so it fills 100% of viewport;
+      // reveal again when scrolling back up or past the video stage.
+      const inVideoView = rect.bottom > vh * 0.35
+      const shouldHideNav = inVideoView && (navHidden ? scale >= 0.84 : scale >= 0.88)
+      setNavHidden(shouldHideNav)
+
+      if (videoAlpha > 0.02 && !visibleRef.current) {
+        visibleRef.current = true
+        setIsVisible(true)
+      } else if (videoAlpha <= 0.01 && visibleRef.current) {
+        visibleRef.current = false
+        setIsVisible(false)
       }
     }
 
     update()
     const unsubscribe = subscribeScroll(update)
-    return () => unsubscribe()
+    return () => {
+      unsubscribe()
+      delete document.documentElement.dataset.welcomeNavHidden
+    }
   }, [isScrubMode])
 
   const handleUserInteract = useCallback((evt) => {
@@ -175,7 +210,7 @@ export default function IntroVideo({ hero = null }) {
           {hero}
         </div>
 
-        {/* Layer 2: Continuously growing IntroVideo */}
+        {/* Layer 2: Continuously growing IntroVideo (plays immediately as soon as visible) */}
         <div ref={videoLayerRef} className="intro-video-layer">
           <div ref={frameRef} className="intro-video-frame">
             <MediaSlot
@@ -183,10 +218,11 @@ export default function IntroVideo({ hero = null }) {
               title={label}
               ariaLabel={label}
               placeholderText={placeholder}
-              controls={isExpanded}
-              autoPlay={isExpanded && !userPaused}
-              isActive={isExpanded && !userPaused}
-              preload="metadata"
+              controls={isVisible}
+              autoPlay={isVisible && !userPaused}
+              isActive={isVisible && !userPaused}
+              preload="auto"
+              threshold={0.05}
               objectFit="cover"
               onUserInteract={handleUserInteract}
               style={{

@@ -16,36 +16,44 @@ export const ASSET_MANIFEST = {
   'hero-chip-grading': { src: '/assets/hero/chip-grading.svg', width: 24, height: 24, type: 'image' },
   'hero-chip-progress': { src: '/assets/hero/chip-progress.svg', width: 24, height: 24, type: 'image' },
 
-  // Welcome: Intro & Features Media (16:10/16:9 English vector illustrations on disk — zero 404 requests)
+  // Welcome: Intro Video (FE-WEL-10 §3.3)
   'media-intro': {
-    src: '/assets/usecases/art-weekly.svg',
+    src: '/assets/media/intro/intro.mp4',
+    poster: '/assets/media/intro/poster.jpg',
     aspect: '16/9',
-    type: 'image',
+    type: 'video',
   },
+
+  // Welcome: Features / Tutorials Media (video + poster)
   'media-classes': {
-    src: '/assets/usecases/art-weekly.svg',
+    src: '/assets/media/features/classes.mp4',
+    poster: '/assets/media/features/classes.jpg',
     aspect: '16/10',
-    type: 'image',
+    type: 'video',
   },
   'media-documents': {
-    src: '/assets/usecases/art-exam.svg',
+    src: '/assets/media/features/documents.mp4',
+    poster: '/assets/media/features/documents.jpg',
     aspect: '16/10',
-    type: 'image',
+    type: 'video',
   },
   'media-quizzes': {
-    src: '/assets/usecases/art-quick.svg',
+    src: '/assets/media/features/quizzes.mp4',
+    poster: '/assets/media/features/quizzes.jpg',
     aspect: '16/10',
-    type: 'image',
+    type: 'video',
   },
   'media-assignments': {
-    src: '/assets/usecases/art-homework.svg',
+    src: '/assets/media/features/assignments.mp4',
+    poster: '/assets/media/features/assignments.jpg',
     aspect: '16/10',
-    type: 'image',
+    type: 'video',
   },
   'media-progress': {
-    src: '/assets/usecases/art-checkins.svg',
+    src: '/assets/media/features/progress.mp4',
+    poster: '/assets/media/features/progress.jpg',
     aspect: '16/10',
-    type: 'image',
+    type: 'video',
   },
 
   // Welcome: Feature Cards

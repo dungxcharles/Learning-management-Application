@@ -9,7 +9,7 @@
 | `TC-FE-MO-03-51` | Đăng nhập, mở một trang trong ứng dụng | Đổi khung: 1024×768, 1366×768, 1024×580; rồi 390, 600, 768, 1023 (cao 768) và 1366×579 | Ba khung đầu: linh vật và nút **Hide** nằm trong sidebar. Các khung còn lại: không có linh vật, không có nút Hide/Show, bấm `Tab` không gặp chúng |
 | `TC-FE-MO-03-52` | Lớp có nhiều tài liệu, Quiz, Assignment, thành viên | Mở mọi trang bằng Teacher và Student ở các khung trên, cuộn đầu, giữa và cuối trang | 0 phần tử bấm được bị linh vật, nút Hide/Show hoặc nhãn hiệu ứng đè |
 | `TC-FE-MO-03-53` | — | Mở `/login`, `/register`, `/403`, `/404`; vào làm một Quiz | Không có linh vật |
-| `TC-FE-MO-03-54` | — | Mở `/` ở 390, 900, 1366 px | Linh vật nổi ở góc dưới bên phải |
+| `TC-FE-MO-03-54` | — | Mở `/` ở 390, 900, 1366 px; xem ở đầu trang (Hero & IntroVideo), cuộn xuống `#testimonials`, rồi cuộn ngược lên Hero | Ở Hero & IntroVideo: linh vật ẩn hoàn toàn. Khi cuộn chạm `#testimonials`: linh vật bò lững thững từ mép phải vào (`stroll-in`, 2,2s) rồi ngồi cố định ở góc dưới bên phải. Cuộn ngược lên: quay mặt bò ra mép phải (`stroll-out`, 1,7s) rồi ẩn. Với `prefers-reduced-motion`: hiện/ẩn tức thì không animation |
 | `TC-FE-MO-03-55` | Cửa sổ 1366px | Bấm **Hide**, đổi khung 1000 → 390 → 1366, chuyển trang; bấm **Show mascot** | Vẫn giữ lựa chọn Hide; bấm Show thì hiện lại. Không lỗi console |
 | `TC-FE-MO-03-56` | Teacher, 1366px | Bấm **Save & Publish** với bài mới, rồi với một bài nháp có sẵn; đang chạy hiệu ứng thì thu cửa sổ còn 900px rồi mở lại | Mỗi lần giao thành công có hiệu ứng kèm nhãn `Assigned!` đúng một lần. Thu nhỏ thì dừng ngay; mở lại không phát bù |
 | `TC-FE-MO-03-57` | Student, 1366px | Nộp Assignment; bấm Escape | Hiệu ứng kèm nhãn `Turned in!`; Escape đóng nhãn |
