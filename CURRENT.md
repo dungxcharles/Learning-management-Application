@@ -12,7 +12,6 @@ Lịch sử các mốc trước nằm nguyên văn ở [evidence/current-archive
 
 ## Việc còn mở
 
-- `PM-11`: **Để mở, cần quyết định thiết kế** (`D12`: không đổi bảng màu ở nhánh này). Ở Welcome, chữ cam đạt 2.80:1 trên nền trắng và 2.05:1 trên vệt nền đậm nhất; nhãn cam đậm 3.26:1; chữ trắng trên nút cam 2.80:1. Ngưỡng là 3:1 với chữ lớn, 4.5:1 với chữ thường.
 - `FE-D-08`: thay hoặc gỡ lời chứng thực mẫu trước khi công khai.
 - Microsoft Edge và Mozilla Firefox: Chưa chạy.
 - `UI-03`, `UI-06`, `UI-10` và phần Mobile tạm hoãn theo `RMK-D-04`, gồm trang Documents của Teacher tràn ngang ở 390 px.

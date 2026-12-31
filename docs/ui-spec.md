@@ -326,6 +326,7 @@ Hành vi theo Spec; ảnh mockup chỉ tham chiếu bố cục ([docs/mockups/RE
 | Badge Quiz | `Draft`, `Published`, `Not Started`, `In Progress`, `Submitted`, `Expired` |
 | Badge Assignment | `Draft`, `Published`, `Not Submitted`, `Submitted`, `Graded`, `Missing` |
 | Thẻ thống kê | `To complete`, `Completed`, `Not completed`, `Average`, `Highest`, `Lowest`; với Assignment thêm `Graded: X / Submitted: Y` |
+| Thời gian làm bài Quiz | `Time taken` (`Xs` khi < 1 phút, `Xm Ys` khi ≥ 1 phút, `—` khi chưa có đủ `startTime`/`submitTime`) |
 | Chưa có điểm | `—` |
 
 ### 6.5. Dữ liệu seed tối thiểu (lịch sử, hết hiệu lực)
@@ -355,6 +356,7 @@ Mục tiêu: các màn hình có ảnh trong [docs/mockups/](mockups/README.md) 
 | Chấm bài chỉ có cột Điểm (ảnh 06) | Giữ thêm Feedback và khóa trước Deadline (Spec AS-07, AS-08). |
 | Progress có cột điểm trung bình và thanh "Hoàn thành" từng học sinh (ảnh 08) | **Không thêm.** Giữ bộ chọn bài + 6 thẻ + bảng theo Spec LP-01..04; lấy phần tab, bảng và khoảng cách của ảnh. |
 | Quiz hiện một câu mỗi màn hình, nút Previous/Next (ảnh 05) | **Áp dụng** (ngoại lệ duy nhất về hành vi): `Question X / N`, câu cuối thay Next bằng **Submit quiz**; cảnh báo câu trống, autosave, timer giữ nguyên. Bổ sung **lưới điều hướng câu hỏi đánh số** phía dưới thẻ câu hỏi theo đúng thứ tự trình bày đã lưu (gồm cả đề trộn), phân biệt `Current` / `Answered` / `Unanswered` bằng token hiện có + chú thích chữ, không lộ đúng/sai, và khóa khi hết giờ hoặc đang nộp. |
+| Kết quả Quiz hiển thị `Time taken` (ảnh 07) | **Áp dụng:** hiển thị **`Time taken`** tính từ `startTime` đến `submitTime` do Server trả về (`Xs` nếu < 1 phút, `Xm Ys` nếu ≥ 1 phút, `—` nếu chưa nộp) ở thẻ tổng kết Student, cột `Time taken` trên bảng Attempt của Teacher và thẻ chi tiết bài làm (`QuizResultView`, `FE-VIS-04.03`). |
 
 Thành phần dùng chung bắt buộc tạo ở `FE-VIS-01` và tái dùng ở các case sau: `Layout` (sidebar + topbar), `PageHeader` (nút quay lại + tiêu đề + vùng hành động), `TabStrip` (gạch chân accent), `FileChip` (ô loại file + tên), `StatusBadge` (chữ + màu theo token trạng thái), bộ lớp CSS thẻ, hàng danh sách, bảng, form nhãn ngang trong `src/styles/app.css`.
 

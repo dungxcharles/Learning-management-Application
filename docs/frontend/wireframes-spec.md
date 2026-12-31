@@ -10,32 +10,35 @@
 
 Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](../mockups/README.md) (`01..08.png`, trích ngày `09/11/2026`) chỉ bao phủ một phần Core UI. Để đảm bảo mọi màn hình đều được thiết kế bố cục rõ ràng trước khi lập trình theo chuẩn SDD Bước 2, tài liệu này quy định đủ **26 khung ASCII Wireframe (`WF-01` → `WF-26`)** cho toàn bộ khu vực Public (`Welcome v2`, `Auth`), `Profile`, `App Shell` 3 kích thước, 6 trang toàn cục trên Sidebar, 6 tab và màn con trong lớp, hệ thống `Modal` và 5 trang lỗi hệ thống.
 
-| Mã WF | Màn hình / Khung nhìn | Ảnh mockup gốc | Khác biệt / Bổ sung theo Spec đã duyệt |
-|---|---|---|---|
-| `WF-01` | Welcome v2 (`/`) | Không có | 13 khối thực tế (`FE-WEL-01..16`, WebGL shader, 5 HTML/CSS figures, 6 video, 24 avatar, Mascot) |
-| `WF-02..03` | Login & Register (`/login`, `/register`) | Không có (`00-demo` chỉ bìa) | `AuthSplitLayout` thẻ kính mờ, 100% tiếng Anh, Show/Hide mật khẩu độc lập (`FE-D-18`, `PB-02.02`) |
-| `WF-04..05` | App Shell (Desktop / Tablet / Mobile) | Tương ứng viền ngoài `01..08` | Bỏ màu tím (`FE-D-09`), Sidebar 7 mục (`PB-01`), bỏ chuông mock (`STAB-11`), Drawer Mobile (`PB-06.04`) |
-| `WF-06` | Profile (`/profile`) | Không có | Đổi Display Name inline giữ bền (`KD-04`), đổi mật khẩu ≤ 72 byte UTF-8 (`SUP-21`) |
-| `WF-07..08` | Home (`/home`) & Notifications (`/notifications`) | Không có | Tổng hợp xuyên lớp (`PB-01.03`), 7 loại thông báo + `Mark all as read` (`STAB-11`, `PB-05`) |
-| `WF-09` | Class List (`/classes`) | `01-class-list.png` | Thêm bộ lọc `Active classes` / `Hidden classes`, nút `Hide` / `Unhide` (`PB-04`), Empty state `240×240` |
-| `WF-10..12` | Global Documents, Quizzes, Assignments, Results | Không có | Bộ lọc lớp + nhóm trạng thái `serverTime`, cột `Grading`, 2 biến thể Results Teacher/Student (`STAB-08`, `PB-01`, `PB-06.01`) |
-| `WF-13..14` | Class Detail Shell & Stream Tab | Không có | Breadcrumb ngữ nghĩa (`UI-09`), Stream chỉ đọc (`FE-D-11`, `STAB-09`), nhảy kèm Fast Pop Spotlight (`FE-STR-01`) |
-| `WF-15` | Class Documents Tab | `02-documents.png` | Batch upload tuần tự, autofill tiêu đề, `DocumentRowMenu` portal fixed, Preview `.txt/.pdf` (`PB-06.03`) |
-| `WF-16..17` | Class Quizzes List & Teacher Quiz Editor | Không có | 5 preset Time Limit (`15..90`), khóa sửa/chỉ gia hạn sau Attempt đầu (`QZ-11`), chống lưu trùng (`SUP-16`) |
-| `WF-18` | Quiz Take View (Student) | `05-quiz-take-student.png` | 1 câu/màn + **lưới điều hướng câu hỏi đánh số**, chỉ báo autosave, ẩn Mascot (`FE-D-36`) |
-| `WF-19` | Quiz Result View (Student & Teacher) | `07-results-student.png` *(chỉ Student)* | Khóa đáp án đúng trước Deadline (`QZ-10`); bổ sung bảng Attempt có nút `View` cho Teacher (`KT-004`) |
-| `WF-20` | Assignment List & Teacher Editor | `03-assignment-create-teacher.png` | Nút `Save Draft` + `Save & Publish` chống trùng (`PB-02.04`), tách ô Ngày/Giờ `GMT+7`, khóa theo `AS-09` |
-| `WF-21` | Assignment Detail & Submit (Student) | `04-assignment-student.png` | Giới hạn **10 MB** (không phải 20 MB như ảnh), cảnh báo thay thế file hoàn toàn, Mascot `Turned in!` |
-| `WF-22` | Assignment Submissions & Direct Grading | `06-grading-teacher.png` | Chấm và lưu **trực tiếp từng dòng** kèm `Feedback` (`CR 1c5194f`), khóa trước Deadline, `unsavedChangesGuard` |
-| `WF-23` | Class Members Tab (Teacher) | Không có | Danh sách học sinh, ngày tham gia `GMT+7`, nút `Remove` theo điều kiện `CL-04` |
-| `WF-24` | Class Progress Tab (Teacher) | `08-progress-teacher.png` | Bỏ cột ĐTB/thanh % cá nhân của ảnh; giữ bộ chọn bài + 6 thẻ KPI `@container` đọc từ server + polling 5s (`LP-01..04`) |
-| `WF-25..26` | Modals (`Form`, `Preview`, `Confirm`) & Error Pages | Không có | Focus trap/return, khóa đóng khi `busy` (`KT-012`), 5 trang lỗi `/401..409`, `/network-error`, `/demo-states` (DEV) |
+| Mã WF | Màn hình / Khung nhìn | Ảnh Wireframe Low-Fi (`wireframes/`) | Ảnh mockup gốc | Khác biệt / Bổ sung theo Spec đã duyệt |
+|---|---|---|---|---|
+| `WF-01` | Welcome v2 (`/`) | [01-welcome-top.png](wireframes/01-welcome-top.png), [02-welcome-bottom.png](wireframes/02-welcome-bottom.png) | Không có | 13 khối thực tế (`FE-WEL-01..16`, WebGL shader, 5 HTML/CSS figures, 6 video, 24 avatar, Mascot) |
+| `WF-02..03` | Login & Register (`/login`, `/register`) | [03-login.png](wireframes/03-login.png), [04-register.png](wireframes/04-register.png) | Không có (`00-demo` chỉ bìa) | `AuthSplitLayout` thẻ kính mờ, 100% tiếng Anh, Show/Hide mật khẩu độc lập (`FE-D-18`, `PB-02.02`) |
+| `WF-04..05` | App Shell (Desktop / Tablet / Mobile) | [05-app-shell-responsive.png](wireframes/05-app-shell-responsive.png) | Tương ứng viền ngoài `01..08` | Bỏ màu tím (`FE-D-09`), Sidebar 7 mục (`PB-01`), bỏ chuông mock (`STAB-11`), Drawer Mobile (`PB-06.04`) |
+| `WF-06` | Profile (`/profile`) | [06-profile.png](wireframes/06-profile.png) | Không có | Đổi Display Name inline giữ bền (`KD-04`), đổi mật khẩu ≤ 72 byte UTF-8 (`SUP-21`) |
+| `WF-07..08` | Home (`/home`) & Notifications (`/notifications`) | [07-home.png](wireframes/07-home.png), [08-notifications.png](wireframes/08-notifications.png) | Không có | Tổng hợp xuyên lớp (`PB-01.03`), 7 loại thông báo + `Mark all as read` (`STAB-11`, `PB-05`) |
+| `WF-09` | Class List (`/classes`) | [09-class-list.png](wireframes/09-class-list.png) | `01-class-list.png` | Thêm bộ lọc `Active classes` / `Hidden classes`, nút `Hide` / `Unhide` (`PB-04`), Empty state `240×240` |
+| `WF-10..12` | Global Documents, Quizzes, Assignments, Results | [10-global-documents.png](wireframes/10-global-documents.png), [11-global-quizzes-assignments.png](wireframes/11-global-quizzes-assignments.png), [12-global-results.png](wireframes/12-global-results.png) | Không có | Bộ lọc lớp + nhóm trạng thái `serverTime`, cột `Grading`, 2 biến thể Results Teacher/Student (`STAB-08`, `PB-01`, `PB-06.01`) |
+| `WF-13..14` | Class Detail Shell & Stream Tab | [13-class-detail-stream.png](wireframes/13-class-detail-stream.png) | Không có | Breadcrumb ngữ nghĩa (`UI-09`), Stream chỉ đọc (`FE-D-11`, `STAB-09`), nhảy kèm Fast Pop Spotlight (`FE-STR-01`) |
+| `WF-15` | Class Documents Tab | [14-class-documents.png](wireframes/14-class-documents.png) | `02-documents.png` | Batch upload tuần tự, autofill tiêu đề, `DocumentRowMenu` portal fixed, Preview `.txt/.pdf` (`PB-06.03`) |
+| `WF-16..17` | Class Quizzes List & Teacher Quiz Editor | [15-quiz-teacher-editor.png](wireframes/15-quiz-teacher-editor.png) | Không có | 5 preset Time Limit (`15..90`), khóa sửa/chỉ gia hạn sau Attempt đầu (`QZ-11`), chống lưu trùng (`SUP-16`) |
+| `WF-18` | Quiz Take View (Student) | [16-quiz-take-student.png](wireframes/16-quiz-take-student.png) | `05-quiz-take-student.png` | 1 câu/màn + **lưới điều hướng câu hỏi đánh số**, chỉ báo autosave, ẩn Mascot (`FE-D-36`) |
+| `WF-19` | Quiz Result View (Student & Teacher) | [17-quiz-result.png](wireframes/17-quiz-result.png) | `07-results-student.png` *(chỉ Student)* | Khóa đáp án đúng trước Deadline (`QZ-10`), `Time taken`; bổ sung bảng Attempt có nút `View` cho Teacher (`KT-004`) |
+| `WF-20` | Assignment List & Teacher Editor | [18-assignment-student-and-editor.png](wireframes/18-assignment-student-and-editor.png) | `03-assignment-create-teacher.png` | Nút `Save Draft` + `Save & Publish` chống trùng (`PB-02.04`), tách ô Ngày/Giờ `GMT+7`, khóa theo `AS-09` |
+| `WF-21` | Assignment Detail & Submit (Student) | [18-assignment-student-and-editor.png](wireframes/18-assignment-student-and-editor.png) | `04-assignment-student.png` | Giới hạn **10 MB** (không phải 20 MB như ảnh), cảnh báo thay thế file hoàn toàn, Mascot `Turned in!` |
+| `WF-22` | Assignment Submissions & Direct Grading | [19-assignment-grading-teacher.png](wireframes/19-assignment-grading-teacher.png) | `06-grading-teacher.png` | Chấm và lưu **trực tiếp từng dòng** kèm `Feedback` (`CR 1c5194f`), khóa trước Deadline, `unsavedChangesGuard` |
+| `WF-23` | Class Members Tab (Teacher) | [20-class-members.png](wireframes/20-class-members.png) | Không có | Danh sách học sinh, ngày tham gia `GMT+7`, nút `Remove` theo điều kiện `CL-04` |
+| `WF-24` | Class Progress Tab (Teacher) | [21-class-progress.png](wireframes/21-class-progress.png) | `08-progress-teacher.png` | Bỏ cột ĐTB/thanh % cá nhân của ảnh; giữ bộ chọn bài + 6 thẻ KPI `@container` đọc từ server + polling 5s (`LP-01..04`) |
+| `WF-25..26` | Modals (`Form`, `Preview`, `Confirm`) & Error Pages | [22-modals-and-error-pages.png](wireframes/22-modals-and-error-pages.png) | Không có | Focus trap/return, khóa đóng khi `busy` (`KT-012`), 5 trang lỗi `/401..409`, `/network-error`, `/demo-states` (DEV) |
 
 ---
 
 ## 2. Nhóm Màn hình Công khai & Trang Giới thiệu (`Welcome v2` & `Auth`)
 
 ### `WF-01` — Trang Giới thiệu Welcome v2 (`/`)
+
+![WF-01 Top — Welcome Page](wireframes/01-welcome-top.png)
+![WF-01 Bottom — Welcome Page](wireframes/02-welcome-bottom.png)
 
 ```text
 +======================================================================================+
@@ -110,6 +113,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-02` — Trang Đăng nhập (`/login`)
 
+![WF-02 — Login Page](wireframes/03-login.png)
+
 ```text
 +======================================================================================+
 | [AuthSplitLayout — ảnh nền toàn trang auth-hero (hero-a.jpg), thẻ kính mờ bên phải]  |
@@ -136,6 +141,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | Mật khẩu | Input + `auth-password-toggle` | Đệm phải tránh chồng chữ; nút `Show`/`Hide` có `aria-label` và `aria-pressed`; Mascot ẩn hoàn toàn (`FE-D-36`). |
 
 ### `WF-03` — Trang Đăng ký (`/register`)
+
+![WF-03 — Register Page](wireframes/04-register.png)
 
 ```text
 +======================================================================================+
@@ -169,6 +176,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 ## 3. Nhóm Khung Ứng dụng (`App Shell`) & Trang Hồ sơ (`/profile`)
 
 ### `WF-04` — App Shell ở Desktop (`>= 1024px`)
+
+![WF-04 & WF-05 — App Shell Responsive](wireframes/05-app-shell-responsive.png)
 
 ```text
 +======================+===============================================================+
@@ -230,6 +239,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-06` — Trang Hồ sơ Cá nhân (`/profile`)
 
+![WF-06 — Profile Page](wireframes/06-profile.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [PageHeader] Profile                                                                 |
@@ -260,6 +271,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-07` — Trang Chủ Tổng hợp (`/home`)
 
+![WF-07 — Global Home Page](wireframes/07-home.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [PageHeader] Home — Overview of recent activity and upcoming deadlines               |
@@ -283,6 +296,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | 2 khối tổng hợp | `HomePage`, `overviewHomeData.js` | Toàn bộ là thẻ `<Link>` bấm được bằng chuột/bàn phím; sắp xếp theo `publishedAt ?? createdAt` (`STAB-09`); loại `DRAFT`; Student loại bài đã `SUBMITTED`/`GRADED` khỏi Upcoming deadlines (`PB-01.03`). |
 
 ### `WF-08` — Trang Thông báo (`/notifications`)
+
+![WF-08 — Notifications Page](wireframes/08-notifications.png)
 
 ```text
 +--------------------------------------------------------------------------------------+
@@ -308,6 +323,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-09` — Danh sách Lớp học (`/classes`)
 
+![WF-09 — Class List Page](wireframes/09-class-list.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [PageHeader] Classes                               [ + Create Class / + Join Class ] |
@@ -330,6 +347,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-10` — Kho Tài liệu Toàn cục (`/documents`)
 
+![WF-10 — Global Documents Page](wireframes/10-global-documents.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [PageHeader] Documents                               Class: [ All classes       v ]  |
@@ -350,6 +369,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-11` — Quizzes Toàn cục (`/quizzes`) & Assignments Toàn cục (`/assignments`)
 
+![WF-11 — Global Quizzes & Assignments](wireframes/11-global-quizzes-assignments.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [PageHeader] Quizzes / Assignments                                                   |
@@ -369,6 +390,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | Thanh lọc kép | `GlobalResourcesPage`, `globalStatusFilter.js` | Đồng bộ `?classId=&status=` bền sau `F5`. Student: `All / Upcoming / Past due / Submitted-Returned`; Teacher: `All / Upcoming / Ready to grade` (chỉ Assignment quá hạn còn bài chưa chấm) `/ Draft / Past due`, thêm cột `Grading` (`PB-06.01`). |
 
 ### `WF-12` — Trang Kết quả Toàn cục (`/results`)
+
+![WF-12 — Global Results Page](wireframes/12-global-results.png)
 
 ```text
 --- BIẾN THỂ STUDENT ---
@@ -404,6 +427,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 ## 5. Nhóm Không gian Chi tiết Lớp học (`/classes/:id/*`)
 
 ### `WF-13` — Khung Chi tiết Lớp học (`ClassDetailPage`)
+
+![WF-13 & WF-14 — Class Detail Shell & Stream Tab](wireframes/13-class-detail-stream.png)
 
 ```text
 +--------------------------------------------------------------------------------------+
@@ -445,6 +470,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | Danh sách sự kiện | `StreamTab`, `streamData.js` | Chỉ hiện mục đã phát hành (loại `DRAFT`); bấm Document/Quiz nhảy sang tab tương ứng kích hoạt **Fast Pop Spotlight (`FE-STR-01`)**; bấm Assignment mở thẳng chi tiết bài tập. |
 
 ### `WF-15` — Tab Documents (`/classes/:id/documents`)
+
+![WF-15 — Class Documents Tab](wireframes/14-class-documents.png)
 
 ```text
 +--------------------------------------------------------------------------------------+
@@ -491,6 +518,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-17` — Tab Quizzes — Trình Soạn thảo Quiz & Câu hỏi của Teacher
 
+![WF-16 & WF-17 — Teacher Quiz Editor](wireframes/15-quiz-teacher-editor.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [< Back to Quizzes]   Create / Edit Quiz                  [ Save Draft ] [ Publish ] |
@@ -520,6 +549,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-18` — Giao diện Học sinh Làm Quiz (`QuizTakeView`)
 
+![WF-18 — Student Quiz Take View](wireframes/16-quiz-take-student.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | Midterm Quiz                        [All changes saved / Saving...]   [ 24:15 left ] |
@@ -546,12 +577,14 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-19` — Giao diện Kết quả Quiz (`QuizResultView` — Student & Teacher)
 
+![WF-19 — Quiz Result View](wireframes/17-quiz-result.png)
+
 ```text
 --- BIẾN THỂ STUDENT ---
 +--------------------------------------------------------------------------------------+
 | [< Back to Quizzes]  Quiz Result — Midterm Quiz                                      |
 | +----------------------------------------------------------------------------------+ |
-| | Score:  [ 8.5 / 10 ]     Correct: 17 / 20     Submitted: 29/12/2026 14:20 GMT+7  | |
+| | Score:  [ 8.5 / 10 ]  Correct: 17 / 20  Time taken: 12m 30s  Submitted: 29/12 14:20| |
 | +----------------------------------------------------------------------------------+ |
 | (Trước Deadline QZ-10): [Thông báo: Detailed answers will be available after due...] |
 | (Sau Deadline QZ-10):                                                                |
@@ -565,17 +598,17 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 +--------------------------------------------------------------------------------------+
 | [< Back to Quizzes]  Attempts — Midterm Quiz                                         |
 | +----------------------------------------------------------------------------------+ |
-| | Student          | Status      | Submitted (GMT+7)   | Score | Action            | |
-| |------------------+-------------+---------------------+-------+-------------------| |
-| | Emma Watson      | [Submitted] | 29/12/2026 14:20    | 8.5   | [ View ] (KT-004) | |
-| | Liam Johnson     | [In Progr.] | —                   | —     | —                 | |
+| | Student        | Status      | Time taken | Submitted (GMT+7) | Score | Action   | |
+| |----------------+-------------+------------+-------------------+-------+----------| |
+| | Emma Watson    | [Submitted] | 12m 30s    | 29/12/2026 14:20  | 8.5   | [ View ] | |
+| | Liam Johnson   | [In Progr.] | —          | —                 | —     | —        | |
 | +----------------------------------------------------------------------------------+ |
 +--------------------------------------------------------------------------------------+
 ```
 
 | Vùng | Component | Hành vi & Ràng buộc |
 |---|---|---|
-| Kết quả & Review | `QuizResultView`, `quizResultAdapter.js` | Hàng `SUBMITTED` của Teacher có nút `View` thật (`aria-label="View results of <name>"`), quay lại trả focus đúng nút đó (`KT-004`). |
+| Kết quả & Review | `QuizResultView`, `quizResultAdapter.js` | Hiển thị `Time taken` (`Xs` / `Xm Ys` / `—`, tính từ `startTime` đến `submitTime`) cho cả Student và Teacher (`QZ-10`, `FE-VIS-04.03`). Hàng `SUBMITTED` của Teacher có nút `View` thật (`aria-label="View results of <name>"`), quay lại trả focus đúng nút đó (`KT-004`). |
 
 ### `WF-20` — Tab Assignments — Danh sách & Form Soạn/Sửa của Teacher
 
@@ -602,6 +635,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-21` — Chi tiết & Nộp bài Assignment của Student
 
+![WF-20 & WF-21 — Assignment Detail & Submission](wireframes/18-assignment-student-and-editor.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [< Back to Assignments]  Lab 01 — Requirements Spec                      [Submitted] |
@@ -627,6 +662,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-22` — Bảng Bài nộp & Chấm điểm Trực tiếp của Teacher (`AssignmentSubmissionsView`)
 
+![WF-22 — Teacher Inline Assignment Grading](wireframes/19-assignment-grading-teacher.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | [< Back to Assignments]  Submissions — Lab 01              Due: 30/12/2026 23:59     |
@@ -650,6 +687,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 
 ### `WF-23` — Tab Members (`/classes/:id/members`, chỉ Teacher)
 
+![WF-23 — Class Members Tab](wireframes/20-class-members.png)
+
 ```text
 +--------------------------------------------------------------------------------------+
 | Class Members (3 students)                                                           |
@@ -668,6 +707,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 | Bảng thành viên | `MembersTab`, `ConfirmModal` | Ngày tham gia định dạng qua `formatDateTimeGmt7` (`KD-03`); xóa thành viên đã có Attempt/Submission bị từ chối với thông báo rõ (`CL-04`). |
 
 ### `WF-24` — Tab Progress (`/classes/:id/progress`, chỉ Teacher)
+
+![WF-24 — Class Progress Tab](wireframes/21-class-progress.png)
 
 ```text
 +--------------------------------------------------------------------------------------+
@@ -699,6 +740,8 @@ Bộ 8 ảnh tham chiếu bố cục ban đầu tại [docs/mockups/README.md](.
 ## 6. Nhóm Hộp thoại (`Modals`) & Trang Trạng thái Lỗi Hệ thống
 
 ### `WF-25` — Các biến thể Hộp thoại trên `Modal.jsx`
+
+![WF-25 & WF-26 — Modals & Error Pages](wireframes/22-modals-and-error-pages.png)
 
 ```text
 (a) FORM MODAL (Create/Edit Class, Join Class, Upload/Edit Document + Batch)
